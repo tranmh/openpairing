@@ -1,0 +1,13 @@
+-- Team leagues, final review M2: when the owner of an account's e-mail
+-- address last proved control of it together with the account's credential
+-- (a password reset through the mailed link, or an account created through a
+-- league invitation's mailed link). A league invitation is accepted into an
+-- existing password account only once this is set, and the scoped league
+-- grants honour only sessions signed in after it.
+--
+-- Impact: one nullable column on "User", no default, no backfill: a
+-- catalog-only change (ACCESS EXCLUSIVE for milliseconds; it waits behind a
+-- long transaction on "User"). Every row and value survives; existing
+-- accounts read as not confirmed (NULL) until their next password reset.
+-- Rollback: ALTER TABLE "User" DROP COLUMN "addressConfirmedAt";
+ALTER TABLE "User" ADD COLUMN "addressConfirmedAt" TIMESTAMP(3);

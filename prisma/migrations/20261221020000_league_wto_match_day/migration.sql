@@ -1,0 +1,29 @@
+-- League WTO port, phase 4 (docs/plans/league-wto-port.md; rule text
+-- docs/plans/league-wto-rules.md): the match day of SVW WTO § 13, § 14 (3),
+-- § 15 (3) and § 12 (4) — a captain's lineup that breaks a rule is played and
+-- corrected afterwards (violation mode WARN), the findings are kept on the
+-- lineup.
+--
+-- What survives: every row of every table, every value. Nothing is updated.
+-- What changes:
+--   1. "MatchLineup" gets "findings" (JSONB, nullable, no default): the rule
+--      findings of the side's lineup (src/lib/league/lineup-findings.ts).
+--      Existing lineups get NULL = no findings recorded (a lineup a captain
+--      submitted with a breach before this migration keeps its "openBlocks"
+--      and waits for the director as before).
+--   The new division values (`leagueLineupRules.weekendIsOneDay`, the default
+--   of `minPlayers` = half the boards) and the report modes' behaviour are
+--   JSON / code only: no DDL, no stored value changes.
+--   Non-league tournaments: no value of theirs changes (they have no lineups).
+-- Locks: ADD COLUMN nullable without default is catalog-only (ACCESS
+--   EXCLUSIVE on "MatchLineup" for milliseconds, no rewrite).
+-- Rollback (forward-fix preferred): ALTER TABLE "MatchLineup" DROP COLUMN
+--   "findings"; then
+--   `prisma migrate resolve --rolled-back 20261221020000_league_wto_match_day`
+--   (newest first). The dropped findings are in the pre-deploy backup only;
+--   the lineups and boards themselves are untouched.
+-- Offline binary: the migration head moves; an older binary updates before it
+--   syncs (as with every migration).
+
+-- AlterTable
+ALTER TABLE "MatchLineup" ADD COLUMN     "findings" JSONB;

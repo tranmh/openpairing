@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournament name="Odd Result Tournament" date="2024-02-05" location="Anyplace">
+	<player id="1" name="Player One" rating="1500" country="USA"/>
+	<player id="2" name="Player Two" rating="1600" country="GER"/>
+	<pairing round="1" white="1" black="2" result="???"/>
+</tournament>

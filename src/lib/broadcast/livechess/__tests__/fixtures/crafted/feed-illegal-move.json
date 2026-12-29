@@ -1,0 +1,17 @@
+{
+  "response": "feed",
+  "id": 12,
+  "param": {
+    "tournamentName": "Club Evening 2026",
+    "round": 1,
+    "board": 2,
+    "result": "*",
+    "pairing": [
+      { "fname": "Paul", "lname": "Anderson" },
+      { "fname": "Klara", "lname": "Bergmann" }
+    ],
+    "moves": [
+      { "san": "e4" }, { "san": "e5" }, { "san": "Ke3" }, { "san": "Nf6" }
+    ]
+  }
+}

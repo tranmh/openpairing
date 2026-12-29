@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournament name="Duplicate Id Tournament" date="2024-02-02" location="Somewhere">
+	<player id="1" name="First Occurrence" rating="1500" country="USA"/>
+	<player id="1" name="Second Occurrence" rating="1600" country="GER"/>
+	<player id="2" name="Player Two" rating="1550" country="FRA"/>
+	<pairing round="1" white="1" black="2" result="1-0"/>
+</tournament>

@@ -1,0 +1,499 @@
+{
+  "standings": {
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "ratedFide": false,
+    "fideRatingType": "STANDARD",
+    "variant": "individual",
+    "round": 4,
+    "totalRounds": 4,
+    "rows": [
+      {
+        "rank": 1,
+        "playerId": "p2",
+        "name": "Bert",
+        "rating": null,
+        "score": 0,
+        "tiebreaks": [],
+        "withdrawn": false
+      },
+      {
+        "rank": 2,
+        "playerId": "p1",
+        "name": "Anna",
+        "rating": null,
+        "score": 0,
+        "tiebreaks": [],
+        "withdrawn": false
+      }
+    ],
+    "tiebreakColumns": [],
+    "tiebreaksDroppedUnrated": false,
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale",
+    "finalRanking": [
+      {
+        "rank": 1,
+        "entrantId": "p2",
+        "name": "Bert",
+        "exitStageName": "Finale"
+      },
+      {
+        "rank": 2,
+        "entrantId": "p1",
+        "name": "Anna",
+        "exitStageName": "Finale"
+      },
+      {
+        "rank": 3,
+        "entrantId": "p3",
+        "name": "Cleo",
+        "exitStageName": "Vorrunde"
+      },
+      {
+        "rank": 4,
+        "entrantId": "p4",
+        "name": "Dora",
+        "exitStageName": "Vorrunde"
+      }
+    ]
+  },
+  "standingsUpToRound3": {
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "ratedFide": false,
+    "fideRatingType": "STANDARD",
+    "variant": "individual",
+    "round": 3,
+    "totalRounds": 4,
+    "rows": [
+      {
+        "rank": 1,
+        "playerId": "p2",
+        "name": "Bert",
+        "rating": null,
+        "score": 0,
+        "tiebreaks": [],
+        "withdrawn": false
+      },
+      {
+        "rank": 2,
+        "playerId": "p1",
+        "name": "Anna",
+        "rating": null,
+        "score": 0,
+        "tiebreaks": [],
+        "withdrawn": false
+      }
+    ],
+    "tiebreakColumns": [],
+    "tiebreaksDroppedUnrated": false,
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale",
+    "finalRanking": [
+      {
+        "rank": 1,
+        "entrantId": "p2",
+        "name": "Bert",
+        "exitStageName": "Finale"
+      },
+      {
+        "rank": 2,
+        "entrantId": "p1",
+        "name": "Anna",
+        "exitStageName": "Finale"
+      },
+      {
+        "rank": 3,
+        "entrantId": "p3",
+        "name": "Cleo",
+        "exitStageName": "Vorrunde"
+      },
+      {
+        "rank": 4,
+        "entrantId": "p4",
+        "name": "Dora",
+        "exitStageName": "Vorrunde"
+      }
+    ]
+  },
+  "pairings": {
+    "variant": "individual",
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "round": 4,
+    "roundStatus": "COMPLETED",
+    "availableRounds": [
+      {
+        "roundNumber": 3,
+        "status": "COMPLETED"
+      },
+      {
+        "roundNumber": 4,
+        "status": "COMPLETED"
+      }
+    ],
+    "chess960": null,
+    "pairings": [
+      {
+        "id": "g4-1",
+        "boardNumber": 1,
+        "whitePlayer": {
+          "id": "p2",
+          "name": "Bert"
+        },
+        "blackPlayer": {
+          "id": "p1",
+          "name": "Anna"
+        },
+        "result": "WHITE_WIN",
+        "group": null,
+        "chess960Sp": null,
+        "liveGame": null
+      }
+    ],
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale",
+    "stageRoundLabel": {
+      "kind": "BRACKET",
+      "round": {
+        "roundNumber": 4,
+        "koBracketType": null,
+        "koRoundIndex": null,
+        "koTiebreakStage": null
+      },
+      "totalRounds": 2
+    }
+  },
+  "pairingsRound3": {
+    "variant": "individual",
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "round": 3,
+    "roundStatus": "COMPLETED",
+    "availableRounds": [
+      {
+        "roundNumber": 3,
+        "status": "COMPLETED"
+      },
+      {
+        "roundNumber": 4,
+        "status": "COMPLETED"
+      }
+    ],
+    "chess960": null,
+    "pairings": [
+      {
+        "id": "g3-1",
+        "boardNumber": 1,
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Anna"
+        },
+        "blackPlayer": {
+          "id": "p2",
+          "name": "Bert"
+        },
+        "result": "DRAW",
+        "group": null,
+        "chess960Sp": null,
+        "liveGame": null
+      }
+    ],
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale",
+    "stageRoundLabel": {
+      "kind": "BRACKET",
+      "round": {
+        "roundNumber": 3,
+        "koBracketType": null,
+        "koRoundIndex": null,
+        "koTiebreakStage": null
+      },
+      "totalRounds": 2
+    }
+  },
+  "latestResults": {
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "entries": [
+      {
+        "pairingId": "g4-1",
+        "kind": "individual",
+        "roundNumber": 4,
+        "boardNumber": 1,
+        "whitePlayerName": "Bert",
+        "blackPlayerName": "Anna",
+        "result": "WHITE_WIN",
+        "updatedAt": "2026-03-14T10:01:00.000Z"
+      },
+      {
+        "pairingId": "g3-1",
+        "kind": "individual",
+        "roundNumber": 3,
+        "boardNumber": 1,
+        "whitePlayerName": "Anna",
+        "blackPlayerName": "Bert",
+        "result": "DRAW",
+        "updatedAt": "2026-03-13T10:01:00.000Z"
+      },
+      {
+        "pairingId": "g2-2",
+        "kind": "individual",
+        "roundNumber": 2,
+        "boardNumber": 2,
+        "whitePlayerName": "Dora",
+        "blackPlayerName": null,
+        "result": "BYE",
+        "updatedAt": "2026-03-12T10:02:00.000Z"
+      }
+    ],
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale"
+  },
+  "crosstable": {
+    "variant": "individual",
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "round": 4,
+    "rows": [
+      {
+        "playerId": "p1",
+        "name": "Anna",
+        "rating": null,
+        "rank": 1,
+        "score": 0,
+        "cells": [
+          null,
+          {
+            "results": []
+          }
+        ]
+      },
+      {
+        "playerId": "p2",
+        "name": "Bert",
+        "rating": null,
+        "rank": 2,
+        "score": 0,
+        "cells": [
+          {
+            "results": []
+          },
+          null
+        ]
+      }
+    ],
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale"
+  },
+  "koBracket": {
+    "tournamentName": "Kiosk Pipeline",
+    "tournamentType": "SWISS",
+    "bracketFormat": null,
+    "grandFinalMode": null,
+    "chess960Mode": null,
+    "rounds": [
+      {
+        "roundNumber": 3,
+        "status": "COMPLETED",
+        "chess960Sp": null,
+        "stageRoundLabel": {
+          "kind": "BRACKET",
+          "round": {
+            "roundNumber": 3,
+            "koBracketType": null,
+            "koRoundIndex": null,
+            "koTiebreakStage": null
+          },
+          "totalRounds": 2
+        },
+        "matches": [
+          {
+            "matchNumber": 1,
+            "bracketSlot": 0,
+            "chess960Sp": null,
+            "whitePlayerName": "Anna",
+            "blackPlayerName": "Bert",
+            "whiteTeamName": null,
+            "blackTeamName": null,
+            "result": "DRAW",
+            "boards": [],
+            "liveGame": null
+          }
+        ]
+      },
+      {
+        "roundNumber": 4,
+        "status": "COMPLETED",
+        "chess960Sp": null,
+        "stageRoundLabel": {
+          "kind": "BRACKET",
+          "round": {
+            "roundNumber": 4,
+            "koBracketType": null,
+            "koRoundIndex": null,
+            "koTiebreakStage": null
+          },
+          "totalRounds": 2
+        },
+        "matches": [
+          {
+            "matchNumber": 1,
+            "bracketSlot": 0,
+            "chess960Sp": null,
+            "whitePlayerName": "Bert",
+            "blackPlayerName": "Anna",
+            "whiteTeamName": null,
+            "blackTeamName": null,
+            "result": "WHITE_WIN",
+            "boards": [],
+            "liveGame": null
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-03-15T12:00:00.000Z",
+    "stages": [
+      {
+        "id": "s0",
+        "index": 0,
+        "name": "Vorrunde",
+        "system": "SWISS",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      },
+      {
+        "id": "s1",
+        "index": 1,
+        "name": "Finale",
+        "system": "KNOCKOUT",
+        "status": "COMPLETED",
+        "isPlayoff": false
+      }
+    ],
+    "activeStageId": "s1",
+    "stageId": "s1",
+    "stageName": "Finale"
+  }
+}

@@ -1,0 +1,7 @@
+/* Applied to toHaveScreenshot via `stylePath`: the Next.js dev-tools badge
+   (top-left, sometimes "1 Issue") is dev-server chrome, not app UI. It
+   overlaps the header hamburger and appears or not depending on the dev
+   server's state, so it must never land in a committed baseline. */
+nextjs-portal {
+  display: none !important;
+}

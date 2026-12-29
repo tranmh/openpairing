@@ -1,0 +1,18 @@
+{
+  "uzchess-cup-2026-r6.pgn": {
+    "games": 5,
+    "legalGames": 5,
+    "gamesWithClocks": 5,
+    "finishedGames": 5,
+    "gamesWithBoard": 5,
+    "minTotalMoves": 484
+  },
+  "ffe-clubs-2026-poule-haute-r1.pgn": {
+    "games": 32,
+    "legalGames": 32,
+    "gamesWithClocks": 32,
+    "finishedGames": 32,
+    "gamesWithBoard": 32,
+    "minTotalMoves": 3057
+  }
+}

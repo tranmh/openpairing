@@ -1,0 +1,13 @@
+{
+  "1. Altbacher Sommerschach Turnier Blitz.TRF":     { "players": 22, "rounds": 0, "roundsWithData": 11, "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5, "expectedWarningCodes": ["MISSING_RATING"] },
+  "1. Altbacher Sommerschach Turnier Rapid.TRF":     { "players": 23, "rounds": 0, "roundsWithData": 7,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5, "expectedWarningCodes": ["MISSING_RATING"] },
+  "Rapid Göppingen 2025.TRF":                        { "players": 62, "rounds": 0, "roundsWithData": 9,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5, "expectedWarningCodes": ["MISSING_RATING"] },
+  "SVA-Masters_2025-02-07_Blitz.TRF":                { "players": 36, "rounds": 0, "roundsWithData": 13, "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5, "expectedWarningCodes": ["MISSING_RATING"] },
+  "SVA-Masters_2025-07-12_Rapid.TRF":                { "players": 42, "rounds": 0, "roundsWithData": 9,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5, "expectedWarningCodes": ["MISSING_RATING"] },
+  "SVA-Masters-Finale-2526_KO-Platzierung Blitz.TRF":{ "players": 7,  "rounds": 6, "roundsWithData": 6,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 },
+  "SVA-Masters-Finale-2526_KO-Platzierung Rapid.TRF":{ "players": 7,  "rounds": 6, "roundsWithData": 6,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 },
+  "SVA-Masters-Finale-2526_KO-Winner Blitz.TRF":     { "players": 8,  "rounds": 6, "roundsWithData": 6,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 },
+  "SVA-Masters-Finale-2526_KO-Winner Rapid.TRF":     { "players": 8,  "rounds": 6, "roundsWithData": 6,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 },
+  "SVA-Masters-Finale-2526_Vorgruppen Blitz.TRF":    { "players": 16, "rounds": 3, "roundsWithData": 3,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 },
+  "SVA-Masters-Finale-2526_Vorgruppen Rapid.TRF":    { "players": 16, "rounds": 3, "roundsWithData": 3,  "version": "TRF26", "type": "SWISS", "shouldImport": true, "maxWarnings": 5 }
+}

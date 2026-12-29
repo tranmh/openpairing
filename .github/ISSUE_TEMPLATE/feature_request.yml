@@ -1,0 +1,59 @@
+name: Feature request
+description: Propose a new feature or an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please do not post personal data of players: remove or replace names, birth dates, email addresses and federation ids in text, screenshots and files.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what makes it difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should OpenPairing do?
+    validations:
+      required: true
+  - type: dropdown
+    id: tournament-type
+    attributes:
+      label: Tournament types concerned
+      multiple: true
+      options:
+        - SWISS (individual Swiss)
+        - ROUND_ROBIN (individual round robin)
+        - WAM (small round-robin groups)
+        - KNOCKOUT (individual knockout)
+        - SWISS_TEAM (team Swiss)
+        - RR_TEAM (team round robin)
+        - KNOCKOUT_TEAM (team knockout)
+        - Not related to a tournament type
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Regulations
+      description: Links to the rules this is based on, if any (FIDE, DSB, federation or league regulations).
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other solutions, workarounds, or how other programs do it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Personal data
+      options:
+        - label: This issue contains no personal data of players or other users.
+          required: true

@@ -1,0 +1,184 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 3 groups, K=1 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "B1–C1",
+  ],
+  "round2": [
+    "(A1–bye) v (B1–C1)",
+  ],
+  "sameGroup": [],
+  "seeds": "A1 B1 C1",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 3 groups, K=2 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "A2–B2",
+    "B1–bye",
+    "C1–C2",
+  ],
+  "round2": [
+    "(A1–bye) v (A2–B2)",
+    "(B1–bye) v (C1–C2)",
+  ],
+  "sameGroup": [
+    "C1–C2",
+  ],
+  "seeds": "A1 B1 C1 A2 B2 C2",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 3 groups, K=3 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "B3–C3",
+    "A2–bye",
+    "B2–bye",
+    "B1–bye",
+    "A3–bye",
+    "C1–bye",
+    "C2–bye",
+  ],
+  "round2": [
+    "(A1–bye) v (B3–C3)",
+    "(A2–bye) v (B2–bye)",
+    "(B1–bye) v (A3–bye)",
+    "(C1–bye) v (C2–bye)",
+  ],
+  "sameGroup": [],
+  "seeds": "A1 B1 C1 A2 B2 C2 A3 B3 C3",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 3 groups, K=4 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "B3–C3",
+    "A2–bye",
+    "B2–C4",
+    "B1–bye",
+    "A3–A4",
+    "C1–bye",
+    "C2–B4",
+  ],
+  "round2": [
+    "(A1–bye) v (B3–C3)",
+    "(A2–bye) v (B2–C4)",
+    "(B1–bye) v (A3–A4)",
+    "(C1–bye) v (C2–B4)",
+  ],
+  "sameGroup": [
+    "A3–A4",
+  ],
+  "seeds": "A1 B1 C1 A2 B2 C2 A3 B3 C3 A4 B4 C4",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 5 groups, K=1 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "D1–E1",
+    "B1–bye",
+    "C1–bye",
+  ],
+  "round2": [
+    "(A1–bye) v (D1–E1)",
+    "(B1–bye) v (C1–bye)",
+  ],
+  "sameGroup": [],
+  "seeds": "A1 B1 C1 D1 E1",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 5 groups, K=2 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "C2–D2",
+    "D1–bye",
+    "E1–bye",
+    "B1–bye",
+    "B2–E2",
+    "C1–bye",
+    "A2–bye",
+  ],
+  "round2": [
+    "(A1–bye) v (C2–D2)",
+    "(D1–bye) v (E1–bye)",
+    "(B1–bye) v (B2–E2)",
+    "(C1–bye) v (A2–bye)",
+  ],
+  "sameGroup": [],
+  "seeds": "A1 B1 C1 D1 E1 A2 B2 C2 D2 E2",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 5 groups, K=3 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "C2–D2",
+    "D1–C3",
+    "E1–B3",
+    "B1–E3",
+    "B2–E2",
+    "C1–D3",
+    "A2–A3",
+  ],
+  "round2": [
+    "(A1–bye) v (C2–D2)",
+    "(D1–C3) v (E1–B3)",
+    "(B1–E3) v (B2–E2)",
+    "(C1–D3) v (A2–A3)",
+  ],
+  "sameGroup": [
+    "A2–A3",
+  ],
+  "seeds": "A1 B1 C1 D1 E1 A2 B2 C2 D2 E2 A3 B3 C3 D3 E3",
+}
+`;
+
+exports[`CROSS_GROUP_SNAKE over an odd number of groups (characterization) > 5 groups, K=4 1`] = `
+{
+  "round1": [
+    "A1–bye",
+    "A4–B4",
+    "C2–bye",
+    "D2–bye",
+    "D1–bye",
+    "C3–E4",
+    "E1–bye",
+    "B3–bye",
+    "B1–bye",
+    "E3–C4",
+    "B2–bye",
+    "E2–bye",
+    "C1–bye",
+    "D3–D4",
+    "A2–bye",
+    "A3–bye",
+  ],
+  "round2": [
+    "(A1–bye) v (A4–B4)",
+    "(C2–bye) v (D2–bye)",
+    "(D1–bye) v (C3–E4)",
+    "(E1–bye) v (B3–bye)",
+    "(B1–bye) v (E3–C4)",
+    "(B2–bye) v (E2–bye)",
+    "(C1–bye) v (D3–D4)",
+    "(A2–bye) v (A3–bye)",
+  ],
+  "sameGroup": [
+    "D3–D4",
+  ],
+  "seeds": "A1 B1 C1 D1 E1 A2 B2 C2 D2 E2 A3 B3 C3 D3 E3 A4 B4 C4 D4 E4",
+}
+`;

@@ -1,0 +1,154 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PUT { action: autoAssignGroups } > active players by rating, the stronger half A (floor), one batch of player updates 1`] = `
+{
+  "body": {
+    "groupA": 2,
+    "groupB": 3,
+    "success": true,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findMany {"select":["roundNumber"],"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","ratingInternational","ratingNational"],"where":{"active":true,"tournamentId":"t1"}}",
+    "tx.player.update {"data":{"group":"A"},"where":{"id":"p1"}}",
+    "tx.player.update {"data":{"group":"A"},"where":{"id":"p3"}}",
+    "tx.player.update {"data":{"group":"B"},"where":{"id":"p2"}}",
+    "tx.player.update {"data":{"group":"B"},"where":{"id":"p5"}}",
+    "tx.player.update {"data":{"group":"B"},"where":{"id":"p4"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"entity":{"id":"t1","type":"tournament"},"meta":{"action":"autoAssignGroups","changed":[{"from":null,"playerId":"p1","to":"A"},{"from":null,"playerId":"p3","to":"A"},{"from":null,"playerId":"p2","to":"B"},{"from":null,"playerId":"p5","to":"B"},{"from":null,"playerId":"p4","to":"B"}],"groupA":2,"groupB":3},"tournamentId":"t1","type":"TOURNAMENT_SETTINGS_UPDATED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`PUT { action: autoAssignGroups } > no players: an empty batch 1`] = `
+{
+  "body": {
+    "groupA": 0,
+    "groupB": 0,
+    "success": true,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findMany {"select":["roundNumber"],"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","ratingInternational","ratingNational"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`PUT { action: setStatus } > COMPLETED → IN_PROGRESS (reopen) 1`] = `
+{
+  "body": {
+    "status": "IN_PROGRESS",
+    "success": true,
+  },
+  "log": [
+    "db.tournament.update {"data":{"completedAt":null,"status":"IN_PROGRESS"},"where":{"id":"t1"}}",
+    "logAudit (no tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"status":"IN_PROGRESS"},"before":{"status":"COMPLETED"},"entity":{"id":"t1","type":"tournament"},"meta":{"manual":true},"tournamentId":"t1","type":"TOURNAMENT_STATUS_CHANGED"}]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`PUT { action: setStatus } > IN_PROGRESS → COMPLETED: written outside a transaction, audited (no tx, manual) 1`] = `
+{
+  "body": {
+    "status": "COMPLETED",
+    "success": true,
+  },
+  "log": [
+    "db.tournament.update {"data":{"completedAt":"<Date>","status":"COMPLETED"},"where":{"id":"t1"}}",
+    "logAudit (no tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"status":"COMPLETED"},"before":{"status":"IN_PROGRESS"},"entity":{"id":"t1","type":"tournament"},"meta":{"manual":true},"tournamentId":"t1","type":"TOURNAMENT_STATUS_CHANGED"}]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`PUT { action: setStatus } > refused: status PENDING → 400 validationFailed, nothing written 1`] = `
+{
+  "body": {
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`PUT { action: setStatus } > refused: status SETUP → 400 validationFailed, nothing written 1`] = `
+{
+  "body": {
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`PUT { action: setStatus } > refused: status undefined → 400 validationFailed, nothing written 1`] = `
+{
+  "body": {
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`PUT { action: setStatus } > the status it already has: 200, nothing written, no audit 1`] = `
+{
+  "body": {
+    "status": "COMPLETED",
+    "success": true,
+  },
+  "log": [],
+  "status": 200,
+}
+`;
+
+exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > a PLAYER: 403; anonymous: 401 1`] = `
+{
+  "body": {
+    "error": "apiError.unauthorized",
+  },
+  "log": [],
+  "status": 401,
+}
+`;
+
+exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > a foreign arbiter (read-only access): 403 1`] = `
+{
+  "body": {
+    "error": "apiError.forbidden",
+  },
+  "log": [],
+  "status": 403,
+}
+`;
+
+exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > an OPERATIONS collaborator: 403 requiresFullAccess before any write 1`] = `
+{
+  "body": {
+    "error": "apiError.requiresFullAccess",
+  },
+  "log": [],
+  "status": 403,
+}
+`;
+
+exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > an unknown tournament: 404 from the guard 1`] = `
+{
+  "body": {
+    "error": "apiError.notFound",
+  },
+  "log": [],
+  "status": 404,
+}
+`;

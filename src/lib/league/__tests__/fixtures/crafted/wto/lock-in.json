@@ -1,0 +1,112 @@
+{
+  "source": "Hand-derived from SVW WTO § 12 (3) Satz 3 (docs/plans/league-wto-rules.md): \"Nach dreimaliger Nominierung eines Spielers in einer ranghöheren Mannschaft erlischt die Teilnahmeberechtigung während des Spieljahres in der ranghöheren Mannschaft.\" Read with Satz 4 (\"Streichung des Spielers in einer rangniederen Mannschaft\") as the end of the eligibility in the lower team, the team he is a regular of (the reading noted in league-wto-rules.md). No Portal64 check runs for it (finding P27 in docs/plans/team-leagues-diff-findings.md). Each case: a player with his place on the club's list (regular of `regular`, reserve of `reserve`), his nominations in earlier matches per club team number, the team fielding him now, and whether he is locked in (rule lockIn, LINEUP_LOCK_IN).",
+  "cases": [
+    {
+      "id": "two-nominations",
+      "wto": "§ 12 (3) S. 3: \"Nach dreimaliger Nominierung\" — two nominations are not three",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "2": 2
+      },
+      "fielding": 3,
+      "lockedIn": false
+    },
+    {
+      "id": "third-nomination",
+      "wto": "§ 12 (3) S. 3: three nominations in the higher team lock him into it",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "2": 3
+      },
+      "fielding": 3,
+      "lockedIn": true
+    },
+    {
+      "id": "fourth-nomination",
+      "wto": "§ 12 (3) S. 3: beyond three he stays locked in",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "2": 4
+      },
+      "fielding": 3,
+      "lockedIn": true
+    },
+    {
+      "id": "fielded-in-the-higher-team",
+      "wto": "§ 12 (3) S. 3 with S. 4 ends the eligibility in the lower team only: the higher team may keep nominating him",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "2": 3
+      },
+      "fielding": 2,
+      "lockedIn": false
+    },
+    {
+      "id": "nominations-in-the-own-team",
+      "wto": "§ 12 (3) S. 3 counts the nominations in the higher team only",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "3": 5,
+        "2": 2
+      },
+      "fielding": 3,
+      "lockedIn": false
+    },
+    {
+      "id": "no-reserve-place",
+      "wto": "§ 12 (3) S. 3 concerns a regular who is a reserve of a higher team; a regular of one team only has no higher team to be locked into",
+      "regular": 2,
+      "reserve": null,
+      "nominations": {},
+      "fielding": 2,
+      "lockedIn": false
+    },
+    {
+      "id": "rule-off",
+      "wto": "A division that switches the lock-in off (leagueLineupRules.lockInAppearances null) — not the WTO default",
+      "regular": 3,
+      "reserve": 2,
+      "nominations": {
+        "2": 3
+      },
+      "fielding": 3,
+      "lockedIn": false,
+      "lockInAppearances": null
+    },
+    {
+      "id": "higher-by-division-level",
+      "wto": "§ 12 (3) S. 3 \"ranghöheren Mannschaft\": the division's level first — club team II playing a level above team I is the higher team",
+      "regular": 1,
+      "reserve": 2,
+      "levels": {
+        "1": 3,
+        "2": 2
+      },
+      "nominations": {
+        "2": 3
+      },
+      "fielding": 1,
+      "lockedIn": true
+    },
+    {
+      "id": "lower-by-division-level",
+      "wto": "§ 12 (3) S. 3: a team one level below is no higher team, whatever its number",
+      "regular": 2,
+      "reserve": 1,
+      "levels": {
+        "1": 3,
+        "2": 2
+      },
+      "nominations": {
+        "1": 3
+      },
+      "fielding": 2,
+      "lockedIn": false
+    }
+  ]
+}

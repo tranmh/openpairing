@@ -1,0 +1,15 @@
+{
+  "response": "feed",
+  "id": 13,
+  "param": {
+    "tournamentName": "Club Evening 2026",
+    "round": 1,
+    "board": 4,
+    "result": "*",
+    "pairing": [
+      { "fname": "Maria", "lname": "Costa" },
+      { "fname": "Ivan", "lname": "Dimitrov" }
+    ],
+    "moves": []
+  }
+}

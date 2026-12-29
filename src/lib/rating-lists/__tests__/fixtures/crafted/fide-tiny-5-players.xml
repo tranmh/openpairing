@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<playerslist period="2026-05">
+<player><fideid>1</fideid><name>Alice</name><country>NOR</country><sex>F</sex><title>WGM</title><rating>2400</rating><k>10</k><birthday>1990</birthday></player>
+<player><fideid>2</fideid><name>Bob</name><country>USA</country><sex>M</sex><title></title><rating>2100</rating><k>20</k><birthday>1985</birthday></player>
+<player><fideid>3</fideid><name>Carol</name><country>GER</country><sex>F</sex><title>IM</title><rating>2350</rating><k>20</k><birthday>1995</birthday></player>
+<player><fideid>4</fideid><name>Dave</name><country>FRA</country><sex>M</sex><title>GM</title><rating>2550</rating><k>10</k><birthday>1980</birthday></player>
+<player><fideid>5</fideid><name>Eve</name><country>ESP</country><sex>F</sex><title>FM</title><rating>2200</rating><k>40</k><birthday>2005</birthday></player>
+</playerslist>

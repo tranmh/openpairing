@@ -1,0 +1,5 @@
+{
+  "aronian-2020.trf":         { "players": 4,  "rounds": 3,  "roundsWithData": 3,  "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 50,  "expectedWarningCodes": ["BARE_DASH_AS_WITHDRAWAL"] },
+  "hyperbullet-16p-9r.trf":   { "players": 16, "rounds": 9,  "roundsWithData": 9,  "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 200 },
+  "hyperbullet-22p-11r.trf":  { "players": 22, "rounds": 11, "roundsWithData": 11, "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 300 }
+}

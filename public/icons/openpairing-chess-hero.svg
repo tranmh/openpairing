@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" fill="none">
+  <title>OpenPairing chessboard hero illustration</title>
+  <desc>A refined chessboard in ivory and charcoal with a full starting position, subtle green accents and a transparent background.</desc>
+  <defs>
+    <linearGradient id="boardEdge" x1="150" y1="70" x2="760" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3EBDD"/><stop offset="1" stop-color="#CFC5B2"/>
+    </linearGradient>
+    <linearGradient id="lightSquare" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F5F0E5"/><stop offset="1" stop-color="#E5DDCC"/>
+    </linearGradient>
+    <linearGradient id="darkSquare" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#52675A"/><stop offset="1" stop-color="#34483D"/>
+    </linearGradient>
+    <linearGradient id="whitePiece" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFFDF7"/><stop offset="1" stop-color="#D8D0C1"/>
+    </linearGradient>
+    <linearGradient id="blackPiece" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#303633"/><stop offset="1" stop-color="#111714"/>
+    </linearGradient>
+    <filter id="boardShadow" x="70" y="35" width="790" height="730" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="pieceShadow" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
+      <feOffset dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="boardClip"><rect x="170" y="92" width="560" height="560" rx="3"/></clipPath>
+    <g id="whiteBack" fill="url(#whitePiece)" stroke="#756F63" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-23 23H23L19 17H-19L-23 23Z"/><path d="M-17 16C-13 9-12 5-12-2C-12-14-6-21 0-21C6-21 12-14 12-2C12 5 13 9 17 16Z"/>
+    </g>
+    <g id="blackBack" fill="url(#blackPiece)" stroke="#0B100D" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-23 23H23L19 17H-19L-23 23Z"/><path d="M-17 16C-13 9-12 5-12-2C-12-14-6-21 0-21C6-21 12-14 12-2C12 5 13 9 17 16Z"/>
+    </g>
+  </defs>
+
+  <!-- soft grounding shadow; transparent outside the illustration -->
+  <ellipse cx="456" cy="674" rx="300" ry="34" fill="#000000" opacity=".28" filter="url(#boardShadow)"/>
+  <rect x="151" y="73" width="598" height="598" rx="13" fill="#0B100D" opacity=".18"/>
+  <rect x="145" y="66" width="610" height="610" rx="12" fill="url(#boardEdge)"/>
+  <rect x="153" y="74" width="594" height="594" rx="7" stroke="#AFA592" stroke-width="1.5"/>
+
+  <!-- board squares -->
+  <g clip-path="url(#boardClip)">
+    <rect x="170" y="92" width="560" height="560" fill="url(#lightSquare)"/>
+    <g fill="url(#darkSquare)">
+      <path d="M170 92h70v70h-70z M310 92h70v70h-70z M450 92h70v70h-70z M590 92h70v70h-70z"/>
+      <path d="M240 162h70v70h-70z M380 162h70v70h-70z M520 162h70v70h-70z M660 162h70v70h-70z"/>
+      <path d="M170 232h70v70h-70z M310 232h70v70h-70z M450 232h70v70h-70z M590 232h70v70h-70z"/>
+      <path d="M240 302h70v70h-70z M380 302h70v70h-70z M520 302h70v70h-70z M660 302h70v70h-70z"/>
+      <path d="M170 372h70v70h-70z M310 372h70v70h-70z M450 372h70v70h-70z M590 372h70v70h-70z"/>
+      <path d="M240 442h70v70h-70z M380 442h70v70h-70z M520 442h70v70h-70z M660 442h70v70h-70z"/>
+      <path d="M170 512h70v70h-70z M310 512h70v70h-70z M450 512h70v70h-70z M590 512h70v70h-70z"/>
+      <path d="M240 582h70v70h-70z M380 582h70v70h-70z M520 582h70v70h-70z M660 582h70v70h-70z"/>
+    </g>
+    <!-- quiet focus on the central files -->
+    <rect x="380" y="232" width="140" height="280" fill="#A6B99E" opacity=".08"/>
+    <!-- black pieces: back rank -->
+    <g filter="url(#pieceShadow)" font-family="DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols 2, serif" font-size="53" text-anchor="middle" dominant-baseline="central" fill="#171D19">
+      <text x="205" y="127">♜</text><text x="275" y="127">♞</text><text x="345" y="127">♝</text><text x="415" y="127">♛</text><text x="485" y="127">♚</text><text x="555" y="127">♝</text><text x="625" y="127">♞</text><text x="695" y="127">♜</text>
+    </g>
+    <g filter="url(#pieceShadow)" font-family="DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols 2, serif" font-size="46" text-anchor="middle" dominant-baseline="central" fill="#171D19">
+      <text x="205" y="197">♟</text><text x="275" y="197">♟</text><text x="345" y="197">♟</text><text x="415" y="197">♟</text><text x="485" y="197">♟</text><text x="555" y="197">♟</text><text x="625" y="197">♟</text><text x="695" y="197">♟</text>
+    </g>
+    <!-- white pieces -->
+    <g filter="url(#pieceShadow)" font-family="DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols 2, serif" font-size="46" text-anchor="middle" dominant-baseline="central" fill="#FFFDF7" stroke="#3D453F" stroke-width="1.15" paint-order="stroke">
+      <text x="205" y="547">♙</text><text x="275" y="547">♙</text><text x="345" y="547">♙</text><text x="415" y="547">♙</text><text x="485" y="547">♙</text><text x="555" y="547">♙</text><text x="625" y="547">♙</text><text x="695" y="547">♙</text>
+    </g>
+    <g filter="url(#pieceShadow)" font-family="DejaVu Sans, Segoe UI Symbol, Noto Sans Symbols 2, serif" font-size="53" text-anchor="middle" dominant-baseline="central" fill="#FFFDF7" stroke="#3D453F" stroke-width="1.15" paint-order="stroke">
+      <text x="205" y="617">♖</text><text x="275" y="617">♘</text><text x="345" y="617">♗</text><text x="415" y="617">♕</text><text x="485" y="617">♔</text><text x="555" y="617">♗</text><text x="625" y="617">♘</text><text x="695" y="617">♖</text>
+    </g>
+  </g>
+
+  <!-- coordinates -->
+  <g fill="#777365" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">
+    <text x="157" y="105">8</text><text x="157" y="175">7</text><text x="157" y="245">6</text><text x="157" y="315">5</text><text x="157" y="385">4</text><text x="157" y="455">3</text><text x="157" y="525">2</text><text x="157" y="595">1</text>
+    <text x="200" y="662">a</text><text x="270" y="662">b</text><text x="340" y="662">c</text><text x="410" y="662">d</text><text x="480" y="662">e</text><text x="550" y="662">f</text><text x="620" y="662">g</text><text x="690" y="662">h</text>
+  </g>
+  <!-- understated green corner markers -->
+  <path d="M145 112V86Q145 66 165 66H191" stroke="#75A487" stroke-width="4" stroke-linecap="round"/>
+  <path d="M709 676H735Q755 676 755 656V630" stroke="#75A487" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="755" cy="66" r="4" fill="#75A487"/>
+</svg>

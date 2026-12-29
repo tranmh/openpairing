@@ -1,0 +1,711 @@
+{
+  "source": "squads.json, windows.json, relegation.json, deductions.json (Portal64 mannschaftFactory / turnier / svw Tabelle, recorded by scripts/portal64-oracle/run.ts); compared with src/lib/league/team-lists.ts, squad-window.ts, rollover.ts and the § 15 (6) deduction of src/lib/tiebreak/team-ranking.ts; findings in docs/plans/team-leagues-diff-findings.md, \"Portal64 oracle\" (P8, P21, P22–P26)",
+  "categories": {
+    "below-season": {
+      "finding": "P26",
+      "why": "SVW WTO § 11 (1) S. 3 / (2) S. 6: the relegation count follows what the target size needs, counting the teams coming in. Portal64's bottom league counts the promotions of the class below it (cntDown, configured per league); a season in OpenPairing holds no division below its bottom one — teams coming up from outside are entered by the director in the new season (placements) and are not part of the count. The harness configured Portal64 with the generator's promotions from below; OpenPairing relegates that many fewer from the bottom division."
+    },
+    "below-season+bottom": {
+      "finding": "P26",
+      "why": "Both: Portal64's bottom league counts the promotions of the class below it (see below-season), and OpenPairing's bottom division relegates at most its nominal places (rollover.ts relegationCounts: it has nobody below to relegate into, review finding 11; SVW WTO § 11 (2) S. 5 names the places)."
+    },
+    "below-season+negative": {
+      "finding": "P26",
+      "why": "Both: the class below the bottom league (see below-season), and Portal64's getAnzAbsteiger returns a negative count when the league is below its size after the size adjustment (no clamp there); OpenPairing relegates at least 0 (§ 11 (2) S. 6: \"verringert sich die Zahl der Absteiger entsprechend\" — down to none)."
+    },
+    "below-season+withdrawn-arrival": {
+      "finding": "P26",
+      "why": "Both: the class below the bottom league (see below-season), and a withdrawn team relegated into the league, which OpenPairing does not count toward its target (§ 11 (3) S. 2: the league plays with one more team that season) while Portal64's downFromUpper counts it."
+    },
+    "below-season+withdrawn-arrival+bottom": {
+      "finding": "P26",
+      "why": "All three: the class below the bottom league (below-season), a withdrawn team relegated into it (withdrawn-arrival, § 11 (3) S. 2) and the bottom division's nominal places (bottom)."
+    },
+    "below-season+withdrawn-arrival+negative": {
+      "finding": "P26",
+      "why": "All three: the class below the bottom league (below-season), a withdrawn team relegated into it (withdrawn-arrival, § 11 (3) S. 2), and Portal64's negative count where OpenPairing relegates none (negative)."
+    },
+    "below-season+withdrawn-own": {
+      "finding": "P21",
+      "why": "Both: the class below the bottom league (below-season), and the league's own withdrawn team, which goes down in addition to the places (SVW WTO § 11 (3); Portal64 counts it as one of them — finding P21)."
+    },
+    "bottom": {
+      "finding": "P26",
+      "why": "OpenPairing's bottom division relegates at most its nominal places (rollover.ts relegationCounts, review finding 11: nobody below it in the season); Portal64's size adjustment relegates as many as the size needs. SVW WTO § 11 (2) S. 5 names the places (\"Aus jeder Verbandsligagruppe steigen vier Mannschaften ab\")."
+    },
+    "ceiling": {
+      "finding": "P26",
+      "why": "SVW WTO § 11 (2) S. 7–8: with three or four teams coming down the group plays with more than ten teams and five go down — a ceiling (Tournament.relegationMax). Portal64's getAnzAbsteiger has no ceiling: it relegates whatever the size adjustment gives."
+    },
+    "completed-early": {
+      "finding": "P25",
+      "why": "SVW WTO § 12 (2) Satz 6: \"Nachmeldungen sind nur bis zur drittletzten Runde der jeweiligen Klasse zulässig.\" OpenPairing counts a round as played once it is COMPLETED or its match day has come (squad-window.ts); a round completed before its match day (played early, § 14 (5)) is played. Portal64 counts the Spieltag rows after NOW() only, so it still counts that round as to come and keeps the window open one round longer."
+    },
+    "negative": {
+      "finding": "P26",
+      "why": "Portal64's getAnzAbsteiger returns a negative count when the league is short of its size (the size adjustment is not clamped there); OpenPairing relegates none (SVW WTO § 11 (2) S. 6: fewer coming down, fewer relegated — not fewer than none)."
+    },
+    "no-mark": {
+      "finding": "P8",
+      "why": "Portal64's checkByes looks only at a team carrying a promotion or relegation mark (and only at the next four places). SVW WTO § 15 (6) asks whether teams can draw level at a border where title, promotion or relegation is at stake: OpenPairing also deducts from an unmarked team above a relegation border (or a relegation play-off tie) that could otherwise stay above it."
+    },
+    "nothing-at-stake": {
+      "finding": "P8",
+      "why": "Portal64 deducts from a team with a relegation mark against another relegated team — nothing is at stake between them. SVW WTO § 15 (6) deducts only \"wenn es sich um Titel, Auf- oder Abstieg handelt und Mannschaften dadurch nach Brettpunkten gleichziehen können\": OpenPairing deducts at a deciding border only (the P8 residual \"Portal64 deducts where nothing is at stake\")."
+    },
+    "past-level": {
+      "finding": "P8",
+      "why": "SVW WTO § 15 (6): \"bis zu 3½ Brettpunkte …, wenn … Mannschaften dadurch nach Brettpunkten gleichziehen können\". OpenPairing deducts only as far as the team draws level with the team below the border; Portal64 deducts past level, down to the last team of the match-point group (the P8 open question of random-051: \"bis zu\" read as a cap)."
+    },
+    "refused": {
+      "finding": "P26",
+      "why": "OpenPairing's planner refuses the season (PROMOTION_EXCEEDS_RELEGATION: the teams promoted into a division do not fit the places it frees — § 11 (1) S. 3 sizes the league), so no team moves and the director decides (placements); Portal64 computes a count regardless."
+    },
+    "squad-too-long": {
+      "finding": "P22",
+      "why": "SVW WTO § 12 (1) Satz 2: \"Der Kader einer Mannschaft besteht aus bis zu 16 Spielern\"; § 12 (2) Satz 9: \"Im Laufe eines Spieljahres dürfen für eine Mannschaft zu keiner Zeit mehr als 16 Spieler nominiert sein\". OpenPairing reports SQUAD_LIST_TOO_LONG for the 17th entry (the youth places of Satz 5 aside); Portal64's isKaderKonsistent checks only repeated persons and the number of regulars, so a list of 17 or more passes there. Duplicates and too few regulars agree in every case."
+    },
+    "title": {
+      "finding": "P8",
+      "why": "SVW WTO § 15 (6) deducts \"wenn es sich um Titel, Auf- oder Abstieg handelt\". The SVW preset sets leagueDeductionTitle since the league WTO port (the first place is the title border); Portal64 never deducts at a first place that carries no promotion mark (the P8 open question, now decided for the text)."
+    },
+    "undated": {
+      "finding": "P25",
+      "why": "SVW WTO § 12 (2) Satz 6 counts rounds (\"bis zur drittletzten Runde\"), not match days. OpenPairing counts a round without a match day as still to be played; Portal64 counts only the Spieltag rows after NOW(), so a round without a match day is missing there and its window closes early."
+    },
+    "withdrawn-arrival": {
+      "finding": "P26",
+      "why": "SVW WTO § 11 (3) S. 2: a team withdrawn during the season goes down in addition, and the division it is relegated into plays with one more team that season. OpenPairing's target count therefore does not count a withdrawn arrival (rollover.ts relegationCounts, the capacity allows one more per withdrawn arrival); Portal64's downFromUpper counts every team coming down, so it relegates that many more."
+    },
+    "withdrawn-arrival+bottom": {
+      "finding": "P26",
+      "why": "Both: a withdrawn team relegated into the league (withdrawn-arrival, § 11 (3) S. 2) and the bottom division's nominal places (bottom)."
+    },
+    "withdrawn-own": {
+      "finding": "P21",
+      "why": "SVW WTO § 11 (3): a team that withdrew goes down in addition to the relegation places. OpenPairing relegates it on top of the count (finding P21); Portal64 counts it among the teams (its Mannschaft rows) and so as one of the places, or with a fixed count (cntDownFirm) not at all beyond it."
+    }
+  },
+  "knownDifferences": {
+    "squad": {
+      "squad-eighteen": {
+        "finding": "P22",
+        "category": "squad-too-long"
+      },
+      "squad-random-003": {
+        "finding": "P22",
+        "category": "squad-too-long"
+      },
+      "squad-random-031": {
+        "finding": "P22",
+        "category": "squad-too-long"
+      },
+      "squad-seventeen": {
+        "finding": "P22",
+        "category": "squad-too-long"
+      }
+    },
+    "window": {
+      "window-completed-early": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-005": {
+        "finding": "P25",
+        "category": "undated"
+      },
+      "window-random-015": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-016": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-043": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-050": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-057": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-059": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-062": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-065": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-random-071": {
+        "finding": "P25",
+        "category": "completed-early"
+      },
+      "window-undated-rounds": {
+        "finding": "P25",
+        "category": "undated"
+      }
+    },
+    "relegation": {
+      "relegation-002/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-002/L3": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-002/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-003/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-003/L4": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-006/L3": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-007/L2": {
+        "finding": "P26",
+        "category": "negative"
+      },
+      "relegation-009/L3": {
+        "finding": "P26",
+        "category": "below-season+bottom"
+      },
+      "relegation-010/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-012/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-012/L4": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-014/L2": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-015/L3": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-016/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-017/L3": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-017/L4": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-018/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-018/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-018/L4": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-020/L4": {
+        "finding": "P26",
+        "category": "below-season+bottom"
+      },
+      "relegation-022/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-023/L2": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+bottom"
+      },
+      "relegation-024/L2": {
+        "finding": "P26",
+        "category": "below-season+bottom"
+      },
+      "relegation-025/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-027/L4": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-028/L1": {
+        "finding": "P26",
+        "category": "negative"
+      },
+      "relegation-028/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-029/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-031/L2": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-031/L3": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-036/L1": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-036/L4": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-037/L3": {
+        "finding": "P26",
+        "category": "below-season+bottom"
+      },
+      "relegation-038/L3": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-039/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-040/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-041/L4": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-042/L4": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-044/L3": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival"
+      },
+      "relegation-045/L2": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-045/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-048/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-049/L3": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-050/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-050/L3": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-051/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-052/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-052/L3": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+negative"
+      },
+      "relegation-054/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-055/L2": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-056/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-058/L2": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-059/L3": {
+        "finding": "P26",
+        "category": "negative"
+      },
+      "relegation-059/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-060/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-062/L2": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-064/L1": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-065/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-065/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-067/L4": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-068/L2": {
+        "finding": "P21",
+        "category": "below-season+withdrawn-own"
+      },
+      "relegation-069/L1": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-069/L4": {
+        "finding": "P26",
+        "category": "below-season+bottom"
+      },
+      "relegation-070/L3": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-071/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-071/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-073/L3": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-075/L2": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-076/L3": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-076/L4": {
+        "finding": "P26",
+        "category": "negative"
+      },
+      "relegation-077/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-078/L2": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival"
+      },
+      "relegation-079/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-079/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-080/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-080/L3": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-080/L4": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-081/L3": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-082/L4": {
+        "finding": "P26",
+        "category": "withdrawn-arrival+bottom"
+      },
+      "relegation-083/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-084/L4": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-085/L3": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-087/L1": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-087/L2": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-087/L4": {
+        "finding": "P26",
+        "category": "refused"
+      },
+      "relegation-088/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-088/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-090/L4": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-091/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-091/L2": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival"
+      },
+      "relegation-092/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-093/L3": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-094/L3": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+negative"
+      },
+      "relegation-095/L2": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+negative"
+      },
+      "relegation-096/L3": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-097/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-099/L2": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-100/L3": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+bottom"
+      },
+      "relegation-101/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-102/L1": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-105/L1": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-105/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-106/L2": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-108/L3": {
+        "finding": "P26",
+        "category": "negative"
+      },
+      "relegation-109/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-109/L2": {
+        "finding": "P26",
+        "category": "withdrawn-arrival"
+      },
+      "relegation-109/L3": {
+        "finding": "P26",
+        "category": "below-season+negative"
+      },
+      "relegation-112/L1": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-112/L2": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival"
+      },
+      "relegation-114/L2": {
+        "finding": "P26",
+        "category": "below-season"
+      },
+      "relegation-115/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      },
+      "relegation-115/L3": {
+        "finding": "P26",
+        "category": "below-season+withdrawn-arrival+negative"
+      },
+      "relegation-116/L3": {
+        "finding": "P26",
+        "category": "ceiling"
+      },
+      "relegation-118/L2": {
+        "finding": "P26",
+        "category": "bottom"
+      },
+      "relegation-120/L2": {
+        "finding": "P21",
+        "category": "withdrawn-own"
+      }
+    },
+    "deduction": {
+      "deduction-002/8": {
+        "finding": "P8",
+        "category": "past-level"
+      },
+      "deduction-004/3": {
+        "finding": "P8",
+        "category": "nothing-at-stake"
+      },
+      "deduction-010/5": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-012/8": {
+        "finding": "P8",
+        "category": "nothing-at-stake"
+      },
+      "deduction-017/7": {
+        "finding": "P8",
+        "category": "nothing-at-stake"
+      },
+      "deduction-030/4": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-037/1": {
+        "finding": "P8",
+        "category": "nothing-at-stake"
+      },
+      "deduction-052/2": {
+        "finding": "P8",
+        "category": "nothing-at-stake"
+      },
+      "deduction-073/6": {
+        "finding": "P8",
+        "category": "past-level"
+      },
+      "deduction-080/6": {
+        "finding": "P8",
+        "category": "no-mark"
+      },
+      "deduction-088/2": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-102/5": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-112/7": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-114/7": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-far-001/5": {
+        "finding": "P8",
+        "category": "no-mark"
+      },
+      "deduction-far-004/10": {
+        "finding": "P8",
+        "category": "no-mark"
+      },
+      "deduction-far-012/1": {
+        "finding": "P8",
+        "category": "no-mark"
+      },
+      "deduction-far-017/1": {
+        "finding": "P8",
+        "category": "past-level"
+      },
+      "deduction-far-018/4": {
+        "finding": "P8",
+        "category": "title"
+      },
+      "deduction-far-018/8": {
+        "finding": "P8",
+        "category": "no-mark"
+      },
+      "deduction-far-019/1": {
+        "finding": "P8",
+        "category": "past-level"
+      },
+      "deduction-far-020/3": {
+        "finding": "P8",
+        "category": "title"
+      }
+    }
+  }
+}

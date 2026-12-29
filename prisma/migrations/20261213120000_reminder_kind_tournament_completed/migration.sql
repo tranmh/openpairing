@@ -1,0 +1,12 @@
+-- The tournament-completed mail (docs/plans/player-journey-bundle.md, C1) is
+-- sent by the daily reminder cron once per (tournament, email), recorded in
+-- ReminderSent with this kind.
+--
+-- Impact: survives: every row and column. Changes: the enum catalogue only,
+-- no backfill. Lock: a brief lock on the type, no table rewrite (catalog-only,
+-- milliseconds). Rollback: forward-only (PostgreSQL cannot drop an enum value;
+-- an unused value is harmless): roll back by reverting the code.
+-- A standalone statement, no BEGIN/COMMIT, and nothing in this migration uses
+-- the value (ADD VALUE cannot be used in the transaction that adds it; see
+-- 20260527205021).
+ALTER TYPE "ReminderKind" ADD VALUE IF NOT EXISTS 'TOURNAMENT_COMPLETED';

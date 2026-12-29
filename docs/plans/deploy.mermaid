@@ -1,0 +1,61 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '13px'}}}%%
+flowchart TD
+    %% Entry + dispatch
+    start([scripts/deploy.sh]) --> lock{acquire<br/>local lock?}
+    lock -- already held --> abortLock[ABORT<br/>stale lock]
+    lock -- OK --> mode{mode?}
+    mode -->|"--cleanup"| stepCleanup[Step C: reclaim disk<br/>docker system + builder prune]
+    mode -->|"--rollback"| stepR[Step R: load state file<br/>retag rollback image<br/>git checkout PREV_SHA<br/>optional DB restore]
+    mode -->|deploy| step0
+
+    %% Preflight chain — ALL LOCAL, NO PROD SIDE EFFECTS
+    subgraph preflight ["PREFLIGHT — all local, no side effects on prod"]
+      direction TB
+      step0[Step 0: preflight<br/>pwd / branch / clean tree<br/>npm audit fix<br/>ssh connectivity check<br/>git fetch<br/>prisma generate<br/>lint · test · next build<br/>capture DEPLOY_SHA + commit list] --> step0a
+      step0a[Step 0a: docker build<br/>docker compose --profile prod build app<br/>same recipe as prod step 6<br/>~5-10 min cold / under 1 min warm] --> step0b
+      step0b[Step 0b: runtime smoke<br/>ephemeral postgres + app on disposable network<br/>synthetic env only — no .env leak<br/>prisma migrate deploy on fresh DB<br/>poll /api/health from inside container<br/>tear down on every exit path] --> confirmDeploy{Proceed with<br/>deploy of<br/>DEPLOY_SHA?}
+    end
+
+    confirmDeploy -- n --> abortPre[ABORT<br/>nothing pushed]
+    confirmDeploy -- y --> step1
+
+    %% Push + state capture
+    step1[Step 1: git push origin master] --> step2
+    step2[Step 2: capture prod state<br/>ssh: PREV_REMOTE_SHA<br/>ssh: PREV_IMAGE_ID<br/>warn on prod dirty tree] --> step2a
+    step2a{Step 2a: prod resource check<br/>df / free / loadavg / nproc<br/>thresholds OK?}
+    step2a -- below abort thresholds --> abortRes[ABORT<br/>insufficient resources]
+    step2a -- OK --> step3
+
+    %% Backup + transfer + tag
+    step3[Step 3: DB backup on prod<br/>db-backup.sh in db-backup container] --> step4
+    step4[Step 4: code transfer<br/>local tar with excludes<br/>scp tarball to prod<br/>backup .env defensively<br/>extract + git reset --hard + clean] --> step5
+    step5[Step 5: tag rollback image<br/>docker tag PREV_IMAGE_ID<br/>rollback-YYYYMMDD-HHMMSS-SHA] --> step6
+
+    %% Rebuild + roll + verify
+    step6[Step 6: rebuild and roll<br/>remote docker compose build<br/>remote docker compose up -d<br/>CMD: prisma migrate deploy + server.js] --> wait6{wait for<br/>container healthy?}
+    wait6 -- timeout / unhealthy --> rb6{rollback now?}
+    rb6 -- y --> stepR
+    rb6 -- n --> abort6[ABORT<br/>new code running but unhealthy]
+    wait6 -- healthy --> step7
+
+    step7[Step 7: health + smoke<br/>internal: docker exec curl /api/health<br/>external: curl openpairing.org/api/health<br/>manual smoke checklist prompt]
+    step7 --> choice{operator<br/>choice?}
+    choice -- c continue --> step8
+    choice -- r rollback --> stepR
+    choice -- a abort --> abort7[exit 0<br/>new code stays running]
+
+    step8[Step 8: post-deploy cleanup<br/>keep last N rollback tags<br/>docker image prune<br/>docker builder prune<br/>volumes never touched]
+    step8 --> success([deploy success])
+
+    %% Styling
+    classDef abortNode fill:#fee,stroke:#c33,color:#900
+    classDef successNode fill:#efe,stroke:#363,color:#063
+    classDef preflightStep fill:#eef,stroke:#33c,color:#006
+    classDef prodStep fill:#fff5e6,stroke:#a60,color:#630
+    classDef confirmNode fill:#ffd,stroke:#aa0,color:#660
+
+    class abortLock,abortPre,abortRes,abort6,abort7 abortNode
+    class success successNode
+    class step0,step0a,step0b preflightStep
+    class step1,step2,step3,step4,step5,step6,step7,step8 prodStep
+    class confirmDeploy,wait6,rb6,choice,step2a,mode,lock confirmNode

@@ -1,0 +1,463 @@
+{
+  "producer": "crafted",
+  "id": "forfeits-byes-withdrawal",
+  "title": "Crafted: forfeited board, forfeited match, byes, withdrawn team",
+  "note": "Five teams, one bye per round (no points, not a match). Round 1: T02 leaves board 4 empty (+:-), T04 does not come (4:0 for T03). Round 2: board 4 of T02-T03 is empty on both sides (-:-, no row), 1.5:1.5. T05 withdraws after round 3 (2 of its 4 matches played): its later matches are forfeits for the opponent (SVW WTO § 8 (2), 50% played) and credit T05 nothing.",
+  "boards": 4,
+  "teams": [
+    {
+      "id": "T01",
+      "name": "Alpha"
+    },
+    {
+      "id": "T02",
+      "name": "Beta"
+    },
+    {
+      "id": "T03",
+      "name": "Gamma"
+    },
+    {
+      "id": "T04",
+      "name": "Delta"
+    },
+    {
+      "id": "T05",
+      "name": "Epsilon"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "matches": [
+        {
+          "home": "T01",
+          "away": "T02",
+          "score": [
+            2.5,
+            1.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T01 board 1",
+              "away": "T02 board 1",
+              "result": "1:0"
+            },
+            {
+              "board": 2,
+              "home": "T01 board 2",
+              "away": "T02 board 2",
+              "result": "½:½"
+            },
+            {
+              "board": 3,
+              "home": "T01 board 3",
+              "away": "T02 board 3",
+              "result": "0:1"
+            },
+            {
+              "board": 4,
+              "home": "T01 board 4",
+              "away": null,
+              "result": "+:-"
+            }
+          ]
+        },
+        {
+          "home": "T03",
+          "away": "T04",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T03 board 1",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 2,
+              "home": "T03 board 2",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 3,
+              "home": "T03 board 3",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 4,
+              "home": "T03 board 4",
+              "away": null,
+              "result": "+:-"
+            }
+          ]
+        },
+        {
+          "home": "T05",
+          "away": null,
+          "score": null,
+          "boards": []
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "matches": [
+        {
+          "home": "T05",
+          "away": "T01",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T05 board 1",
+              "away": "T01 board 1",
+              "result": "0:1"
+            },
+            {
+              "board": 2,
+              "home": "T05 board 2",
+              "away": "T01 board 2",
+              "result": "0:1"
+            },
+            {
+              "board": 3,
+              "home": "T05 board 3",
+              "away": "T01 board 3",
+              "result": "½:½"
+            },
+            {
+              "board": 4,
+              "home": "T05 board 4",
+              "away": "T01 board 4",
+              "result": "1:0"
+            }
+          ]
+        },
+        {
+          "home": "T02",
+          "away": "T03",
+          "score": [
+            1.5,
+            1.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T02 board 1",
+              "away": "T03 board 1",
+              "result": "1:0"
+            },
+            {
+              "board": 2,
+              "home": "T02 board 2",
+              "away": "T03 board 2",
+              "result": "½:½"
+            },
+            {
+              "board": 3,
+              "home": "T02 board 3",
+              "away": "T03 board 3",
+              "result": "0:1"
+            },
+            {
+              "board": 4,
+              "home": null,
+              "away": null,
+              "result": "-:-"
+            }
+          ]
+        },
+        {
+          "home": "T04",
+          "away": null,
+          "score": null,
+          "boards": []
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "matches": [
+        {
+          "home": "T04",
+          "away": "T05",
+          "score": [
+            2.0,
+            2.0
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T04 board 1",
+              "away": "T05 board 1",
+              "result": "½:½"
+            },
+            {
+              "board": 2,
+              "home": "T04 board 2",
+              "away": "T05 board 2",
+              "result": "½:½"
+            },
+            {
+              "board": 3,
+              "home": "T04 board 3",
+              "away": "T05 board 3",
+              "result": "1:0"
+            },
+            {
+              "board": 4,
+              "home": "T04 board 4",
+              "away": "T05 board 4",
+              "result": "0:1"
+            }
+          ]
+        },
+        {
+          "home": "T01",
+          "away": "T03",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T01 board 1",
+              "away": "T03 board 1",
+              "result": "0:1"
+            },
+            {
+              "board": 2,
+              "home": "T01 board 2",
+              "away": "T03 board 2",
+              "result": "½:½"
+            },
+            {
+              "board": 3,
+              "home": "T01 board 3",
+              "away": "T03 board 3",
+              "result": "1:0"
+            },
+            {
+              "board": 4,
+              "home": "T01 board 4",
+              "away": "T03 board 4",
+              "result": "0:1"
+            }
+          ]
+        },
+        {
+          "home": "T02",
+          "away": null,
+          "score": null,
+          "boards": []
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "matches": [
+        {
+          "home": "T02",
+          "away": "T04",
+          "score": [
+            2.5,
+            1.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T02 board 1",
+              "away": "T04 board 1",
+              "result": "1:0"
+            },
+            {
+              "board": 2,
+              "home": "T02 board 2",
+              "away": "T04 board 2",
+              "result": "1:0"
+            },
+            {
+              "board": 3,
+              "home": "T02 board 3",
+              "away": "T04 board 3",
+              "result": "0:1"
+            },
+            {
+              "board": 4,
+              "home": "T02 board 4",
+              "away": "T04 board 4",
+              "result": "½:½"
+            }
+          ]
+        },
+        {
+          "home": "T03",
+          "away": "T05",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T03 board 1",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 2,
+              "home": "T03 board 2",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 3,
+              "home": "T03 board 3",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 4,
+              "home": "T03 board 4",
+              "away": null,
+              "result": "+:-"
+            }
+          ]
+        },
+        {
+          "home": "T01",
+          "away": null,
+          "score": null,
+          "boards": []
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "matches": [
+        {
+          "home": "T01",
+          "away": "T04",
+          "score": [
+            2.5,
+            1.5
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T01 board 1",
+              "away": "T04 board 1",
+              "result": "½:½"
+            },
+            {
+              "board": 2,
+              "home": "T01 board 2",
+              "away": "T04 board 2",
+              "result": "0:1"
+            },
+            {
+              "board": 3,
+              "home": "T01 board 3",
+              "away": "T04 board 3",
+              "result": "1:0"
+            },
+            {
+              "board": 4,
+              "home": "T01 board 4",
+              "away": "T04 board 4",
+              "result": "1:0"
+            }
+          ]
+        },
+        {
+          "home": "T02",
+          "away": "T05",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            {
+              "board": 1,
+              "home": "T02 board 1",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 2,
+              "home": "T02 board 2",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 3,
+              "home": "T02 board 3",
+              "away": null,
+              "result": "+:-"
+            },
+            {
+              "board": 4,
+              "home": "T02 board 4",
+              "away": null,
+              "result": "+:-"
+            }
+          ]
+        },
+        {
+          "home": "T03",
+          "away": null,
+          "score": null,
+          "boards": []
+        }
+      ]
+    }
+  ],
+  "table": [
+    {
+      "rank": 1,
+      "team": "T03",
+      "played": 4,
+      "mp": 7,
+      "bp": 12
+    },
+    {
+      "rank": 2,
+      "team": "T01",
+      "played": 4,
+      "mp": 6,
+      "bp": 9
+    },
+    {
+      "rank": 3,
+      "team": "T02",
+      "played": 4,
+      "mp": 5,
+      "bp": 9.5
+    },
+    {
+      "rank": 4,
+      "team": "T04",
+      "played": 4,
+      "mp": 1,
+      "bp": 5
+    },
+    {
+      "rank": 5,
+      "team": "T05",
+      "played": 2,
+      "mp": 1,
+      "bp": 3.5
+    }
+  ]
+}

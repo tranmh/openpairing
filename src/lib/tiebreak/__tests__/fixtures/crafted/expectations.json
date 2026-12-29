@@ -1,0 +1,18 @@
+{
+  "fixtures": [
+    {
+      "file": "level-mp-bp-berlin.json",
+      "chains": [
+        { "name": "MP, BP, Berlin count", "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }], "knownDifferences": [] },
+        { "name": "MP, BP, direct encounter (level), Berlin count", "tiebreaks": ["TEAM_GAME_POINTS", "TEAM_DIRECT_ENCOUNTER", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }], "knownDifferences": [] }
+      ]
+    },
+    {
+      "file": "forfeits-byes-withdrawal.json",
+      "withdrawn": ["T05"],
+      "chains": [
+        { "name": "MP, BP, Berlin count", "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }], "knownDifferences": [] }
+      ]
+    }
+  ]
+}

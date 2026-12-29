@@ -1,0 +1,343 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`players/move POST — refusals > NO_EVENT: either side outside an event, 409 moveNoEvent 1`] = `
+{
+  "body": {
+    "error": "apiError.moveNoEvent",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > NOT_SAME_EVENT: 409 moveNotSameEvent 1`] = `
+{
+  "body": {
+    "error": "apiError.moveNotSameEvent",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > PLAYER_NOT_IN_SOURCE: a player of another tournament, 404 1`] = `
+{
+  "body": {
+    "error": "apiError.movePlayerNotInSource",
+  },
+  "log": [],
+  "status": 404,
+}
+`;
+
+exports[`players/move POST — refusals > SAME_TOURNAMENT: 400 moveSameTournament 1`] = `
+{
+  "body": {
+    "error": "apiError.moveSameTournament",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > a FIDE-mode target and a missed round worth more than the requested bye: LATE_ENTRY_FIDE_BYE 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "FIDE_MODE_LOCKED",
+      "code": "LATE_ENTRY_FIDE_BYE",
+      "consequence": "blocks.consequence.LATE_ENTRY_FIDE_BYE {"rounds":"1"}",
+      "overridable": true,
+      "reason": "blocks.reason.LATE_ENTRY_FIDE_BYE {"rounds":"1"}",
+      "workarounds": [],
+    },
+    "code": "FIDE_MODE_LOCKED",
+    "error": "tournamentApi.fideModeActionBlocked",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > a finished KNOCKOUT target: class ii MOVE_DEST_COMPLETED even acknowledged (workaround copyTournament) 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_DEST_COMPLETED",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb",
+          "id": "copyTournament",
+          "kind": "link",
+          "label": "blocks.workaround.copyTournament {"tournamentId":"tb","tournament":"Open TB"}",
+          "params": {
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "MOVE_DEST_COMPLETED",
+    "error": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > a finished SWISS target: class ii MOVE_DEST_COMPLETED even acknowledged (workaround reopenTournament) 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_DEST_COMPLETED",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb",
+          "id": "reopenTournament",
+          "kind": "link",
+          "label": "blocks.workaround.reopenTournament {"tournamentId":"tb","tournament":"Open TB"}",
+          "params": {
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "MOVE_DEST_COMPLETED",
+    "error": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > a group for a destination that is not a WAM: 400 with details 1`] = `
+{
+  "body": {
+    "details": [
+      {
+        "message": "group: the destination is not a WAM",
+        "path": [
+          "group",
+        ],
+      },
+    ],
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > a missed round that is not completed in the target: 400 MISSED_ROUNDS_INVALID 1`] = `
+{
+  "body": {
+    "code": "MISSED_ROUNDS_INVALID",
+    "error": "tournamentApi.missedRoundNotCompleted {"round":1}",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > a missing body field: 400 validationFailed 1`] = `
+{
+  "body": {
+    "details": [
+      {
+        "code": "invalid_type",
+        "expected": "string",
+        "message": "Invalid input: expected string, received undefined",
+        "path": [
+          "destinationTournamentId",
+        ],
+      },
+    ],
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > an empty selection: the schema's 400 (EMPTY_SELECTION is unreachable) 1`] = `
+{
+  "body": {
+    "details": [
+      {
+        "code": "too_small",
+        "inclusive": true,
+        "message": "Too small: expected array to have >=1 items",
+        "minimum": 1,
+        "origin": "array",
+        "path": [
+          "playerIds",
+        ],
+      },
+    ],
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > an open board game in a team source counts too 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_OPEN_GAME",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":1,"source":"Open TA"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/ta/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+      ],
+    },
+    "code": "MOVE_OPEN_GAME",
+    "error": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":1,"source":"Open TA"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > an open game in the source: class ii MOVE_OPEN_GAME, even with the start accepted 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_OPEN_GAME",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":2,"source":"Open TA"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/ta/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+      ],
+    },
+    "code": "MOVE_OPEN_GAME",
+    "error": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":2,"source":"Open TA"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > missed rounds for a target that has not started: 400 MISSED_ROUNDS_INVALID 1`] = `
+{
+  "body": {
+    "code": "MISSED_ROUNDS_INVALID",
+    "error": "tournamentApi.missedRoundsNotApplicable",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/move POST — refusals > the destination does not exist: its guard's 404 1`] = `
+{
+  "body": {
+    "error": "apiError.notFound",
+  },
+  "log": [],
+  "status": 404,
+}
+`;
+
+exports[`players/move POST — refusals > the destination is not writable by the caller: its guard's 403 1`] = `
+{
+  "body": {
+    "error": "apiError.forbidden",
+  },
+  "log": [],
+  "status": 403,
+}
+`;
+
+exports[`players/move POST — refusals > the same move again (FINDING-20): MOVE_ALREADY_IN_TARGET, nothing backed up 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_ALREADY_IN_TARGET",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_ALREADY_IN_TARGET {"list":"Player p1","target":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb/players",
+          "id": "openPlayers",
+          "kind": "link",
+          "label": "blocks.workaround.openPlayers {"tournamentId":"tb"}",
+          "params": {
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "MOVE_ALREADY_IN_TARGET",
+    "error": "blocks.reason.MOVE_ALREADY_IN_TARGET {"list":"Player p1","target":"Open TB"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > the source started, not acknowledged: MOVE_SOURCE_STARTED, nothing backed up 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "MOVE_SOURCE_STARTED",
+      "code": "MOVE_SOURCE_STARTED",
+      "consequence": "blocks.consequence.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "overridable": true,
+      "reason": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "workarounds": [],
+    },
+    "code": "MOVE_SOURCE_STARTED",
+    "error": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+    "reactivations": [],
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — refusals > the target started, not acknowledged: MOVE_DEST_STARTED 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "MOVE_DEST_STARTED",
+      "code": "MOVE_DEST_STARTED",
+      "consequence": "blocks.consequence.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "overridable": true,
+      "reason": "blocks.reason.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "workarounds": [],
+    },
+    "code": "MOVE_DEST_STARTED",
+    "error": "blocks.reason.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+    "reactivations": [],
+  },
+  "log": [],
+  "status": 409,
+}
+`;

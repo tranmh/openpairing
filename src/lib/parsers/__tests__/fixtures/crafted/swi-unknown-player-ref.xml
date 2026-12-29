@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournament name="Unknown Ref Tournament" date="2024-02-03" location="Elsewhere">
+	<player id="1" name="Player One" rating="1500" country="USA"/>
+	<player id="2" name="Player Two" rating="1600" country="GER"/>
+	<pairing round="1" white="1" black="2" result="1-0"/>
+	<pairing round="2" white="1" black="99" result="0-1"/>
+</tournament>

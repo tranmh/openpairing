@@ -1,0 +1,482 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
+import { Stepper, type StepperStep } from "@/components/ui/stepper";
+import {
+  tournamentFormSchema,
+  type TournamentFormValues,
+  tournamentDefaults,
+  divisionFieldsClearedFor,
+} from "@/lib/validations/tournament";
+import {
+  isTeamTournament,
+  isKnockoutTournament,
+  isRoundRobinSystem,
+  isSystem,
+} from "@/lib/tournament-types";
+import { teamOptionPatch } from "@/lib/team/system-options";
+import { suggestRounds } from "@/lib/wizard/round-suggestion";
+import { StageBuilder } from "./stage-builder";
+import {
+  convertDraftsToMode,
+  createStageDraft,
+  keyServerIssues,
+  normalizePipeline,
+  submitStagePipeline,
+  systemOf,
+  totalPlannedRounds,
+  tournamentTypeForFirstStage,
+  type BuilderIssue,
+  type BuilderSystem,
+  type StageDraft,
+} from "./stage-builder-model";
+import { toast } from "sonner";
+import { apiFetch } from "@/lib/client/api-fetch";
+import {
+  STEP_FIELDS,
+  STEP_ORDER,
+  TOURNAMENT_TYPES,
+  type StepKey,
+} from "./form/wizard-steps";
+import { WizardTypeStep } from "./form/wizard-type-step";
+import { WizardFormatStep } from "./form/wizard-format-step";
+import { WizardScoringStep } from "./form/wizard-scoring-step";
+import { Review } from "./form/wizard-review";
+import { WizardNavigation } from "./form/wizard-navigation";
+
+/**
+ * Guided, step-by-step create-tournament flow for arbiters. Collects only the
+ * must-have fields needed for a valid tournament — everything else keeps its
+ * schema default and is tuned afterwards on the tournament page (tiebreaks,
+ * categories, schedule, prizes) or via the expert form. Shares the exact same
+ * Zod schema and POST /api/tournaments contract as <TournamentForm>.
+ *
+ * `initialStep` is a seam, not a feature: the wizard's step content can only be
+ * reached by clicking, and this repo has no DOM test environment (no
+ * jsdom/@testing-library — see src/components/tournament/__tests__/*), so the
+ * DOM pins in `wizard-dom-pin.test.tsx` (which prove the stage-config-fields
+ * extraction changed no markup) need a way to render step 3 statically. The
+ * production caller (src/app/(dashboard)/tournaments/new/page.tsx) omits it, so
+ * the rendered wizard is byte-identical to before this prop existed.
+ */
+export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
+  const router = useRouter();
+  const t = useTranslations("tournament");
+  const tw = useTranslations("wizard");
+  const tStages = useTranslations("stages");
+
+  const [stepIndex, setStepIndex] = useState(
+    initialStep ? Math.max(0, STEP_ORDER.indexOf(initialStep)) : 0,
+  );
+  const [loading, setLoading] = useState(false);
+  // Advisory only — drives the round-count suggestion, never persisted.
+  const [expected, setExpected] = useState<number | "">("");
+  /**
+   * Classic single-format flow vs. authored multi-stage pipeline. Only the
+   * classic value is reachable while `MULTI_STAGE_WIZARD_ENABLED` is false —
+   * nothing renders the switch (Phase 9 does).
+   */
+  const [mode, setMode] = useState<"classic" | "multiStage">("classic");
+  const [stageDrafts, setStageDrafts] = useState<StageDraft[]>([]);
+  const [stageIssues, setStageIssues] = useState<BuilderIssue[]>([]);
+  /** Issues the stage API returned for the last submit, re-attached to cards. */
+  const [serverStageIssues, setServerStageIssues] = useState<BuilderIssue[]>([]);
+  /**
+   * The tournament this submit already created (M1). `POST /api/tournaments`
+   * succeeds before the pipeline is written, so a stage failure leaves a real
+   * tournament behind; retrying without remembering it created a SECOND one and
+   * orphaned the first. Set once, never cleared — a retry resumes into it.
+   */
+  const [createdTournamentId, setCreatedTournamentId] = useState<string | null>(
+    null,
+  );
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    watch,
+    trigger,
+  } = useForm<TournamentFormValues>({
+    resolver: zodResolver(tournamentFormSchema) as never,
+    defaultValues: tournamentDefaults,
+    mode: "onTouched",
+  });
+
+  const type = watch("type");
+  const isTeam = isTeamTournament(type);
+  const isKnockout = isKnockoutTournament(type);
+  const isWam = isSystem(type, "WAM");
+  const isRoundRobin = isRoundRobinSystem(type);
+
+  const steps: { key: StepKey; label: string; title: string; subtitle: string }[] = [
+    { key: "type", label: tw("step.type.label"), title: tw("step.type.title"), subtitle: tw("step.type.subtitle") },
+    { key: "basics", label: tw("step.basics.label"), title: tw("step.basics.title"), subtitle: tw("step.basics.subtitle") },
+    // The pipeline builder REPLACES the single-format step — a multi-stage
+    // tournament has no one format to configure, every stage has its own.
+    mode === "multiStage"
+      ? { key: "stages", label: tStages("wizard.step.label"), title: tStages("wizard.step.title"), subtitle: tStages("wizard.step.subtitle") }
+      : { key: "format", label: tw("step.format.label"), title: tw("step.format.title"), subtitle: tw("step.format.subtitle") },
+    { key: "scoring", label: tw("step.scoring.label"), title: tw("step.scoring.title"), subtitle: tw("step.scoring.subtitle") },
+    { key: "review", label: tw("step.review.label"), title: tw("step.review.title"), subtitle: tw("step.review.subtitle") },
+  ];
+  const stepperSteps: StepperStep[] = steps.map((s) => ({ key: s.key, label: s.label }));
+  const current = steps[stepIndex];
+  const isLast = stepIndex === steps.length - 1;
+
+  /** Set the type; an individual type drops the division settings (hidden fields the schema refuses). */
+  function setType(typ: (typeof TOURNAMENT_TYPES)[number]) {
+    setValue("type", typ, { shouldValidate: true });
+    for (const [field, value] of Object.entries(divisionFieldsClearedFor(typ))) {
+      setValue(field as never, value as never);
+    }
+  }
+
+  function selectType(typ: (typeof TOURNAMENT_TYPES)[number]) {
+    // Picking a plain type is also how the arbiter leaves the multi-stage path.
+    setMode("classic");
+    setType(typ);
+    // Smart default: team events need a board count > 1 to be meaningful;
+    // seed one the first time a team type is chosen (DB default is 1).
+    if (isTeamTournament(typ) && !watch("boardCount")) {
+      setValue("boardCount", 4);
+    }
+    // Team knockout is single-elimination only, a team round robin standard
+    // or manual (src/lib/team/system-options.ts). Clear a lingering choice
+    // the type does not offer so the value matches the offered options.
+    if (isSystem(typ, "KNOCKOUT_TEAM")) {
+      setValue("koBracketFormat", "SINGLE_ELIMINATION");
+    }
+    const { rrMode } = teamOptionPatch(typ, { rrMode: watch("rrMode") });
+    if (rrMode) setValue("rrMode", rrMode);
+  }
+
+  /**
+   * Enter the multi-stage path with a two-card starter pipeline (qualifier →
+   * decisive bracket), seeded from the type the arbiter had selected so a team
+   * event stays a team event. This is the only writer of `mode`, and nothing
+   * calls it while `MULTI_STAGE_WIZARD_ENABLED` is false.
+   */
+  function selectMultiStage() {
+    setMode("multiStage");
+    if (stageDrafts.length > 0) {
+      // M2 — the arbiter left the pipeline (picking a plain type), possibly
+      // switched between an individual and a team type, and came back. Drafts
+      // authored on the other side of that split are invalid here: the builder's
+      // dropdown does not offer their systems, and `Tournament.type` would be
+      // derived from a system the event is not. Convert instead of keeping them.
+      const converted = convertDraftsToMode(stageDrafts, isTeam);
+      if (converted.changed) {
+        setStageDrafts(converted.drafts);
+        // The server issues were raised against the pre-conversion systems.
+        setServerStageIssues([]);
+        const firstType = tournamentTypeForFirstStage(systemOf(converted.drafts[0]));
+        if (firstType && firstType !== type) {
+          setType(firstType);
+        }
+        toast.info(tStages("wizard.draftsConverted"));
+      }
+      return;
+    }
+
+    const qualifier: BuilderSystem = isTeam
+      ? isSystem(type, "RR_TEAM")
+        ? "RR_TEAM"
+        : "SWISS_TEAM"
+      : isSystem(type, "ROUND_ROBIN")
+        ? "ROUND_ROBIN"
+        : "SWISS";
+    const drafts = normalizePipeline([
+      createStageDraft({
+        system: qualifier,
+        name: tStages("wizard.starterQualifierName"),
+        rounds: typeof expected === "number" ? suggestRounds("SWISS", expected) ?? 5 : 5,
+      }),
+      createStageDraft({
+        system: isTeam ? "KNOCKOUT_TEAM" : "KNOCKOUT",
+        name: tStages("wizard.starterFinalName"),
+      }),
+    ]);
+    setStageDrafts(drafts);
+  }
+
+  async function goNext() {
+    // The builder is validated by validatePipeline, not by the tournament form.
+    if (current.key === "stages" && stageIssues.length > 0) {
+      toast.error(tStages("validation.fixBeforeContinue"));
+      return;
+    }
+    const valid = await trigger(STEP_FIELDS[current.key]);
+    if (!valid) return;
+    setStepIndex((i) => Math.min(i + 1, steps.length - 1));
+  }
+
+  function goBack() {
+    setStepIndex((i) => Math.max(i - 1, 0));
+  }
+
+  /**
+   * Tournament payload for a multi-stage pipeline: `Tournament.type` must equal
+   * stage 0's system (plan §Architecture decisions 1 — it is also what the
+   * implicit stage the API creates gets stamped with, and PATCH refuses to swap a
+   * stage's system), and `Tournament.rounds` is the SUM of the stages' planned
+   * rounds, exactly like `POST /stages/from-preset` writes it. Leaving the two
+   * disagreeing is what deadlocked preset pipelines (the bracket could not open
+   * because the tournament was "already at its last round").
+   */
+  function multiStagePayload(data: TournamentFormValues): TournamentFormValues {
+    if (mode !== "multiStage" || stageDrafts.length === 0) return data;
+    const firstType = tournamentTypeForFirstStage(systemOf(stageDrafts[0]));
+    const total = totalPlannedRounds(stageDrafts);
+    return {
+      ...data,
+      ...(firstType ? { type: firstType } : {}),
+      ...(total > 0 ? { rounds: total } : {}),
+    };
+  }
+
+  async function onSubmit(data: TournamentFormValues) {
+    setLoading(true);
+    setServerStageIssues([]);
+    try {
+      // M1 — RESUME. A previous attempt already created the tournament and got
+      // part-way through the pipeline; POSTing again would create a duplicate
+      // tournament and orphan the half-authored one. `submitStagePipeline` picks
+      // up where it stopped.
+      let tournamentId = createdTournamentId;
+      if (!tournamentId) {
+        const payload = multiStagePayload(data);
+        const response = await apiFetch<{ id: string }>("/api/tournaments", {
+          method: "POST",
+          body: payload,
+          errorBody: "skip",
+        });
+        if (!response.ok) throw new Error("create failed");
+        const result = response.data;
+        tournamentId = result.id as string;
+        setCreatedTournamentId(tournamentId);
+      }
+
+      if (mode === "multiStage" && stageDrafts.length > 0) {
+        // The tournament exists at this point (with its implicit stage 0), so a
+        // stage failure is NOT a create failure: stay on the builder with the
+        // server's issues attached to their cards instead of losing the input.
+        const stageResult = await submitStagePipeline({
+          tournamentId,
+          drafts: stageDrafts,
+        });
+        if (!stageResult.ok) {
+          setLoading(false);
+          // Keyed by the draft's stable client id, so a card reordered before the
+          // retry keeps its own error (M5).
+          setServerStageIssues(keyServerIssues(stageResult.issues, stageDrafts));
+          setStepIndex(steps.findIndex((step) => step.key === "stages"));
+          toast.error(
+            stageResult.errorMessage ??
+              (stageResult.errorMessageKey
+                ? tStages(stageResult.errorMessageKey)
+                : tStages("wizard.stageSubmitError")),
+          );
+          return;
+        }
+      }
+
+      router.push(`/tournaments/${tournamentId}`);
+      router.refresh();
+    } catch {
+      setLoading(false);
+      toast.error(tw("createError"));
+    }
+  }
+
+  /**
+   * Only Review creates. Before it the form has no submit button, yet it can
+   * still be submitted: implicit submission (Enter in a text field when the
+   * form has exactly one field that blocks it — today only Base UI's hidden
+   * select inputs keep every step above one) or a programmatic submit. Such a
+   * submission did run handleSubmit and create the tournament without the
+   * arbiter seeing Review. It now does nothing, like Enter already does on
+   * every step with several fields; advancing stays with Next.
+   */
+  function submitForm(event: FormEvent<HTMLFormElement>) {
+    if (current.key !== "review") {
+      event.preventDefault();
+      return;
+    }
+    void handleSubmit(onSubmit)(event);
+  }
+
+  const errMsg = (msg?: string) =>
+    msg ? <p style={{ fontSize: 12, color: "var(--bg-err)" }}>{msg}</p> : null;
+
+  const suggestion =
+    typeof expected === "number" ? suggestRounds(type, expected) : null;
+
+  return (
+    <form onSubmit={submitForm}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 18,
+        }}
+      >
+        <Stepper
+          steps={stepperSteps}
+          current={stepIndex}
+          onStepClick={(i) => setStepIndex(i)}
+        />
+        <Link
+          href="/tournaments/new/expert"
+          className="text-[13px] underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"
+        >
+          {tw("expertMode")}
+        </Link>
+      </div>
+
+      <div className="bg-form-card">
+        <h4>{current.title}</h4>
+        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
+          {current.subtitle}
+        </p>
+
+        {/* STEP 1 — Type */}
+        {current.key === "type" && (
+          <WizardTypeStep
+            type={type}
+            mode={mode}
+            selectType={selectType}
+            selectMultiStage={selectMultiStage}
+          />
+        )}
+
+        {/* STEP 3 (multi-stage) — pipeline builder */}
+        {current.key === "stages" && (
+          <StageBuilder
+            teamMode={isTeam}
+            initialDrafts={stageDrafts}
+            serverIssues={serverStageIssues}
+            onChange={(drafts, issues) => {
+              setStageDrafts(drafts);
+              setStageIssues(issues);
+              // Keep the tournament type in lockstep with stage 0's system: the
+              // review step, the team-specific fields and the created
+              // tournament all read it.
+              const firstType = drafts.length > 0 ? tournamentTypeForFirstStage(systemOf(drafts[0])) : null;
+              if (firstType && firstType !== type) setType(firstType);
+            }}
+          />
+        )}
+
+        {/* STEP 2 — Basics */}
+        {current.key === "basics" && (
+          <>
+            <div className="bg-field" style={{ marginBottom: 14 }}>
+              <label htmlFor="name" className="bg-label">{t("tournamentName")}</label>
+              <input id="name" className="bg-input" autoFocus {...register("name")} />
+              {errMsg(errors.name?.message)}
+            </div>
+            <div className="bg-grid-2" style={{ marginBottom: 14 }}>
+              <div className="bg-field">
+                <label htmlFor="dateFrom" className="bg-label">{t("dateFrom")}</label>
+                <input id="dateFrom" type="date" className="bg-input" {...register("dateFrom")} />
+                {errMsg(errors.dateFrom?.message)}
+              </div>
+              <div className="bg-field">
+                <label htmlFor="dateTo" className="bg-label">{t("dateTo")}</label>
+                <input id="dateTo" type="date" className="bg-input" {...register("dateTo")} />
+                {errMsg(errors.dateTo?.message)}
+              </div>
+            </div>
+            <div className="bg-grid-2" style={{ marginBottom: 4 }}>
+              <div className="bg-field">
+                <label htmlFor="organizer" className="bg-label">{t("organizers")}</label>
+                <input id="organizer" className="bg-input" {...register("organizer")} />
+              </div>
+              <div className="bg-field">
+                <label htmlFor="location" className="bg-label">{t("location")}</label>
+                <input id="location" className="bg-input" {...register("location")} />
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* STEP 3 — Format & rounds (type-adaptive) */}
+        {current.key === "format" && (
+          <WizardFormatStep
+            type={type}
+            isTeam={isTeam}
+            isWam={isWam}
+            isKnockout={isKnockout}
+            isRoundRobin={isRoundRobin}
+            register={register}
+            errors={errors}
+            setValue={setValue}
+            watch={watch}
+            expected={expected}
+            setExpected={setExpected}
+            suggestion={suggestion}
+          />
+        )}
+
+        {/* STEP 4 — Scoring & rating */}
+        {current.key === "scoring" && (
+          <WizardScoringStep
+            register={register}
+            errors={errors}
+            setValue={setValue}
+            watch={watch}
+            isKnockout={isKnockout}
+            teamByeScored={isSystem(type, "SWISS_TEAM", "RR_TEAM")}
+          />
+        )}
+
+        {/* STEP 5 — Review */}
+        {current.key === "review" && (
+          <Review
+            // M2 — the SAME transformation `onSubmit` posts. Reviewing `watch()`
+            // showed the form's `type`/`rounds`, which drift from the pipeline
+            // whenever stage 0's system changes without the builder's `onChange`
+            // running (drafts converted on re-entry, a preset applied, a card
+            // reordered), and the arbiter then confirmed a summary that
+            // contradicted the tournament they got.
+            data={multiStagePayload(watch())}
+            pipeline={
+              mode === "multiStage"
+                ? {
+                    label: tStages("wizard.reviewPipeline"),
+                    value: stageDrafts
+                      .map((draft) =>
+                        tStages("wizard.reviewStage", {
+                          name: draft.name,
+                          rounds: draft.rounds,
+                        }),
+                      )
+                      .join(" → "),
+                  }
+                : undefined
+            }
+          />
+        )}
+      </div>
+
+      {/* Navigation */}
+      <WizardNavigation
+        stepIndex={stepIndex}
+        isLast={isLast}
+        loading={loading}
+        goBack={goBack}
+        goNext={goNext}
+      />
+    </form>
+  );
+}

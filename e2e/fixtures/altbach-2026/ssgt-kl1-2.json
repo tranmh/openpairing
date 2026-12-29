@@ -1,0 +1,687 @@
+{
+  "id": "ssgt-kl1-2",
+  "name": "SSGT Altbach Kl. 1-2",
+  "type": "SWISS",
+  "date": "2026-06-14",
+  "roundCount": 7,
+  "timeControl": "20 min",
+  "players": [
+    {
+      "key": "A142",
+      "personKey": "P142",
+      "name": "Player A142",
+      "firstName": "Player",
+      "lastName": "A142",
+      "startingRank": 1,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 23",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A143",
+      "personKey": "P143",
+      "name": "Player A143",
+      "firstName": "Player",
+      "lastName": "A143",
+      "startingRank": 2,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 39",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A144",
+      "personKey": "P144",
+      "name": "Player A144",
+      "firstName": "Player",
+      "lastName": "A144",
+      "startingRank": 3,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 57",
+      "federation": null,
+      "birthYear": 2020,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A145",
+      "personKey": "P145",
+      "name": "Player A145",
+      "firstName": "Player",
+      "lastName": "A145",
+      "startingRank": 4,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 11",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "W",
+      "category": null
+    },
+    {
+      "key": "A146",
+      "personKey": "P146",
+      "name": "Player A146",
+      "firstName": "Player",
+      "lastName": "A146",
+      "startingRank": 5,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 58",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A147",
+      "personKey": "P147",
+      "name": "Player A147",
+      "firstName": "Player",
+      "lastName": "A147",
+      "startingRank": 6,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 59",
+      "federation": null,
+      "birthYear": 2017,
+      "sex": "W",
+      "category": null
+    },
+    {
+      "key": "A148",
+      "personKey": "P148",
+      "name": "Player A148",
+      "firstName": "Player",
+      "lastName": "A148",
+      "startingRank": 7,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 60",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A149",
+      "personKey": "P149",
+      "name": "Player A149",
+      "firstName": "Player",
+      "lastName": "A149",
+      "startingRank": 8,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 13",
+      "federation": null,
+      "birthYear": 2020,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A150",
+      "personKey": "P150",
+      "name": "Player A150",
+      "firstName": "Player",
+      "lastName": "A150",
+      "startingRank": 9,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 28",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "W",
+      "category": null
+    },
+    {
+      "key": "A151",
+      "personKey": "P151",
+      "name": "Player A151",
+      "firstName": "Player",
+      "lastName": "A151",
+      "startingRank": 10,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 15",
+      "federation": null,
+      "birthYear": 2019,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A152",
+      "personKey": "P152",
+      "name": "Player A152",
+      "firstName": "Player",
+      "lastName": "A152",
+      "startingRank": 11,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 61",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A153",
+      "personKey": "P153",
+      "name": "Player A153",
+      "firstName": "Player",
+      "lastName": "A153",
+      "startingRank": 12,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 62",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A154",
+      "personKey": "P154",
+      "name": "Player A154",
+      "firstName": "Player",
+      "lastName": "A154",
+      "startingRank": 13,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 37",
+      "federation": "GER",
+      "birthYear": 2019,
+      "sex": "W",
+      "category": null
+    },
+    {
+      "key": "A155",
+      "personKey": "P155",
+      "name": "Player A155",
+      "firstName": "Player",
+      "lastName": "A155",
+      "startingRank": 14,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 63",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A156",
+      "personKey": "P156",
+      "name": "Player A156",
+      "firstName": "Player",
+      "lastName": "A156",
+      "startingRank": 15,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 63",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "W",
+      "category": null
+    },
+    {
+      "key": "A157",
+      "personKey": "P157",
+      "name": "Player A157",
+      "firstName": "Player",
+      "lastName": "A157",
+      "startingRank": 16,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 20",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    },
+    {
+      "key": "A102",
+      "personKey": "P102",
+      "name": "Player A102",
+      "firstName": "Player",
+      "lastName": "A102",
+      "startingRank": 17,
+      "dwz": null,
+      "elo": null,
+      "club": "Club 49",
+      "federation": null,
+      "birthYear": 2018,
+      "sex": "M",
+      "category": null
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "games": [
+        {
+          "board": 1,
+          "white": "A142",
+          "black": "A150",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A151",
+          "black": "A143",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A144",
+          "black": "A152",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A153",
+          "black": "A145",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A146",
+          "black": "A154",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A155",
+          "black": "A147",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A148",
+          "black": "A156",
+          "result": "DRAW"
+        },
+        {
+          "board": 8,
+          "white": "A157",
+          "black": "A149",
+          "result": "DRAW"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A102",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 2,
+      "games": [
+        {
+          "board": 1,
+          "white": "A147",
+          "black": "A142",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A151",
+          "black": "A144",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A102",
+          "black": "A146",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A149",
+          "black": "A153",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A156",
+          "black": "A157",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A143",
+          "black": "A148",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A145",
+          "black": "A152",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 8,
+          "white": "A150",
+          "black": "A155",
+          "result": "BLACK_WIN"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A154",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 3,
+      "games": [
+        {
+          "board": 1,
+          "white": "A144",
+          "black": "A102",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A153",
+          "black": "A147",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A142",
+          "black": "A156",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A154",
+          "black": "A143",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A155",
+          "black": "A145",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A146",
+          "black": "A151",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A148",
+          "black": "A149",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 8,
+          "white": "A157",
+          "black": "A150",
+          "result": "DRAW"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A152",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 4,
+      "games": [
+        {
+          "board": 1,
+          "white": "A102",
+          "black": "A153",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A145",
+          "black": "A142",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A143",
+          "black": "A146",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A147",
+          "black": "A144",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A149",
+          "black": "A156",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A154",
+          "black": "A151",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A152",
+          "black": "A157",
+          "result": "DRAW"
+        },
+        {
+          "board": 8,
+          "white": "A148",
+          "black": "A155",
+          "result": "DRAW"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A150",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 5,
+      "games": [
+        {
+          "board": 1,
+          "white": "A145",
+          "black": "A102",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A144",
+          "black": "A146",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A156",
+          "black": "A153",
+          "result": "DRAW"
+        },
+        {
+          "board": 4,
+          "white": "A142",
+          "black": "A143",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A151",
+          "black": "A147",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A150",
+          "black": "A149",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A152",
+          "black": "A155",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 8,
+          "white": "A157",
+          "black": "A154",
+          "result": "WHITE_WIN"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A148",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 6,
+      "games": [
+        {
+          "board": 1,
+          "white": "A102",
+          "black": "A142",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A153",
+          "black": "A144",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A146",
+          "black": "A145",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A156",
+          "black": "A151",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A155",
+          "black": "A157",
+          "result": "DRAW"
+        },
+        {
+          "board": 6,
+          "white": "A149",
+          "black": "A143",
+          "result": "DRAW"
+        },
+        {
+          "board": 7,
+          "white": "A150",
+          "black": "A148",
+          "result": "DRAW"
+        },
+        {
+          "board": 8,
+          "white": "A154",
+          "black": "A152",
+          "result": "WHITE_WIN"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A147",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    },
+    {
+      "number": 7,
+      "games": [
+        {
+          "board": 1,
+          "white": "A151",
+          "black": "A102",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 2,
+          "white": "A144",
+          "black": "A149",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 3,
+          "white": "A153",
+          "black": "A146",
+          "result": "BLACK_WIN"
+        },
+        {
+          "board": 4,
+          "white": "A142",
+          "black": "A155",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 5,
+          "white": "A145",
+          "black": "A156",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 6,
+          "white": "A147",
+          "black": "A157",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 7,
+          "white": "A148",
+          "black": "A154",
+          "result": "WHITE_WIN"
+        },
+        {
+          "board": 8,
+          "white": "A152",
+          "black": "A150",
+          "result": "BLACK_WIN"
+        }
+      ],
+      "byes": [
+        {
+          "player": "A143",
+          "result": "BYE"
+        }
+      ],
+      "absent": []
+    }
+  ]
+}

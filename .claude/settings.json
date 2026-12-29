@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Edit(src/generated/**)",
+      "Write(src/generated/**)",
+      "Edit(package-lock.json)",
+      "Edit(public/sw.js)",
+      "Edit(public/sw.js.map)",
+      "Edit(public/swe-worker-*.js)",
+      "Edit(bin/**)",
+      "Edit(admin.yml)",
+      "Bash(rm -rf:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean -f:*)",
+      "Bash(git checkout --:*)",
+      "Bash(git restore .:*)",
+      "Bash(git branch -D:*)",
+      "Bash(npx prisma migrate reset:*)",
+      "Bash(npx prisma db push --force-reset:*)"
+    ]
+  }
+}

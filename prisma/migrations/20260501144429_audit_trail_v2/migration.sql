@@ -1,0 +1,94 @@
+-- CreateEnum
+CREATE TYPE "AuditSeverity" AS ENUM ('INFO', 'NOTICE', 'CRITICAL');
+
+-- CreateEnum
+CREATE TYPE "AuditActorKind" AS ENUM ('USER', 'SYSTEM', 'PORTAL_PLAYER');
+
+-- AlterEnum
+-- This migration adds more than one value to an enum.
+-- With PostgreSQL versions 11 and earlier, this is not possible
+-- in a single migration. This can be worked around by creating
+-- multiple migrations, each migration adding only one value to
+-- the enum.
+
+
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_CREATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_SETTINGS_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_STATUS_CHANGED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_RESET';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_RESTORED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_SPLIT';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_COPIED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TOURNAMENT_DELETED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_ADDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_BULK_ACTIVE_TOGGLED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_WITHDRAWN';
+ALTER TYPE "AuditEventType" ADD VALUE 'PLAYER_REINSTATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'REGISTRATION_CREATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'REGISTRATION_APPROVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'REGISTRATION_REJECTED';
+ALTER TYPE "AuditEventType" ADD VALUE 'REGISTRATION_DELETED';
+ALTER TYPE "AuditEventType" ADD VALUE 'CHECKIN_RECORDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'CHECKIN_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'CHECKIN_MARKED_ABSENT';
+ALTER TYPE "AuditEventType" ADD VALUE 'TEAM_ADDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TEAM_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TEAM_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TEAM_MEMBER_ADDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TEAM_MEMBER_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'ROUND_GENERATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'ROUND_DELETED';
+ALTER TYPE "AuditEventType" ADD VALUE 'ROUND_REGENERATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PAIRING_EDITED_MANUALLY';
+ALTER TYPE "AuditEventType" ADD VALUE 'FORBIDDEN_PAIR_ADDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'FORBIDDEN_PAIR_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'BYE_ASSIGNED';
+ALTER TYPE "AuditEventType" ADD VALUE 'RESULT_ENTERED';
+ALTER TYPE "AuditEventType" ADD VALUE 'RESULT_OVERRIDDEN';
+ALTER TYPE "AuditEventType" ADD VALUE 'RESULT_SUBMISSION_DECIDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'DISPUTE_OPENED';
+ALTER TYPE "AuditEventType" ADD VALUE 'DISPUTE_RESOLVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'TIEBREAK_CONFIG_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'CATEGORY_CONFIG_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'PRIZE_CONFIG_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'REPORT_LAYOUT_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'SCHEDULE_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'DESCRIPTION_UPDATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'COLLABORATOR_ADDED';
+ALTER TYPE "AuditEventType" ADD VALUE 'COLLABORATOR_REMOVED';
+ALTER TYPE "AuditEventType" ADD VALUE 'COLLABORATOR_PERMISSION_CHANGED';
+ALTER TYPE "AuditEventType" ADD VALUE 'BACKUP_CREATED';
+ALTER TYPE "AuditEventType" ADD VALUE 'BACKUP_RESTORED';
+ALTER TYPE "AuditEventType" ADD VALUE 'BACKUP_PURGED';
+ALTER TYPE "AuditEventType" ADD VALUE 'SYSTEM_DWZ_SYNC';
+ALTER TYPE "AuditEventType" ADD VALUE 'SYSTEM_AUTO_BACKUP';
+ALTER TYPE "AuditEventType" ADD VALUE 'SYSTEM_REMINDER_SENT';
+ALTER TYPE "AuditEventType" ADD VALUE 'SYSTEM_MAGIC_LINK_ISSUED';
+
+-- DropForeignKey
+ALTER TABLE "TournamentAuditEvent" DROP CONSTRAINT "TournamentAuditEvent_actorUserId_fkey";
+
+-- DropIndex
+DROP INDEX "RatingListEntry_club_trgm_idx";
+
+-- DropIndex
+DROP INDEX "RatingListEntry_name_trgm_idx";
+
+-- AlterTable
+ALTER TABLE "TournamentAuditEvent" ADD COLUMN     "actorKind" "AuditActorKind" NOT NULL DEFAULT 'USER',
+ADD COLUMN     "actorLabel" TEXT,
+ADD COLUMN     "entityId" TEXT,
+ADD COLUMN     "entityType" TEXT,
+ADD COLUMN     "severity" "AuditSeverity" NOT NULL DEFAULT 'NOTICE',
+ALTER COLUMN "actorUserId" DROP NOT NULL;
+
+-- CreateIndex
+CREATE INDEX "TournamentAuditEvent_tournamentId_severity_createdAt_idx" ON "TournamentAuditEvent"("tournamentId", "severity", "createdAt");
+
+-- CreateIndex
+CREATE INDEX "TournamentAuditEvent_tournamentId_entityType_entityId_idx" ON "TournamentAuditEvent"("tournamentId", "entityType", "entityId");
+
+-- AddForeignKey
+ALTER TABLE "TournamentAuditEvent" ADD CONSTRAINT "TournamentAuditEvent_actorUserId_fkey" FOREIGN KEY ("actorUserId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;

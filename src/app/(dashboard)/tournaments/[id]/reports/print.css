@@ -1,0 +1,87 @@
+@media print {
+  /* Hide dashboard chrome */
+  nav,
+  header,
+  aside,
+  .sidebar,
+  .report-toolbar {
+    display: none !important;
+  }
+
+  /* Make main content full-width */
+  main {
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  /* Remove flex layout from dashboard wrapper */
+  body > div,
+  body > div > div {
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  @page {
+    margin: 12mm 15mm;
+    size: A4;
+  }
+
+  body {
+    font-size: 10pt;
+    color: black !important;
+  }
+
+  table {
+    font-size: 9pt;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th,
+  td {
+    border: 1px solid #999;
+    padding: 2pt 4pt;
+  }
+
+  th {
+    background-color: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .rounded-md {
+    border-radius: 0 !important;
+  }
+
+  .report-header {
+    page-break-after: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    color: black !important;
+    text-decoration: none !important;
+  }
+
+  /* Layout config CSS variables */
+  [style*="--report-font-size"] table {
+    font-size: var(--report-font-size, 9pt);
+  }
+
+  [style*="--report-font-family"] {
+    font-family: var(--report-font-family, sans-serif);
+  }
+
+  /* Lines-per-page: honor page-break-after on table containers */
+  [style*="page-break-after"] {
+    page-break-after: always;
+  }
+}

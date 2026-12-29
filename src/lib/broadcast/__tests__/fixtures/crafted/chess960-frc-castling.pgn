@@ -1,0 +1,11 @@
+[Event "Crafted 960"]
+[Round "1"]
+[Board "1"]
+[White "Eriksen, Lars"]
+[Black "Fischer, Anna"]
+[Variant "Chess960"]
+[FEN "bbqnrknr/pppppppp/8/8/8/8/PPPPPPPP/BBQNRKNR w HEhe - 0 1"]
+[Result "*"]
+
+1. Nh3 {[%clk 0:14:55]} Nh6 {[%clk 0:14:52]} 2. O-O {[%clk 0:14:40]} O-O
+{[%clk 0:14:31]} 3. d4 d5 *

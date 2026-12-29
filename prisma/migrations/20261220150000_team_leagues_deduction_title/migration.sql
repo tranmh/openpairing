@@ -1,0 +1,20 @@
+-- Team leagues, Phase 2b review fixes (docs/plans/team-leagues.md, finding
+-- 10 of the Phase 2b review): whether the border after the first place is a
+-- deciding border of the SVW § 15 (6) board-point deduction when it is no
+-- promotion border ("the title decides").
+--
+-- What survives: every row of every table, every existing column and value.
+-- What changes: additive only.
+--   Tournament: leagueDeductionTitle — NOT NULL DEFAULT false (a constant
+--     default: catalog-only since PostgreSQL 11, no table rewrite). Before,
+--     the first place's border always decided; with false it decides only as
+--     a promotion border. Affects only divisions with leagueForfeitDeduction
+--     on (Phase 2b, branch-only, not deployed): their final table may deduct
+--     less at a first place that is no promotion place.
+-- Locks: ADD COLUMN takes ACCESS EXCLUSIVE on Tournament for a catalog-only
+--   change (milliseconds).
+-- Rollback: ALTER TABLE "Tournament" DROP COLUMN "leagueDeductionTitle";
+--   then `npx prisma migrate resolve --rolled-back 20261220150000_team_leagues_deduction_title`.
+--   Only the setting written since is lost.
+-- AlterTable
+ALTER TABLE "Tournament" ADD COLUMN     "leagueDeductionTitle" BOOLEAN NOT NULL DEFAULT false;

@@ -1,0 +1,61 @@
+{
+  "engine": "javafo",
+  "checker": "javafo",
+  "seedStart": 0,
+  "matrixSize": 4860,
+  "executed": 4860,
+  "startedAt": "2026-07-29T17:54:34.745Z",
+  "finishedAt": "2026-07-29T21:01:43.873Z",
+  "total": {
+    "configs": 4860,
+    "clean": 4860,
+    "diverged": 0,
+    "colorOnly": 0,
+    "errors": 0
+  },
+  "byVariant": {
+    "baseline": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "withdrawals": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "late-entries": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "half-point-byes": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "forfeits": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "baku": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    }
+  },
+  "failures": []
+}

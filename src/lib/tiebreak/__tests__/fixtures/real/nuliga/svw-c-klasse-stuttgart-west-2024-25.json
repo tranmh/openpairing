@@ -1,0 +1,184 @@
+{
+  "producer": "nuliga",
+  "id": "svw-c-klasse-stuttgart-west-2024-25",
+  "title": "C-Klasse Stuttgart-West 2024/25",
+  "fetched": "2026-12-19",
+  "sources": [
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?championship=Stuttgart+24%2F25&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=1&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=2&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=3&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=4&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=5&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=6&group=1228",
+    "https://svw-schach.liga.nu/cgi-bin/WebObjects/nuLigaSCHACHDE.woa/wa/groupPage?displayTyp=vorrunde&displayDetail=round&championship=Stuttgart+24%2F25&round=7&group=1228"
+  ],
+  "boards": 4,
+  "teams": [
+    {"id":"T01","name":"SV Nagold 2"},
+    {"id":"T02","name":"TSV Schönaich 6"},
+    {"id":"T03","name":"TSV Heimsheim 2"},
+    {"id":"T04","name":"SGem Vaihingen/Rohr 5"},
+    {"id":"T05","name":"Schach-Kids Bernhausen 2"},
+    {"id":"T06","name":"SC Leinfelden 3"},
+    {"id":"T07","name":"Spvgg Renningen 3"}
+  ],
+  "rounds": [
+    { "round": 1, "matches": [
+      { "home": "T05", "away": null, "score": null, "boards": [] },
+      { "home": "T07", "away": "T04", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 001","away":"Player 002","result":"0:1"},
+        {"board":2,"home":"Player 003","away":"Player 004","result":"1:0"},
+        {"board":3,"home":"Player 005","away":"Player 006","result":"0:1"},
+        {"board":4,"home":"Player 007","away":"Player 008","result":"1:0"}
+      ] },
+      { "home": "T01", "away": "T03", "score": [4,0], "boards": [
+        {"board":1,"home":"Player 009","away":"Player 010","result":"1:0"},
+        {"board":2,"home":"Player 011","away":"Player 012","result":"1:0"},
+        {"board":3,"home":"Player 013","away":"Player 014","result":"1:0"},
+        {"board":4,"home":"Player 015","away":"Player 016","result":"1:0"}
+      ] },
+      { "home": "T02", "away": "T06", "score": [2.5,1.5], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 018","result":"0:1"},
+        {"board":2,"home":"Player 019","away":"Player 020","result":"1:0"},
+        {"board":3,"home":"Player 021","away":"Player 022","result":"1:0"},
+        {"board":4,"home":"Player 023","away":"Player 024","result":"½:½"}
+      ] }
+    ] },
+    { "round": 2, "matches": [
+      { "home": "T06", "away": null, "score": null, "boards": [] },
+      { "home": "T05", "away": "T01", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 025","away":"Player 009","result":"1:0"},
+        {"board":2,"home":"Player 026","away":"Player 011","result":"0:1"},
+        {"board":3,"home":"Player 027","away":"Player 013","result":"0:1"},
+        {"board":4,"home":"Player 028","away":null,"result":"+:-"}
+      ] },
+      { "home": "T03", "away": "T07", "score": [2.5,1.5], "boards": [
+        {"board":1,"home":"Player 029","away":"Player 001","result":"1:0"},
+        {"board":2,"home":"Player 030","away":"Player 003","result":"1:0"},
+        {"board":3,"home":"Player 031","away":"Player 032","result":"0:1"},
+        {"board":4,"home":"Player 012","away":"Player 033","result":"½:½"}
+      ] },
+      { "home": "T04", "away": "T02", "score": [1,3], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 017","result":"1:0"},
+        {"board":2,"home":"Player 035","away":"Player 019","result":"0:1"},
+        {"board":3,"home":"Player 036","away":"Player 037","result":"0:1"},
+        {"board":4,"home":"Player 038","away":"Player 021","result":"0:1"}
+      ] }
+    ] },
+    { "round": 3, "matches": [
+      { "home": "T01", "away": null, "score": null, "boards": [] },
+      { "home": "T02", "away": "T03", "score": [1.5,2.5], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 029","result":"0:1"},
+        {"board":2,"home":"Player 019","away":"Player 030","result":"½:½"},
+        {"board":3,"home":"Player 021","away":"Player 012","result":"0:1"},
+        {"board":4,"home":"Player 023","away":"Player 016","result":"1:0"}
+      ] },
+      { "home": "T07", "away": "T05", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 001","away":"Player 025","result":"1:0"},
+        {"board":2,"home":"Player 003","away":"Player 026","result":"1:0"},
+        {"board":3,"home":"Player 005","away":"Player 027","result":"0:1"},
+        {"board":4,"home":"Player 033","away":"Player 039","result":"0:1"}
+      ] },
+      { "home": "T06", "away": "T04", "score": [2.5,1.5], "boards": [
+        {"board":1,"home":"Player 040","away":"Player 034","result":"0:1"},
+        {"board":2,"home":"Player 018","away":"Player 041","result":"1:0"},
+        {"board":3,"home":"Player 020","away":"Player 036","result":"½:½"},
+        {"board":4,"home":"Player 042","away":"Player 043","result":"1:0"}
+      ] }
+    ] },
+    { "round": 4, "matches": [
+      { "home": "T04", "away": null, "score": null, "boards": [] },
+      { "home": "T01", "away": "T07", "score": [3.5,0.5], "boards": [
+        {"board":1,"home":"Player 009","away":"Player 001","result":"1:0"},
+        {"board":2,"home":"Player 011","away":"Player 003","result":"1:0"},
+        {"board":3,"home":"Player 013","away":"Player 032","result":"1:0"},
+        {"board":4,"home":"Player 015","away":"Player 033","result":"½:½"}
+      ] },
+      { "home": "T05", "away": "T02", "score": [0.5,3.5], "boards": [
+        {"board":1,"home":"Player 025","away":"Player 017","result":"½:½"},
+        {"board":2,"home":"Player 044","away":"Player 019","result":"0:1"},
+        {"board":3,"home":"Player 027","away":"Player 021","result":"0:1"},
+        {"board":4,"home":"Player 039","away":"Player 023","result":"0:1"}
+      ] },
+      { "home": "T03", "away": "T06", "score": [3,1], "boards": [
+        {"board":1,"home":"Player 045","away":"Player 020","result":"1:0"},
+        {"board":2,"home":"Player 010","away":"Player 046","result":"1:0"},
+        {"board":3,"home":"Player 031","away":"Player 022","result":"-:+"},
+        {"board":4,"home":"Player 012","away":"Player 042","result":"1:0"}
+      ] }
+    ] },
+    { "round": 5, "matches": [
+      { "home": "T07", "away": null, "score": null, "boards": [] },
+      { "home": "T04", "away": "T03", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 029","result":"0:1"},
+        {"board":2,"home":"Player 034","away":"Player 010","result":"1:0"},
+        {"board":3,"home":"Player 035","away":"Player 030","result":"0:1"},
+        {"board":4,"home":"Player 006","away":"Player 031","result":"1:0"}
+      ] },
+      { "home": "T06", "away": "T05", "score": [1,3], "boards": [
+        {"board":1,"home":"Player 018","away":"Player 026","result":"0:1"},
+        {"board":2,"home":"Player 020","away":"Player 044","result":"1:0"},
+        {"board":3,"home":"Player 042","away":"Player 047","result":"0:1"},
+        {"board":4,"home":"Player 048","away":"Player 049","result":"0:1"}
+      ] },
+      { "home": "T02", "away": "T01", "score": [1,3], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 009","result":"0:1"},
+        {"board":2,"home":"Player 019","away":"Player 011","result":"0:1"},
+        {"board":3,"home":"Player 021","away":"Player 013","result":"1:0"},
+        {"board":4,"home":"Player 050","away":"Player 015","result":"0:1"}
+      ] }
+    ] },
+    { "round": 6, "matches": [
+      { "home": "T03", "away": null, "score": null, "boards": [] },
+      { "home": "T07", "away": "T02", "score": [1.5,2.5], "boards": [
+        {"board":1,"home":"Player 001","away":"Player 017","result":"½:½"},
+        {"board":2,"home":"Player 003","away":"Player 019","result":"0:1"},
+        {"board":3,"home":"Player 007","away":"Player 021","result":"0:1"},
+        {"board":4,"home":"Player 033","away":"Player 051","result":"1:0"}
+      ] },
+      { "home": "T01", "away": "T06", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 009","away":"Player 018","result":"0:1"},
+        {"board":2,"home":"Player 011","away":"Player 046","result":"1:0"},
+        {"board":3,"home":"Player 013","away":"Player 022","result":"0:1"},
+        {"board":4,"home":"Player 015","away":"Player 052","result":"1:0"}
+      ] },
+      { "home": "T05", "away": "T04", "score": [1,3], "boards": [
+        {"board":1,"home":"Player 025","away":"Player 034","result":"0:1"},
+        {"board":2,"home":"Player 026","away":"Player 035","result":"0:1"},
+        {"board":3,"home":"Player 027","away":"Player 006","result":"1:0"},
+        {"board":4,"home":"Player 039","away":"Player 038","result":"0:1"}
+      ] }
+    ] },
+    { "round": 7, "matches": [
+      { "home": "T02", "away": null, "score": null, "boards": [] },
+      { "home": "T03", "away": "T05", "score": [0,4], "boards": [
+        {"board":1,"home":"Player 029","away":"Player 026","result":"0:1"},
+        {"board":2,"home":"Player 010","away":"Player 044","result":"0:1"},
+        {"board":3,"home":"Player 012","away":"Player 047","result":"0:1"},
+        {"board":4,"home":"Player 014","away":"Player 027","result":"0:1"}
+      ] },
+      { "home": "T04", "away": "T01", "score": [3,1], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 011","result":"1:0"},
+        {"board":2,"home":"Player 034","away":"Player 015","result":"1:0"},
+        {"board":3,"home":"Player 035","away":"Player 053","result":"0:1"},
+        {"board":4,"home":"Player 004","away":null,"result":"+:-"}
+      ] },
+      { "home": "T06", "away": "T07", "score": [2,2], "boards": [
+        {"board":1,"home":"Player 018","away":"Player 001","result":"+:-"},
+        {"board":2,"home":"Player 022","away":"Player 003","result":"0:1"},
+        {"board":3,"home":"Player 048","away":"Player 005","result":"1:0"},
+        {"board":4,"home":"Player 052","away":"Player 033","result":"0:1"}
+      ] }
+    ] }
+  ],
+  "table": [
+    {"rank":1,"team":"T01","played":6,"mp":8,"bp":15.5},
+    {"rank":2,"team":"T02","played":6,"mp":8,"bp":14},
+    {"rank":3,"team":"T03","played":6,"mp":7,"bp":10},
+    {"rank":4,"team":"T04","played":6,"mp":6,"bp":12.5},
+    {"rank":5,"team":"T05","played":6,"mp":6,"bp":12.5},
+    {"rank":6,"team":"T06","played":6,"mp":4,"bp":10},
+    {"rank":7,"team":"T07","played":6,"mp":3,"bp":9.5}
+  ]
+}

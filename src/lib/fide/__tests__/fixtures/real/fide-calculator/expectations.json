@@ -1,0 +1,82 @@
+{
+  "source": "https://ratings.fide.com/a_calc_rtd.php (AJAX backend of https://ratings.fide.com/calc.phtml?page=change)",
+  "downloadedAt": "2026-07-29",
+  "note": "deltaRaw is the per-game rating change the official calculator prints (K * (W - We), unrounded). conformance='table-drift' marks cases inside the known FIDE_TABLE transcription drift (RISK-016, fide-tables-conformance.test.ts): dp >= 207 rows deviate from official Table 8.1.2, so our computed We differs until the triaged table fix lands. conformance='calculator-lags-regulation' marks cases where the online calculator contradicts the current B.02 text (it still applies the 400-point cap to players rated 2650+, but Art. 8.3.1 effective 1 Oct 2025 exempts them) — there our implementation is right and the calculator is stale, so the fixture pins the calculator output for the record but the test asserts our regulation-conform value instead.",
+  "cases": [
+    {
+      "file": "raw/case1-k10.html",
+      "ro": 2000,
+      "rc": 2084,
+      "w": 1,
+      "k": 10,
+      "deltaRaw": 6.2,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case2-k20.html",
+      "ro": 2000,
+      "rc": 2084,
+      "w": 1,
+      "k": 20,
+      "deltaRaw": 12.4,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case3-k40.html",
+      "ro": 2000,
+      "rc": 2084,
+      "w": 1,
+      "k": 40,
+      "deltaRaw": 24.8,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case4-draw-equal.html",
+      "ro": 2000,
+      "rc": 2000,
+      "w": 0.5,
+      "k": 20,
+      "deltaRaw": 0,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case5-draw-lower.html",
+      "ro": 1985,
+      "rc": 2100,
+      "w": 0.5,
+      "k": 20,
+      "deltaRaw": 3.2,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case6-win-50.html",
+      "ro": 2000,
+      "rc": 2050,
+      "w": 1,
+      "k": 20,
+      "deltaRaw": 11.4,
+      "conformance": "match"
+    },
+    {
+      "file": "raw/case7-400rule.html",
+      "ro": 2300,
+      "rc": 1500,
+      "w": 1,
+      "k": 20,
+      "deltaRaw": 1.6,
+      "conformance": "table-drift",
+      "driftNote": "Capped dp=400 -> official Table 8.1.2 row 392-411 -> We=0.92 -> +1.6. Our FIDE_TABLE returns 0.90 (RISK-016 drift) -> +2.0."
+    },
+    {
+      "file": "raw/case8-2650plus.html",
+      "ro": 2700,
+      "rc": 2000,
+      "w": 1,
+      "k": 10,
+      "deltaRaw": 0.8,
+      "conformance": "calculator-lags-regulation",
+      "regulationDeltaRaw": 0.1,
+      "driftNote": "Calculator still caps dp at 400 for a 2700 (prints the cap banner) -> We=0.92 -> +0.8. B.02 Art. 8.3.1 (effective 1 Oct 2025) exempts players rated 2650+: uncapped dp=700 -> official row 620-735 -> We=0.99 -> +0.1; our table's drifted row gives We=0.98 -> +0.2 (RISK-016)."
+    }
+  ]
+}

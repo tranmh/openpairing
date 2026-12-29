@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 200 200">
+    <title>OpenPairing Icon</title>
+
+    <circle cx="55" cy="39" r="24" fill="#2E5E3A"/>
+    <circle cx="145" cy="39" r="24" fill="#1A1A1A"/>
+
+    <!-- Two opposing pawn silhouettes -->
+    <path d="M37 62 C25 79 15 105 13 139
+          Q12 149 22 149 H178
+          Q188 149 187 139
+          C185 105 175 79 163 62
+          L145 77 L127 62 H73 L55 77 Z"
+          fill="#1A1A1A"/>
+
+    <path d="M37 62 C25 79 15 105 13 139
+          Q12 149 22 149 H100
+          V119 H91 V100 H73 L55 77 Z"
+          fill="#2E5E3A"/>
+
+    <!-- Shared pairing link -->
+    <rect x="53" y="91" width="94" height="38"
+          rx="19" fill="#E9E3D6"/>
+    <rect x="61" y="99" width="78" height="22"
+          rx="11" fill="#2E5E3A"/>
+</svg>

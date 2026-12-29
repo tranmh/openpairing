@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournament name="Broken Tournament" date="2024-02-01" location="Nowhere">
+	<player id="1" name="Broken Player" rating="1500" country="USA"/>
+	<pairing round="1" white="1" black="2" result="1-0"/>
+</Tournament>

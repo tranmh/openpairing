@@ -1,0 +1,9 @@
+{
+  "$comment": [
+    "The round-creating transaction guard (eslint.config.mjs, docs/plans/entropy-refactoring-round-2.md Issue 2): any `$transaction` member access in src/lib/pairing/round-generation/*.ts (a call, `.bind`, an alias) is an error outside persist-round.ts (persistGeneratedRound). Every generator persists through it; there is no pending list any more (the guard test refuses one).",
+    "`exempt`: files that keep a transaction of their own for another purpose, with why. src/lib/pairing/round-generation/__tests__/transaction-guard.test.ts checks the list against the lint rule."
+  ],
+  "exempt": {
+    "src/lib/pairing/round-generation/unrated-lottery.ts": "the unrated lottery's own transactions (team / player starting ranks under lockTournamentTeams / lockTournamentPlayers) before the engine runs; they create no round"
+  }
+}

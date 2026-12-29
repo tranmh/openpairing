@@ -1,0 +1,231 @@
+# ──────────────────────────────────────────────────────────
+# CI — every QA gate from scripts/deploy.sh, minus the deploy itself.
+#
+# Mirrors deploy.sh steps 0 / 0a / 0b (preflight, image build, runtime
+# smoke). Deploy-only steps are deliberately absent: push, prod state
+# capture, resource check, DB backup, code/image transfer, roll, health,
+# cleanup, and the local-only guards (canonical checkout, master branch,
+# clean tree, ssh reachability).
+#
+# Unlike deploy.sh, lint and test failures are NOT overridable here.
+# ──────────────────────────────────────────────────────────
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: "22" # matches Dockerfile base (node:22-trixie-slim)
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  # deploy.sh step 0 / 3a. Hard gate: no high/critical advisories. The
+  # deploy.sh-style `npm audit fix` diff is only a warning — audit fix also
+  # re-resolves unrelated transitive deps against today's registry, so a
+  # "must produce no diff" gate would flip red without any commit changing.
+  audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: npm audit (fail on high/critical)
+        run: npm audit --audit-level=high
+      - name: npm audit fix --package-lock-only (warn on changes)
+        if: always()
+        run: |
+          npm audit fix --package-lock-only || true
+          if ! git diff --quiet -- package.json package-lock.json; then
+            git diff --stat -- package.json package-lock.json
+            echo "::warning::npm audit fix would change package.json/package-lock.json — run it locally and commit the result as its own commit"
+          fi
+
+  # deploy.sh step 0 / 5a–5c: prisma generate → next typegen → tsc --noEmit.
+  # `next build` no longer type-checks (typescript.ignoreBuildErrors), so this
+  # is the only type gate.
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npx next typegen
+      - run: npm run typecheck
+
+  # deploy.sh step 0 / 6.
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npx next typegen
+      - run: npm run lint
+
+  # deploy.sh step 0 / 7. Default suite only — *.integration.test.ts stays
+  # excluded, same as the deploy preflight.
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm test
+
+  # Not a deploy.sh step: the *.integration.test.ts suite against a real,
+  # throwaway Postgres (the round-lock proof result-entry-race and the other
+  # real-DB tests; src/app/api/CLAUDE.md, "Integration tests"). Migrations are
+  # applied with `migrate deploy` exactly like production. Files run one after
+  # another: they share one database, and parallel files deadlock on the
+  # rankings tables. Suites that need the pairing-engine binaries skip
+  # themselves (bin/ is not populated here).
+  integration:
+    name: Integration tests (Postgres)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: integration
+          POSTGRES_PASSWORD: integration
+          POSTGRES_DB: integration
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U integration -d integration"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://integration:integration@localhost:5432/integration
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npx prisma migrate deploy
+      # The generation characterization and the pairing preview run the real
+      # bbpPairings binary (their Swiss scenarios are skipped without it).
+      - run: npm run install-bbp
+      - run: npm run test:integration -- --no-file-parallelism
+
+  # deploy.sh step 0 / 8: production `next build` on the host toolchain.
+  build:
+    name: Next build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run build
+
+  # deploy.sh steps 0a + 0b: build the prod image from the Dockerfile, then
+  # boot it against an ephemeral postgres — `prisma migrate deploy` on a fresh
+  # DB, then poll /api/health. Catches failing migrations, schema/migration
+  # drift, missing env, and startup crashes that `docker build` cannot see.
+  docker-smoke:
+    name: Docker image + runtime smoke
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: swiss-manager-app:ci
+      SMOKE_NET: smoke-net
+      SMOKE_DB: smoke-db
+      SMOKE_APP: smoke-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image (step 0a)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start ephemeral postgres
+        run: |
+          docker network create "$SMOKE_NET"
+          docker run -d --name "$SMOKE_DB" --network "$SMOKE_NET" \
+            -e POSTGRES_USER=preflight \
+            -e POSTGRES_PASSWORD=preflight \
+            -e POSTGRES_DB=preflight \
+            postgres:16-alpine
+          # pg_isready flips to 0 transiently during initdb before the named
+          # DB exists — a real SELECT against it only succeeds once the
+          # entrypoint has finished.
+          deadline=$(( $(date +%s) + 60 ))
+          until docker exec "$SMOKE_DB" psql -U preflight -d preflight -c 'SELECT 1' >/dev/null 2>&1; do
+            if [[ $(date +%s) -ge $deadline ]]; then
+              docker logs --tail 80 "$SMOKE_DB"
+              echo "::error::Postgres did not become ready within 60s"
+              exit 1
+            fi
+            sleep 2
+          done
+
+      - name: Boot app, migrate, poll /api/health (step 0b)
+        run: |
+          docker run -d --name "$SMOKE_APP" --network "$SMOKE_NET" \
+            -e DATABASE_URL="postgresql://preflight:preflight@${SMOKE_DB}:5432/preflight" \
+            -e AUTH_SECRET="preflight-smoke-secret-not-real-32chars" \
+            -e NEXTAUTH_URL="http://localhost:3000" \
+            -e NODE_ENV=production \
+            "$IMAGE"
+          deadline=$(( $(date +%s) + 90 ))
+          while [[ $(date +%s) -lt $deadline ]]; do
+            if [[ "$(docker inspect -f '{{.State.Status}}' "$SMOKE_APP")" != "running" ]]; then
+              docker logs --tail 120 "$SMOKE_APP"
+              echo "::error::App container exited during smoke — common cause: failing migration or missing env"
+              exit 1
+            fi
+            if docker exec "$SMOKE_APP" node -e "fetch('http://localhost:3000/api/health').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
+              echo "Runtime smoke OK — container boots, migrations apply, /api/health responds."
+              exit 0
+            fi
+            sleep 3
+          done
+          docker logs --tail 120 "$SMOKE_APP"
+          echo "::error::/api/health never responded ok within 90s"
+          exit 1
+
+      - name: Teardown
+        if: always()
+        run: |
+          docker rm -f "$SMOKE_APP" "$SMOKE_DB" >/dev/null 2>&1 || true
+          docker network rm "$SMOKE_NET" >/dev/null 2>&1 || true

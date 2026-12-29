@@ -1,0 +1,36 @@
+node_modules
+.next
+# every other build directory: the e2e runner's production builds (any
+# NEXT_DIST_DIR) and the offline build's .next-offline (≈ 1 GB each)
+.next-*
+.git
+.env*
+coverage
+playwright-report
+test-results
+e2e
+bin/bbpPairings
+bin/bbpPairings.exe
+*.tsbuildinfo
+.DS_Store
+
+# built offline binaries (docs/plans/offline-single-binary.md)
+dist-offline
+# their releases on the server (deploy.sh step 7a)
+downloads
+
+# Local secrets and local data — gitignored, and never part of the image.
+# scripts/deploy.sh builds the shipped image from the developer's checkout,
+# and Next's standalone trace copies ./admin.yml into .next/standalone (the
+# runner's /app, the server's cwd): src/lib/bootstrap-admin.ts would then
+# re-sync the production admin's password to the developer's local one at
+# every start.
+admin.yml
+*.pem
+backups
+storage
+screenshots
+# Other worktrees (each with its own admin.yml / .env / node_modules) and
+# Claude Code state; nothing in the build reads them.
+.claude
+.superpowers

@@ -1,0 +1,5 @@
+{
+  "dutch_2025_C5.input": { "players": 6,  "rounds": 3,  "roundsWithData": 3,  "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 50 },
+  "dutch_2025_C9.input": { "players": 5,  "rounds": 3,  "roundsWithData": 1,  "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 50 },
+  "issue_7.input":       { "players": 60, "rounds": 15, "roundsWithData": 14, "version": "TRF16", "type": "SWISS", "shouldImport": true, "maxWarnings": 50 }
+}

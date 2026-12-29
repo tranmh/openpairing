@@ -1,0 +1,299 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: openpairing2_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openpairing2}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openpairing2_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-openpairing2}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          # 2G suits the small prod VPS. A full-scale dev DB (~1.4M
+          # RatingListEntry rows) OOM-kills backends during the global
+          # rankings/clubs refreshes at 2G — set DB_MEM_LIMIT=6G in local
+          # .env (prod .env leaves it unset and keeps the default).
+          memory: ${DB_MEM_LIMIT:-2G}
+        reservations:
+          memory: 512M
+
+  # S3-compatible object storage for tournament images (banner + gallery).
+  # Runs in the default profile so `docker compose up -d` brings it up for
+  # local dev. The app's S3 storage provider auto-creates the bucket on first
+  # use, so no manual `mc` bootstrap step is needed. Console UI on :9001.
+  #
+  # Image: MinIO stopped publishing container images (minio/minio is gone from
+  # Docker Hub, quay.io is private). pgsty/minio is the community fork with the
+  # same server, `mc`, console, env vars and data format, so an existing
+  # minio_data volume is used as is. Pinned: bump the release tag deliberately.
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: openpairing2_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+        reservations:
+          memory: 256M
+
+  db-backup:
+    profiles: [prod]
+    image: postgres:16-alpine
+    container_name: openpairing2_db_backup
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-openpairing2}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-openpairing2_dev}
+      PGDATABASE: ${POSTGRES_DB:-openpairing2}
+      BACKUP_DIR: /backups
+      # 10 days (was 30): dumps grew to ~763 MB/day after the 2026-08 FIDE
+      # import — 30 days (~23 GB) overflowed the 38 GB disk and took the site
+      # down on 2026-08-15. 10 × ~250 MB (with the exclusions below) fits.
+      BACKUP_RETENTION_DAYS: "10"
+      # Bulk tables whose rows are skipped in the daily dump (schema is kept).
+      # All are re-importable (FIDE/DSB rating lists, portal64/mvdsb legacy
+      # ETL) or re-derived at import time (snapshots/crossings/rankings) —
+      # together ~8 GB of the 8.8 GB database. Case-sensitive Prisma names.
+      BACKUP_EXCLUDE_TABLE_DATA: >-
+        RatingListEntry,RankingEntry,RatingHistorySnapshot,PercentileSnapshot,
+        MilestoneCrossing,LegacyPerson,LegacyDwzTournament,LegacyDwzEvaluation,
+        LegacyDwzGame,LegacyMembership
+      APP_URL: ${APP_URL:-http://app:3000}
+      BACKUP_STATUS_SECRET: ${BACKUP_STATUS_SECRET:-}
+      # Public URL the hourly site heartbeat checks (goes out through the
+      # host and back in via Caddy, so it covers DNS/TLS/proxy, not just
+      # the app container).
+      HEARTBEAT_URL: ${HEARTBEAT_URL:-https://openpairing.org/}
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@openpairing2.local}
+    volumes:
+      - ./scripts/db-backup.sh:/usr/local/bin/db-backup.sh:ro
+      # Site heartbeat lives in this container too: it just needs crond,
+      # curl and msmtp, which are already installed here — a dedicated
+      # sidecar would cost another ~256 MB slice of the 4 GB box.
+      - ./scripts/site-heartbeat.sh:/usr/local/bin/site-heartbeat.sh:ro
+      - db_backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache curl msmtp ca-certificates python3 >/dev/null 2>&1 || true
+        {
+          echo "0 3 * * * /usr/local/bin/db-backup.sh >> /var/log/db-backup.log 2>&1"
+          echo "7 * * * * /usr/local/bin/site-heartbeat.sh >> /var/log/site-heartbeat.log 2>&1"
+        } | crontab -
+        echo "[DB Backup] Cron scheduled: daily 03:00 UTC backup, hourly site heartbeat at :07"
+        crond -f -l 2
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  caddy:
+    profiles: [prod]
+    image: caddy:2-alpine
+    container_name: openpairing2_caddy
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      # JSON access logs (rotated by Caddy — size/age caps in the Caddyfile).
+      # Read by scripts/traffic-report.sh (GoAccess).
+      - caddy_logs:/var/log/caddy
+      # Offline binaries, served under /downloads/* (Caddyfile). Written by
+      # scripts/deploy.sh step 7a; read-only here.
+      - ./downloads:/srv/downloads:ro
+    networks:
+      # 'default' keeps reaching the swiss-manager app; 'edge' is the shared
+      # external network the pgnize stack also joins, so this edge Caddy can
+      # reverse-proxy pgnize.openpairing.org -> pgnize-edge:80 (see Caddyfile).
+      - default
+      - edge
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  # Self-hosted Umami analytics (cookie-less, GDPR-friendly — data stays on
+  # this box). Served via Caddy at analytics.openpairing.org; the tracking
+  # script is injected by src/app/layout.tsx when UMAMI_SCRIPT_URL +
+  # UMAMI_WEBSITE_ID are set in .env. Uses a separate 'umami' database in the
+  # existing Postgres container (created once by hand — see
+  # docs/plans/traffic-analytics.md; Umami migrates its own schema on boot).
+  umami:
+    profiles: [prod]
+    image: ghcr.io/umami-software/umami:3.3.1
+    container_name: openpairing2_umami
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-openpairing2}:${POSTGRES_PASSWORD:-openpairing2_dev}@db:5432/umami
+      # Random string used to hash session tokens — set in prod .env.
+      APP_SECRET: ${UMAMI_APP_SECRET:-umami_dev_secret_not_for_prod}
+      # 64-char hex, only exercised if a dashboard user enables 2FA
+      # (openssl rand -hex 32) — set in prod .env.
+      TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_TWO_FACTOR_ENCRYPTION_KEY:-0000000000000000000000000000000000000000000000000000000000000000}
+      DISABLE_TELEMETRY: "1"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:3000/api/heartbeat"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          memory: 128M
+
+  app:
+    profiles: [prod]
+    build: .
+    # Explicit name — deploy.sh ships this image via `docker save | scp |
+    # docker load`, so both machines must agree on the tag instead of relying
+    # on the compose project (directory) name to derive it.
+    image: swiss-manager-app:latest
+    container_name: openpairing2_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_started
+      minio:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-openpairing2}:${POSTGRES_PASSWORD:-openpairing2_dev}@db:5432/${POSTGRES_DB:-openpairing2}
+      BACKUP_DIR: /backups
+      # Tournament image storage → MinIO (S3-compatible). Unset these to fall
+      # back to filesystem storage under STORAGE_DIR.
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-s3}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      S3_BUCKET: ${S3_BUCKET:-tournament-images}
+      # Cap V8 heap below the cgroup limit so OOM surfaces as a clean Node
+      # error instead of the kernel killing the process. Leaves ~512 MB for
+      # native (Prisma engine, JaVaFo JVM, libuv) on a 2 GB ceiling.
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      # The /download page reads the current release's manifest.json here
+      # (src/lib/offline/downloads/read.ts); the binaries go through Caddy.
+      OFFLINE_DOWNLOADS_DIR: /srv/downloads/current
+    volumes:
+      # Shared with the db-backup service so the manual /admin DB-backup
+      # button writes to the same volume the nightly cron uses.
+      - db_backups:/backups
+      # Offline binaries' release directory (read-only; deploy.sh step 7a).
+      - ./downloads:/srv/downloads:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  # External watcher that catches V8 OOM aborts in the app container.
+  # In-process notifyAdmin can't survive a heap-limit abort (V8 calls
+  # abort() before any JS handler runs), so we tail the app's stdout from
+  # outside and email via the same msmtp config db-backup.sh uses.
+  oom-watcher:
+    profiles: [prod]
+    image: docker:25-cli
+    container_name: openpairing2_oom_watcher
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      APP_CONTAINER: openpairing2_app
+      ADMIN_NOTIFICATION_EMAIL: ${ADMIN_NOTIFICATION_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@openpairing2.local}
+      OOM_DEDUP_WINDOW_MINUTES: ${OOM_DEDUP_WINDOW_MINUTES:-60}
+    volumes:
+      # Docker socket. :ro is mostly cosmetic — it restricts file ops on
+      # the inode but a process inside this container could still issue
+      # any docker command. Acceptable for single-host dev/prod compose;
+      # if this ever grows multi-tenant, front it with a socket proxy.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./scripts/oom-watcher.sh:/usr/local/bin/oom-watcher.sh:ro
+      - oom_watcher_state:/var/lib/oom-watcher
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        apk add --no-cache msmtp ca-certificates >/dev/null 2>&1 || true
+        exec /usr/local/bin/oom-watcher.sh
+    deploy:
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: 64M
+
+volumes:
+  postgres_data:
+  minio_data:
+  db_backups:
+  caddy_data:
+  caddy_config:
+  caddy_logs:
+  oom_watcher_state:
+
+networks:
+  # Shared with the pgnize stack so this edge Caddy can reverse-proxy the
+  # pgnize.openpairing.org subdomain into it. Create once on the host:
+  #   docker network create edge
+  edge:
+    external: true

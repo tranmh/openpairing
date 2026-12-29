@@ -1,0 +1,26 @@
+{
+  "tournament.swi": {
+    "format": "swi",
+    "tournamentName": "Test Tournament",
+    "location": "Test City",
+    "date": "2024-01-15",
+    "players": 2,
+    "pairings": 1,
+    "previewTotalRecords": 4,
+    "firstResult": "1-0",
+    "errors": 0,
+    "warnings": 0
+  },
+  "players.bsb": {
+    "format": "bsb281",
+    "entries": 3,
+    "recordsSkipped": 0,
+    "previewTotalRecords": 3,
+    "first": {
+      "nationalId": "12345678",
+      "name": "Player One",
+      "rating": 1500,
+      "federation": "GER"
+    }
+  }
+}

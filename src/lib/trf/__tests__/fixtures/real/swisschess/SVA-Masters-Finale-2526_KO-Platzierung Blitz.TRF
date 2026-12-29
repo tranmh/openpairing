@@ -1,0 +1,61 @@
+005 SWISS-CHESS  Software for tournament organisation (9.64) / FIDE-Mode: NO
+005 Organiser A
+005 0000000000
+005 
+005 
+005 + 2 Sekunden pro Zug
+005 Individual: Knockout with Swiss-System
+005 FIDE-Event-Code: 000003
+
+012 Youth tournament 04
+022 Town A
+032 GER
+042 18.04.2026
+052 18.04.2026
+062 7
+072 7
+082 
+092 FIDE_DUTCH
+102 Arbiter C, ID: 99009003
+112 
+112 
+112 
+112 
+
+122 all/3Min.
+
+142 6
+152 B
+162  W 1.0    D 0.5    L 0.0    A 0.0    P 1.0    X 0.5
+172 GER OTHER
+182 Swiss-Chess (WinSwiss.Exe) / Version: (9.64) / FIDE-Mode: NO
+192 FIDE_DUTCH
+202 PTS,BH,SB,
+212 
+222 all/3Min.::
+
+
+132                                                                                        26/04/18  26/04/18  26/04/18  26/04/18  26/04/18  26/04/18  
+### Player Section
+### SSSS ATTT NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN RRRR FFF IIIIIIIIIII BBBB/BB/BB PPPP RRRR  1111 1 1  2222 2 2  3333 3 3  4444 4 4  5555 5 5  6666 6 6
+001    1 M    Player 0023,Test                  2102 GER    99000023 1983/  /    2.5    6     5 b 0     5 w =     3 w 0     3 b 0     4 w 1     4 b 1
+001    2 M    Player 0035,Test                  2030 GER    99000035 1993/  /    5.0    1     6 w 1     6 b 1     4 b 1     4 w 1     3 b 0     3 w 1
+001    3 M    Player 0039,Test                  1897 GER    99000039 1993/  /    5.0    2     7 b 1     7 w 1     1 b 1     1 w 1     2 w 1     2 b 0
+001    4 M    Player 0082,Test                  1959 GER    99000082 2013/  /    2.0    7  0000 - U  0000 - U     2 w 0     2 b 0     1 b 0     1 w 0
+001    5 M    Player 0045,Test                  1921 GER    99000045 2006/  /    4.0    3     1 w 1     1 b =     6 b =     6 w 1     7 w 1     7 b 0
+001    6 M    Player 0083,Test                  1880 GER    99000083 2004/  /    2.5    5     2 b 0     2 w 0     5 w =     5 b 0  0000 - U  0000 - U
+001    7 M    Player 0068,Test                  1881 GER    99000068 2012/  /    3.0    4     3 w 0     3 b 0  0000 - U  0000 - U     5 b 0     5 w 1
+
+### National Rating Support
+### SSSS ATTT NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN RRRR FFF IIIIIIIIIII BBBB/BB/BB
+GER    1 M    Player 0023,Test                  2156 GER    99000023 1983/  /   
+GER    2 M    Player 0035,Test                  1990 GER    99000035 1993/  /   
+GER    3 M    Player 0039,Test                  2077 GER    99000039 1993/  /   
+GER    4 M    Player 0082,Test                  1904 GER    99000082 2013/  /   
+GER    5 M    Player 0045,Test                  1902 GER    99000045 2006/  /   
+GER    6 M    Player 0083,Test                  1611 GER    99000083 2004/  /   
+GER    7 M    Player 0068,Test                  1687 GER    99000068 2012/  /   
+
+
+
+

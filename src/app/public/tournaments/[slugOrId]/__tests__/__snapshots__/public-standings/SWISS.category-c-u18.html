@@ -1,0 +1,130 @@
+<div data-stub="public-chrome">{&quot;activeTab&quot;:&quot;standings&quot;,&quot;basePath&quot;:&quot;/public/tournaments/char-open&quot;,&quot;currentRound&quot;:3,&quot;event&quot;:null,&quot;hasBroadcastGames&quot;:false,&quot;playerCount&quot;:5,&quot;roundsPlayed&quot;:2,&quot;tournament&quot;:&quot;t1&quot;}</div>
+<div class="mx-auto max-w-6xl" style="padding:24px 32px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+<h2 class="bg-h2">standings.standings<!-- --> <span class="count">standings.standingsFooter{&quot;completed&quot;:2,&quot;round&quot;:2,&quot;total&quot;:5}</span>
+</h2>
+</div>
+<div class="print:hidden" data-testid="round-selector" style="margin-bottom:16px">
+<div class="bg-rounds">
+<a href="/public/tournaments/char-open?round=1&amp;category=c-u18" class="r done">1</a>
+<a href="/public/tournaments/char-open?round=2&amp;category=c-u18" class="r done">2</a>
+<a href="/public/tournaments/char-open?round=3&amp;category=c-u18" class="r">3</a>
+<a href="/public/tournaments/char-open?round=4&amp;category=c-u18" class="r">4</a>
+<a href="/public/tournaments/char-open?round=5&amp;category=c-u18" class="r">5</a>
+</div>
+</div>
+<nav aria-label="standings.standings" class="print:hidden" data-testid="category-selector" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
+<a href="/public/tournaments/char-open?round=2" class="bg-chip ">standings.overall</a>
+<a href="/public/tournaments/char-open?round=2&amp;category=c-w2000" class="bg-chip ">Damen U2000</a>
+<a href="/public/tournaments/char-open?round=2&amp;category=c-u18" aria-current="page" class="bg-chip on">U18</a>
+</nav>
+<div style="border:1px solid var(--bg-rule);overflow:auto" data-testid="standings-table">
+<table class="bg-table">
+<thead>
+<tr>
+<th class="rank">standings.rank</th>
+<th>common.name</th>
+<th class="right">tournament.ratingHeaderFide{&quot;fideType&quot;:&quot;FIDE_STANDARD&quot;}</th>
+<th class="right">common.score</th>
+<th class="right" title="BUCHHOLZ">BH</th>
+<th class="right" title="SONNEBORN_BERGER">SB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="lead">
+<td class="num">
+<span class="rank">1</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p1" style="color:inherit">Alpha, Anna</a>
+</td>
+<td class="num right" style="color:var(--bg-muted)">2105</td>
+<td class="num right" style="font-weight:700">1.5</td>
+<td class="num right">3.50</td>
+<td class="num right">1.88</td>
+</tr>
+<tr class="lead">
+<td class="num">
+<span class="rank">2</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p3" style="color:inherit">Gamma, Gerd</a>
+</td>
+<td class="num right" style="color:var(--bg-muted)">1950</td>
+<td class="num right" style="font-weight:700">1.5</td>
+<td class="num right">3.50</td>
+<td class="num right">1.88</td>
+</tr>
+<tr class="lead">
+<td class="num">
+<span class="rank">3</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p4" style="color:inherit">Delta, Dora</a>
+</td>
+<td class="num right" style="color:var(--bg-muted)">1800</td>
+<td class="num right" style="font-weight:700">1</td>
+<td class="num right">2.50</td>
+<td class="num right">1.25</td>
+</tr>
+<tr class="">
+<td class="num">
+<span class="rank">4</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p5" style="color:inherit">Epsilon, Emil</a>
+</td>
+<td class="num right" style="color:var(--bg-muted)">1700</td>
+<td class="num right" style="font-weight:700">1</td>
+<td class="num right">2.50</td>
+<td class="num right">1.25</td>
+</tr>
+<tr class="row-withdrawn">
+<td class="num">
+<span class="rank">5</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p6" style="color:inherit">Zeta, Zoe</a>
+<span style="margin-left:8px;font-size:11px;color:var(--bg-muted)">(<!-- -->standings.withdrawn<!-- -->)</span>
+</td>
+<td class="num right" style="color:var(--bg-muted)">1600</td>
+<td class="num right" style="font-weight:700">1</td>
+<td class="num right">2.50</td>
+<td class="num right">1.25</td>
+</tr>
+<tr class="">
+<td class="num">
+<span class="rank">6</span>
+</td>
+<td style="font-weight:500;white-space:nowrap">
+<a href="/public/tournaments/char-open/players/p2" style="color:inherit">Beta, Bernd</a>
+</td>
+<td class="num right" style="color:var(--bg-muted)">2010</td>
+<td class="num right" style="font-weight:700">0</td>
+<td class="num right">0.50</td>
+<td class="num right">0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:24px">
+<div style="background:var(--bg-surface);border:1px solid var(--bg-rule);padding:14px 18px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:6px 24px;font-family:var(--bg-mono);font-size:12px">
+<div>
+<span style="color:var(--bg-muted)">tournament.organizer<!-- -->:</span> <!-- -->Characterization Club</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.chiefArbiterLabel<!-- -->:</span> <!-- -->IA Chief Arbiter</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.federationLabel<!-- -->:</span> <!-- -->GER</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.locationLabel<!-- -->:</span> <!-- -->Stuttgart</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.timeControlLabel<!-- -->:</span> <!-- -->90/40+30<!-- --> (<!-- -->CLASSICAL<!-- -->)</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.roundsInfoLabel<!-- -->:</span> <!-- -->5</div>
+<div>
+<span style="color:var(--bg-muted)">tournament.ratedFideLabel<!-- -->:</span> <!-- -->common.yes</div>
+</div>
+</div>
+</div>
+</div>

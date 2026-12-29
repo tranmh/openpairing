@@ -1,0 +1,37 @@
+-- Multi-stage tournament pipeline — Phase 4 (docs/plans/multi-stage-pipeline.md
+-- §Transition, §API surface). Adds the two audit event types the stage
+-- transition endpoints write.
+--
+-- Migration impact:
+--   Survives: every existing row of every table, byte-for-byte. Adding a value
+--             to an enum type does not touch stored data; existing
+--             "TournamentAuditEvent"."type" values keep their identity and
+--             ordinal.
+--   Changes:  two new values on the "AuditEventType" enum:
+--             STAGE_CLOSED   — an arbiter closed a stage and materialized the
+--                              next stage's qualifier roster (payload carries
+--                              the qualifier ids, the previewHash, and whether
+--                              manual overrides were used).
+--             STAGE_REOPENED — an arbiter undid a close while the next stage
+--                              had no rounds yet.
+--   Lock:     ACCESS EXCLUSIVE on the enum type only, for the duration of the
+--             catalog write (sub-millisecond). ALTER TYPE ... ADD VALUE is
+--             non-rewriting: no table scan, no row locks, no index rebuild, so
+--             it is safe on the production audit table at any size.
+--   Rollback: PostgreSQL cannot drop a single enum value. Rolling back means
+--             leaving the two unused values in place (harmless — nothing reads
+--             an enum value that no row carries) after
+--             `npx prisma migrate resolve --rolled-back
+--              20260726090000_add_stage_transition_audit_events`. Only if the
+--             values must truly disappear: recreate the type
+--             (CREATE TYPE ... ; ALTER TABLE ... ALTER COLUMN TYPE ... USING
+--             ...::text::"AuditEventType_new"; DROP TYPE), which DOES rewrite
+--             the audit table and is not warranted for two unused labels.
+--
+-- Postgres-safe form: each ADD VALUE is its own standalone statement (they
+-- cannot share a transaction on older Postgres, and Prisma's executor
+-- auto-commits statement by statement). We deliberately do NOT BEGIN/COMMIT,
+-- exactly like prisma/migrations/20260621000000_add_player_moved_audit.
+ALTER TYPE "AuditEventType" ADD VALUE IF NOT EXISTS 'STAGE_CLOSED';
+
+ALTER TYPE "AuditEventType" ADD VALUE IF NOT EXISTS 'STAGE_REOPENED';

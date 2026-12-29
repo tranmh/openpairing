@@ -1,0 +1,7 @@
+{
+  "$comment": [
+    "The API route size guard (eslint.config.mjs, docs/plans/entropy-refactoring-round-2.md Issue 3): src/app/api/**/route.ts and src/app/api/**/_actions/**/*.ts stay below 350 code lines (ESLint max-lines, blank lines and comments skipped). Split a route that grows past it (src/app/api/CLAUDE.md, \"Route size\").",
+    "`exempt`: entries { \"file\": <repo-relative path>, \"reason\": <why it cannot be split> }. src/app/api/__tests__/route-size-guard.test.ts refuses an entry whose file is gone, has no reason or is no longer over the limit."
+  ],
+  "exempt": []
+}

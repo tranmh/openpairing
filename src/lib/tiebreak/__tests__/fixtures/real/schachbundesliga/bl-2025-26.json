@@ -1,0 +1,1294 @@
+{
+  "producer": "schachbundesliga",
+  "id": "bl-2025-26",
+  "title": "Schachbundesliga 2025/26",
+  "fetched": "2026-12-19",
+  "sources": [
+    "https://schachbundesliga.de/ansetzungen/2025/BL",
+    "https://schachbundesliga.de/node/780 (views tabelle_json, args 2025/BL)",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/1/1",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/2/3",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/3/17",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/4/19",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/5/33",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/6/35",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/7/49",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/8/51",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/9/65",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/10/67",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/11/81",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/12/83",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/13/97",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/14/105",
+    "https://schachbundesliga.de/ergebnisse/2025/BL/15/107"
+  ],
+  "boards": 8,
+  "teams": [
+    {"id":"T01","name":"SC Viernheim"},
+    {"id":"T02","name":"OSG Baden-Baden"},
+    {"id":"T03","name":"Sfr. Wolfhagen"},
+    {"id":"T04","name":"FC Bayern München"},
+    {"id":"T05","name":"Schachfreunde Deizisau"},
+    {"id":"T06","name":"Hamburger SK"},
+    {"id":"T07","name":"SG Solingen"},
+    {"id":"T08","name":"SV Werder Bremen"},
+    {"id":"T09","name":"SK Kirchweyhe"},
+    {"id":"T10","name":"Düsseldorfer SK"},
+    {"id":"T11","name":"SV Deggendorf"},
+    {"id":"T12","name":"FC St. Pauli"},
+    {"id":"T13","name":"SC Heimbach-Weis-Neuwied"},
+    {"id":"T14","name":"SF Berlin"},
+    {"id":"T15","name":"MSA Zugzwang"},
+    {"id":"T16","name":"USV TU Dresden"}
+  ],
+  "rounds": [
+    { "round": 1, "matches": [
+      { "home": "T11", "away": "T10", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 001","away":"Player 002","result":"0:1"},
+        {"board":2,"home":"Player 003","away":"Player 004","result":"½:½"},
+        {"board":3,"home":"Player 005","away":"Player 006","result":"0:1"},
+        {"board":4,"home":"Player 007","away":"Player 008","result":"1:0"},
+        {"board":5,"home":"Player 009","away":"Player 010","result":"½:½"},
+        {"board":6,"home":"Player 011","away":"Player 012","result":"½:½"},
+        {"board":7,"home":"Player 013","away":"Player 014","result":"1:0"},
+        {"board":8,"home":"Player 015","away":"Player 016","result":"0:1"}
+      ] },
+      { "home": "T04", "away": "T07", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 018","result":"½:½"},
+        {"board":2,"home":"Player 019","away":"Player 020","result":"½:½"},
+        {"board":3,"home":"Player 021","away":"Player 022","result":"½:½"},
+        {"board":4,"home":"Player 023","away":"Player 024","result":"½:½"},
+        {"board":5,"home":"Player 025","away":"Player 026","result":"½:½"},
+        {"board":6,"home":"Player 027","away":"Player 028","result":"½:½"},
+        {"board":7,"home":"Player 029","away":"Player 030","result":"0:1"},
+        {"board":8,"home":"Player 031","away":"Player 032","result":"1:0"}
+      ] },
+      { "home": "T05", "away": "T08", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 034","result":"0:1"},
+        {"board":2,"home":"Player 035","away":"Player 036","result":"½:½"},
+        {"board":3,"home":"Player 037","away":"Player 038","result":"½:½"},
+        {"board":4,"home":"Player 039","away":"Player 040","result":"½:½"},
+        {"board":5,"home":"Player 041","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 043","away":"Player 044","result":"1:0"},
+        {"board":7,"home":"Player 045","away":"Player 046","result":"0:1"},
+        {"board":8,"home":"Player 047","away":"Player 048","result":"1:0"}
+      ] },
+      { "home": "T15", "away": "T09", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 050","result":"½:½"},
+        {"board":2,"home":"Player 051","away":"Player 052","result":"½:½"},
+        {"board":3,"home":"Player 053","away":"Player 054","result":"½:½"},
+        {"board":4,"home":"Player 055","away":"Player 056","result":"½:½"},
+        {"board":5,"home":"Player 057","away":"Player 058","result":"½:½"},
+        {"board":6,"home":"Player 059","away":"Player 060","result":"½:½"},
+        {"board":7,"home":"Player 061","away":"Player 062","result":"½:½"},
+        {"board":8,"home":"Player 063","away":"Player 064","result":"0:1"}
+      ] },
+      { "home": "T03", "away": "T16", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 066","result":"½:½"},
+        {"board":2,"home":"Player 067","away":"Player 068","result":"1:0"},
+        {"board":3,"home":"Player 069","away":"Player 070","result":"0:1"},
+        {"board":4,"home":"Player 071","away":"Player 072","result":"½:½"},
+        {"board":5,"home":"Player 073","away":"Player 074","result":"1:0"},
+        {"board":6,"home":"Player 075","away":"Player 076","result":"½:½"},
+        {"board":7,"home":"Player 077","away":"Player 078","result":"1:0"},
+        {"board":8,"home":"Player 079","away":"Player 080","result":"1:0"}
+      ] },
+      { "home": "T01", "away": "T14", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 081","away":"Player 082","result":"½:½"},
+        {"board":2,"home":"Player 083","away":"Player 084","result":"½:½"},
+        {"board":3,"home":"Player 085","away":"Player 086","result":"1:0"},
+        {"board":4,"home":"Player 087","away":"Player 088","result":"½:½"},
+        {"board":5,"home":"Player 089","away":"Player 090","result":"1:0"},
+        {"board":6,"home":"Player 091","away":"Player 092","result":"1:0"},
+        {"board":7,"home":"Player 093","away":"Player 094","result":"½:½"},
+        {"board":8,"home":"Player 095","away":"Player 096","result":"½:½"}
+      ] },
+      { "home": "T13", "away": "T06", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 098","result":"½:½"},
+        {"board":2,"home":"Player 099","away":"Player 100","result":"0:1"},
+        {"board":3,"home":"Player 101","away":"Player 102","result":"½:½"},
+        {"board":4,"home":"Player 103","away":"Player 104","result":"½:½"},
+        {"board":5,"home":"Player 105","away":"Player 106","result":"½:½"},
+        {"board":6,"home":"Player 107","away":"Player 108","result":"½:½"},
+        {"board":7,"home":"Player 109","away":"Player 110","result":"1:0"},
+        {"board":8,"home":"Player 111","away":"Player 112","result":"1:0"}
+      ] },
+      { "home": "T02", "away": "T12", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 113","away":"Player 114","result":"½:½"},
+        {"board":2,"home":"Player 115","away":"Player 116","result":"1:0"},
+        {"board":3,"home":"Player 117","away":"Player 118","result":"1:0"},
+        {"board":4,"home":"Player 119","away":"Player 120","result":"0:1"},
+        {"board":5,"home":"Player 121","away":"Player 122","result":"½:½"},
+        {"board":6,"home":"Player 123","away":"Player 124","result":"½:½"},
+        {"board":7,"home":"Player 125","away":"Player 126","result":"½:½"},
+        {"board":8,"home":"Player 127","away":"Player 128","result":"1:0"}
+      ] }
+    ] },
+    { "round": 2, "matches": [
+      { "home": "T10", "away": "T04", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 017","result":"0:1"},
+        {"board":2,"home":"Player 004","away":"Player 019","result":"1:0"},
+        {"board":3,"home":"Player 006","away":"Player 021","result":"½:½"},
+        {"board":4,"home":"Player 008","away":"Player 023","result":"½:½"},
+        {"board":5,"home":"Player 010","away":"Player 025","result":"0:1"},
+        {"board":6,"home":"Player 012","away":"Player 027","result":"½:½"},
+        {"board":7,"home":"Player 014","away":"Player 029","result":"½:½"},
+        {"board":8,"home":"Player 016","away":"Player 031","result":"1:0"}
+      ] },
+      { "home": "T07", "away": "T11", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 018","away":"Player 001","result":"½:½"},
+        {"board":2,"home":"Player 020","away":"Player 003","result":"1:0"},
+        {"board":3,"home":"Player 022","away":"Player 005","result":"0:1"},
+        {"board":4,"home":"Player 024","away":"Player 007","result":"½:½"},
+        {"board":5,"home":"Player 026","away":"Player 009","result":"0:1"},
+        {"board":6,"home":"Player 028","away":"Player 011","result":"1:0"},
+        {"board":7,"home":"Player 030","away":"Player 013","result":"½:½"},
+        {"board":8,"home":"Player 032","away":"Player 015","result":"1:0"}
+      ] },
+      { "home": "T08", "away": "T15", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 049","result":"½:½"},
+        {"board":2,"home":"Player 036","away":"Player 051","result":"½:½"},
+        {"board":3,"home":"Player 038","away":"Player 053","result":"½:½"},
+        {"board":4,"home":"Player 040","away":"Player 055","result":"1:0"},
+        {"board":5,"home":"Player 042","away":"Player 057","result":"½:½"},
+        {"board":6,"home":"Player 044","away":"Player 059","result":"½:½"},
+        {"board":7,"home":"Player 046","away":"Player 061","result":"½:½"},
+        {"board":8,"home":"Player 048","away":"Player 063","result":"½:½"}
+      ] },
+      { "home": "T09", "away": "T05", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 033","result":"½:½"},
+        {"board":2,"home":"Player 052","away":"Player 035","result":"½:½"},
+        {"board":3,"home":"Player 054","away":"Player 037","result":"½:½"},
+        {"board":4,"home":"Player 056","away":"Player 039","result":"½:½"},
+        {"board":5,"home":"Player 058","away":"Player 041","result":"½:½"},
+        {"board":6,"home":"Player 060","away":"Player 043","result":"½:½"},
+        {"board":7,"home":"Player 062","away":"Player 045","result":"½:½"},
+        {"board":8,"home":"Player 064","away":"Player 047","result":"½:½"}
+      ] },
+      { "home": "T16", "away": "T01", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 066","away":"Player 081","result":"1:0"},
+        {"board":2,"home":"Player 068","away":"Player 083","result":"0:1"},
+        {"board":3,"home":"Player 070","away":"Player 085","result":"0:1"},
+        {"board":4,"home":"Player 072","away":"Player 087","result":"½:½"},
+        {"board":5,"home":"Player 074","away":"Player 089","result":"0:1"},
+        {"board":6,"home":"Player 076","away":"Player 091","result":"0:1"},
+        {"board":7,"home":"Player 078","away":"Player 093","result":"0:1"},
+        {"board":8,"home":"Player 080","away":"Player 095","result":"½:½"}
+      ] },
+      { "home": "T14", "away": "T03", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 082","away":"Player 065","result":"0:1"},
+        {"board":2,"home":"Player 084","away":"Player 067","result":"½:½"},
+        {"board":3,"home":"Player 086","away":"Player 069","result":"0:1"},
+        {"board":4,"home":"Player 088","away":"Player 071","result":"½:½"},
+        {"board":5,"home":"Player 090","away":"Player 073","result":"0:1"},
+        {"board":6,"home":"Player 092","away":"Player 075","result":"0:1"},
+        {"board":7,"home":"Player 094","away":"Player 077","result":"½:½"},
+        {"board":8,"home":"Player 096","away":"Player 079","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T02", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 113","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 115","result":"½:½"},
+        {"board":3,"home":"Player 102","away":"Player 117","result":"0:1"},
+        {"board":4,"home":"Player 104","away":"Player 119","result":"½:½"},
+        {"board":5,"home":"Player 106","away":"Player 121","result":"½:½"},
+        {"board":6,"home":"Player 108","away":"Player 123","result":"0:1"},
+        {"board":7,"home":"Player 110","away":"Player 125","result":"0:1"},
+        {"board":8,"home":"Player 112","away":"Player 127","result":"0:1"}
+      ] },
+      { "home": "T12", "away": "T13", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 114","away":"Player 097","result":"1:0"},
+        {"board":2,"home":"Player 116","away":"Player 099","result":"½:½"},
+        {"board":3,"home":"Player 118","away":"Player 101","result":"½:½"},
+        {"board":4,"home":"Player 120","away":"Player 103","result":"½:½"},
+        {"board":5,"home":"Player 122","away":"Player 105","result":"½:½"},
+        {"board":6,"home":"Player 124","away":"Player 107","result":"1:0"},
+        {"board":7,"home":"Player 126","away":"Player 109","result":"½:½"},
+        {"board":8,"home":"Player 128","away":"Player 111","result":"½:½"}
+      ] }
+    ] },
+    { "round": 3, "matches": [
+      { "home": "T13", "away": "T04", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 017","result":"1:0"},
+        {"board":2,"home":"Player 099","away":"Player 021","result":"½:½"},
+        {"board":3,"home":"Player 101","away":"Player 129","result":"0:1"},
+        {"board":4,"home":"Player 103","away":"Player 130","result":"0:1"},
+        {"board":5,"home":"Player 105","away":"Player 023","result":"½:½"},
+        {"board":6,"home":"Player 109","away":"Player 131","result":"½:½"},
+        {"board":7,"home":"Player 111","away":"Player 025","result":"0:1"},
+        {"board":8,"home":"Player 132","away":"Player 027","result":"1:0"}
+      ] },
+      { "home": "T02", "away": "T11", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 133","away":"Player 134","result":"-:+"},
+        {"board":2,"home":"Player 117","away":"Player 135","result":"½:½"},
+        {"board":3,"home":"Player 121","away":"Player 136","result":"0:1"},
+        {"board":4,"home":"Player 123","away":"Player 003","result":"1:0"},
+        {"board":5,"home":"Player 125","away":"Player 005","result":"½:½"},
+        {"board":6,"home":"Player 127","away":"Player 007","result":"1:0"},
+        {"board":7,"home":"Player 137","away":"Player 009","result":"½:½"},
+        {"board":8,"home":"Player 138","away":"Player 011","result":"1:0"}
+      ] },
+      { "home": "T14", "away": "T06", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 139","away":"Player 140","result":"½:½"},
+        {"board":2,"home":"Player 141","away":"Player 100","result":"½:½"},
+        {"board":3,"home":"Player 082","away":"Player 142","result":"0:1"},
+        {"board":4,"home":"Player 084","away":"Player 104","result":"½:½"},
+        {"board":5,"home":"Player 143","away":"Player 144","result":"½:½"},
+        {"board":6,"home":"Player 088","away":"Player 106","result":"½:½"},
+        {"board":7,"home":"Player 094","away":"Player 145","result":"½:½"},
+        {"board":8,"home":"Player 096","away":"Player 146","result":"1:0"}
+      ] },
+      { "home": "T16", "away": "T12", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 068","away":"Player 116","result":"½:½"},
+        {"board":2,"home":"Player 070","away":"Player 120","result":"1:0"},
+        {"board":3,"home":"Player 072","away":"Player 122","result":"½:½"},
+        {"board":4,"home":"Player 074","away":"Player 124","result":"½:½"},
+        {"board":5,"home":"Player 076","away":"Player 126","result":"0:1"},
+        {"board":6,"home":"Player 147","away":"Player 148","result":"1:0"},
+        {"board":7,"home":"Player 149","away":"Player 150","result":"0:1"},
+        {"board":8,"home":"Player 078","away":"Player 128","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T01", "score": [1.5,6.5], "boards": [
+        {"board":1,"home":"Player 051","away":"Player 151","result":"0:1"},
+        {"board":2,"home":"Player 053","away":"Player 152","result":"½:½"},
+        {"board":3,"home":"Player 055","away":"Player 083","result":"0:1"},
+        {"board":4,"home":"Player 153","away":"Player 085","result":"0:1"},
+        {"board":5,"home":"Player 154","away":"Player 155","result":"½:½"},
+        {"board":6,"home":"Player 156","away":"Player 089","result":"0:1"},
+        {"board":7,"home":"Player 157","away":"Player 093","result":"0:1"},
+        {"board":8,"home":"Player 158","away":"Player 159","result":"½:½"}
+      ] },
+      { "home": "T05", "away": "T03", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 160","result":"½:½"},
+        {"board":3,"home":"Player 041","away":"Player 067","result":"½:½"},
+        {"board":4,"home":"Player 043","away":"Player 069","result":"1:0"},
+        {"board":5,"home":"Player 161","away":"Player 071","result":"½:½"},
+        {"board":6,"home":"Player 162","away":"Player 075","result":"0:1"},
+        {"board":7,"home":"Player 045","away":"Player 163","result":"1:0"},
+        {"board":8,"home":"Player 164","away":"Player 165","result":"1:0"}
+      ] },
+      { "home": "T10", "away": "T08", "score": [2.5,5.5], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 166","result":"½:½"},
+        {"board":2,"home":"Player 167","away":"Player 038","result":"½:½"},
+        {"board":3,"home":"Player 004","away":"Player 168","result":"½:½"},
+        {"board":4,"home":"Player 006","away":"Player 169","result":"½:½"},
+        {"board":5,"home":"Player 008","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 170","away":"Player 171","result":"0:1"},
+        {"board":7,"home":"Player 010","away":"Player 172","result":"0:1"},
+        {"board":8,"home":"Player 016","away":"Player 044","result":"0:1"}
+      ] },
+      { "home": "T07", "away": "T09", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 018","away":"Player 050","result":"0:1"},
+        {"board":2,"home":"Player 020","away":"Player 173","result":"½:½"},
+        {"board":3,"home":"Player 022","away":"Player 052","result":"0:1"},
+        {"board":4,"home":"Player 024","away":"Player 174","result":"½:½"},
+        {"board":5,"home":"Player 175","away":"Player 176","result":"½:½"},
+        {"board":6,"home":"Player 177","away":"Player 054","result":"1:0"},
+        {"board":7,"home":"Player 028","away":"Player 056","result":"½:½"},
+        {"board":8,"home":"Player 178","away":"Player 058","result":"½:½"}
+      ] }
+    ] },
+    { "round": 4, "matches": [
+      { "home": "T04", "away": "T02", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 117","result":"½:½"},
+        {"board":2,"home":"Player 021","away":"Player 119","result":"+:-"},
+        {"board":3,"home":"Player 129","away":"Player 121","result":"½:½"},
+        {"board":4,"home":"Player 130","away":"Player 123","result":"½:½"},
+        {"board":5,"home":"Player 023","away":"Player 125","result":"0:1"},
+        {"board":6,"home":"Player 131","away":"Player 127","result":"½:½"},
+        {"board":7,"home":"Player 025","away":"Player 137","result":"½:½"},
+        {"board":8,"home":"Player 027","away":"Player 138","result":"½:½"}
+      ] },
+      { "home": "T11", "away": "T13", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 134","away":"Player 097","result":"½:½"},
+        {"board":2,"home":"Player 135","away":"Player 099","result":"½:½"},
+        {"board":3,"home":"Player 136","away":"Player 101","result":"½:½"},
+        {"board":4,"home":"Player 003","away":"Player 103","result":"½:½"},
+        {"board":5,"home":"Player 005","away":"Player 105","result":"1:0"},
+        {"board":6,"home":"Player 007","away":"Player 109","result":"½:½"},
+        {"board":7,"home":"Player 009","away":"Player 111","result":"½:½"},
+        {"board":8,"home":"Player 011","away":"Player 132","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T16", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 140","away":"Player 068","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 070","result":"1:0"},
+        {"board":3,"home":"Player 142","away":"Player 072","result":"½:½"},
+        {"board":4,"home":"Player 104","away":"Player 074","result":"½:½"},
+        {"board":5,"home":"Player 144","away":"Player 076","result":"½:½"},
+        {"board":6,"home":"Player 106","away":"Player 147","result":"½:½"},
+        {"board":7,"home":"Player 145","away":"Player 149","result":"½:½"},
+        {"board":8,"home":"Player 146","away":"Player 080","result":"1:0"}
+      ] },
+      { "home": "T12", "away": "T14", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 116","away":"Player 139","result":"1:0"},
+        {"board":2,"home":"Player 120","away":"Player 141","result":"0:1"},
+        {"board":3,"home":"Player 122","away":"Player 082","result":"1:0"},
+        {"board":4,"home":"Player 124","away":"Player 084","result":"1:0"},
+        {"board":5,"home":"Player 126","away":"Player 143","result":"½:½"},
+        {"board":6,"home":"Player 148","away":"Player 088","result":"½:½"},
+        {"board":7,"home":"Player 150","away":"Player 092","result":"½:½"},
+        {"board":8,"home":"Player 128","away":"Player 096","result":"0:1"}
+      ] },
+      { "home": "T01", "away": "T05", "score": [6,2], "boards": [
+        {"board":1,"home":"Player 151","away":"Player 033","result":"½:½"},
+        {"board":2,"home":"Player 152","away":"Player 035","result":"½:½"},
+        {"board":3,"home":"Player 083","away":"Player 041","result":"½:½"},
+        {"board":4,"home":"Player 085","away":"Player 043","result":"1:0"},
+        {"board":5,"home":"Player 155","away":"Player 161","result":"1:0"},
+        {"board":6,"home":"Player 089","away":"Player 162","result":"1:0"},
+        {"board":7,"home":"Player 091","away":"Player 045","result":"½:½"},
+        {"board":8,"home":"Player 093","away":"Player 164","result":"1:0"}
+      ] },
+      { "home": "T03", "away": "T15", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 051","result":"1:0"},
+        {"board":2,"home":"Player 160","away":"Player 053","result":"½:½"},
+        {"board":3,"home":"Player 067","away":"Player 055","result":"½:½"},
+        {"board":4,"home":"Player 069","away":"Player 153","result":"1:0"},
+        {"board":5,"home":"Player 071","away":"Player 154","result":"1:0"},
+        {"board":6,"home":"Player 075","away":"Player 156","result":"½:½"},
+        {"board":7,"home":"Player 163","away":"Player 061","result":"0:1"},
+        {"board":8,"home":"Player 165","away":"Player 157","result":"1:0"}
+      ] },
+      { "home": "T08", "away": "T07", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 166","away":"Player 018","result":"½:½"},
+        {"board":2,"home":"Player 038","away":"Player 020","result":"½:½"},
+        {"board":3,"home":"Player 168","away":"Player 022","result":"0:1"},
+        {"board":4,"home":"Player 169","away":"Player 024","result":"0:1"},
+        {"board":5,"home":"Player 042","away":"Player 175","result":"½:½"},
+        {"board":6,"home":"Player 171","away":"Player 177","result":"½:½"},
+        {"board":7,"home":"Player 172","away":"Player 028","result":"1:0"},
+        {"board":8,"home":"Player 044","away":"Player 178","result":"1:0"}
+      ] },
+      { "home": "T09", "away": "T10", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 002","result":"0:1"},
+        {"board":2,"home":"Player 173","away":"Player 167","result":"½:½"},
+        {"board":3,"home":"Player 052","away":"Player 004","result":"½:½"},
+        {"board":4,"home":"Player 174","away":"Player 006","result":"½:½"},
+        {"board":5,"home":"Player 176","away":"Player 008","result":"½:½"},
+        {"board":6,"home":"Player 054","away":"Player 170","result":"½:½"},
+        {"board":7,"home":"Player 056","away":"Player 010","result":"½:½"},
+        {"board":8,"home":"Player 058","away":"Player 016","result":"1:0"}
+      ] }
+    ] },
+    { "round": 5, "matches": [
+      { "home": "T09", "away": "T04", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 017","result":"0:1"},
+        {"board":2,"home":"Player 173","away":"Player 179","result":"1:0"},
+        {"board":3,"home":"Player 052","away":"Player 019","result":"½:½"},
+        {"board":4,"home":"Player 174","away":"Player 130","result":"½:½"},
+        {"board":5,"home":"Player 176","away":"Player 131","result":"0:1"},
+        {"board":6,"home":"Player 054","away":"Player 027","result":"½:½"},
+        {"board":7,"home":"Player 056","away":"Player 029","result":"½:½"},
+        {"board":8,"home":"Player 058","away":"Player 031","result":"1:0"}
+      ] },
+      { "home": "T08", "away": "T11", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 180","result":"½:½"},
+        {"board":2,"home":"Player 036","away":"Player 134","result":"½:½"},
+        {"board":3,"home":"Player 168","away":"Player 181","result":"0:1"},
+        {"board":4,"home":"Player 169","away":"Player 003","result":"1:0"},
+        {"board":5,"home":"Player 042","away":"Player 007","result":"½:½"},
+        {"board":6,"home":"Player 171","away":"Player 009","result":"1:0"},
+        {"board":7,"home":"Player 172","away":"Player 011","result":"½:½"},
+        {"board":8,"home":"Player 182","away":"Player 013","result":"½:½"}
+      ] },
+      { "home": "T07", "away": "T01", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 020","away":"Player 183","result":"½:½"},
+        {"board":2,"home":"Player 024","away":"Player 152","result":"½:½"},
+        {"board":3,"home":"Player 175","away":"Player 184","result":"½:½"},
+        {"board":4,"home":"Player 177","away":"Player 085","result":"1:0"},
+        {"board":5,"home":"Player 185","away":"Player 155","result":"0:1"},
+        {"board":6,"home":"Player 030","away":"Player 087","result":"½:½"},
+        {"board":7,"home":"Player 178","away":"Player 089","result":"0:1"},
+        {"board":8,"home":"Player 186","away":"Player 091","result":"½:½"}
+      ] },
+      { "home": "T10", "away": "T03", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 167","away":"Player 160","result":"½:½"},
+        {"board":3,"home":"Player 006","away":"Player 067","result":"0:1"},
+        {"board":4,"home":"Player 170","away":"Player 069","result":"½:½"},
+        {"board":5,"home":"Player 010","away":"Player 071","result":"0:1"},
+        {"board":6,"home":"Player 014","away":"Player 073","result":"1:0"},
+        {"board":7,"home":"Player 016","away":"Player 075","result":"0:1"},
+        {"board":8,"home":"Player 187","away":"Player 188","result":"½:½"}
+      ] },
+      { "home": "T12", "away": "T05", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 114","away":"Player 033","result":"½:½"},
+        {"board":2,"home":"Player 116","away":"Player 035","result":"1:0"},
+        {"board":3,"home":"Player 122","away":"Player 037","result":"½:½"},
+        {"board":4,"home":"Player 126","away":"Player 043","result":"½:½"},
+        {"board":5,"home":"Player 189","away":"Player 190","result":"½:½"},
+        {"board":6,"home":"Player 148","away":"Player 045","result":"½:½"},
+        {"board":7,"home":"Player 191","away":"Player 047","result":"½:½"},
+        {"board":8,"home":"Player 192","away":"Player 164","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T15", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 049","result":"0:1"},
+        {"board":2,"home":"Player 100","away":"Player 051","result":"½:½"},
+        {"board":3,"home":"Player 142","away":"Player 053","result":"½:½"},
+        {"board":4,"home":"Player 104","away":"Player 055","result":"½:½"},
+        {"board":5,"home":"Player 144","away":"Player 057","result":"½:½"},
+        {"board":6,"home":"Player 106","away":"Player 059","result":"1:0"},
+        {"board":7,"home":"Player 108","away":"Player 154","result":"½:½"},
+        {"board":8,"home":"Player 110","away":"Player 061","result":"1:0"}
+      ] },
+      { "home": "T16", "away": "T02", "score": [1.5,6.5], "boards": [
+        {"board":1,"home":"Player 068","away":"Player 133","result":"½:½"},
+        {"board":2,"home":"Player 070","away":"Player 193","result":"0:1"},
+        {"board":3,"home":"Player 194","away":"Player 119","result":"0:1"},
+        {"board":4,"home":"Player 195","away":"Player 123","result":"½:½"},
+        {"board":5,"home":"Player 072","away":"Player 125","result":"0:1"},
+        {"board":6,"home":"Player 074","away":"Player 196","result":"½:½"},
+        {"board":7,"home":"Player 076","away":"Player 127","result":"0:1"},
+        {"board":8,"home":"Player 147","away":"Player 137","result":"0:1"}
+      ] },
+      { "home": "T14", "away": "T13", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 084","away":"Player 097","result":"0:1"},
+        {"board":2,"home":"Player 086","away":"Player 099","result":"1:0"},
+        {"board":3,"home":"Player 143","away":"Player 197","result":"0:1"},
+        {"board":4,"home":"Player 088","away":"Player 101","result":"1:0"},
+        {"board":5,"home":"Player 090","away":"Player 107","result":"½:½"},
+        {"board":6,"home":"Player 092","away":"Player 109","result":"½:½"},
+        {"board":7,"home":"Player 096","away":"Player 111","result":"0:1"},
+        {"board":8,"home":"Player 198","away":"Player 132","result":"½:½"}
+      ] }
+    ] },
+    { "round": 6, "matches": [
+      { "home": "T04", "away": "T08", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 017","away":"Player 034","result":"½:½"},
+        {"board":2,"home":"Player 179","away":"Player 036","result":"½:½"},
+        {"board":3,"home":"Player 019","away":"Player 168","result":"½:½"},
+        {"board":4,"home":"Player 130","away":"Player 169","result":"½:½"},
+        {"board":5,"home":"Player 131","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 027","away":"Player 171","result":"0:1"},
+        {"board":7,"home":"Player 029","away":"Player 172","result":"1:0"},
+        {"board":8,"home":"Player 031","away":"Player 182","result":"0:1"}
+      ] },
+      { "home": "T11", "away": "T09", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 180","away":"Player 050","result":"1:0"},
+        {"board":2,"home":"Player 134","away":"Player 173","result":"½:½"},
+        {"board":3,"home":"Player 181","away":"Player 052","result":"1:0"},
+        {"board":4,"home":"Player 003","away":"Player 174","result":"½:½"},
+        {"board":5,"home":"Player 007","away":"Player 176","result":"½:½"},
+        {"board":6,"home":"Player 009","away":"Player 054","result":"½:½"},
+        {"board":7,"home":"Player 011","away":"Player 056","result":"½:½"},
+        {"board":8,"home":"Player 013","away":"Player 058","result":"½:½"}
+      ] },
+      { "home": "T01", "away": "T10", "score": [6.5,1.5], "boards": [
+        {"board":1,"home":"Player 183","away":"Player 002","result":"½:½"},
+        {"board":2,"home":"Player 152","away":"Player 167","result":"½:½"},
+        {"board":3,"home":"Player 184","away":"Player 006","result":"1:0"},
+        {"board":4,"home":"Player 085","away":"Player 170","result":"1:0"},
+        {"board":5,"home":"Player 155","away":"Player 010","result":"½:½"},
+        {"board":6,"home":"Player 087","away":"Player 014","result":"1:0"},
+        {"board":7,"home":"Player 089","away":"Player 016","result":"1:0"},
+        {"board":8,"home":"Player 091","away":"Player 187","result":"1:0"}
+      ] },
+      { "home": "T03", "away": "T07", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 020","result":"0:1"},
+        {"board":2,"home":"Player 160","away":"Player 024","result":"1:0"},
+        {"board":3,"home":"Player 067","away":"Player 175","result":"½:½"},
+        {"board":4,"home":"Player 069","away":"Player 177","result":"½:½"},
+        {"board":5,"home":"Player 071","away":"Player 185","result":"½:½"},
+        {"board":6,"home":"Player 073","away":"Player 030","result":"½:½"},
+        {"board":7,"home":"Player 075","away":"Player 178","result":"1:0"},
+        {"board":8,"home":"Player 188","away":"Player 186","result":"0:1"}
+      ] },
+      { "home": "T05", "away": "T06", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 098","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 100","result":"½:½"},
+        {"board":3,"home":"Player 037","away":"Player 142","result":"0:1"},
+        {"board":4,"home":"Player 043","away":"Player 104","result":"1:0"},
+        {"board":5,"home":"Player 190","away":"Player 144","result":"½:½"},
+        {"board":6,"home":"Player 045","away":"Player 106","result":"½:½"},
+        {"board":7,"home":"Player 047","away":"Player 108","result":"0:1"},
+        {"board":8,"home":"Player 164","away":"Player 110","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T12", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 114","result":"1:0"},
+        {"board":2,"home":"Player 051","away":"Player 116","result":"1:0"},
+        {"board":3,"home":"Player 053","away":"Player 122","result":"½:½"},
+        {"board":4,"home":"Player 055","away":"Player 126","result":"0:1"},
+        {"board":5,"home":"Player 057","away":"Player 189","result":"½:½"},
+        {"board":6,"home":"Player 059","away":"Player 148","result":"½:½"},
+        {"board":7,"home":"Player 154","away":"Player 191","result":"½:½"},
+        {"board":8,"home":"Player 061","away":"Player 192","result":"1:0"}
+      ] },
+      { "home": "T02", "away": "T14", "score": [7,1], "boards": [
+        {"board":1,"home":"Player 133","away":"Player 084","result":"1:0"},
+        {"board":2,"home":"Player 193","away":"Player 086","result":"1:0"},
+        {"board":3,"home":"Player 119","away":"Player 143","result":"½:½"},
+        {"board":4,"home":"Player 123","away":"Player 088","result":"1:0"},
+        {"board":5,"home":"Player 125","away":"Player 090","result":"1:0"},
+        {"board":6,"home":"Player 196","away":"Player 092","result":"1:0"},
+        {"board":7,"home":"Player 127","away":"Player 096","result":"1:0"},
+        {"board":8,"home":"Player 137","away":"Player 198","result":"½:½"}
+      ] },
+      { "home": "T13", "away": "T16", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 068","result":"½:½"},
+        {"board":2,"home":"Player 099","away":"Player 070","result":"½:½"},
+        {"board":3,"home":"Player 197","away":"Player 194","result":"0:1"},
+        {"board":4,"home":"Player 101","away":"Player 195","result":"0:1"},
+        {"board":5,"home":"Player 107","away":"Player 072","result":"1:0"},
+        {"board":6,"home":"Player 109","away":"Player 074","result":"½:½"},
+        {"board":7,"home":"Player 111","away":"Player 076","result":"0:1"},
+        {"board":8,"home":"Player 132","away":"Player 147","result":"½:½"}
+      ] }
+    ] },
+    { "round": 7, "matches": [
+      { "home": "T04", "away": "T16", "score": [6,2], "boards": [
+        {"board":1,"home":"Player 199","away":"Player 068","result":"0:1"},
+        {"board":2,"home":"Player 017","away":"Player 070","result":"1:0"},
+        {"board":3,"home":"Player 179","away":"Player 194","result":"½:½"},
+        {"board":4,"home":"Player 019","away":"Player 195","result":"1:0"},
+        {"board":5,"home":"Player 129","away":"Player 072","result":"½:½"},
+        {"board":6,"home":"Player 130","away":"Player 074","result":"1:0"},
+        {"board":7,"home":"Player 131","away":"Player 147","result":"1:0"},
+        {"board":8,"home":"Player 025","away":"Player 149","result":"1:0"}
+      ] },
+      { "home": "T11", "away": "T14", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 180","away":"Player 200","result":"1:0"},
+        {"board":2,"home":"Player 201","away":"Player 139","result":"1:0"},
+        {"board":3,"home":"Player 136","away":"Player 082","result":"½:½"},
+        {"board":4,"home":"Player 003","away":"Player 086","result":"½:½"},
+        {"board":5,"home":"Player 005","away":"Player 143","result":"½:½"},
+        {"board":6,"home":"Player 007","away":"Player 088","result":"½:½"},
+        {"board":7,"home":"Player 009","away":"Player 090","result":"0:1"},
+        {"board":8,"home":"Player 011","away":"Player 094","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T02", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 202","result":"½:½"},
+        {"board":2,"home":"Player 051","away":"Player 117","result":"½:½"},
+        {"board":3,"home":"Player 053","away":"Player 119","result":"½:½"},
+        {"board":4,"home":"Player 057","away":"Player 121","result":"½:½"},
+        {"board":5,"home":"Player 153","away":"Player 123","result":"½:½"},
+        {"board":6,"home":"Player 154","away":"Player 125","result":"½:½"},
+        {"board":7,"home":"Player 157","away":"Player 196","result":"0:1"},
+        {"board":8,"home":"Player 203","away":"Player 127","result":"½:½"}
+      ] },
+      { "home": "T05", "away": "T13", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 097","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 099","result":"½:½"},
+        {"board":3,"home":"Player 043","away":"Player 101","result":"0:1"},
+        {"board":4,"home":"Player 045","away":"Player 105","result":"½:½"},
+        {"board":5,"home":"Player 047","away":"Player 107","result":"½:½"},
+        {"board":6,"home":"Player 204","away":"Player 205","result":"½:½"},
+        {"board":7,"home":"Player 206","away":"Player 111","result":"½:½"},
+        {"board":8,"home":"Player 164","away":"Player 132","result":"1:0"}
+      ] },
+      { "home": "T12", "away": "T10", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 118","away":"Player 002","result":"½:½"},
+        {"board":2,"home":"Player 120","away":"Player 207","result":"1:0"},
+        {"board":3,"home":"Player 208","away":"Player 167","result":"½:½"},
+        {"board":4,"home":"Player 122","away":"Player 004","result":"½:½"},
+        {"board":5,"home":"Player 126","away":"Player 006","result":"½:½"},
+        {"board":6,"home":"Player 148","away":"Player 209","result":"½:½"},
+        {"board":7,"home":"Player 150","away":"Player 008","result":"0:1"},
+        {"board":8,"home":"Player 128","away":"Player 170","result":"1:0"}
+      ] },
+      { "home": "T06", "away": "T07", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 024","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 177","result":"½:½"},
+        {"board":3,"home":"Player 142","away":"Player 026","result":"½:½"},
+        {"board":4,"home":"Player 144","away":"Player 028","result":"½:½"},
+        {"board":5,"home":"Player 106","away":"Player 030","result":"½:½"},
+        {"board":6,"home":"Player 145","away":"Player 210","result":"½:½"},
+        {"board":7,"home":"Player 108","away":"Player 032","result":"½:½"},
+        {"board":8,"home":"Player 110","away":"Player 186","result":"½:½"}
+      ] },
+      { "home": "T08", "away": "T01", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 168","away":"Player 151","result":"½:½"},
+        {"board":2,"home":"Player 040","away":"Player 183","result":"½:½"},
+        {"board":3,"home":"Player 169","away":"Player 085","result":"½:½"},
+        {"board":4,"home":"Player 042","away":"Player 087","result":"0:1"},
+        {"board":5,"home":"Player 046","away":"Player 089","result":"0:1"},
+        {"board":6,"home":"Player 048","away":"Player 091","result":"1:0"},
+        {"board":7,"home":"Player 211","away":"Player 093","result":"0:1"},
+        {"board":8,"home":"Player 212","away":"Player 159","result":"½:½"}
+      ] },
+      { "home": "T09", "away": "T03", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 173","away":"Player 160","result":"½:½"},
+        {"board":3,"home":"Player 174","away":"Player 067","result":"0:1"},
+        {"board":4,"home":"Player 176","away":"Player 069","result":"½:½"},
+        {"board":5,"home":"Player 054","away":"Player 073","result":"0:1"},
+        {"board":6,"home":"Player 056","away":"Player 075","result":"1:0"},
+        {"board":7,"home":"Player 058","away":"Player 188","result":"½:½"},
+        {"board":8,"home":"Player 213","away":"Player 214","result":"½:½"}
+      ] }
+    ] },
+    { "round": 8, "matches": [
+      { "home": "T16", "away": "T11", "score": [2.5,5.5], "boards": [
+        {"board":1,"home":"Player 068","away":"Player 180","result":"0:1"},
+        {"board":2,"home":"Player 070","away":"Player 201","result":"1:0"},
+        {"board":3,"home":"Player 194","away":"Player 136","result":"0:1"},
+        {"board":4,"home":"Player 195","away":"Player 003","result":"½:½"},
+        {"board":5,"home":"Player 072","away":"Player 005","result":"½:½"},
+        {"board":6,"home":"Player 074","away":"Player 007","result":"0:1"},
+        {"board":7,"home":"Player 147","away":"Player 009","result":"0:1"},
+        {"board":8,"home":"Player 149","away":"Player 011","result":"½:½"}
+      ] },
+      { "home": "T14", "away": "T04", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 200","away":"Player 199","result":"0:1"},
+        {"board":2,"home":"Player 139","away":"Player 017","result":"½:½"},
+        {"board":3,"home":"Player 082","away":"Player 179","result":"½:½"},
+        {"board":4,"home":"Player 086","away":"Player 019","result":"½:½"},
+        {"board":5,"home":"Player 143","away":"Player 129","result":"0:1"},
+        {"board":6,"home":"Player 088","away":"Player 130","result":"½:½"},
+        {"board":7,"home":"Player 090","away":"Player 131","result":"½:½"},
+        {"board":8,"home":"Player 094","away":"Player 025","result":"½:½"}
+      ] },
+      { "home": "T02", "away": "T05", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 202","away":"Player 033","result":"½:½"},
+        {"board":2,"home":"Player 117","away":"Player 035","result":"0:1"},
+        {"board":3,"home":"Player 119","away":"Player 043","result":"½:½"},
+        {"board":4,"home":"Player 121","away":"Player 045","result":"1:0"},
+        {"board":5,"home":"Player 123","away":"Player 047","result":"½:½"},
+        {"board":6,"home":"Player 125","away":"Player 204","result":"½:½"},
+        {"board":7,"home":"Player 196","away":"Player 206","result":"½:½"},
+        {"board":8,"home":"Player 127","away":"Player 164","result":"½:½"}
+      ] },
+      { "home": "T13", "away": "T15", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 049","result":"0:1"},
+        {"board":2,"home":"Player 099","away":"Player 051","result":"½:½"},
+        {"board":3,"home":"Player 101","away":"Player 053","result":"½:½"},
+        {"board":4,"home":"Player 105","away":"Player 057","result":"1:0"},
+        {"board":5,"home":"Player 107","away":"Player 153","result":"1:0"},
+        {"board":6,"home":"Player 205","away":"Player 156","result":"0:1"},
+        {"board":7,"home":"Player 111","away":"Player 061","result":"0:1"},
+        {"board":8,"home":"Player 132","away":"Player 203","result":"1:0"}
+      ] },
+      { "home": "T10", "away": "T06", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 098","result":"½:½"},
+        {"board":2,"home":"Player 207","away":"Player 100","result":"0:1"},
+        {"board":3,"home":"Player 167","away":"Player 142","result":"½:½"},
+        {"board":4,"home":"Player 004","away":"Player 144","result":"1:0"},
+        {"board":5,"home":"Player 006","away":"Player 106","result":"½:½"},
+        {"board":6,"home":"Player 209","away":"Player 145","result":"1:0"},
+        {"board":7,"home":"Player 008","away":"Player 108","result":"0:1"},
+        {"board":8,"home":"Player 170","away":"Player 110","result":"1:0"}
+      ] },
+      { "home": "T07", "away": "T12", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 024","away":"Player 118","result":"½:½"},
+        {"board":2,"home":"Player 177","away":"Player 120","result":"0:1"},
+        {"board":3,"home":"Player 026","away":"Player 208","result":"½:½"},
+        {"board":4,"home":"Player 028","away":"Player 122","result":"0:1"},
+        {"board":5,"home":"Player 030","away":"Player 126","result":"½:½"},
+        {"board":6,"home":"Player 210","away":"Player 148","result":"0:1"},
+        {"board":7,"home":"Player 032","away":"Player 150","result":"0:1"},
+        {"board":8,"home":"Player 186","away":"Player 128","result":"½:½"}
+      ] },
+      { "home": "T01", "away": "T09", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 151","away":"Player 050","result":"½:½"},
+        {"board":2,"home":"Player 183","away":"Player 173","result":"1:0"},
+        {"board":3,"home":"Player 085","away":"Player 174","result":"½:½"},
+        {"board":4,"home":"Player 087","away":"Player 176","result":"½:½"},
+        {"board":5,"home":"Player 089","away":"Player 054","result":"½:½"},
+        {"board":6,"home":"Player 091","away":"Player 056","result":"½:½"},
+        {"board":7,"home":"Player 093","away":"Player 058","result":"½:½"},
+        {"board":8,"home":"Player 159","away":"Player 213","result":"½:½"}
+      ] },
+      { "home": "T03", "away": "T08", "score": [6.5,1.5], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 168","result":"½:½"},
+        {"board":2,"home":"Player 160","away":"Player 040","result":"1:0"},
+        {"board":3,"home":"Player 067","away":"Player 169","result":"1:0"},
+        {"board":4,"home":"Player 069","away":"Player 042","result":"½:½"},
+        {"board":5,"home":"Player 073","away":"Player 046","result":"1:0"},
+        {"board":6,"home":"Player 075","away":"Player 048","result":"1:0"},
+        {"board":7,"home":"Player 188","away":"Player 211","result":"½:½"},
+        {"board":8,"home":"Player 214","away":"Player 212","result":"1:0"}
+      ] }
+    ] },
+    { "round": 9, "matches": [
+      { "home": "T01", "away": "T04", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 151","away":"Player 199","result":"½:½"},
+        {"board":2,"home":"Player 183","away":"Player 017","result":"½:½"},
+        {"board":3,"home":"Player 184","away":"Player 021","result":"1:0"},
+        {"board":4,"home":"Player 087","away":"Player 130","result":"½:½"},
+        {"board":5,"home":"Player 089","away":"Player 215","result":"½:½"},
+        {"board":6,"home":"Player 091","away":"Player 027","result":"1:0"},
+        {"board":7,"home":"Player 093","away":"Player 216","result":"½:½"},
+        {"board":8,"home":"Player 217","away":"Player 029","result":"1:0"}
+      ] },
+      { "home": "T03", "away": "T11", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 201","result":"½:½"},
+        {"board":2,"home":"Player 067","away":"Player 003","result":"0:1"},
+        {"board":3,"home":"Player 073","away":"Player 005","result":"½:½"},
+        {"board":4,"home":"Player 075","away":"Player 007","result":"1:0"},
+        {"board":5,"home":"Player 077","away":"Player 009","result":"½:½"},
+        {"board":6,"home":"Player 218","away":"Player 011","result":"½:½"},
+        {"board":7,"home":"Player 214","away":"Player 013","result":"½:½"},
+        {"board":8,"home":"Player 165","away":"Player 219","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T08", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 166","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 036","result":"½:½"},
+        {"board":3,"home":"Player 102","away":"Player 040","result":"½:½"},
+        {"board":4,"home":"Player 142","away":"Player 169","result":"½:½"},
+        {"board":5,"home":"Player 220","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 108","away":"Player 172","result":"½:½"},
+        {"board":7,"home":"Player 221","away":"Player 211","result":"½:½"},
+        {"board":8,"home":"Player 110","away":"Player 212","result":"½:½"}
+      ] },
+      { "home": "T12", "away": "T09", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 116","away":"Player 050","result":"1:0"},
+        {"board":2,"home":"Player 118","away":"Player 174","result":"½:½"},
+        {"board":3,"home":"Player 120","away":"Player 054","result":"0:1"},
+        {"board":4,"home":"Player 126","away":"Player 056","result":"½:½"},
+        {"board":5,"home":"Player 148","away":"Player 058","result":"½:½"},
+        {"board":6,"home":"Player 150","away":"Player 213","result":"1:0"},
+        {"board":7,"home":"Player 128","away":"Player 222","result":"½:½"},
+        {"board":8,"home":"Player 191","away":"Player 064","result":"½:½"}
+      ] },
+      { "home": "T02", "away": "T10", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 202","away":"Player 002","result":"½:½"},
+        {"board":2,"home":"Player 193","away":"Player 167","result":"1:0"},
+        {"board":3,"home":"Player 119","away":"Player 004","result":"½:½"},
+        {"board":4,"home":"Player 121","away":"Player 006","result":"½:½"},
+        {"board":5,"home":"Player 125","away":"Player 209","result":"½:½"},
+        {"board":6,"home":"Player 196","away":"Player 008","result":"0:1"},
+        {"board":7,"home":"Player 127","away":"Player 170","result":"½:½"},
+        {"board":8,"home":"Player 137","away":"Player 010","result":"½:½"}
+      ] },
+      { "home": "T13", "away": "T07", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 018","result":"½:½"},
+        {"board":2,"home":"Player 099","away":"Player 020","result":"0:1"},
+        {"board":3,"home":"Player 103","away":"Player 022","result":"1:0"},
+        {"board":4,"home":"Player 105","away":"Player 024","result":"½:½"},
+        {"board":5,"home":"Player 107","away":"Player 175","result":"0:1"},
+        {"board":6,"home":"Player 109","away":"Player 177","result":"½:½"},
+        {"board":7,"home":"Player 111","away":"Player 028","result":"0:1"},
+        {"board":8,"home":"Player 132","away":"Player 030","result":"1:0"}
+      ] },
+      { "home": "T05", "away": "T16", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 035","away":"Player 070","result":"½:½"},
+        {"board":2,"home":"Player 039","away":"Player 194","result":"1:0"},
+        {"board":3,"home":"Player 043","away":"Player 072","result":"½:½"},
+        {"board":4,"home":"Player 162","away":"Player 074","result":"½:½"},
+        {"board":5,"home":"Player 045","away":"Player 223","result":"½:½"},
+        {"board":6,"home":"Player 204","away":"Player 080","result":"0:1"},
+        {"board":7,"home":"Player 164","away":"Player 224","result":"1:0"},
+        {"board":8,"home":"Player 225","away":"Player 226","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T14", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 139","result":"½:½"},
+        {"board":2,"home":"Player 051","away":"Player 141","result":"1:0"},
+        {"board":3,"home":"Player 053","away":"Player 082","result":"0:1"},
+        {"board":4,"home":"Player 055","away":"Player 086","result":"1:0"},
+        {"board":5,"home":"Player 057","away":"Player 088","result":"½:½"},
+        {"board":6,"home":"Player 153","away":"Player 090","result":"0:1"},
+        {"board":7,"home":"Player 059","away":"Player 094","result":"½:½"},
+        {"board":8,"home":"Player 063","away":"Player 227","result":"½:½"}
+      ] }
+    ] },
+    { "round": 10, "matches": [
+      { "home": "T04", "away": "T03", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 199","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 017","away":"Player 067","result":"½:½"},
+        {"board":3,"home":"Player 179","away":"Player 073","result":"½:½"},
+        {"board":4,"home":"Player 021","away":"Player 075","result":"0:1"},
+        {"board":5,"home":"Player 130","away":"Player 077","result":"½:½"},
+        {"board":6,"home":"Player 215","away":"Player 218","result":"1:0"},
+        {"board":7,"home":"Player 216","away":"Player 214","result":"0:1"},
+        {"board":8,"home":"Player 029","away":"Player 165","result":"½:½"}
+      ] },
+      { "home": "T11", "away": "T01", "score": [1,7], "boards": [
+        {"board":1,"home":"Player 201","away":"Player 151","result":"0:1"},
+        {"board":2,"home":"Player 003","away":"Player 183","result":"0:1"},
+        {"board":3,"home":"Player 005","away":"Player 184","result":"0:1"},
+        {"board":4,"home":"Player 007","away":"Player 087","result":"½:½"},
+        {"board":5,"home":"Player 009","away":"Player 089","result":"0:1"},
+        {"board":6,"home":"Player 011","away":"Player 091","result":"½:½"},
+        {"board":7,"home":"Player 013","away":"Player 093","result":"0:1"},
+        {"board":8,"home":"Player 219","away":"Player 217","result":"0:1"}
+      ] },
+      { "home": "T08", "away": "T12", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 166","away":"Player 116","result":"0:1"},
+        {"board":2,"home":"Player 036","away":"Player 118","result":"1:0"},
+        {"board":3,"home":"Player 040","away":"Player 120","result":"½:½"},
+        {"board":4,"home":"Player 169","away":"Player 126","result":"1:0"},
+        {"board":5,"home":"Player 042","away":"Player 148","result":"½:½"},
+        {"board":6,"home":"Player 172","away":"Player 150","result":"½:½"},
+        {"board":7,"home":"Player 211","away":"Player 128","result":"½:½"},
+        {"board":8,"home":"Player 212","away":"Player 191","result":"½:½"}
+      ] },
+      { "home": "T09", "away": "T06", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 098","result":"½:½"},
+        {"board":2,"home":"Player 174","away":"Player 100","result":"½:½"},
+        {"board":3,"home":"Player 054","away":"Player 102","result":"½:½"},
+        {"board":4,"home":"Player 056","away":"Player 142","result":"½:½"},
+        {"board":5,"home":"Player 058","away":"Player 145","result":"½:½"},
+        {"board":6,"home":"Player 213","away":"Player 108","result":"½:½"},
+        {"board":7,"home":"Player 222","away":"Player 221","result":"½:½"},
+        {"board":8,"home":"Player 064","away":"Player 110","result":"½:½"}
+      ] },
+      { "home": "T10", "away": "T13", "score": [6,2], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 097","result":"1:0"},
+        {"board":2,"home":"Player 167","away":"Player 099","result":"1:0"},
+        {"board":3,"home":"Player 004","away":"Player 103","result":"1:0"},
+        {"board":4,"home":"Player 006","away":"Player 105","result":"½:½"},
+        {"board":5,"home":"Player 209","away":"Player 107","result":"½:½"},
+        {"board":6,"home":"Player 008","away":"Player 109","result":"½:½"},
+        {"board":7,"home":"Player 170","away":"Player 111","result":"1:0"},
+        {"board":8,"home":"Player 010","away":"Player 132","result":"½:½"}
+      ] },
+      { "home": "T07", "away": "T02", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 018","away":"Player 202","result":"½:½"},
+        {"board":2,"home":"Player 020","away":"Player 193","result":"½:½"},
+        {"board":3,"home":"Player 022","away":"Player 119","result":"0:1"},
+        {"board":4,"home":"Player 024","away":"Player 121","result":"½:½"},
+        {"board":5,"home":"Player 175","away":"Player 125","result":"½:½"},
+        {"board":6,"home":"Player 177","away":"Player 196","result":"½:½"},
+        {"board":7,"home":"Player 028","away":"Player 127","result":"0:1"},
+        {"board":8,"home":"Player 030","away":"Player 137","result":"½:½"}
+      ] },
+      { "home": "T16", "away": "T15", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 070","away":"Player 049","result":"0:1"},
+        {"board":2,"home":"Player 194","away":"Player 051","result":"½:½"},
+        {"board":3,"home":"Player 072","away":"Player 053","result":"½:½"},
+        {"board":4,"home":"Player 074","away":"Player 055","result":"½:½"},
+        {"board":5,"home":"Player 223","away":"Player 057","result":"½:½"},
+        {"board":6,"home":"Player 080","away":"Player 059","result":"½:½"},
+        {"board":7,"home":"Player 224","away":"Player 061","result":"½:½"},
+        {"board":8,"home":"Player 226","away":"Player 063","result":"½:½"}
+      ] },
+      { "home": "T14", "away": "T05", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 139","away":"Player 035","result":"0:1"},
+        {"board":2,"home":"Player 141","away":"Player 039","result":"½:½"},
+        {"board":3,"home":"Player 082","away":"Player 043","result":"½:½"},
+        {"board":4,"home":"Player 086","away":"Player 162","result":"½:½"},
+        {"board":5,"home":"Player 088","away":"Player 045","result":"1:0"},
+        {"board":6,"home":"Player 090","away":"Player 204","result":"½:½"},
+        {"board":7,"home":"Player 094","away":"Player 164","result":"1:0"},
+        {"board":8,"home":"Player 227","away":"Player 225","result":"½:½"}
+      ] }
+    ] },
+    { "round": 11, "matches": [
+      { "home": "T11", "away": "T05", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 201","away":"Player 033","result":"0:1"},
+        {"board":2,"home":"Player 181","away":"Player 035","result":"½:½"},
+        {"board":3,"home":"Player 003","away":"Player 037","result":"½:½"},
+        {"board":4,"home":"Player 005","away":"Player 041","result":"0:1"},
+        {"board":5,"home":"Player 007","away":"Player 045","result":"1:0"},
+        {"board":6,"home":"Player 009","away":"Player 047","result":"½:½"},
+        {"board":7,"home":"Player 013","away":"Player 204","result":"½:½"},
+        {"board":8,"home":"Player 219","away":"Player 206","result":"0:1"}
+      ] },
+      { "home": "T04", "away": "T15", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 199","away":"Player 049","result":"½:½"},
+        {"board":2,"home":"Player 017","away":"Player 051","result":"1:0"},
+        {"board":3,"home":"Player 179","away":"Player 055","result":"½:½"},
+        {"board":4,"home":"Player 019","away":"Player 057","result":"1:0"},
+        {"board":5,"home":"Player 130","away":"Player 153","result":"0:1"},
+        {"board":6,"home":"Player 023","away":"Player 059","result":"½:½"},
+        {"board":7,"home":"Player 131","away":"Player 156","result":"1:0"},
+        {"board":8,"home":"Player 216","away":"Player 061","result":"0:1"}
+      ] },
+      { "home": "T10", "away": "T16", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 207","away":"Player 068","result":"½:½"},
+        {"board":2,"home":"Player 167","away":"Player 195","result":"½:½"},
+        {"board":3,"home":"Player 004","away":"Player 223","result":"½:½"},
+        {"board":4,"home":"Player 209","away":"Player 076","result":"½:½"},
+        {"board":5,"home":"Player 008","away":"Player 147","result":"1:0"},
+        {"board":6,"home":"Player 228","away":"Player 080","result":"1:0"},
+        {"board":7,"home":"Player 010","away":"Player 226","result":"½:½"},
+        {"board":8,"home":"Player 014","away":"Player 229","result":"1:0"}
+      ] },
+      { "home": "T07", "away": "T14", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 022","away":"Player 200","result":"½:½"},
+        {"board":2,"home":"Player 024","away":"Player 139","result":"½:½"},
+        {"board":3,"home":"Player 175","away":"Player 141","result":"1:0"},
+        {"board":4,"home":"Player 177","away":"Player 084","result":"½:½"},
+        {"board":5,"home":"Player 026","away":"Player 143","result":"0:1"},
+        {"board":6,"home":"Player 028","away":"Player 092","result":"1:0"},
+        {"board":7,"home":"Player 030","away":"Player 094","result":"½:½"},
+        {"board":8,"home":"Player 178","away":"Player 096","result":"1:0"}
+      ] },
+      { "home": "T08", "away": "T02", "score": [2.5,5.5], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 202","result":"½:½"},
+        {"board":2,"home":"Player 166","away":"Player 119","result":"0:1"},
+        {"board":3,"home":"Player 036","away":"Player 121","result":"0:1"},
+        {"board":4,"home":"Player 169","away":"Player 123","result":"½:½"},
+        {"board":5,"home":"Player 042","away":"Player 125","result":"½:½"},
+        {"board":6,"home":"Player 046","away":"Player 196","result":"0:1"},
+        {"board":7,"home":"Player 211","away":"Player 127","result":"1:0"},
+        {"board":8,"home":"Player 212","away":"Player 137","result":"0:1"}
+      ] },
+      { "home": "T09", "away": "T13", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 097","result":"½:½"},
+        {"board":2,"home":"Player 173","away":"Player 099","result":"½:½"},
+        {"board":3,"home":"Player 052","away":"Player 103","result":"½:½"},
+        {"board":4,"home":"Player 174","away":"Player 107","result":"½:½"},
+        {"board":5,"home":"Player 176","away":"Player 111","result":"½:½"},
+        {"board":6,"home":"Player 054","away":"Player 230","result":"1:0"},
+        {"board":7,"home":"Player 056","away":"Player 132","result":"½:½"},
+        {"board":8,"home":"Player 058","away":"Player 231","result":"½:½"}
+      ] },
+      { "home": "T03", "away": "T06", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 098","result":"½:½"},
+        {"board":2,"home":"Player 160","away":"Player 100","result":"1:0"},
+        {"board":3,"home":"Player 073","away":"Player 232","result":"½:½"},
+        {"board":4,"home":"Player 075","away":"Player 142","result":"0:1"},
+        {"board":5,"home":"Player 163","away":"Player 144","result":"½:½"},
+        {"board":6,"home":"Player 233","away":"Player 108","result":"½:½"},
+        {"board":7,"home":"Player 188","away":"Player 110","result":"½:½"},
+        {"board":8,"home":"Player 218","away":"Player 234","result":"1:0"}
+      ] },
+      { "home": "T01", "away": "T12", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 151","away":"Player 114","result":"1:0"},
+        {"board":2,"home":"Player 183","away":"Player 116","result":"½:½"},
+        {"board":3,"home":"Player 083","away":"Player 124","result":"½:½"},
+        {"board":4,"home":"Player 085","away":"Player 126","result":"½:½"},
+        {"board":5,"home":"Player 089","away":"Player 148","result":"½:½"},
+        {"board":6,"home":"Player 091","away":"Player 128","result":"1:0"},
+        {"board":7,"home":"Player 159","away":"Player 235","result":"½:½"},
+        {"board":8,"home":"Player 236","away":"Player 191","result":"½:½"}
+      ] }
+    ] },
+    { "round": 12, "matches": [
+      { "home": "T05", "away": "T04", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 199","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 017","result":"0:1"},
+        {"board":3,"home":"Player 037","away":"Player 179","result":"½:½"},
+        {"board":4,"home":"Player 041","away":"Player 019","result":"½:½"},
+        {"board":5,"home":"Player 045","away":"Player 130","result":"0:1"},
+        {"board":6,"home":"Player 047","away":"Player 023","result":"0:1"},
+        {"board":7,"home":"Player 204","away":"Player 131","result":"0:1"},
+        {"board":8,"home":"Player 206","away":"Player 216","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T11", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 201","result":"1:0"},
+        {"board":2,"home":"Player 051","away":"Player 181","result":"½:½"},
+        {"board":3,"home":"Player 055","away":"Player 003","result":"½:½"},
+        {"board":4,"home":"Player 057","away":"Player 005","result":"½:½"},
+        {"board":5,"home":"Player 153","away":"Player 007","result":"0:1"},
+        {"board":6,"home":"Player 059","away":"Player 009","result":"½:½"},
+        {"board":7,"home":"Player 156","away":"Player 013","result":"½:½"},
+        {"board":8,"home":"Player 061","away":"Player 219","result":"½:½"}
+      ] },
+      { "home": "T16", "away": "T07", "score": [1.5,6.5], "boards": [
+        {"board":1,"home":"Player 068","away":"Player 022","result":"0:1"},
+        {"board":2,"home":"Player 195","away":"Player 024","result":"½:½"},
+        {"board":3,"home":"Player 223","away":"Player 175","result":"½:½"},
+        {"board":4,"home":"Player 076","away":"Player 177","result":"0:1"},
+        {"board":5,"home":"Player 147","away":"Player 026","result":"0:1"},
+        {"board":6,"home":"Player 080","away":"Player 028","result":"½:½"},
+        {"board":7,"home":"Player 226","away":"Player 030","result":"0:1"},
+        {"board":8,"home":"Player 229","away":"Player 178","result":"0:1"}
+      ] },
+      { "home": "T14", "away": "T10", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 200","away":"Player 207","result":"½:½"},
+        {"board":2,"home":"Player 139","away":"Player 167","result":"½:½"},
+        {"board":3,"home":"Player 141","away":"Player 004","result":"0:1"},
+        {"board":4,"home":"Player 084","away":"Player 209","result":"1:0"},
+        {"board":5,"home":"Player 143","away":"Player 008","result":"1:0"},
+        {"board":6,"home":"Player 092","away":"Player 228","result":"1:0"},
+        {"board":7,"home":"Player 094","away":"Player 010","result":"½:½"},
+        {"board":8,"home":"Player 096","away":"Player 014","result":"½:½"}
+      ] },
+      { "home": "T02", "away": "T09", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 202","away":"Player 050","result":"½:½"},
+        {"board":2,"home":"Player 119","away":"Player 173","result":"½:½"},
+        {"board":3,"home":"Player 121","away":"Player 052","result":"½:½"},
+        {"board":4,"home":"Player 123","away":"Player 174","result":"1:0"},
+        {"board":5,"home":"Player 125","away":"Player 176","result":"½:½"},
+        {"board":6,"home":"Player 196","away":"Player 054","result":"1:0"},
+        {"board":7,"home":"Player 127","away":"Player 056","result":"½:½"},
+        {"board":8,"home":"Player 137","away":"Player 058","result":"0:1"}
+      ] },
+      { "home": "T13", "away": "T08", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 034","result":"½:½"},
+        {"board":2,"home":"Player 099","away":"Player 166","result":"1:0"},
+        {"board":3,"home":"Player 103","away":"Player 036","result":"1:0"},
+        {"board":4,"home":"Player 107","away":"Player 169","result":"1:0"},
+        {"board":5,"home":"Player 111","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 230","away":"Player 046","result":"½:½"},
+        {"board":7,"home":"Player 132","away":"Player 211","result":"½:½"},
+        {"board":8,"home":"Player 231","away":"Player 212","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T01", "score": [2,6], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 151","result":"0:1"},
+        {"board":2,"home":"Player 100","away":"Player 183","result":"½:½"},
+        {"board":3,"home":"Player 232","away":"Player 083","result":"0:1"},
+        {"board":4,"home":"Player 142","away":"Player 085","result":"½:½"},
+        {"board":5,"home":"Player 144","away":"Player 089","result":"½:½"},
+        {"board":6,"home":"Player 108","away":"Player 091","result":"½:½"},
+        {"board":7,"home":"Player 110","away":"Player 159","result":"0:1"},
+        {"board":8,"home":"Player 234","away":"Player 236","result":"0:1"}
+      ] },
+      { "home": "T12", "away": "T03", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 114","away":"Player 065","result":"0:1"},
+        {"board":2,"home":"Player 116","away":"Player 160","result":"½:½"},
+        {"board":3,"home":"Player 124","away":"Player 073","result":"0:1"},
+        {"board":4,"home":"Player 126","away":"Player 075","result":"1:0"},
+        {"board":5,"home":"Player 148","away":"Player 163","result":"½:½"},
+        {"board":6,"home":"Player 128","away":"Player 233","result":"½:½"},
+        {"board":7,"home":"Player 235","away":"Player 188","result":"0:1"},
+        {"board":8,"home":"Player 191","away":"Player 218","result":"½:½"}
+      ] }
+    ] },
+    { "round": 13, "matches": [
+      { "home": "T07", "away": "T10", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 022","away":"Player 002","result":"½:½"},
+        {"board":2,"home":"Player 024","away":"Player 207","result":"½:½"},
+        {"board":3,"home":"Player 175","away":"Player 004","result":"½:½"},
+        {"board":4,"home":"Player 177","away":"Player 006","result":"½:½"},
+        {"board":5,"home":"Player 028","away":"Player 008","result":"½:½"},
+        {"board":6,"home":"Player 030","away":"Player 170","result":"½:½"},
+        {"board":7,"home":"Player 032","away":"Player 010","result":"½:½"},
+        {"board":8,"home":"Player 186","away":"Player 014","result":"½:½"}
+      ] },
+      { "home": "T08", "away": "T09", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 050","result":"½:½"},
+        {"board":2,"home":"Player 166","away":"Player 173","result":"½:½"},
+        {"board":3,"home":"Player 038","away":"Player 052","result":"½:½"},
+        {"board":4,"home":"Player 237","away":"Player 174","result":"½:½"},
+        {"board":5,"home":"Player 042","away":"Player 176","result":"½:½"},
+        {"board":6,"home":"Player 171","away":"Player 054","result":"½:½"},
+        {"board":7,"home":"Player 046","away":"Player 056","result":"0:1"},
+        {"board":8,"home":"Player 211","away":"Player 058","result":"½:½"}
+      ] },
+      { "home": "T01", "away": "T03", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 183","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 152","away":"Player 067","result":"½:½"},
+        {"board":3,"home":"Player 184","away":"Player 071","result":"½:½"},
+        {"board":4,"home":"Player 081","away":"Player 073","result":"½:½"},
+        {"board":5,"home":"Player 083","away":"Player 075","result":"0:1"},
+        {"board":6,"home":"Player 085","away":"Player 077","result":"1:0"},
+        {"board":7,"home":"Player 089","away":"Player 214","result":"1:0"},
+        {"board":8,"home":"Player 091","away":"Player 165","result":"½:½"}
+      ] },
+      { "home": "T06", "away": "T12", "score": [7,1], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 116","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 122","result":"½:½"},
+        {"board":3,"home":"Player 232","away":"Player 126","result":"1:0"},
+        {"board":4,"home":"Player 102","away":"Player 150","result":"1:0"},
+        {"board":5,"home":"Player 142","away":"Player 235","result":"1:0"},
+        {"board":6,"home":"Player 106","away":"Player 191","result":"1:0"},
+        {"board":7,"home":"Player 145","away":"Player 192","result":"1:0"},
+        {"board":8,"home":"Player 108","away":"Player 238","result":"1:0"}
+      ] },
+      { "home": "T13", "away": "T02", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 239","result":"½:½"},
+        {"board":2,"home":"Player 240","away":"Player 119","result":"½:½"},
+        {"board":3,"home":"Player 099","away":"Player 121","result":"0:1"},
+        {"board":4,"home":"Player 101","away":"Player 125","result":"½:½"},
+        {"board":5,"home":"Player 103","away":"Player 196","result":"1:0"},
+        {"board":6,"home":"Player 105","away":"Player 127","result":"½:½"},
+        {"board":7,"home":"Player 111","away":"Player 137","result":"0:1"},
+        {"board":8,"home":"Player 230","away":"Player 138","result":"1:0"}
+      ] },
+      { "home": "T14", "away": "T16", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 200","away":"Player 068","result":"1:0"},
+        {"board":2,"home":"Player 139","away":"Player 070","result":"1:0"},
+        {"board":3,"home":"Player 141","away":"Player 195","result":"0:1"},
+        {"board":4,"home":"Player 086","away":"Player 072","result":"½:½"},
+        {"board":5,"home":"Player 143","away":"Player 074","result":"0:1"},
+        {"board":6,"home":"Player 088","away":"Player 223","result":"0:1"},
+        {"board":7,"home":"Player 090","away":"Player 076","result":"½:½"},
+        {"board":8,"home":"Player 094","away":"Player 149","result":"1:0"}
+      ] },
+      { "home": "T05", "away": "T15", "score": [6,2], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 049","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 051","result":"½:½"},
+        {"board":3,"home":"Player 037","away":"Player 053","result":"1:0"},
+        {"board":4,"home":"Player 039","away":"Player 055","result":"1:0"},
+        {"board":5,"home":"Player 041","away":"Player 057","result":"½:½"},
+        {"board":6,"home":"Player 043","away":"Player 059","result":"½:½"},
+        {"board":7,"home":"Player 162","away":"Player 154","result":"1:0"},
+        {"board":8,"home":"Player 204","away":"Player 156","result":"1:0"}
+      ] },
+      { "home": "T04", "away": "T11", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 199","away":"Player 201","result":"½:½"},
+        {"board":2,"home":"Player 179","away":"Player 181","result":"½:½"},
+        {"board":3,"home":"Player 019","away":"Player 135","result":"½:½"},
+        {"board":4,"home":"Player 021","away":"Player 001","result":"½:½"},
+        {"board":5,"home":"Player 130","away":"Player 136","result":"½:½"},
+        {"board":6,"home":"Player 131","away":"Player 003","result":"½:½"},
+        {"board":7,"home":"Player 215","away":"Player 005","result":"½:½"},
+        {"board":8,"home":"Player 029","away":"Player 009","result":"½:½"}
+      ] }
+    ] },
+    { "round": 14, "matches": [
+      { "home": "T06", "away": "T04", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 098","away":"Player 199","result":"½:½"},
+        {"board":2,"home":"Player 100","away":"Player 179","result":"1:0"},
+        {"board":3,"home":"Player 232","away":"Player 019","result":"½:½"},
+        {"board":4,"home":"Player 102","away":"Player 021","result":"½:½"},
+        {"board":5,"home":"Player 142","away":"Player 130","result":"½:½"},
+        {"board":6,"home":"Player 106","away":"Player 131","result":"½:½"},
+        {"board":7,"home":"Player 145","away":"Player 029","result":"½:½"},
+        {"board":8,"home":"Player 108","away":"Player 031","result":"0:1"}
+      ] },
+      { "home": "T12", "away": "T11", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 116","away":"Player 201","result":"0:1"},
+        {"board":2,"home":"Player 122","away":"Player 181","result":"½:½"},
+        {"board":3,"home":"Player 126","away":"Player 135","result":"½:½"},
+        {"board":4,"home":"Player 150","away":"Player 001","result":"1:0"},
+        {"board":5,"home":"Player 128","away":"Player 136","result":"½:½"},
+        {"board":6,"home":"Player 235","away":"Player 003","result":"0:1"},
+        {"board":7,"home":"Player 191","away":"Player 005","result":"0:1"},
+        {"board":8,"home":"Player 192","away":"Player 009","result":"½:½"}
+      ] },
+      { "home": "T02", "away": "T01", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 239","away":"Player 183","result":"½:½"},
+        {"board":2,"home":"Player 113","away":"Player 152","result":"½:½"},
+        {"board":3,"home":"Player 119","away":"Player 184","result":"½:½"},
+        {"board":4,"home":"Player 121","away":"Player 081","result":"½:½"},
+        {"board":5,"home":"Player 125","away":"Player 083","result":"0:1"},
+        {"board":6,"home":"Player 196","away":"Player 085","result":"0:1"},
+        {"board":7,"home":"Player 127","away":"Player 089","result":"1:0"},
+        {"board":8,"home":"Player 137","away":"Player 091","result":"½:½"}
+      ] },
+      { "home": "T13", "away": "T03", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 097","away":"Player 065","result":"½:½"},
+        {"board":2,"home":"Player 240","away":"Player 067","result":"½:½"},
+        {"board":3,"home":"Player 099","away":"Player 071","result":"½:½"},
+        {"board":4,"home":"Player 101","away":"Player 073","result":"½:½"},
+        {"board":5,"home":"Player 103","away":"Player 075","result":"½:½"},
+        {"board":6,"home":"Player 105","away":"Player 077","result":"½:½"},
+        {"board":7,"home":"Player 111","away":"Player 214","result":"0:1"},
+        {"board":8,"home":"Player 230","away":"Player 165","result":"½:½"}
+      ] },
+      { "home": "T16", "away": "T08", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 068","away":"Player 034","result":"1:0"},
+        {"board":2,"home":"Player 070","away":"Player 166","result":"½:½"},
+        {"board":3,"home":"Player 195","away":"Player 038","result":"½:½"},
+        {"board":4,"home":"Player 072","away":"Player 237","result":"½:½"},
+        {"board":5,"home":"Player 074","away":"Player 042","result":"½:½"},
+        {"board":6,"home":"Player 223","away":"Player 171","result":"0:1"},
+        {"board":7,"home":"Player 076","away":"Player 046","result":"1:0"},
+        {"board":8,"home":"Player 149","away":"Player 048","result":"1:0"}
+      ] },
+      { "home": "T14", "away": "T09", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 200","away":"Player 050","result":"½:½"},
+        {"board":2,"home":"Player 139","away":"Player 173","result":"1:0"},
+        {"board":3,"home":"Player 141","away":"Player 052","result":"0:1"},
+        {"board":4,"home":"Player 082","away":"Player 174","result":"1:0"},
+        {"board":5,"home":"Player 086","away":"Player 176","result":"½:½"},
+        {"board":6,"home":"Player 088","away":"Player 054","result":"1:0"},
+        {"board":7,"home":"Player 094","away":"Player 056","result":"1:0"},
+        {"board":8,"home":"Player 096","away":"Player 058","result":"½:½"}
+      ] },
+      { "home": "T05", "away": "T10", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 033","away":"Player 002","result":"½:½"},
+        {"board":2,"home":"Player 035","away":"Player 207","result":"1:0"},
+        {"board":3,"home":"Player 037","away":"Player 004","result":"0:1"},
+        {"board":4,"home":"Player 039","away":"Player 006","result":"0:1"},
+        {"board":5,"home":"Player 041","away":"Player 008","result":"½:½"},
+        {"board":6,"home":"Player 043","away":"Player 170","result":"1:0"},
+        {"board":7,"home":"Player 162","away":"Player 010","result":"1:0"},
+        {"board":8,"home":"Player 204","away":"Player 014","result":"½:½"}
+      ] },
+      { "home": "T15", "away": "T07", "score": [3.5,4.5], "boards": [
+        {"board":1,"home":"Player 049","away":"Player 022","result":"½:½"},
+        {"board":2,"home":"Player 051","away":"Player 024","result":"½:½"},
+        {"board":3,"home":"Player 053","away":"Player 175","result":"½:½"},
+        {"board":4,"home":"Player 055","away":"Player 177","result":"0:1"},
+        {"board":5,"home":"Player 057","away":"Player 028","result":"1:0"},
+        {"board":6,"home":"Player 059","away":"Player 030","result":"0:1"},
+        {"board":7,"home":"Player 154","away":"Player 032","result":"½:½"},
+        {"board":8,"home":"Player 156","away":"Player 186","result":"½:½"}
+      ] }
+    ] },
+    { "round": 15, "matches": [
+      { "home": "T04", "away": "T12", "score": [6.5,1.5], "boards": [
+        {"board":1,"home":"Player 199","away":"Player 116","result":"½:½"},
+        {"board":2,"home":"Player 179","away":"Player 122","result":"1:0"},
+        {"board":3,"home":"Player 019","away":"Player 150","result":"1:0"},
+        {"board":4,"home":"Player 021","away":"Player 128","result":"1:0"},
+        {"board":5,"home":"Player 130","away":"Player 235","result":"1:0"},
+        {"board":6,"home":"Player 131","away":"Player 191","result":"1:0"},
+        {"board":7,"home":"Player 215","away":"Player 192","result":"1:0"},
+        {"board":8,"home":"Player 031","away":"Player 238","result":"0:1"}
+      ] },
+      { "home": "T11", "away": "T06", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 201","away":"Player 098","result":"0:1"},
+        {"board":2,"home":"Player 181","away":"Player 100","result":"½:½"},
+        {"board":3,"home":"Player 135","away":"Player 232","result":"½:½"},
+        {"board":4,"home":"Player 001","away":"Player 102","result":"½:½"},
+        {"board":5,"home":"Player 136","away":"Player 142","result":"0:1"},
+        {"board":6,"home":"Player 003","away":"Player 106","result":"½:½"},
+        {"board":7,"home":"Player 005","away":"Player 145","result":"½:½"},
+        {"board":8,"home":"Player 009","away":"Player 108","result":"½:½"}
+      ] },
+      { "home": "T01", "away": "T13", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 183","away":"Player 097","result":"1:0"},
+        {"board":2,"home":"Player 152","away":"Player 240","result":"½:½"},
+        {"board":3,"home":"Player 184","away":"Player 099","result":"0:1"},
+        {"board":4,"home":"Player 083","away":"Player 101","result":"1:0"},
+        {"board":5,"home":"Player 085","away":"Player 103","result":"½:½"},
+        {"board":6,"home":"Player 089","away":"Player 105","result":"½:½"},
+        {"board":7,"home":"Player 091","away":"Player 111","result":"1:0"},
+        {"board":8,"home":"Player 159","away":"Player 230","result":"0:1"}
+      ] },
+      { "home": "T03", "away": "T02", "score": [4,4], "boards": [
+        {"board":1,"home":"Player 065","away":"Player 239","result":"½:½"},
+        {"board":2,"home":"Player 067","away":"Player 113","result":"½:½"},
+        {"board":3,"home":"Player 071","away":"Player 119","result":"½:½"},
+        {"board":4,"home":"Player 073","away":"Player 121","result":"½:½"},
+        {"board":5,"home":"Player 075","away":"Player 125","result":"½:½"},
+        {"board":6,"home":"Player 077","away":"Player 196","result":"½:½"},
+        {"board":7,"home":"Player 214","away":"Player 127","result":"½:½"},
+        {"board":8,"home":"Player 165","away":"Player 137","result":"½:½"}
+      ] },
+      { "home": "T08", "away": "T14", "score": [5,3], "boards": [
+        {"board":1,"home":"Player 034","away":"Player 200","result":"1:0"},
+        {"board":2,"home":"Player 166","away":"Player 139","result":"½:½"},
+        {"board":3,"home":"Player 038","away":"Player 141","result":"½:½"},
+        {"board":4,"home":"Player 237","away":"Player 082","result":"1:0"},
+        {"board":5,"home":"Player 042","away":"Player 143","result":"0:1"},
+        {"board":6,"home":"Player 171","away":"Player 088","result":"½:½"},
+        {"board":7,"home":"Player 046","away":"Player 090","result":"½:½"},
+        {"board":8,"home":"Player 048","away":"Player 092","result":"1:0"}
+      ] },
+      { "home": "T09", "away": "T16", "score": [5.5,2.5], "boards": [
+        {"board":1,"home":"Player 050","away":"Player 068","result":"1:0"},
+        {"board":2,"home":"Player 173","away":"Player 070","result":"1:0"},
+        {"board":3,"home":"Player 052","away":"Player 195","result":"½:½"},
+        {"board":4,"home":"Player 174","away":"Player 072","result":"½:½"},
+        {"board":5,"home":"Player 176","away":"Player 074","result":"½:½"},
+        {"board":6,"home":"Player 054","away":"Player 223","result":"½:½"},
+        {"board":7,"home":"Player 056","away":"Player 147","result":"½:½"},
+        {"board":8,"home":"Player 058","away":"Player 241","result":"1:0"}
+      ] },
+      { "home": "T10", "away": "T15", "score": [4.5,3.5], "boards": [
+        {"board":1,"home":"Player 002","away":"Player 049","result":"½:½"},
+        {"board":2,"home":"Player 207","away":"Player 051","result":"1:0"},
+        {"board":3,"home":"Player 004","away":"Player 053","result":"½:½"},
+        {"board":4,"home":"Player 006","away":"Player 055","result":"0:1"},
+        {"board":5,"home":"Player 008","away":"Player 057","result":"½:½"},
+        {"board":6,"home":"Player 170","away":"Player 059","result":"½:½"},
+        {"board":7,"home":"Player 010","away":"Player 156","result":"1:0"},
+        {"board":8,"home":"Player 014","away":"Player 061","result":"½:½"}
+      ] },
+      { "home": "T07", "away": "T05", "score": [3,5], "boards": [
+        {"board":1,"home":"Player 022","away":"Player 033","result":"½:½"},
+        {"board":2,"home":"Player 024","away":"Player 035","result":"½:½"},
+        {"board":3,"home":"Player 175","away":"Player 037","result":"½:½"},
+        {"board":4,"home":"Player 177","away":"Player 039","result":"½:½"},
+        {"board":5,"home":"Player 028","away":"Player 041","result":"½:½"},
+        {"board":6,"home":"Player 030","away":"Player 043","result":"½:½"},
+        {"board":7,"home":"Player 032","away":"Player 162","result":"0:1"},
+        {"board":8,"home":"Player 186","away":"Player 204","result":"0:1"}
+      ] }
+    ] }
+  ],
+  "table": [
+    {"rank":1,"team":"T01","played":15,"mp":30,"bp":81.5},
+    {"rank":2,"team":"T02","played":15,"mp":23,"bp":72},
+    {"rank":3,"team":"T03","played":15,"mp":23,"bp":70},
+    {"rank":4,"team":"T04","played":15,"mp":18,"bp":66},
+    {"rank":5,"team":"T05","played":15,"mp":16,"bp":60.5},
+    {"rank":6,"team":"T06","played":15,"mp":15,"bp":60.5},
+    {"rank":7,"team":"T07","played":15,"mp":15,"bp":60},
+    {"rank":8,"team":"T08","played":15,"mp":15,"bp":56.5},
+    {"rank":9,"team":"T09","played":15,"mp":14,"bp":59},
+    {"rank":10,"team":"T10","played":15,"mp":14,"bp":58},
+    {"rank":11,"team":"T11","played":15,"mp":13,"bp":57.5},
+    {"rank":12,"team":"T12","played":15,"mp":13,"bp":54},
+    {"rank":13,"team":"T13","played":15,"mp":9,"bp":55.5},
+    {"rank":14,"team":"T14","played":15,"mp":9,"bp":52},
+    {"rank":15,"team":"T15","played":15,"mp":7,"bp":52},
+    {"rank":16,"team":"T16","played":15,"mp":6,"bp":45}
+  ]
+}

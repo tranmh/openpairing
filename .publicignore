@@ -1,0 +1,23 @@
+# Paths of the private development repository that are NOT part of the public one.
+# scripts/publish-public.sh reads this file from the commit it publishes and
+# leaves every path below out of the snapshot.
+#
+# Format: one literal, repo-relative path per line (no globs); a trailing "/"
+# marks a directory; blank lines and lines starting with "#" are ignored.
+#
+# Every entry needs tests that skip when the path is absent: the public
+# repository runs the same test suite without these files.
+
+docs/tournaments/
+docs/superpowers/
+docs/WinSwiss.chm
+docs/swiss_manager_user_guide.pdf
+bin/javafo.jar
+.claude/settings.local.json
+.claude/projects/
+src/lib/rating-lists/__tests__/fixtures/real/LV-0-csv_v2.zip
+src/lib/rating-lists/__tests__/fixtures/real/LV-9-csv_v2.zip
+src/lib/rating-lists/__tests__/fixtures/real/wertungsportal/LV-0-dwzliste.zip
+
+# The leak guard's patterns name the very strings that must stay private.
+scripts/publish-public.guard

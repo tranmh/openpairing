@@ -1,0 +1,21 @@
+{
+  "response": "feed",
+  "id": 11,
+  "param": {
+    "tournamentName": "Club 960 2026",
+    "round": 2,
+    "board": 1,
+    "result": "*",
+    "chess960": 192,
+    "pairing": [
+      { "fname": "Lars", "lname": "Eriksen" },
+      { "fname": "Anna", "lname": "Fischer" }
+    ],
+    "moves": [
+      { "san": "Nh3", "time": 895000 },
+      { "san": "Nh6", "time": 892000 },
+      { "san": "O-O", "time": 880000 },
+      { "san": "O-O", "time": 871000 }
+    ]
+  }
+}

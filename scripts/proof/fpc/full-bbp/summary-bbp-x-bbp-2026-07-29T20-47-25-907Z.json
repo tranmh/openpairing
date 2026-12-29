@@ -1,0 +1,61 @@
+{
+  "engine": "bbp",
+  "checker": "bbp",
+  "seedStart": 0,
+  "matrixSize": 4860,
+  "executed": 4860,
+  "startedAt": "2026-07-29T06:54:00.475Z",
+  "finishedAt": "2026-07-29T20:47:25.907Z",
+  "total": {
+    "configs": 4860,
+    "clean": 4860,
+    "diverged": 0,
+    "colorOnly": 0,
+    "errors": 0
+  },
+  "byVariant": {
+    "baseline": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "withdrawals": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "late-entries": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "half-point-byes": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "forfeits": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    },
+    "baku": {
+      "configs": 810,
+      "clean": 810,
+      "diverged": 0,
+      "colorOnly": 0,
+      "errors": 0
+    }
+  },
+  "failures": []
+}

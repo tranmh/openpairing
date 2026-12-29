@@ -1,0 +1,1150 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`full regenerate (SWISS) > Chess960 GAME mode: the new games get their positions inside the transaction 1`] = `
+{
+  "body": {
+    "chess960Sp": null,
+    "createdAt": "<Date>",
+    "id": "r2",
+    "koBracketType": null,
+    "koManualResolutions": null,
+    "koParentRoundNumber": null,
+    "koRoundIndex": null,
+    "koTiebreakStage": null,
+    "pairingSystem": null,
+    "pairings": [
+      {
+        "blackPlayer": {
+          "id": "p2",
+          "name": "Player 2",
+          "ratingInternational": 0,
+          "ratingNational": 2080,
+          "startingRank": 2,
+        },
+        "blackPlayerId": "p2",
+        "boardNumber": 1,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-1",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Player 1",
+          "ratingInternational": 0,
+          "ratingNational": 2090,
+          "startingRank": 1,
+        },
+        "whitePlayerId": "p1",
+      },
+      {
+        "blackPlayer": {
+          "id": "p4",
+          "name": "Player 4",
+          "ratingInternational": 0,
+          "ratingNational": 2060,
+          "startingRank": 4,
+        },
+        "blackPlayerId": "p4",
+        "boardNumber": 2,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-2",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p3",
+          "name": "Player 3",
+          "ratingInternational": 0,
+          "ratingNational": 2070,
+          "startingRank": 3,
+        },
+        "whitePlayerId": "p3",
+      },
+      {
+        "blackPlayer": null,
+        "blackPlayerId": null,
+        "boardNumber": 3,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-3",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "BYE",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p5",
+          "name": "Player 5",
+          "ratingInternational": 0,
+          "ratingNational": 2050,
+          "startingRank": 5,
+        },
+        "whitePlayerId": "p5",
+      },
+    ],
+    "roundNumber": 2,
+    "stageId": null,
+    "status": "PAIRED",
+    "tournamentId": "t1",
+    "updatedAt": "<Date>",
+    "wamPhase": null,
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+    "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r2"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "tx.pairing.deleteMany {"where":{"roundId":"r2"}}",
+    "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r2"]},"source":{"kind":"ONLINE"}}}",
+    "tx.pairing.createMany {"data":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","roundId":"r2","whitePlayerId":"p5"}]}",
+    "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r2","status":"PENDING"}}",
+    "stampChess960Positions (tx) [{"accelerationType":"NONE","ageGroups":null,"allBoardsSameColor":false,"allowTeamRegistration":false,"arbiters":null,"autoBackup":true,"boardCount":1,"broadcastRevision":0,"byeRequestCutoffHours":24,"checkBoardOrder":true,"checkInEnabled":false,"chess960":true,"chess960Mode":"GAME","chess960Sp":null,"chiefArbiter":null,"chiefArbiterFideId":null,"clubProtection":false,"clubProtectionMinScore":null,"clubProtectionUntilRound":null,"colorForHome":"WHITE","completedAt":null,"createdAt":"<Date>","createdById":"u1","cutoffDate":null,"databaseKey":null,"dateFrom":null,"dateTo":null,"defaultFeeStatus":"UNPAID","deputyChiefArbiter":null,"descriptionDe":null,"descriptionEn":null,"director":null,"disputeWindowMinutes":60,"email":null,"enterResultsExcluded":false,"entryFeeAmount":null,"eventId":null,"externalRef":null,"externalSource":null,"federation":null,"fideEventCode":null,"fideMode":"NONE","fideModeRevokedAt":null,"fideRatingType":"FIDE_STANDARD","heroImageUrl":null,"id":"t1","initialColor":"AUTO","isInviteOnly":false,"isSchoolTournament":false,"isTestCopy":false,"koBracketFormat":null,"koGamesPerMatch":1,"koGrandFinalMode":null,"koSeedingMethod":null,"koThirdPlaceMatch":false,"koTiebreakArmageddonBlackTime":"4+0","koTiebreakArmageddonWhiteTime":"5+0","koTiebreakBlitzTime":"5+3","koTiebreakPolicy":"MANUAL","koTiebreakRapidTime":"15+10","koTotalRounds":null,"lastSyncedAt":null,"latitude":null,"leagueDeductionTitle":false,"leagueEntryWindowHours":null,"leagueForfeitDeduction":false,"leagueLevel":null,"leagueLineupRules":null,"leagueLineups":false,"leagueMatchPointsDraw":null,"leagueMatchPointsForfeitLoss":null,"leagueMatchPointsLoss":null,"leagueMatchPointsWin":null,"leagueOutcomeHalfBoards":false,"leagueReleaseLineups":false,"leagueReleaseResults":true,"leagueReportEntrySide":"EITHER","leagueReportMode":"DIRECT","leagueSquadRules":null,"leagueStatsMinGames":null,"leagueStrikeWithdrawnPercent":null,"leagueWithdrawnLast":false,"location":null,"longitude":null,"manualPairingAlways":false,"matchPointsForBye":0,"name":"Characterization Open","onlineBaseMinutes":15,"onlineChatEnabled":true,"onlineIncrementSeconds":10,"onlinePlay":false,"organizer":null,"pairingAlgorithm":"DUTCH","pairingEngine":"BBP_PAIRINGS","pairingsAccordingTo":"GAME_POINTS_1_HALF_0","parentDivisionId":null,"playoffDivisionId":null,"pointsForBye":1,"pointsForRequestedBye":0.5,"postponeNoticeDays":null,"postponeOnlyEarlier":false,"privacyVersion":"1.0","prizeCurrency":"EUR","prizeDoublePrizes":"NONE","prizeRounding":"CENT","prizeSplitMethod":"HORT","profileVisibilityDefault":true,"promotionPlayoff":false,"promotionSlots":null,"publicSlug":"characterization-open","ratedFide":false,"ratedNational":false,"ratingMinForRtg0":1000,"registrationDeadline":null,"registrationOpen":false,"registrationToken":null,"relegationMax":null,"relegationPlayoff":false,"relegationSlots":null,"remarks":null,"replays":1,"resultEntryMode":"ARBITER_APPROVE","rounds":5,"rrHostPlayerId":null,"rrMode":"standard","rrSortOrder":"rank","rulesText":null,"rulesUrl":null,"rulesVersion":null,"scheduleLastRounds":"standard","scheduleReturnLeg":"fide","scheduleSwapHomeAway":false,"sortStartRankAuto":true,"sortingDisplay":"NAT_THEN_INT_RATING","sourceContentHash":null,"status":"IN_PROGRESS","targetSize":null,"testCopyOfId":null,"timeControl":null,"timeControlType":"STANDARD","type":"SWISS","unratedDefaultRating":null,"unratedHandling":"ESTIMATE_REQUIRED","updatedAt":"<Date>","visibility":"PUBLISHED","wamKoBracketMode":"BYES_TOP_SEEDS","wamKoEnabled":false,"wamKoGamesPerMatch":1,"wamKoQualifyCount":null,"wamKoSeedingMethod":"BY_GROUP_RANK","website":null},["r2"]]",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":3,"pairings":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"before":{"pairingCount":3,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"entity":{"id":"2","type":"round"},"meta":{"mode":"swiss-full","roundNumber":2},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+    "db.$transaction:commit",
+    "notifyRoundPublished ["r2"]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`full regenerate (SWISS) > a round no longer PAIRED: 400 before planning; under the lock: 400, rolled back 1`] = `
+{
+  "early": {
+    "body": {
+      "error": "tournamentApi.regenerateOnlyWhenPaired",
+    },
+    "log": [],
+    "status": 400,
+  },
+  "locked": {
+    "body": {
+      "error": "tournamentApi.regenerateOnlyWhenPaired",
+    },
+    "log": [
+      "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+      "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+      "db.$transaction:begin",
+      "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+      "db.$transaction:rollback",
+    ],
+    "status": 400,
+  },
+}
+`;
+
+exports[`full regenerate (SWISS) > backup PAIRING_REGENERATED before the transaction; rows replaced under the round lock; ROUND_REGENERATED with both snapshots 1`] = `
+{
+  "body": {
+    "chess960Sp": null,
+    "createdAt": "<Date>",
+    "id": "r2",
+    "koBracketType": null,
+    "koManualResolutions": null,
+    "koParentRoundNumber": null,
+    "koRoundIndex": null,
+    "koTiebreakStage": null,
+    "pairingSystem": null,
+    "pairings": [
+      {
+        "blackPlayer": {
+          "id": "p2",
+          "name": "Player 2",
+          "ratingInternational": 0,
+          "ratingNational": 2080,
+          "startingRank": 2,
+        },
+        "blackPlayerId": "p2",
+        "boardNumber": 1,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-1",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Player 1",
+          "ratingInternational": 0,
+          "ratingNational": 2090,
+          "startingRank": 1,
+        },
+        "whitePlayerId": "p1",
+      },
+      {
+        "blackPlayer": {
+          "id": "p4",
+          "name": "Player 4",
+          "ratingInternational": 0,
+          "ratingNational": 2060,
+          "startingRank": 4,
+        },
+        "blackPlayerId": "p4",
+        "boardNumber": 2,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-2",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p3",
+          "name": "Player 3",
+          "ratingInternational": 0,
+          "ratingNational": 2070,
+          "startingRank": 3,
+        },
+        "whitePlayerId": "p3",
+      },
+      {
+        "blackPlayer": null,
+        "blackPlayerId": null,
+        "boardNumber": 3,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-3",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "HALF_POINT_BYE",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p5",
+          "name": "Player 5",
+          "ratingInternational": 0,
+          "ratingNational": 2050,
+          "startingRank": 5,
+        },
+        "whitePlayerId": "p5",
+      },
+    ],
+    "roundNumber": 2,
+    "stageId": null,
+    "status": "PAIRED",
+    "tournamentId": "t1",
+    "updatedAt": "<Date>",
+    "wamPhase": null,
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+    "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r2"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "tx.pairing.deleteMany {"where":{"roundId":"r2"}}",
+    "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r2"]},"source":{"kind":"ONLINE"}}}",
+    "tx.pairing.createMany {"data":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"HALF_POINT_BYE","roundId":"r2","whitePlayerId":"p5"}]}",
+    "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r2","status":"PENDING"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":3,"pairings":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"HALF_POINT_BYE","whitePlayerId":"p5"}]},"before":{"pairingCount":3,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"entity":{"id":"2","type":"round"},"meta":{"mode":"swiss-full","roundNumber":2},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+    "db.$transaction:commit",
+    "notifyRoundPublished ["r2"]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`full regenerate (SWISS) > the round deleted while waiting for the lock: 404 roundNotFound 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.roundNotFound",
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "db.$transaction:rollback",
+  ],
+  "status": 404,
+}
+`;
+
+exports[`keepPaired (pair the rest) > SWISS: hand-paired board kept, the rest re-paired; backup, lock, ROUND_REGENERATED (swiss-keep-paired), publish 1`] = `
+{
+  "body": {
+    "chess960Sp": null,
+    "createdAt": "<Date>",
+    "id": "r2",
+    "koBracketType": null,
+    "koManualResolutions": null,
+    "koParentRoundNumber": null,
+    "koRoundIndex": null,
+    "koTiebreakStage": null,
+    "pairingSystem": null,
+    "pairings": [
+      {
+        "blackPlayer": {
+          "id": "p3",
+          "name": "Player 3",
+          "ratingInternational": 0,
+          "ratingNational": 2070,
+          "startingRank": 3,
+        },
+        "blackPlayerId": "p3",
+        "boardNumber": 1,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "g21",
+        "isManual": true,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Player 1",
+          "ratingInternational": 0,
+          "ratingNational": 2090,
+          "startingRank": 1,
+        },
+        "whitePlayerId": "p1",
+      },
+      {
+        "blackPlayer": {
+          "id": "p4",
+          "name": "Player 4",
+          "ratingInternational": 0,
+          "ratingNational": 2060,
+          "startingRank": 4,
+        },
+        "blackPlayerId": "p4",
+        "boardNumber": 2,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-1",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p2",
+          "name": "Player 2",
+          "ratingInternational": 0,
+          "ratingNational": 2080,
+          "startingRank": 2,
+        },
+        "whitePlayerId": "p2",
+      },
+      {
+        "blackPlayer": null,
+        "blackPlayerId": null,
+        "boardNumber": 3,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-2",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "BYE",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p5",
+          "name": "Player 5",
+          "ratingInternational": 0,
+          "ratingNational": 2050,
+          "startingRank": 5,
+        },
+        "whitePlayerId": "p5",
+      },
+    ],
+    "roundNumber": 2,
+    "stageId": null,
+    "status": "PAIRED",
+    "tournamentId": "t1",
+    "updatedAt": "<Date>",
+    "wamPhase": null,
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p2","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","id","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "tx.pairing.deleteMany {"where":{"id":{"in":["bye2"]},"roundId":"r2"}}",
+    "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r2"]},"source":{"kind":"ONLINE"}}}",
+    "tx.pairing.update {"data":{"boardNumber":1},"where":{"id":"g21"}}",
+    "tx.pairing.create {"data":{"blackPlayerId":"p4","boardNumber":2,"isManual":false,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p2"}}",
+    "tx.pairing.create {"data":{"blackPlayerId":null,"boardNumber":3,"isManual":false,"result":"BYE","roundId":"r2","whitePlayerId":"p5"}}",
+    "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r2","status":"PENDING"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":3,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"before":{"pairingCount":2,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"entity":{"id":"2","type":"round"},"meta":{"kept":1,"mode":"swiss-keep-paired","paired":3,"roundNumber":2},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+    "db.$transaction:commit",
+    "notifyRoundPublished ["r2"]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`keepPaired (pair the rest) > not SWISS: 400 keepPairedSwissOnly before the round is read 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.keepPairedSwissOnly",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`keepPaired (pair the rest) > the round's pairings changed while waiting for the lock: 409, rolled back 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.regenerateOnlyWhenPaired",
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p2","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","id","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`preview and commit (the digest path) > ?preview=1 writes nothing and runs the engine; committing its hash and token writes exactly that plan without a second engine run 1`] = `
+{
+  "commit": {
+    "body": {
+      "chess960Sp": null,
+      "createdAt": "<Date>",
+      "id": "r2",
+      "koBracketType": null,
+      "koManualResolutions": null,
+      "koParentRoundNumber": null,
+      "koRoundIndex": null,
+      "koTiebreakStage": null,
+      "pairingSystem": null,
+      "pairings": [
+        {
+          "blackPlayer": {
+            "id": "p2",
+            "name": "Player 2",
+            "ratingInternational": 0,
+            "ratingNational": 2080,
+            "startingRank": 2,
+          },
+          "blackPlayerId": "p2",
+          "boardNumber": 1,
+          "chess960Sp": null,
+          "createdAt": "<Date>",
+          "id": "pairing-new-1",
+          "isManual": false,
+          "koBracketSlot": null,
+          "koMatchNumber": null,
+          "result": "NOT_PLAYED",
+          "roundId": "r2",
+          "updatedAt": "<Date>",
+          "whitePlayer": {
+            "id": "p1",
+            "name": "Player 1",
+            "ratingInternational": 0,
+            "ratingNational": 2090,
+            "startingRank": 1,
+          },
+          "whitePlayerId": "p1",
+        },
+        {
+          "blackPlayer": {
+            "id": "p4",
+            "name": "Player 4",
+            "ratingInternational": 0,
+            "ratingNational": 2060,
+            "startingRank": 4,
+          },
+          "blackPlayerId": "p4",
+          "boardNumber": 2,
+          "chess960Sp": null,
+          "createdAt": "<Date>",
+          "id": "pairing-new-2",
+          "isManual": false,
+          "koBracketSlot": null,
+          "koMatchNumber": null,
+          "result": "NOT_PLAYED",
+          "roundId": "r2",
+          "updatedAt": "<Date>",
+          "whitePlayer": {
+            "id": "p3",
+            "name": "Player 3",
+            "ratingInternational": 0,
+            "ratingNational": 2070,
+            "startingRank": 3,
+          },
+          "whitePlayerId": "p3",
+        },
+        {
+          "blackPlayer": null,
+          "blackPlayerId": null,
+          "boardNumber": 3,
+          "chess960Sp": null,
+          "createdAt": "<Date>",
+          "id": "pairing-new-3",
+          "isManual": false,
+          "koBracketSlot": null,
+          "koMatchNumber": null,
+          "result": "BYE",
+          "roundId": "r2",
+          "updatedAt": "<Date>",
+          "whitePlayer": {
+            "id": "p5",
+            "name": "Player 5",
+            "ratingInternational": 0,
+            "ratingNational": 2050,
+            "startingRank": 5,
+          },
+          "whitePlayerId": "p5",
+        },
+      ],
+      "roundNumber": 2,
+      "stageId": null,
+      "status": "PAIRED",
+      "tournamentId": "t1",
+      "updatedAt": "<Date>",
+      "wamPhase": null,
+    },
+    "log": [
+      "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+      "db.$transaction:begin",
+      "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+      "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+      "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r2"}}",
+      "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+      "tx.pairing.deleteMany {"where":{"roundId":"r2"}}",
+      "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r2"]},"source":{"kind":"ONLINE"}}}",
+      "tx.pairing.createMany {"data":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","roundId":"r2","whitePlayerId":"p5"}]}",
+      "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r2","status":"PENDING"}}",
+      "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+      "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":3,"pairings":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"before":{"pairingCount":3,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"entity":{"id":"2","type":"round"},"meta":{"mode":"swiss-full","roundNumber":2},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+      "db.$transaction:commit",
+      "notifyRoundPublished ["r2"]",
+    ],
+    "status": 200,
+  },
+  "preview": {
+    "body": {
+      "blocks": [],
+      "manual": false,
+      "outcome": "rounds",
+      "pairingSystem": "SWISS",
+      "pairingSystemLabel": "tournamentType.SWISS",
+      "preview": true,
+      "previewHash": "<hash>",
+      "previewToken": "<token>",
+      "ready": true,
+      "refusal": null,
+      "roundNumber": 2,
+      "rounds": [
+        {
+          "koBracketType": null,
+          "koParentRoundNumber": null,
+          "koRoundIndex": null,
+          "koTiebreakStage": null,
+          "pairings": [
+            {
+              "blackPlayer": {
+                "id": "p2",
+                "name": "Player 2",
+                "ratingInternational": 0,
+                "ratingNational": 2080,
+                "startingRank": 2,
+                "title": null,
+              },
+              "boardNumber": 1,
+              "id": "preview-2-1",
+              "isManual": false,
+              "koBracketSlot": null,
+              "koMatchNumber": null,
+              "result": "NOT_PLAYED",
+              "whitePlayer": {
+                "id": "p1",
+                "name": "Player 1",
+                "ratingInternational": 0,
+                "ratingNational": 2090,
+                "startingRank": 1,
+                "title": null,
+              },
+            },
+            {
+              "blackPlayer": {
+                "id": "p4",
+                "name": "Player 4",
+                "ratingInternational": 0,
+                "ratingNational": 2060,
+                "startingRank": 4,
+                "title": null,
+              },
+              "boardNumber": 2,
+              "id": "preview-2-2",
+              "isManual": false,
+              "koBracketSlot": null,
+              "koMatchNumber": null,
+              "result": "NOT_PLAYED",
+              "whitePlayer": {
+                "id": "p3",
+                "name": "Player 3",
+                "ratingInternational": 0,
+                "ratingNational": 2070,
+                "startingRank": 3,
+                "title": null,
+              },
+            },
+            {
+              "blackPlayer": null,
+              "boardNumber": 3,
+              "id": "preview-2-3",
+              "isManual": false,
+              "koBracketSlot": null,
+              "koMatchNumber": null,
+              "result": "BYE",
+              "whitePlayer": {
+                "id": "p5",
+                "name": "Player 5",
+                "ratingInternational": 0,
+                "ratingNational": 2050,
+                "startingRank": 5,
+                "title": null,
+              },
+            },
+          ],
+          "roundNumber": 2,
+          "teamPairings": [],
+          "wamPhase": null,
+        },
+      ],
+      "scoresBefore": {
+        "p1": 1,
+        "p2": 0.5,
+        "p3": 1,
+        "p4": 0,
+        "p5": 0.5,
+      },
+      "teamScoresBefore": {},
+    },
+    "log": [
+      "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+    ],
+    "status": 200,
+  },
+}
+`;
+
+exports[`preview and commit (the digest path) > a commit after the inputs changed: 409 PREVIEW_STALE, nothing written 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "PREVIEW_STALE",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.PREVIEW_STALE",
+      "workarounds": [
+        {
+          "id": "previewAgain",
+          "kind": "action",
+          "label": "blocks.workaround.previewAgain",
+        },
+      ],
+    },
+    "code": "PREVIEW_STALE",
+    "error": "tournamentApi.previewStale",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`preview and commit (the digest path) > a forged token: 409 PREVIEW_STALE 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "PREVIEW_STALE",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.PREVIEW_STALE",
+      "workarounds": [
+        {
+          "id": "previewAgain",
+          "kind": "action",
+          "label": "blocks.workaround.previewAgain",
+        },
+      ],
+    },
+    "code": "PREVIEW_STALE",
+    "error": "tournamentApi.previewStale",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`preview and commit (the digest path) > the preview of an unaccepted hand-made round reports the block and plans nothing 1`] = `
+{
+  "body": {
+    "blocks": [
+      {
+        "acknowledged": false,
+        "block": {
+          "ack": "REGENERATE_HAND_MADE_ROUND",
+          "code": "REGENERATE_HAND_MADE_ROUND",
+          "consequence": "blocks.consequence.REGENERATE_HAND_MADE_ROUND",
+          "overridable": true,
+          "reason": "blocks.reason.REGENERATE_HAND_MADE_ROUND",
+          "workarounds": [],
+        },
+        "code": "REGENERATE_HAND_MADE_ROUND",
+        "error": "tournamentApi.regenerateReplacesHandMadePairings",
+      },
+    ],
+    "manual": false,
+    "outcome": null,
+    "pairingSystem": "SWISS",
+    "pairingSystemLabel": "tournamentType.SWISS",
+    "preview": true,
+    "previewHash": null,
+    "previewToken": null,
+    "ready": false,
+    "refusal": null,
+    "roundNumber": 2,
+    "rounds": [],
+    "scoresBefore": {},
+    "teamScoresBefore": {},
+  },
+  "log": [],
+  "status": 200,
+}
+`;
+
+exports[`the cut-seeded stage block (STAGE_SYSTEM_NOT_WIRED) > a round of a cut-seeded stage: 409 block, nothing planned 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "STAGE_SYSTEM_NOT_WIRED",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.STAGE_SYSTEM_NOT_WIRED",
+      "workarounds": [
+        {
+          "href": "/tournaments/t1/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+      ],
+    },
+    "code": "STAGE_SYSTEM_NOT_WIRED",
+    "error": "stagesApi.stageSystemNotYetSupported",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`the cut-seeded stage block (STAGE_SYSTEM_NOT_WIRED) > its preview: 200 with the block, no plan 1`] = `
+{
+  "body": {
+    "blocks": [
+      {
+        "acknowledged": false,
+        "block": {
+          "ack": null,
+          "code": "STAGE_SYSTEM_NOT_WIRED",
+          "consequence": null,
+          "overridable": false,
+          "reason": "blocks.reason.STAGE_SYSTEM_NOT_WIRED",
+          "workarounds": [
+            {
+              "href": "/tournaments/t1/pairings",
+              "id": "openPairings",
+              "kind": "link",
+              "label": "blocks.workaround.openPairings",
+            },
+          ],
+        },
+        "code": "STAGE_SYSTEM_NOT_WIRED",
+        "error": "stagesApi.stageSystemNotYetSupported",
+      },
+    ],
+    "manual": false,
+    "outcome": null,
+    "pairingSystem": "SWISS",
+    "pairingSystemLabel": "tournamentType.SWISS",
+    "preview": true,
+    "previewHash": null,
+    "previewToken": null,
+    "ready": false,
+    "refusal": null,
+    "roundNumber": 2,
+    "rounds": [],
+    "scoresBefore": {},
+    "teamScoresBefore": {},
+  },
+  "log": [],
+  "status": 200,
+}
+`;
+
+exports[`the hand-made round block (REGENERATE_HAND_MADE_ROUND) > a pairing placed by hand while waiting for the lock: 409 under the lock, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "REGENERATE_HAND_MADE_ROUND",
+      "code": "REGENERATE_HAND_MADE_ROUND",
+      "consequence": "blocks.consequence.REGENERATE_HAND_MADE_ROUND",
+      "overridable": true,
+      "reason": "blocks.reason.REGENERATE_HAND_MADE_ROUND",
+      "workarounds": [],
+    },
+    "code": "REGENERATE_HAND_MADE_ROUND",
+    "error": "tournamentApi.regenerateReplacesHandMadePairings",
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+    "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r2"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`the hand-made round block (REGENERATE_HAND_MADE_ROUND) > acknowledged (?ack=): BLOCK_OVERRIDDEN in the transaction before the rebuild 1`] = `
+{
+  "body": {
+    "chess960Sp": null,
+    "createdAt": "<Date>",
+    "id": "r2",
+    "koBracketType": null,
+    "koManualResolutions": null,
+    "koParentRoundNumber": null,
+    "koRoundIndex": null,
+    "koTiebreakStage": null,
+    "pairingSystem": null,
+    "pairings": [
+      {
+        "blackPlayer": {
+          "id": "p2",
+          "name": "Player 2",
+          "ratingInternational": 0,
+          "ratingNational": 2080,
+          "startingRank": 2,
+        },
+        "blackPlayerId": "p2",
+        "boardNumber": 1,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-1",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Player 1",
+          "ratingInternational": 0,
+          "ratingNational": 2090,
+          "startingRank": 1,
+        },
+        "whitePlayerId": "p1",
+      },
+      {
+        "blackPlayer": {
+          "id": "p4",
+          "name": "Player 4",
+          "ratingInternational": 0,
+          "ratingNational": 2060,
+          "startingRank": 4,
+        },
+        "blackPlayerId": "p4",
+        "boardNumber": 2,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-2",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p3",
+          "name": "Player 3",
+          "ratingInternational": 0,
+          "ratingNational": 2070,
+          "startingRank": 3,
+        },
+        "whitePlayerId": "p3",
+      },
+      {
+        "blackPlayer": null,
+        "blackPlayerId": null,
+        "boardNumber": 3,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-3",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "BYE",
+        "roundId": "r2",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p5",
+          "name": "Player 5",
+          "ratingInternational": 0,
+          "ratingNational": 2050,
+          "startingRank": 5,
+        },
+        "whitePlayerId": "p5",
+      },
+    ],
+    "roundNumber": 2,
+    "stageId": null,
+    "status": "PAIRED",
+    "tournamentId": "t1",
+    "updatedAt": "<Date>",
+    "wamPhase": null,
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4","p5"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r2"]",
+    "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+    "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r2"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"entity":{"id":"2","type":"round"},"meta":{"action":"regenerate","block":"REGENERATE_HAND_MADE_ROUND","roundNumber":2},"tournamentId":"t1","type":"BLOCK_OVERRIDDEN"}]",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "tx.pairing.deleteMany {"where":{"roundId":"r2"}}",
+    "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r2"]},"source":{"kind":"ONLINE"}}}",
+    "tx.pairing.createMany {"data":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","roundId":"r2","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","roundId":"r2","whitePlayerId":"p5"}]}",
+    "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r2","status":"PENDING"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r2"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":3,"pairings":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p3"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"before":{"pairingCount":3,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"},{"blackPlayerId":null,"boardNumber":3,"result":"BYE","whitePlayerId":"p5"}]},"entity":{"id":"2","type":"round"},"meta":{"mode":"swiss-full","roundNumber":2},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+    "db.$transaction:commit",
+    "notifyRoundPublished ["r2"]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`the hand-made round block (REGENERATE_HAND_MADE_ROUND) > without acknowledgement: 409 before the engine runs, no backup 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "REGENERATE_HAND_MADE_ROUND",
+      "code": "REGENERATE_HAND_MADE_ROUND",
+      "consequence": "blocks.consequence.REGENERATE_HAND_MADE_ROUND",
+      "overridable": true,
+      "reason": "blocks.reason.REGENERATE_HAND_MADE_ROUND",
+      "workarounds": [],
+    },
+    "code": "REGENERATE_HAND_MADE_ROUND",
+    "error": "tournamentApi.regenerateReplacesHandMadePairings",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`the system gate (RISK-027) — all seven types > ROUND_ROBIN manual: a full regenerate pairs the field with the engine (no Swiss round-1 preflight) 1`] = `
+{
+  "body": {
+    "chess960Sp": null,
+    "createdAt": "<Date>",
+    "id": "r1",
+    "koBracketType": null,
+    "koManualResolutions": null,
+    "koParentRoundNumber": null,
+    "koRoundIndex": null,
+    "koTiebreakStage": null,
+    "pairingSystem": null,
+    "pairings": [
+      {
+        "blackPlayer": {
+          "id": "p2",
+          "name": "Player 2",
+          "ratingInternational": 0,
+          "ratingNational": null,
+          "startingRank": 2,
+        },
+        "blackPlayerId": "p2",
+        "boardNumber": 1,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-1",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r1",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p1",
+          "name": "Player 1",
+          "ratingInternational": 0,
+          "ratingNational": null,
+          "startingRank": 1,
+        },
+        "whitePlayerId": "p1",
+      },
+      {
+        "blackPlayer": {
+          "id": "p4",
+          "name": "Player 4",
+          "ratingInternational": 0,
+          "ratingNational": null,
+          "startingRank": 4,
+        },
+        "blackPlayerId": "p4",
+        "boardNumber": 2,
+        "chess960Sp": null,
+        "createdAt": "<Date>",
+        "id": "pairing-new-2",
+        "isManual": false,
+        "koBracketSlot": null,
+        "koMatchNumber": null,
+        "result": "NOT_PLAYED",
+        "roundId": "r1",
+        "updatedAt": "<Date>",
+        "whitePlayer": {
+          "id": "p3",
+          "name": "Player 3",
+          "ratingInternational": 0,
+          "ratingNational": null,
+          "startingRank": 3,
+        },
+        "whitePlayerId": "p3",
+      },
+    ],
+    "roundNumber": 1,
+    "stageId": null,
+    "status": "PAIRED",
+    "tournamentId": "t1",
+    "updatedAt": "<Date>",
+    "wamPhase": null,
+  },
+  "log": [
+    "engine.generatePairings [{"engine":"BBP_PAIRINGS","players":["p1","p2","p3","p4"]}]",
+    "createAutoBackup ["t1","PAIRING_REGENERATED",1]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["r1"]",
+    "tx.onlineGame.findFirst {"select":["id"],"where":{"roundId":"r1","status":{"in":["ACTIVE","PAUSED","FINISHED"]}}}",
+    "tx.pairing.findFirst {"select":["id"],"where":{"isManual":true,"roundId":"r1"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r1"}}",
+    "tx.pairing.deleteMany {"where":{"roundId":"r1"}}",
+    "tx.broadcastGame.deleteMany {"where":{"boardPairingId":null,"pairingId":null,"roundId":{"in":["r1"]},"source":{"kind":"ONLINE"}}}",
+    "tx.pairing.createMany {"data":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","roundId":"r1","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","roundId":"r1","whitePlayerId":"p3"}]}",
+    "tx.excludedRound.updateMany {"data":{"status":"APPROVED"},"where":{"roundId":"r1","status":"PENDING"}}",
+    "tx.pairing.findMany {"orderBy":{"boardNumber":"asc"},"select":["blackPlayerId","boardNumber","result","whitePlayerId"],"where":{"roundId":"r1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"pairingCount":2,"pairings":[{"blackPlayerId":"p2","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p3"}]},"before":{"pairingCount":2,"pairings":[{"blackPlayerId":"p3","boardNumber":1,"result":"NOT_PLAYED","whitePlayerId":"p1"},{"blackPlayerId":"p4","boardNumber":2,"result":"NOT_PLAYED","whitePlayerId":"p2"}]},"entity":{"id":"1","type":"round"},"meta":{"mode":"round-robin-manual-full","roundNumber":1},"tournamentId":"t1","type":"ROUND_REGENERATED"}]",
+    "db.$transaction:commit",
+    "notifyRoundPublished ["r1"]",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`the system gate (RISK-027) — all seven types > only SWISS and a manual round robin pass; every other system answers 400 REGENERATE_SWISS_ONLY 1`] = `
+{
+  "KNOCKOUT": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+  "KNOCKOUT_TEAM": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+  "ROUND_ROBIN manual": {
+    "body": "<round>",
+    "status": 200,
+  },
+  "ROUND_ROBIN standard": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+  "RR_TEAM": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+  "SWISS": {
+    "body": "<round>",
+    "status": 200,
+  },
+  "SWISS_TEAM": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+  "WAM": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+}
+`;
+
+exports[`the system gate (RISK-027) — all seven types > the stage system wins: a knockout stage of a Swiss tournament refused, a Swiss stage of a round robin allowed 1`] = `
+{
+  "ROUND_ROBIN tournament, SWISS stage": {
+    "body": "<round>",
+    "status": 200,
+  },
+  "SWISS tournament, KNOCKOUT stage": {
+    "body": {
+      "code": "REGENERATE_SWISS_ONLY",
+      "error": "tournamentApi.regenerateSwissOnly",
+    },
+    "status": 400,
+  },
+}
+`;

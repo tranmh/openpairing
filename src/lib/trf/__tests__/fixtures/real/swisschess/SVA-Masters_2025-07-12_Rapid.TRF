@@ -1,0 +1,66 @@
+005 SWISS-CHESS  Software for tournament organisation (9.52) / FIDE-Mode: NO
+005 Organiser A
+005 0000000000
+005 Youth tournament 11 Rapid
+005 9 Runden Schweizer System mit je 12 Min. +3 Sek. pro Zug
+005 12 Minuten plus 3 Sekunden pro Zug
+
+012 Youth tournament 11 Rapid (FIDE-Event-Code: )
+022 Town A
+032 GER
+042 12.07.2025
+052 12.07.2025
+062 42
+072 41
+082 6
+092 Individual: Swiss-System (Standard)
+102 Arbiter B
+112 ; ; ; 
+122 alle/0,2
+132                                                                                        25/07/12  25/07/12  25/07/12  25/07/12  25/07/12  25/07/12  25/07/12  25/07/12  25/07/12  
+
+DDD SSSS ATTT NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN RRRR FFF IIIIIIIIIII BBBB/BB/BB PPPP RRRR  1111 1 1  2222 2 2  3333 3 3  4444 4 4  5555 5 5  6666 6 6  7777 7 7  8888 8 8  9999 9 9
+001    1 M  f Player 0001,Test                  2363 GER     0000001 1971/  /    8.0    1    22 b 1    12 w 1    16 b 1     9 w =     3 b 1     6 w 1     2 b 1    31 w 1    17 b =
+001    2 M  f Player 0029,Test                  2286 GER     0000029 1994/  /    7.0    2    23 w 1    11 b 1    17 w 0    13 b 1     7 w 1     9 b 1     1 w 0     5 b 1    16 w 1
+001    3 M    Player 0023,Test                  2151 GER    99000023 1983/  /    5.5   10    24 b 1    14 w 1    18 b =    10 w 1     1 w 0    31 b 0    13 w 1    17 b 0    19 w 1
+001    4 M    Player 0104,Test                  2127 GER    99000104 1984/  /    5.0   16    25 w 1    17 b 0    31 w 1    21 b 0    26 w 1    27 b 1     7 w 0    23 b 0    30 w 1
+001    5 M    Player 0002,Test                  2091 GER    99000002 2008/  /    5.5   12    26 b 1    16 w 0    24 b 1    27 w 1    21 b =    18 w 1    10 b 1     2 w 0     9 w 0
+001    6 M    Player 0003,Test                  2020 GER    99000003 2008/  /    7.0    3    27 w 1    21 b 1     9 w 0    23 b 1    11 w 1     1 b 0    30 w 1     7 b 1    31 w 1
+001    7 M    Player 0105,Test                  2033 IND     0000105 1990/  /    6.0    6    28 b 1    18 w 0    26 b 1    16 w 1     2 b 0    21 w 1     4 b 1     6 w 0    14 b 1
+001    8 M    Player 0085,Test                  1976 GER    99000085 2008/  /    4.5   20    29 w 1    19 b =    13 w 0    33 b 1    18 b 0    22 w 1    21 b 1    16 w 0    10 b 0
+001    9 M    Player 0106,Test                  1976 GER    99000106 1994/  /    6.5    4    30 b 1    20 w 1     6 b 1     1 b =    17 w 1     2 w 0    31 b 0    10 w 1     5 b 1
+001   10 M    Player 0107,Test                  1949 GER   990000107 2009/  /    5.5   11    31 w =    15 b 1    19 w 1     3 b 0    13 w 1    17 b 1     5 w 0     9 b 0     8 w 1
+001   11 M    Player 0043,Test                  1931 GER     0000043 1963/  /    4.0   24    32 b 1     2 w 0    28 b 1    30 w 1     6 b 0    16 w 0    17 w 0    27 b 0    40 b 1
+001   12 M    Player 0045,Test                  1935 GER    99000045 2006/  /    5.0   17    33 w 1     1 b 0    27 w 0    28 b 1    36 w 1    30 b 0    23 w 0    40 b 1    29 b 1
+001   13 M    Player 0108,Test                  1895 GER     0000108 1994/  /    5.5   13    34 b =    36 w 1     8 b 1     2 w 0    10 b 0    19 w 1     3 b 0    20 w 1    15 b 1
+001   14 M    Player 0047,Test                  1915 GER    99000047 2005/  /    5.0   18    35 w 1     3 b 0    23 w 0    32 b 0    33 w 1    26 b 1    27 w 1    30 b 1     7 w 0
+001   15 M    Player 0050,Test                  1839 GER     0000050 1957/  /    4.5   23    36 b 0    10 w 0    39 b 1    42 w 1    27 b 0    40 w 1    35 b =    21 w 1    13 w 0
+001   16 M    Player 0086,Test                  1852 GER    99000086 2010/  /    6.0    5    37 w 1     5 b 1     1 w 0     7 b 0    32 w 1    11 b 1    18 w 1     8 b 1     2 b 0
+001   17 M    Player 0082,Test                  1822 GER    99000082 2013/  /    6.0    7    38 b 1     4 w 1     2 b 1    18 w =     9 b 0    10 w 0    11 b 1     3 w 1     1 w =
+001   18 M    Player 0058,Test                  1909 GER    99000058 1995/  /    6.0    8    39 w 1     7 b 1     3 w =    17 b =     8 w 1     5 b 0    16 b 0    29 w 1    23 w 1
+001   19 M    Player 0109,Test                  1774 GER    99000109 2012/  /    4.5   21    40 b +     8 w =    10 b 0    29 b 1    31 w 0    13 b 0    24 w 1    35 w 1     3 b 0
+001   20 M    Player 0062,Test                  1795 GER    99000062 2007/  /    4.5   22    41 w 1     9 b 0    29 w =    31 b 0    22 w 0    38 b 1    33 w 1    13 b 0    35 w 1
+001   21 M    Player 0013,Test                  1773 UKR    99000013 2003/  /    4.5   19    42 b 1     6 w 0    36 b 1     4 w 1     5 w =     7 b 0     8 w 0    15 b 0    22 w 1
+001   22 M    Player 0094,Test                  1757 GER    99000094 1974/  /    3.5   29     1 w 0    33 b =    30 b 0    25 w 1    20 b 1     8 b 0    29 w 0    28 w 1    21 b 0
+001   23 M    Player 0026,Test                  1769 GER    99000026 2005/  /    5.0   14     2 b 0    32 w 1    14 b 1     6 w 0    30 b 0    36 w 1    12 b 1     4 w 1    18 b 0
+001   24 M    Player 0110,Test                  1749 GER    99000110 1993/  /    3.5   35     3 w 0    35 b 1     5 w 0    36 b 0    41 w 1    29 b =    19 b 0    33 w =    38 b =
+001   25 M    Player 0017,Test                  1711 GER    99000017 1969/  /    4.0   34     4 b 0    38 w =    34 b =    22 b 0    37 w =    42 w 0    39 b 1    41 w 1    32 w =
+001   26 M    Player 0092,Test                  1714 GER    99000092 2006/  /    2.5   39     5 w 0    37 b 1     7 w 0    35 b 1     4 b 0    14 w 0    36 b 0    34 w =    28 b 0
+001   27 M    Player 0016,Test                  1779 GER    99000016 2011/  /    5.0   15     6 b 0    40 w 1    12 b 1     5 b 0    15 w 1     4 w 0    14 b 0    11 w 1    36 b 1
+001   28 M    Player 0111,Test                  1701 GER    99000111 1994/  /    3.5   33     7 w 0    39 b 1    11 w 0    12 w 0    40 b 0    41 b 1    42 w =    22 b 0    26 w 1
+001   29 M    Player 0027,Test                  1699 GER    99000027 1946/  /    4.0   27     8 b 0    42 w 1    20 b =    19 w 0    34 b 1    24 w =    22 b 1    18 b 0    12 w 0
+001   30 M    Player 0065,Test                  1801 GER    99000065 2008/  /    4.0   25     9 w 0    41 b 1    22 w 1    11 b 0    23 w 1    12 w 1     6 b 0    14 w 0     4 b 0
+001   31 M    Player 0068,Test                  1688 GER    99000068 2012/  /    5.5    9    10 b =    34 w 1     4 b 0    20 w 1    19 b 1     3 w 1     9 w 1     1 b 0     6 b 0
+001   32 W    Player 0112,Test                  1655 GER   990000112 2006/  /    3.5   31    11 w 0    23 b 0    41 w 1    14 w 1    16 b 0    35 b 0    40 w 0    39 w 1    25 b =
+001   33 M    Player 0113,Test                  1650 GER    99000113 2011/  /    4.0   28    12 b 0    22 w =    38 b 1     8 w 0    14 b 0    34 w 1    20 b 0    24 b =    42 w 1
+001   34 M    Player 0070,Test                  1659 GER     0000070 1960/  /    4.0   32    13 w =    31 b 0    25 w =    38 b 1    29 w 0    33 b 0    37 w =    26 b =    39 w 1
+001   35 W    Player 0071,Test                  1664 GER    99000071 2012/  /    3.5   30    14 b 0    24 w 0    40 b 1    26 w 0    42 b 1    32 w 1    15 w =    19 b 0    20 b 0
+001   36 M    Player 0114,Test                  1631 GER    99000114 2011/  /    4.0   26    15 w 1    13 b 0    21 w 0    24 w 1    12 b 0    23 b 0    26 w 1    42 b 1    27 w 0
+001   37 M    Player 0115,Test                  1452 GER    99000115 2011/  /    3.0   38    16 b 0    26 w 0    42 b 0    40 w 0    25 b =    39 w 1    34 b =    38 w 0    41 b 1
+001   38 M    Player 0116,Test                  1441 GER   990000116 2011/  /    3.5   37    17 w 0    25 b =    33 w 0    34 w 0    39 b 1    20 w 0    41 b =    37 b 1    24 w =
+001   39 M    Player 0117,Test                  1437 GER    99000117 1968/  /    0.0   42    18 b 0    28 w 0    15 w 0    41 b 0    38 w 0    37 b 0    25 w 0    32 b 0    34 b 0
+001   40 M    Player 0069,Test                  1806 ARM    99000069 1993/  /    3.0   36    19 w -    27 b 0    35 w 0    37 b 1    28 w 1    15 b 0    32 b 1    12 w 0    11 w 0
+001   41 M    Player 0076,Test                  1542 GER   990000076 2015/  /    1.5   41    20 b 0    30 w 0    32 b 0    39 w 1    24 b 0    28 w 0    38 w =    25 b 0    37 w 0
+001   42 M    Player 0118,Test                       GER   990000118 2006/  /    2.5   40    21 w 0    29 b 0    37 w 1    15 b 0    35 w 0    25 b 1    28 b =    36 w 0    33 b 0
+
+

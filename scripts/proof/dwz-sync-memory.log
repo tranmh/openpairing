@@ -1,0 +1,14 @@
+[proof:dwz] Reading zip from /tmp/dwz-lv0.zip...
+[proof:dwz] Loaded 2.4 MB.
+[proof:dwz] RatingList row id=cmopvkw1100006mw2ft29alqh
+[proof:dwz] Streaming entries in batches of 1000, baseline heap 38 MB...
+[proof:dwz] ...10000 entries inserted (heap 43 MB)
+[proof:dwz] ...20000 entries inserted (heap 52 MB)
+[proof:dwz] ...30000 entries inserted (heap 60 MB)
+[proof:dwz] ...40000 entries inserted (heap 56 MB)
+[proof:dwz] ...50000 entries inserted (heap 64 MB)
+[proof:dwz] ...60000 entries inserted (heap 72 MB)
+[proof:dwz] ...70000 entries inserted (heap 41 MB)
+[proof:dwz] ...80000 entries inserted (heap 44 MB)
+[proof:dwz] ...90000 entries inserted (heap 59 MB)
+[proof:dwz] Done. playerCount=98992 validityPeriod=202652 elapsed=24.3s peakHeap=72 MB finalHeap=46 MB

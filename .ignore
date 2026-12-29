@@ -1,0 +1,52 @@
+# Patterns here keep Claude Code from traversing directories that
+# are large, generated, or otherwise not useful for code reading.
+# Mirror the .gitignore for the obvious ones, then add Claude-specific entries.
+
+# --- build / generated ---
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma generated client (regenerate via `npx prisma generate`)
+src/generated/
+
+# Service worker build output
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
+
+# --- test artefacts ---
+playwright-report/
+test-results/
+/screenshots/
+e2e/fixtures/slug-id-map.json
+
+# --- binaries ---
+bin/bbpPairings
+bin/bbpPairings.exe
+*.class
+
+# --- backups + bootstrap secrets ---
+/backups/
+admin.yml
+
+# --- worktrees (Claude tabs run here in parallel) ---
+.claude/worktrees/
+
+# --- vendored docs / large binary docs ---
+docs/swiss_manager_user_guide.pdf
+docs/WinSwiss.chm
+
+# --- editor / OS noise ---
+.DS_Store
+*.pem
+
+# --- env files ---
+.env
+.env.*
+!.env.example

@@ -1,0 +1,11 @@
+{
+  "$comment": [
+    "Exemptions from the client raw-fetch guard (client-api/no-raw-fetch in eslint.config.mjs, at error in every client file; definition of a raw call: src/lib/client/raw-fetch-seam.mjs).",
+    "The only way to keep a raw global fetch call is `// eslint-disable-next-line client-api/no-raw-fetch -- <reason>` on the line above it. Every file that carries such a disable is listed here with the same reason; src/lib/client/__tests__/raw-fetch-sweep.test.ts fails when the list and the code disagree.",
+    "Both current entries are the default of an injected fetch seam: the global fetch passed to a module that takes `fetch` / `fetchImpl` as a parameter so its tests can inject a stub."
+  ],
+  "disabledCalls": {
+    "src/components/tournament/stage-builder-model.ts": "default of the injected fetchImpl seam",
+    "src/components/tournament/use-player-actions.ts": "default of the injected fetch seam of createResortActions"
+  }
+}

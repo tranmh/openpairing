@@ -1,0 +1,11 @@
+-- Grade-level categories of school tournaments (FINDING-12 of
+-- docs/plans/altbach-day-findings.md): a category of type GRADE holds the
+-- players whose grade (Player.klassenstufe, e.g. "5a", "Kl 3/4") lies in
+-- minValue..maxValue.
+--
+-- Impact: every row survives; no column, default or backfill changes.
+-- ALTER TYPE ... ADD VALUE is non-rewriting (no table scan, catalog-only, a
+-- brief lock on the type). Rollback: none, forward-fix only (Postgres cannot
+-- drop an enum value; the value stays unused if the feature is reverted).
+-- Standalone statement, no BEGIN/COMMIT (see 20260527205021).
+ALTER TYPE "CategoryType" ADD VALUE IF NOT EXISTS 'GRADE';

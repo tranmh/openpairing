@@ -1,0 +1,243 @@
+{
+  "source": "lineups.json (Portal64 ergebnis/observer/*.php, recorded by scripts/portal64-oracle/run.ts); compared with src/lib/league/lineup-rules.ts (Phase 4; team lists since the league WTO port, phase 2); findings in docs/plans/team-leagues-diff-findings.md, \"Portal64 oracle\"",
+  "knownDifferences": {
+    "not-in-squad": {
+      "finding": "P16",
+      "rules": [
+        "boardOrder",
+        "notInSquad",
+        "tooHigh"
+      ],
+      "why": "Portal64 has no eligibility observer: a player outside the squad list gets no rank and is reported as a board-order and a too-high violation. OpenPairing reports what is wrong — a player outside the squad list (notInSquad, the eligibility rule of SVW WTO § 13 / DSB TO H-2.4) — and judges the order of the squad players alone, which is correct (1, 2, 3, 5, 6, 7, 8)."
+    },
+    "empty-board1": {
+      "finding": "P17",
+      "rules": [
+        "emptyNotLast"
+      ],
+      "why": "Portal64's isEntfaelltZuletzt never checks board 1 (it walks boards 1..n of a 0-based array), so an empty board 1 above seven staffed boards passes. SVW WTO § 14 (3) Satz 2 puts the empty boards at the end: OpenPairing reports it (a Portal64 bug)."
+    },
+    "empty-board1-and-5": {
+      "finding": "P17",
+      "rules": [
+        "emptyNotLast"
+      ],
+      "why": "The same Portal64 bug as empty-board1: isEntfaelltZuletzt never looks at board 1, so its first gap is board 5 and it reports the staffed boards 6–8 only. OpenPairing's first gap is board 1: the staffed boards 2–4 and 6–8 follow it (SVW WTO § 14 (3) Satz 2)."
+    },
+    "team2-higher-regular-board1": {
+      "finding": "P18",
+      "rules": [
+        "teamList"
+      ],
+      "why": "None of the observers the oracle runs checks a player outside the fielding team's list. Portal64 keeps one Kader per team; a higher team's regular is not in the lower team's, so he has no rank. Since the league WTO port (phase 2; SVW WTO § 12 (1) / (3)) OpenPairing judges eligibility by the team's list alone: he is reported as teamList (not on this team's list), and the order rules judge the players of the list only. On board 1 Portal64's missing rank compares as nothing: it is silent."
+    },
+    "team2-higher-regular-board6": {
+      "finding": "P18",
+      "rules": [
+        "boardOrder",
+        "teamList",
+        "tooHigh"
+      ],
+      "why": "None of the observers the oracle runs checks a player outside the fielding team's list. Portal64 keeps one Kader per team; a higher team's regular is not in the lower team's, so he has no rank. Since the league WTO port (phase 2; SVW WTO § 12 (1) / (3)) OpenPairing judges eligibility by the team's list alone: he is reported as teamList (not on this team's list), and the order rules judge the players of the list only. Below board 1 Portal64's missing rank fires board order and too high (no rank named); OpenPairing places nobody without a list place, so its board order and too-high answers differ."
+    },
+    "team3-higher-regular": {
+      "finding": "P18",
+      "rules": [
+        "boardOrder",
+        "teamList",
+        "tooHigh"
+      ],
+      "why": "None of the observers the oracle runs checks a player outside the fielding team's list. Portal64 keeps one Kader per team; a higher team's regular is not in the lower team's, so he has no rank. Since the league WTO port (phase 2; SVW WTO § 12 (1) / (3)) OpenPairing judges eligibility by the team's list alone: he is reported as teamList (not on this team's list), and the order rules judge the players of the list only. Below board 1 Portal64's missing rank fires board order and too high (no rank named); OpenPairing places nobody without a list place, so its board order and too-high answers differ."
+    },
+    "team2-substitute-above-on-board8": {
+      "finding": "P18",
+      "rules": [
+        "boardOrder",
+        "tooHigh"
+      ],
+      "why": "Portal64's Kader sorts a substitute by club rank, above the team's regulars (place 1). SVW WTO § 12 (1) Satz 2 puts the regulars first on a team's list (\"wovon mindestens die ersten acht Spieler Stammspieler sein müssen\"): since the league WTO port the substitute is a reserve of the team, listed after its regulars, so on board 8 he is in order. Portal64 reports board order and too high at place 1."
+    },
+    "forfeits-below-cap": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" Since the league WTO port (phase 4) forfeitCap counts the player's forfeits for this team in earlier matches and fires at the cap (2), at the next nomination; this board's own forfeit is not counted. Portal64 counts the earlier forfeits plus this board's and fires above the cap (> 2). Here two earlier forfeits and no forfeit on this board: Portal64 is silent, OpenPairing reports the player no longer eligible (count 2, limit 2)."
+    },
+    "forfeits-at-cap": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" Since the league WTO port (phase 4) forfeitCap counts the player's forfeits for this team in earlier matches and fires at the cap (2), at the next nomination; this board's own forfeit is not counted. Portal64 counts the earlier forfeits plus this board's and fires above the cap (> 2). Here two earlier forfeits and a forfeit on this board: both report the rule, Portal64 with count 3 (this board included), OpenPairing with count 2 (earlier matches only)."
+    },
+    "guests-row-twice": {
+      "finding": "P23",
+      "rules": [
+        "guestQuota"
+      ],
+      "why": "Portal64's anzahlGastspieler counts Gastspieler rows (COUNT over the join), so a guest whose row is stored twice counts twice. A guest quota counts players (\"Gastspieler\"): OpenPairing counts distinct persons. Rows of another club or of last season agree (both ignore them)."
+    },
+    "guests-random-05": {
+      "finding": "P23",
+      "rules": [
+        "guestQuota"
+      ],
+      "why": "Portal64's anzahlGastspieler counts Gastspieler rows (COUNT over the join), so a guest whose row is stored twice counts twice. A guest quota counts players (\"Gastspieler\"): OpenPairing counts distinct persons. Rows of another club or of last season agree (both ignore them)."
+    },
+    "guests-random-19": {
+      "finding": "P23",
+      "rules": [
+        "guestQuota"
+      ],
+      "why": "Portal64's anzahlGastspieler counts Gastspieler rows (COUNT over the join), so a guest whose row is stored twice counts twice. A guest quota counts players (\"Gastspieler\"): OpenPairing counts distinct persons. Rows of another club or of last season agree (both ignore them)."
+    },
+    "guests-random-30": {
+      "finding": "P23",
+      "rules": [
+        "guestQuota"
+      ],
+      "why": "Portal64's anzahlGastspieler counts Gastspieler rows (COUNT over the join), so a guest whose row is stored twice counts twice. A guest quota counts players (\"Gastspieler\"): OpenPairing counts distinct persons. Rows of another club or of last season agree (both ignore them)."
+    },
+    "guests-quota-zero": {
+      "finding": "P23",
+      "rules": [
+        "guestQuota"
+      ],
+      "why": "Portal64's anzahlGastspieler returns at once when the quota (getAnzGastspieler) is 0: 0 means \"no limit\" there. In OpenPairing an explicit 0 in leagueLineupRules.guestsPerMatch means no guest may play and null / a missing key means the rule is off (the SVW WTO sets no per-match guest quota; § 12 (1) limits guests per list)."
+    },
+    "forfeits-against-current-opponent": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-double-forfeit": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-01": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-02": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-05": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-06": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-07": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-08": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-09": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-13": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-15": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-16": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-18": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-20": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-22": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-23": {
+      "finding": "P20",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "SVW WTO § 14 (3) Satz 4: \"Tritt ein Spieler innerhalb einer Mannschaft zweimal kampflos nicht an, verliert er für diese Mannschaft die Spielberechtigung.\" OpenPairing counts the player's forfeit losses for this team in earlier matches and refuses him once they reach the cap (he has lost his eligibility before this match); Portal64 (anzahlKampflose, maxByes) adds this board's forfeit and reports only when the sum exceeds the cap. Seeded histories with other outcomes (forfeit wins, games) agree: both count forfeit losses only."
+    },
+    "forfeits-random-26": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-28": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    },
+    "forfeits-random-30": {
+      "finding": "P24",
+      "rules": [
+        "forfeitCap"
+      ],
+      "why": "Portal64's anzahlKampflose leaves out every game against today's opponent (ee2.MFTID != gegner), meant for this match's own rows but also dropping the first leg of a double round robin. SVW WTO § 14 (3) Satz 4 counts every forfeit \"innerhalb einer Mannschaft\", whoever the opponent was: OpenPairing counts them (the P20 difference may show in the same case)."
+    }
+  }
+}

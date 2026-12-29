@@ -1,0 +1,6 @@
+{
+  "dutch_2025_C5.trf":   { "players": 6,   "rounds": 3,  "roundsWithData": 3, "version": "TRF16", "type": "SWISS",      "shouldImport": true,  "maxWarnings": 50 },
+  "dutch_2025_C9.trf":   { "players": 5,   "rounds": 3,  "roundsWithData": 1, "version": "TRF16", "type": "SWISS",      "shouldImport": true,  "maxWarnings": 50 },
+  "grandmommyscup.trf":  { "players": 249, "rounds": 14, "version": "TRF26", "type": "TEAM_SWISS", "shouldImport": false, "rejectReason": "TEAM_TOURNAMENT" },
+  "trf26_team.trf":      { "players": 2,   "rounds": 5,  "version": "TRF26", "type": "TEAM_SWISS", "shouldImport": false, "rejectReason": "TEAM_TOURNAMENT" }
+}

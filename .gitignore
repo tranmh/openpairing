@@ -1,0 +1,91 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+# the production builds of an e2e run (e2e/run.sh --start-server, NEXT_DIST_DIR;
+# --profile offline: .next-e2e-offline) and the offline build's own directory
+# (scripts/build-offline.mjs removes it after the build; left by a crash)
+/.next-*/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/src/generated/prisma
+.superpowers/
+
+# Pairing engine binaries (platform-specific, downloaded at build time)
+/bin/bbpPairings
+/bin/bbpPairings.exe
+
+# Compiled Java class (JaVaFoDaemon — compiled on first use)
+*.class
+
+# Serwist service worker (build artifact)
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
+playwright-report
+test-results
+
+# Auto-generated admin credentials
+admin.yml
+
+# Offline profile data directory (PGlite database, images, secret)
+offline-data/
+
+# Database backups
+/backups
+
+# Filesystem-fallback object storage (STORAGE_DIR default; prod uses MinIO)
+/storage
+
+.claude/worktrees
+
+# Screenshot-tour artifacts (regenerable; large binary output)
+/screenshots
+/e2e/fixtures/slug-id-map.json
+
+# TEMP (i18n generation in progress) — generated locale bundles are committed
+# in one batch once scripts/i18n finishes; ignore them meanwhile to avoid
+# noisy partial commits. Source bundles (de/en/fr/ro) are already tracked and
+# unaffected by these patterns. REMOVE THIS BLOCK before final commit.
+
+# Offline binaries (scripts/build-offline.mjs, docs/plans/offline-single-binary.md Phase 2)
+/dist-offline/
+# Their releases on the server (scripts/deploy.sh step 7a, Phase 2b): ignored
+# so the deploy's 'git clean -fd' keeps them.
+/downloads/

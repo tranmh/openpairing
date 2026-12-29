@@ -1,0 +1,1487 @@
+{
+  "wam-group-01.swt": {
+    "source": "wam",
+    "players": 4,
+    "rounds": 3,
+    "roundsPaired": 3,
+    "type": "ROUND_ROBIN",
+    "status": "COMPLETED",
+    "games": 6,
+    "scores": {
+      "A001": 2.5,
+      "A002": 1.5,
+      "A003": 1,
+      "A004": 1
+    },
+    "byes": {},
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": [],
+    "group": 1
+  },
+  "wam-group-02.swt": {
+    "source": "wam",
+    "players": 4,
+    "rounds": 3,
+    "roundsPaired": 3,
+    "type": "ROUND_ROBIN",
+    "status": "COMPLETED",
+    "games": 6,
+    "scores": {
+      "A005": 2.5,
+      "A006": 0.5,
+      "A007": 2,
+      "A008": 1
+    },
+    "byes": {},
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": [],
+    "group": 2
+  },
+  "wam-group-13.swt": {
+    "source": "wam",
+    "players": 4,
+    "rounds": 3,
+    "roundsPaired": 3,
+    "type": "ROUND_ROBIN",
+    "status": "COMPLETED",
+    "games": 6,
+    "scores": {
+      "A049": 2,
+      "A050": 0,
+      "A051": 1.5,
+      "A052": 2.5
+    },
+    "byes": {},
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": [],
+    "group": 13
+  },
+  "wjpt-u08.swt": {
+    "source": "wjpt-u08",
+    "players": 13,
+    "rounds": 5,
+    "roundsPaired": 5,
+    "type": "SWISS",
+    "status": "COMPLETED",
+    "games": 30,
+    "scores": {
+      "A093": 2,
+      "A094": 3,
+      "A095": 3.5,
+      "A096": 5,
+      "A097": 3,
+      "A098": 3,
+      "A099": 3,
+      "A100": 1,
+      "A101": 1,
+      "A102": 0,
+      "A103": 3.5,
+      "A104": 2,
+      "A105": 1
+    },
+    "byes": {
+      "1": [
+        {
+          "player": "A105",
+          "result": "BYE"
+        }
+      ]
+    },
+    "forfeits": [
+      {
+        "round": 1,
+        "white": "A102",
+        "black": "A096",
+        "result": "BLACK_WIN_FORFEIT"
+      }
+    ],
+    "withdrawn": [
+      "A102"
+    ],
+    "warningCodes": [
+      "WITHDRAWN_PLAYERS"
+    ]
+  },
+  "wjpt-u10.swt": {
+    "source": "wjpt-u10",
+    "players": 21,
+    "rounds": 5,
+    "roundsPaired": 5,
+    "type": "SWISS",
+    "status": "COMPLETED",
+    "games": 50,
+    "scores": {
+      "A106": 2.5,
+      "A107": 3.5,
+      "A108": 3,
+      "A109": 4,
+      "A110": 2.5,
+      "A111": 3,
+      "A112": 4,
+      "A113": 3.5,
+      "A114": 4,
+      "A115": 3,
+      "A116": 2.5,
+      "A117": 2,
+      "A118": 3,
+      "A119": 2,
+      "A120": 3,
+      "A121": 1,
+      "A122": 2.5,
+      "A123": 1,
+      "A124": 1,
+      "A125": 2,
+      "A126": 2
+    },
+    "byes": {
+      "1": [
+        {
+          "player": "A126",
+          "result": "BYE"
+        }
+      ],
+      "2": [
+        {
+          "player": "A125",
+          "result": "BYE"
+        }
+      ],
+      "3": [
+        {
+          "player": "A123",
+          "result": "BYE"
+        }
+      ],
+      "4": [
+        {
+          "player": "A124",
+          "result": "BYE"
+        }
+      ],
+      "5": [
+        {
+          "player": "A121",
+          "result": "BYE"
+        }
+      ]
+    },
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": []
+  },
+  "wjpt-u12.swt": {
+    "source": "wjpt-u12",
+    "players": 15,
+    "rounds": 5,
+    "roundsPaired": 5,
+    "type": "SWISS",
+    "status": "COMPLETED",
+    "games": 35,
+    "scores": {
+      "A127": 3,
+      "A128": 3.5,
+      "A129": 4,
+      "A130": 2.5,
+      "A131": 3,
+      "A132": 2.5,
+      "A133": 2.5,
+      "A134": 2,
+      "A135": 4,
+      "A136": 1,
+      "A137": 2.5,
+      "A138": 4,
+      "A139": 1,
+      "A140": 2.5,
+      "A141": 2
+    },
+    "byes": {
+      "1": [
+        {
+          "player": "A141",
+          "result": "BYE"
+        }
+      ],
+      "2": [
+        {
+          "player": "A136",
+          "result": "BYE"
+        }
+      ],
+      "3": [
+        {
+          "player": "A139",
+          "result": "BYE"
+        }
+      ],
+      "4": [
+        {
+          "player": "A140",
+          "result": "BYE"
+        }
+      ],
+      "5": [
+        {
+          "player": "A130",
+          "result": "BYE"
+        }
+      ]
+    },
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": []
+  },
+  "ssgt-kl1-2.swt": {
+    "source": "ssgt-kl1-2",
+    "players": 17,
+    "rounds": 7,
+    "roundsPaired": 7,
+    "type": "SWISS",
+    "status": "COMPLETED",
+    "games": 56,
+    "scores": {
+      "A142": 4,
+      "A143": 3.5,
+      "A144": 6,
+      "A145": 4,
+      "A146": 5,
+      "A147": 4,
+      "A148": 3.5,
+      "A149": 3,
+      "A150": 3,
+      "A151": 4,
+      "A152": 1.5,
+      "A153": 3.5,
+      "A154": 2,
+      "A155": 3,
+      "A156": 3,
+      "A157": 3,
+      "A102": 7
+    },
+    "byes": {
+      "1": [
+        {
+          "player": "A102",
+          "result": "BYE"
+        }
+      ],
+      "2": [
+        {
+          "player": "A154",
+          "result": "BYE"
+        }
+      ],
+      "3": [
+        {
+          "player": "A152",
+          "result": "BYE"
+        }
+      ],
+      "4": [
+        {
+          "player": "A150",
+          "result": "BYE"
+        }
+      ],
+      "5": [
+        {
+          "player": "A148",
+          "result": "BYE"
+        }
+      ],
+      "6": [
+        {
+          "player": "A147",
+          "result": "BYE"
+        }
+      ],
+      "7": [
+        {
+          "player": "A143",
+          "result": "BYE"
+        }
+      ]
+    },
+    "forfeits": [],
+    "withdrawn": [],
+    "warningCodes": []
+  },
+  "ssgt-kl3-7.swt": {
+    "source": "ssgt-kl3-7",
+    "players": 14,
+    "rounds": 7,
+    "roundsPaired": 7,
+    "type": "SWISS",
+    "status": "COMPLETED",
+    "games": 44,
+    "scores": {
+      "A158": 2.5,
+      "A159": 5,
+      "A160": 3,
+      "A161": 3,
+      "A162": 3,
+      "A163": 6.5,
+      "A164": 4,
+      "A165": 3.5,
+      "A166": 5,
+      "A167": 3,
+      "A168": 2.5,
+      "A169": 4,
+      "A170": 4,
+      "A171": 0
+    },
+    "byes": {
+      "3": [
+        {
+          "player": "A161",
+          "result": "BYE"
+        }
+      ],
+      "4": [
+        {
+          "player": "A164",
+          "result": "BYE"
+        }
+      ],
+      "5": [
+        {
+          "player": "A160",
+          "result": "BYE"
+        }
+      ],
+      "6": [
+        {
+          "player": "A167",
+          "result": "BYE"
+        }
+      ],
+      "7": [
+        {
+          "player": "A162",
+          "result": "BYE"
+        }
+      ]
+    },
+    "forfeits": [],
+    "withdrawn": [
+      "A171"
+    ],
+    "warningCodes": [
+      "WITHDRAWN_PLAYERS"
+    ]
+  },
+  "wvmm-u10.swt": {
+    "kind": "team",
+    "players": 87,
+    "teams": 18,
+    "rounds": 7,
+    "roundsPaired": 7,
+    "type": "SWISS_TEAM",
+    "status": "COMPLETED",
+    "boardCount": 4,
+    "colorForHome": "BLACK",
+    "allBoardsSameColor": false,
+    "warningCodes": [
+      "INFERRED_TEAM_ENCODING"
+    ],
+    "rosters": {
+      "Team 01": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ],
+      "Team 02": [
+        "T005",
+        "T006",
+        "T007",
+        "T008"
+      ],
+      "Team 03": [
+        "T009",
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "Team 04": [
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018",
+        "T019",
+        "T020",
+        "T021"
+      ],
+      "Team 05": [
+        "T022",
+        "T023",
+        "T024",
+        "T025",
+        "T026"
+      ],
+      "Team 06": [
+        "T027",
+        "T028",
+        "T029",
+        "T030",
+        "T031"
+      ],
+      "Team 07": [
+        "T032",
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "Team 08": [
+        "T036",
+        "T037",
+        "T038",
+        "T039",
+        "T040"
+      ],
+      "Team 09": [
+        "T017",
+        "T018",
+        "T019",
+        "T041",
+        "T042"
+      ],
+      "Team 10": [
+        "T043",
+        "T044",
+        "T045",
+        "T046"
+      ],
+      "Team 11": [
+        "T047",
+        "T048",
+        "T049",
+        "T050"
+      ],
+      "Team 12": [
+        "T051",
+        "T052",
+        "T053",
+        "T054",
+        "T055",
+        "T056",
+        "T084"
+      ],
+      "Team 13": [
+        "T057",
+        "T058",
+        "T059",
+        "T060"
+      ],
+      "Team 14": [
+        "T061",
+        "T062",
+        "T063",
+        "T064",
+        "T065"
+      ],
+      "Team 15": [
+        "T066",
+        "T067",
+        "T068",
+        "T069"
+      ],
+      "Team 16": [
+        "T070",
+        "T071",
+        "T072",
+        "T073"
+      ],
+      "Team 17": [
+        "T074",
+        "T075",
+        "T076",
+        "T077",
+        "T078",
+        "T079"
+      ],
+      "Team 18": [
+        "T080",
+        "T081",
+        "T082",
+        "T083"
+      ]
+    },
+    "matches": {
+      "1": [
+        {
+          "home": "Team 01",
+          "away": "Team 10",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T043-T001 BLACK_WIN",
+            "2 T002-T044 WHITE_WIN",
+            "3 T045-T003 BLACK_WIN",
+            "4 T004-T046 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 11",
+          "away": "Team 02",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T005-T047 WHITE_WIN",
+            "2 T048-T006 BLACK_WIN",
+            "3 T007-T049 WHITE_WIN",
+            "4 T050-T008 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 03",
+          "away": "Team 12",
+          "score": [
+            3,
+            1
+          ],
+          "boards": [
+            "1 T051-T009 BLACK_WIN",
+            "2 T010-T052 BLACK_WIN",
+            "3 T053-T011 BLACK_WIN",
+            "4 T012-T056 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 13",
+          "away": "Team 04",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T013-T057 WHITE_WIN",
+            "2 T058-T014 BLACK_WIN",
+            "3 T015-T059 WHITE_WIN",
+            "4 T060-T016 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 05",
+          "away": "Team 14",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T061-T022 WHITE_WIN",
+            "2 T023-T062 WHITE_WIN",
+            "3 T063-T024 BLACK_WIN",
+            "4 T025-T064 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 06",
+          "away": "Team 17",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T076-T027 BLACK_WIN",
+            "2 T028-T077 WHITE_WIN",
+            "3 T078-T029 BLACK_WIN",
+            "4 T030-T079 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 15",
+          "away": "Team 07",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T032-T066 WHITE_WIN",
+            "2 T067-T033 BLACK_WIN",
+            "3 T034-T068 BLACK_WIN",
+            "4 T069-T035 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 08",
+          "away": "Team 16",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T070-T036 BLACK_WIN",
+            "2 T037-T071 BLACK_WIN",
+            "3 T072-T038 WHITE_WIN",
+            "4 T039-T073 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 18",
+          "away": "Team 09",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T017-T080 WHITE_WIN",
+            "2 T081-T018 BLACK_WIN",
+            "3 T019-T082 WHITE_WIN",
+            "4 T083-T041 BLACK_WIN"
+          ]
+        }
+      ],
+      "2": [
+        {
+          "home": "Team 07",
+          "away": "Team 01",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T001-T032 WHITE_WIN",
+            "2 T033-T002 WHITE_WIN",
+            "3 T003-T034 WHITE_WIN",
+            "4 T035-T004 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 02",
+          "away": "Team 06",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T027-T005 DRAW",
+            "2 T006-T028 WHITE_WIN",
+            "3 T029-T007 DRAW",
+            "4 T008-T031 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 09",
+          "away": "Team 03",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T009-T017 WHITE_WIN",
+            "2 T018-T010 BLACK_WIN",
+            "3 T011-T019 WHITE_WIN",
+            "4 T042-T012 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 04",
+          "away": "Team 16",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T070-T013 BLACK_WIN",
+            "2 T014-T071 WHITE_WIN",
+            "3 T072-T015 BLACK_WIN",
+            "4 T016-T073 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 08",
+          "away": "Team 05",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T022-T036 WHITE_WIN",
+            "2 T037-T023 BLACK_WIN",
+            "3 T024-T038 WHITE_WIN",
+            "4 T040-T025 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 14",
+          "away": "Team 11",
+          "score": [
+            3,
+            1
+          ],
+          "boards": [
+            "1 T047-T061 BLACK_WIN",
+            "2 T062-T048 WHITE_WIN",
+            "3 T049-T064 BLACK_WIN",
+            "4 T065-T050 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 10",
+          "away": "Team 15",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T066-T043 WHITE_WIN",
+            "2 T044-T067 WHITE_WIN",
+            "3 T068-T045 WHITE_WIN",
+            "4 T046-T069 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 12",
+          "away": "Team 18",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T080-T051 BLACK_WIN",
+            "2 T052-T081 BLACK_WIN",
+            "3 T082-T053 BLACK_WIN",
+            "4 T084-T083 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 17",
+          "away": "Team 13",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T057-T074 WHITE_WIN",
+            "2 T075-T058 WHITE_WIN",
+            "3 T059-T076 BLACK_WIN",
+            "4 T078-T060 BLACK_WIN"
+          ]
+        }
+      ],
+      "3": [
+        {
+          "home": "Team 01",
+          "away": "Team 04",
+          "score": [
+            3.5,
+            0.5
+          ],
+          "boards": [
+            "1 T013-T001 BLACK_WIN",
+            "2 T002-T014 WHITE_WIN",
+            "3 T015-T003 DRAW",
+            "4 T004-T016 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 03",
+          "away": "Team 14",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T061-T009 BLACK_WIN",
+            "2 T010-T062 WHITE_WIN",
+            "3 T063-T011 BLACK_WIN",
+            "4 T012-T065 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 05",
+          "away": "Team 02",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T005-T022 WHITE_WIN",
+            "2 T023-T006 BLACK_WIN",
+            "3 T007-T024 WHITE_WIN",
+            "4 T026-T008 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 06",
+          "away": "Team 07",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T032-T027 BLACK_WIN",
+            "2 T029-T033 BLACK_WIN",
+            "3 T034-T030 WHITE_WIN",
+            "4 T031-T035 DRAW"
+          ]
+        },
+        {
+          "home": "Team 16",
+          "away": "Team 09",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T017-T070 WHITE_WIN",
+            "2 T071-T018 BLACK_WIN",
+            "3 T041-T072 BLACK_WIN",
+            "4 T073-T042 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 18",
+          "away": "Team 10",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T043-T080 WHITE_WIN",
+            "2 T081-T044 WHITE_WIN",
+            "3 T045-T082 WHITE_WIN",
+            "4 T083-T046 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 13",
+          "away": "Team 12",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T051-T057 WHITE_WIN",
+            "2 T058-T052 BLACK_WIN",
+            "3 T056-T059 WHITE_WIN",
+            "4 T060-T084 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 15",
+          "away": "Team 17",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T074-T066 BLACK_WIN",
+            "2 T067-T075 BLACK_WIN",
+            "3 T077-T068 WHITE_WIN",
+            "4 T069-T079 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 11",
+          "away": "Team 08",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T036-T047 WHITE_WIN",
+            "2 T048-T037 WHITE_WIN",
+            "3 T038-T049 WHITE_WIN",
+            "4 T050-T039 WHITE_WIN"
+          ]
+        }
+      ],
+      "4": [
+        {
+          "home": "Team 03",
+          "away": "Team 01",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T001-T009 WHITE_WIN",
+            "2 T010-T002 BLACK_WIN",
+            "3 T003-T011 WHITE_WIN",
+            "4 T012-T004 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 02",
+          "away": "Team 04",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T013-T005 BLACK_WIN",
+            "2 T006-T014 BLACK_WIN",
+            "3 T015-T007 WHITE_WIN",
+            "4 T008-T016 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 07",
+          "away": "Team 09",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T017-T032 BLACK_WIN",
+            "2 T033-T019 WHITE_WIN",
+            "3 T041-T034 BLACK_WIN",
+            "4 T035-T042 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 12",
+          "away": "Team 05",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T022-T051 WHITE_WIN",
+            "2 T053-T023 BLACK_WIN",
+            "3 T024-T056 WHITE_WIN",
+            "4 T084-T025 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 14",
+          "away": "Team 06",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T027-T061 WHITE_WIN",
+            "2 T062-T028 BLACK_WIN",
+            "3 T030-T063 BLACK_WIN",
+            "4 T064-T031 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 10",
+          "away": "Team 17",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T075-T043 BLACK_WIN",
+            "2 T044-T076 BLACK_WIN",
+            "3 T077-T045 WHITE_WIN",
+            "4 T046-T078 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 16",
+          "away": "Team 13",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T057-T070 WHITE_WIN",
+            "2 T071-T058 BLACK_WIN",
+            "3 T059-T072 WHITE_WIN",
+            "4 T073-T060 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 08",
+          "away": "Team 15",
+          "score": [
+            3,
+            1
+          ],
+          "boards": [
+            "1 T066-T036 BLACK_WIN",
+            "2 T037-T067 WHITE_WIN",
+            "3 T068-T038 WHITE_WIN",
+            "4 T040-T069 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 18",
+          "away": "Team 11",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T047-T080 BLACK_WIN",
+            "2 T081-T048 BLACK_WIN",
+            "3 T049-T082 WHITE_WIN",
+            "4 T083-T050 WHITE_WIN"
+          ]
+        }
+      ],
+      "5": [
+        {
+          "home": "Team 01",
+          "away": "Team 02",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T005-T001 WHITE_WIN",
+            "2 T002-T006 BLACK_WIN",
+            "3 T007-T003 BLACK_WIN",
+            "4 T004-T008 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 04",
+          "away": "Team 03",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T009-T013 WHITE_WIN",
+            "2 T014-T010 WHITE_WIN",
+            "3 T011-T015 WHITE_WIN",
+            "4 T016-T012 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 05",
+          "away": "Team 07",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T032-T022 WHITE_WIN",
+            "2 T023-T033 WHITE_WIN",
+            "3 T034-T024 WHITE_WIN",
+            "4 T025-T035 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 06",
+          "away": "Team 10",
+          "score": [
+            3,
+            1
+          ],
+          "boards": [
+            "1 T043-T027 BLACK_WIN",
+            "2 T028-T044 WHITE_WIN",
+            "3 T045-T029 WHITE_WIN",
+            "4 T031-T046 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 09",
+          "away": "Team 17",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T074-T017 BLACK_WIN",
+            "2 T018-T076 BLACK_WIN",
+            "3 T077-T019 WHITE_WIN",
+            "4 T041-T079 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 13",
+          "away": "Team 08",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T036-T057 WHITE_WIN",
+            "2 T058-T037 BLACK_WIN",
+            "3 T038-T059 WHITE_WIN",
+            "4 T060-T040 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 14",
+          "away": "Team 12",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T052-T061 BLACK_WIN",
+            "2 T062-T053 WHITE_WIN",
+            "3 T056-T063 BLACK_WIN",
+            "4 T065-T084 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 11",
+          "away": "Team 16",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T070-T047 WHITE_WIN",
+            "2 T048-T071 BLACK_WIN",
+            "3 T072-T049 WHITE_WIN",
+            "4 T050-T073 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 15",
+          "away": "Team 18",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T080-T066 WHITE_WIN",
+            "2 T067-T081 DRAW",
+            "3 T082-T068 WHITE_WIN",
+            "4 T069-T083 DRAW"
+          ]
+        }
+      ],
+      "6": [
+        {
+          "home": "Team 06",
+          "away": "Team 01",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T001-T027 DRAW",
+            "2 T028-T002 BLACK_WIN",
+            "3 T003-T030 BLACK_WIN",
+            "4 T031-T004 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 07",
+          "away": "Team 03",
+          "score": [
+            0.5,
+            3.5
+          ],
+          "boards": [
+            "1 T009-T032 WHITE_WIN",
+            "2 T033-T010 DRAW",
+            "3 T011-T034 WHITE_WIN",
+            "4 T035-T012 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 02",
+          "away": "Team 08",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T036-T005 BLACK_WIN",
+            "2 T006-T037 WHITE_WIN",
+            "3 T038-T007 BLACK_WIN",
+            "4 T008-T040 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 04",
+          "away": "Team 14",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T061-T013 BLACK_WIN",
+            "2 T014-T062 WHITE_WIN",
+            "3 T064-T015 BLACK_WIN",
+            "4 T016-T065 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 09",
+          "away": "Team 05",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T022-T017 WHITE_WIN",
+            "2 T018-T023 WHITE_WIN",
+            "3 T024-T019 WHITE_WIN",
+            "4 T042-T025 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 17",
+          "away": "Team 18",
+          "score": [
+            2.5,
+            1.5
+          ],
+          "boards": [
+            "1 T080-T074 WHITE_WIN",
+            "2 T075-T081 WHITE_WIN",
+            "3 T082-T078 DRAW",
+            "4 T079-T083 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 10",
+          "away": "Team 16",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T070-T043 BLACK_WIN",
+            "2 T044-T071 BLACK_WIN",
+            "3 T072-T045 WHITE_WIN",
+            "4 T046-T073 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 12",
+          "away": "Team 11",
+          "score": [
+            4,
+            0
+          ],
+          "boards": [
+            "1 T047-T051 BLACK_WIN",
+            "2 T052-T048 WHITE_WIN",
+            "3 T049-T053 BLACK_WIN",
+            "4 T084-T050 WHITE_WIN"
+          ]
+        },
+        {
+          "home": "Team 15",
+          "away": "Team 13",
+          "score": [
+            2,
+            2
+          ],
+          "boards": [
+            "1 T057-T066 WHITE_WIN",
+            "2 T067-T058 WHITE_WIN",
+            "3 T059-T068 BLACK_WIN",
+            "4 T069-T060 BLACK_WIN"
+          ]
+        }
+      ],
+      "7": [
+        {
+          "home": "Team 17",
+          "away": "Team 01",
+          "score": [
+            0,
+            4
+          ],
+          "boards": [
+            "1 T001-T074 WHITE_WIN",
+            "2 T075-T002 BLACK_WIN",
+            "3 T003-T076 WHITE_WIN",
+            "4 T077-T004 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 03",
+          "away": "Team 02",
+          "score": [
+            0.5,
+            3.5
+          ],
+          "boards": [
+            "1 T005-T009 WHITE_WIN",
+            "2 T010-T006 BLACK_WIN",
+            "3 T007-T011 DRAW",
+            "4 T012-T008 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 07",
+          "away": "Team 04",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T013-T032 DRAW",
+            "2 T033-T014 WHITE_WIN",
+            "3 T015-T034 WHITE_WIN",
+            "4 T035-T016 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 09",
+          "away": "Team 06",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T027-T017 WHITE_WIN",
+            "2 T018-T028 BLACK_WIN",
+            "3 T029-T041 BLACK_WIN",
+            "4 T042-T031 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 16",
+          "away": "Team 05",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T022-T070 WHITE_WIN",
+            "2 T071-T023 DRAW",
+            "3 T024-T072 BLACK_WIN",
+            "4 T073-T025 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 08",
+          "away": "Team 12",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T051-T036 WHITE_WIN",
+            "2 T037-T052 WHITE_WIN",
+            "3 T053-T038 DRAW",
+            "4 T040-T056 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 14",
+          "away": "Team 10",
+          "score": [
+            1,
+            3
+          ],
+          "boards": [
+            "1 T043-T061 WHITE_WIN",
+            "2 T062-T044 BLACK_WIN",
+            "3 T045-T063 BLACK_WIN",
+            "4 T064-T046 BLACK_WIN"
+          ]
+        },
+        {
+          "home": "Team 18",
+          "away": "Team 13",
+          "score": [
+            1.5,
+            2.5
+          ],
+          "boards": [
+            "1 T057-T080 WHITE_WIN",
+            "2 T081-T058 DRAW",
+            "3 T059-T082 DRAW",
+            "4 T083-T060 DRAW"
+          ]
+        },
+        {
+          "home": "Team 11",
+          "away": "Team 15",
+          "score": [
+            3,
+            1
+          ],
+          "boards": [
+            "1 T066-T047 WHITE_WIN",
+            "2 T048-T067 WHITE_WIN",
+            "3 T068-T049 BLACK_WIN",
+            "4 T050-T069 WHITE_WIN"
+          ]
+        }
+      ]
+    },
+    "standings": {
+      "Team 01": {
+        "matchPoints": 13,
+        "boardPoints": 23
+      },
+      "Team 02": {
+        "matchPoints": 10,
+        "boardPoints": 20.5
+      },
+      "Team 03": {
+        "matchPoints": 10,
+        "boardPoints": 18
+      },
+      "Team 04": {
+        "matchPoints": 10,
+        "boardPoints": 19
+      },
+      "Team 05": {
+        "matchPoints": 8,
+        "boardPoints": 15.5
+      },
+      "Team 06": {
+        "matchPoints": 9,
+        "boardPoints": 18
+      },
+      "Team 07": {
+        "matchPoints": 8,
+        "boardPoints": 15.5
+      },
+      "Team 08": {
+        "matchPoints": 5,
+        "boardPoints": 10.5
+      },
+      "Team 09": {
+        "matchPoints": 6,
+        "boardPoints": 12
+      },
+      "Team 10": {
+        "matchPoints": 6,
+        "boardPoints": 12
+      },
+      "Team 11": {
+        "matchPoints": 4,
+        "boardPoints": 8
+      },
+      "Team 12": {
+        "matchPoints": 7,
+        "boardPoints": 13.5
+      },
+      "Team 13": {
+        "matchPoints": 6,
+        "boardPoints": 10.5
+      },
+      "Team 14": {
+        "matchPoints": 5,
+        "boardPoints": 11
+      },
+      "Team 15": {
+        "matchPoints": 2,
+        "boardPoints": 9
+      },
+      "Team 16": {
+        "matchPoints": 6,
+        "boardPoints": 13.5
+      },
+      "Team 17": {
+        "matchPoints": 7,
+        "boardPoints": 11.5
+      },
+      "Team 18": {
+        "matchPoints": 4,
+        "boardPoints": 11
+      }
+    }
+  }
+}

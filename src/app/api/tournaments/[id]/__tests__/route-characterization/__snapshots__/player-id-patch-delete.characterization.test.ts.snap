@@ -1,0 +1,781 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`players/[playerId] DELETE > a round created while waiting: the transaction runs again with it locked 1`] = `
+{
+  "body": {
+    "success": true,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","p1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "db.$transaction:commit",
+    "db.$transaction#2:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","p1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.boardPairing.findMany {"select":["teamPairing"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.player.findUnique {"select":["name","ratingInternational","ratingNational","startingRank","tournament"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.delete {"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"name":"Player p1","ratingInternational":1610,"ratingNational":1510,"startingRank":1},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_REMOVED"}]",
+    "db.$transaction#2:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] DELETE > an unknown player: 404 playerNotFound under the lock, rolled back 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.playerNotFound",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","nope"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "db.$transaction:rollback",
+  ],
+  "status": 404,
+}
+`;
+
+exports[`players/[playerId] DELETE > no games: locks, deleted, PLAYER_REMOVED in the transaction 1`] = `
+{
+  "body": {
+    "success": true,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","p1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.boardPairing.findMany {"select":["teamPairing"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.player.findUnique {"select":["name","ratingInternational","ratingNational","startingRank","tournament"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.delete {"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"name":"Player p1","ratingInternational":1610,"ratingNational":1510,"startingRank":1},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_REMOVED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] DELETE > team tournament, board games: refused 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "DELETE_PLAYER_WITH_GAMES",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.DELETE_PLAYER_WITH_GAMES {"name":"Player p1","rounds":"1"}",
+      "workarounds": [
+        {
+          "id": "withdrawPlayer",
+          "kind": "action",
+          "label": "blocks.workaround.withdrawPlayer",
+        },
+      ],
+    },
+    "code": "DELETE_PLAYER_WITH_GAMES",
+    "error": "tournamentApi.cannotDeletePlayerWithPairings",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","p1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.boardPairing.findMany {"select":["teamPairing"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.player.findUnique {"select":["name","ratingInternational","ratingNational","startingRank","tournament"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] DELETE > with games: DELETE_PLAYER_WITH_GAMES (rounds listed), rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "DELETE_PLAYER_WITH_GAMES",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.DELETE_PLAYER_WITH_GAMES {"name":"Player p1","rounds":"1, 2"}",
+      "workarounds": [
+        {
+          "id": "withdrawPlayer",
+          "kind": "action",
+          "label": "blocks.workaround.withdrawPlayer",
+        },
+      ],
+    },
+    "code": "DELETE_PLAYER_WITH_GAMES",
+    "error": "tournamentApi.cannotDeletePlayerWithPairings",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? AND "id" = ? FOR UPDATE ["ta","p1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ["ta"]",
+    "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.boardPairing.findMany {"select":["teamPairing"],"where":{"OR":[{"blackPlayerId":{"not":null},"whitePlayerId":"p1"},{"blackPlayerId":"p1"}]}}",
+    "tx.player.findUnique {"select":["name","ratingInternational","ratingNational","startingRank","tournament"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] PATCH — PLAYER_ACTIVE_ELSEWHERE > acknowledged in the body: backup first, row lock, reinstated, BLOCK_OVERRIDDEN 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "notice": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "createAutoBackup ["ta","BLOCK_OVERRIDE"]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "id" = ? FOR UPDATE ["p1"]",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["eventId"],"where":{"id":"ta"}}",
+    "tx.tournament.findMany {"select":["id","name"],"where":{"eventId":"e1"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","tournamentId","userId"],"where":{"active":true,"tournamentId":{"in":["tb"]}}}",
+    "tx.tournamentAuditEvent.findMany {"select":["payload"],"where":{"tournamentId":{"in":["ta","tb"]},"type":"PLAYER_MOVED"}}",
+    "tx.player.update {"data":{"active":true,"withdrawnAt":null,"withdrawnReason":null},"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true},"before":{"active":false},"entity":{"id":"p1","type":"player"},"meta":{"name":"Player p1"},"tournamentId":"ta","type":"PLAYER_REINSTATED"}]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"entity":{"id":"p1","type":"player"},"meta":{"action":"reinstatePlayer","block":"PLAYER_ACTIVE_ELSEWHERE","playerIds":["p1"],"tournamentIds":["tb"]},"tournamentId":"ta","type":"BLOCK_OVERRIDDEN"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — PLAYER_ACTIVE_ELSEWHERE > active elsewhere only by the time of the row lock (a move committed meanwhile): 409, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "PLAYER_ACTIVE_ELSEWHERE",
+      "code": "PLAYER_ACTIVE_ELSEWHERE",
+      "consequence": "blocks.consequence.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "overridable": true,
+      "reason": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb/players",
+          "id": "moveBackInstead",
+          "kind": "link",
+          "label": "blocks.workaround.moveBackInstead {"tournamentId":"tb","name":"Player p1","tournament":"Open TB"}",
+          "params": {
+            "name": "Player p1",
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "PLAYER_ACTIVE_ELSEWHERE",
+    "error": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "id" = ? FOR UPDATE ["p1"]",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["eventId"],"where":{"id":"ta"}}",
+    "tx.tournament.findMany {"select":["id","name"],"where":{"eventId":"e1"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","tournamentId","userId"],"where":{"active":true,"tournamentId":{"in":["tb"]}}}",
+    "tx.tournamentAuditEvent.findMany {"select":["payload"],"where":{"tournamentId":{"in":["ta","tb"]},"type":"PLAYER_MOVED"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] PATCH — PLAYER_ACTIVE_ELSEWHERE > not acknowledged: 409, nothing backed up or written 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "PLAYER_ACTIVE_ELSEWHERE",
+      "code": "PLAYER_ACTIVE_ELSEWHERE",
+      "consequence": "blocks.consequence.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "overridable": true,
+      "reason": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb/players",
+          "id": "moveBackInstead",
+          "kind": "link",
+          "label": "blocks.workaround.moveBackInstead {"tournamentId":"tb","name":"Player p1","tournament":"Open TB"}",
+          "params": {
+            "name": "Player p1",
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "PLAYER_ACTIVE_ELSEWHERE",
+    "error": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] PATCH — PLAYER_ACTIVE_ELSEWHERE > the person found by the recorded move link (no shared identity) 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "PLAYER_ACTIVE_ELSEWHERE",
+      "code": "PLAYER_ACTIVE_ELSEWHERE",
+      "consequence": "blocks.consequence.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "overridable": true,
+      "reason": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb/players",
+          "id": "moveBackInstead",
+          "kind": "link",
+          "label": "blocks.workaround.moveBackInstead {"tournamentId":"tb","name":"Player p1","tournament":"Open TB"}",
+          "params": {
+            "name": "Player p1",
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "PLAYER_ACTIVE_ELSEWHERE",
+    "error": "blocks.reason.PLAYER_ACTIVE_ELSEWHERE {"list":"Player p1 (Open TB)","name":"Player p1","tournament":"Open TB"}",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > WAM: a paired player's group change refused, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "WAM_GROUP_SCHEDULE_BOUND",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.WAM_GROUP_SCHEDULE_BOUND {"name":"Player p1","group":"A","rounds":"1"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/ta/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+        {
+          "href": "/tournaments/ta",
+          "id": "copyTournament",
+          "kind": "link",
+          "label": "blocks.workaround.copyTournament",
+        },
+      ],
+    },
+    "code": "WAM_GROUP_SCHEDULE_BOUND",
+    "error": "tournamentApi.wamGroupChangeScheduleBound",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["type"],"where":{"id":"ta"}}",
+    "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"whitePlayerId":"p1"},{"blackPlayerId":"p1"}],"round":{"tournamentId":"ta"}}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > a group change: PLAYER_UPDATED with group and subgroup before / after 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": "B",
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["type"],"where":{"id":"ta"}}",
+    "tx.player.update {"data":{"group":"B"},"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"group":"B","subgroupId":null},"before":{"group":null,"subgroupId":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > a subgroup of another tournament: 404 subgroupNotFound, nothing written 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.subgroupNotFound",
+  },
+  "log": [],
+  "status": 404,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > a subgroup of this tournament: assigned, PLAYER_UPDATED; null unassigns 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": "sg1",
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"subgroupId":"sg1"},"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"group":null,"subgroupId":"sg1"},"before":{"group":null,"subgroupId":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > an empty body: 400 validationFailed 1`] = `
+{
+  "body": {
+    "error": "common.validationFailed",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`players/[playerId] PATCH — groups and subgroups > an unknown player: the update's P2025 answers 404 playerNotFound 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.playerNotFound",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"nope","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"active":false},"where":{"id":"nope","tournamentId":"ta"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 404,
+}
+`;
+
+exports[`players/[playerId] PATCH — withdraw / reinstate > reinstate an active player: no change, no audit, no lock 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"active":true,"withdrawnAt":null,"withdrawnReason":null},"where":{"id":"p1","tournamentId":"ta"}}",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — withdraw / reinstate > reinstate in a round robin: no notice (a fixed schedule) 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "notice": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "id" = ? FOR UPDATE ["p1"]",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["eventId"],"where":{"id":"ta"}}",
+    "tx.tournament.findMany {"select":["id","name"],"where":{"eventId":"e1"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","tournamentId","userId"],"where":{"active":true,"tournamentId":{"in":["tb"]}}}",
+    "tx.tournamentAuditEvent.findMany {"select":["payload"],"where":{"tournamentId":{"in":["ta","tb"]},"type":"PLAYER_MOVED"}}",
+    "tx.player.update {"data":{"active":true,"withdrawnAt":null,"withdrawnReason":null},"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true},"before":{"active":false},"entity":{"id":"p1","type":"player"},"meta":{"name":"Player p1"},"tournamentId":"ta","type":"PLAYER_REINSTATED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — withdraw / reinstate > reinstate: withdrawnAt and the reason cleared, the row locked first, the open-round notice 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": true,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "notice": {
+      "ack": null,
+      "code": "REINSTATED_OPEN_ROUND",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.REINSTATED_OPEN_ROUND {"round":2}",
+      "workarounds": [
+        {
+          "href": "/tournaments/ta/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+      ],
+    },
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "id" = ? FOR UPDATE ["p1"]",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.tournament.findUnique {"select":["eventId"],"where":{"id":"ta"}}",
+    "tx.tournament.findMany {"select":["id","name"],"where":{"eventId":"e1"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","tournamentId","userId"],"where":{"active":true,"tournamentId":{"in":["tb"]}}}",
+    "tx.tournamentAuditEvent.findMany {"select":["payload"],"where":{"tournamentId":{"in":["ta","tb"]},"type":"PLAYER_MOVED"}}",
+    "tx.player.update {"data":{"active":true,"withdrawnAt":null,"withdrawnReason":null},"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["ta"]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true},"before":{"active":false},"entity":{"id":"p1","type":"player"},"meta":{"name":"Player p1"},"tournamentId":"ta","type":"PLAYER_REINSTATED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`players/[playerId] PATCH — withdraw / reinstate > withdraw: PLAYER_WITHDRAWN in the transaction, no row lock, no notice 1`] = `
+{
+  "body": {
+    "acceptedPrivacyVersion": null,
+    "acceptedRulesVersion": null,
+    "active": false,
+    "birthDate": null,
+    "boardNumberPair": null,
+    "claimCode": null,
+    "club": null,
+    "clubNumber": null,
+    "createdAt": "<Date>",
+    "dwzIndex": null,
+    "email": null,
+    "entryFeeStatus": "UNPAID",
+    "federation": null,
+    "fideId": null,
+    "firstPortalVisitAt": null,
+    "group": null,
+    "id": "p1",
+    "kFactor": null,
+    "klassenstufe": null,
+    "koBracket": null,
+    "name": "Player p1",
+    "nationalId": null,
+    "photoConsent": false,
+    "pkz": null,
+    "pointsAdd": null,
+    "preferredLocale": "de",
+    "profileConsent": "NONE",
+    "publicRemark": null,
+    "rankCorrection": null,
+    "ratingInternational": 1610,
+    "ratingInternationalAtStart": null,
+    "ratingNational": 1510,
+    "ratingNationalAtStart": null,
+    "registeredBy": null,
+    "sex": null,
+    "squadEntryId": null,
+    "staffRemark": null,
+    "startingRank": 1,
+    "subgroupId": null,
+    "title": null,
+    "tournamentId": "ta",
+    "type": null,
+    "updatedAt": "<Date>",
+    "userId": "person-1",
+    "withdrawnAt": null,
+    "withdrawnReason": null,
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.player.findUnique {"select":["active","group","name","subgroupId"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"active":false},"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":false},"before":{"active":true},"entity":{"id":"p1","type":"player"},"meta":{"name":"Player p1"},"tournamentId":"ta","type":"PLAYER_WITHDRAWN"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;

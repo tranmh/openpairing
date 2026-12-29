@@ -1,0 +1,205 @@
+{
+  "source": "Hand-derived from SVW WTO § 12 (1) Satz 2 and § 12 (3) Satz 1–2 (docs/plans/league-wto-rules.md): \"Der Kader einer Mannschaft besteht aus bis zu 16 Spielern in festgelegter Reihenfolge\"; \"Spieler eines Vereins dürfen … für höchstens zwei Mannschaften gemeldet werden\"; \"Stammspieler können nur in einer Mannschaft und als Ersatzspieler lediglich in einer ranghöheren Mannschaft gemeldet werden.\" Portal64 keeps one Kader per team and has no check of a player across teams (finding P27 in docs/plans/team-leagues-diff-findings.md); the 16-player cap is also compared with Portal64 in squads.json (P22). Each case: the club teams of the season ([club, number, division level]), the entries (person, club, regular team, reserve team), the codes squadListViolations reports.",
+  "cases": [
+    {
+      "id": "regular-and-reserve-higher",
+      "wto": "§ 12 (3) S. 1–2: two lists, a regular of II and a reserve of I",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 2,
+          "reserve": 1
+        }
+      ],
+      "codes": []
+    },
+    {
+      "id": "reserve-lower",
+      "wto": "§ 12 (3) S. 2: a reserve only in a higher team — a regular of I as reserve of II",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 1,
+          "reserve": 2
+        }
+      ],
+      "codes": [
+        "SQUAD_RESERVE_NOT_HIGHER"
+      ]
+    },
+    {
+      "id": "reserve-lower-same-level",
+      "wto": "§ 12 (3) S. 2: two teams of one club in one division: the number decides (I above II)",
+      "teams": [
+        [
+          "A",
+          1,
+          2
+        ],
+        [
+          "A",
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 1,
+          "reserve": 2
+        }
+      ],
+      "codes": [
+        "SQUAD_RESERVE_NOT_HIGHER"
+      ]
+    },
+    {
+      "id": "reserve-higher-by-level",
+      "wto": "§ 12 (3) S. 2 \"ranghöheren Mannschaft\": team II plays a level above team I — reserve of II while a regular of I is allowed",
+      "teams": [
+        [
+          "A",
+          1,
+          3
+        ],
+        [
+          "A",
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 1,
+          "reserve": 2
+        }
+      ],
+      "codes": []
+    },
+    {
+      "id": "regular-of-two-teams",
+      "wto": "§ 12 (3) S. 2: \"Stammspieler können nur in einer Mannschaft\" — one person, two entries of the club, regular of I and II",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          2
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 1
+        },
+        {
+          "person": 1,
+          "club": "A",
+          "team": 2
+        }
+      ],
+      "codes": [
+        "SQUAD_TOO_MANY_TEAMS"
+      ]
+    },
+    {
+      "id": "three-lists-two-clubs",
+      "wto": "§ 12 (3) S. 1: \"für höchstens zwei Mannschaften\", across clubs — regular of A II, reserve of A I, and on club B's list of team I",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          2
+        ],
+        [
+          "B",
+          1,
+          3
+        ]
+      ],
+      "entries": [
+        {
+          "person": 1,
+          "club": "A",
+          "team": 2,
+          "reserve": 1
+        },
+        {
+          "person": 1,
+          "club": "B",
+          "team": 1
+        }
+      ],
+      "codes": [
+        "SQUAD_TOO_MANY_TEAMS"
+      ]
+    },
+    {
+      "id": "sixteen",
+      "wto": "§ 12 (1) S. 2: up to 16",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ]
+      ],
+      "entries": "16 regulars of A I",
+      "codes": []
+    },
+    {
+      "id": "seventeen",
+      "wto": "§ 12 (1) S. 2 / § 12 (2) S. 9: no more than 16",
+      "teams": [
+        [
+          "A",
+          1,
+          1
+        ]
+      ],
+      "entries": "17 regulars of A I",
+      "codes": [
+        "SQUAD_LIST_TOO_LONG"
+      ]
+    }
+  ]
+}

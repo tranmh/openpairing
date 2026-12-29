@@ -1,0 +1,28 @@
+{
+  "playerCount": 96697,
+  "distinctPersons": 93292,
+  "validityPeriod": "202625",
+  "clubCount": 2429,
+  "activeMemberships": 89267,
+  "passiveMemberships": 7430,
+  "topEntry": {
+    "name": "Carlsen,Magnus",
+    "pkz": "NU4073762",
+    "nationalId": "10614-1081",
+    "rating": 2841,
+    "dwzIndex": 106,
+    "fideId": "1503014",
+    "birthDate": "1990",
+    "sex": "M",
+    "club": "OSG Baden-Baden",
+    "title": null,
+    "federation": null,
+    "membershipActive": false
+  },
+  "umlautName": "Blübaum,Matthias",
+  "multiClubPerson": {
+    "pkz": "NU4073762",
+    "activeMemberships": 1
+  },
+  "notes": "Demo-environment export, DWZ-Datenbank vom 21.06.2026 (93,292 Spieler in 2,429 Vereinen). NEW: the export now appends two authoritative name columns on the right — col 15 'Vorname', col 16 'Nachname' (17 columns total). The parser rebuilds name as 'Nachname,Vorname' from these; for this clean dataset it is identical to the comma-split of the combined col 4 ('Name,Vorname'). One row per club membership; active/passive lives in col 4 ('Status', A/P) — 89267 A + 7430 P = 96697 rows. The top-DWZ entry (row 0) is Carlsen's PASSIVE 10614 membership (membershipActive=false); his active 40039 row makes him the multi-club person used below. FIDE-Elozahl/-Titel/-Land empty; FIDE-ID populated (39,811 rows). Validity key is col 8 ('Letzte Auswertung', YYYYWW)."
+}

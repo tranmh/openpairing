@@ -1,0 +1,328 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a converted tournament: round robin with an appended knockout stage > a completed bracket round is refused like any knockout round (guard type = the round's system) 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.cannotDeleteCompletedRound",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`a converted tournament: round robin with an appended knockout stage > its paired, unplayed bracket round goes on its own (single scope, not the schedule) 1`] = `
+{
+  "body": {
+    "scope": "single",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",4]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r4"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.onlineGame.count {"where":{"roundId":"r4","status":{"in":["ACTIVE","PAUSED"]}}}",
+    "tx.round.delete {"where":{"id":"r4"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":4,"status":"PAIRED"},"entity":{"id":"4","type":"round"},"meta":{"tournamentType":"ROUND_ROBIN"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`round robin / WAM > ROUND_ROBIN manual: one round, even a completed one in the middle 1`] = `
+{
+  "body": {
+    "scope": "single",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r2"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.onlineGame.count {"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED"]}}}",
+    "tx.round.delete {"where":{"id":"r2"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":2,"status":"COMPLETED"},"entity":{"id":"2","type":"round"},"meta":{"tournamentType":"ROUND_ROBIN"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`round robin / WAM > ROUND_ROBIN standard with results, ?ack=: backup, package deletion, BLOCK_OVERRIDDEN + ROUND_DELETED 1`] = `
+{
+  "body": {
+    "scope": "package",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findUnique {"select":["status"],"where":{"id":"r2"}}",
+    "tx.onlineGame.count {"where":{"status":{"in":["ACTIVE","PAUSED"]},"tournamentId":"t1"}}",
+    "tx.round.deleteMany {"where":{"tournamentId":"t1"}}",
+    "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"entity":{"id":"2","type":"round"},"meta":{"action":"deleteRound","block":"DELETE_SCHEDULE_WITH_RESULTS","roundNumber":2,"roundsWithResults":1},"tournamentId":"t1","type":"BLOCK_OVERRIDDEN"}]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":2,"status":"PAIRED"},"entity":{"id":"2","type":"round"},"meta":{"tournamentType":"ROUND_ROBIN"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`round robin / WAM > ROUND_ROBIN standard with results: 409 DELETE_SCHEDULE_WITH_RESULTS, no backup 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "DELETE_SCHEDULE_WITH_RESULTS",
+      "code": "DELETE_SCHEDULE_WITH_RESULTS",
+      "consequence": "blocks.consequence.DELETE_SCHEDULE_WITH_RESULTS",
+      "overridable": true,
+      "reason": "blocks.reason.DELETE_SCHEDULE_WITH_RESULTS",
+      "workarounds": [],
+    },
+    "code": "DELETE_SCHEDULE_WITH_RESULTS",
+    "error": "tournamentApi.deleteScheduleWithResults",
+  },
+  "log": [],
+  "status": 409,
+}
+`;
+
+exports[`round robin / WAM > ROUND_ROBIN standard without results: the whole schedule goes (package scope), no block 1`] = `
+{
+  "body": {
+    "scope": "package",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findUnique {"select":["status"],"where":{"id":"r2"}}",
+    "tx.onlineGame.count {"where":{"status":{"in":["ACTIVE","PAUSED"]},"tournamentId":"t1"}}",
+    "tx.round.findMany {"select":["id"],"where":{"status":{"in":["IN_PROGRESS","COMPLETED"]},"tournamentId":"t1"}}",
+    "tx.round.deleteMany {"where":{"tournamentId":"t1"}}",
+    "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":2,"status":"PAIRED"},"entity":{"id":"2","type":"round"},"meta":{"tournamentType":"ROUND_ROBIN"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`round robin / WAM > ROUND_ROBIN standard: a result entered while waiting for the package lock → 409, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "DELETE_SCHEDULE_WITH_RESULTS",
+      "code": "DELETE_SCHEDULE_WITH_RESULTS",
+      "consequence": "blocks.consequence.DELETE_SCHEDULE_WITH_RESULTS",
+      "overridable": true,
+      "reason": "blocks.reason.DELETE_SCHEDULE_WITH_RESULTS",
+      "workarounds": [],
+    },
+    "code": "DELETE_SCHEDULE_WITH_RESULTS",
+    "error": "tournamentApi.deleteScheduleWithResults",
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findUnique {"select":["status"],"where":{"id":"r2"}}",
+    "tx.onlineGame.count {"where":{"status":{"in":["ACTIVE","PAUSED"]},"tournamentId":"t1"}}",
+    "tx.round.findMany {"select":["id"],"where":{"status":{"in":["IN_PROGRESS","COMPLETED"]},"tournamentId":"t1"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`round robin / WAM > RR_TEAM standard: package scope over team rounds 1`] = `
+{
+  "body": {
+    "scope": "package",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",1]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findUnique {"select":["status"],"where":{"id":"r1"}}",
+    "tx.onlineGame.count {"where":{"status":{"in":["ACTIVE","PAUSED"]},"tournamentId":"t1"}}",
+    "tx.round.findMany {"select":["id"],"where":{"status":{"in":["IN_PROGRESS","COMPLETED"]},"tournamentId":"t1"}}",
+    "tx.round.deleteMany {"where":{"tournamentId":"t1"}}",
+    "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"PAIRED"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"RR_TEAM"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`round robin / WAM > WAM: package scope like a standard round robin 1`] = `
+{
+  "body": {
+    "scope": "package",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",1]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["t1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findUnique {"select":["status"],"where":{"id":"r1"}}",
+    "tx.onlineGame.count {"where":{"status":{"in":["ACTIVE","PAUSED"]},"tournamentId":"t1"}}",
+    "tx.round.findMany {"select":["id"],"where":{"status":{"in":["IN_PROGRESS","COMPLETED"]},"tournamentId":"t1"}}",
+    "tx.round.deleteMany {"where":{"tournamentId":"t1"}}",
+    "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"PAIRED"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"WAM"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`single scope, latest round (SWISS, KNOCKOUT, KNOCKOUT_TEAM, SWISS_TEAM) > KNOCKOUT: the only round goes, the tournament back to SETUP 1`] = `
+{
+  "body": {
+    "scope": "single",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",1]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r1"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.onlineGame.count {"where":{"roundId":"r1","status":{"in":["ACTIVE","PAUSED"]}}}",
+    "tx.round.delete {"where":{"id":"r1"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"PAIRED"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"KNOCKOUT"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;
+
+exports[`single scope, latest round (SWISS, KNOCKOUT, KNOCKOUT_TEAM, SWISS_TEAM) > KNOCKOUT_TEAM and SWISS_TEAM: a team round goes with its matches and boards 1`] = `
+{
+  "KNOCKOUT_TEAM": {
+    "body": {
+      "scope": "single",
+      "success": true,
+    },
+    "log": [
+      "createAutoBackup ["t1","ROUND_DELETION",1]",
+      "db.$transaction:begin",
+      "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r1"]",
+      "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+      "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.onlineGame.count {"where":{"roundId":"r1","status":{"in":["ACTIVE","PAUSED"]}}}",
+      "tx.round.delete {"where":{"id":"r1"}}",
+      "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+      "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"PAIRED"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"KNOCKOUT_TEAM"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+      "db.$transaction:commit",
+    ],
+    "status": 200,
+  },
+  "SWISS_TEAM": {
+    "body": {
+      "scope": "single",
+      "success": true,
+    },
+    "log": [
+      "createAutoBackup ["t1","ROUND_DELETION",1]",
+      "db.$transaction:begin",
+      "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r1"]",
+      "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+      "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.onlineGame.count {"where":{"roundId":"r1","status":{"in":["ACTIVE","PAUSED"]}}}",
+      "tx.round.delete {"where":{"id":"r1"}}",
+      "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+      "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"PAIRED"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"SWISS_TEAM"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+      "db.$transaction:commit",
+    ],
+    "status": 200,
+  },
+}
+`;
+
+exports[`single scope, latest round (SWISS, KNOCKOUT, KNOCKOUT_TEAM, SWISS_TEAM) > SWISS FIDE mode with a recorded result: 409 without break-glass; with it the revoke follows the deletion 1`] = `
+{
+  "broken": {
+    "body": {
+      "scope": "single",
+      "success": true,
+    },
+    "log": [
+      "createAutoBackup ["t1","ROUND_DELETION",1]",
+      "db.$transaction:begin",
+      "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r1"]",
+      "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+      "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.onlineGame.count {"where":{"roundId":"r1","status":{"in":["ACTIVE","PAUSED"]}}}",
+      "tx.round.delete {"where":{"id":"r1"}}",
+      "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+      "tx.tournament.update {"data":{"completedAt":null,"status":"SETUP"},"where":{"id":"t1"}}",
+      "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":1,"status":"IN_PROGRESS"},"entity":{"id":"1","type":"round"},"meta":{"tournamentType":"SWISS"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+      "tx.tournament.update {"data":{"fideMode":"REVOKED","fideModeRevokedAt":"<Date>"},"where":{"id":"t1"}}",
+      "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"fideMode":"REVOKED","fideModeRevokedAt":"2026-03-01T10:00:00.000Z"},"before":{"fideMode":"ACTIVE"},"entity":{"id":"t1","type":"tournament"},"meta":{"action":"ROUND_DELETION","breakGlass":true},"tournamentId":"t1","type":"FIDE_MODE_REVOKED"}]",
+      "db.$transaction:commit",
+    ],
+    "status": 200,
+  },
+  "locked": {
+    "body": {
+      "code": "FIDE_MODE_LOCKED",
+      "error": "tournamentApi.fideModeActionBlocked",
+    },
+    "log": [],
+    "status": 409,
+  },
+}
+`;
+
+exports[`single scope, latest round (SWISS, KNOCKOUT, KNOCKOUT_TEAM, SWISS_TEAM) > SWISS: a non-latest round → 400 canOnlyDeleteLatestRound, nothing written 1`] = `
+{
+  "body": {
+    "error": "tournamentApi.canOnlyDeleteLatestRound",
+  },
+  "log": [],
+  "status": 400,
+}
+`;
+
+exports[`single scope, latest round (SWISS, KNOCKOUT, KNOCKOUT_TEAM, SWISS_TEAM) > SWISS: the latest round goes; ROUND_DELETED in the transaction after the delete 1`] = `
+{
+  "body": {
+    "scope": "single",
+    "success": true,
+  },
+  "log": [
+    "createAutoBackup ["t1","ROUND_DELETION",2]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR UPDATE ["r2"]",
+    "tx.$queryRaw SELECT "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]",
+    "tx.round.findFirst {"orderBy":{"roundNumber":"desc"},"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "tx.onlineGame.count {"where":{"roundId":"r2","status":{"in":["ACTIVE","PAUSED"]}}}",
+    "tx.round.delete {"where":{"id":"r2"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"t1"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"before":{"roundNumber":2,"status":"PAIRED"},"entity":{"id":"2","type":"round"},"meta":{"tournamentType":"SWISS"},"tournamentId":"t1","type":"ROUND_DELETED"}]",
+    "db.$transaction:commit",
+  ],
+  "status": 200,
+}
+`;

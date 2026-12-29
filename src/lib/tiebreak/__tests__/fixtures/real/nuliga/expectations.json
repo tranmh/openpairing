@@ -1,0 +1,98 @@
+{
+  "fixtures": [
+    {
+      "file": "svw-oberliga-2024-25.json",
+      "schedule": { "missingPairs": [], "bergerPairs": true, "bergerHomeAway": true, "bergerAnyRoundOrder": true },
+      "chains": [
+        {
+          "name": "MP, BP, Berlin count",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": [
+            {
+              "team": "T06",
+              "field": "rank",
+              "published": 6,
+              "openPairing": 5,
+              "finding": "F1",
+              "rule": "SVW WTO § 15 (2): level on MP and BP, the direct encounter decides before the Berlin count; SF HN-Biberach 1 (T05) beat SK Wernau 1 (T06) 7:1, their Berlin counts are equal (163.5), so MP, BP, Berlin count shares 5th place"
+            }
+          ]
+        },
+        {
+          "name": "SVW WTO § 15 (2) (MP, BP, direct encounter, Berlin count)",
+          "tiebreaks": ["TEAM_GAME_POINTS", "TEAM_DIRECT_ENCOUNTER", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": []
+        },
+        {
+          "name": "SVW preset (WTO § 15 (2): mini-table of the direct encounters, then their Berlin count; § 8 (2) struck matches)",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_DIRECT_ENCOUNTER", "parameters": { "miniTable": true } }, "TEAM_BERLIN"],
+          "strikeWithdrawnBelowPercent": 50,
+          "knownDifferences": []
+        }
+      ]
+    },
+    {
+      "file": "svw-c-klasse-stuttgart-west-2024-25.json",
+      "schedule": { "missingPairs": [], "bergerPairs": true, "bergerHomeAway": true, "bergerAnyRoundOrder": true },
+      "chains": [
+        {
+          "name": "MP, BP, Berlin count",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": []
+        },
+        {
+          "name": "SVW WTO § 15 (2) (MP, BP, direct encounter, Berlin count)",
+          "tiebreaks": ["TEAM_GAME_POINTS", "TEAM_DIRECT_ENCOUNTER", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": []
+        },
+        {
+          "name": "SVW preset (WTO § 15 (2): mini-table of the direct encounters, then their Berlin count; § 8 (2) struck matches)",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_DIRECT_ENCOUNTER", "parameters": { "miniTable": true } }, "TEAM_BERLIN"],
+          "strikeWithdrawnBelowPercent": 50,
+          "knownDifferences": []
+        }
+      ]
+    },
+    {
+      "file": "svw-b-klasse-stuttgart-ost-2024-25.json",
+      "withdrawn": ["T05"],
+      "schedule": { "missingPairs": [["T02", "T05"], ["T03", "T05"]], "bergerPairs": false, "bergerHomeAway": false, "bergerAnyRoundOrder": false },
+      "chains": [
+        {
+          "name": "MP, BP, Berlin count",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": [
+            { "team": "T01", "field": "mp", "published": 4, "openPairing": 6, "finding": "F2", "rule": "SVW WTO § 8 (2): SF Oeffingen 3 (T05) withdrew with less than 50% of its matches played, so its matches are struck; OpenPairing keeps the opponents' forfeit wins (SV Backnang 4 (T01) 4:0 in round 2)" },
+            { "team": "T01", "field": "bp", "published": 8, "openPairing": 12, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T04", "field": "mp", "published": 1, "openPairing": 3, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 of Schach-Pinguine Sulzbach 3 (T04) against the withdrawn SF Oeffingen 3 (T05) in round 1 still counts in OpenPairing" },
+            { "team": "T04", "field": "bp", "published": 2, "openPairing": 6, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T04", "field": "rank", "published": 4, "openPairing": 3, "finding": "F2", "rule": "SVW WTO § 8 (2): with the struck match counted, T04 draws level with SV Schwaikheim 3 (T03) on 3 MP / 6 BP and passes it on the Berlin count of that forfeit win" },
+            { "team": "T03", "field": "rank", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): T04's struck forfeit win puts it ahead of SV Schwaikheim 3 (T03)" },
+            { "team": "T01", "field": "played", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck match of SV Backnang 4 (T01) against the withdrawn SF Oeffingen 3 (T05) is no match in the published table; OpenPairing still counts it" },
+            { "team": "T04", "field": "played", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck match of Schach-Pinguine Sulzbach 3 (T04) against the withdrawn SF Oeffingen 3 (T05) is no match in the published table; OpenPairing still counts it" }
+          ]
+        },
+        {
+          "name": "SVW WTO § 15 (2) (MP, BP, direct encounter, Berlin count)",
+          "tiebreaks": ["TEAM_GAME_POINTS", "TEAM_DIRECT_ENCOUNTER", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": [
+            { "team": "T01", "field": "mp", "published": 4, "openPairing": 6, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 of SV Backnang 4 (T01) against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T01", "field": "bp", "published": 8, "openPairing": 12, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T04", "field": "mp", "published": 1, "openPairing": 3, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 of Schach-Pinguine Sulzbach 3 (T04) against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T04", "field": "bp", "published": 2, "openPairing": 6, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck 4:0 against the withdrawn SF Oeffingen 3 (T05) still counts in OpenPairing" },
+            { "team": "T04", "field": "rank", "published": 4, "openPairing": 3, "finding": "F2", "rule": "SVW WTO § 8 (2): level with SV Schwaikheim 3 (T03) on 3 MP / 6 BP and on their 2:2 direct encounter, T04 passes on the Berlin count of the struck forfeit win" },
+            { "team": "T03", "field": "rank", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): T04's struck forfeit win puts it ahead of SV Schwaikheim 3 (T03)" },
+            { "team": "T01", "field": "played", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck match of SV Backnang 4 (T01) against the withdrawn SF Oeffingen 3 (T05) is no match in the published table; OpenPairing still counts it" },
+            { "team": "T04", "field": "played", "published": 3, "openPairing": 4, "finding": "F2", "rule": "SVW WTO § 8 (2): the struck match of Schach-Pinguine Sulzbach 3 (T04) against the withdrawn SF Oeffingen 3 (T05) is no match in the published table; OpenPairing still counts it" }
+          ]
+        },
+        {
+          "name": "SVW preset (WTO § 15 (2): mini-table of the direct encounters, then their Berlin count; § 8 (2) struck matches)",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_DIRECT_ENCOUNTER", "parameters": { "miniTable": true } }, "TEAM_BERLIN"],
+          "strikeWithdrawnBelowPercent": 50,
+          "knownDifferences": []
+        }
+      ]
+    }
+  ]
+}

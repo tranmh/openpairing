@@ -1,0 +1,11 @@
+{
+  "playerCount": 100,
+  "validityPeriod": null,
+  "sampledFideIds": ["40129322", "537001345", "10245154", "537070436", "10207538"],
+  "firstFideId": "40129322",
+  "lastFideId": "531094562",
+  "titlesSeen": ["CM", "IM"],
+  "kFactorsSeen": [20, 40],
+  "inactiveCount": 38,
+  "notes": "Real FIDE Blitz XML truncated to the first 100 players. Validity period is null because the live FIDE XML schema does not embed it (period is implicit per HTTP Last-Modified). Empty <title>...</title> tags must yield null titles in the parsed entry. inactiveCount = players with <flag>i</flag> (36) or <flag>wi</flag> (2); <flag>w</flag> and empty flags are active."
+}

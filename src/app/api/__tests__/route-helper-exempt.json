@@ -1,0 +1,11 @@
+{
+  "$comment": [
+    "Route files that legitimately cannot use the route() wrapper from src/lib/api/route.ts, with the reason (src/app/api/CLAUDE.md).",
+    "Read by src/app/api/__tests__/contract-sweep.test.ts and by the API route block in eslint.config.mjs. Add a file here only with a concrete reason."
+  ],
+  "exempt": {
+    "src/app/api/auth/[...nextauth]/route.ts": "Re-exports the NextAuth handlers (export const { GET, POST } = handlers); there is no handler body to wrap and NextAuth owns its error responses.",
+    "src/app/api/mcp/route.ts": "MCP transport shell: re-exports mcp-handler's authHandler as GET/POST/DELETE. JSON-RPC errors are produced by the MCP SDK, not by REST error shapes (src/lib/mcp/CLAUDE.md).",
+    "src/app/api/health/route.ts": "Monitoring contract: { status: \"ok\" } / 503 { status: \"error\" } in English for load balancers and uptime probes. A DB outage must not route through errorResponse (its alert path needs the DB) and must not change the body shape."
+  }
+}

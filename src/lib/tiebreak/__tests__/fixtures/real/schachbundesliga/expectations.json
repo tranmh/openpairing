@@ -1,0 +1,287 @@
+{
+  "fixtures": [
+    {
+      "file": "bl-2024-25.json",
+      "withdrawn": ["T16"],
+      "schedule": { "missingPairs": [], "bergerPairs": false, "bergerHomeAway": false, "bergerAnyRoundOrder": false },
+      "chains": [
+        {
+          "name": "MP, BP, Berlin count",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": [
+            {
+              "team": "T01",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T02",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T03",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T04",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T05",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T06",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T07",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T08",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T09",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T10",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T11",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T12",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T13",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T14",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T15",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            }
+          ]
+        },
+        {
+          "name": "SBL TO 17.1 (MP, BP, then shared place)",
+          "tiebreaks": ["TEAM_GAME_POINTS"],
+          "knownDifferences": [
+            {
+              "team": "T11",
+              "field": "rank",
+              "published": 11,
+              "openPairing": 10,
+              "finding": "F3",
+              "rule": "SBL TO 17.1: level on MP and BP shares the place; the site lists SV Deggendorf (T10) 10th and SC Heimbach-Weis-Neuwied (T11) 11th, the order the Berlin count gives (230.5 : 208)"
+            },
+            {
+              "team": "T01",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T02",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T03",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T04",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T05",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T06",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T07",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T08",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T09",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T10",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T11",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T12",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T13",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T14",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            },
+            {
+              "team": "T15",
+              "field": "played",
+              "published": 14,
+              "openPairing": 15,
+              "finding": "F6",
+              "rule": "SBL TO 15.3: SK Doppelbauer Turm Kiel (T16) withdrew before round 1; its matches have no result and are no match in the published table (14 per team). The replay holds each as a 0–0 without boards, which OpenPairing's context counts as a match (no matches column is shown)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "bl-2025-26.json",
+      "schedule": { "missingPairs": [], "bergerPairs": false, "bergerHomeAway": false, "bergerAnyRoundOrder": false },
+      "chains": [
+        {
+          "name": "MP, BP, Berlin count",
+          "tiebreaks": ["TEAM_GAME_POINTS", { "type": "TEAM_BERLIN", "parameters": { "allMatches": true } }],
+          "knownDifferences": []
+        },
+        {
+          "name": "SBL TO 17.1 (MP, BP, then shared place)",
+          "tiebreaks": ["TEAM_GAME_POINTS"],
+          "knownDifferences": []
+        }
+      ]
+    }
+  ]
+}

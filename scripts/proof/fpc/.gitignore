@@ -1,0 +1,6 @@
+# FPC verification run artifacts (checkpoints, failure dumps, summaries) are
+# machine-generated and reproducible from their seeds — never commit them.
+# A passing certification report intended for the FE-1 submission gets added
+# with `git add -f` after review.
+*
+!.gitignore

@@ -1,0 +1,117 @@
+{
+  "source": "schedules.json (Portal64 pairing.php, recorded by scripts/portal64-oracle/run.ts)",
+  "modes": {
+    "0": {
+      "name": "standard",
+      "finding": "P1",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": []
+    },
+    "1": {
+      "name": "swap home",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "swapHomeAway"
+    },
+    "2": {
+      "name": "last two rounds swapped",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "lastRounds: swapped"
+    },
+    "3": {
+      "name": "swap home + last two swapped",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "swapHomeAway + lastRounds: swapped"
+    },
+    "4": {
+      "name": "double",
+      "finding": "P2",
+      "classes": {
+        "same rounds and home/away, other round order": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [4, 6, 8, 10, 12, 14, 16, 18, 20]
+    },
+    "5": {
+      "name": "double, swap home",
+      "finding": "P2",
+      "classes": {
+        "same rounds and home/away, other round order": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [4, 6, 8, 10, 12, 14, 16, 18, 20]
+    },
+    "6": {
+      "name": "double, last two swapped",
+      "finding": "P2",
+      "classes": {
+        "same rounds and home/away, other round order": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [6, 8, 10, 12, 14, 16, 18, 20]
+    },
+    "7": {
+      "name": "double, swap home + last two swapped",
+      "finding": "P2",
+      "classes": {
+        "same rounds and home/away, other round order": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [6, 8, 10, 12, 14, 16, 18, 20]
+    },
+    "36": {
+      "name": "double, mirrored return leg",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "returnLeg: mirrored"
+    },
+    "38": {
+      "name": "double, mirrored return leg, last two swapped",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [6, 8, 10, 12, 14, 16, 18, 20],
+      "option": "returnLeg: mirrored + lastRounds: swapped"
+    },
+    "64": {
+      "name": "central last round",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "lastRounds: central"
+    },
+    "65": {
+      "name": "central last round, swap home",
+      "finding": "P3",
+      "classes": {
+        "identical": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": [],
+      "option": "lastRounds: central + swapHomeAway"
+    },
+    "16": {
+      "name": "rounds 6 and 7 swapped",
+      "finding": "P3",
+      "classes": {
+        "same rounds and home/away, other round order": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+      },
+      "longestRunAtLeast3": []
+    }
+  },
+  "invariantViolations": {}
+}

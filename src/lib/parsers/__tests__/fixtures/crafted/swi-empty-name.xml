@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tournament name="Empty Name Tournament" date="2024-02-04" location="Anywhere">
+	<player id="1" name="" rating="1500" country="USA"/>
+	<player id="2" name="Player Two" rating="1600" country="GER"/>
+</tournament>

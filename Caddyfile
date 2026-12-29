@@ -1,0 +1,111 @@
+# JSON access log for the public site. Written to the caddy_logs volume so
+# scripts/traffic-report.sh (GoAccess) can analyze it, including bot traffic
+# that client-side analytics (Umami) never sees. Rotation is capped tightly —
+# the 38 GB prod disk runs ~88% full: 3 × 100 MiB max, deleted after 14 days
+# regardless of size (the Datenschutz page promises deletion after 14 days —
+# keep roll_keep_for in sync with legal.datenschutz.s2Content).
+(accesslog) {
+	log {
+		output file /var/log/caddy/access.log {
+			roll_size 100MiB
+			roll_keep 3
+			roll_keep_for 336h
+		}
+		format json
+	}
+}
+
+# The offline binaries (docs/plans/offline-single-binary.md, Phase 2b),
+# served straight from disk — the app never proxies them. scripts/deploy.sh
+# (step 7a) uploads each release to ./downloads/<release>/ and switches the
+# symlink ./downloads/current atomically; docker-compose.yml mounts
+# ./downloads read-only at /srv/downloads. Range requests (resuming a
+# 160 MB download) come with file_server; no directory listing (no browse),
+# dot files hidden. The versioned binaries never change under their name:
+# cached for a year. manifest.json and SHA256SUMS change with every release:
+# no-cache. A missing file is a plain 404 (the cache headers only match
+# files that exist).
+# BEGIN offline_downloads (scripts/__tests__/caddy-downloads.test.sh serves this block)
+(offline_downloads) {
+	handle_path /downloads/* {
+		root * /srv/downloads/current
+		header X-Content-Type-Options nosniff
+		@meta {
+			file
+			path /manifest.json /SHA256SUMS
+		}
+		header @meta Cache-Control "no-cache"
+		@sums {
+			file
+			path /SHA256SUMS
+		}
+		header @sums Content-Type "text/plain; charset=utf-8"
+		@binary {
+			file
+			not path /manifest.json /SHA256SUMS */
+		}
+		header @binary {
+			Content-Type application/octet-stream
+			Content-Disposition attachment
+			Cache-Control "public, max-age=31536000, immutable"
+		}
+		file_server {
+			hide .*
+		}
+	}
+}
+# END offline_downloads
+
+openpairing.org {
+	import accesslog
+	import offline_downloads
+	handle {
+		reverse_proxy app:3000
+	}
+
+	header {
+		# Security headers
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Remove server identification
+		-Server
+	}
+}
+
+# Explicit HTTP block prevents Caddy's default HTTP→HTTPS redirect,
+# which would cause a redirect loop when Cloudflare SSL is set to Flexible.
+http://openpairing.org {
+	import accesslog
+	import offline_downloads
+	handle {
+		reverse_proxy app:3000
+	}
+}
+
+# Self-hosted Umami analytics (see docs/plans/traffic-analytics.md).
+# Requires an 'analytics' DNS record in Cloudflare (proxied, same as pgnize).
+# No access log here — Umami's own request stream isn't interesting traffic.
+analytics.openpairing.org {
+	reverse_proxy umami:3000
+}
+
+# HTTP counterpart (same Cloudflare-Flexible reasoning as openpairing.org above).
+http://analytics.openpairing.org {
+	reverse_proxy umami:3000
+}
+
+# pgnize lives in its own compose stack on this host. This edge Caddy fronts it
+# on the pgnize.openpairing.org subdomain and proxies into the pgnize stack's
+# inner Caddy over the shared 'edge' network (alias pgnize-edge), which does the
+# /api + /healthz vs web path routing.
+pgnize.openpairing.org {
+	reverse_proxy pgnize-edge:80
+}
+
+# HTTP counterpart (same Cloudflare-Flexible reasoning as openpairing.org above).
+http://pgnize.openpairing.org {
+	reverse_proxy pgnize-edge:80
+}

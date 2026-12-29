@@ -1,0 +1,297 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`players/move POST — re-checks under the locks > a game of the mover paired in the source meanwhile (withdraw-and-copy): MOVE_OPEN_GAME, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_OPEN_GAME",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":2,"source":"Open TA"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/ta/pairings",
+          "id": "openPairings",
+          "kind": "link",
+          "label": "blocks.workaround.openPairings",
+        },
+      ],
+    },
+    "code": "MOVE_OPEN_GAME",
+    "error": "blocks.reason.MOVE_OPEN_GAME {"names":"Player p1","round":2,"source":"Open TA"}",
+  },
+  "log": [
+    "createAutoBackup ["ta","PLAYER_MOVE"]",
+    "createAutoBackup ["tb","PLAYER_MOVE"]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.boardPairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"OR":[{"whitePlayerId":{"in":["p1"]}},{"blackPlayerId":{"in":["p1"]}}]}}",
+    "tx.player.update {"data":{"active":false,"withdrawnAt":"<Date>","withdrawnReason":"tournamentApi.playerMovedReason {\\"name\\":\\"Open TB\\"}"},"where":{"id":"p1"}}",
+    "tx.teamMember.deleteMany {"where":{"playerId":"p1"}}",
+    "tx.player.create {"data":{"acceptedPrivacyVersion":null,"acceptedRulesVersion":null,"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"entryFeeStatus":"UNPAID","federation":null,"fideId":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"photoConsent":false,"pkz":null,"preferredLocale":"de","profileConsent":"NONE","publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":null,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"startingRank":0,"title":null,"tournamentId":"tb","type":null,"userId":"person-1"},"select":["id"]}",
+    "tx.$queryRaw SELECT "id" FROM "Tournament" WHERE "id" = ANY(?) ORDER BY "id" FOR NO KEY UPDATE [["ta","tb"]]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.pairing.findMany {"select":["blackPlayerId","round","whitePlayerId"],"where":{"OR":[{"whitePlayerId":{"in":["p1"]}},{"blackPlayerId":{"in":["p1"]}}],"result":"NOT_PLAYED","round":{"status":{"in":["PAIRED","IN_PROGRESS"]},"tournamentId":"ta"}}}",
+    "tx.boardPairing.findMany {"select":["blackPlayerId","teamPairing","whitePlayerId"],"where":{"OR":[{"whitePlayerId":{"in":["p1"]}},{"blackPlayerId":{"in":["p1"]}}],"result":"NOT_PLAYED","teamPairing":{"round":{"status":{"in":["PAIRED","IN_PROGRESS"]},"tournamentId":"ta"}}}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > a missed round reopened while the move waited for it: 409 MISSED_ROUNDS_CONFLICT, rolled back 1`] = `
+{
+  "body": {
+    "code": "MISSED_ROUNDS_CONFLICT",
+    "error": "tournamentApi.missedRoundNotCompleted {"round":1}",
+  },
+  "log": [
+    "createAutoBackup ["ta","PLAYER_MOVE"]",
+    "createAutoBackup ["tb","PLAYER_MOVE"]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.update {"data":{"boardNumberPair":null,"group":null,"koBracket":null,"rankCorrection":null,"ratingInternationalAtStart":1610,"ratingNationalAtStart":1510,"startingRank":0,"subgroupId":null,"tournamentId":"tb"},"where":{"id":"p1"}}",
+    "tx.teamMember.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.forbiddenPair.deleteMany {"where":{"OR":[{"player1Id":{"in":["p1"]}},{"player2Id":{"in":["p1"]}}],"tournamentId":"ta"}}",
+    "tx.excludedRound.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.checkIn.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.stageSlot.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.registration.updateMany {"data":{"tournamentId":"tb"},"where":{"playerId":{"in":["p1"]}}}",
+    "tx.round.findMany {"select":["id"],"where":{"roundNumber":{"in":[1]},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "id" = ANY(?) ORDER BY "roundNumber", "id" FOR NO KEY UPDATE [["rb1"]]",
+    "tx.round.findMany {"select":["id","roundNumber","status"],"where":{"roundNumber":{"in":[1]},"tournamentId":"tb"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > a moved player deleted before the player lock: the pre-check's 404, rolled back 1`] = `
+{
+  "body": {
+    "error": "apiError.movePlayerNotInSource",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "db.$transaction:rollback",
+  ],
+  "status": 404,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > a round of the source paired while the re-point waited for the Tournament rows: refused after the writes, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "MOVE_SOURCE_STARTED",
+      "code": "MOVE_SOURCE_STARTED",
+      "consequence": "blocks.consequence.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "overridable": true,
+      "reason": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "workarounds": [],
+    },
+    "code": "MOVE_SOURCE_STARTED",
+    "error": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+    "reactivations": [],
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.update {"data":{"boardNumberPair":null,"group":null,"koBracket":null,"rankCorrection":null,"ratingInternationalAtStart":null,"ratingNationalAtStart":null,"startingRank":0,"subgroupId":null,"tournamentId":"tb"},"where":{"id":"p1"}}",
+    "tx.teamMember.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.forbiddenPair.deleteMany {"where":{"OR":[{"player1Id":{"in":["p1"]}},{"player2Id":{"in":["p1"]}}],"tournamentId":"ta"}}",
+    "tx.excludedRound.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.checkIn.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.stageSlot.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.registration.updateMany {"data":{"tournamentId":"tb"},"where":{"playerId":{"in":["p1"]}}}",
+    "tx.$queryRaw SELECT "id" FROM "Tournament" WHERE "id" = ANY(?) ORDER BY "id" FOR NO KEY UPDATE [["ta","tb"]]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > the same move committed meanwhile (FINDING-20): MOVE_ALREADY_IN_TARGET under the lock, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_ALREADY_IN_TARGET",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_ALREADY_IN_TARGET {"list":"Player p1","target":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb/players",
+          "id": "openPlayers",
+          "kind": "link",
+          "label": "blocks.workaround.openPlayers {"tournamentId":"tb"}",
+          "params": {
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "MOVE_ALREADY_IN_TARGET",
+    "error": "blocks.reason.MOVE_ALREADY_IN_TARGET {"list":"Player p1","target":"Open TB"}",
+  },
+  "log": [
+    "createAutoBackup ["ta","PLAYER_MOVE"]",
+    "createAutoBackup ["tb","PLAYER_MOVE"]",
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","userId"],"where":{"active":false,"id":{"in":["p1"]},"tournamentId":"ta"}}",
+    "tx.player.findMany {"select":["birthDate","dwzIndex","email","fideId","id","name","nationalId","pkz","tournament","tournamentId","userId"],"where":{"active":true,"tournamentId":"tb"}}",
+    "tx.tournamentAuditEvent.findMany {"select":["payload"],"where":{"tournamentId":{"in":["ta","tb"]},"type":"PLAYER_MOVED"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > the source started while the move waited for the round locks: asks for that acceptance, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "MOVE_SOURCE_STARTED",
+      "code": "MOVE_SOURCE_STARTED",
+      "consequence": "blocks.consequence.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "overridable": true,
+      "reason": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "workarounds": [],
+    },
+    "code": "MOVE_SOURCE_STARTED",
+    "error": "blocks.reason.MOVE_SOURCE_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+    "reactivations": [],
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > the target finished while the move waited (FINDING-21): MOVE_DEST_COMPLETED, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": null,
+      "code": "MOVE_DEST_COMPLETED",
+      "consequence": null,
+      "overridable": false,
+      "reason": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+      "workarounds": [
+        {
+          "href": "/tournaments/tb",
+          "id": "reopenTournament",
+          "kind": "link",
+          "label": "blocks.workaround.reopenTournament {"tournamentId":"tb","tournament":"Open TB"}",
+          "params": {
+            "tournament": "Open TB",
+            "tournamentId": "tb",
+          },
+        },
+      ],
+    },
+    "code": "MOVE_DEST_COMPLETED",
+    "error": "blocks.reason.MOVE_DEST_COMPLETED {"target":"Open TB"}",
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.update {"data":{"boardNumberPair":null,"group":null,"koBracket":null,"rankCorrection":null,"ratingInternationalAtStart":null,"ratingNationalAtStart":null,"startingRank":0,"subgroupId":null,"tournamentId":"tb"},"where":{"id":"p1"}}",
+    "tx.teamMember.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.forbiddenPair.deleteMany {"where":{"OR":[{"player1Id":{"in":["p1"]}},{"player2Id":{"in":["p1"]}}],"tournamentId":"ta"}}",
+    "tx.excludedRound.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.checkIn.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.stageSlot.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.registration.updateMany {"data":{"tournamentId":"tb"},"where":{"playerId":{"in":["p1"]}}}",
+    "tx.$queryRaw SELECT "id" FROM "Tournament" WHERE "id" = ANY(?) ORDER BY "id" FOR NO KEY UPDATE [["ta","tb"]]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.tournament.findUnique {"select":["status"],"where":{"id":"tb"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
+
+exports[`players/move POST — re-checks under the locks > the target started while the move waited for the Tournament rows: MOVE_DEST_STARTED, rolled back 1`] = `
+{
+  "body": {
+    "block": {
+      "ack": "MOVE_DEST_STARTED",
+      "code": "MOVE_DEST_STARTED",
+      "consequence": "blocks.consequence.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "overridable": true,
+      "reason": "blocks.reason.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+      "workarounds": [],
+    },
+    "code": "MOVE_DEST_STARTED",
+    "error": "blocks.reason.MOVE_DEST_STARTED {"source":"Open TA","target":"Open TB","returning":""}",
+    "reactivations": [],
+  },
+  "log": [
+    "db.$transaction:begin",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "tournamentId" = ? ORDER BY "roundNumber" FOR UPDATE ["tb"]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["ta"]",
+    "tx.$queryRaw SELECT "id" FROM "Player" WHERE "tournamentId" = ? FOR NO KEY UPDATE ["tb"]",
+    "tx.player.update {"data":{"boardNumberPair":null,"group":null,"koBracket":null,"rankCorrection":null,"ratingInternationalAtStart":null,"ratingNationalAtStart":null,"startingRank":0,"subgroupId":null,"tournamentId":"tb"},"where":{"id":"p1"}}",
+    "tx.teamMember.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.forbiddenPair.deleteMany {"where":{"OR":[{"player1Id":{"in":["p1"]}},{"player2Id":{"in":["p1"]}}],"tournamentId":"ta"}}",
+    "tx.excludedRound.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.checkIn.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.stageSlot.deleteMany {"where":{"playerId":{"in":["p1"]}}}",
+    "tx.registration.updateMany {"data":{"tournamentId":"tb"},"where":{"playerId":{"in":["p1"]}}}",
+    "tx.$queryRaw SELECT "id" FROM "Tournament" WHERE "id" = ANY(?) ORDER BY "id" FOR NO KEY UPDATE [["ta","tb"]]",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"ta"}}",
+    "tx.round.count {"where":{"status":{"not":"PENDING"},"tournamentId":"tb"}}",
+    "db.$transaction:rollback",
+  ],
+  "status": 409,
+}
+`;
