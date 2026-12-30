@@ -78,11 +78,16 @@ export const LAN_ROUTE_RULES: readonly LanRouteRule[] = [
 
   // ── Public site, kiosk, portal, online play ──
   { pattern: "/", class: PUBLIC_SITE },
+  { pattern: "/projector/**", class: { kind: "public", why: "the hall's projector view: a published tournament's pairings; any other only for who may open it in the dashboard (the page checks)" } },
+  { pattern: "/print/**", class: ARBITER },
   { pattern: "/public/**", class: { kind: "public", why: "public tournament / player / club pages, kiosk, the portal and its slip sign-in, the online-play page (seat by the portal or slip cookie)" } },
   { pattern: "/api/public/**", class: { kind: "public", why: "public reads, kiosk submit, the portal routes (portal / slip / walk-in identity), online play's player routes; mutating ones same-origin only (request-guard.ts)" } },
   { pattern: "/api/health", class: { kind: "public", why: "liveness, no data" } },
   { pattern: "/api/og/**", class: { kind: "public", why: "share images of public data" } },
   { pattern: "/help", class: PUBLIC_SITE },
+  { pattern: "/help/arbiter", class: PUBLIC_SITE },
+  { pattern: "/help/admin", class: PUBLIC_SITE },
+  { pattern: "/help/dev", class: PUBLIC_SITE },
   { pattern: "/help/offline", class: PUBLIC_SITE },
   { pattern: "/help/leagues", class: PUBLIC_SITE },
   { pattern: "/impressum", class: PUBLIC_SITE },

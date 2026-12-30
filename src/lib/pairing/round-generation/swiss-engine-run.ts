@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { GameResult, PairingEngineType, Tournament } from "@/generated/prisma/client";
 import { playersToPairingInput, roundsToPastGames } from "@/lib/pairing/converter";
+import { encounterEngineInput } from "@/lib/encounter/pairing-input";
 import { getPairingEngine } from "@/lib/pairing/engine";
 import { buildPairingControls } from "@/lib/pairing/pairing-controls";
 import { playerScoresFromRounds } from "@/lib/pairing/player-scores-from-rounds";
@@ -46,7 +47,15 @@ export const SWISS_ENGINE_PLAYER_SELECT = {
 
 export type SwissEngineRound = {
   roundNumber: number;
-  pairings: { whitePlayerId: string; blackPlayerId: string | null; result: GameResult }[];
+  /** The round's own system; absent = the tournament type decides (encounters only). */
+  pairingSystem?: string | null;
+  pairings: {
+    whitePlayerId: string;
+    blackPlayerId: string | null;
+    result: GameResult;
+    /** The single games of an encounter (`Pairing.encounterResults`). */
+    encounterResults?: unknown;
+  }[];
 };
 
 export type SwissEngineRunResult =
@@ -105,7 +114,6 @@ export async function runSwissEngine(args: {
     allPlayers,
     pairablePlayerIds,
     completedRounds,
-    forbiddenPairs,
     roundNumber,
   } = args;
   const { tp, tsd } = args.t;
@@ -114,12 +122,17 @@ export async function runSwissEngine(args: {
 
   // Pre-compute cumulative scores so club-protection thresholds can
   // release high scorers for this round.
-  const playerScoresForControls = playerScoresFromRounds(completedRounds);
+  // Encounters are paired by the table, and a pair that met never again.
+  const encounter = encounterEngineInput(tournament, completedRounds);
+  const forbiddenPairs = encounter ? [...args.forbiddenPairs, ...encounter.metPairs] : args.forbiddenPairs;
+  const playerScoresForControls = encounter?.scores ?? playerScoresFromRounds(completedRounds);
 
   const controls = buildPairingControls(
     {
-      accelerationType:
-        stageSwissOverrides.accelerationType ?? tournament.accelerationType,
+      // The virtual points of an acceleration are counted in games: none with encounters.
+      accelerationType: encounter
+        ? "NONE"
+        : (stageSwissOverrides.accelerationType ?? tournament.accelerationType),
       initialColor:
         stageSwissOverrides.initialColor ?? tournament.initialColor,
       clubProtection: tournament.clubProtection,
@@ -160,6 +173,7 @@ export async function runSwissEngine(args: {
     players: playersToPairingInput(playersForTrf, tournament.sortingDisplay, unratedPolicy),
     gameHistory: roundsToPastGames(completedRounds as SwissEngineRound[]),
     controls,
+    ...(encounter ? { scoreHistory: encounter.scoreHistory } : {}),
   };
 
   // The rating preflight refuses round 1 only, where the arbiter can still

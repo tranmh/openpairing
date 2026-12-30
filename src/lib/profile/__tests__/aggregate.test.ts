@@ -176,6 +176,22 @@ describe("summarizePlayerActivity", () => {
     expect(s.wins).toBe(4); // 3 + 1
   });
 
+  it("counts the single games of an encounter, as aggregateTournaments does", async () => {
+    // p1 as the row's white player: won, lost, won (game 2 with black), then an
+    // encounter under way with one game won.
+    const rows = [
+      { result: "WHITE_WIN", encounterResults: ["WHITE_WIN", "BLACK_WIN", "WHITE_WIN"], whitePlayerId: "p1", blackPlayerId: "x", roundId: "r1" },
+      { result: "NOT_PLAYED", encounterResults: ["BLACK_WIN"], whitePlayerId: "y", blackPlayerId: "p1", roundId: "r2" },
+    ];
+    dbMock.player.findMany.mockResolvedValue([candidate()]);
+    dbMock.pairing.findMany.mockResolvedValue(rows);
+    dbMock.pairing.count.mockResolvedValueOnce(1).mockResolvedValueOnce(1); // the finished encounter, once
+    const s = await summarizePlayerActivity("fide-123");
+    expect({ games: s.games, wins: s.wins }).toEqual({ games: 4, wins: 3 });
+    const [t] = await aggregateTournaments("fide-123");
+    expect({ games: t.totalGames, wins: t.wins }).toEqual({ games: 4, wins: 3 });
+  });
+
   it("queries counts scoped to every matching player id", async () => {
     dbMock.player.findMany.mockResolvedValue([
       candidate({ id: "p1" }),

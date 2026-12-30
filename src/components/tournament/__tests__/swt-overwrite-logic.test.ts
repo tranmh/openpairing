@@ -103,6 +103,6 @@ describe("lastUpdatedLabel", () => {
   it("formats an ISO time, null otherwise", () => {
     expect(lastUpdatedLabel(null, "de")).toBeNull();
     expect(lastUpdatedLabel("garbage", "de")).toBeNull();
-    expect(lastUpdatedLabel("2026-12-19T09:30:00.000Z", "de")).toMatch(/19\.12\.26/);
+    expect(lastUpdatedLabel("2026-12-19T09:30:00.000Z", "de")).toMatch(/19\.12\.2026/);
   });
 });

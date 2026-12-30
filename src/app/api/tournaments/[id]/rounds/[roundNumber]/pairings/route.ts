@@ -1,3 +1,4 @@
+import { KO_GAMES_SELECT, koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { batchPairingMutationSchema } from "@/lib/validations/pairing";
@@ -19,8 +20,11 @@ import {
 } from "@/lib/pairing/manual-edit-reads";
 import { activeElsewhereBlock, loadActiveElsewhere } from "@/lib/event/active-elsewhere";
 import { isEditableKoBracketType } from "@/lib/knockout/manual-slots";
+import { duplicateBoard } from "@/lib/pairing/boards";
 import { applyPairingEdit } from "@/lib/pairing/manual-edit-apply";
 import { getByeResult } from "@/lib/pairing/converter";
+import { ENCOUNTER_SELECT, isSwissRound } from "@/lib/encounter/config";
+import { allocatedByeResult } from "@/lib/encounter/pairing-input";
 import {
   koSlotsAfterEdit,
   pairingEditStructuralError,
@@ -76,8 +80,9 @@ export const PATCH = route<Params>(
         chess960Mode: true,
         chess960Sp: true,
         fideMode: true,
-        koGamesPerMatch: true,
+        ...KO_GAMES_SELECT,
         pointsForBye: true,
+        ...ENCOUNTER_SELECT,
       },
     });
 
@@ -106,6 +111,16 @@ export const PATCH = route<Params>(
     const knockout = isEditableKoBracketType(round.koBracketType);
     const structuralError = pairingEditStructuralError(round.pairings, mutation, knockout);
     if (structuralError) return structuralErrorResponse(structuralError, tApi);
+    // No board twice in a round (a knockout match's games share theirs). A
+    // round that already has one twice is not judged by this edit.
+    const boardClash = (rows: readonly EditableRow[]) => {
+      const twice = duplicateBoard(simulateEdit(rows, mutation));
+      return twice !== null && duplicateBoard(rows) === null
+        ? NextResponse.json({ error: tApi("boardUsedTwice", { board: twice }) }, { status: 400 })
+        : null;
+    };
+    const clash = boardClash(round.pairings);
+    if (clash) return clash;
     // A game with an entered result is locked (explained, class ii).
     const lockedGamesBlock = await lockedGamesTouchedBlock(id, roundNumber, round.pairings, mutation);
     if (lockedGamesBlock) blocked(lockedGamesBlock, id);
@@ -167,7 +182,7 @@ export const PATCH = route<Params>(
     const koSlotsFor = (rows: readonly EditableRow[]) => {
       if (!knockout) return null;
       const slots = koSlotsAfterEdit(rows, mutation, {
-        gamesPerMatch: tournament.koGamesPerMatch ?? 1,
+        gamesPerMatch: koGamesOfRound(tournament, round),
         parentRows,
       });
       if ("assignments" in slots) return slots.assignments;
@@ -230,6 +245,8 @@ export const PATCH = route<Params>(
       });
       const lockedError = pairingEditStructuralError(lockedPairings, mutation, knockout);
       if (lockedError) exit(structuralErrorResponse(lockedError, tApi));
+      const lockedClash = boardClash(lockedPairings);
+      if (lockedClash) exit(lockedClash);
       // A result entered meanwhile locks its game: the block, rolled back.
       const lockedBlock = await lockedGamesTouchedBlock(id, roundNumber, lockedPairings, mutation, tx);
       if (lockedBlock) blocked(lockedBlock, id);
@@ -318,7 +335,9 @@ export const PATCH = route<Params>(
         mutation,
         lockedPairings,
         koSlots,
-        byeResult: getByeResult(tournament.pointsForBye),
+        byeResult: isSwissRound(round, tournament.type)
+          ? allocatedByeResult(tournament)
+          : getByeResult(tournament.pointsForBye),
       });
 
       if (crossGroup) {

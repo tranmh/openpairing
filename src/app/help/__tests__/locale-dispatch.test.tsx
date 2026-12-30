@@ -46,7 +46,7 @@ describe("/help locale dispatch", () => {
   it("renders German content when locale is de", async () => {
     const mod = await loadHelpPage("de");
     const { contentDe } = await import("../content");
-    const result = await mod.default();
+    const result = await mod.default({ searchParams: Promise.resolve({}) });
     // result.props.content should equal contentDe
     expect((result.props as { content: unknown }).content).toBe(contentDe);
   });
@@ -54,28 +54,28 @@ describe("/help locale dispatch", () => {
   it("renders English content when locale is en", async () => {
     const mod = await loadHelpPage("en");
     const { contentEn } = await import("../content");
-    const result = await mod.default();
+    const result = await mod.default({ searchParams: Promise.resolve({}) });
     expect((result.props as { content: unknown }).content).toBe(contentEn);
   });
 
   it("renders French content when locale is fr", async () => {
     const mod = await loadHelpPage("fr");
     const { contentFr } = await import("../content");
-    const result = await mod.default();
+    const result = await mod.default({ searchParams: Promise.resolve({}) });
     expect((result.props as { content: unknown }).content).toBe(contentFr);
   });
 
   it("renders Romanian content when locale is ro", async () => {
     const mod = await loadHelpPage("ro");
     const { contentRo } = await import("../content");
-    const result = await mod.default();
+    const result = await mod.default({ searchParams: Promise.resolve({}) });
     expect((result.props as { content: unknown }).content).toBe(contentRo);
   });
 
   it("falls back to German content for unknown locales", async () => {
     const mod = await loadHelpPage("es");
     const { contentDe } = await import("../content");
-    const result = await mod.default();
+    const result = await mod.default({ searchParams: Promise.resolve({}) });
     expect((result.props as { content: unknown }).content).toBe(contentDe);
   });
 });
@@ -90,7 +90,7 @@ describe("/help layout metadata", () => {
     const modDe = await loadHelpLayout("de");
     const metaDe = await modDe.generateMetadata();
     const { contentDe } = await import("../content");
-    expect(metaDe.title).toBe("pageTitle.help");
+    expect(metaDe.title).toMatchObject({ default: "pageTitle.help" });
     expect(metaDe.description).toBe(contentDe.pageSubtitle);
 
     const modEn = await loadHelpLayout("en");

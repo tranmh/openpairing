@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Terlalu banyak percobaan dari perangkat ini. Tunggu beberapa menit lalu coba lagi, atau tanyakan kepada wasit.",
     "slipTournamentFinished": "Turnamen sudah selesai: tidak ada slip akses baru.",
     "seasonKindLocked": "Musim ini terhubung dengan musim sebelum atau sesudahnya: tetap menjadi musim liga.",
-    "seasonKindHasLeagueData": "Musim ini memuat data liga ({squads} entri skuad, {officials} ofisial tim, {reports} laporan pertandingan): tetap menjadi musim liga."
+    "seasonKindHasLeagueData": "Musim ini memuat data liga ({squads} entri skuad, {officials} ofisial tim, {reports} laporan pertandingan): tetap menjadi musim liga.",
+    "encounterPlayerResults": "Dengan beberapa partai per babak, wasit yang memasukkan hasil.",
+    "encounterExportUnsupported": "Format berkas ini tidak dapat memuat beberapa partai per babak. Gunakan ekspor Excel atau DWZ."
   },
   "errorPage": {
     "title": "Terjadi kesalahan",
@@ -560,23 +562,23 @@
     "printExport": "Cetak dan ekspor",
     "reviewSignups": "Tinjau pendaftaran",
     "attendanceTracking": "Pelacakan peserta",
-    "organizer": "Penyelenggara:",
-    "chiefArbiterLabel": "Wasit Kepala:",
-    "directorLabel": "Direktur:",
-    "federationLabel": "Federasi:",
-    "dateLabel": "Tanggal:",
-    "ratedFideLabel": "Dinilai FIDE:",
-    "ratedNationalLabel": "Dinilai Nasional:",
-    "createdByLabel": "Dibuat oleh:",
+    "organizer": "Penyelenggara",
+    "chiefArbiterLabel": "Wasit Kepala",
+    "directorLabel": "Direktur",
+    "federationLabel": "Federasi",
+    "dateLabel": "Tanggal",
+    "ratedFideLabel": "Dinilai FIDE",
+    "ratedNationalLabel": "Dinilai Nasional",
+    "createdByLabel": "Dibuat oleh",
     "getStartedTitle": "Mulailah",
     "getStartedBody": "Turnamen Anda kosong. Pilih salah satu aksi di bawah ini untuk memulai.",
     "addPlayersManually": "Tambah pemain secara manual",
     "importTrfFile": "Impor berkas TRF",
     "openSelfRegistration": "Buka pendaftaran diri",
     "getStartedHint": "Setelah pemain ditambahkan, Anda dapat memasangkan babak 1.",
-    "locationLabel": "Lokasi:",
-    "timeControlLabel": "Kendali Waktu:",
-    "roundsInfoLabel": "Babak:",
+    "locationLabel": "Lokasi",
+    "timeControlLabel": "Kendali Waktu",
+    "roundsInfoLabel": "Babak",
     "duplicate": "Duplikat",
     "duplicating": "Menggandakan...",
     "duplicateFailed": "Gagal menduplikasi turnamen",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} email terkirim, {failed} gagal; kirim lagi untuk mencoba ulang.",
       "error": "Laporan tidak dapat dikirim.",
       "notPublishedReason": "Hanya setelah dipublikasikan: sebelum itu portal pemain dan laporan tidak bersifat publik."
-    }
+    },
+    "pairedRoundLabel": "Babak yang dipasangkan",
+    "overdueBadge": "Tanggal akhir terlewati",
+    "overdueHint": "Tanggal akhir ({date}) sudah lewat, tetapi turnamen masih berlangsung. Masukkan hasil yang belum ada dan selesaikan turnamen, atau ubah tanggal akhir.",
+    "koRoundGamesHint": "Jumlah khusus untuk satu babak diatur di halaman pasangan pada “Partai per babak”.",
+    "koPlayAllGames": "Mainkan semua partai",
+    "koPlayAllGamesHelp": "Mati: pertandingan selesai begitu sudah ditentukan. Hidup: semua partai reguler tetap dimainkan.",
+    "koArmageddonBidding": "Penawaran untuk Hitam di armagedon",
+    "koArmageddonBiddingHelp": "Pemain menawar lewat akun sendiri atau di meja wasit. Tawaran lebih rendah memegang Hitam, dan remis cukup.",
+    "koArmageddonMaxTime": "Waktu maksimum di armagedon",
+    "koArmageddonMaxTimeHelp": "Dalam menit dan detik, mis. 5:00. Ini waktu Putih dan tawaran tertinggi.",
+    "koAllStartUpper": "Semua mulai di bagan atas",
+    "koAllStartUpperHelp": "Nonaktif: separuh unggulan teratas mulai di bagan atas, separuh lainnya langsung di bagan bawah, yang kalah sekali langsung gugur. Pembagian dapat diubah di halaman pasangan sebelum babak 1."
   },
   "tournamentType": {
     "SWISS": "Sistem Swiss",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Grup tidak dapat dibagi.",
     "moveGroupKept": "{name} tetap di grup {group}: jadwal sudah memasangkannya di babak {rounds}, sehingga grup {requested} tidak diterapkan.",
     "moveGroupKeptByes": "{name} tetap di grup {group}: bye masuk terlambat di babak {rounds} dihitung sebagai pasangan jadwal, sehingga grup {requested} tidak diterapkan.",
-    "accessSlipsLink": "Slip akses untuk ponsel pemain"
+    "accessSlipsLink": "Slip akses untuk ponsel pemain",
+    "fixedBoard": "Papan tetap",
+    "fixedBoardHint": "Dipertahankan di setiap babak. Semua pasangan lain ditempatkan di papan yang kosong."
   },
   "playerImport": {
     "title": "Impor Pemain dari CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Skor pertandingan menghitung hasil resmi",
     "officialScoreBoard": "resmi: {result}",
     "lineupsNotPublic": "Susunan pemain belum dipublikasikan.",
-    "matchStruck": "Dibatalkan: tim mengundurkan diri, pertandingan ini tidak dihitung untuk siapa pun (SVW WTO § 8 (2))."
+    "matchStruck": "Dibatalkan: tim mengundurkan diri, pertandingan ini tidak dihitung untuk siapa pun (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Tombol: 1 = kiri menang, 0 = kanan menang, 2 atau 5 = remis. Pilihan lalu pindah ke partai berikutnya.",
+      "order": "Urutan input",
+      "byMatch": "Match demi match",
+      "byGame": "Partai 1 semua match dulu, lalu partai 2"
+    },
+    "board": {
+      "changeLabel": "Ubah papan {board}",
+      "failed": "Papan tidak dapat diubah.",
+      "swapped": "Papan {a} dan {b} ditukar.",
+      "conflict": "{a} memiliki papan tetap {boardA}, {b} memiliki papan tetap {boardB}. Mereka bermain di papan {board}. Silakan putuskan.",
+      "elsewhere": "{name} memiliki papan tetap {fixed}, tetapi duduk di papan {board}.",
+      "use": "Pindahkan ke papan {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Kelola Pengecualian",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Sel: peringkat lawan di tabel ini dan poin papan yang diraih; di bawahnya total poin match setelah babak tersebut. + = bye.",
     "progressEmpty": "Belum ada babak yang selesai.",
     "progressColPlace": "Posisi",
-    "progressKoWinnerRound": "Pemenang B{n}",
-    "progressKoLoserRound": "Kalah B{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "menang",
     "progressKoLost": "kalah",
     "progressKoOpen": "terbuka",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "mundur",
     "leagueSeasonClub": "Klub: {club}",
     "leagueSeasonNoFixtures": "Belum ada pertandingan yang dijadwalkan.",
-    "leagueSeasonNoTeams": "Tidak ada tim."
+    "leagueSeasonNoTeams": "Tidak ada tim.",
+    "noRows": "Tidak ada data.",
+    "upsets": "Kejutan terbesar"
   },
   "layoutConfig": {
     "title": "Konfigurasi Tata Letak",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (Tim)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (Tim)",
       "TEAM_DIRECT_ENCOUNTER": "Pertemuan Langsung (Tim)",
-      "TEAM_BERLIN": "Hitungan Berlin (Tim)"
+      "TEAM_BERLIN": "Hitungan Berlin (Tim)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Selisih partai",
+      "SUM_BUCHHOLZ_VARIABLE": "Jumlah Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Performa rata-rata lawan"
     },
     "abbreviations": {
       "POINTS": "Poin",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Poin turnamen yang diraih",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz dihitung pada tingkat tim",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger dihitung pada tingkat tim",
       "TEAM_DIRECT_ENCOUNTER": "Mengurutkan tim dengan poin sama berdasarkan pertandingan di antara mereka (FIDE C.07 pasal 6 dan 13.3); nilainya adalah jumlah tim dengan poin sama yang berada di belakangnya.",
-      "TEAM_BERLIN": "Berlin menghitung pertemuan langsung tim-tim yang seri (SVW WTO § 15 (2)), opsional di semua pertandingan: papan yang dimenangkan bernilai (papan − papan + 1) poin, hasil imbang adalah setengahnya"
+      "TEAM_BERLIN": "Berlin menghitung pertemuan langsung tim-tim yang seri (SVW WTO § 15 (2)), opsional di semua pertandingan: papan yang dimenangkan bernilai (papan − papan + 1) poin, hasil imbang adalah setengahnya",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partai menang dikurangi partai kalah di semua pertemuan."
     },
     "berlinAllMatches": "Secara keseluruhan pertandingan (tidak hanya pertemuan langsung)",
     "berlinAllMatchesHelp": "Jika tidak dicentang, hanya hitungan Berlin dari pertandingan yang dimainkan tim-tim yang imbang melawan satu sama lain yang dihitung (SVW WTO § 15 (2)); dicentang, jumlah dari setiap pertandingan tim.",
@@ -1832,7 +1871,7 @@
     "rejected": "DITOLAK",
     "noRegistrations": "Tidak ditemukan registrasi",
     "selectAllPending": "Pilih semua pendaftaran yang tertunda",
-    "processed": "{count} pendaftaran {action}",
+    "processed": "{count} pendaftaran {action, select, approved {disetujui} other {ditolak}}",
     "registrationClosed": "Pendaftaran Ditutup",
     "registrationNotOpen": "Pendaftaran saat ini tidak terbuka untuk turnamen ini.",
     "deadlinePassed": "Deadline Pendaftaran Dilewati",
@@ -1947,7 +1986,8 @@
     "games": "Partai",
     "photos": "Foto",
     "division": "Divisi",
-    "statistics": "Statistik"
+    "statistics": "Statistik",
+    "upsets": "Kejutan"
   },
   "publicRegistration": {
     "playerDetails": "Rincian Pemain",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Gagal mengkonfirmasi hasil",
     "resultDisputed": "Hasil disanggah. Wasit akan meninjaunya.",
     "failedDispute": "Gagal menyanggah hasil",
-    "onlineResultNote": "Partai ini dimainkan secara online. Hasilnya diisi otomatis saat partai berakhir."
+    "onlineResultNote": "Partai ini dimainkan secara online. Hasilnya diisi otomatis saat partai berakhir.",
+    "encounterResultNote": "Wasit memasukkan hasil setiap partai."
   },
   "portalCheckIn": {
     "checkedIn": "Sudah check-in",
@@ -2249,7 +2290,8 @@
       "greeting": "Hai {name},",
       "intro": "Rekening manajer layanan Anda telah disiapkan untuk Anda. Klik di bawah untuk masuk - tidak perlu kata sandi.",
       "cta": "Masuk sekarang"
-    }
+    },
+    "registrationNoticeSubject": "Pendaftaran baru: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Nama turnamen diperlukan",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Tidak ditemukan turnamen arsip.",
     "backToHome": "Kembali ke turnamen saat ini",
     "liveNow": "Sedang berlangsung",
-    "roundOf": "Babak {current} dari {total}",
     "liveTickerTitle": "Live",
     "liveRoundOf": "Babak {round}",
     "viewTournament": "Lihat turnamen",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Pendaftaran dibuka",
     "activityEmpty": "Belum ada aktivitas baru-baru ini",
     "highlightsTitle": "Sorotan",
-    "highlightsEmpty": "Belum ada sorotan",
     "highlightDescGeneric": "Penampilan menonjol",
     "highlightDescGiantSlayer": "Mengalahkan pemain {opponentRating} (rating {playerRating})",
     "highlightDescUpsetGiantSlayer": "Kemenangan kejutan atas pemain {opponentRating} (rating {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Derby klub",
     "highlightLabelPerfectHalf": "Setengah sempurna",
     "highlightLabelBoardHero": "Pahlawan papan",
-    "leaderboardsTitle": "Pemain top",
-    "leaderboardsEmpty": "Belum ada data leaderboard",
-    "leaderboardsPoints": "{points} kutipan",
-    "leaderboardsEvents": "{count} acara",
     "subscribeTitle": "Berlangganan",
     "subscribeIcalLabel": "Tambahkan ke kalender (.ics)",
     "subscribeRssLabel": "Umpan RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Turnamen baru",
     "newTournamentBlurb": "Swiss · Round Robin · KO.<br/>Perorangan atau beregu.",
     "createTournamentCta": "+ Buat turnamen",
-    "explorerPage": "Page {current} of {total} · {count} hits"
+    "explorerPage": "Page {current} of {total} · {count} hits",
+    "heroUpcoming": "Turnamen berikutnya",
+    "heroFinished": "Terakhir selesai",
+    "roundPaired": "Babak {round} sudah dipasangkan",
+    "roundsCompleted": "{done} dari {total} babak selesai",
+    "intro": "Perangkat lunak gratis untuk turnamen catur: buat pasangan, masukkan hasil, terbitkan klasemen."
   },
   "qrScanner": {
     "cameraError": "Gagal menyalakan kamera. Pastikan ijin kamera diberikan.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Resolusi sengketa daring",
       "disputeContent": "Komisi Eropa menyediakan platform untuk penyelesaian sengketa daring (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Kami tidak bersedia dan tidak berkewajiban untuk mengikuti proses penyelesaian sengketa di hadapan badan arbitrase konsumen.",
       "licenseHeading": "Lisensi perangkat lunak",
-      "licenseContent": "OpenPairing adalah perangkat lunak bebas, diterbitkan di bawah GNU Affero General Public License versi 3 (AGPL-3.0). Kode sumber dan teks lengkap lisensi tersedia di <a>github.com/tranmh/openpairing</a>. Tidak ada kewajiban apa pun untuk menyediakan, mengoperasikan, memelihara, atau terus mengembangkan perangkat lunak ini.",
+      "licenseContent": "OpenPairing adalah perangkat lunak bebas, diterbitkan di bawah GNU Affero General Public License versi 3 (AGPL-3.0). Kode sumber dan teks lengkap lisensi tersedia di <a>{source}</a>. Tidak ada kewajiban apa pun untuk menyediakan, mengoperasikan, memelihara, atau terus mengembangkan perangkat lunak ini.",
       "softwareLiabilityHeading": "Penafian jaminan dan tanggung jawab atas perangkat lunak",
       "softwareLiabilityContent": "Perangkat lunak ini disediakan \"sebagaimana adanya\", tanpa jaminan apa pun. Tidak ada jaminan atas bebas dari cacat, ketersediaan yang berkelanjutan, kesesuaian untuk tujuan tertentu, atau kebenaran hasil yang dihasilkan (mis. pemasangan, tabel, dan penilaian). Penggunaan menjadi risiko Anda sendiri; pengguna bertanggung jawab sendiri untuk mencadangkan datanya dan memeriksa hasilnya. Tanggung jawab atas kerugian yang timbul dari penggunaan atau ketidakmampuan menggunakan perangkat lunak — khususnya kehilangan data, kehilangan keuntungan, atau kerugian lanjutan tidak langsung — dikecualikan sejauh diizinkan oleh hukum. Tanggung jawab terbatas pada kesengajaan dan kelalaian berat. Tanggung jawab atas cedera pada nyawa, tubuh, dan kesehatan serta berdasarkan undang-undang tanggung jawab produk tidak terpengaruh."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Tidak dapat menghapus pemain yang tercantum dalam susunan pemain",
     "cannotDeletePlayersInLineups": "Tidak dapat menghapus para pemain yang tercantum dalam susunan pemain",
     "roundForceCompleteMissingLineups": "Babak {roundNumber} memiliki pertandingan tanpa kedua susunan pemain: {matches}",
-    "boardEditUseLineups": "Di divisi dengan susunan pemain, papan mengikuti kedua susunan pemain: ubah susunan pemain di dialog susunan pemain pertandingan."
+    "boardEditUseLineups": "Di divisi dengan susunan pemain, papan mengikuti kedua susunan pemain: ubah susunan pemain di dialog susunan pemain pertandingan.",
+    "encounterGameOutOfRange": "Partai {game} tidak ada: pertemuan ini terdiri dari {games} partai.",
+    "encounterDrawNotAllowed": "Remis tidak diperbolehkan: setiap partai harus ada pemenangnya.",
+    "encounterGameNotNeeded": "Partai {game} tidak diperlukan: pertemuan sudah ditentukan.",
+    "encounterPreviousGameOpen": "Masukkan partai {game} terlebih dahulu.",
+    "encounterClearLaterGames": "Hasil ini akan mengakhiri pertemuan lebih awal. Kosongkan partai {game} terlebih dahulu.",
+    "encounterGameRequired": "Pertemuan ini dimasukkan partai demi partai. Pilih partainya.",
+    "encounterNotPlayedHere": "Pairing ini hanya memiliki satu partai.",
+    "encounterSettingsLockedAfterRound1": "Babak sudah ada, jadi pengaturan beberapa partai per babak sudah tetap.",
+    "swapColorsArmageddonPlayed": "Warna pada partai Armagedon hanya bisa ditentukan sebelum dimainkan. Hapus dahulu hasilnya.",
+    "boardUsedTwice": "Papan {board} dipakai dua kali di babak ini.",
+    "fixedBoardTaken": "Papan {board} sudah menjadi papan tetap {name}.",
+    "armageddonBidNotOpen": "Tidak ada penawaran untuk partai ini.",
+    "armageddonBidClosed": "Penawaran untuk partai ini sudah selesai.",
+    "armageddonBidRange": "Tawaran harus antara 0:01 dan {max}.",
+    "koGamesTeamRoundPaired": "Babak beregu sudah dipasangkan. Jumlah partai tidak dapat diubah.",
+    "koGamesLaterRound": "Babak berikutnya sudah dipasangkan. Jumlah partai tidak dapat diubah.",
+    "koGamesConfirm": "Babak ini sudah memiliki hasil. Perubahan jumlah dapat mengubah pemenang. Hasil tetap disimpan. Lanjutkan?",
+    "koGamesTiebreakPlayed": "Partai penentu sudah dimainkan. Jumlah partai tidak dapat diubah.",
+    "koGamesPlayed": "Partai setelah partai {games} sudah memiliki hasil. Hapus dahulu.",
+    "koSplitNeedsTwoPerBracket": "Setiap bagan memerlukan sedikitnya dua pemain untuk mulai. Ubah pembagian atau biarkan semua mulai di bagan atas.",
+    "bracketStartsLocked": "Pembagian sudah tetap sejak babak 1 dipasangkan."
   },
   "stagesApi": {
     "arbiterMustResolve": "Peserta di batas lolos sama skornya dan sama di setiap tiebreak. Pilih peserta yang lolos secara manual.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Slip akses dicabut"
   },
   "knockout": {
-    "noBracketData": "Belum ada data bagan.",
     "matchLabel": "M{match}·G{game}/{total}",
     "roundLabel": {
       "final": "Final",
@@ -3894,9 +3955,12 @@
       "roundOf": "Babak {n} besar",
       "grandFinal": "Grand Final",
       "grandFinalReset": "Grand Final (Reset)",
-      "loserRound": "Pecundang B{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Perebutan juara 3",
-      "placementRound": "Babak penentuan peringkat {n}"
+      "placementRound": "Babak penentuan peringkat {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Final",
+      "lowerFinal": "Lower – Final"
     },
     "tiebreakStageSuffix": {
       "rapid": "Tiebreak Rapid",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Bagan Pemenang",
-      "losers": "Bagan Pecundang",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Grand Final"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Pertandingan perebutan peringkat {place}",
       "placeSingle": "Peringkat {place}",
       "placeRange": "Peringkat {from}–{to}"
+    },
+    "table": {
+      "rapid": "Cepat {n}",
+      "blitz": "Blitz {n}",
+      "forfeitMark": "wo"
+    },
+    "entry": {
+      "correct": "Ubah hasil",
+      "correctHint": "Jika pertandingan berikutnya sudah ada hasilnya, pemenang hanya bisa diubah secara manual.",
+      "level": "Seri. Wasit menentukan pemenangnya.",
+      "armageddonWhite": "Putih di Armagedon",
+      "armageddonHint": "Remis bernilai ½ untuk Putih dan 1 untuk Hitam: Hitam lolos.",
+      "clearLaterGames": "Koreksi ini membuat partai berikutnya dalam pertandingan tidak diperlukan. Hasil yang sudah dimasukkan akan dihapus. Lanjutkan?"
+    },
+    "next": {
+      "title": "Semua pertandingan babak ini sudah ditentukan. Babak berikutnya:",
+      "confirm": "Konfirmasi babak berikutnya"
+    },
+    "tree": {
+      "rounds": "Tampilkan babak",
+      "hide": "Sembunyikan {round}",
+      "show": "Tampilkan {round}",
+      "swap": "Tukar sisi",
+      "winnerOf": "Pemenang {round}",
+      "loserOf": "Pecundang {round}",
+      "matchNo": "{round}, pertandingan {n}",
+      "ifNeeded": "jika perlu"
+    },
+    "places": {
+      "title": "Peringkat akhir"
+    },
+    "saveFailed": "Gagal menyimpan",
+    "bid": {
+      "title": "Penawaran untuk Hitam",
+      "rule": "Kedua pemain menawar waktu untuk bermain Hitam, paling lama {max}. Tawaran lebih rendah memegang Hitam dengan waktu itu, dan remis sudah cukup. Putih bermain dengan waktu penuh. Jika sama, diundi.",
+      "label": "Tawaran Anda (mnt:dtk)",
+      "send": "Tawar",
+      "change": "Ubah tawaran",
+      "range": "Waktu antara 0:01 dan {max}",
+      "mine": "Tawaran Anda: {time}.",
+      "waiting": "Tawaran lawan belum masuk.",
+      "opponentReady": "Lawan sudah menawar.",
+      "youBlack": "Anda memegang Hitam dengan {time}. Remis cukup bagi Anda.",
+      "youWhite": "Anda memegang Putih dengan {time}. Hitam memiliki {black}, dan remis cukup bagi Hitam.",
+      "lot": "Tawaran sama: diputuskan dengan undian.",
+      "times": "Putih {white} · Hitam {black}",
+      "count": "Tawaran: {count} dari 2",
+      "open": "Tawaran",
+      "placed": "sudah menawar",
+      "again": "Tawar ulang"
+    },
+    "games": {
+      "title": "Partai per babak",
+      "hint": "Setiap babak dapat memiliki jumlah partai sendiri. Jika sudah ada hasil, Anda ditanya dahulu."
+    },
+    "starts": {
+      "title": "Pembagian ke bagan",
+      "hint": "Bawaan mengikuti unggulan: separuh terbaik mulai di atas. Anda dapat memindahkan pemain sampai babak 1 dipasangkan. Setiap bagan memerlukan sedikitnya dua.",
+      "toUpper": "Ke bagan atas",
+      "toLower": "Ke bagan bawah",
+      "reset": "Bagi menurut unggulan"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Pertandingan babak terakhir (babak {round}) tidak dapat ditunda (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Pertandingan yang ditunda dimainkan sebelum babak berikutnya (SVW WTO § 14 (6)): babak {next} jatuh tempo pada {nextDay}, tanggal barunya adalah {proposed}.",
       "TEAM_MOVE_STARTED": "{division} sudah mempunyai babak, dan jadwalnya dihitung {team}: sebuah tim berpindah antar divisi hanya sebelum salah satu divisi mengadakan babak. Hapus babak terlebih dahulu, atau tarik tim (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} tidak ada divisi lain di musim liga yang sama (turnamen tim musim ini, bukan salinan tes): {team} tidak bisa pindah ke sana."
+      "TEAM_MOVE_OTHER_SEASON": "{target} tidak ada divisi lain di musim liga yang sama (turnamen tim musim ini, bukan salinan tes): {team} tidak bisa pindah ke sana.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Babak sudah ada, jadi pengaturan beberapa partai per babak sudah tetap.",
+      "KO_RESULT_RECALCULATE": "Satu pertandingan babak {roundNumber} mendapat pemenang lain. Pertandingan yang sudah dimainkan bergantung padanya: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnamen dibuka kembali dan ditampilkan sebagai sedang berlangsung, lalu babak berikutnya dipasangkan.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Tim ditarik dan pertandingan ini ditulis kalah karena kehilangan (setiap papan kehilangan kemenangan untuk lawan), disetujui oleh aturan.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Tim tersebut diaktifkan kembali; papan yang diubah mempertahankan hasilnya, papan yang hilang lainnya diatur ulang.",
       "POSTPONEMENT_LAST_ROUND": "Pertandingan tetap berjalan.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Pertandingan akan dipindahkan ke tanggal berikutnya."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Pertandingan akan dipindahkan ke tanggal berikutnya.",
+      "KO_RESULT_RECALCULATE": "Hasil pertandingan ini dihapus dan kedua bagan dihitung ulang. Babak berikutnya yang bergantung padanya dihapus lalu dipasangkan lagi. Cadangan dibuat otomatis lebih dulu."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, kedua pihak kalah tanpa bertanding",
@@ -5205,11 +5333,11 @@
       "created": "Salinan uji dibuat. Turnamen ini tidak berubah."
     },
     "fill": {
-      "button": "Isi dengan hasil acak",
-      "title": "Babak {roundNumber}: hasil acak",
-      "description": "Setiap partai di babak ini yang belum memiliki hasil mendapat hasil acak melalui entri hasil biasa. Bye tetap seperti apa adanya. Ini hanya dapat dilakukan di salinan uji.",
+      "button": "Simulasikan babak",
+      "title": "Simulasikan babak {roundNumber}",
+      "description": "Setiap partai di babak ini yang belum memiliki hasil mendapat hasil acak melalui entri hasil biasa. Bye tetap seperti apa adanya.",
       "drawRate": "Remis (%)",
-      "drawRateHint": "Pemain yang lebih kuat lebih sering menang (berdasarkan rating); sebesar inilah proporsi partai yang berakhir remis.",
+      "drawRateHint": "Hasil mengikuti tabel ekspektasi Elo FIDE; jika selisih rating besar, remis lebih sedikit daripada proporsi ini.",
       "seed": "Seed acak (opsional)",
       "seedPlaceholder": "acak",
       "seedHint": "Nilai awal yang sama akan mengisi babak yang sama dengan cara yang sama lagi.",
@@ -5218,7 +5346,8 @@
       "confirm": "Isi babak",
       "working": "Mengisi…",
       "done": "Babak {roundNumber}: {filled} partai diisi (nilai awal {seed}).",
-      "failed": "Babak tidak dapat diisi."
+      "failed": "Babak tidak dapat diisi.",
+      "realWarning": "Ini turnamen sungguhan: hasil simulasi dihitung dalam klasemen, rating, dan profil pemain. Cadangan dibuat terlebih dahulu."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telepon narahubung",
         "website": "Situs web"
       },
-      "contactsHidden": "Detail kontak klub ditampilkan kepada pembuatnya, administrator, dan penyelenggara yang musimnya memiliki tim dari klub ini."
+      "contactsHidden": "Detail kontak klub ditampilkan kepada pembuatnya, administrator, dan penyelenggara yang musimnya memiliki tim dari klub ini.",
+      "monthlyLimit": "Anda dapat membuat satu klub per bulan. Berikutnya mungkin mulai {date}.",
+      "createHint": "Anda otomatis menjadi anggota dan administrator klub.",
+      "oneClubPerMonth": "Anda dapat membuat satu klub per bulan."
     },
     "venues": {
       "title": "Tempat bertanding",
@@ -7604,5 +7736,149 @@
     "listPages": "Halaman daftar ({total} pemain)",
     "matchStruck": "Dibatalkan (§ 8 (2))",
     "withdrawalForfeit": "Kalah karena kehilangan penarikan (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partai per babak",
+    "games": "Partai per pertemuan",
+    "gamesHelp": "1 = satu partai per babak seperti biasa. Dengan 2 sampai {max}, kedua lawan memainkan beberapa partai di setiap babak.",
+    "mode": "Mode pertemuan",
+    "mode_FIXED_GAMES": "Jumlah tetap: semua partai dimainkan",
+    "mode_BEST_OF": "Terbaik dari N: berakhir begitu pertemuan ditentukan",
+    "drawsAllowed": "Remis diperbolehkan",
+    "scoring": "Penilaian di klasemen",
+    "scoring_GAMES": "Setiap partai memberi poin",
+    "scoring_MATCH": "Hanya hasil keseluruhan yang memberi poin",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Hasil keseluruhan; jika poin sama, selisih partai lebih dulu",
+    "pointsWin": "Poin untuk menang",
+    "pointsDraw": "Poin untuk remis",
+    "pointsLoss": "Poin untuk kalah",
+    "pointsHelp": "Bye bernilai {bye} poin. Sistem poin umum dan poin untuk bye tidak berlaku di sini.",
+    "lockedHint": "Babak sudah ada, jadi pengaturan beberapa partai per babak sudah tetap.",
+    "issue_oddGames": "Tanpa remis, jumlah partai harus ganjil.",
+    "issue_pointsOrder": "Menang harus bernilai lebih dari kalah, dan remis tidak boleh di luar keduanya.",
+    "issue_fideMode": "Beberapa partai per babak tidak dimungkinkan dalam mode FIDE.",
+    "issue_acceleration": "Beberapa partai per babak tidak dapat digabung dengan pairing dipercepat.",
+    "issue_onlinePlay": "Beberapa partai per babak tidak dapat digabung dengan permainan daring.",
+    "entryHint": "Semua hasil dilihat dari pemain di sebelah kiri. Warna berganti dari partai ke partai.",
+    "game": "Partai {game}"
+  },
+  "hall": {
+    "printPairings": "Cetak pasangan",
+    "printStandings": "Cetak klasemen",
+    "projector": "Tampilan proyektor",
+    "sorting": "Urutan",
+    "portrait": "Potret",
+    "landscape": "Lanskap",
+    "printedAt": "Dicetak: {date}",
+    "fullscreen": "Layar penuh",
+    "light": "Tampilan terang",
+    "dark": "Tampilan gelap",
+    "connectionLost": "Tidak ada koneksi, tampilan mungkin usang"
+  },
+  "clubRating": {
+    "title": "Rating klub",
+    "ranking": "Peringkat",
+    "allModes": "Semua kontrol waktu",
+    "noMembers": "Klub belum memiliki anggota.",
+    "winDrawLoss": "Menang / remis / kalah",
+    "enterGame": "Masukkan partai",
+    "openGames": "Partai terbuka",
+    "memberGames": "Partai di luar turnamen",
+    "noGames": "Belum ada partai.",
+    "settings": "Pengaturan rating",
+    "history": "Riwayat rating",
+    "startRating": "Nilai awal",
+    "kFactor": "Faktor K",
+    "myColour": "Warnamu",
+    "myResult": "Hasilmu",
+    "outcome": {
+      "won": "Menang",
+      "drawn": "Remis",
+      "lost": "Kalah"
+    },
+    "mode": "Kontrol waktu",
+    "rule": {
+      "OPPONENT": "Partai dihitung setelah lawan mengonfirmasi. Jika lawan tidak punya akun, admin yang mengonfirmasi.",
+      "IMMEDIATE": "Partai langsung dihitung. Lawan dapat berkeberatan, lalu admin memutuskan.",
+      "ADMIN": "Partai dihitung setelah admin mengonfirmasi."
+    },
+    "status": {
+      "PENDING": "Menunggu konfirmasi",
+      "CONFIRMED": "Dihitung",
+      "DISPUTED": "Ada keberatan, tidak dihitung",
+      "REJECTED": "Ditolak"
+    },
+    "dispute": "Ajukan keberatan",
+    "reason": "Alasan (opsional)",
+    "deleteGame": "Hapus partai?",
+    "variant": "Jenis rating",
+    "variantOption": {
+      "PER_MODE": "Terpisah: satu rating untuk setiap kontrol waktu",
+      "COMBINED": "Gabungan: satu rating untuk semua, diberi bobot per kontrol waktu (faktor K kali bobot)"
+    },
+    "weight": "Bobot {mode}",
+    "confirmation": "Kapan partai di luar turnamen dihitung?",
+    "recalculated": "Nilai awal, faktor K dan bobot berlaku surut: rating dihitung ulang dari semua partai. Aturan konfirmasi hanya berlaku untuk partai baru.",
+    "addMember": "Tambah anggota",
+    "left": "Keluar",
+    "account": "Akun terhubung",
+    "noAccount": "Tanpa akun",
+    "invite": "Tautan undangan",
+    "inviteHelp": "Berikan tautan ini kepada anggota. Tautan menghubungkan akunnya ke data ini, berlaku 14 hari dan hanya sekali.",
+    "remove": "Keluarkan",
+    "removeHelp": "Anggota hilang dari peringkat dan kehilangan akses. Partainya tetap dihitung untuk para lawan.",
+    "takeBack": "Terima kembali",
+    "tournaments": "Turnamen klub",
+    "addTournament": "Tambah turnamen",
+    "addTournamentHelp": "Kamu dapat memilih turnamen yang kamu pimpin dan belum dimiliki klub mana pun.",
+    "counts": "Dihitung untuk rating",
+    "matched": "{matched} dari {total} pemain dicocokkan dengan anggota",
+    "automatic": "Otomatis: {name}",
+    "noMember": "Bukan anggota",
+    "join": "Gabung klub",
+    "joinAs": "Kamu menghubungkan akun {email} dengan anggota {member} di klub {club}.",
+    "errors": {
+      "inviteInvalid": "Tautan undangan ini tidak valid, kedaluwarsa, atau sudah dipakai.",
+      "alreadyMember": "Akunmu sudah terhubung dengan anggota lain di klub ini.",
+      "notAPlayer": "Hanya anggota dengan akun terhubung yang dapat memasukkan partai.",
+      "opponentInvalid": "Lawan harus anggota lain dari klub ini.",
+      "actionNotAllowed": "Ini tidak lagi mungkin atau tidak diizinkan untuk partai ini.",
+      "gameChanged": "Partai telah diubah sementara itu. Silakan lihat lagi.",
+      "tournamentTaken": "Turnamen ini sudah dimiliki sebuah klub.",
+      "tournamentIsTestCopy": "Salinan uji turnamen tidak dihitung untuk rating.",
+      "needsArbiter": "Hanya akun dengan peran “Wasit” yang dapat membuat turnamen. Administrator situs dapat memberikannya."
+    },
+    "manage": "Anggota dan pengaturan",
+    "myClubs": "Klub saya",
+    "membersOnly": "Hanya terlihat oleh anggota klub",
+    "seedHelp": "Pemain diunggulkan menurut rating klub."
+  },
+  "count": {
+    "players": "{count} pemain",
+    "teams": "{count} tim",
+    "rounds": "{count} babak",
+    "boards": "{count} papan",
+    "matches": "{count, plural, other {# pertandingan}}"
+  },
+  "helpPage": {
+    "noResults": "Tidak ada hasil. Coba kata lain atau yang lebih pendek."
+  },
+  "a11y": {
+    "language": "Bahasa",
+    "mainNav": "Navigasi utama",
+    "footerNav": "Kaki halaman",
+    "tournamentSections": "Bagian turnamen",
+    "progress": "Kemajuan"
+  },
+  "upsets": {
+    "title": "Kejutan terbesar",
+    "none": "Tidak ada partai yang dimenangkan pemain berperingkat lebih rendah.",
+    "showAll": "Tampilkan semua ({count})",
+    "showTop": "Hanya {count} teratas",
+    "note": "Hanya partai yang dimainkan di papan yang dihitung, dengan rating saat turnamen dimulai. Partai tanpa rating lengkap tidak dimuat."
+  },
+  "playerCard": {
+    "title": "Kartu pemain",
+    "noGames": "Belum ada partai"
   }
 }

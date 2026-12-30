@@ -242,10 +242,55 @@ export function pairingInputToTrf(
     applyControls(tournament, input.controls, idMap, targetRound, input.players.length, input);
   }
 
+  if (input.scoreHistory) {
+    tournament.acceleratedRounds = scoreGroupEntries(input, input.scoreHistory, targetRound);
+  }
+
   const trf = stringify(tournament);
   return options?.dialect === "javafo"
     ? appendJavafoExtensions(trf, tournament)
     : trf;
+}
+
+/**
+ * Virtual points (TRF code 250) that put every player into the score group of
+ * their table points (`PairingInput.scoreHistory`). The engines only compare
+ * scores, so the distinct table scores become half-point steps in their order
+ * (any points scheme fits the one-decimal field); the virtual points are the
+ * distance from the 1 / ½ / 0 score to that step, shifted to be ≥ 0. Every
+ * round is written, the paired ones too: the engines read the floats of
+ * earlier rounds from the scores those were paired with.
+ */
+function scoreGroupEntries(
+  input: PairingInput,
+  scoreHistory: readonly ReadonlyMap<string, number>[],
+  targetRound: number,
+): NonNullable<Tournament["acceleratedRounds"]> {
+  const entries: NonNullable<Tournament["acceleratedRounds"]> = [];
+  const engineScore = new Map<string, number>(input.players.map((p) => [p.id, 0]));
+  for (let round = 1; round <= targetRound; round++) {
+    const table = scoreHistory[round - 1];
+    if (table && round > 1) {
+      const scores = input.players.map((p) => table.get(p.id) ?? 0);
+      const steps = new Map([...new Set(scores)].sort((a, b) => a - b).map((s, i) => [s, i / 2]));
+      const distance = input.players.map((p, i) => steps.get(scores[i])! - engineScore.get(p.id)!);
+      const lowest = Math.min(0, ...distance);
+      for (let i = 0; i < distance.length; ) {
+        let last = i;
+        while (last + 1 < distance.length && distance[last + 1] === distance[i]) last++;
+        const gamePoints = distance[i] - lowest;
+        if (gamePoints > 0) {
+          entries.push({ firstPlayerId: i + 1, lastPlayerId: last + 1, firstRound: round, lastRound: round, gamePoints, matchPoints: 0 });
+        }
+        i = last + 1;
+      }
+    }
+    for (const game of input.gameHistory[round - 1] ?? []) {
+      engineScore.set(game.white, (engineScore.get(game.white) ?? 0) + playerScore(game, true));
+      if (game.black) engineScore.set(game.black, (engineScore.get(game.black) ?? 0) + playerScore(game, false));
+    }
+  }
+  return entries;
 }
 
 /**

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isSeededByClubRating } from "@/lib/club-rating/seeding";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -13,10 +14,9 @@ import { dashboardPlayerRows } from "@/lib/player-read-only";
 import { effectiveAgeClassCutoff } from "@/lib/category/age-class";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -41,6 +41,7 @@ export default async function PlayersPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -116,6 +117,7 @@ export default async function PlayersPage({
   // registeredBy, claimCode and staffRemark, as on the API), dates serialized
   // for the client component.
   const players = dashboardPlayerRows(tournament.players, access?.access);
+  const clubSeeded = await isSeededByClubRating(tournament.id, tournament.players);
 
   // Parse age groups from comma-separated string
   const ageGroups = tournament.ageGroups
@@ -195,6 +197,7 @@ export default async function PlayersPage({
           rrMode={(tournament as { rrMode?: string }).rrMode ?? "standard"}
           rrSortOrder={tournament.rrSortOrder}
           rrGrouped={(firstStage?._count.groups ?? 0) > 0}
+          clubSeeded={clubSeeded}
           hasRounds={hasRounds}
           fideRatingType={tournament.fideRatingType}
           readOnly={readOnly}

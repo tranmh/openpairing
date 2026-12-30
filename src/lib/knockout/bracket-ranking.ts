@@ -1,4 +1,5 @@
 import { resolveTiedResults } from "./manual-resolutions";
+import { lowerStarters } from "./split-start";
 import type { KoMatchResult, KoRankingEntry } from "./types";
 
 /**
@@ -203,6 +204,8 @@ export function matchOutcomes(rounds: readonly BracketRound[]): MatchOutcome[] {
       t.playerAScore += aFirst ? g.aScore : g.bScore;
       t.playerBScore += aFirst ? g.bScore : g.aScore;
       t.open += g.open;
+      // Teams keep the colours of game 1 in the Armageddon.
+      if (r.koTiebreakStage === "ARMAGEDDON") t.levelGoesTo = aFirst ? c.b : c.a;
       totals.set(g.slot, t);
     }
   }
@@ -212,15 +215,14 @@ export function matchOutcomes(rounds: readonly BracketRound[]): MatchOutcome[] {
   for (let i = rounds.length - 1; i >= 0; i--) {
     resolved = resolveTiedResults(resolved, rounds[i].koManualResolutions);
   }
-  const armageddon = rounds.some((r) => r.koTiebreakStage === "ARMAGEDDON");
-
   return raw.map((m, i) => {
     const r = resolved[i];
     const picked = r.playerAScore !== m.playerAScore || r.playerBScore !== m.playerBScore;
     const diff = r.playerAScore - r.playerBScore;
     let winner: string | null = null;
     if (picked || (diff !== 0 && Math.abs(diff) > m.open)) winner = diff > 0 ? r.playerAId : r.playerBId;
-    else if (diff === 0 && m.open === 0 && armageddon) winner = r.playerBId;
+    // Only a match with an Armageddon of its own: the others of the round may still be level.
+    else if (diff === 0 && m.open === 0 && m.levelGoesTo) winner = m.levelGoesTo;
     return { slot: m.slotNumber, a: m.playerAId, b: m.playerBId, winner };
   });
 }
@@ -359,11 +361,16 @@ function doubleElimination(
   withdrawn: ReadonlySet<string>,
 ): KoRankingEntry[] {
   const losses = new Map<string, number>();
-  /** Winner-bracket round index of a player's first loss (the loser round index that takes them in). */
+  /** The loser round index that takes a player in after the first loss. */
   const droppedFrom = new Map<string, number>();
   const outAt = new Map<string, number>();
   const everyone = new Set<string>();
   const finalists = new Set<string>();
+  // Who started in the loser bracket (a split start) is one loss short from
+  // the first game on, and that bracket is one round ahead.
+  const starters = lowerStarters(chains.map((c) => c.head));
+  for (const id of starters) losses.set(id, 1);
+  const ahead1 = starters.size > 0 ? 1 : 0;
 
   const bracket = (type: string) => chains.filter((c) => (c.head.koBracketType ?? "WINNER") === type);
   for (const chain of chains) {
@@ -377,7 +384,7 @@ function doubleElimination(
     for (const { winner: w, loser } of outcome.decided) {
       const n = (losses.get(loser) ?? 0) + 1;
       losses.set(loser, n);
-      if (type === "WINNER" && n === 1) droppedFrom.set(loser, chain.head.koRoundIndex ?? 0);
+      if (type === "WINNER" && n === 1) droppedFrom.set(loser, (chain.head.koRoundIndex ?? 0) + ahead1);
       const singleFinal = type === "GRAND_FINAL" && (grandFinalMode ?? "SINGLE_FINAL") === "SINGLE_FINAL";
       // Out with the second loss; a grand final under SINGLE_FINAL, a reset,
       // or a grand final the winner-bracket champion won decides the title.
@@ -483,6 +490,8 @@ export function individualBracketRounds(
     ...r,
     games: pairings.map((p) => {
       const pts = p.blackPlayerId === null ? { white: 0, black: 0, open: 0 } : gamePoints(p.result);
+      // A drawn Armageddon: 1 for Black, ½ for White, as `aggregateAcrossTiebreakChain` scores it.
+      if (r.koTiebreakStage === "ARMAGEDDON" && pts.white === 0.5 && pts.black === 0.5) pts.black = 1;
       return {
         slot: p.koBracketSlot,
         matchNumber: p.koMatchNumber,

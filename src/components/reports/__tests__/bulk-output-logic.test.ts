@@ -36,7 +36,7 @@ describe("bulkDialogReportTypes", () => {
   test("excel never offers a print-only type; a knockout's standings and crosstable (F-B6) and its progress table (F-C3) are offered", () => {
     for (const [tournamentType, ratedFide, leagueSeason] of cases) {
       const offered = bulkDialogReportTypes("excel", { tournamentType, ratedFide, leagueSeason }).map((r) => r.key);
-      for (const printOnly of ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz"] as const) {
+      for (const printOnly of ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz", "upsets"] as const) {
         expect(offered, `${tournamentType} ${printOnly}`).not.toContain(printOnly);
       }
       if (tournamentType === "KNOCKOUT" || tournamentType === "KNOCKOUT_TEAM") {

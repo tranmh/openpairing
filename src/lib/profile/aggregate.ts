@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { isForfeit } from "@/lib/tiebreak/score";
-import type { GameResult } from "@/generated/prisma/client";
+import { Prisma, type GameResult } from "@/generated/prisma/client";
 import { derivePlayerProfileKey, parsePlayerProfileKey } from "./key";
 import { findMovedOutRows } from "@/lib/event/moved-out";
 import { ON_REAL_TOURNAMENT } from "@/lib/test-copy";
@@ -77,9 +78,11 @@ export interface FindPlayersOptions {
    * division appears only once a publicly named board shows the player
    * (`public-lineup-players.ts`) — a captain's lineup writes the row before
    * the other side's is in. Read with the row; a query only when a row is of
-   * a lineup division.
+   * a lineup division. A draft tournament is on no public page: its rows are
+   * left out too, unless `includeUnpublished` (the person's own export).
    */
   publicView?: boolean;
+  includeUnpublished?: boolean;
 }
 
 /**
@@ -117,6 +120,8 @@ export async function findPlayersForProfileKey(
       name: string;
       dateFrom: Date | null;
       profileVisibilityDefault: boolean;
+      /** Optional: test doubles of older shape omit it (published then). */
+      visibility?: "DRAFT" | "PUBLISHED";
       eventId: string | null;
       status: "SETUP" | "IN_PROGRESS" | "COMPLETED";
       /** COMPLETED rounds (optional: test doubles of older shape omit it). */
@@ -174,10 +179,11 @@ export async function findPlayersForProfileKey(
     return p.tournament.profileVisibilityDefault;
   });
   if (!options.publicView) return visible;
+  const published = options.includeUnpublished ? visible : visible.filter((p) => p.tournament.visibility !== "DRAFT");
   const lineups = await loadLineupPlayerVisibility(
-    [...new Map(visible.map((p) => [p.tournament.id, p.tournament])).values()].map((t) => ({ ...t, type: t.type ?? "SWISS" })),
+    [...new Map(published.map((p) => [p.tournament.id, p.tournament])).values()].map((t) => ({ ...t, type: t.type ?? "SWISS" })),
   );
-  return visible.filter((p) => lineups.isPublic(p.tournamentId, p.id));
+  return published.filter((p) => lineups.isPublic(p.tournamentId, p.id));
 }
 
 const candidateSelect = {
@@ -204,6 +210,7 @@ const candidateSelect = {
       name: true,
       dateFrom: true,
       profileVisibilityDefault: true,
+      visibility: true,
       eventId: true,
       // Per-tournament badges are earned in a finished tournament only.
       status: true,
@@ -254,11 +261,13 @@ const PLAYED_RESULTS: GameResult[] = ["WHITE_WIN", "BLACK_WIN", "DRAW"];
  * Lightweight sibling of {@link aggregateTournaments}: returns only the
  * headline counts (tournaments / games / wins / a display name) that surfaces
  * like the OG image need, computed with COUNT aggregation instead of pulling
- * every game row into JS. Four count queries total, independent of how many
+ * every game row into JS. Four count queries and the encounter rows, independent of how many
  * tournaments the player has — versus 2×N row-fetches in aggregateTournaments.
  *
  * The numbers match aggregateTournaments exactly: "games" counts rows whose
- * result is a real played result, and "wins" counts colour-correct wins.
+ * result is a real played result, and "wins" counts colour-correct wins. A
+ * Swiss encounter is one row with several games: those rows (none for most
+ * players) are read and counted game by game instead.
  *
  * Public (the OG image, the player comparison): a board of a captain report
  * awaiting approval in a division that does not release results is not
@@ -286,12 +295,25 @@ export async function summarizePlayerActivity(
     ],
   };
 
-  const [pairGames, boardGames, pairWins, boardWins] = await Promise.all([
+  const [pairGames, boardGames, pairWins, boardWins, encounters] = await Promise.all([
     db.pairing.count({ where: playedWhere }),
     db.boardPairing.count({ where: heldOut ? { ...playedWhere, ...heldOut } : playedWhere }),
     db.pairing.count({ where: winWhere }),
     db.boardPairing.count({ where: heldOut ? { ...winWhere, ...heldOut } : winWhere }),
+    db.pairing.findMany({
+      where: { encounterResults: { not: Prisma.DbNull }, OR: playedWhere.OR },
+      select: { result: true, encounterResults: true, whitePlayerId: true, blackPlayerId: true },
+    }),
   ]);
+  // The counts hold a finished encounter as one game: replace it by its games.
+  const own = new Set(ids);
+  const encounterGames = encounters.flatMap(expandEncounter);
+  const extra = (count: (g: (typeof encounters)[number]) => boolean) =>
+    encounterGames.filter(count).length - encounters.filter(count).length;
+  const isPlayed = (g: (typeof encounters)[number]) => PLAYED_RESULTS.includes(g.result);
+  const isWon = (g: (typeof encounters)[number]) =>
+    (g.result === "WHITE_WIN" && own.has(g.whitePlayerId ?? "")) ||
+    (g.result === "BLACK_WIN" && own.has(g.blackPlayerId ?? ""));
 
   // Name from the most recent tournament entry — matches aggregateTournaments'
   // date-desc sort so the OG name is stable with the profile page.
@@ -303,8 +325,8 @@ export async function summarizePlayerActivity(
 
   return {
     tournaments: players.length - movedOutOf(players).size,
-    games: pairGames + boardGames,
-    wins: pairWins + boardWins,
+    games: pairGames + boardGames + extra(isPlayed),
+    wins: pairWins + boardWins + extra(isWon),
     playerName: mostRecent.name,
   };
 }
@@ -318,6 +340,8 @@ export async function summarizePlayerActivity(
  */
 export interface AggregateOptions {
   publicView?: boolean;
+  /** Draft tournaments too (`FindPlayersOptions`): the person's own export. */
+  includeUnpublished?: boolean;
 }
 
 /**
@@ -329,7 +353,7 @@ export async function aggregateTournaments(
   profileKey: string,
   options: AggregateOptions = {},
 ): Promise<AggregatedTournament[]> {
-  const players = await findPlayersForProfileKey(profileKey, { publicView: options.publicView !== false });
+  const players = await findPlayersForProfileKey(profileKey, { publicView: options.publicView !== false, includeUnpublished: options.includeUnpublished });
   if (players.length === 0) return [];
 
   const movedOut = movedOutOf(players);
@@ -340,7 +364,7 @@ export async function aggregateTournaments(
         where: {
           OR: [{ whitePlayerId: p.id }, { blackPlayerId: p.id }],
         },
-        select: { result: true, whitePlayerId: true, roundId: true },
+        select: { result: true, encounterResults: true, whitePlayerId: true, blackPlayerId: true, roundId: true },
       }),
       db.boardPairing.findMany({
         where: {
@@ -355,7 +379,7 @@ export async function aggregateTournaments(
       releaseResults: p.tournament.leagueReleaseResults !== false,
     });
     const games: Array<{ result: GameResult; whitePlayerId: string | null; roundId: string | undefined }> = [
-      ...pairings.map((g) => ({ result: g.result, whitePlayerId: g.whitePlayerId, roundId: g.roundId })),
+      ...pairings.flatMap(expandEncounter).map((g) => ({ result: g.result, whitePlayerId: g.whitePlayerId, roundId: g.roundId })),
       ...shownBoards.map((g) => ({ result: g.result, whitePlayerId: g.whitePlayerId, roundId: g.teamPairing?.roundId })),
     ];
     const roundsWithGame = new Set<string>();

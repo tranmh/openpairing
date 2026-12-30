@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { PublicStats, TournamentTimeseriesPoint } from "@/lib/landing/types";
-import { AnimatedStatNumber } from "@/components/landing/animated-stat-number";
+import { getFormat } from "@/i18n/get-format";
 import { TournamentsSparkline } from "@/components/landing/tournaments-sparkline";
 
 interface LandingStatsProps {
@@ -9,12 +9,14 @@ interface LandingStatsProps {
 }
 
 /**
+ * The numbers are in the HTML with their final value (no counting up).
  * The dark 4-cell stat strip from the landing design: cream-mono labels on
  * the left of each cell, big number on the right, accent-green subtitle for
  * the "biggest" cell.
  */
 export async function LandingStats({ stats, timeseries }: LandingStatsProps) {
   const t = await getTranslations("landing");
+  const format = await getFormat();
 
   const tiles: Array<{
     label: string;
@@ -70,7 +72,6 @@ export async function LandingStats({ stats, timeseries }: LandingStatsProps) {
           >
             <div
               style={{
-                fontFamily: "var(--bg-mono)",
                 fontSize: 10,
                 letterSpacing: ".18em",
                 textTransform: "uppercase",
@@ -79,32 +80,25 @@ export async function LandingStats({ stats, timeseries }: LandingStatsProps) {
             >
               {tile.label}
             </div>
-            <div style={{ textAlign: "right", minWidth: 0 }}>
+            <div style={{ textAlign: "right", minWidth: 0, flexShrink: tile.numeric != null ? 0 : 1 }}>
               <div
                 style={{
-                  fontSize: isLast ? 20 : 38,
+                  fontSize: isLast ? 17 : "clamp(26px, 2.8vw, 38px)",
                   fontWeight: 600,
                   letterSpacing: "-.02em",
                   lineHeight: 1.1,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                  maxWidth: isLast ? 220 : "none",
+                  overflowWrap: "anywhere",
+                  maxWidth: isLast ? 260 : "none",
                 }}
                 title={tile.value}
               >
-                {tile.numeric != null ? (
-                  <AnimatedStatNumber value={tile.numeric} />
-                ) : (
-                  tile.value
-                )}
+                {tile.numeric != null ? format.number(tile.numeric) : tile.value}
               </div>
               {tile.subtitle && (
                 <div
                   style={{
-                    fontFamily: "var(--bg-mono)",
                     fontSize: 11,
-                    color: "var(--bg-accent-hi)",
+                    color: "var(--bg-accent-on-dark)",
                     marginTop: 4,
                   }}
                 >

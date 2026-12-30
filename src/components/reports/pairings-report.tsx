@@ -100,6 +100,7 @@ export function PairingsReport({
   chess960GameMode = false,
 }: PairingsReportProps) {
   const t = useTranslations("reports");
+  const tc = useTranslations("common");
   const visible = getVisibleColumns(columns ?? null, "pairings");
 
   return (
@@ -137,10 +138,10 @@ export function PairingsReport({
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-muted/50">
-                        <th className="px-3 py-2 text-left font-medium w-12">Bd</th>
-                        <th className="px-3 py-2 text-left font-medium">White</th>
+                        <th className="px-3 py-2 text-left font-medium w-12">{tc("board")}</th>
+                        <th className="px-3 py-2 text-left font-medium">{tc("white")}</th>
                         <th className="px-3 py-2 text-center font-medium w-8">vs</th>
-                        <th className="px-3 py-2 text-left font-medium">Black</th>
+                        <th className="px-3 py-2 text-left font-medium">{tc("black")}</th>
                       </tr>
                     </thead>
                     <tbody>

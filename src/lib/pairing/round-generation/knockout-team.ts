@@ -1,3 +1,4 @@
+import { koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import type { GameResult, KoTiebreakStage } from "@/generated/prisma/client";
@@ -174,7 +175,7 @@ export async function planTeamKnockoutRound(
     const { playableSlots, byeAdvancers } = resolveByes(bracketSlots);
     const teamRound = generateTeamKoRoundPairings(
       playableSlots,
-      tournament.koGamesPerMatch,
+      koGamesOfRound({ ...tournament, koTotalRounds: Math.max(1, Math.log2(bracketSlots.length)) }, { koRoundIndex: 0 }),
       teamKoOpponentHistory,
     );
     // Bracket size is fixed at R1: log2(nextPowerOf2(N)) rounds total.
@@ -314,7 +315,7 @@ export async function planTeamKnockoutRound(
     matchRows(
       generateTeamKoRoundPairings(
         createThirdPlaceSlots(losers[0], losers[1]),
-        tournament.koGamesPerMatch,
+        koGamesOfRound(tournament, { koBracketType: "THIRD_PLACE" }),
         teamKoOpponentHistory,
       ).matches,
     );
@@ -349,7 +350,7 @@ export async function planTeamKnockoutRound(
   }
   const teamRound = generateTeamKoRoundPairings(
     nextSlots,
-    tournament.koGamesPerMatch,
+    koGamesOfRound(tournament, { koRoundIndex: (tail.koRoundIndex ?? 0) + 1 }),
     teamKoOpponentHistory,
   );
 

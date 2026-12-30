@@ -9,6 +9,7 @@ import type {
 import type { userActor } from "@/lib/audit";
 import type { Translate } from "@/lib/blocks/response";
 import type { getByeResult } from "@/lib/pairing/converter";
+import type { FixedBoards } from "@/lib/pairing/boards";
 import type { PairingOrderViolations } from "@/lib/pairing/preflight-sort-check";
 import type { stageSwissOverridesFromConfig } from "@/lib/stages/stage-pairing-overrides";
 import type { GenerationTarget } from "@/lib/stages/stage-status";
@@ -133,6 +134,8 @@ export type RoundGenerationContext = {
    * tournament). Never persisted.
    */
   checkOnly?: boolean;
+  /** The players' fixed boards (individual systems); absent = nobody has one. */
+  fixedBoards?: FixedBoards;
 
   activeStage: Stage;
   stageSystem: StagePairingSystem;

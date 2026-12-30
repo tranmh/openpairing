@@ -6,6 +6,7 @@
 // round lock — the same row, already held), then the pairing rows, then the
 // OnlineGame row (`settledAt`).
 
+import { KO_GAMES_SELECT } from "@/lib/knockout/round-games";
 import type { GameResult } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { logAudit, systemActor } from "@/lib/audit";
@@ -15,6 +16,7 @@ import { loadStagePairingSystem } from "@/lib/results/round-system";
 import { lockRound } from "@/lib/rounds/lock";
 import { fireNextRoundPaired } from "@/lib/push/next-round";
 import { syncTournamentStatus } from "@/lib/tournament-status";
+import { syncKoTiebreaks } from "@/lib/pairing/round-generation/ko-tiebreak-auto";
 import { ROUND_WRITE_TX } from "@/lib/tx-policy";
 
 export const SETTLE_ACTOR_LABEL = "online-play";
@@ -45,7 +47,7 @@ const SETTLE_SELECT = {
   tournamentId: true,
   pairingId: true,
   boardPairingId: true,
-  tournament: { select: { type: true, koGamesPerMatch: true, leagueLineups: true } },
+  tournament: { select: { type: true, ...KO_GAMES_SELECT, leagueLineups: true } },
   round: {
     select: {
       id: true,
@@ -140,6 +142,7 @@ export async function settleGame(gameId: string): Promise<SettleOutcome> {
   }
 
   await syncTournamentStatus(tournamentId);
+  if (!team) await syncKoTiebreaks(tournamentId, round.roundNumber);
   if (completed) fireNextRoundPaired(tournamentId, round.roundNumber);
   return { status: "written", completed };
 }

@@ -210,7 +210,6 @@ export function ProfileClaimForm({ initialKey, initialMode }: Props) {
               color: "var(--bg-muted)",
               fontSize: 12,
               marginTop: 14,
-              fontFamily: "var(--bg-mono)",
             }}
             role="status"
             aria-live="polite"

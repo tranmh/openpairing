@@ -3,6 +3,9 @@ import { z } from "zod";
 import { normalizeLineupRulesText } from "./lineup-rules";
 import { CategoryType, GameResult, TiebreakType } from "@/generated/prisma/enums";
 import { STAGE_SYSTEMS, TOURNAMENT_TYPES } from "@/lib/tournament-types";
+import { ENCOUNTER_MODES, ENCOUNTER_SCORINGS, MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
+import { ENCOUNTER_GAME_RESULTS } from "@/lib/encounter/games";
+import { koRoundGamesSchema } from "@/lib/validations/tournament";
 import { DOUBLE_PRIZES, PRIZE_ROUNDINGS } from "@/lib/prizes/calculator";
 
 /**
@@ -52,6 +55,11 @@ const koTournamentFields = {
   koTiebreakBlitzTime: z.string().nullable().optional(),
   koTiebreakArmageddonWhiteTime: z.string().nullable().optional(),
   koTiebreakArmageddonBlackTime: z.string().nullable().optional(),
+  koRoundGames: koRoundGamesSchema.nullable().optional(),
+  koPlayAllGames: z.boolean().nullable().optional(),
+  koAllStartUpper: z.boolean().nullable().optional(),
+  koArmageddonBidding: z.boolean().nullable().optional(),
+  koArmageddonMaxSeconds: z.number().int().nullable().optional(),
 };
 
 // Chess960 fields — all optional; backups predating 960 support lack them.
@@ -59,6 +67,14 @@ const chess960TournamentFields = {
   chess960: z.boolean().nullable().optional(),
   chess960Mode: z.enum(["TOURNAMENT", "ROUND", "GAME"]).nullable().optional(),
   chess960Sp: z.number().int().nullable().optional(),
+  // Several games per Swiss round (absent in older backups: one game).
+  encounterGames: z.number().int().min(1).max(MAX_ENCOUNTER_GAMES).nullable().optional(),
+  encounterMode: z.enum(ENCOUNTER_MODES).nullable().optional(),
+  encounterDrawsAllowed: z.boolean().nullable().optional(),
+  encounterPointsWin: z.number().nullable().optional(),
+  encounterPointsDraw: z.number().nullable().optional(),
+  encounterPointsLoss: z.number().nullable().optional(),
+  encounterScoring: z.enum(ENCOUNTER_SCORINGS).nullable().optional(),
 };
 
 const koRoundFields = {
@@ -79,6 +95,8 @@ const koPairingFields = {
   koBracketSlot: z.number().int().nullable().optional(),
   koMatchNumber: z.number().int().nullable().optional(),
   chess960Sp: z.number().int().nullable().optional(),
+  // The single games of an encounter (docs/plans/swiss-encounters.md); absent in older backups.
+  encounterResults: z.array(z.enum(ENCOUNTER_GAME_RESULTS)).max(MAX_ENCOUNTER_GAMES).nullable().optional(),
 };
 
 // Child-collection item shapes below cover sections that used to be

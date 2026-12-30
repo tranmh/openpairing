@@ -11,7 +11,12 @@ export interface AdvanceOptions {
    * When true, the round being aggregated is an Armageddon tiebreak. Drawn
    * games count as a black win (draw odds) so the result is always decisive.
    */
-  armageddon?: boolean;
+  armageddon?: boolean | ReadonlySet<number>;
+}
+
+/** Whether a level match in `slot` was decided by an Armageddon (`AdvanceOptions.armageddon`). */
+function endedInArmageddon(armageddon: AdvanceOptions["armageddon"], slot: number): boolean {
+  return typeof armageddon === "object" ? armageddon.has(slot) : armageddon === true;
 }
 
 // ─── Single Elimination ─────────────────────────────────
@@ -22,6 +27,8 @@ export interface AdvanceSides {
   aScore: number;
   bId: string;
   bScore: number;
+  /** Who a level Armageddon goes to when not side B (`KoMatchResult.levelGoesTo`). */
+  levelGoesTo?: string;
 }
 
 /** `AdvanceResult` with the caller's own match type in `tiedMatches`. */
@@ -57,13 +64,14 @@ export function advanceEntrants<M>(
   let nextSlotNumber = 1;
 
   for (const result of matchResults) {
-    const { aId, bId, slotNumber, ...scores } = sides(result);
+    const { aId, bId, slotNumber, levelGoesTo, ...scores } = sides(result);
     let { aScore, bScore } = scores;
-    if (opts.armageddon && aScore === bScore) {
+    if (endedInArmageddon(opts.armageddon, slotNumber) && aScore === bScore) {
       // Armageddon convention: black has draw odds. Side B is the
-      // game-1 black player (the away team), so a tied Armageddon goes to B.
-      aScore = 0;
-      bScore = 1;
+      // game-1 black player (the away team), so a tied Armageddon goes to B,
+      // unless the arbiter gave side A the black pieces of that game.
+      aScore = levelGoesTo === aId ? 1 : 0;
+      bScore = levelGoesTo === aId ? 0 : 1;
     }
 
     if (aScore > bScore) {
@@ -107,7 +115,7 @@ export function advancePlayers(
 ): AdvanceResult {
   return advanceEntrants(
     matchResults,
-    (m) => ({ slotNumber: m.slotNumber, aId: m.playerAId, aScore: m.playerAScore, bId: m.playerBId, bScore: m.playerBScore }),
+    (m) => ({ slotNumber: m.slotNumber, aId: m.playerAId, aScore: m.playerAScore, bId: m.playerBId, bScore: m.playerBScore, levelGoesTo: m.levelGoesTo }),
     opts,
   );
 }

@@ -14,7 +14,6 @@ export const contentCs: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Veřejná stránka turnaje",
-      "icon": "🌐",
       "items": [
         {
           "title": "Živé pořadí a žebříčky",
@@ -62,7 +61,6 @@ export const contentCs: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kiosk v hracím sále",
-      "icon": "📺",
       "items": [
         {
           "title": "Co je kiosk?",
@@ -89,7 +87,6 @@ export const contentCs: HelpContent = {
     {
       "id": "online-registration",
       "title": "Online registrace",
-      "icon": "📝",
       "items": [
         {
           "title": "Samoregistrace",
@@ -111,7 +108,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-portal",
       "title": "Portál hráče a účet",
-      "icon": "🔑",
       "items": [
         {
           "title": "Přístup přes magický odkaz",
@@ -156,7 +152,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-profile",
       "title": "Veřejný profil hráče",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilová stránka /public/players/…",
@@ -183,7 +178,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Zajímavosti, připomínky a zprávy",
-      "icon": "✨",
       "items": [
         {
           "title": "Zajímavosti a karty ke sdílení",
@@ -230,7 +224,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Vaše data a práva (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Export dat",
@@ -251,7 +244,6 @@ export const contentCs: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Prezence",
-      "icon": "✅",
       "items": [
         {
           "title": "Prezence pomocí QR kódu",
@@ -262,7 +254,6 @@ export const contentCs: HelpContent = {
     {
       "id": "result-submission",
       "title": "Hlášení výsledků",
-      "icon": "📊",
       "items": [
         {
           "title": "Odeslání výsledků",
@@ -294,7 +285,6 @@ export const contentCs: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Pořadí a pomocná hodnocení",
-      "icon": "🏆",
       "items": [
         {
           "title": "Jak funguje pořadí?",
@@ -339,7 +329,6 @@ export const contentCs: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Jak číst křížovou tabulku",
-      "icon": "📋",
       "items": [
         {
           "title": "Co ukazuje křížová tabulka?",
@@ -350,7 +339,6 @@ export const contentCs: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Vícefázové turnaje",
-      "icon": "🔗",
       "items": [
         {
           "title": "Kvalifikace a finále v jednom turnaji",
@@ -384,7 +372,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Žebříčky a statistiky hráčů",
-      "icon": "🧮",
       "items": [
         {
           "title": "Žebříčky podle DWZ a Elo",
@@ -434,7 +421,6 @@ export const contentCs: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Kluby a celkové statistiky",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Adresář klubů",
@@ -465,7 +451,6 @@ export const contentCs: HelpContent = {
     {
       "id": "more-features",
       "title": "Další funkce pro hráče",
-      "icon": "✨",
       "items": [
         {
           "title": "Vyřazovací turnaje",
@@ -546,7 +531,6 @@ export const contentCs: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Vytvoření turnaje",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Formáty turnajů",
@@ -583,7 +567,6 @@ export const contentCs: HelpContent = {
     {
       "id": "events",
       "title": "Události",
-      "icon": "📅",
       "items": [
         {
           "title": "Co je to událost?",
@@ -617,7 +600,6 @@ export const contentCs: HelpContent = {
     {
       "id": "player-management",
       "title": "Správa hráčů",
-      "icon": "👥",
       "items": [
         {
           "title": "Přidání hráčů",
@@ -651,7 +633,6 @@ export const contentCs: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Ratingové listiny",
-      "icon": "📊",
       "items": [
         {
           "title": "Listiny FIDE",
@@ -674,7 +655,6 @@ export const contentCs: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Údržba ratingů během turnaje",
-      "icon": "🪜",
       "items": [
         {
           "title": "Zmrazený startovní rating (turnajové DWZ)",
@@ -721,7 +701,6 @@ export const contentCs: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Párovací programy",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentCs: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Systémy pomocného hodnocení",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Nastavení",
@@ -765,7 +743,6 @@ export const contentCs: HelpContent = {
     {
       "id": "round-management",
       "title": "Řízení kol",
-      "icon": "🔄",
       "items": [
         {
           "title": "Vytváření kol a generování párování",
@@ -806,7 +783,6 @@ export const contentCs: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Režimy zadávání výsledků",
-      "icon": "📝",
       "items": [
         {
           "title": "Schválení rozhodčím",
@@ -832,7 +808,6 @@ export const contentCs: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Turnaje družstev",
-      "icon": "🏅",
       "items": [
         {
           "title": "Správa družstev",
@@ -855,7 +830,6 @@ export const contentCs: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategorie a ceny",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Věkové kategorie (mládež)",
@@ -894,7 +868,6 @@ export const contentCs: HelpContent = {
     {
       "id": "registration-management",
       "title": "Správa registrace",
-      "icon": "📋",
       "items": [
         {
           "title": "Správa online registrací",
@@ -914,7 +887,6 @@ export const contentCs: HelpContent = {
     {
       "id": "publishing",
       "title": "Zveřejnění",
-      "icon": "🌐",
       "items": [
         {
           "title": "Zveřejnění turnaje",
@@ -937,7 +909,6 @@ export const contentCs: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Sestavy a exporty",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Křížová tabulka",
@@ -963,7 +934,6 @@ export const contentCs: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Nastavení kiosku (zobrazení v sále)",
-      "icon": "📺",
       "items": [
         {
           "title": "Stránka nastavení",
@@ -1001,7 +971,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Export DWZ, TRF a SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Export DWZ (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentCs: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Zálohy a nástroje",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Záloha turnaje",
@@ -1058,7 +1026,6 @@ export const contentCs: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM turnaje",
-      "icon": "🎯",
       "items": [
         {
           "title": "Přidělení skupiny",
@@ -1086,7 +1053,6 @@ export const contentCs: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Vyřazovací turnaje",
-      "icon": "🥇",
       "items": [
         {
           "title": "Nasazení a vytvoření pavouka",
@@ -1112,7 +1078,6 @@ export const contentCs: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Spolupracovníci a oprávnění",
-      "icon": "🤝",
       "items": [
         {
           "title": "Pozvání spolupracovníků",
@@ -1140,7 +1105,6 @@ export const contentCs: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Import a aktualizace ze souboru SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Který soubor?",
@@ -1170,7 +1134,6 @@ export const contentCs: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Vytvořit turnaj z TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Import FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentCs: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Veřejný profil rozhodčího",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilová stránka /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentCs: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Nebezpečná zóna (reset a smazání)",
-      "icon": "💣",
       "items": [
         {
           "title": "Kdo může dělat co",
@@ -1271,7 +1232,6 @@ export const contentCs: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Vícefázové turnaje: sestavení posloupnosti fází",
-      "icon": "🔗",
       "items": [
         {
           "title": "Co je fáze?",
@@ -1328,7 +1288,6 @@ export const contentCs: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Vícefázové turnaje: postupy a konečné pořadí",
-      "icon": "🏁",
       "items": [
         {
           "title": "Ukazatel fází",
@@ -1385,7 +1344,6 @@ export const contentCs: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Varianty vyřazovacího systému: dvojitá eliminace a rozstřely",
-      "icon": "🌳",
       "items": [
         {
           "title": "Jednoduchá a dvojitá eliminace",
@@ -1416,7 +1374,7 @@ export const contentCs: HelpContent = {
         },
         {
           "title": "Jak probíhá kolo rozstřelu",
-          "content": "Když vygenerujete další kolo, systém vytvoří samostatné kolo rozstřelu pouze pro nerozhodné zápasy – obsahuje jen dotčené dvojice a je označeno svou fází (rapid rozstřel, bleskové playoff, armagedon). Zahrajte si toto kolo a poté vygenerujte další kolo znovu. Pro týmy, rychlé a bleskové přehrání všech šachovnicích, zatímco armageddon jen na 1. šachovnici, s kurzem na remízu připadne hostujícímu týmu."
+          "content": "Když vygenerujete další kolo, systém vytvoří samostatné kolo rozstřelu pouze pro nerozhodné zápasy – obsahuje jen dotčené dvojice a je označeno svou fází (rapid rozstřel, bleskové playoff, armagedon). Zahrajte si toto kolo a poté vygenerujte další kolo znovu. Pro týmy, rychlé a bleskové přehrání všech šachovnicích, zatímco armageddon jen na 1. šachovnici, s kurzem na remízu připadne hostujícímu týmu. V turnajích jednotlivců toto kolo vznikne samo, jakmile je zápas nerozhodný."
         },
         {
           "title": "Ruční rozhodnutí nerozhodných zápasů",
@@ -1439,7 +1397,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: listina, náhled a soubor hlášení",
-      "icon": "🧾",
       "items": [
         {
           "title": "Odkud pochází listina DWZ",
@@ -1493,7 +1450,6 @@ export const contentCs: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Průvodce a expertní režim",
-      "icon": "🧭",
       "items": [
         {
           "title": "Průvodce krok za krokem",
@@ -1518,7 +1474,6 @@ export const contentCs: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Živý přenos partií",
-      "icon": "🎥",
       "items": [
         {
           "title": "Tři druhy zdrojů",
@@ -1564,7 +1519,6 @@ export const contentCs: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Obrázky, fotografie a text turnaje",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner a fotogalerie",
@@ -1600,7 +1554,6 @@ export const contentCs: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Protokol činností a rozporované výsledky",
-      "icon": "📜",
       "items": [
         {
           "title": "Historie turnaje",
@@ -1632,7 +1585,6 @@ export const contentCs: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Zálohy, obnovení a import",
-      "icon": "💾",
       "items": [
         {
           "title": "Automatické body obnovení",
@@ -1666,7 +1618,6 @@ export const contentCs: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Zapnutí a volba režimu",
@@ -1694,7 +1645,6 @@ export const contentCs: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Další nástroje pro turnajový den",
-      "icon": "🧰",
       "items": [
         {
           "title": "Prohlížení turnajů jiných rozhodčích",
@@ -1736,7 +1686,6 @@ export const contentCs: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Kontroly před 1. kolem a pomůcky",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Varování o řazení před 1. kolem",
@@ -1771,7 +1720,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Přehled administrace",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Přístup přes /admin",
@@ -1797,7 +1745,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Vystupování za jiného uživatele",
-      "icon": "🎭",
       "items": [
         {
           "title": "Přihlášení jako jiný uživatel",
@@ -1822,7 +1769,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-users",
       "title": "Správa uživatelů",
-      "icon": "👤",
       "items": [
         {
           "title": "Seznam a vytvoření uživatelů",
@@ -1848,7 +1794,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Úlohy a ruční spouštění",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Spuštění úloh",
@@ -1879,7 +1824,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-system",
       "title": "Stav systému",
-      "icon": "📈",
       "items": [
         {
           "title": "Databáze a migrace",
@@ -1905,7 +1849,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Oznámení o selhání",
-      "icon": "📧",
       "items": [
         {
           "title": "Příjemce",
@@ -1945,7 +1888,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Adresáře, žebříčky a auditní protokol",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Další záložky pro správu",
@@ -1975,7 +1917,6 @@ export const contentCs: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Import ratingové listiny (idempotentní)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Pokračování po částečném selhání",
@@ -1999,7 +1940,6 @@ export const contentCs: HelpContent = {
     {
       "id": "mcp",
       "title": "AI asistenti (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Co nabízí server MCP",
@@ -2043,7 +1983,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Struktura projektu a konvence",
-      "icon": "📁",
       "items": [
         {
           "title": "Adresáře",
@@ -2062,7 +2001,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Skripty NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Databáze & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Vytvořit migraci",
@@ -2108,7 +2045,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testy",
-      "icon": "🧪",
       "items": [
         {
           "title": "Nastavení Vitestu",
@@ -2135,7 +2071,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Body rozšíření",
-      "icon": "🧩",
       "items": [
         {
           "title": "Přidání párovacího programu",
@@ -2154,7 +2089,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internacionalizace",
-      "icon": "🌍",
       "items": [
         {
           "title": "Nastavení next-intl",
@@ -2169,7 +2103,6 @@ export const contentCs: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentace a autentizace",
-      "icon": "🔬",
       "items": [
         {
           "title": "Hooky při startu serveru",

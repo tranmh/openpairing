@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { teamOfficialGrantEnd } from "@/lib/auth-helpers";
@@ -9,6 +10,7 @@ import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { CaptainMatch } from "@/components/league/captain/captain-match";
 import { loadCaptainMatchView } from "@/lib/league/captain-view";
 import { buildPageTitle } from "@/lib/metadata/page-title";
+import { requireCurrentLeagueSession } from "@/lib/page-guards/league";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("captain");
@@ -24,6 +26,7 @@ export default async function CaptainMatchPage({ params }: { params: Promise<{ t
   const { teamId, matchId } = await params;
   const session = await auth();
   if (!session?.user?.id) redirect(`/login?callbackUrl=/league/my/teams/${teamId}/matches/${matchId}`);
+  await requireCurrentLeagueSession();
   const roles = (await db.teamOfficial.findMany({ where: { userId: session.user.id, teamId }, select: { role: true } })).map((r) => r.role);
   if (roles.length === 0) notFound();
   // Final review: an ended grant (withdrawn team, completed division, past
@@ -36,6 +39,7 @@ export default async function CaptainMatchPage({ params }: { params: Promise<{ t
   const view = await loadCaptainMatchView({ teamId, matchId, roles, userId: session.user.id, grantEnded: teamOfficialGrantEnd(team) });
   if (!view) notFound();
   const t = await getTranslations("captain");
+  const format = await getFormat();
   const { match } = view;
   return (
     <ContentWrapper>
@@ -49,7 +53,7 @@ export default async function CaptainMatchPage({ params }: { params: Promise<{ t
       </h1>
       <p className="mb-6 text-sm text-muted-foreground">
         {view.division.name} · {t("roundN", { round: match.roundNumber })}
-        {match.facts?.at ? ` · ${new Date(match.facts.at).toLocaleString()}` : ""}
+        {match.facts?.at ? ` · ${format.dateTime(match.facts.at)}` : ""}
         {match.facts?.venue?.name ? ` · ${match.facts.venue.name}` : ""}
         {` · ${match.homeScore} : ${match.awayScore}`}
       </p>

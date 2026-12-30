@@ -14,7 +14,6 @@ export const contentJa: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "パブリックトーナメントビュー",
-      "icon": "🌐",
       "items": [
         {
           "title": "ライブ順位表とランキング",
@@ -62,7 +61,6 @@ export const contentJa: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "対局会場のキオスク表示",
-      "icon": "📺",
       "items": [
         {
           "title": "キオスクとは?",
@@ -89,7 +87,6 @@ export const contentJa: HelpContent = {
     {
       "id": "online-registration",
       "title": "オンライン登録",
-      "icon": "📝",
       "items": [
         {
           "title": "自己登録",
@@ -111,7 +108,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-portal",
       "title": "プレイヤーポータルとアカウント",
-      "icon": "🔑",
       "items": [
         {
           "title": "マジックリンクアクセス",
@@ -156,7 +152,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-profile",
       "title": "公開プレーヤープロフィール",
-      "icon": "🪪",
       "items": [
         {
           "title": "プロフィールページ /public/players/…",
@@ -183,7 +178,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-highlights",
       "title": "ハイライト・リマインダー・レポート",
-      "icon": "✨",
       "items": [
         {
           "title": "ハイライトとシェアカード",
@@ -230,7 +224,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "あなたのデータと権利 (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "データエクスポート",
@@ -251,7 +244,6 @@ export const contentJa: HelpContent = {
     {
       "id": "check-in-en",
       "title": "チェックイン",
-      "icon": "✅",
       "items": [
         {
           "title": "QRコードチェックイン",
@@ -262,7 +254,6 @@ export const contentJa: HelpContent = {
     {
       "id": "result-submission",
       "title": "結果の提出",
-      "icon": "📊",
       "items": [
         {
           "title": "結果の提出",
@@ -294,7 +285,6 @@ export const contentJa: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "順位表とタイブレーク",
-      "icon": "🏆",
       "items": [
         {
           "title": "ランキングはどのように機能しますか?",
@@ -339,7 +329,6 @@ export const contentJa: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "クロステーブルを読む",
-      "icon": "📋",
       "items": [
         {
           "title": "クロステーブルには何が表示される？",
@@ -350,7 +339,6 @@ export const contentJa: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "マルチステージトーナメント",
-      "icon": "🔗",
       "items": [
         {
           "title": "1つのトーナメントでの予選と決勝",
@@ -384,7 +372,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-rankings",
       "title": "ランキング & プレイヤー統計",
-      "icon": "🧮",
       "items": [
         {
           "title": "DWZ と Elo によるランキング",
@@ -434,7 +421,6 @@ export const contentJa: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "クラブ & 全体の統計",
-      "icon": "🏛️",
       "items": [
         {
           "title": "クラブディレクトリ",
@@ -465,7 +451,6 @@ export const contentJa: HelpContent = {
     {
       "id": "more-features",
       "title": "プレーヤー向けのその他の機能",
-      "icon": "✨",
       "items": [
         {
           "title": "ノックアウトトーナメント",
@@ -546,7 +531,6 @@ export const contentJa: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "トーナメント作成",
-      "icon": "🏗️",
       "items": [
         {
           "title": "トーナメント形式",
@@ -583,7 +567,6 @@ export const contentJa: HelpContent = {
     {
       "id": "events",
       "title": "イベント",
-      "icon": "📅",
       "items": [
         {
           "title": "イベントとは?",
@@ -617,7 +600,6 @@ export const contentJa: HelpContent = {
     {
       "id": "player-management",
       "title": "プレイヤー管理",
-      "icon": "👥",
       "items": [
         {
           "title": "プレイヤーの追加",
@@ -651,7 +633,6 @@ export const contentJa: HelpContent = {
     {
       "id": "rating-lists",
       "title": "レーティングリスト",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE一覧",
@@ -674,7 +655,6 @@ export const contentJa: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "大会中のレーティング管理",
-      "icon": "🪜",
       "items": [
         {
           "title": "固定された開始時レーティング（トーナメントDWZ）",
@@ -721,7 +701,6 @@ export const contentJa: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "ペアリングエンジン",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentJa: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "タイブレーク方式",
-      "icon": "⚖️",
       "items": [
         {
           "title": "設定",
@@ -765,7 +743,6 @@ export const contentJa: HelpContent = {
     {
       "id": "round-management",
       "title": "ラウンドマネジメント",
-      "icon": "🔄",
       "items": [
         {
           "title": "ラウンドの作成とペアリングの生成",
@@ -806,7 +783,6 @@ export const contentJa: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "結果入力モード",
-      "icon": "📝",
       "items": [
         {
           "title": "アービター承認",
@@ -832,7 +808,6 @@ export const contentJa: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "チームトーナメント",
-      "icon": "🏅",
       "items": [
         {
           "title": "チームマネジメント",
@@ -855,7 +830,6 @@ export const contentJa: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "カテゴリーと賞品",
-      "icon": "🎖️",
       "items": [
         {
           "title": "年齢カテゴリー (ユース)",
@@ -894,7 +868,6 @@ export const contentJa: HelpContent = {
     {
       "id": "registration-management",
       "title": "登録管理",
-      "icon": "📋",
       "items": [
         {
           "title": "オンライン登録の管理",
@@ -914,7 +887,6 @@ export const contentJa: HelpContent = {
     {
       "id": "publishing",
       "title": "公開",
-      "icon": "🌐",
       "items": [
         {
           "title": "トーナメントの公開",
@@ -937,7 +909,6 @@ export const contentJa: HelpContent = {
     {
       "id": "reports-exports",
       "title": "レポートとエクスポート",
-      "icon": "🖨️",
       "items": [
         {
           "title": "クロステーブル",
@@ -963,7 +934,6 @@ export const contentJa: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "キオスクのセットアップ(ホールの表示)",
-      "icon": "📺",
       "items": [
         {
           "title": "セットアップページ",
@@ -1001,7 +971,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF & SWT エクスポート",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZエクスポート(Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentJa: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "バックアップとユーティリティ",
-      "icon": "🛠️",
       "items": [
         {
           "title": "トーナメントバックアップ",
@@ -1058,7 +1026,6 @@ export const contentJa: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAMトーナメント",
-      "icon": "🎯",
       "items": [
         {
           "title": "グループ分け",
@@ -1086,7 +1053,6 @@ export const contentJa: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "ノックアウトトーナメント",
-      "icon": "🥇",
       "items": [
         {
           "title": "シードとブラケットの生成",
@@ -1112,7 +1078,6 @@ export const contentJa: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "共同作業者と権限",
-      "icon": "🤝",
       "items": [
         {
           "title": "共同作業者の招待",
@@ -1140,7 +1105,6 @@ export const contentJa: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "SwissChessファイルからのインポートと更新",
-      "icon": "🔄",
       "items": [
         {
           "title": "どのファイルですか?",
@@ -1170,7 +1134,6 @@ export const contentJa: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "TRFからトーナメントを作成する",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF インポート",
@@ -1200,7 +1163,6 @@ export const contentJa: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "公開アービタープロフィール",
-      "icon": "🪪",
       "items": [
         {
           "title": "プロフィール ページ /public/arbiters/...",
@@ -1237,7 +1199,6 @@ export const contentJa: HelpContent = {
     {
       "id": "danger-zone",
       "title": "危険ゾーン（リセットと削除）",
-      "icon": "💣",
       "items": [
         {
           "title": "誰ができること",
@@ -1271,7 +1232,6 @@ export const contentJa: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "マルチステージトーナメント: パイプラインの構築",
-      "icon": "🔗",
       "items": [
         {
           "title": "ステージとは何ですか?",
@@ -1328,7 +1288,6 @@ export const contentJa: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "マルチステージトーナメント: トランジション & 最終ランキング",
-      "icon": "🏁",
       "items": [
         {
           "title": "ステージステッパー",
@@ -1385,7 +1344,6 @@ export const contentJa: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "ノックアウト バリアント: ダブルエリミネーション & タイブレーク",
-      "icon": "🌳",
       "items": [
         {
           "title": "シングルエリミネーションとダブルエリミネーション",
@@ -1416,7 +1374,7 @@ export const contentJa: HelpContent = {
         },
         {
           "title": "タイブレークラウンドの進行方法",
-          "content": "次のラウンドを生成すると、システムは引き分けた試合のみに対して別のタイブレーク ラウンドを作成します。これには、影響を受ける組み合わせのみが含まれ、そのステージ (ラピッド プレーオフ、ブリッツ プレーオフ、アルマゲドン) がラベル付けされます。そのラウンドをプレイしてから、次のラウンドを再度生成します。チームの場合、ラピッド リプレイとブリッツ リプレイはすべてのボードですが、アルマゲドンはボード 1 のみで、引き分けオッズはアウェイ チームに与えられます。"
+          "content": "次のラウンドを生成すると、システムは引き分けた試合のみに対して別のタイブレーク ラウンドを作成します。これには、影響を受ける組み合わせのみが含まれ、そのステージ (ラピッド プレーオフ、ブリッツ プレーオフ、アルマゲドン) がラベル付けされます。そのラウンドをプレイしてから、次のラウンドを再度生成します。チームの場合、ラピッド リプレイとブリッツ リプレイはすべてのボードですが、アルマゲドンはボード 1 のみで、引き分けオッズはアウェイ チームに与えられます。個人戦では、マッチが同点になるとこのラウンドが自動的に作成されます。"
         },
         {
           "title": "引き分けの対戦を手動で決着させる",
@@ -1439,7 +1397,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: リスト、プレビュー & レポート ファイル",
-      "icon": "🧾",
       "items": [
         {
           "title": "DWZ リストの出典",
@@ -1493,7 +1450,6 @@ export const contentJa: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "ウィザード & エキスパート モード",
-      "icon": "🧭",
       "items": [
         {
           "title": "ガイド付きウィザード",
@@ -1518,7 +1474,6 @@ export const contentJa: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "対局のライブ中継",
-      "icon": "🎥",
       "items": [
         {
           "title": "ソースは3種類",
@@ -1564,7 +1519,6 @@ export const contentJa: HelpContent = {
     {
       "id": "media-and-description",
       "title": "画像、写真 & トーナメントのテキスト",
-      "icon": "🖼️",
       "items": [
         {
           "title": "バナー&フォトギャラリー",
@@ -1600,7 +1554,6 @@ export const contentJa: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "アクティビティログと結果への異議",
-      "icon": "📜",
       "items": [
         {
           "title": "大会履歴",
@@ -1632,7 +1585,6 @@ export const contentJa: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "バックアップ、復元 & インポート",
-      "icon": "💾",
       "items": [
         {
           "title": "自動復元ポイント",
@@ -1666,7 +1618,6 @@ export const contentJa: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (フィッシャーランダム)",
-      "icon": "♟️",
       "items": [
         {
           "title": "有効にしてモードを選択する",
@@ -1694,7 +1645,6 @@ export const contentJa: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "トーナメント当日のためのその他のツール",
-      "icon": "🧰",
       "items": [
         {
           "title": "他のアービターのトーナメントを閲覧する",
@@ -1736,7 +1686,6 @@ export const contentJa: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Pre-Round-1 チェック & UX ヘルパー",
-      "icon": "⚠️",
       "items": [
         {
           "title": "ラウンド1前の並べ替え警告",
@@ -1771,7 +1720,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-overview",
       "title": "管理者パネルの概要",
-      "icon": "🛡️",
       "items": [
         {
           "title": "/adminによるアクセス",
@@ -1797,7 +1745,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "なりすまし",
-      "icon": "🎭",
       "items": [
         {
           "title": "別のユーザーとしてサインイン",
@@ -1822,7 +1769,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-users",
       "title": "ユーザー管理",
-      "icon": "👤",
       "items": [
         {
           "title": "ユーザーの一覧と作成",
@@ -1848,7 +1794,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "ジョブと手動実行",
-      "icon": "⚙️",
       "items": [
         {
           "title": "ジョブの実行",
@@ -1879,7 +1824,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-system",
       "title": "システムステータス",
-      "icon": "📈",
       "items": [
         {
           "title": "データベース & 移行",
@@ -1905,7 +1849,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "失敗通知",
-      "icon": "📧",
       "items": [
         {
           "title": "受信者",
@@ -1945,7 +1888,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-directories",
       "title": "ディレクトリ、ランキング & 監査ログ",
-      "icon": "🗂️",
       "items": [
         {
           "title": "その他の管理タブ",
@@ -1975,7 +1917,6 @@ export const contentJa: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "レーティングリストのインポート（冪等）",
-      "icon": "🔁",
       "items": [
         {
           "title": "部分的な失敗の再開",
@@ -1999,7 +1940,6 @@ export const contentJa: HelpContent = {
     {
       "id": "mcp",
       "title": "AI アシスタント (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "MCP サーバーでできること",
@@ -2043,7 +1983,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "プロジェクト構成と規約",
-      "icon": "📁",
       "items": [
         {
           "title": "ディレクトリ",
@@ -2062,7 +2001,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM スクリプト",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, ビルド, リント",
@@ -2085,7 +2023,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "データベース & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "移行を作成する",
@@ -2108,7 +2045,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-tests",
       "title": "テスト",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitestセットアップ",
@@ -2135,7 +2071,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-extending",
       "title": "延長ポイント",
-      "icon": "🧩",
       "items": [
         {
           "title": "ペアリングエンジンの追加",
@@ -2154,7 +2089,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "国際化",
-      "icon": "🌍",
       "items": [
         {
           "title": "次回設定",
@@ -2169,7 +2103,6 @@ export const contentJa: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "計測 & Auth",
-      "icon": "🔬",
       "items": [
         {
           "title": "サーバー起動のホック",

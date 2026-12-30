@@ -108,6 +108,7 @@ export async function TournamentHero({
   const tPlayer = await getTranslations("player");
   const tTeam = await getTranslations("team");
   const t960 = await getTranslations("chess960");
+  const tTimeControl = await getTranslations("timeControlType");
 
   const publicHref = `/public/tournaments/${publicSlug ?? id}`;
   const isTeam = isTeamTournament(type);
@@ -158,7 +159,6 @@ export async function TournamentHero({
                   borderRadius: 999,
                   border: "1px solid #6a6557",
                   color: "#bdb6a3",
-                  fontFamily: "var(--bg-mono)",
                   fontSize: 12,
                 }}
               >
@@ -177,7 +177,6 @@ export async function TournamentHero({
             flexWrap: "wrap",
             gap: 22,
             marginTop: 18,
-            fontFamily: "var(--bg-mono)",
             fontSize: 12,
           }}
         >
@@ -211,7 +210,7 @@ export async function TournamentHero({
           {timeControlType && (
             <span>
               <span style={{ color: "#8a8474" }}>{t("timeControlType")}:</span>{" "}
-              <span style={{ color: "#bdb6a3" }}>{timeControlType}</span>
+              <span style={{ color: "#bdb6a3" }}>{tTimeControl(timeControlType)}</span>
               {federation ? (
                 <>
                   {" "}<span style={{ color: "#6a6557" }}>·</span>{" "}

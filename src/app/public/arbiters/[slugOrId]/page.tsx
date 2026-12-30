@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { resolveArbiter } from "@/lib/public/resolve-arbiter";
+import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { getArbiterTournamentWhere } from "@/lib/arbiter/aggregate";
 import { generateQRCodeSVG } from "@/lib/qr";
 import { ArbiterHeader } from "@/components/arbiter/arbiter-header";
@@ -84,7 +85,8 @@ export default async function PublicArbiterPage({
       ? { kind: "canonical" as const, userId: resolved.user.id }
       : { kind: "stub" as const, aliasId: resolved.alias.id };
 
-  const arbiterWhere = await getArbiterTournamentWhere(scope);
+  // Published tournaments only, as the page's API routes.
+  const arbiterWhere = { AND: [await getArbiterTournamentWhere(scope), PUBLISHED_TOURNAMENT_WHERE] };
 
   // Aggregate stats and the first page of tournaments — initial-render data
   // for the server component.

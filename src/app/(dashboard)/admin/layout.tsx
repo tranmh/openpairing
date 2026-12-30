@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { getCurrentUserRole } from "@/lib/current-user";
-import { isAdminTier } from "@/lib/roles";
+import { requireAdminPage } from "@/lib/page-guards/admin";
 import { getTranslations } from "next-intl/server";
 import { AdminTabs } from "@/components/admin/admin-tabs";
 import { PageHeader } from "@/components/board-grid/page-header";
@@ -23,9 +21,7 @@ export default async function AdminLayout({
   // promoted after their last login). isAdminTier() admits both ADMIN and
   // SUPER_ADMIN (a strict superset); a bare `role !== "ADMIN"` would redirect
   // SUPER_ADMIN away.
-  const role = await getCurrentUserRole();
-  if (!role) redirect("/login");
-  if (!isAdminTier(role)) redirect("/tournaments");
+  const role = await requireAdminPage();
 
   const t = await getTranslations("admin");
   // Admin notifications off (runtime setting, else the environment): say so

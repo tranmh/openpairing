@@ -26,6 +26,8 @@ export interface PairingData {
   id: string;
   boardNumber: number;
   result: string;
+  /** The single games of an encounter (docs/plans/swiss-encounters.md); null / absent for one game. */
+  encounterResults?: unknown;
   whitePlayer: PlayerInfo;
   blackPlayer: PlayerInfo | null;
   chess960Sp?: number | null;
@@ -43,6 +45,9 @@ export interface RoundData {
   status: string;
   createdAt?: string;
   chess960Sp?: number | null;
+  /** The system that paired the round; an encounter exists only in a Swiss round. */
+  pairingSystem?: string | null;
+  koRoundIndex?: number | null;
   pairings: PairingData[];
   /**
    * playerId → points taken INTO this round (standings after round n-1).
@@ -138,23 +143,4 @@ export function getDisplayRating(player: PlayerInfo, sortingDisplay: string): nu
     default:
       return player.ratingNational;
   }
-}
-
-/**
- * Format a round's `createdAt` (ISO string) into a locale-aware HH:MM clock
- * time for the "paired at …" label. Returns null when there is no timestamp
- * (e.g. summaries that predate the field), so callers can skip rendering.
- * Pure and unit-testable; the optional `locales` arg makes tests deterministic.
- */
-export function formatPairedTime(
-  createdAt: string | undefined,
-  locales?: string | string[]
-): string | null {
-  if (!createdAt) return null;
-  const d = new Date(createdAt);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleTimeString(locales ?? [], {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 }

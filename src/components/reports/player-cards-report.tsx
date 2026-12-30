@@ -1,9 +1,9 @@
 import type { PlayerCardData } from "@/lib/reports/types";
 import { ReportHeader } from "./report-header";
-import { formatResult, formatScore } from "@/lib/reports/format";
+import { formatResult } from "@/lib/reports/format";
 import { formatDwzWithIndex } from "@/lib/dwz/format";
 import { useTranslations } from "next-intl";
-import { formatDateShortMonth } from "@/lib/date-format";
+import { useFormat } from "@/i18n/use-format";
 
 interface PlayerCardsReportProps {
   tournament: {
@@ -21,6 +21,7 @@ export function PlayerCardsReport({
   cards,
 }: PlayerCardsReportProps) {
   const t = useTranslations("reports");
+  const format = useFormat();
   return (
     <div>
       <ReportHeader
@@ -92,7 +93,7 @@ export function PlayerCardsReport({
                 <div>
                   <span className="text-muted-foreground">Birth Date: </span>
                   <span>
-                    {card.birthDate ? formatDateShortMonth(card.birthDate) : "—"}
+                    {card.birthDate ? format.day(card.birthDate) : "—"}
                   </span>
                 </div>
               </div>
@@ -151,7 +152,7 @@ export function PlayerCardsReport({
               <div>
                 <span className="font-medium">Score: </span>
                 <span className="tabular-nums">
-                  {formatScore(card.totalScore)} / {card.gameCount}
+                  {format.score(card.totalScore)} / {card.gameCount}
                 </span>
               </div>
               <div>

@@ -80,6 +80,7 @@ export function flattenHelpContent(node: unknown, prefix = ""): Entry[] {
 export function stripMessageSyntax(msg: string): string {
   return msg
     .replace(/<[^<>]*>/g, " | ") // <b>, </link>
+    .replace(/\bSie sie\b/g, "Sie") // German: "legen Sie sie an", you + them
     .replace(/\{\s*\w+\s*,\s*\w+\s*,/g, " | ") // {count, plural,
     .replace(/\{\s*\w+\s*(?:,\s*\w+\s*)?\}/g, " | ") // {name} / {n, number}
     .replace(/[{}#]/g, " | ");

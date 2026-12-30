@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "このデバイスからの試行が多すぎます。数分待ってからもう一度試すか、アービターに問い合わせてください。",
     "slipTournamentFinished": "大会は終了しました。新しいアクセス票は発行されません。",
     "seasonKindLocked": "このシーズンは前後のシーズンと連結されているため、リーグシーズンのままです。",
-    "seasonKindHasLeagueData": "このシーズンにはリーグのデータがあります (登録選手 {squads} 件、チーム役員 {officials} 名、試合報告 {reports} 件)。リーグシーズンのままです。"
+    "seasonKindHasLeagueData": "このシーズンにはリーグのデータがあります (登録選手 {squads} 件、チーム役員 {officials} 名、試合報告 {reports} 件)。リーグシーズンのままです。",
+    "encounterPlayerResults": "1ラウンド複数局の場合、結果はアービターが入力します。",
+    "encounterExportUnsupported": "このファイル形式は1ラウンド複数局に対応していません。ExcelまたはDWZエクスポートを使用してください。"
   },
   "errorPage": {
     "title": "問題が発生しました",
@@ -560,23 +562,23 @@
     "printExport": "印刷とエクスポート",
     "reviewSignups": "参加登録を確認",
     "attendanceTracking": "出席の追跡",
-    "organizer": "主催者:",
-    "chiefArbiterLabel": "チーフアービター:",
-    "directorLabel": "ディレクター:",
-    "federationLabel": "連盟:",
-    "dateLabel": "日付:",
-    "ratedFideLabel": "FIDEレーティング対象:",
-    "ratedNationalLabel": "国内レーティング対象:",
-    "createdByLabel": "作者:",
+    "organizer": "主催者",
+    "chiefArbiterLabel": "チーフアービター",
+    "directorLabel": "ディレクター",
+    "federationLabel": "連盟",
+    "dateLabel": "日付",
+    "ratedFideLabel": "FIDEレーティング対象",
+    "ratedNationalLabel": "国内レーティング対象",
+    "createdByLabel": "作者",
     "getStartedTitle": "はじめに",
     "getStartedBody": "トーナメントはまだ空です。以下のいずれかの操作から始めてください。",
     "addPlayersManually": "手動でプレーヤーを追加",
     "importTrfFile": "TRFファイルをインポート",
     "openSelfRegistration": "セルフ登録を開く",
     "getStartedHint": "プレイヤーを追加したら、ラウンド1をペアリングできます。",
-    "locationLabel": "所在地:",
-    "timeControlLabel": "持ち時間:",
-    "roundsInfoLabel": "ラウンド:",
+    "locationLabel": "所在地",
+    "timeControlLabel": "持ち時間",
+    "roundsInfoLabel": "ラウンド",
     "duplicate": "複製",
     "duplicating": "複製中...",
     "duplicateFailed": "トーナメントを複製できなかった",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} 件のメールを送信、{failed} 件が失敗しました。再試行するには再度送信してください。",
       "error": "レポートを送信できませんでした。",
       "notPublishedReason": "公開後のみ：公開前はプレイヤーポータルとレポートは公開されていません。"
-    }
+    },
+    "pairedRoundLabel": "組合せ済みラウンド",
+    "overdueBadge": "終了日超過",
+    "overdueHint": "終了日（{date}）を過ぎていますが、大会はまだ進行中です。未入力の結果を入力して大会を終了するか、終了日を変更してください。",
+    "koRoundGamesHint": "個別のラウンドの対局数は、組み合わせページの「ラウンドごとの対局数」で設定します。",
+    "koPlayAllGames": "すべての対局を行う",
+    "koPlayAllGamesHelp": "オフ：勝敗が決まった時点でマッチ終了。オン：決着後も通常の対局をすべて行います。",
+    "koArmageddonBidding": "アルマゲドンで黒番を入札する",
+    "koArmageddonBiddingHelp": "選手は自分のアカウントから、または審判のところで入札します。低い方が黒番となり、引き分けで十分です。",
+    "koArmageddonMaxTime": "アルマゲドンの最大時間",
+    "koArmageddonMaxTimeHelp": "分と秒で入力（例 5:00）。白番の時間であり、入札の上限です。",
+    "koAllStartUpper": "全員がアッパーブラケットから開始",
+    "koAllStartUpperHelp": "オフの場合、シード上位の半数はアッパーブラケットから、残りの半数はロワーブラケットから開始し、ロワーでは1敗で敗退します。振り分けは第1ラウンドの前にペアリングページで変更できます。"
   },
   "tournamentType": {
     "SWISS": "スイスシステム",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "グループを割り当てられませんでした。",
     "moveGroupKept": "{name} はグループ {group} のままです。対戦表ですでに第 {rounds} ラウンドに組まれているため、グループ {requested} は適用されませんでした。",
     "moveGroupKeptByes": "{name} はグループ {group} のままです。第 {rounds} ラウンドの途中参加による不戦勝が対戦表の組み合わせとして扱われるため、グループ {requested} は適用されませんでした。",
-    "accessSlipsLink": "プレイヤーのスマートフォン用アクセス票"
+    "accessSlipsLink": "プレイヤーのスマートフォン用アクセス票",
+    "fixedBoard": "固定ボード",
+    "fixedBoardHint": "毎ラウンド維持されます。ほかの組み合わせは空いているボードに入ります。"
   },
   "playerImport": {
     "title": "CSVからプレイヤーをインポート",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "チーム戦のスコアは公式結果で数えます",
     "officialScoreBoard": "公式: {result}",
     "lineupsNotPublic": "オーダーはまだ公開されていません。",
-    "matchStruck": "無効: チームが棄権し、この試合は誰にとってもカウントされません (SVW WTO § 8 (2))。"
+    "matchStruck": "無効: チームが棄権し、この試合は誰にとってもカウントされません (SVW WTO § 8 (2))。",
+    "quickEntry": {
+      "hint": "キー: 1 = 左の勝ち、0 = 右の勝ち、2 または 5 = 引き分け。その後、次の対局に移ります。",
+      "order": "入力順",
+      "byMatch": "マッチごと",
+      "byGame": "全マッチの第1局、次に第2局"
+    },
+    "board": {
+      "changeLabel": "ボード{board}を変更",
+      "failed": "ボードを変更できませんでした。",
+      "swapped": "ボード{a}と{b}を入れ替えました。",
+      "conflict": "{a}の固定ボードは{boardA}、{b}の固定ボードは{boardB}です。対局はボード{board}で行われます。ご判断ください。",
+      "elsewhere": "{name}の固定ボードは{fixed}ですが、ボード{board}に着席しています。",
+      "use": "ボード{board}に移す"
+    }
   },
   "exclusion": {
     "manageExclusions": "除外の管理",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "セル：この表での対戦相手の順位と獲得ボードポイント。下段はそのラウンド後の累計マッチポイント。+ = 不戦（バイ）。",
     "progressEmpty": "完了したラウンドはまだありません。",
     "progressColPlace": "順位",
-    "progressKoWinnerRound": "勝者側 R{n}",
-    "progressKoLoserRound": "敗者側 R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "勝ち",
     "progressKoLost": "負け",
     "progressKoOpen": "未決",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "棄権",
     "leagueSeasonClub": "クラブ：{club}",
     "leagueSeasonNoFixtures": "試合はまだ組まれていません。",
-    "leagueSeasonNoTeams": "チームがありません。"
+    "leagueSeasonNoTeams": "チームがありません。",
+    "noRows": "データがありません。",
+    "upsets": "最大の番狂わせ"
   },
   "layoutConfig": {
     "title": "レイアウト構成",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "ブッフホルツ（チーム）",
       "TEAM_SONNEBORN_BERGER": "ゾンネボーン・ベルガー（チーム）",
       "TEAM_DIRECT_ENCOUNTER": "直接対決（チーム）",
-      "TEAM_BERLIN": "ベルリン方式（チーム）"
+      "TEAM_BERLIN": "ベルリン方式（チーム）",
+      "ENCOUNTER_GAME_DIFFERENCE": "対局の勝敗差",
+      "SUM_BUCHHOLZ_VARIABLE": "ブッフホルツの合計",
+      "AVG_RECURSIVE_PERFORMANCE": "対戦相手の平均パフォーマンス"
     },
     "abbreviations": {
       "POINTS": "点",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "トーナメントで獲得した点数",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "チーム単位で計算したブッフホルツ",
       "TEAM_SONNEBORN_BERGER": "チーム単位で計算したゾンネボーン・ベルガー",
       "TEAM_DIRECT_ENCOUNTER": "同点のチームを互いの対戦で順位付けします（FIDE C.07 第6条・第13.3条）。値は、後ろに順位付けされた同点チームの数です。",
-      "TEAM_BERLIN": "ベルリンは同点チームの直接対戦のカウント (SVW WTO § 15 (2))、オプションで全試合を対象とします。ボードで勝利した場合は (ボード - ボード + 1) ポイントの価値があり、引き分けはその半分となります。"
+      "TEAM_BERLIN": "ベルリンは同点チームの直接対戦のカウント (SVW WTO § 15 (2))、オプションで全試合を対象とします。ボードで勝利した場合は (ボード - ボード + 1) ポイントの価値があり、引き分けはその半分となります。",
+      "ENCOUNTER_GAME_DIFFERENCE": "全対戦における勝ち対局数から負け対局数を引いた値。"
     },
     "berlinAllMatches": "全試合（直接対決だけでなく）",
     "berlinAllMatchesHelp": "チェックを外すと、同点チームが互いに対戦したベルリンの試合のみがカウントされます (SVW WTO § 15 (2))。チェックを入れると、各チームの試合の合計が表示されます。",
@@ -1832,7 +1871,7 @@
     "rejected": "却下",
     "noRegistrations": "登録が見つかりません",
     "selectAllPending": "保留中の登録をすべて選択",
-    "processed": "{count}件の登録を{action}",
+    "processed": "{count}件の登録を{action, select, approved {承認} other {却下}}",
     "registrationClosed": "受付終了",
     "registrationNotOpen": "本大会の参加登録は現在受け付けていません。",
     "deadlinePassed": "参加登録の締切を過ぎました",
@@ -1947,7 +1986,8 @@
     "games": "対局",
     "photos": "写真",
     "division": "ディビジョン",
-    "statistics": "統計"
+    "statistics": "統計",
+    "upsets": "番狂わせ"
   },
   "publicRegistration": {
     "playerDetails": "プレイヤーの詳細",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "結果を確認できませんでした",
     "resultDisputed": "結果に異議が申し立てられました。アービターが確認します。",
     "failedDispute": "異議を申し立てられませんでした",
-    "onlineResultNote": "この対局はオンラインで行われます。結果は対局終了時に自動で入力されます。"
+    "onlineResultNote": "この対局はオンラインで行われます。結果は対局終了時に自動で入力されます。",
+    "encounterResultNote": "各対局の結果はアービターが入力します。"
   },
   "portalCheckIn": {
     "checkedIn": "チェックイン済み",
@@ -2249,7 +2290,8 @@
       "greeting": "{name} 様",
       "intro": "スワスマネジャーアカウントをセットアップしました。 以下をクリックすると、パスワードは必要ありません。",
       "cta": "今すぐサインイン"
-    }
+    },
+    "registrationNoticeSubject": "新しい参加登録: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "トーナメント名必須",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "アーカイブされたトーナメントが見つかりません。",
     "backToHome": "現在の大会に戻る",
     "liveNow": "ライブ中",
-    "roundOf": "ラウンド {current}/{total}",
     "liveTickerTitle": "ライブ",
     "liveRoundOf": "ラウンド{round}",
     "viewTournament": "トーナメントを見る",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "受付開始",
     "activityEmpty": "最近の活動はまだありません",
     "highlightsTitle": "ハイライト",
-    "highlightsEmpty": "ハイライトはまだありません",
     "highlightDescGeneric": "注目すべき成績",
     "highlightDescGiantSlayer": "{opponentRating} に勝利（自身のレーティング {playerRating}）",
     "highlightDescUpsetGiantSlayer": "{opponentRating} に番狂わせの勝利（自身のレーティング {playerRating}）",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "クラブダービー",
     "highlightLabelPerfectHalf": "パーフェクトハーフ",
     "highlightLabelBoardHero": "ボードヒーロー",
-    "leaderboardsTitle": "トップ選手",
-    "leaderboardsEmpty": "リーダーボードのデータはまだありません",
-    "leaderboardsPoints": "{points}点",
-    "leaderboardsEvents": "{count}イベント",
     "subscribeTitle": "購読",
     "subscribeIcalLabel": "カレンダーに追加(.ics)",
     "subscribeRssLabel": "RSSフィード",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "新しい大会",
     "newTournamentBlurb": "スイス・総当たり戦・KO.<br/> 個人またはチーム。",
     "createTournamentCta": "+ トーナメントを作成",
-    "explorerPage": "{current} / {total} ページ · {count} 件"
+    "explorerPage": "{current} / {total} ページ · {count} 件",
+    "heroUpcoming": "次の大会",
+    "heroFinished": "最近終了した大会",
+    "roundPaired": "第{round}ラウンド組合せ済み",
+    "roundsCompleted": "全{total}ラウンド中{done}ラウンド終了",
+    "intro": "チェス大会のための無料ソフト：組み合わせの作成、結果の入力、順位表の公開。"
   },
   "qrScanner": {
     "cameraError": "カメラの起動に失敗しました。 カメラの許可が認められていることを確認してください。",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "オンライン異議解決",
       "disputeContent": "欧州委員会は、オンライン異議解決(ODR):<a>https://ec.europa.eu/consumers/odr/</a>のプラットフォームを提供します。 消費者アービター委員会の前に異議解決手続に参加する義務も負いません。",
       "licenseHeading": "ソフトウェアのライセンス",
-      "licenseContent": "OpenPairing は、GNU Affero General Public License バージョン 3（AGPL-3.0）に基づいて公開されている自由ソフトウェアです。ソースコードおよびライセンス全文は <a>github.com/tranmh/openpairing</a> で入手できます。本ソフトウェアを提供・運用・保守・継続開発する義務は一切ありません。",
+      "licenseContent": "OpenPairing は、GNU Affero General Public License バージョン 3（AGPL-3.0）に基づいて公開されている自由ソフトウェアです。ソースコードおよびライセンス全文は <a>{source}</a> で入手できます。本ソフトウェアを提供・運用・保守・継続開発する義務は一切ありません。",
       "softwareLiabilityHeading": "ソフトウェアに関する保証および責任の免責",
       "softwareLiabilityContent": "本ソフトウェアは「現状のまま」提供され、いかなる保証も伴いません。瑕疵のないこと、継続的な利用可能性、特定目的への適合性、または生成される結果（対戦組み合わせ、順位表、評価など）の正確性について、いかなる保証も行いません。利用は自己責任で行うものとし、利用者は自らのデータのバックアップおよび結果の確認について自ら責任を負います。本ソフトウェアの使用または使用不能から生じる損害（特にデータの喪失、逸失利益、間接的な結果損害）について、法律で認められる範囲で一切の責任を負いません。責任は故意および重過失に限定されます。生命・身体・健康の侵害に対する責任、および製造物責任法に基づく責任は影響を受けません。"
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "オーダーに含まれている選手は削除できません",
     "cannotDeletePlayersInLineups": "オーダーに含まれている複数の選手は削除できません",
     "roundForceCompleteMissingLineups": "ラウンド {roundNumber} に、両チームのオーダーがそろっていない対戦があります：{matches}",
-    "boardEditUseLineups": "オーダーのあるディビジョンでは、盤は両チームのオーダーに従います。オーダーは対戦のオーダー画面で変更してください。"
+    "boardEditUseLineups": "オーダーのあるディビジョンでは、盤は両チームのオーダーに従います。オーダーは対戦のオーダー画面で変更してください。",
+    "encounterGameOutOfRange": "第{game}局はありません。この対戦は{games}局です。",
+    "encounterDrawNotAllowed": "引き分けは認められていません。各対局に勝者が必要です。",
+    "encounterGameNotNeeded": "第{game}局は不要です。対戦の勝敗はすでに決まっています。",
+    "encounterPreviousGameOpen": "先に第{game}局を入力してください。",
+    "encounterClearLaterGames": "この結果では対戦がもっと早く終わります。先に第{game}局を消去してください。",
+    "encounterGameRequired": "この対戦は1局ずつ入力します。対局を選択してください。",
+    "encounterNotPlayedHere": "この組み合わせは1局のみです。",
+    "encounterSettingsLockedAfterRound1": "すでにラウンドがあるため、1ラウンド複数局の設定は固定されています。",
+    "swapColorsArmageddonPlayed": "アルマゲドンの色は対局前にのみ決められます。先に結果を削除してください。",
+    "boardUsedTwice": "このラウンドでボード{board}が二重に使われています。",
+    "fixedBoardTaken": "ボード{board}はすでに{name}の固定ボードです。",
+    "armageddonBidNotOpen": "この対局では入札できません。",
+    "armageddonBidClosed": "この対局の入札は終了しました。",
+    "armageddonBidRange": "入札は0:01から{max}の間で行ってください。",
+    "koGamesTeamRoundPaired": "団体戦のラウンドはすでに組まれています。対局数は変更できません。",
+    "koGamesLaterRound": "次のラウンドはすでに組まれています。対局数は変更できません。",
+    "koGamesConfirm": "このラウンドにはすでに結果があります。対局数を変えると勝者が変わることがあります。結果は残ります。続けますか？",
+    "koGamesTiebreakPlayed": "タイブレークがすでに行われています。対局数は変更できません。",
+    "koGamesPlayed": "第{games}局より後の対局に結果があります。先に削除してください。",
+    "koSplitNeedsTwoPerBracket": "開始には各ブラケットに2名以上の選手が必要です。振り分けを変更するか、全員をアッパーブラケットから開始させてください。",
+    "bracketStartsLocked": "第1ラウンドの組み合わせ決定後は振り分けを変更できません。"
   },
   "stagesApi": {
     "arbiterMustResolve": "カットの参加者はスコアもタイブレークもすべて同じです。勝ち上がり者を手動で選択します。",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "アクセス票を失効"
   },
   "knockout": {
-    "noBracketData": "ブラケットのデータはまだありません。",
     "matchLabel": "M{match}・G{game}/{total}",
     "roundLabel": {
       "final": "ファイナル",
@@ -3894,9 +3955,12 @@
       "roundOf": "ベスト{n}",
       "grandFinal": "グランドファイナル",
       "grandFinalReset": "グランドファイナル(リセット)",
-      "loserRound": "敗者側 R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "3位決定戦",
-      "placementRound": "順位決定ラウンド {n}"
+      "placementRound": "順位決定ラウンド {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper ファイナル",
+      "lowerFinal": "Lower ファイナル"
     },
     "tiebreakStageSuffix": {
       "rapid": "ラピッド・タイブレーク",
@@ -3904,8 +3968,8 @@
       "armageddon": "アルマゲドン"
     },
     "bracketLabel": {
-      "winners": "勝者側ブラケット",
-      "losers": "敗者側ブラケット",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "グランドファイナル"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "{place}位決定戦",
       "placeSingle": "{place}位",
       "placeRange": "{from}–{to}位"
+    },
+    "table": {
+      "rapid": "ラピッド{n}",
+      "blitz": "ブリッツ{n}",
+      "forfeitMark": "不戦"
+    },
+    "entry": {
+      "correct": "結果を変更",
+      "correctHint": "次のマッチに結果が入っている場合、勝者は手動でのみ変更できます。",
+      "level": "同点です。審判が勝者を決めます。",
+      "armageddonWhite": "アルマゲドンの白",
+      "armageddonHint": "引き分けは白 ½、黒 1 と数え、黒が勝ち進みます。",
+      "clearLaterGames": "この訂正により、このマッチの後の対局は不要になります。入力済みの結果は削除されます。続けますか？"
+    },
+    "next": {
+      "title": "このラウンドのマッチはすべて決着しました。次のラウンド:",
+      "confirm": "次のラウンドを確定"
+    },
+    "tree": {
+      "rounds": "表示するラウンド",
+      "hide": "{round}を隠す",
+      "show": "{round}を表示",
+      "swap": "左右を入れ替える",
+      "winnerOf": "{round} の勝者",
+      "loserOf": "{round} の敗者",
+      "matchNo": "{round} 第{n}マッチ",
+      "ifNeeded": "必要な場合"
+    },
+    "places": {
+      "title": "最終順位"
+    },
+    "saveFailed": "保存できませんでした",
+    "bid": {
+      "title": "黒番の入札",
+      "rule": "両者が黒番で指す持ち時間を入札します（最大{max}）。低い方がその時間で黒番となり、引き分けで勝ち上がりです。白番は最大時間で指します。同じ入札は抽選で決めます。",
+      "label": "あなたの入札（分:秒）",
+      "send": "入札する",
+      "change": "入札を変更",
+      "range": "0:01から{max}までの時間",
+      "mine": "あなたの入札：{time}。",
+      "waiting": "相手はまだ入札していません。",
+      "opponentReady": "相手は入札済みです。",
+      "youBlack": "あなたは黒番、持ち時間{time}です。引き分けで十分です。",
+      "youWhite": "あなたは白番、持ち時間{time}です。黒番は{black}で、引き分けで十分です。",
+      "lot": "同じ入札のため抽選で決まりました。",
+      "times": "白 {white} · 黒 {black}",
+      "count": "入札：2件中{count}件",
+      "open": "入札",
+      "placed": "入札済み",
+      "again": "入札をやり直す"
+    },
+    "games": {
+      "title": "ラウンドごとの対局数",
+      "hint": "ラウンドごとに対局数を決められます。すでに結果がある場合は先に確認します。"
+    },
+    "starts": {
+      "title": "ブラケットへの振り分け",
+      "hint": "初期設定はシード順で、上位の半数がアッパーから開始します。第1ラウンドの組み合わせ決定まで選手を移動できます。各ブラケットに2名以上必要です。",
+      "toUpper": "アッパーブラケットへ",
+      "toLower": "ロワーブラケットへ",
+      "reset": "シード順に振り分ける"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "最終ラウンド (ラウンド {round}) の試合は延期できません (SVW WTO § 14 (6))。",
       "POSTPONEMENT_PAST_NEXT_ROUND": "延期された試合は次のラウンドの前に行われます (SVW WTO § 14 (6)): ラウンド {next} の期限は {nextDay} で、新しい日付は {proposed} です。",
       "TEAM_MOVE_STARTED": "{division} にはすでにラウンドがあり、そのスケジュールは {team} にカウントされます。チームはどちらかのラウンドが終了する前にのみディビジョン間を移動します。まずラウンドを削除するか、チームを撤退させてください (SVW WTO § 8 (2))。",
-      "TEAM_MOVE_OTHER_SEASON": "{target} は同じリーグ シーズンの他の部門ではありません (シーズンのチーム トーナメントであり、テスト コピーではありません)。{team} はそこに移動できません。"
+      "TEAM_MOVE_OTHER_SEASON": "{target} は同じリーグ シーズンの他の部門ではありません (シーズンのチーム トーナメントであり、テスト コピーではありません)。{team} はそこに移動できません。",
+      "ENCOUNTER_SETTINGS_LOCKED": "すでにラウンドがあるため、1ラウンド複数局の設定は固定されています。",
+      "KO_RESULT_RECALCULATE": "第{roundNumber}ラウンドのマッチの勝者が変わります。すでに行われた次のマッチに影響します: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "トーナメントが再開されて再び進行中として表示され、その後、次のラウンドの組み合わせが作成されます。",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "チームは撤退し、これらの試合はルールによって承認され、没収により負けとして記録されます（すべてのボードは相手の没収勝利となります）。",
       "TEAM_REINSTATE_RESULTS_CHANGED": "チームは復帰します。変更されたボードは結果を保持し、他の没収はリセットされます。",
       "POSTPONEMENT_LAST_ROUND": "とにかく試合が動く。",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "とにかく試合は後日に移ります。"
+      "POSTPONEMENT_PAST_NEXT_ROUND": "とにかく試合は後日に移ります。",
+      "KO_RESULT_RECALCULATE": "これらのマッチの結果は削除され、両方のブラケットが再計算されます。それに基づく以降のラウンドは削除され、その後あらためて組み合わせが行われます。事前にバックアップが自動で作成されます。"
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0、双方不戦敗",
@@ -5205,11 +5333,11 @@
       "created": "テストコピーを作成しました。この大会は変更されていません。"
     },
     "fill": {
-      "button": "ランダムな結果で埋める",
-      "title": "ラウンド{roundNumber}：ランダムな結果",
-      "description": "このラウンドで結果のない対局すべてに、通常の結果入力を通じてランダムな結果が入ります。バイはそのままです。これはテストコピーでのみ可能です。",
+      "button": "ラウンドをシミュレート",
+      "title": "ラウンド{roundNumber}をシミュレート",
+      "description": "このラウンドで結果のない対局すべてに、通常の結果入力を通じてランダムな結果が入ります。バイはそのままです。",
       "drawRate": "引き分け（%）",
-      "drawRateHint": "レーティングの高い選手ほど勝ちやすくなります。この割合の対局が引き分けになります。",
+      "drawRateHint": "結果はFIDEのElo期待勝率表に従います。レーティング差が大きいと、引き分けはこの割合より少なくなります。",
       "seed": "シード値（任意）",
       "seedPlaceholder": "ランダム",
       "seedHint": "同じシード値を使うと、同じラウンドが再び同じ結果で埋まります。",
@@ -5218,7 +5346,8 @@
       "confirm": "ラウンドを埋める",
       "working": "入力中…",
       "done": "ラウンド{roundNumber}：{filled}局を入力しました（シード値 {seed}）。",
-      "failed": "ラウンドを埋められませんでした。"
+      "failed": "ラウンドを埋められませんでした。",
+      "realWarning": "これは実際の大会です。シミュレーション結果は順位表、レーティング、選手プロフィールに反映されます。事前にバックアップが作成されます。"
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "連絡先電話番号",
         "website": "ウェブサイト"
       },
-      "contactsHidden": "クラブの連絡先は、作成者、管理者、およびシーズンにこのクラブのチームがいる運営者に表示されます。"
+      "contactsHidden": "クラブの連絡先は、作成者、管理者、およびシーズンにこのクラブのチームがいる運営者に表示されます。",
+      "monthlyLimit": "クラブは月に 1 つ作成できます。次は {date} から可能です。",
+      "createHint": "自動的にクラブの会員兼管理者になります。",
+      "oneClubPerMonth": "クラブは月に 1 つ作成できます。"
     },
     "venues": {
       "title": "対局会場",
@@ -7604,5 +7736,149 @@
     "listPages": "リストのページ（{total} 人）",
     "matchStruck": "無効 (§ 8 (2))",
     "withdrawalForfeit": "出金時の没収による損失 (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "1ラウンドの対局数",
+    "games": "1対戦の対局数",
+    "gamesHelp": "1 = 従来どおり1ラウンド1局。2～{max}では、両者が各ラウンドで複数局を戦います。",
+    "mode": "対戦方式",
+    "mode_FIXED_GAMES": "固定局数：すべての対局を行う",
+    "mode_BEST_OF": "N番勝負：勝敗が決まった時点で終了",
+    "drawsAllowed": "引き分けを認める",
+    "scoring": "順位表の得点",
+    "scoring_GAMES": "各対局に得点を与える",
+    "scoring_MATCH": "対戦の総合結果のみに得点を与える",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "総合結果、同点の場合はまず対局の勝敗差",
+    "pointsWin": "勝ちの得点",
+    "pointsDraw": "引き分けの得点",
+    "pointsLoss": "負けの得点",
+    "pointsHelp": "バイは{bye}点です。通常の得点方式とバイの得点はここでは適用されません。",
+    "lockedHint": "すでにラウンドがあるため、1ラウンド複数局の設定は固定されています。",
+    "issue_oddGames": "引き分けなしの場合、対局数は奇数でなければなりません。",
+    "issue_pointsOrder": "勝ちは負けより高い得点とし、引き分けはその範囲内にしてください。",
+    "issue_fideMode": "FIDEモードでは1ラウンド複数局は使えません。",
+    "issue_acceleration": "1ラウンド複数局は加速ペアリングと併用できません。",
+    "issue_onlinePlay": "1ラウンド複数局はオンライン対局と併用できません。",
+    "entryHint": "結果はすべて左側のプレーヤーから見たものです。色は1局ごとに入れ替わります。",
+    "game": "第{game}局"
+  },
+  "hall": {
+    "printPairings": "組み合わせを印刷",
+    "printStandings": "順位表を印刷",
+    "projector": "プロジェクター表示",
+    "sorting": "並び順",
+    "portrait": "縦向き",
+    "landscape": "横向き",
+    "printedAt": "印刷日時: {date}",
+    "fullscreen": "全画面",
+    "light": "明るいデザイン",
+    "dark": "暗いデザイン",
+    "connectionLost": "接続できません。表示が古い可能性があります"
+  },
+  "clubRating": {
+    "title": "クラブレーティング",
+    "ranking": "ランキング",
+    "allModes": "すべての持ち時間",
+    "noMembers": "クラブにはまだ会員がいません。",
+    "winDrawLoss": "勝ち / 引き分け / 負け",
+    "enterGame": "対局を登録",
+    "openGames": "未確定の対局",
+    "memberGames": "大会外の対局",
+    "noGames": "まだ対局がありません。",
+    "settings": "レーティング設定",
+    "history": "レーティングの推移",
+    "startRating": "初期値",
+    "kFactor": "K係数",
+    "myColour": "あなたの色",
+    "myResult": "あなたの結果",
+    "outcome": {
+      "won": "勝ち",
+      "drawn": "引き分け",
+      "lost": "負け"
+    },
+    "mode": "持ち時間の種類",
+    "rule": {
+      "OPPONENT": "相手が確認すると対局が反映されます。相手にアカウントがない場合は管理者が確認します。",
+      "IMMEDIATE": "対局はすぐに反映されます。相手は異議を申し立てることができ、その場合は管理者が決定します。",
+      "ADMIN": "管理者が確認すると対局が反映されます。"
+    },
+    "status": {
+      "PENDING": "確認待ち",
+      "CONFIRMED": "反映済み",
+      "DISPUTED": "異議あり、反映されません",
+      "REJECTED": "却下"
+    },
+    "dispute": "異議を申し立てる",
+    "reason": "理由（任意）",
+    "deleteGame": "対局を削除しますか？",
+    "variant": "レーティングの種類",
+    "variantOption": {
+      "PER_MODE": "個別: 持ち時間の種類ごとに別のレーティング",
+      "COMBINED": "共通: すべてで一つのレーティング、種類ごとに重み付け（K係数×重み）"
+    },
+    "weight": "重み {mode}",
+    "confirmation": "大会外の対局はいつ反映されますか？",
+    "recalculated": "初期値、K係数、重みはさかのぼって適用され、すべての対局から再計算されます。確認のルールは新しく登録した対局にのみ適用されます。",
+    "addMember": "会員を追加",
+    "left": "退会",
+    "account": "アカウント連携済み",
+    "noAccount": "アカウントなし",
+    "invite": "招待リンク",
+    "inviteHelp": "このリンクを会員に渡してください。会員のアカウントをこの登録に連携します。有効期間は14日間、使用は1回限りです。",
+    "remove": "外す",
+    "removeHelp": "会員はランキングから消え、アクセスできなくなります。対局は相手のレーティングに引き続き反映されます。",
+    "takeBack": "復帰させる",
+    "tournaments": "クラブの大会",
+    "addTournament": "大会を追加",
+    "addTournamentHelp": "あなたが運営し、まだどのクラブにも属していない大会を選べます。",
+    "counts": "レーティングに反映",
+    "matched": "{total}人中{matched}人の選手が会員に対応しています",
+    "automatic": "自動: {name}",
+    "noMember": "会員ではない",
+    "join": "クラブに参加",
+    "joinAs": "あなたのアカウント {email} をクラブ {club} の会員 {member} に連携します。",
+    "errors": {
+      "inviteInvalid": "この招待リンクは無効、期限切れ、または使用済みです。",
+      "alreadyMember": "あなたのアカウントはこのクラブの別の会員に連携されています。",
+      "notAPlayer": "対局を登録できるのはアカウントを連携した会員だけです。",
+      "opponentInvalid": "相手はこのクラブの別の会員でなければなりません。",
+      "actionNotAllowed": "この対局ではもう実行できないか、許可されていません。",
+      "gameChanged": "対局はその間に変更されました。もう一度確認してください。",
+      "tournamentTaken": "この大会はすでにクラブに属しています。",
+      "tournamentIsTestCopy": "大会のテストコピーはレーティングに反映されません。",
+      "needsArbiter": "大会を作成できるのは「アービター」の役割を持つアカウントのみです。役割はサイトの管理者が付与できます。"
+    },
+    "manage": "メンバーと設定",
+    "myClubs": "所属クラブ",
+    "membersOnly": "クラブのメンバーにのみ表示",
+    "seedHelp": "シード順はクラブレーティングで決まります。"
+  },
+  "count": {
+    "players": "{count}人",
+    "teams": "{count}チーム",
+    "rounds": "{count}ラウンド",
+    "boards": "{count}ボード",
+    "matches": "{count, plural, other {# 試合}}"
+  },
+  "helpPage": {
+    "noResults": "見つかりませんでした。別の言葉か短い言葉でお試しください。"
+  },
+  "a11y": {
+    "language": "言語",
+    "mainNav": "メインナビゲーション",
+    "footerNav": "フッター",
+    "tournamentSections": "大会のセクション",
+    "progress": "進行状況"
+  },
+  "upsets": {
+    "title": "最大の番狂わせ",
+    "none": "レーティングの低い選手が勝った対局はありません。",
+    "showAll": "すべて表示（{count}）",
+    "showTop": "上位{count}件のみ",
+    "note": "盤上で指された対局だけを、大会開始時のレーティングで数えます。レーティングが揃わない対局は含みません。"
+  },
+  "playerCard": {
+    "title": "選手カード",
+    "noGames": "まだ対局はありません"
   }
 }

@@ -1,5 +1,6 @@
 // src/lib/reports/crosstable.ts
 import { formatResultCompact } from "./format";
+import { encounterScoreFor } from "@/lib/encounter/display";
 import { rowHasDeduction } from "@/lib/league/table-notes";
 
 export interface CrosstableCell {
@@ -29,6 +30,8 @@ interface RoundPairings {
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: string;
+    /** The single games of a Swiss encounter: the cell shows their score ("2:1"). */
+    encounterResults?: unknown;
   }[];
 }
 
@@ -61,7 +64,7 @@ export function buildCrosstableMatrix(
       const whiteCell = rows[whiteIdx].cells[blackIdx];
       if (whiteCell) {
         whiteCell.results.push({
-          score: formatResultCompact(pairing.result, "white"),
+          score: encounterScoreFor(pairing, true) ?? formatResultCompact(pairing.result, "white"),
           roundNumber: round.roundNumber,
         });
       }
@@ -69,7 +72,7 @@ export function buildCrosstableMatrix(
       const blackCell = rows[blackIdx].cells[whiteIdx];
       if (blackCell) {
         blackCell.results.push({
-          score: formatResultCompact(pairing.result, "black"),
+          score: encounterScoreFor(pairing, false) ?? formatResultCompact(pairing.result, "black"),
           roundNumber: round.roundNumber,
         });
       }

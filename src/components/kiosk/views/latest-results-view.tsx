@@ -16,7 +16,6 @@ const ITEM: React.CSSProperties = {
 };
 
 const META: React.CSSProperties = {
-  fontFamily: "var(--bg-mono)",
   fontSize: 13,
   letterSpacing: ".06em",
   color: "var(--bg-muted)",
@@ -75,7 +74,7 @@ export function KioskLatestResultsView({
               className="mono"
               style={{ fontFamily: "var(--bg-mono)", fontWeight: 700, whiteSpace: "nowrap" }}
             >
-              {formatKioskResult(entry.result)}
+              {entry.encounterScore ?? formatKioskResult(entry.result)}
             </span>
           </li>
         );

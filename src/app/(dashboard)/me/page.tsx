@@ -169,7 +169,6 @@ export default async function MePage() {
           >
             <div
               style={{
-                fontFamily: "var(--bg-mono)",
                 fontSize: 10,
                 color: "var(--bg-muted)",
                 letterSpacing: ".14em",
@@ -306,9 +305,9 @@ function PlayerCard({ group, claimedByKey, movedTo, tCommon, tApi, t }: GroupArg
 
       {active.length > 0 && (
         <div style={{ marginBottom: past.length > 0 ? 14 : 0 }}>
-          <h4 className="bg-h3" style={{ marginBottom: 10 }}>
+          <h2 className="bg-h3" style={{ marginBottom: 10 }}>
             {t("activeTournaments")}
-          </h4>
+          </h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {active.map((p) => (
               <li key={p.id} className="bg-stat-row">
@@ -349,7 +348,6 @@ function PlayerCard({ group, claimedByKey, movedTo, tCommon, tApi, t }: GroupArg
           <summary
             style={{
               cursor: "pointer",
-              fontFamily: "var(--bg-mono)",
               fontSize: 11,
               color: "var(--bg-muted)",
               letterSpacing: ".14em",

@@ -138,7 +138,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="bg-form-card" data-testid="api-token-form">
-        <h4>{t("createTitle")}</h4>
+        <h2>{t("createTitle")}</h2>
 
         <div className="bg-field" style={{ marginBottom: 14 }}>
           <label htmlFor="api-token-name" className="bg-label">
@@ -249,7 +249,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
       </form>
 
       <section className="bg-form-card" aria-labelledby="api-tokens-table-title">
-        <h4 id="api-tokens-table-title">{t("tableTitle")}</h4>
+        <h2 id="api-tokens-table-title">{t("tableTitle")}</h2>
         <ApiTokensTable
           tokens={tokens}
           emptyText={t("empty")}

@@ -7,17 +7,12 @@ import { HIGHLIGHT_META, formatHighlightDescription } from "@/lib/landing/highli
 
 export function HighlightsSection({ items }: { items: LandingHighlight[] }) {
   const t = useTranslations("landing");
+  if (items.length === 0) return null;
   return (
     <section>
-      <h3 className="bg-h3">{t("highlightsTitle")}</h3>
+      <h2 className="bg-h3">{t("highlightsTitle")}</h2>
       <div style={{ marginTop: 14 }}>
-        {items.length === 0 ? (
-          <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: 12 }}>
-            {t("highlightsEmpty")}
-          </p>
-        ) : (
-          items.map((it) => <HighlightRow key={it.id} item={it} />)
-        )}
+        {items.map((it) => <HighlightRow key={it.id} item={it} />)}
       </div>
     </section>
   );
@@ -33,7 +28,7 @@ function HighlightRow({ item }: { item: LandingHighlight }) {
   const description = formatHighlightDescription(item.type, item.payload, translate);
   return (
     <Link
-      href={item.publicSlug ? `/public/tournaments/${item.publicSlug}` : "#"}
+      href={`/public/tournaments/${item.publicSlug ?? item.tournamentId}`}
       className="bg-stat-row"
       style={{ textDecoration: "none", color: "inherit" }}
     >
@@ -45,7 +40,6 @@ function HighlightRow({ item }: { item: LandingHighlight }) {
           <div style={{ fontSize: 12, fontWeight: 500 }}>{description}</div>
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
               fontSize: 10,
               color: "var(--bg-muted)",
               overflow: "hidden",

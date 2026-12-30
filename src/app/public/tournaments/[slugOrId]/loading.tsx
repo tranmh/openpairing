@@ -24,14 +24,14 @@ export default function PublicTournamentLoading() {
           ))}
         </div>
       </div>
-      <main
+      <div
         className="mx-auto max-w-6xl"
         style={{ padding: "24px 32px", display: "flex", flexDirection: "column", gap: 12 }}
       >
         {[0, 1, 2, 3, 4, 5, 6, 7].map((row) => (
           <Skeleton key={row} className="h-8 w-full" />
         ))}
-      </main>
+      </div>
     </div>
   );
 }

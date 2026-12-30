@@ -177,7 +177,7 @@ export type ConversionRefusal =
 export type ConversionMode = "in-place" | "append-stage" | "adopt-stage";
 
 /** Columns a conversion may write (all scalar `Tournament` fields). */
-export type ConversionData = Partial<Omit<Tournament, "id" | "createdAt" | "updatedAt">> & {
+export type ConversionData = Partial<Omit<Tournament, "id" | "createdAt" | "updatedAt" | "koRoundGames">> & {
   type: TournamentType;
 };
 
@@ -257,6 +257,10 @@ const KNOCKOUT_CREATION_DEFAULTS = {
   koTiebreakBlitzTime: tournamentDefaults.koTiebreakBlitzTime!,
   koTiebreakArmageddonWhiteTime: tournamentDefaults.koTiebreakArmageddonWhiteTime!,
   koTiebreakArmageddonBlackTime: tournamentDefaults.koTiebreakArmageddonBlackTime!,
+  koPlayAllGames: tournamentDefaults.koPlayAllGames!,
+  koAllStartUpper: tournamentDefaults.koAllStartUpper!,
+  koArmageddonBidding: tournamentDefaults.koArmageddonBidding!,
+  koArmageddonMaxSeconds: tournamentDefaults.koArmageddonMaxSeconds!,
   koTotalRounds: null,
 } satisfies Partial<Tournament>;
 

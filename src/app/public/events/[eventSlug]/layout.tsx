@@ -60,7 +60,6 @@ export default async function PublicEventLayout({
           textAlign: "center",
           fontSize: 12,
           color: "var(--bg-muted)",
-          fontFamily: "var(--bg-mono)",
           letterSpacing: ".04em",
         }}
       >

@@ -14,7 +14,6 @@ export const contentFi: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Julkinen turnausnäkymä",
-      "icon": "🌐",
       "items": [
         {
           "title": "Reaaliaikaiset sijoitukset",
@@ -62,7 +61,6 @@ export const contentFi: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kioskinäyttö pelisalissa",
-      "icon": "📺",
       "items": [
         {
           "title": "Mikä kioski on?",
@@ -89,7 +87,6 @@ export const contentFi: HelpContent = {
     {
       "id": "online-registration",
       "title": "Verkkoilmoittautuminen",
-      "icon": "📝",
       "items": [
         {
           "title": "Itse ilmoittautuminen",
@@ -111,7 +108,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-portal",
       "title": "Pelaajaportaali ja tili",
-      "icon": "🔑",
       "items": [
         {
           "title": "Kirjautuminen taikalinkillä",
@@ -156,7 +152,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-profile",
       "title": "Julkinen pelaajaprofiili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profiilisivu /public/players/…",
@@ -183,7 +178,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Kohokohdat, muistutukset ja raportit",
-      "icon": "✨",
       "items": [
         {
           "title": "Kohokohdat ja jakokortit",
@@ -230,7 +224,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Tietosi ja oikeutesi (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Tietojen vienti",
@@ -251,7 +244,6 @@ export const contentFi: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Paikalle ilmoittautuminen",
-      "icon": "✅",
       "items": [
         {
           "title": "Paikalle ilmoittautuminen QR-koodilla",
@@ -262,7 +254,6 @@ export const contentFi: HelpContent = {
     {
       "id": "result-submission",
       "title": "Tulosten ilmoittaminen",
-      "icon": "📊",
       "items": [
         {
           "title": "Tulosten ilmoittaminen",
@@ -294,7 +285,6 @@ export const contentFi: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Sijoitukset ja tasapisteratkaisut",
-      "icon": "🏆",
       "items": [
         {
           "title": "Miten sijoitukset määräytyvät?",
@@ -339,7 +329,6 @@ export const contentFi: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Ristitaulukon lukeminen",
-      "icon": "📋",
       "items": [
         {
           "title": "Mitä ristitaulukko näyttää?",
@@ -350,7 +339,6 @@ export const contentFi: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Monivaiheiset turnaukset",
-      "icon": "🔗",
       "items": [
         {
           "title": "Karsinta ja finaali yhdessä turnauksessa",
@@ -384,7 +372,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Rankinglistat ja pelaajatilastot",
-      "icon": "🧮",
       "items": [
         {
           "title": "Rankinglistat DWZ:n ja Elon perusteella",
@@ -434,7 +421,6 @@ export const contentFi: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Seurat ja kokonaistilastot",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Seurahakemisto",
@@ -465,7 +451,6 @@ export const contentFi: HelpContent = {
     {
       "id": "more-features",
       "title": "Lisää ominaisuuksia pelaajille",
-      "icon": "✨",
       "items": [
         {
           "title": "Pudotusturnaukset",
@@ -546,7 +531,6 @@ export const contentFi: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Turnauksen luominen",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turnausmuodot",
@@ -583,7 +567,6 @@ export const contentFi: HelpContent = {
     {
       "id": "events",
       "title": "Tapahtumat",
-      "icon": "📅",
       "items": [
         {
           "title": "Mikä on tapahtuma?",
@@ -617,7 +600,6 @@ export const contentFi: HelpContent = {
     {
       "id": "player-management",
       "title": "Pelaajien hallinta",
-      "icon": "👥",
       "items": [
         {
           "title": "Pelaajien lisääminen",
@@ -651,7 +633,6 @@ export const contentFi: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Vahvuuslukulistat",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE-listat",
@@ -674,7 +655,6 @@ export const contentFi: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Vahvuuslukujen ylläpito turnauksen aikana",
-      "icon": "🪜",
       "items": [
         {
           "title": "Lukittu lähtövahvuusluku (turnaus-DWZ)",
@@ -721,7 +701,6 @@ export const contentFi: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Pariutusohjelmat",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentFi: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Tasapisteratkaisut",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Asetukset",
@@ -765,7 +743,6 @@ export const contentFi: HelpContent = {
     {
       "id": "round-management",
       "title": "Kierrosten hallinta",
-      "icon": "🔄",
       "items": [
         {
           "title": "Kierrosten luonti ja parien muodostus",
@@ -806,7 +783,6 @@ export const contentFi: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Tulossyöttötilat",
-      "icon": "📝",
       "items": [
         {
           "title": "Tuomari hyväksyy",
@@ -832,7 +808,6 @@ export const contentFi: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Joukkueturnaukset",
-      "icon": "🏅",
       "items": [
         {
           "title": "Joukkueiden hallinta",
@@ -855,7 +830,6 @@ export const contentFi: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Luokat ja palkinnot",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Ikäluokat (Nuoret)",
@@ -894,7 +868,6 @@ export const contentFi: HelpContent = {
     {
       "id": "registration-management",
       "title": "Ilmoittautumisten hallinta",
-      "icon": "📋",
       "items": [
         {
           "title": "Verkkoilmoittautumisten hallinta",
@@ -914,7 +887,6 @@ export const contentFi: HelpContent = {
     {
       "id": "publishing",
       "title": "Julkaisu",
-      "icon": "🌐",
       "items": [
         {
           "title": "Turnauksen julkaiseminen",
@@ -937,7 +909,6 @@ export const contentFi: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Raportit ja viennit",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Ristitaulukko",
@@ -963,7 +934,6 @@ export const contentFi: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kioskin asetukset (hallin näyttö)",
-      "icon": "📺",
       "items": [
         {
           "title": "Asetussivu",
@@ -1001,7 +971,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ-, TRF- ja SWT-vienti",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ-vienti (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentFi: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Varmuuskopiot ja työkalut",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Turnauksen varmuuskopio",
@@ -1058,7 +1026,6 @@ export const contentFi: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM-turnaukset",
-      "icon": "🎯",
       "items": [
         {
           "title": "Ryhmiin jako",
@@ -1086,7 +1053,6 @@ export const contentFi: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Pudotusturnaukset",
-      "icon": "🥇",
       "items": [
         {
           "title": "Sijoitus ja kaavion muodostus",
@@ -1112,7 +1078,6 @@ export const contentFi: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Yhteistyökumppanit ja käyttöoikeudet",
-      "icon": "🤝",
       "items": [
         {
           "title": "Yhteistyökumppaneiden kutsuminen",
@@ -1140,7 +1105,6 @@ export const contentFi: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Tuo ja päivitä SwissChess-tiedostosta",
-      "icon": "🔄",
       "items": [
         {
           "title": "Mikä tiedosto?",
@@ -1170,7 +1134,6 @@ export const contentFi: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Luo turnaus TRF:stä",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF -tuonti",
@@ -1200,7 +1163,6 @@ export const contentFi: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Julkinen tuomariprofiili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profiilisivu /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentFi: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Vaaravyöhyke (nollaus ja poisto)",
-      "icon": "💣",
       "items": [
         {
           "title": "Kuka voi tehdä mitä",
@@ -1271,7 +1232,6 @@ export const contentFi: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Monivaiheiset turnaukset: vaiheketjun rakentaminen",
-      "icon": "🔗",
       "items": [
         {
           "title": "Mikä on vaihe?",
@@ -1328,7 +1288,6 @@ export const contentFi: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Monivaiheiset turnaukset: siirtymät ja lopullinen sijoitus",
-      "icon": "🏁",
       "items": [
         {
           "title": "Vaiheiden etenemispalkki",
@@ -1385,7 +1344,6 @@ export const contentFi: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Pudotusturnauksen muunnelmat: kaksoispudotus ja ratkaisupelit",
-      "icon": "🌳",
       "items": [
         {
           "title": "Yksinkertainen pudotus ja kaksoispudotus",
@@ -1416,7 +1374,7 @@ export const contentFi: HelpContent = {
         },
         {
           "title": "Miten ratkaisukierros etenee",
-          "content": "Kun luot seuraavan kierroksen, järjestelmä luo erillisen ratkaisukierroksen vain vedetyille otteluille – joka sisältää vain vaikuttaneet parit ja merkitty vaiheeseen (pikashakin ratkaisupelit, blitz-pudotuspeli, armageddon). Pelaa tuo kierros ja luo sitten seuraava kierros uudelleen. Joukkueet pelaavat pikashakkia ja blitziä kaikki pöydät, kun taas armageddon on vain pöytä 1, ja tasapeli menee vierasjoukkueelle."
+          "content": "Kun luot seuraavan kierroksen, järjestelmä luo erillisen ratkaisukierroksen vain vedetyille otteluille – joka sisältää vain vaikuttaneet parit ja merkitty vaiheeseen (pikashakin ratkaisupelit, blitz-pudotuspeli, armageddon). Pelaa tuo kierros ja luo sitten seuraava kierros uudelleen. Joukkueet pelaavat pikashakkia ja blitziä kaikki pöydät, kun taas armageddon on vain pöytä 1, ja tasapeli menee vierasjoukkueelle. Yksilöturnauksissa tämä kierros syntyy itsestään heti, kun ottelu on tasan."
         },
         {
           "title": "Tasan päättyneiden otteluiden ratkaiseminen käsin",
@@ -1439,7 +1397,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: lista, esikatselu ja raporttitiedosto",
-      "icon": "🧾",
       "items": [
         {
           "title": "Mistä DWZ-lista tulee",
@@ -1493,7 +1450,6 @@ export const contentFi: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Ohjattu toiminto ja asiantuntijatila",
-      "icon": "🧭",
       "items": [
         {
           "title": "Ohjattu toiminto",
@@ -1518,7 +1474,6 @@ export const contentFi: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Live-pelilähetys",
-      "icon": "🎥",
       "items": [
         {
           "title": "Kolme lähdetyyppiä",
@@ -1564,7 +1519,6 @@ export const contentFi: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Kuvat, valokuvat ja turnausteksti",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banneri ja kuvagalleria",
@@ -1600,7 +1554,6 @@ export const contentFi: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Toimintaloki ja tuloskiistat",
-      "icon": "📜",
       "items": [
         {
           "title": "Turnauksen historia",
@@ -1632,7 +1585,6 @@ export const contentFi: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Varmuuskopiot, palautus ja tuonti",
-      "icon": "💾",
       "items": [
         {
           "title": "Automaattiset palautuspisteet",
@@ -1666,7 +1618,6 @@ export const contentFi: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Ota se käyttöön ja valitse tila",
@@ -1694,7 +1645,6 @@ export const contentFi: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Lisää työkaluja turnauspäivään",
-      "icon": "🧰",
       "items": [
         {
           "title": "Muiden tuomareiden turnausten tarkastelu",
@@ -1736,7 +1686,6 @@ export const contentFi: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Tarkistukset ennen 1. kierrosta ja UX-apuvälineet",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Lajitteluvaroitus ennen 1. kierrosta",
@@ -1771,7 +1720,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Hallintopaneelin yleiskatsaus",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Pääsy osoitteessa /admin",
@@ -1797,7 +1745,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Toisena käyttäjänä toimiminen",
-      "icon": "🎭",
       "items": [
         {
           "title": "Kirjaudu sisään toisena käyttäjänä",
@@ -1822,7 +1769,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-users",
       "title": "Käyttäjänhallinta",
-      "icon": "👤",
       "items": [
         {
           "title": "Käyttäjien listaus ja luonti",
@@ -1848,7 +1794,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Taustatyöt ja manuaaliset käynnistykset",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Suorita työt",
@@ -1879,7 +1824,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-system",
       "title": "Järjestelmän tila",
-      "icon": "📈",
       "items": [
         {
           "title": "Tietokanta ja migraatiot",
@@ -1905,7 +1849,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Virheilmoitukset",
-      "icon": "📧",
       "items": [
         {
           "title": "Vastaanottaja",
@@ -1945,7 +1888,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Hakemistot, rankinglistat ja tarkastusloki",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Muut järjestelmänvalvojan välilehdet",
@@ -1975,7 +1917,6 @@ export const contentFi: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Vahvuuslukulistan tuonti (idempotentti)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Jatkaminen osittaisen epäonnistumisen jälkeen",
@@ -1999,7 +1940,6 @@ export const contentFi: HelpContent = {
     {
       "id": "mcp",
       "title": "Tekoälyavustajat (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Mitä MCP-palvelin tarjoaa",
@@ -2043,7 +1983,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Projektin rakenne ja käytännöt",
-      "icon": "📁",
       "items": [
         {
           "title": "Kansiot",
@@ -2062,7 +2001,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM-komentosarjat",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Tietokanta ja Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Migraation luominen",
@@ -2108,7 +2045,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testit",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest-asetukset",
@@ -2135,7 +2071,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Laajennuspisteet",
-      "icon": "🧩",
       "items": [
         {
           "title": "Pariutusohjelman lisääminen",
@@ -2154,7 +2089,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Kansainvälistyminen",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl-asetukset",
@@ -2169,7 +2103,6 @@ export const contentFi: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentointi ja autentikointi",
-      "icon": "🔬",
       "items": [
         {
           "title": "Palvelimen käynnistyskoukut",

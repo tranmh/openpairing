@@ -3,6 +3,7 @@ import type { Prisma, Round, SortingDisplay, Tournament } from "@/generated/pris
 import { db } from "@/lib/db";
 import { stampChess960Positions } from "@/lib/chess960";
 import { getPairingEngine } from "@/lib/pairing/engine";
+import { encounterEngineInput } from "@/lib/encounter/pairing-input";
 import {
   buildExcludedRoundPairings,
   getByeResult,
@@ -99,13 +100,16 @@ export async function planFullRegenerate(args: {
 
   // Pre-compute cumulative scores so club-protection thresholds can
   // release high scorers for this round.
-  const playerScoresForControls = playerScoresFromRounds(historyRounds);
+  // With encounters: the table points, as in swiss-engine-run.ts.
+  const encounter = args.swiss ? encounterEngineInput(tournament, historyRounds) : null;
+  const playerScoresForControls = encounter?.scores ?? playerScoresFromRounds(historyRounds);
 
   // Build pairing controls
   const controls = buildPairingControls(
     {
-      accelerationType:
-        stageSwissOverrides.accelerationType ?? tournament.accelerationType,
+      accelerationType: encounter
+        ? "NONE"
+        : (stageSwissOverrides.accelerationType ?? tournament.accelerationType),
       initialColor:
         stageSwissOverrides.initialColor ?? tournament.initialColor,
       clubProtection: tournament.clubProtection,
@@ -116,7 +120,7 @@ export async function planFullRegenerate(args: {
         stageSwissOverrides.pairingAlgorithm ?? tournament.pairingAlgorithm,
     },
     players,
-    forbiddenPairs,
+    encounter ? [...forbiddenPairs, ...encounter.metPairs] : forbiddenPairs,
     roundNumber,
     playerScoresForControls
   );
@@ -147,6 +151,7 @@ export async function planFullRegenerate(args: {
     ),
     gameHistory: roundsToPastGames(historyRounds),
     controls,
+    ...(encounter ? { scoreHistory: encounter.scoreHistory } : {}),
   };
 
   // The round-1 rating preflight of generation (swiss-engine-run.ts), with
@@ -183,7 +188,7 @@ export async function planFullRegenerate(args: {
     return refused(NextResponse.json({ error: message }, { status: 400 }));
   }
 
-  const byeResult = getByeResult(tournament.pointsForBye);
+  const byeResult = encounter ? "BYE" : getByeResult(tournament.pointsForBye);
   const requestedByeResult = getByeResult(tournament.pointsForRequestedBye);
 
   // The new rows: the engine's games, its byes, then the requested byes.

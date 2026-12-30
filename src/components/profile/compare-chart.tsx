@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Legend, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { MeasuredChart } from "@/components/charts/measured-chart";
 
@@ -35,13 +36,13 @@ interface Props {
 /** Overlaid rating-history lines for the head-to-head compare page. */
 export function CompareChart({ nameA, nameB, typeLabel, points }: Props) {
   const t = useTranslations("playerCompare.chart");
-  const locale = useLocale();
+  const format = useFormat();
 
   // A single union point is not a development — nothing to plot.
   if (points.length < 2) return null;
 
   const label = (ms: number) =>
-    new Date(ms).toLocaleDateString(locale, { year: "numeric", month: "short" });
+    format.month(ms);
   const data = points.map((p) => ({ ...p, label: label(p.t) }));
 
   return (
@@ -89,7 +90,6 @@ export function CompareChart({ nameA, nameB, typeLabel, points }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontFamily: "var(--bg-mono)",
                 fontSize: 11,
               }}
             />

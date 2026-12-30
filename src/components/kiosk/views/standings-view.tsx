@@ -1,21 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
+import type { LocaleFormat } from "@/lib/locale-format";
 import type {
   KioskStandingsRowIndividual,
   KioskStandingsRowTeam,
   KioskStandingsSnapshot,
 } from "@/lib/kiosk/snapshots";
 import { fideFlavor } from "@/lib/public/fide-flavor";
-import { formatScore } from "@/lib/reports/format";
 import { withdrawnRowClass } from "@/lib/withdrawn-row";
 import { ZoneLegend, ZoneMarker, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import { DeductionMark, LeagueTableNotes } from "@/components/league/table-notes";
-import { tiebreakName } from "@/lib/tiebreak/label-key";
+import { tiebreakAbbreviation, tiebreakName } from "@/lib/tiebreak/label-key";
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 
-function formatTiebreak(value: number): string {
+function formatTiebreak(format: LocaleFormat, value: number): string {
   if (Number.isInteger(value)) return value.toString();
-  return value.toFixed(2);
+  return format.tiebreak(value);
 }
 
 const HEAD_FS: React.CSSProperties = { fontSize: 12 };
@@ -61,6 +63,7 @@ type TiebreakColumns = { type: string; abbreviation: string }[];
  * (a grouped stage); an ungrouped table renders exactly as before without it.
  */
 function individualTable(
+  format: LocaleFormat,
   rows: KioskStandingsRowIndividual[],
   tiebreakColumns: TiebreakColumns,
   headers: { name: string; rating: string; score: string },
@@ -82,7 +85,7 @@ function individualTable(
           <th style={{ ...HEAD_FS, width: 160, textAlign: "right" }}>{headers.score}</th>
           {tiebreakColumns.map((c) => (
             <th key={c.type} style={{ ...HEAD_FS, textAlign: "right" }}>
-              {c.abbreviation}
+              <TiebreakLabel column={c} />
             </th>
           ))}
         </tr>
@@ -103,11 +106,11 @@ function individualTable(
               {row.rating}
             </td>
             <td className="num right" style={{ ...CELL_RIGHT, fontWeight: 700 }}>
-              {formatScore(row.score)}
+              {format.score(row.score)}
             </td>
             {row.tiebreaks.map((tb, idx) => (
               <td key={idx} className="num right" style={CELL_RIGHT}>
-                {formatTiebreak(tb.value)}
+                {formatTiebreak(format, tb.value)}
               </td>
             ))}
           </tr>
@@ -136,6 +139,7 @@ function kioskZoneMarks(rows: KioskStandingsRowTeam[]) {
 
 /** A team score table (see `individualTable` for `labelledBy`). */
 function teamTable(
+  format: LocaleFormat,
   rows: KioskStandingsRowTeam[],
   tiebreakColumns: TiebreakColumns,
   headers: { team: string; avgRating: string; mp: string; gp: string },
@@ -160,7 +164,7 @@ function teamTable(
           <th style={{ ...HEAD_FS, textAlign: "right" }}>{headers.gp}</th>
           {tiebreakColumns.map((c) => (
             <th key={c.type} style={{ ...HEAD_FS, textAlign: "right" }}>
-              {c.abbreviation}
+              <TiebreakLabel column={c} />
             </th>
           ))}
         </tr>
@@ -179,13 +183,13 @@ function teamTable(
               {row.averageRating}
             </td>
             <td className="num right" style={{ ...CELL_RIGHT, fontWeight: 700 }}>
-              {formatScore(row.matchPoints)}
+              {format.score(row.matchPoints)}
               {deductionLabel && <DeductionMark show={row.deducted === true} label={deductionLabel} />}
             </td>
-            <td className="num right" style={CELL_RIGHT}>{formatScore(row.gamePoints)}</td>
+            <td className="num right" style={CELL_RIGHT}>{format.score(row.gamePoints)}</td>
             {row.tiebreaks.map((tb, idx) => (
               <td key={idx} className="num right" style={CELL_RIGHT}>
-                {formatTiebreak(tb.value)}
+                {formatTiebreak(format, tb.value)}
               </td>
             ))}
           </tr>
@@ -203,11 +207,12 @@ function teamTable(
 function TiebreakLegend({ columns }: { columns: TiebreakColumns }) {
   const t = useTranslations("kiosk");
   const tLabels = useTranslations("tiebreak.labels");
+  const tAbbreviations = useTranslations("tiebreak.abbreviations");
   if (columns.length === 0) return null;
   return (
     <p data-testid="kiosk-tiebreak-legend" style={{ fontSize: 15, color: "var(--bg-muted)", margin: "12px 0 0" }}>
       <span style={{ fontWeight: 600 }}>{t("tiebreakLegend")}:</span>{" "}
-      {columns.map((c) => `${c.abbreviation} = ${tiebreakName(c, tLabels)}`).join(" · ")}
+      {columns.map((c) => `${tiebreakAbbreviation(c, tAbbreviations)} = ${tiebreakName(c, tLabels)}`).join(" · ")}
     </p>
   );
 }
@@ -265,6 +270,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
   const tStandings = useTranslations("standings");
   const tT = useTranslations("tournament");
   const tLeague = useTranslations("league");
+  const format = useFormat();
   const zoneLabels: ZoneLabels = {
     promotion: tLeague("zones.promotion"),
     relegation: tLeague("zones.relegation"),
@@ -281,7 +287,6 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
   // Multi-stage pipeline only; a classic tournament's snapshot carries neither field.
   const stageHeading = snapshot.stageName ? (
     <p
-      className="mono"
       data-testid="kiosk-stage-name"
       style={{ fontSize: 14, color: "var(--bg-muted)", margin: "0 0 10px", letterSpacing: ".08em" }}
     >
@@ -334,7 +339,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
                         {row.rating}
                       </td>
                       <td className="num right" style={{ ...CELL_RIGHT, fontWeight: 700 }}>
-                        {formatScore(row.score)}
+                        {format.score(row.score)}
                       </td>
                     </tr>
                   ))}
@@ -363,6 +368,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
                   <h3 id={`kiosk-group-${g.groupId}`} style={GROUP_HEADING}>{g.label}</h3>
                   {g.tiebreaksDroppedUnrated && dropBanner(dropMsg)}
                   {teamTable(
+                    format,
                     g.rows,
                     g.tiebreakColumns,
                     { team: t("team"), avgRating: avgRatingHeader, mp: t("mp"), gp: t("gp") },
@@ -376,6 +382,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
                   <h3 id={`kiosk-group-${g.groupId}`} style={GROUP_HEADING}>{g.label}</h3>
                   {g.tiebreaksDroppedUnrated && dropBanner(dropMsg)}
                   {individualTable(
+                    format,
                     g.rows,
                     g.tiebreakColumns,
                     { name: t("name"), rating: ratingHeader, score: t("score") },
@@ -396,7 +403,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
         {finalRanking}
         {stageHeading}
         {snapshot.tiebreaksDroppedUnrated && dropBanner(dropMsg)}
-        {teamTable(snapshot.rows, snapshot.tiebreakColumns, {
+        {teamTable(format, snapshot.rows, snapshot.tiebreakColumns, {
           team: t("team"),
           avgRating: avgRatingHeader,
           mp: t("mp"),
@@ -424,7 +431,7 @@ export function KioskStandingsView({ snapshot }: { snapshot: KioskStandingsSnaps
       {finalRanking}
       {stageHeading}
       {snapshot.tiebreaksDroppedUnrated && dropBanner(dropMsg)}
-      {individualTable(snapshot.rows, snapshot.tiebreakColumns, {
+      {individualTable(format, snapshot.rows, snapshot.tiebreakColumns, {
         name: t("name"),
         rating: ratingHeader,
         score: t("score"),

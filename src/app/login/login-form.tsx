@@ -17,6 +17,7 @@ type Tab = "magic" | "password";
 export function LoginForm({ next }: { next?: string | null } = {}) {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
+  const tEmail = useTranslations("magicLink");
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("magic");
   const [error, setError] = useState("");
@@ -96,9 +97,9 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
 
   return (
     <div className="bg-form-card" style={{ width: "100%", maxWidth: 420 }}>
-      <h2 className="bg-h2" style={{ marginBottom: 6 }}>
+      <h1 className="bg-h2" style={{ marginBottom: 6 }}>
         {t("signIn")}
-      </h2>
+      </h1>
       <div
         style={{
           color: "var(--bg-muted)",
@@ -152,7 +153,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             type="email"
             required
             autoComplete="email"
-            placeholder="your@email.com"
+            placeholder={tEmail("emailPlaceholder")}
             className="bg-input"
           />
           <small

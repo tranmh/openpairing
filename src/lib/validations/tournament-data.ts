@@ -1,3 +1,4 @@
+import { Prisma } from "@/generated/prisma/client";
 import type { TournamentFormValues } from "./tournament";
 import { generateSlug } from "@/lib/slug";
 import { sanitize } from "@/lib/description/sanitize";
@@ -30,6 +31,9 @@ export function toTournamentDbData(
     // Team leagues: "" (the form's "none") is no division above.
     parentDivisionId: validated.parentDivisionId || null,
     playoffDivisionId: validated.playoffDivisionId || null,
+    // A JSON column is emptied with Prisma's own null; no round named = empty.
+    koRoundGames:
+      validated.koRoundGames === undefined ? undefined : validated.koRoundGames && Object.keys(validated.koRoundGames).length > 0 ? validated.koRoundGames : Prisma.DbNull,
     descriptionDe: validated.descriptionDe ? sanitize(validated.descriptionDe) : null,
     descriptionEn: validated.descriptionEn ? sanitize(validated.descriptionEn) : null,
   };

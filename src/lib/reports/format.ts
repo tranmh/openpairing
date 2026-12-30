@@ -1,5 +1,6 @@
 // src/lib/reports/format.ts
 import type { GameResult } from "@/generated/prisma/client";
+import { encounterScoreLabel } from "@/lib/encounter/display";
 
 /**
  * Result labels for the print reports, the public pairings page and the Excel
@@ -25,6 +26,11 @@ const REPORT_RESULT_DISPLAY: Record<string, string> = {
 /** Full result display (e.g., "1 - 0", "½ - ½") */
 export function formatResult(result: GameResult | string): string {
   return lookup(REPORT_RESULT_DISPLAY, result);
+}
+
+/** A pairing's result: an encounter's score ("2 : 1"), else the result. */
+export function formatPairingResult(row: { result: GameResult | string; encounterResults?: unknown }): string {
+  return encounterScoreLabel(row) ?? formatResult(row.result);
 }
 
 /** Own keys only: an unknown code ("toString", "__proto__") is an empty cell, not a prototype member. */
@@ -105,6 +111,7 @@ export type ReportType =
   | "match-protocols"
   | "prize-list"
   | "rating-report"
+  | "upsets"
   | "official-dwz"
   | "league-top-scorers"
   | "league-team-season";
@@ -135,6 +142,7 @@ export const REPORT_TYPES: {
   { key: "rating-report", label: "FIDE Rating Report (RTG)", roundSpecific: false },
   // Admins only (availability.ts): computed with an approximated probability
   // table (src/lib/dwz/official/lookup-table.ts).
+  { key: "upsets", label: "Biggest Upsets", roundSpecific: false },
   { key: "official-dwz", label: "DWZ Engine Test (experimental)", roundSpecific: false },
   // Team leagues (docs/plans/team-leagues.md, Phase 6): the divisions of a
   // league season only (availability.ts).

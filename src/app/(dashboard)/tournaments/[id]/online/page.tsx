@@ -10,7 +10,9 @@ import type { StatusKind } from "@/components/board-grid";
 import { OnlineTab } from "@/components/online/arbiter/online-tab";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { getTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -41,6 +43,7 @@ export default async function OnlinePage({
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },

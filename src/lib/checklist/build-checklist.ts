@@ -21,6 +21,7 @@ export interface ChecklistRound {
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: GameResult;
+    encounterResults?: unknown;
     whitePlayer: { id: string; name: string };
     blackPlayer: { id: string; name: string } | null;
   }[];
@@ -33,9 +34,21 @@ export interface ChecklistPlayer {
   startingRank: number;
 }
 
+/** The points of one row for one player. */
+export type ChecklistPoints = (
+  round: ChecklistRound,
+  pairing: ChecklistRound["pairings"][number],
+  isWhite: boolean,
+) => number;
+
+const ordinaryPoints: ChecklistPoints = (_round, pairing, isWhite) =>
+  isWhite ? gameResultToScore(pairing.result) : scoreForBlack(pairing.result);
+
 export function buildChecklist(
   players: ChecklistPlayer[],
   rounds: ChecklistRound[],
+  /** Encounters score by their own rules (`encounterPoints`); default 1 / ½ / 0. */
+  points: ChecklistPoints = ordinaryPoints,
 ): ChecklistEntry[] {
   const entries: ChecklistEntry[] = [];
 
@@ -60,12 +73,12 @@ export function buildChecklist(
 
       if (isBye) {
         colorHistory.push("bye");
-        const byeScore = gameResultToScore(pairing.result);
+        const byeScore = points(round, pairing, true);
         opponents.push({ name: "bye", result: String(byeScore) });
         score += byeScore;
       } else if (isWhite) {
         colorHistory.push("W");
-        const pointsForWhite = gameResultToScore(pairing.result);
+        const pointsForWhite = points(round, pairing, true);
         opponents.push({
           name: pairing.blackPlayer?.name ?? "?",
           result: String(pointsForWhite),
@@ -73,7 +86,7 @@ export function buildChecklist(
         score += pointsForWhite;
       } else {
         colorHistory.push("B");
-        const pointsForBlack = scoreForBlack(pairing.result);
+        const pointsForBlack = points(round, pairing, false);
         opponents.push({
           name: pairing.whitePlayer.name,
           result: String(pointsForBlack),
@@ -100,10 +113,12 @@ export function buildChecklist(
         const playerScoreBefore = computeScoreBeforeRound(
           player.id,
           rounds.slice(0, -1),
+          points,
         );
         const opponentScoreBefore = computeScoreBeforeRound(
           opponentId,
           rounds.slice(0, -1),
+          points,
         );
 
         if (playerScoreBefore > opponentScoreBefore) {
@@ -141,6 +156,7 @@ function scoreForBlack(result: GameResult): number {
 function computeScoreBeforeRound(
   playerId: string,
   rounds: ChecklistRound[],
+  points: ChecklistPoints,
 ): number {
   let score = 0;
   for (const round of rounds) {
@@ -149,16 +165,7 @@ function computeScoreBeforeRound(
     );
     if (!pairing) continue;
 
-    const isWhite = pairing.whitePlayerId === playerId;
-    const isBye = pairing.blackPlayerId === null;
-
-    if (isBye) {
-      score += gameResultToScore(pairing.result);
-    } else if (isWhite) {
-      score += gameResultToScore(pairing.result);
-    } else {
-      score += scoreForBlack(pairing.result);
-    }
+    score += points(round, pairing, pairing.whitePlayerId === playerId);
   }
   return score;
 }

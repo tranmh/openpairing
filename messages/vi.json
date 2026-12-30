@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Quá nhiều lần thử từ thiết bị này. Hãy đợi vài phút rồi thử lại, hoặc hỏi trọng tài.",
     "slipTournamentFinished": "Giải đấu đã kết thúc: không phát phiếu truy cập mới.",
     "seasonKindLocked": "Mùa giải này được liên kết với mùa trước hoặc sau: vẫn là mùa giải của giải đấu liên đoàn.",
-    "seasonKindHasLeagueData": "Mùa giải này có dữ liệu giải đấu ({squads} mục danh sách đội hình, {officials} người phụ trách đội, {reports} biên bản trận): vẫn là mùa giải đấu."
+    "seasonKindHasLeagueData": "Mùa giải này có dữ liệu giải đấu ({squads} mục danh sách đội hình, {officials} người phụ trách đội, {reports} biên bản trận): vẫn là mùa giải đấu.",
+    "encounterPlayerResults": "Khi có nhiều ván mỗi vòng, trọng tài nhập kết quả.",
+    "encounterExportUnsupported": "Định dạng tệp này không chứa được nhiều ván mỗi vòng. Hãy dùng xuất Excel hoặc DWZ."
   },
   "errorPage": {
     "title": "Đã xảy ra lỗi",
@@ -560,23 +562,23 @@
     "printExport": "In và xuất",
     "reviewSignups": "Xem lại đăng ký",
     "attendanceTracking": "Theo dõi sự tham dự",
-    "organizer": "Ban tổ chức:",
-    "chiefArbiterLabel": "Trọng tài chính:",
-    "directorLabel": "Giám đốc giải:",
-    "federationLabel": "Liên đoàn:",
-    "dateLabel": "Ngày:",
-    "ratedFideLabel": "Tính hệ số FIDE:",
-    "ratedNationalLabel": "Tính hệ số quốc gia:",
-    "createdByLabel": "Tạo bởi:",
+    "organizer": "Ban tổ chức",
+    "chiefArbiterLabel": "Trọng tài chính",
+    "directorLabel": "Giám đốc giải",
+    "federationLabel": "Liên đoàn",
+    "dateLabel": "Ngày",
+    "ratedFideLabel": "Tính hệ số FIDE",
+    "ratedNationalLabel": "Tính hệ số quốc gia",
+    "createdByLabel": "Tạo bởi",
     "getStartedTitle": "Bắt đầu",
     "getStartedBody": "Giải đấu của bạn đang trống. Chọn một trong các thao tác bên dưới để bắt đầu.",
     "addPlayersManually": "Tự thêm kỳ thủ",
     "importTrfFile": "Nhập tập tin TRF",
     "openSelfRegistration": "Mở tự đăng ký",
     "getStartedHint": "Khi đã thêm kỳ thủ, bạn có thể xếp cặp vòng 1.",
-    "locationLabel": "Địa điểm:",
-    "timeControlLabel": "Thời gian thi đấu:",
-    "roundsInfoLabel": "Vòng:",
+    "locationLabel": "Địa điểm",
+    "timeControlLabel": "Thời gian thi đấu",
+    "roundsInfoLabel": "Vòng",
     "duplicate": "Nhân bản",
     "duplicating": "Đang nhân bản...",
     "duplicateFailed": "Lỗi lặp lại giải đấu",
@@ -779,7 +781,19 @@
       "someFailed": "Đã gửi {sent} email, {failed} thất bại; hãy gửi lại để thử lại.",
       "error": "Không thể gửi báo cáo.",
       "notPublishedReason": "Chỉ sau khi công bố: trước đó cổng người chơi và các báo cáo không công khai."
-    }
+    },
+    "pairedRoundLabel": "Vòng đã bốc thăm",
+    "overdueBadge": "Đã quá ngày kết thúc",
+    "overdueHint": "Ngày kết thúc ({date}) đã qua nhưng giải đấu vẫn đang diễn ra. Hãy nhập các kết quả còn thiếu và kết thúc giải, hoặc đổi ngày kết thúc.",
+    "koRoundGamesHint": "Số ván riêng cho một vòng được đặt ở trang bốc cặp, mục “Số ván mỗi vòng”.",
+    "koPlayAllGames": "Chơi hết các ván",
+    "koPlayAllGamesHelp": "Tắt: trận kết thúc khi đã phân định. Bật: mọi ván chính thức vẫn được chơi sau đó.",
+    "koArmageddonBidding": "Đấu giá quân đen ở armageddon",
+    "koArmageddonBiddingHelp": "Kỳ thủ đặt mức bằng tài khoản của mình hoặc tại bàn trọng tài. Mức thấp hơn cầm quân đen và chỉ cần hòa.",
+    "koArmageddonMaxTime": "Thời gian tối đa ở armageddon",
+    "koArmageddonMaxTimeHelp": "Theo phút và giây, ví dụ 5:00. Đây là thời gian của trắng và mức cao nhất.",
+    "koAllStartUpper": "Tất cả bắt đầu ở nhánh trên",
+    "koAllStartUpperHelp": "Tắt: nửa hạt giống cao hơn bắt đầu ở nhánh trên, nửa còn lại vào thẳng nhánh dưới, nơi thua một lần là bị loại. Có thể đổi cách chia ở trang bốc thăm trước vòng 1."
   },
   "tournamentType": {
     "SWISS": "Hệ Thụy Sĩ",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Không thể chia nhóm.",
     "moveGroupKept": "{name} vẫn ở nhóm {group}: lịch thi đấu đã xếp cặp người này ở vòng {rounds}, nên nhóm {requested} không được áp dụng.",
     "moveGroupKeptByes": "{name} vẫn ở nhóm {group}: các lượt nghỉ do tham gia muộn ở vòng {rounds} được tính là cặp đấu của lịch, nên nhóm {requested} không được áp dụng.",
-    "accessSlipsLink": "Phiếu truy cập cho điện thoại của kỳ thủ"
+    "accessSlipsLink": "Phiếu truy cập cho điện thoại của kỳ thủ",
+    "fixedBoard": "Bàn cố định",
+    "fixedBoardHint": "Giữ nguyên ở mọi vòng. Các cặp khác được xếp vào bàn trống."
   },
   "playerImport": {
     "title": "Nhập kỳ thủ từ CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Tỉ số trận đấu tính theo kết quả chính thức",
     "officialScoreBoard": "chính thức: {result}",
     "lineupsNotPublic": "Đội hình chưa được công bố.",
-    "matchStruck": "Huỷ: một đội rút lui, trận đấu này không được tính cho bất kỳ ai (SVW WTO § 8 (2))."
+    "matchStruck": "Huỷ: một đội rút lui, trận đấu này không được tính cho bất kỳ ai (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Phím: 1 = bên trái thắng, 0 = bên phải thắng, 2 hoặc 5 = hòa. Sau đó chuyển sang ván tiếp theo.",
+      "order": "Thứ tự nhập",
+      "byMatch": "Từng trận đấu",
+      "byGame": "Ván 1 của mọi trận trước, rồi đến ván 2"
+    },
+    "board": {
+      "changeLabel": "Đổi bàn {board}",
+      "failed": "Không thể đổi bàn.",
+      "swapped": "Đã đổi chỗ bàn {a} và {b}.",
+      "conflict": "{a} có bàn cố định {boardA}, {b} có bàn cố định {boardB}. Ván đấu ở bàn {board}. Vui lòng quyết định.",
+      "elsewhere": "{name} có bàn cố định {fixed} nhưng đang ngồi ở bàn {board}.",
+      "use": "Chuyển đến bàn {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Quản lý loại trừ",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Ô: thứ hạng của đối thủ trong bảng này và điểm ván giành được; bên dưới là tổng điểm trận sau ván. + = miễn đấu.",
     "progressEmpty": "Chưa có vòng nào hoàn tất.",
     "progressColPlace": "Hạng",
-    "progressKoWinnerRound": "Nhánh thắng V{n}",
-    "progressKoLoserRound": "Nhánh thua V{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "thắng",
     "progressKoLost": "thua",
     "progressKoOpen": "chưa xong",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "đã rút lui",
     "leagueSeasonClub": "Câu lạc bộ: {club}",
     "leagueSeasonNoFixtures": "Chưa có trận nào được xếp lịch.",
-    "leagueSeasonNoTeams": "Không có đội nào."
+    "leagueSeasonNoTeams": "Không có đội nào.",
+    "noRows": "Không có dữ liệu.",
+    "upsets": "Bất ngờ lớn nhất"
   },
   "layoutConfig": {
     "title": "Cấu hình bố trí",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (đội)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (đội)",
       "TEAM_DIRECT_ENCOUNTER": "Đối đầu trực tiếp (đội)",
-      "TEAM_BERLIN": "Tính điểm Berlin (đội)"
+      "TEAM_BERLIN": "Tính điểm Berlin (đội)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Hiệu số ván",
+      "SUM_BUCHHOLZ_VARIABLE": "Tổng Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Hiệu suất trung bình của đối thủ"
     },
     "abbreviations": {
       "POINTS": "Điểm",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "ĐĐĐ",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Số điểm đạt được trong giải",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz tính ở cấp độ đội",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger tính toán ở cấp độ đội",
       "TEAM_DIRECT_ENCOUNTER": "Xếp hạng các đội bằng điểm theo các trận đấu giữa họ với nhau (FIDE C.07 điều 6 và 13.3); giá trị là số đội bằng điểm xếp sau.",
-      "TEAM_BERLIN": "Berlin số lần chạm trán trực tiếp của các đội hòa nhau (SVW WTO § 15 (2)), tùy chọn trong tất cả các trận đấu: một bàn thắng có giá trị (bảng − bảng + 1) điểm, hòa một nửa số đó"
+      "TEAM_BERLIN": "Berlin số lần chạm trán trực tiếp của các đội hòa nhau (SVW WTO § 15 (2)), tùy chọn trong tất cả các trận đấu: một bàn thắng có giá trị (bảng − bảng + 1) điểm, hòa một nửa số đó",
+      "ENCOUNTER_GAME_DIFFERENCE": "Số ván thắng trừ số ván thua trong mọi cuộc đối đầu."
     },
     "berlinAllMatches": "Trong tất cả các trận đấu (không chỉ các trận chạm trán trực tiếp)",
     "berlinAllMatchesHelp": "Không được đánh dấu, chỉ tính số trận đấu mà các đội hòa nhau thi đấu với nhau ở Berlin (SVW WTO § 15 (2)); đánh dấu, tổng của mỗi trận đấu của đội.",
@@ -1832,7 +1871,7 @@
     "rejected": "BỊ TỪ CHỐI",
     "noRegistrations": "Không tìm thấy đăng ký",
     "selectAllPending": "Chọn tất cả đăng ký đang chờ",
-    "processed": "{count} đăng ký {action}",
+    "processed": "{count} đăng ký {action, select, approved {đã duyệt} other {đã từ chối}}",
     "registrationClosed": "Đã đóng đăng ký",
     "registrationNotOpen": "Đăng ký hiện chưa mở cho giải đấu này.",
     "deadlinePassed": "Đã quá hạn đăng ký",
@@ -1947,7 +1986,8 @@
     "games": "Ván đấu",
     "photos": "Ảnh",
     "division": "Hạng đấu",
-    "statistics": "Thống kê"
+    "statistics": "Thống kê",
+    "upsets": "Bất ngờ"
   },
   "publicRegistration": {
     "playerDetails": "Thông tin kỳ thủ",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Lỗi xác nhận kết quả",
     "resultDisputed": "Kết quả bị khiếu nại. Trọng tài sẽ xem xét.",
     "failedDispute": "Không thể khiếu nại kết quả",
-    "onlineResultNote": "Ván này được chơi trực tuyến. Kết quả được nhập tự động khi ván kết thúc."
+    "onlineResultNote": "Ván này được chơi trực tuyến. Kết quả được nhập tự động khi ván kết thúc.",
+    "encounterResultNote": "Trọng tài nhập kết quả từng ván."
   },
   "portalCheckIn": {
     "checkedIn": "Đã điểm danh",
@@ -2249,7 +2290,8 @@
       "greeting": "Xin chào {name},",
       "intro": "Tài khoản quản lý của anh đã được chuẩn bị cho anh. Nhấn vào bên dưới để ký tên vào — không cần mật khẩu.",
       "cta": "Đăng nhập ngay"
-    }
+    },
+    "registrationNoticeSubject": "Đăng ký mới: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Cần có tên giải đấu",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Không tìm thấy giải đấu lưu trữ.",
     "backToHome": "Trở lại giải đấu hiện tại",
     "liveNow": "Đang trực tiếp",
-    "roundOf": "Vòng {current} / {total}",
     "liveTickerTitle": "Trực tiếp",
     "liveRoundOf": "Vòng {round}",
     "viewTournament": "Xem giải đấu",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Đăng ký đã mở",
     "activityEmpty": "Vẫn chưa có hoạt động nào",
     "highlightsTitle": "Điểm nổi bật",
-    "highlightsEmpty": "Chưa có điểm nổi bật",
     "highlightDescGeneric": "Thành tích đáng chú ý",
     "highlightDescGiantSlayer": "Thắng kỳ thủ {opponentRating} (hệ số {playerRating})",
     "highlightDescUpsetGiantSlayer": "Thắng bất ngờ trước kỳ thủ {opponentRating} (hệ số {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Derby câu lạc bộ",
     "highlightLabelPerfectHalf": "Nửa chặng hoàn hảo",
     "highlightLabelBoardHero": "Anh hùng bàn đấu",
-    "leaderboardsTitle": "Kỳ thủ hàng đầu",
-    "leaderboardsEmpty": "Chưa có dữ liệu bảng hướng dẫn",
-    "leaderboardsPoints": "{points} điểm",
-    "leaderboardsEvents": "{count} giải đấu",
     "subscribeTitle": "Đăng ký",
     "subscribeIcalLabel": "Thêm vào lịch",
     "subscribeRssLabel": "Nguồn RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Giải đấu mới",
     "newTournamentBlurb": "Hệ Thụy Sĩ · Vòng tròn · Loại trực tiếp.<br/>Cá nhân hoặc đồng đội.",
     "createTournamentCta": "+ Tạo giải đấu",
-    "explorerPage": "Trang {current} / {total} · {count} kết quả"
+    "explorerPage": "Trang {current} / {total} · {count} kết quả",
+    "heroUpcoming": "Giải đấu tiếp theo",
+    "heroFinished": "Vừa kết thúc",
+    "roundPaired": "Đã bốc thăm vòng {round}",
+    "roundsCompleted": "Đã xong {done}/{total} vòng",
+    "intro": "Phần mềm miễn phí cho giải cờ vua: bốc thăm, nhập kết quả, công bố bảng xếp hạng."
   },
   "qrScanner": {
     "cameraError": "Lỗi bật máy ảnh. Hãy đảm bảo cho phép máy ảnh.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Giải quyết tranh chấp trực tuyến",
       "disputeContent": "Ủy ban Châu Âu cung cấp một nền tảng cho sự giải quyết tranh chấp trực tuyến (ODR): <a>https://ec.europa.eu/consumers/odr/</a> Chúng tôi không sẵn sàng hay bắt buộc tham gia vào các thủ tục giải quyết tranh chấp trước một ban giám sát tiêu dùng.",
       "licenseHeading": "Giấy phép phần mềm",
-      "licenseContent": "OpenPairing là phần mềm tự do, được phát hành theo Giấy phép GNU Affero General Public License phiên bản 3 (AGPL-3.0). Mã nguồn và toàn văn giấy phép có sẵn tại <a>github.com/tranmh/openpairing</a>. Không có bất kỳ nghĩa vụ nào về việc cung cấp, vận hành, bảo trì hoặc tiếp tục phát triển phần mềm.",
+      "licenseContent": "OpenPairing là phần mềm tự do, được phát hành theo Giấy phép GNU Affero General Public License phiên bản 3 (AGPL-3.0). Mã nguồn và toàn văn giấy phép có sẵn tại <a>{source}</a>. Không có bất kỳ nghĩa vụ nào về việc cung cấp, vận hành, bảo trì hoặc tiếp tục phát triển phần mềm.",
       "softwareLiabilityHeading": "Tuyên bố miễn trừ bảo đảm và trách nhiệm đối với phần mềm",
       "softwareLiabilityContent": "Phần mềm được cung cấp \"nguyên trạng\", không có bất kỳ bảo đảm nào. Không có bảo đảm nào về việc không có lỗi, tính khả dụng liên tục, sự phù hợp cho một mục đích cụ thể hoặc tính chính xác của các kết quả được tạo ra (ví dụ: bắt cặp, bảng và đánh giá). Việc sử dụng là do bạn tự chịu rủi ro; người dùng tự chịu trách nhiệm sao lưu dữ liệu của mình và kiểm tra kết quả. Trách nhiệm đối với các thiệt hại phát sinh từ việc sử dụng hoặc không thể sử dụng phần mềm — đặc biệt là mất dữ liệu, mất lợi nhuận hoặc thiệt hại gián tiếp do hậu quả — được loại trừ trong phạm vi pháp luật cho phép. Trách nhiệm được giới hạn ở cố ý và cẩu thả nghiêm trọng. Trách nhiệm đối với thiệt hại về tính mạng, thân thể và sức khỏe cũng như theo luật trách nhiệm sản phẩm không bị ảnh hưởng."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Không thể xóa kỳ thủ có tên trong đội hình",
     "cannotDeletePlayersInLineups": "Không thể xóa các kỳ thủ có tên trong đội hình",
     "roundForceCompleteMissingLineups": "Vòng {roundNumber} có các trận chưa có đủ cả hai đội hình: {matches}",
-    "boardEditUseLineups": "Trong hạng đấu có đội hình, các bàn đi theo hai đội hình: hãy thay đổi đội hình trong hộp thoại đội hình của trận."
+    "boardEditUseLineups": "Trong hạng đấu có đội hình, các bàn đi theo hai đội hình: hãy thay đổi đội hình trong hộp thoại đội hình của trận.",
+    "encounterGameOutOfRange": "Không có ván {game}: cuộc đối đầu có {games} ván.",
+    "encounterDrawNotAllowed": "Không cho phép hòa: mỗi ván phải có người thắng.",
+    "encounterGameNotNeeded": "Không cần ván {game}: cuộc đối đầu đã phân định.",
+    "encounterPreviousGameOpen": "Hãy nhập ván {game} trước.",
+    "encounterClearLaterGames": "Kết quả này sẽ kết thúc cuộc đối đầu sớm hơn. Hãy xóa ván {game} trước.",
+    "encounterGameRequired": "Cuộc đối đầu này được nhập từng ván. Hãy chọn ván.",
+    "encounterNotPlayedHere": "Cặp đấu này chỉ có một ván.",
+    "encounterSettingsLockedAfterRound1": "Đã có vòng đấu, nên cài đặt nhiều ván mỗi vòng đã cố định.",
+    "swapColorsArmageddonPlayed": "Màu quân ván Armageddon chỉ có thể định trước khi chơi. Hãy xóa kết quả trước.",
+    "boardUsedTwice": "Bàn {board} được dùng hai lần trong vòng này.",
+    "fixedBoardTaken": "Bàn {board} đã là bàn cố định của {name}.",
+    "armageddonBidNotOpen": "Không thể đấu giá ở ván này.",
+    "armageddonBidClosed": "Việc đấu giá cho ván này đã kết thúc.",
+    "armageddonBidRange": "Mức phải nằm trong khoảng 0:01 đến {max}.",
+    "koGamesTeamRoundPaired": "Vòng đồng đội đã được bốc cặp. Không thể đổi số ván nữa.",
+    "koGamesLaterRound": "Vòng tiếp theo đã được bốc cặp. Không thể đổi số ván nữa.",
+    "koGamesConfirm": "Vòng này đã có kết quả. Đổi số ván có thể làm thay đổi người thắng. Kết quả được giữ nguyên. Tiếp tục?",
+    "koGamesTiebreakPlayed": "Đã chơi ván phân định. Không thể đổi số ván nữa.",
+    "koGamesPlayed": "Một ván sau ván {games} đã có kết quả. Hãy xóa kết quả đó trước.",
+    "koSplitNeedsTwoPerBracket": "Mỗi nhánh cần ít nhất hai người chơi để bắt đầu. Hãy đổi cách chia hoặc để tất cả bắt đầu ở nhánh trên.",
+    "bracketStartsLocked": "Cách chia đã cố định từ khi bốc thăm vòng 1."
   },
   "stagesApi": {
     "arbiterMustResolve": "Những người ở ngưỡng đi tiếp bằng nhau về điểm và mọi hệ số phụ. Hãy chọn người đi tiếp thủ công.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Đã thu hồi phiếu truy cập"
   },
   "knockout": {
-    "noBracketData": "Chưa có dữ liệu nhánh đấu.",
     "matchLabel": "T{match}·V{game}/{total}",
     "roundLabel": {
       "final": "Chung kết",
@@ -3894,9 +3955,12 @@
       "roundOf": "Vòng {n} kỳ thủ",
       "grandFinal": "Chung kết tổng",
       "grandFinalReset": "Chung kết tổng (đấu lại)",
-      "loserRound": "Nhánh thua V{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Trận tranh hạng ba",
-      "placementRound": "Vòng xếp hạng {n}"
+      "placementRound": "Vòng xếp hạng {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Chung kết",
+      "lowerFinal": "Lower – Chung kết"
     },
     "tiebreakStageSuffix": {
       "rapid": "Đấu phụ cờ nhanh",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Nhánh thắng",
-      "losers": "Nhánh thua",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Chung kết tổng"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Trận tranh hạng {place}",
       "placeSingle": "Hạng {place}",
       "placeRange": "Hạng {from}–{to}"
+    },
+    "table": {
+      "rapid": "Nhanh {n}",
+      "blitz": "Chớp {n}",
+      "forfeitMark": "xt"
+    },
+    "entry": {
+      "correct": "Đổi kết quả",
+      "correctHint": "Nếu trận tiếp theo đã có kết quả, chỉ có thể đổi người thắng bằng tay.",
+      "level": "Hòa điểm. Trọng tài quyết định người thắng.",
+      "armageddonWhite": "Quân trắng ở ván Armageddon",
+      "armageddonHint": "Hòa tính ½ cho Trắng và 1 cho Đen: Đen đi tiếp.",
+      "clearLaterGames": "Với chỉnh sửa này, các ván sau của trận đấu không còn cần thiết. Kết quả đã nhập của chúng sẽ bị xóa. Tiếp tục?"
+    },
+    "next": {
+      "title": "Mọi trận của vòng này đã ngã ngũ. Vòng tiếp theo:",
+      "confirm": "Xác nhận vòng tiếp theo"
+    },
+    "tree": {
+      "rounds": "Hiện các vòng",
+      "hide": "Ẩn {round}",
+      "show": "Hiện {round}",
+      "swap": "Đổi bên",
+      "winnerOf": "Thắng {round}",
+      "loserOf": "Thua {round}",
+      "matchNo": "{round}, trận {n}",
+      "ifNeeded": "nếu cần"
+    },
+    "places": {
+      "title": "Thứ hạng chung cuộc"
+    },
+    "saveFailed": "Lưu không thành công",
+    "bid": {
+      "title": "Đấu giá quân đen",
+      "rule": "Hai kỳ thủ đề nghị thời gian để cầm quân đen, tối đa {max}. Mức thấp hơn cầm quân đen với thời gian đó và chỉ cần hòa. Quân trắng chơi với toàn bộ thời gian. Nếu bằng nhau thì bốc thăm.",
+      "label": "Mức của bạn (phút:giây)",
+      "send": "Đặt mức",
+      "change": "Đổi mức",
+      "range": "Thời gian từ 0:01 đến {max}",
+      "mine": "Mức của bạn: {time}.",
+      "waiting": "Đối thủ chưa đặt mức.",
+      "opponentReady": "Đối thủ đã đặt mức.",
+      "youBlack": "Bạn cầm quân đen và có {time}. Bạn chỉ cần hòa.",
+      "youWhite": "Bạn cầm quân trắng và có {time}. Đen có {black} và chỉ cần hòa.",
+      "lot": "Hai mức bằng nhau: đã bốc thăm.",
+      "times": "Trắng {white} · Đen {black}",
+      "count": "Mức đã đặt: {count}/2",
+      "open": "Đấu giá",
+      "placed": "đã đặt mức",
+      "again": "Đấu giá lại"
+    },
+    "games": {
+      "title": "Số ván mỗi vòng",
+      "hint": "Mỗi vòng có thể có số ván riêng. Nếu đã có kết quả, hệ thống sẽ hỏi trước."
+    },
+    "starts": {
+      "title": "Chia vào các nhánh",
+      "hint": "Mặc định theo hạt giống: nửa tốt hơn bắt đầu ở nhánh trên. Bạn có thể chuyển người chơi cho đến khi bốc thăm vòng 1. Mỗi nhánh cần ít nhất hai người.",
+      "toUpper": "Lên nhánh trên",
+      "toLower": "Xuống nhánh dưới",
+      "reset": "Chia theo hạt giống"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Trận đấu của vòng cuối cùng (vòng {round}) không thể bị hoãn lại (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Một trận đấu bị hoãn được diễn ra trước vòng tiếp theo (SVW WTO § 14 (6)): vòng {next} diễn ra vào ngày {nextDay}, ngày thi đấu mới là {proposed}.",
       "TEAM_MOVE_STARTED": "{division} đã có một vòng đấu và lịch thi đấu của nó được tính {team}: một đội chỉ di chuyển giữa các bảng trước khi một trong hai đội có vòng đấu. Xóa các vòng đấu trước hoặc rút đội (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} không phải là giải đấu khác trong cùng một mùa giải (giải đấu đồng đội của mùa giải, không phải bản thử nghiệm): {team} không thể di chuyển đến đó."
+      "TEAM_MOVE_OTHER_SEASON": "{target} không phải là giải đấu khác trong cùng một mùa giải (giải đấu đồng đội của mùa giải, không phải bản thử nghiệm): {team} không thể di chuyển đến đó.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Đã có vòng đấu, nên cài đặt nhiều ván mỗi vòng đã cố định.",
+      "KO_RESULT_RECALCULATE": "Một trận của vòng {roundNumber} có người thắng khác. Các trận đã đấu phụ thuộc vào trận này: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Giải đấu được mở lại và hiển thị là đang diễn ra, sau đó vòng tiếp theo được xếp cặp.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Đội bị rút lui và các trận đấu này bị coi là thua do đội đó bị xử thua (mỗi bảng là đối thủ thua), được chấp thuận theo luật.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Đội được phục hồi; các bảng đã thay đổi sẽ giữ nguyên kết quả của chúng, các bảng bị mất khác sẽ được đặt lại.",
       "POSTPONEMENT_LAST_ROUND": "Trận đấu vẫn diễn ra.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Dù sao thì trận đấu cũng sẽ dời sang ngày sau."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Dù sao thì trận đấu cũng sẽ dời sang ngày sau.",
+      "KO_RESULT_RECALCULATE": "Kết quả các trận này bị xóa và cả hai nhánh được tính lại. Các vòng sau dựa trên chúng bị xóa rồi bốc thăm lại. Một bản sao lưu được tạo tự động trước đó."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, cả hai bên đều bị xử thua",
@@ -5205,11 +5333,11 @@
       "created": "Đã tạo bản sao thử nghiệm. Giải đấu này không bị thay đổi."
     },
     "fill": {
-      "button": "Điền kết quả ngẫu nhiên",
-      "title": "Vòng {roundNumber}: kết quả ngẫu nhiên",
-      "description": "Mỗi ván đấu chưa có kết quả trong vòng này sẽ nhận một kết quả ngẫu nhiên qua chức năng nhập kết quả thông thường. Các lượt miễn đấu được giữ nguyên. Chỉ bản sao thử nghiệm mới cho phép việc này.",
+      "button": "Mô phỏng vòng đấu",
+      "title": "Mô phỏng vòng {roundNumber}",
+      "description": "Mỗi ván đấu chưa có kết quả trong vòng này sẽ nhận một kết quả ngẫu nhiên qua chức năng nhập kết quả thông thường. Các lượt miễn đấu được giữ nguyên.",
       "drawRate": "Hòa (%)",
-      "drawRateHint": "Kỳ thủ mạnh hơn (theo hệ số) thắng thường xuyên hơn; tỷ lệ ván đấu này sẽ kết thúc hòa.",
+      "drawRateHint": "Kết quả theo bảng kỳ vọng Elo của FIDE; khi chênh lệch hệ số lớn, số ván hòa ít hơn tỷ lệ này.",
       "seed": "Giá trị khởi tạo (tùy chọn)",
       "seedPlaceholder": "ngẫu nhiên",
       "seedHint": "Cùng một giá trị khởi tạo sẽ điền lại cùng một vòng theo đúng cách như trước.",
@@ -5218,7 +5346,8 @@
       "confirm": "Điền vòng đấu",
       "working": "Đang điền…",
       "done": "Vòng {roundNumber}: đã điền {filled} ván (giá trị khởi tạo {seed}).",
-      "failed": "Không thể điền vòng đấu."
+      "failed": "Không thể điền vòng đấu.",
+      "realWarning": "Đây là giải đấu thật: kết quả mô phỏng được tính vào bảng xếp hạng, hệ số và hồ sơ kỳ thủ. Một bản sao lưu được tạo trước."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Điện thoại liên hệ",
         "website": "Trang web"
       },
-      "contactsHidden": "Thông tin liên hệ của câu lạc bộ được hiển thị cho người tạo, quản trị viên và ban tổ chức có đội của câu lạc bộ này trong mùa giải của họ."
+      "contactsHidden": "Thông tin liên hệ của câu lạc bộ được hiển thị cho người tạo, quản trị viên và ban tổ chức có đội của câu lạc bộ này trong mùa giải của họ.",
+      "monthlyLimit": "Bạn có thể tạo một câu lạc bộ mỗi tháng. Câu lạc bộ tiếp theo có thể tạo từ {date}.",
+      "createHint": "Bạn tự động là thành viên và quản trị viên của câu lạc bộ.",
+      "oneClubPerMonth": "Mỗi tháng bạn có thể tạo một câu lạc bộ."
     },
     "venues": {
       "title": "Địa điểm thi đấu",
@@ -7604,5 +7736,149 @@
     "listPages": "Các trang của danh sách ({total} kỳ thủ)",
     "matchStruck": "Bãi bỏ (§ 8 (2))",
     "withdrawalForfeit": "Bị mất do bị mất khi rút tiền (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Số ván mỗi vòng",
+    "games": "Số ván mỗi cuộc đối đầu",
+    "gamesHelp": "1 = mỗi vòng một ván như thường lệ. Từ 2 đến {max}, hai đối thủ đấu nhiều ván với nhau trong mỗi vòng.",
+    "mode": "Thể thức đối đầu",
+    "mode_FIXED_GAMES": "Số ván cố định: đấu tất cả các ván",
+    "mode_BEST_OF": "Thắng trước trong N ván: kết thúc ngay khi đã phân định",
+    "drawsAllowed": "Cho phép hòa",
+    "scoring": "Tính điểm trên bảng xếp hạng",
+    "scoring_GAMES": "Mỗi ván đều tính điểm",
+    "scoring_MATCH": "Chỉ kết quả chung cuộc tính điểm",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Kết quả chung cuộc; bằng điểm thì xét hiệu số ván trước",
+    "pointsWin": "Điểm thắng",
+    "pointsDraw": "Điểm hòa",
+    "pointsLoss": "Điểm thua",
+    "pointsHelp": "Miễn đấu được tính {bye} điểm. Hệ thống điểm chung và điểm miễn đấu không áp dụng ở đây.",
+    "lockedHint": "Đã có vòng đấu, nên cài đặt nhiều ván mỗi vòng đã cố định.",
+    "issue_oddGames": "Nếu không có hòa, số ván phải là số lẻ.",
+    "issue_pointsOrder": "Thắng phải được nhiều điểm hơn thua, và điểm hòa không được nằm ngoài khoảng đó.",
+    "issue_fideMode": "Không thể đấu nhiều ván mỗi vòng ở chế độ FIDE.",
+    "issue_acceleration": "Không thể kết hợp nhiều ván mỗi vòng với bốc thăm tăng tốc.",
+    "issue_onlinePlay": "Không thể kết hợp nhiều ván mỗi vòng với thi đấu trực tuyến.",
+    "entryHint": "Mọi kết quả đều tính theo phía kỳ thủ bên trái. Màu quân đổi sau mỗi ván.",
+    "game": "Ván {game}"
+  },
+  "hall": {
+    "printPairings": "In bốc thăm",
+    "printStandings": "In bảng xếp hạng",
+    "projector": "Chế độ máy chiếu",
+    "sorting": "Sắp xếp",
+    "portrait": "Dọc",
+    "landscape": "Ngang",
+    "printedAt": "Đã in: {date}",
+    "fullscreen": "Toàn màn hình",
+    "light": "Giao diện sáng",
+    "dark": "Giao diện tối",
+    "connectionLost": "Mất kết nối, thông tin có thể đã cũ"
+  },
+  "clubRating": {
+    "title": "Elo câu lạc bộ",
+    "ranking": "Bảng xếp hạng",
+    "allModes": "Mọi thể loại thời gian",
+    "noMembers": "Câu lạc bộ chưa có thành viên.",
+    "winDrawLoss": "Thắng / hòa / thua",
+    "enterGame": "Nhập ván cờ",
+    "openGames": "Ván đang chờ",
+    "memberGames": "Ván ngoài giải đấu",
+    "noGames": "Chưa có ván nào.",
+    "settings": "Cài đặt Elo",
+    "history": "Diễn biến Elo",
+    "startRating": "Giá trị ban đầu",
+    "kFactor": "Hệ số K",
+    "myColour": "Màu quân của bạn",
+    "myResult": "Kết quả của bạn",
+    "outcome": {
+      "won": "Thắng",
+      "drawn": "Hòa",
+      "lost": "Thua"
+    },
+    "mode": "Thể loại thời gian",
+    "rule": {
+      "OPPONENT": "Ván được tính khi đối thủ xác nhận. Nếu đối thủ không có tài khoản, quản trị viên xác nhận.",
+      "IMMEDIATE": "Ván được tính ngay. Đối thủ có thể phản đối, khi đó quản trị viên quyết định.",
+      "ADMIN": "Ván được tính khi quản trị viên xác nhận."
+    },
+    "status": {
+      "PENDING": "Chờ xác nhận",
+      "CONFIRMED": "Được tính",
+      "DISPUTED": "Bị phản đối, không tính",
+      "REJECTED": "Bị từ chối"
+    },
+    "dispute": "Phản đối",
+    "reason": "Lý do (không bắt buộc)",
+    "deleteGame": "Xóa ván cờ?",
+    "variant": "Loại Elo",
+    "variantOption": {
+      "PER_MODE": "Riêng: mỗi thể loại thời gian một Elo",
+      "COMBINED": "Chung: một Elo cho tất cả, có trọng số theo thể loại (hệ số K nhân trọng số)"
+    },
+    "weight": "Trọng số {mode}",
+    "confirmation": "Khi nào ván ngoài giải được tính?",
+    "recalculated": "Giá trị ban đầu, hệ số K và trọng số có hiệu lực hồi tố: Elo được tính lại từ mọi ván. Quy tắc xác nhận chỉ áp dụng cho ván mới nhập.",
+    "addMember": "Thêm thành viên",
+    "left": "Đã rời",
+    "account": "Đã liên kết tài khoản",
+    "noAccount": "Chưa có tài khoản",
+    "invite": "Liên kết mời",
+    "inviteHelp": "Gửi liên kết này cho thành viên. Nó liên kết tài khoản của họ với mục này, có hạn 14 ngày và dùng một lần.",
+    "remove": "Gỡ",
+    "removeHelp": "Thành viên biến mất khỏi bảng xếp hạng và mất quyền truy cập. Các ván của họ vẫn tính cho đối thủ.",
+    "takeBack": "Nhận lại",
+    "tournaments": "Giải của câu lạc bộ",
+    "addTournament": "Thêm giải",
+    "addTournamentHelp": "Bạn có thể chọn các giải bạn điều hành và chưa thuộc câu lạc bộ nào.",
+    "counts": "Tính Elo",
+    "matched": "{matched} trên {total} kỳ thủ đã khớp với thành viên",
+    "automatic": "Tự động: {name}",
+    "noMember": "Không phải thành viên",
+    "join": "Tham gia câu lạc bộ",
+    "joinAs": "Bạn liên kết tài khoản {email} với thành viên {member} của câu lạc bộ {club}.",
+    "errors": {
+      "inviteInvalid": "Liên kết mời không hợp lệ, đã hết hạn hoặc đã được dùng.",
+      "alreadyMember": "Tài khoản của bạn đã thuộc về thành viên khác trong câu lạc bộ này.",
+      "notAPlayer": "Chỉ thành viên đã liên kết tài khoản mới nhập được ván cờ.",
+      "opponentInvalid": "Đối thủ phải là một thành viên khác của câu lạc bộ này.",
+      "actionNotAllowed": "Việc này không còn thực hiện được hoặc không được phép với ván này.",
+      "gameChanged": "Ván cờ đã thay đổi trong lúc đó. Vui lòng xem lại.",
+      "tournamentTaken": "Giải này đã thuộc về một câu lạc bộ.",
+      "tournamentIsTestCopy": "Bản sao thử nghiệm của giải không được tính Elo.",
+      "needsArbiter": "Chỉ tài khoản có vai trò “Trọng tài” mới tạo được giải đấu. Quản trị viên trang web có thể cấp vai trò này."
+    },
+    "manage": "Thành viên và cài đặt",
+    "myClubs": "Câu lạc bộ của tôi",
+    "membersOnly": "Chỉ thành viên câu lạc bộ nhìn thấy",
+    "seedHelp": "Người chơi được xếp hạt giống theo Elo câu lạc bộ."
+  },
+  "count": {
+    "players": "{count} kỳ thủ",
+    "teams": "{count} đội",
+    "rounds": "{count} vòng",
+    "boards": "{count} bàn",
+    "matches": "{count, plural, other {# trận đấu}}"
+  },
+  "helpPage": {
+    "noResults": "Không tìm thấy gì. Hãy thử từ khác hoặc từ ngắn hơn."
+  },
+  "a11y": {
+    "language": "Ngôn ngữ",
+    "mainNav": "Điều hướng chính",
+    "footerNav": "Chân trang",
+    "tournamentSections": "Các mục của giải",
+    "progress": "Tiến độ"
+  },
+  "upsets": {
+    "title": "Bất ngờ lớn nhất",
+    "none": "Không có ván nào do kỳ thủ hệ số thấp hơn thắng.",
+    "showAll": "Hiện tất cả ({count})",
+    "showTop": "Chỉ {count} ván đầu",
+    "note": "Chỉ tính các ván đấu trên bàn cờ, theo hệ số lúc giải bắt đầu. Không gồm các ván thiếu hệ số."
+  },
+  "playerCard": {
+    "title": "Phiếu kỳ thủ",
+    "noGames": "Chưa có ván nào"
   }
 }

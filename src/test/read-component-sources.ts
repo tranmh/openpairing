@@ -47,6 +47,7 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/pairing/pairings-view.tsx",
     "src/components/pairing/pairing-types.ts",
     "src/components/pairing/pairings-table.tsx",
+    "src/components/pairing/player-card.tsx",
     "src/components/pairing/round-api.ts",
     "src/components/pairing/round-logic.ts",
     "src/components/pairing/use-round-data.ts",
@@ -71,6 +72,12 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     // Shared by the three views (docs/plans/entropy-refactoring-round-2.md, Issue 4).
     "src/components/pairing/round-dialogs.tsx",
     "src/components/pairing/chess960-banner.tsx",
+    // docs/plans/knockout-live-tree.md
+    "src/components/pairing/quick-results.tsx",
+    "src/components/pairing/board-number.tsx",
+    "src/components/pairing/board-notices.tsx",
+    "src/components/pairing/use-board-move.ts",
+    "src/components/pairing/use-page-refresh.ts",
   ],
   // The team and knockout views were not split, but they run the shared
   // request, decision and dialog modules extracted from pairings-view.
@@ -85,6 +92,7 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/pairing/use-round-preview.ts",
     "src/components/pairing/round-preview-dialog.tsx",
     "src/components/pairing/pairings-table.tsx",
+    "src/components/pairing/player-card.tsx",
     "src/components/pairing/round-preview-logic.ts",
     // The shared hooks (docs/plans/entropy-refactoring-round-2.md, Issue 4).
     "src/components/pairing/use-round-data.ts",
@@ -92,6 +100,9 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/pairing/use-round-lifecycle.ts",
     "src/components/pairing/round-dialogs.tsx",
     "src/components/pairing/chess960-banner.tsx",
+    // docs/plans/knockout-live-tree.md
+    "src/components/pairing/board-number.tsx",
+    "src/components/pairing/quick-results.tsx",
     // TeamPairingsView's own pieces.
     "src/components/pairing/team-result-logic.ts",
     "src/components/pairing/team-match-card.tsx",
@@ -105,6 +116,7 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/pairing/use-round-preview.ts",
     "src/components/pairing/round-preview-dialog.tsx",
     "src/components/pairing/pairings-table.tsx",
+    "src/components/pairing/player-card.tsx",
     "src/components/pairing/round-preview-logic.ts",
     "src/components/pairing/round-logic.ts",
     "src/components/pairing/result-entry.ts",
@@ -113,11 +125,22 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/pairing/use-generation-flow.ts",
     "src/components/pairing/round-dialogs.tsx",
     "src/components/pairing/chess960-banner.tsx",
+    // docs/plans/knockout-live-tree.md
+    "src/components/pairing/quick-results.tsx",
+    "src/components/pairing/board-number.tsx",
+    "src/components/pairing/board-notices.tsx",
+    "src/components/pairing/use-board-move.ts",
+    "src/components/pairing/use-page-refresh.ts",
     // KnockoutView's own pieces.
     "src/components/pairing/ko-bracket-logic.ts",
     "src/components/pairing/ko-round-toolbar.tsx",
-    "src/components/pairing/ko-list-table.tsx",
+    "src/components/pairing/ko-match-list.tsx",
+    "src/components/pairing/ko-match-dialog.tsx",
+    "src/components/pairing/ko-next-round.tsx",
     "src/components/pairing/ko-bracket-panel.tsx",
+    "src/components/pairing/ko-round-games.tsx",
+    "src/components/pairing/ko-start-split.tsx",
+    "src/components/pairing/armageddon-bids.tsx",
   ],
   "src/components/tournament/player-table.tsx": [
     "src/components/tournament/player-table.tsx",
@@ -145,11 +168,13 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/tournament/form/general-rounds-section.tsx",
     "src/components/tournament/form/age-classes-field.tsx",
     "src/components/tournament/form/general-knockout-section.tsx",
+    "src/components/tournament/form/clock-field.tsx",
     "src/components/tournament/form/other-tab.tsx",
     "src/components/tournament/form/other-sorting-section.tsx",
     "src/components/tournament/form/other-unrated-section.tsx",
     "src/components/tournament/form/other-school-chess960-section.tsx",
     "src/components/tournament/form/other-scoring-section.tsx",
+    "src/components/tournament/form/encounter-section.tsx",
     "src/components/tournament/form/other-division-section.tsx",
     "src/components/tournament/form/lineup-rules-logic.ts",
     "src/components/tournament/form/division-squad-rules-section.tsx",
@@ -165,6 +190,8 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
     "src/components/tournament/form/wizard-type-step.tsx",
     "src/components/tournament/form/wizard-format-step.tsx",
     "src/components/tournament/form/wizard-scoring-step.tsx",
+    "src/components/tournament/form/encounter-section.tsx",
+    "src/components/tournament/form/form-context.ts",
     "src/components/tournament/form/team-bye-match-points-field.tsx",
     "src/components/tournament/form/wizard-review.tsx",
     "src/components/tournament/form/wizard-navigation.tsx",
@@ -194,8 +221,8 @@ export const COMPONENT_SOURCES: Record<ComponentEntry, readonly string[]> = {
  */
 export const STANDALONE_SIBLINGS: readonly string[] = [
   "src/components/pairing/add-player-panel.tsx",
-  "src/components/pairing/bracket-tree.tsx",
   "src/components/pairing/checklist-panel.tsx",
+  "src/components/pairing/encounter-list.tsx",
   "src/components/pairing/exclusion-dialog.tsx",
   // "Fill with random results" of a test copy (docs/plans/arbiter-flexibility.md
   // Phase 6), rendered by all three views: its own unit, own tests.

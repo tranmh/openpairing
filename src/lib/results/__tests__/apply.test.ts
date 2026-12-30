@@ -240,7 +240,7 @@ describe("applyDisputeFinalResult", () => {
       'highlight.updateMany {"where":{"playerId":"pl1","revokedAt":null},"data":{"revokedAt":"<Date>"}}',
       'pairing.findUnique {"where":{"id":"p1"},"select":{"roundId":true}}',
       'round.findUnique {"where":{"id":"r1"},"select":{"status":true,"tournamentId":true,"stageId":true,"pairingSystem":true,"koRoundIndex":true,"koTiebreakStage":true,"koBracketType":true,"wamPhase":true}}',
-      'tournament.findUnique {"where":{"id":"t1"},"select":{"type":true,"koGamesPerMatch":true}}',
+      'tournament.findUnique {"where":{"id":"t1"},"select":{"type":true,"koGamesPerMatch":true,"koRoundGames":true,"koTotalRounds":true,"koPlayAllGames":true}}',
       'pairing.findMany {"where":{"roundId":"r1"}}',
       'round.update {"where":{"id":"r1"},"data":{"status":"IN_PROGRESS"}}',
     ]);

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { StatusBar } from "@/components/board-grid/status-bar";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import type { ResolvedPublicEvent } from "@/lib/public/resolve-event";
 
 type EventTournament = ResolvedPublicEvent["tournaments"][number];
@@ -10,13 +12,6 @@ const PANEL_TONE: Record<EventTournament["status"], "live" | "warn" | "done"> = 
   IN_PROGRESS: "live",
   COMPLETED: "done",
 };
-
-function formatDateRange(from: Date | null, to: Date | null): string {
-  if (!from) return "";
-  const fmt = (d: Date) => d.toLocaleDateString();
-  if (!to || fmt(from) === fmt(to)) return fmt(from);
-  return `${fmt(from)} – ${fmt(to)}`;
-}
 
 export async function EventHub({
   event,
@@ -29,9 +24,13 @@ export async function EventHub({
   const t = await getTranslations("event");
   const tType = await getTranslations("tournamentType");
   const tLanding = await getTranslations("landing");
+  const format = await getFormat();
 
-  const dateRange = formatDateRange(event.dateFrom, event.dateTo);
+  const dateRange = format.dayRange(event.dateFrom, event.dateTo);
   const totalPlayers = participantCount;
+  const liveIds = await loadLiveTournamentIds(
+    event.tournaments.filter((trn) => trn.status === "IN_PROGRESS").map((trn) => trn.id),
+  );
   const sectionCount = event.tournaments.length;
 
   return (
@@ -52,7 +51,6 @@ export async function EventHub({
         {event.organizer && (
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
               fontSize: 11,
               letterSpacing: ".16em",
               textTransform: "uppercase",
@@ -164,7 +162,7 @@ export async function EventHub({
             >
               {event.tournaments.map((trn) => {
                 const slugOrId = trn.publicSlug ?? trn.id;
-                const trnDateRange = formatDateRange(trn.dateFrom, trn.dateTo);
+                const trnDateRange = format.dayRange(trn.dateFrom, trn.dateTo);
                 const tone = PANEL_TONE[trn.status];
                 const typeLabel = tType(trn.type as "SWISS");
                 const roundsLabel =
@@ -200,7 +198,6 @@ export async function EventHub({
                         >
                           <span
                             style={{
-                              fontFamily: "var(--bg-mono)",
                               fontSize: 10,
                               letterSpacing: ".14em",
                               textTransform: "uppercase",
@@ -209,7 +206,7 @@ export async function EventHub({
                           >
                             {kicker}
                           </span>
-                          <StatusBar status={trn.status} />
+                          <StatusBar status={trn.status} live={liveIds.has(trn.id)} />
                         </div>
                         <h3
                           style={{
@@ -232,7 +229,6 @@ export async function EventHub({
                         </div>
                         <div
                           style={{
-                            fontFamily: "var(--bg-mono)",
                             fontSize: 11,
                             color: "var(--bg-ink2)",
                             display: "flex",

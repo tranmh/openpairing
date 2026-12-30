@@ -1,5 +1,6 @@
 // src/app/public/tournaments/[slugOrId]/__tests__/public-standings-characterization.test.tsx
 import { describe, test, expect, vi, beforeAll, afterAll } from "vitest";
+import { isKnockoutTournament } from "@/lib/tournament-types";
 
 /**
  * Characterization of the PUBLIC standings page (the public tournament landing)
@@ -20,6 +21,7 @@ import { describe, test, expect, vi, beforeAll, afterAll } from "vitest";
 vi.mock("@/lib/db", async () => ({
   db: (await import("@/test/report-page-harness")).fakeDb,
 }));
+vi.mock("@/components/public/public-bracket-section", () => ({ PublicBracketSection: () => <p>the bracket</p> }));
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => {
     throw new Error(`NEXT_REDIRECT ${to}`);
@@ -116,7 +118,7 @@ async function pin(fixture: Fixture, search: Search) {
 const ROUNDS: (string | undefined)[] = [undefined, "1"];
 const CATEGORIES: (string | undefined)[] = [undefined, "c-u18", "c-w2000", "unknown"];
 
-describe.each(TOURNAMENT_TYPES)("%s", (tournamentType) => {
+describe.each(TOURNAMENT_TYPES.filter((t) => !isKnockoutTournament(t)))("%s", (tournamentType) => {
   for (const round of ROUNDS) {
     for (const category of CATEGORIES) {
       test(`round=${round ?? "-"} category=${category ?? "-"}`, async () => {
@@ -148,6 +150,12 @@ describe.each(TOURNAMENT_TYPES)("%s", (tournamentType) => {
       `./__snapshots__/public-standings/${tournamentType}.html`,
     );
   });
+});
+
+test.each(TOURNAMENT_TYPES.filter(isKnockoutTournament))("%s: the address shows the bracket, no table", async (type) => {
+  const { html } = await render(buildFixture(type), {});
+  expect(html).toContain("the bracket");
+  expect(html).not.toContain("<table");
 });
 
 test("full markup: SWISS filtered by the AGE category", async () => {

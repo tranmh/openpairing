@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { ReportHeader } from "./report-header";
-import { formatScore } from "@/lib/reports/format";
 import {
   OFFICIAL_FIRST_RATING_MIN_GAMES,
   type OfficialDwzEvaluation,
@@ -34,6 +34,7 @@ function signed(value: number): string {
 
 export function OfficialDwzReport({ tournament, evaluation }: OfficialDwzReportProps) {
   const t = useTranslations("reports");
+  const format = useFormat();
   const algorithmLabel =
     evaluation.algorithm === "aljechin"
       ? t("officialDwzAlgorithmAljechin")
@@ -111,9 +112,9 @@ export function OfficialDwzReport({ tournament, evaluation }: OfficialDwzReportP
                   <td className="px-3 py-1.5">{row.name}</td>
                   <td className="px-3 py-1.5 text-end tabular-nums">{oldDwz(row)}</td>
                   <td className="px-3 py-1.5 text-end tabular-nums">{row.games}</td>
-                  <td className="px-3 py-1.5 text-end tabular-nums">{formatScore(row.points)}</td>
+                  <td className="px-3 py-1.5 text-end tabular-nums">{format.score(row.points)}</td>
                   <td className="px-3 py-1.5 text-end tabular-nums">
-                    {row.expected === null ? "—" : row.expected.toFixed(2)}
+                    {row.expected === null ? "—" : format.tiebreak(row.expected)}
                   </td>
                   <td className="px-3 py-1.5 text-end tabular-nums">{row.performance ?? "—"}</td>
                   <td className="px-3 py-1.5 text-end tabular-nums font-medium">

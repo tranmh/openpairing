@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { RoundSummary } from "./pairing-types";
@@ -32,6 +33,7 @@ export function TeamRoundTabs({
   scheduleMap?: Record<number, string>;
 }) {
   const tType = useTranslations("tournamentType");
+  const format = useFormat();
   // Which system paired each round, once rounds of several systems are listed.
   const roundSystems = roundSystemLabels(rounds);
 
@@ -71,7 +73,7 @@ export function TeamRoundTabs({
             )}
             {scheduleMap?.[r.roundNumber] && (
               <span className="text-[10px] font-normal opacity-70">
-                {new Date(scheduleMap[r.roundNumber]).toLocaleDateString([], { month: "short", day: "numeric" })}
+                {format.instantDayMonth(scheduleMap[r.roundNumber])}
               </span>
             )}
           </span>

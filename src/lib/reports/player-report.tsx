@@ -9,6 +9,7 @@
  * replace the HTML implementation with the React PDF document below.
  */
 
+import { localeFormat } from "@/lib/locale-format";
 import { db } from "@/lib/db";
 import { loadPlayerDwzHistory } from "@/lib/dwz/loader";
 import { performanceRating } from "@/lib/dwz/formulas";
@@ -185,10 +186,10 @@ export async function renderReportHtml(data: ReportData, locale: string): Promis
 <p class="muted">${e(data.player.club ?? "")}</p>
 <h2>${e(data.tournament.name)}</h2>
 <p>
-  <span class="kpi"><strong>${t("score")}:</strong> ${data.totalScore}</span>
+  <span class="kpi"><strong>${t("score")}:</strong> ${localeFormat(locale).score(data.totalScore)}</span>
   <span class="kpi"><strong>${t("ratingChange")}:</strong> ${data.player.ratingOld} → ${data.player.ratingNew ?? "—"} (${data.player.delta != null ? (data.player.delta > 0 ? "+" : "") + data.player.delta : "—"})</span>
   <span class="kpi"><strong>${t("performance")}:</strong> ${data.player.perfRating ?? "—"}</span>
-  <span class="kpi"><strong>${t("entryFee")}:</strong> ${data.feeStatus}${data.feeAmount ? ` (${data.feeAmount.toFixed(2)})` : ""}</span>
+  <span class="kpi"><strong>${t("entryFee")}:</strong> ${data.feeStatus}${data.feeAmount ? ` (${localeFormat(locale).tiebreak(data.feeAmount)})` : ""}</span>
 </p>
 ${achievements ? `<p><strong>${t("achievements")}:</strong> ${achievements}</p>` : ""}
 <table><thead><tr><th>${t("round")}</th><th>${t("opponent")}</th><th>${t("color")}</th><th>${t("result")}</th><th>${t("dwzAfter")}</th></tr></thead><tbody>${rows}</tbody></table>

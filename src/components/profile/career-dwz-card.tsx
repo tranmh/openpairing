@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import {
   LineChart,
   Line,
@@ -20,7 +21,7 @@ interface Props {
 
 export function CareerDwzCard({ series }: Props) {
   const t = useTranslations("playerProfile.career");
-  const locale = useLocale();
+  const format = useFormat();
 
   if (series.length < 2) return null;
 
@@ -29,12 +30,7 @@ export function CareerDwzCard({ series }: Props) {
     rating: p.ratingNew,
     delta: p.delta,
     cumulative: p.cumulativeDelta,
-    date: p.tournamentDate
-      ? new Date(p.tournamentDate).toLocaleDateString(locale, {
-          year: "numeric",
-          month: "short",
-        })
-      : "—",
+    date: format.month(p.tournamentDate) || "—",
   }));
 
   const finalDelta = series[series.length - 1].cumulativeDelta;
@@ -103,7 +99,6 @@ export function CareerDwzCard({ series }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontFamily: "var(--bg-mono)",
                 fontSize: 11,
               }}
             />

@@ -21,7 +21,7 @@ export interface TournamentTabsOptions {
   onlinePlay?: boolean;
 }
 
-import { isTeamTournament } from "@/lib/tournament-types";
+import { isKnockoutTournament, isTeamTournament } from "@/lib/tournament-types";
 
 export function getTournamentTabs(options: TournamentTabsOptions): TournamentTab[] {
   const {
@@ -43,11 +43,10 @@ export function getTournamentTabs(options: TournamentTabsOptions): TournamentTab
     tabs.push({ labelKey: "teams", path: "/teams" });
   }
 
-  tabs.push(
-    { labelKey: "pairings", path: "/pairings" },
-    { labelKey: "standings", path: "/standings" },
-    { labelKey: "reports", path: "/reports" },
-  );
+  tabs.push({ labelKey: "pairings", path: "/pairings" });
+  // A knockout has its bracket, no table.
+  if (!isKnockoutTournament(tournamentType)) tabs.push({ labelKey: "standings", path: "/standings" });
+  tabs.push({ labelKey: "reports", path: "/reports" });
 
   // Online play: the live boards. Read-only visitors may watch (the page
   // hides every control and the chat input for them).

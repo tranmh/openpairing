@@ -10,7 +10,7 @@ import type { ReactElement } from "react";
 // src/test/setup-intl.ts) drops interpolation params, so we override it
 // locally to append them (JSON-stringified) — needed to observe the
 // `{ teams: boardTeams }` join and the `{ criterion }` label. Same direct-call
-// technique as bracket-tree.test.tsx: no ReactDOM render (this project has no jsdom).
+// technique as pairings-checklist.test.tsx: no ReactDOM render (this project has no jsdom).
 vi.mock("next-intl", () => ({
   useTranslations: (namespace: string) => (key: string, params?: Record<string, unknown>) =>
     `${namespace}.${key}${params ? ` ${JSON.stringify(params)}` : ""}`,

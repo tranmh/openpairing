@@ -26,9 +26,9 @@ describe("tiebreakLabelKey", () => {
     expect(tiebreakName({ type: "BUCHHOLZ_CUT1", abbreviation: "BuC1" }, t)).toBe("Buchholz Cut 1");
   });
 
-  it("a type without a key: the English label, else the abbreviation", () => {
+  it("a type without a key: the abbreviation", () => {
     const t = () => "never";
-    expect(tiebreakName({ type: "SUM_BUCHHOLZ_VARIABLE", abbreviation: "BucS" }, t)).toBe("Sum of Buchholz");
+    expect(tiebreakName({ type: "TEAM_SONNEBORN_BERGER_2", abbreviation: "SB2" }, t)).toBe("SB2");
     expect(tiebreakName({ type: "toString", abbreviation: "X" }, t)).toBe("X");
   });
 });

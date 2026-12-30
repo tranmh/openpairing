@@ -29,6 +29,7 @@ import type {
   SortingDisplay,
 } from "@/generated/prisma/client";
 import type { ReportTournamentInfo } from "@/lib/reports/types";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { resolveChess960Sp } from "@/lib/chess960";
 import { isBracketSystem, isKnockoutTournament, isTeamTournament } from "@/lib/tournament-types";
@@ -154,7 +155,7 @@ export const EXCEL_TOURNAMENT_INCLUDE = {
     orderBy: { roundNumber: "asc" },
     include: {
       pairings: {
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
         include: {
           // ratingInternational: the opponent rating of the player cards.
           whitePlayer: {
@@ -346,6 +347,7 @@ export interface ExcelReportRoundInput {
     whitePlayer: { id: string } | null;
     blackPlayer: { id: string } | null;
     result: GameResult;
+    encounterResults?: unknown;
   }[];
   teamPairings: {
     homeTeam: { id: string };
@@ -421,6 +423,7 @@ export function buildIt1Data(
           whitePlayerId: pr.whitePlayerId,
           blackPlayerId: pr.blackPlayerId,
           result: pr.result,
+          encounterResults: pr.encounterResults,
         })),
       })),
   );
@@ -477,7 +480,7 @@ export function buildRatingReportData(
         }
       }
     } else {
-      for (const pairing of round.pairings) {
+      for (const pairing of round.pairings.flatMap(expandEncounter)) {
         games.push({
           roundNumber: round.roundNumber,
           whitePlayerId: pairing.whitePlayerId,
@@ -826,6 +829,7 @@ export const EXCEL_REPORTS: {
   // Print-only in v1: admins read the official DWZ evaluation on the page,
   // with its banner (approximated probability table).
   "official-dwz": null,
+  upsets: null,
   // Team leagues (Phase 6): the print report's data (`league-reports.ts`,
   // the director's view), a division of a league season only (the route
   // refuses any other tournament through `isReportAvailable`).

@@ -86,7 +86,7 @@ export default function RegisterPage() {
         }}
       >
         <div className="bg-form-card" style={{ width: "100%", maxWidth: 460 }}>
-          <h2 className="bg-h2">{t("createAccount")}</h2>
+          <h1 className="bg-h2">{t("createAccount")}</h1>
           <div
             style={{
               color: "var(--bg-muted)",

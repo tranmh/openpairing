@@ -18,6 +18,7 @@
  *
  * No I/O; the route does the DB reads/writes.
  */
+import { hasEncounterGames } from "@/lib/encounter/games";
 import { orderPairingsForDisplay } from "./board-order";
 
 /** Bye results — on a single-seat row they are the bye itself. */
@@ -38,6 +39,8 @@ export interface KeepPairedRow {
   whitePlayerId: string;
   blackPlayerId: string | null;
   result: string;
+  /** The single games of an encounter (its `result` stays NOT_PLAYED until it is over). */
+  encounterResults?: unknown;
 }
 
 export interface KeepPairedSelectionInput {
@@ -70,7 +73,7 @@ export function selectKeepPaired(input: KeepPairedSelectionInput): KeepPairedSel
   const { pairings, activePlayerIds, excludedPlayerIds } = input;
 
   for (const p of pairings) {
-    if (p.blackPlayerId !== null && isEnteredGameResult(p.result)) {
+    if (p.blackPlayerId !== null && (isEnteredGameResult(p.result) || hasEncounterGames(p))) {
       return { ok: false, reason: "RESULT_ENTERED", pairingId: p.id };
     }
   }

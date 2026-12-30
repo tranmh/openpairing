@@ -11,10 +11,12 @@
  * the auto-backup, the transaction opener, the audit entry, the status sync
  * and the response.
  */
+import type { KoGamesConfig } from "@/lib/knockout/round-games";
 import { closeRequestsOfDecidedMatches } from "@/lib/league/postponement-apply";
 import type { GameResult, KoTiebreakStage, Prisma, RoundStatus, TournamentType } from "@/generated/prisma/client";
 import type { BlockInstance } from "@/lib/blocks/response";
 import { koOutcomeChangeBlock, snapshotKoOutcome } from "./ko-later-round";
+import type { RecalculateRequest } from "./ko-recalculate";
 import {
   applyIndividualResults,
   applyTeamBoardResults,
@@ -25,6 +27,8 @@ import {
   recomputeAffectedTeamMatchScores,
   writeRoundStatus,
 } from "./apply";
+import { encounterConfigOfRound, type EncounterColumns } from "@/lib/encounter/config";
+import { planResultEntries, type ResultEntry, type ResultEntryChange } from "./encounter-entry";
 import { matchAwaitsLineups, matchAwaitsReport } from "@/lib/league/match-decided";
 import { isStruckMatch, loadStruckTeamsOf, struckMatchBlock } from "@/lib/league/struck-matches";
 import { individualRoundStatusAfterEntry, roundCompletedBy, teamRoundStatusAfterEntry } from "./round-status";
@@ -33,7 +37,6 @@ import {
   classifyChanges,
   validateIndividualResults,
   validateTeamBoardResults,
-  type ClassifiedChange,
   type ResultValidationError,
 } from "./validate";
 
@@ -83,7 +86,7 @@ export async function lockRoundForEntry(
 export type EnteredResults = {
   ok: true;
   overrideCount: number;
-  changes: ClassifiedChange[];
+  changes: ResultEntryChange[];
   /** This entry completed the round (`roundCompletedBy`): the next round of a schedule is announced. */
   completed: boolean;
 };
@@ -106,9 +109,12 @@ export async function enterIndividualResultsTx(
   input: {
     round: IndividualEntryRound;
     stagePairingSystem: string | null;
-    tournament: { type: TournamentType; koGamesPerMatch: number } | null;
-    results: readonly { pairingId: string; result: GameResult }[];
+    /** With the encounter columns (`ENCOUNTER_SELECT`) where the round may hold encounters. */
+    tournament: ({ type: TournamentType } & KoGamesConfig & Partial<EncounterColumns>) | null;
+    results: readonly ResultEntry[];
     overridesBefore: number;
+    /** Double elimination: whether the arbiter accepted that played matches are lost (KO_RESULT_RECALCULATE). */
+    recalculate?: RecalculateRequest;
   },
 ): Promise<EnteredResults | RoundEntryRefusal> {
   const { round, stagePairingSystem, tournament, results, overridesBefore } = input;
@@ -127,18 +133,19 @@ export async function enterIndividualResultsTx(
   });
   const lockedResultError = validateIndividualResults(lockedGames, results);
   if (lockedResultError) return { ok: false, code: "INVALID", error: lockedResultError };
-  const lockedChanges = classifyChanges(
-    new Map(lockedGames.map((p) => [p.id, p.result] as const)),
-    results.map((r) => ({ id: r.pairingId, result: r.result })),
-  );
+  // An encounter's single game is entered into the games as locked, so two
+  // devices entering different games of it both count.
+  const planned = planResultEntries(lockedGames, results, encounterConfigOfRound(tournament, { ...round, stagePairingSystem }));
+  if (!planned.ok) return { ok: false, code: "INVALID", error: planned.error };
+  const { writes, ...lockedChanges } = planned;
   if (lockedChanges.overrideCount > 0 && overridesBefore === 0) {
     return { ok: false, code: "OVERRIDE_SEEN_UNDER_LOCK" };
   }
   // A changed result may give a decided knockout match another winner
   // after a later round was paired from it (FINDING-05): refused, rolled back.
   const koSnapshot = lockedChanges.overrideCount > 0 ? await snapshotKoOutcome(tx, round.id) : null;
-  await applyIndividualResults(tx, results);
-  const koBlock = await koOutcomeChangeBlock(tx, koSnapshot);
+  await applyIndividualResults(tx, writes);
+  const koBlock = await koOutcomeChangeBlock(tx, koSnapshot, input.recalculate);
   if (koBlock) return { ok: false, code: "BLOCKED", block: koBlock };
 
   // Re-fetch pairings to see current state after updates; the status rule
@@ -147,7 +154,7 @@ export async function enterIndividualResultsTx(
   const updatedPairings = await loadRoundPairings(tx, round.id);
   const status = individualRoundStatusAfterEntry({ ...round, stagePairingSystem, status: lockedStatus }, tournament, updatedPairings);
   await writeRoundStatus(tx, round.id, status);
-  return { ok: true, ...lockedChanges, completed: roundCompletedBy(lockedStatus, status) };
+  return { ...lockedChanges, completed: roundCompletedBy(lockedStatus, status) };
 }
 
 /**

@@ -190,6 +190,8 @@ describe("the same correction in an individual KNOCKOUT (parity)", () => {
   it("classical draw corrected to a win for the Armageddon's White after the final → KO_RESULT_LATER_ROUND", async () => {
     const { world, g1 } = await individualArmageddon();
     const armWhite = roundNo(world, 2).pairings[0].whitePlayerId;
+    // The final was played: before that the two would only change seats (ko-later-round.ts).
+    roundNo(world, 3).pairings[0].result = "DRAW";
     const block = await correction(world, 1, () => {
       g1.result = g1.whitePlayerId === armWhite ? "WHITE_WIN" : "BLACK_WIN";
     });

@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { PAGE_SIZE, type FilterState } from "@/lib/landing/explorer-state";
 import type { PublicTournament, TournamentListResponse } from "@/lib/landing/types";
 
@@ -82,6 +83,8 @@ export async function loadPublicTournamentList(
     }),
   ]);
 
+  const liveIds = await loadLiveTournamentIds(items.filter((t) => t.status === "IN_PROGRESS").map((t) => t.id));
+
   const byType: Record<string, number> = {};
   for (const r of byTypeRaw) byType[r.type] = r._count._all;
   const byStatus: Record<string, number> = {};
@@ -93,6 +96,7 @@ export async function loadPublicTournamentList(
       name: t.name,
       type: t.type,
       status: t.status,
+      live: liveIds.has(t.id),
       location: t.location,
       latitude: t.latitude,
       longitude: t.longitude,

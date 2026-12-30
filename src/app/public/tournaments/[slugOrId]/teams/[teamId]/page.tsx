@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { db } from "@/lib/db";
 import { loadChromeData } from "@/lib/public/chrome-data";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getPublicTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
 import { loadPublicLeagueDivision } from "@/lib/league/public-division-load";
 import { loadPublicTeamPage } from "@/lib/league/public-team-load";
-import { formatScore } from "@/lib/reports/format";
 import { getServerBaseUrl } from "@/lib/url/server-base-url";
 import { LeagueChrome } from "@/components/league/public/league-chrome";
 import { forfeitsCell } from "@/components/league/public/stats-tables";
@@ -41,6 +41,7 @@ export default async function PublicLeagueTeamPage({ params }: { params: Promise
   if (!page) notFound();
   const t = await getTranslations("leaguePublic");
   const ts = await getTranslations("standings");
+  const format = await getFormat();
   const { basePath } = chrome;
   const event = chrome.event;
   const clubHref = page.team.clubId && event ? `/public/events/${event.slug}/clubs/${page.team.clubId}` : null;
@@ -72,8 +73,8 @@ export default async function PublicLeagueTeamPage({ params }: { params: Promise
                 {t("place", {
                   rank: page.place.rank,
                   teams: page.place.teams,
-                  mp: formatScore(page.place.matchPoints),
-                  bp: formatScore(page.place.gamePoints),
+                  mp: format.score(page.place.matchPoints),
+                  bp: format.score(page.place.gamePoints),
                 })}
               </Link>
               {page.place.afterRound !== null && (
@@ -127,7 +128,7 @@ export default async function PublicLeagueTeamPage({ params }: { params: Promise
                       <td className="num right">{p.stats?.appearances ?? 0}</td>
                       <td className="num right">{p.stats?.games ?? 0}</td>
                       <td className="num right">
-                        {p.stats ? formatScore(p.stats.points) : "–"}
+                        {p.stats ? format.score(p.stats.points) : "–"}
                         {p.stats?.official && (
                           <sup title={t("officialMark")} className="text-muted-foreground">
                             <span aria-hidden="true">†</span>
@@ -135,7 +136,7 @@ export default async function PublicLeagueTeamPage({ params }: { params: Promise
                           </sup>
                         )}
                       </td>
-                      <td className="num right">{p.stats?.percentage == null ? "–" : p.stats.percentage.toFixed(1)}</td>
+                      <td className="num right">{p.stats?.percentage == null ? "–" : format.number(p.stats.percentage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
                       <td className="num right">
                         {p.stats ? forfeitsCell(p.stats) : "–"}
                       </td>

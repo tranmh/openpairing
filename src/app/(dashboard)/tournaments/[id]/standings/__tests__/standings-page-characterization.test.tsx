@@ -1,5 +1,6 @@
 // src/app/(dashboard)/tournaments/[id]/standings/__tests__/standings-page-characterization.test.tsx
 import { describe, test, expect, vi, beforeAll, afterAll } from "vitest";
+import { isKnockoutTournament } from "@/lib/tournament-types";
 
 /**
  * Characterization of the DASHBOARD standings page before the standings dispatch
@@ -21,6 +22,7 @@ import { describe, test, expect, vi, beforeAll, afterAll } from "vitest";
 vi.mock("@/lib/db", async () => ({
   db: (await import("@/test/report-page-harness")).fakeDb,
 }));
+vi.mock("@/lib/tournament-access", async () => ({ getTournamentAccess: async () => (await import("@/test/server-page")).dashboardAccess() }));
 vi.mock("@/lib/auth", () => ({
   auth: vi.fn(async () => ({ user: { id: "u1", role: "ARBITER" } })),
 }));
@@ -120,7 +122,7 @@ async function pin(fixture: Fixture, search: Search) {
 const ROUNDS: (string | undefined)[] = [undefined, "1"];
 const CATEGORIES: (string | undefined)[] = [undefined, "c-u18", "c-w2000", "unknown"];
 
-describe.each(TOURNAMENT_TYPES)("%s", (tournamentType) => {
+describe.each(TOURNAMENT_TYPES.filter((t) => !isKnockoutTournament(t)))("%s", (tournamentType) => {
   for (const round of ROUNDS) {
     for (const category of CATEGORIES) {
       test(`round=${round ?? "-"} category=${category ?? "-"}`, async () => {
@@ -145,6 +147,10 @@ describe.each(TOURNAMENT_TYPES)("%s", (tournamentType) => {
       `./__snapshots__/standings-page/${tournamentType}.html`,
     );
   });
+});
+
+test.each(TOURNAMENT_TYPES.filter(isKnockoutTournament))("%s has no table: the page leads to the pairings", async (type) => {
+  await expect(render(buildFixture(type), {})).rejects.toThrow("NEXT_REDIRECT /tournaments/t1/pairings");
 });
 
 test("full markup: SWISS filtered by the AGE category", async () => {

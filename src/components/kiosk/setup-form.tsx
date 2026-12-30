@@ -114,7 +114,7 @@ export function KioskSetupForm({
       data-testid="kiosk-setup-form"
     >
       <div className="bg-form-card">
-        <h4>{t("setupViews")}</h4>
+        <h2>{t("setupViews")}</h2>
         <div className="bg-grid-2">
           {BUILTIN_TOKENS.filter((tok) => supportedBuiltins.includes(tok)).map(
             (tok) => (
@@ -132,7 +132,7 @@ export function KioskSetupForm({
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("externalUrls")}</h4>
+        <h2>{t("externalUrls")}</h2>
         <p style={{ color: "var(--bg-muted)", fontSize: 12, margin: "0 0 10px" }}>
           {t("externalUrlsHelp")}
         </p>
@@ -196,7 +196,7 @@ export function KioskSetupForm({
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("setupBehavior")}</h4>
+        <h2>{t("setupBehavior")}</h2>
         <label style={{ ...CHECKBOX_ROW, marginBottom: 4 }}>
           <input
             type="checkbox"

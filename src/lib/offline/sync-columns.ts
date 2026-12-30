@@ -197,6 +197,7 @@ export const SYNC_MODELS: Readonly<Record<string, SyncModelPolicy>> = {
     why: "a portal / feed submission made before the checkout (new ones are refused during it, a venue feed's suggestions are not) stays while its game does",
   },
   ResultDispute: { kind: "kept", why: "a dispute raised before the checkout stays while its game and player do" },
+  ArmageddonBid: { kind: "kept", why: "the players' bids before an Armageddon stay while its game and player do" },
   PostponementRequest: {
     kind: "kept",
     why: "postponement requests are online only (team leagues, Phase 3; offline the arbiter sets the date directly): a request stays while its match does",
@@ -211,6 +212,8 @@ export const SYNC_MODELS: Readonly<Record<string, SyncModelPolicy>> = {
   MagicLinkToken: { kind: "kept", why: "portal sign-ins: players stay signed in while their player row does" },
   Highlight: { kind: "kept", why: "feed items of a player stay while the player does" },
   TournamentCollaborator: { kind: "serverOnly", why: "access rights online" },
+  ClubTournament: { kind: "serverOnly", why: "the club rating the tournament counts for (club tables stay online)" },
+  ClubTournamentPlayer: { kind: "serverOnly", why: "a club admin's player assignments, by player id: a push keeps the ids" },
   TournamentBackup: { kind: "serverOnly", why: "the backups themselves (the push adds its safety backup)" },
   TournamentAuditEvent: { kind: "serverOnly", why: "the audit trail" },
   ReminderSent: { kind: "serverOnly", why: "mail bookkeeping online" },

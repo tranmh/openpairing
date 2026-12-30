@@ -17,6 +17,11 @@ import {
 import { Chess960SpChip } from "@/components/chess960/position-block";
 import { PositionOverrideDialog } from "@/components/chess960/position-override-dialog";
 import { isLockingOnlineGame } from "@/lib/pairing/locked-games";
+import type { EncounterConfig } from "@/lib/encounter/config";
+import { BoardNumber } from "./board-number";
+import { EncounterList } from "./encounter-list";
+import { quickResultProps } from "./quick-results";
+import { PlayerName } from "./player-card";
 import { ScoreBefore } from "./score-before";
 import { getDisplayRating, type PairingData } from "./pairing-types";
 
@@ -35,6 +40,7 @@ function PairingsTableBody({
   sortingDisplay,
   onResultChange,
   onSwapColors,
+  onMoveBoard,
   labels,
   chess960Game,
   readOnly = false,
@@ -43,14 +49,16 @@ function PairingsTableBody({
   pairings: PairingData[];
   status: string;
   sortingDisplay: string;
-  onResultChange: (pairingId: string, result: string) => void;
+  onResultChange: (cellId: string, result: string) => void;
   /**
    * Narrow color correction (swap White/Black on one game). Supplied only when
    * the viewer may do it on this round — see `canSwapColors` in PairingsView.
    * Omitted → no button is rendered at all.
    */
   onSwapColors?: (pairingId: string) => void;
-  labels: { bye: string; white: string; black: string; swapColors: string; scoreBefore: string };
+  /** Puts a pairing on another board; omitted → the number is plain text. */
+  onMoveBoard?: (pairingId: string, board: number) => unknown;
+  labels: { bye: string; white: string; result: string; black: string; swapColors: string; scoreBefore: string };
   /** GAME mode: render a per-game SP chip (+ override while not completed). */
   chess960Game?: { tournamentId: string; roundNumber: number; onUpdated: () => void } | null;
   /** Read-only viewer: results render as plain text, no override controls. */
@@ -65,19 +73,7 @@ function PairingsTableBody({
         return (
           <tr key={pairing.id}>
             <td className="num">
-              <span
-                className="rank"
-                style={{
-                  background: "var(--bg-accent)",
-                  color: "var(--bg-inv)",
-                  padding: "2px 6px",
-                  display: "inline-block",
-                  minWidth: 22,
-                  textAlign: "center",
-                }}
-              >
-                {pairing.boardNumber}
-              </span>
+              <BoardNumber board={pairing.boardNumber} onMove={onMoveBoard && !isBye ? (board) => onMoveBoard(pairing.id, board) : undefined} />
               {chess960Game && pairing.blackPlayer !== null && pairing.chess960Sp != null && (
                 <span style={{ marginLeft: 6, display: "inline-flex", alignItems: "center", gap: 4 }}>
                   <Chess960SpChip sp={pairing.chess960Sp} />
@@ -101,7 +97,7 @@ function PairingsTableBody({
               )}
             </td>
             <td className="cell-white" data-label={labels.white} style={{ fontWeight: 500 }}>
-              {pairing.whitePlayer.name}
+              <PlayerName id={pairing.whitePlayer.id} name={pairing.whitePlayer.name} />
               <span className="num" style={{ marginLeft: 8, color: "var(--bg-muted)" }}>
                 ({getDisplayRating(pairing.whitePlayer, sortingDisplay)})
               </span>
@@ -133,7 +129,7 @@ function PairingsTableBody({
                     disabled={status === "COMPLETED"}
                     items={RESULT_OPTIONS_AS_ITEMS}
                   >
-                    <SelectTrigger className="h-8 w-28 mx-auto">
+                    <SelectTrigger className="h-8 w-28 mx-auto" aria-label={`${labels.result}: ${pairing.whitePlayer.name} – ${pairing.blackPlayer?.name ?? ""}`} {...quickResultProps(pairing.result, (result) => onResultChange(pairing.id, result))}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -166,7 +162,7 @@ function PairingsTableBody({
                 <span style={{ color: "var(--bg-muted)" }}>{labels.bye}</span>
               ) : (
                 <>
-                  <span style={{ fontWeight: 500 }}>{pairing.blackPlayer!.name}</span>
+                  <span style={{ fontWeight: 500 }}><PlayerName id={pairing.blackPlayer!.id} name={pairing.blackPlayer!.name} /></span>
                   <span className="num" style={{ marginLeft: 8, color: "var(--bg-muted)" }}>
                     ({getDisplayRating(pairing.blackPlayer!, sortingDisplay)})
                   </span>
@@ -188,22 +184,46 @@ export function PairingsTable({
   playerGroups,
   onResultChange,
   onSwapColors,
+  onMoveBoard,
   labels,
   chess960Game,
   readOnly = false,
   scoresBefore,
+  encounter = null,
 }: {
   pairings: PairingData[];
   status: string;
   sortingDisplay: string;
   playerGroups?: Record<string, string>;
-  onResultChange: (pairingId: string, result: string) => void;
+  /** Several games per pairing (the round's encounter rules): shown as match blocks. */
+  encounter?: EncounterConfig | null;
+  onResultChange: (cellId: string, result: string) => void;
   onSwapColors?: (pairingId: string) => void;
+  /** Puts a pairing on another board; omitted → the number is plain text. */
+  onMoveBoard?: (pairingId: string, board: number) => unknown;
   labels: { bd: string; white: string; result: string; black: string; bye: string; group: string; swapColors: string; scoreBefore: string };
   chess960Game?: { tournamentId: string; roundNumber: number; onUpdated: () => void } | null;
   readOnly?: boolean;
   scoresBefore?: Record<string, number>;
 }) {
+  if (encounter) {
+    return (
+      <EncounterList
+        pairings={pairings}
+        config={encounter}
+        status={status}
+        sortingDisplay={sortingDisplay}
+        readOnly={readOnly}
+        scoresBefore={scoresBefore}
+        labels={labels}
+        chess960Game={chess960Game}
+        onResultChange={onResultChange}
+        onSwapColors={onSwapColors}
+        onMoveBoard={onMoveBoard}
+      />
+    );
+  }
+
   // Group pairings by WAM group if playerGroups is provided
   if (playerGroups) {
     const grouped = new Map<string, PairingData[]>();
@@ -239,6 +259,7 @@ export function PairingsTable({
                     sortingDisplay={sortingDisplay}
                     onResultChange={onResultChange}
                     onSwapColors={onSwapColors}
+                    onMoveBoard={onMoveBoard}
                     labels={labels}
                     chess960Game={chess960Game}
                     readOnly={readOnly}
@@ -271,6 +292,7 @@ export function PairingsTable({
             sortingDisplay={sortingDisplay}
             onResultChange={onResultChange}
             onSwapColors={onSwapColors}
+            onMoveBoard={onMoveBoard}
             labels={labels}
             chess960Game={chess960Game}
             readOnly={readOnly}

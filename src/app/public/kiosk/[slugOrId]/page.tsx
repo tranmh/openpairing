@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { encounterConfigOf } from "@/lib/encounter/config";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
 import { DEFAULT_KIOSK_CONFIG, parseKioskConfig, type KioskConfig } from "@/lib/kiosk/parse-config";
 import { loadIsLeagueDivision } from "@/lib/league/played-matches-load";
@@ -110,6 +111,7 @@ export default async function KioskPage({
         currentRoundNumber: fallbackRound,
         chess960: tournament.chess960,
         onlinePlay: tournament.onlinePlay,
+        encounters: encounterConfigOf(tournament) !== null,
       }}
       config={config}
       initialSnapshots={initial}

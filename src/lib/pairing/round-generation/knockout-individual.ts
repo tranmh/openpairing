@@ -1,8 +1,11 @@
+import { koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
   advancePlayers as advanceKoPlayers,
   aggregateAcrossTiebreakChain,
+  armageddonSlots,
+  latestGamesBySlot,
   applyManualResolutions,
   withdrawnTieWalkovers,
   unplayedTiedSlots,
@@ -26,6 +29,8 @@ import type { KoTiebreakStage } from "@/generated/prisma/client";
 import type { RoundGenerationContext } from "./context";
 import type { KnockoutContext } from "./knockout";
 import { planDoubleElimRound } from "./knockout-double-elim";
+import { planSplitStart, splitOrder } from "./knockout-split-start";
+import { startsSplit } from "@/lib/knockout/split-start";
 import { persistGeneratedRound } from "./persist-round";
 import {
   makePlan,
@@ -161,13 +166,18 @@ export async function planIndividualKnockoutRound(
     if (orderedPlayerIds.length < 2) {
       return refused(refusalAnswer(ctx, "minTwoActivePlayersRequired"));
     }
+    // Double elimination with a split start: both brackets open side by side.
+    if (isDoubleElim && startsSplit(tournament)) {
+      const chosen = await db.player.findMany({ where: { tournamentId: id, active: true }, select: { id: true, koBracket: true } });
+      return planSplitStart(ctx, splitOrder(chosen, orderedPlayerIds, stageSeeded ? null : koPlayers, tournament.koSeedingMethod));
+    }
     const bracketSlots = generateBracketFromPlayerIds(orderedPlayerIds);
     const { playableSlots, byeAdvancers } = resolveByes(bracketSlots);
-    const koRound = generateKoRoundPairings(playableSlots, tournament.koGamesPerMatch);
     // See KNOCKOUT_TEAM R1 for rationale. N is the bracket's field:
     // the qualifier count for a stage-seeded KO, the whole active field
     // for a stage-0 one.
     const koTotalRounds = Math.max(1, Math.log2(nextPowerOf2(orderedPlayerIds.length)));
+    const koRound = generateKoRoundPairings(playableSlots, koGamesOfRound({ ...tournament, koTotalRounds }, { koRoundIndex: 0 }));
 
     // The matches, then the bye pairings (auto-advance).
     const rows = koMatchRows(koRound.matches, byeResult);
@@ -274,7 +284,7 @@ export async function planIndividualKnockoutRound(
     }
 
     const advanced = advanceKoPlayers(matchResults, {
-      armageddon: prevRound.koTiebreakStage === "ARMAGEDDON",
+      armageddon: armageddonSlots(chainRounds),
     });
 
     // Apply any manual resolutions the arbiter recorded against the
@@ -307,7 +317,7 @@ export async function planIndividualKnockoutRound(
       // tiebreak game; the arbiter decides who goes through (D4 Q4).
       const unplayed = unplayedTiedSlots(
         advanced.tiedMatches.map((m) => m.slotNumber),
-        prevRound.pairings,
+        latestGamesBySlot(chainRounds),
       );
       if (next === null || unplayed.size > 0) {
         const answered =
@@ -442,7 +452,7 @@ export async function planIndividualKnockoutRound(
     const thirdPlaceRows = (): PlannedPairing[] =>
       generateKoRoundPairings(
         createThirdPlaceSlots(losers[0], losers[1]),
-        tournament.koGamesPerMatch,
+        koGamesOfRound(tournament, { koBracketType: "THIRD_PLACE" }),
         koOpponentHistory,
       ).matches.map((match) => ({
         boardNumber: match.boardNumber,
@@ -485,7 +495,7 @@ export async function planIndividualKnockoutRound(
 
     const koRound = generateKoRoundPairings(
       nextSlots,
-      tournament.koGamesPerMatch,
+      koGamesOfRound(tournament, { koRoundIndex: (prevRound.koRoundIndex ?? 0) + 1 }),
       koOpponentHistory,
     );
 
@@ -540,7 +550,7 @@ async function planThirdPlaceTiebreak(
 
   const next = nextTiebreakStage(tail.koTiebreakStage as KoTiebreakStage | null, tournament.koTiebreakPolicy);
   // A double-forfeited third-place match: no tiebreak game, the arbiter decides.
-  const unplayed = unplayedTiedSlots(tiedMatches.map((m) => m.slotNumber), tail.pairings);
+  const unplayed = unplayedTiedSlots(tiedMatches.map((m) => m.slotNumber), latestGamesBySlot(chain));
   if (next === null || unplayed.size > 0) {
     return refused(koTiedAnswer(ctx, {
       roundNumber: tail.roundNumber,
@@ -594,7 +604,8 @@ export async function persistIndividualKnockoutRound(
   if (plan.variant === "first") {
     const koTotalRounds = plan.data.koTotalRounds as number;
     // The matches, then the bye pairings (auto-advance).
-    const persisted = await persistGeneratedRound(ctx, [plan.rounds[0]], {
+    // One round; a split start (double elimination) opens both brackets.
+    const persisted = await persistGeneratedRound(ctx, plan.rounds, {
       placeholder: { kind: "discardLeftover" },
       // Stage mirror (step M): KO stages keep `rounds = 0` (derived from the
       // bracket — koTotalRounds lives on the tournament), so only the status

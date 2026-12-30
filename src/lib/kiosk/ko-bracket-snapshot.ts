@@ -13,28 +13,26 @@ import type { KioskKoBracketSnapshot, KioskStageContext } from "./types";
 import { fetchTournamentMeta, liveGameRefsForRound, now } from "./shared";
 import { loadKioskStages } from "./stage-pipeline";
 
+/**
+ * The stage whose bracket is on show: the active one when it is a bracket,
+ * else the last bracket stage (a finished knockout stays the interesting
+ * picture while a placement play-off runs). Null for a tournament of one stage.
+ */
+export function bracketStageOf(pipeline: Awaited<ReturnType<typeof loadKioskStages>>) {
+  if (!pipeline.multiStage) return null;
+  if (pipeline.activeStage && isKnockoutSystem(pipeline.activeStage.pairingSystem)) return pipeline.activeStage;
+  return [...pipeline.stages].reverse().find((stage) => isKnockoutSystem(stage.pairingSystem)) ?? null;
+}
+
 export async function getKoBracketSnapshot(
   tournamentId: string,
 ): Promise<KioskKoBracketSnapshot> {
   const t = await fetchTournamentMeta(tournamentId);
   const pipeline = await loadKioskStages(tournamentId);
-  // The bracket to draw is the pipeline's bracket STAGE — the active one when it is a
-  // bracket, otherwise the last bracket stage there is (a finished knockout stays the
-  // interesting picture while a placement play-off runs). `t.type === "KNOCKOUT_TEAM"`
+  // The bracket to draw is the pipeline's bracket STAGE. `t.type === "KNOCKOUT_TEAM"`
   // is only correct for a classic tournament: a `SWISS_TEAM → KNOCKOUT_TEAM` pipeline
   // reports type SWISS_TEAM, and a team bracket read as individual finds no matches.
-  const bracketStage = pipeline.multiStage
-    ? ((pipeline.activeStage &&
-        isKnockoutSystem(pipeline.activeStage.pairingSystem)
-        ? pipeline.activeStage
-        : null) ??
-      [...pipeline.stages]
-        .reverse()
-        .find(
-          (stage) => isKnockoutSystem(stage.pairingSystem),
-        ) ??
-      null)
-    : null;
+  const bracketStage = bracketStageOf(pipeline);
   const isTeam = bracketStage
     ? isSystem(bracketStage.pairingSystem, "KNOCKOUT_TEAM")
     : isSystem(t.type, "KNOCKOUT_TEAM");

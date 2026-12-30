@@ -5,9 +5,9 @@
  * (`requireClubAdminsManager`, src/lib/league/officials-route.ts):
  *
  * - a CLUB_ADMIN of the club and the admin tier manage the club's admins;
- * - the club's creator gets a note: club admins are appointed by the club's
- *   admins or an administrator (final review B3 — creating a club record is
- *   no way to become its admin; the routes answer 403 `clubAdminsByAdmins`);
+ * - a creator who is no CLUB_ADMIN (a club from before the creator became its
+ *   first admin, or one removed since) gets a note: club admins are appointed
+ *   by the club's admins or an administrator (403 `clubAdminsByAdmins`);
  * - everyone else (another organizer reading the directory): no panel — the
  *   routes give them no list of the club's admins either (names and
  *   addresses are the club's business).

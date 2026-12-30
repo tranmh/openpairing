@@ -83,10 +83,13 @@ describe("formatDateShortMonth", () => {
     expect(formatDateShortMonth(d)).toBe(`05 ${month} 2026`);
   });
 
-  it("reads the date in local time, as toLocaleDateString does", () => {
-    const d = new Date(2026, 0, 1, 0, 0);
-    expect(formatDateShortMonth(d)).toBe(
-      d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-    );
+  it("keeps a plain day stored at UTC midnight, whatever the server's time zone", () => {
+    const zone = process.env.TZ;
+    process.env.TZ = "America/New_York";
+    try {
+      expect(formatDateShortMonth(new Date("2026-01-01T00:00:00.000Z"))).toBe("01 Jan 2026");
+    } finally {
+      process.env.TZ = zone;
+    }
   });
 });

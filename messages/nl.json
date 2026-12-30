@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Te veel pogingen vanaf dit apparaat. Wacht een paar minuten en probeer het opnieuw, of vraag het de arbiter.",
     "slipTournamentFinished": "Het toernooi is afgelopen: geen nieuwe toegangsbonnen meer.",
     "seasonKindLocked": "Dit seizoen is gekoppeld aan het seizoen ervoor of erna: het blijft een competitieseizoen.",
-    "seasonKindHasLeagueData": "Dit seizoen bevat competitiegegevens ({squads} selectie-items, {officials} teamfunctionarissen, {reports} wedstrijdverslagen): het blijft een competitieseizoen."
+    "seasonKindHasLeagueData": "Dit seizoen bevat competitiegegevens ({squads} selectie-items, {officials} teamfunctionarissen, {reports} wedstrijdverslagen): het blijft een competitieseizoen.",
+    "encounterPlayerResults": "Bij meerdere partijen per ronde voert de arbiter de resultaten in.",
+    "encounterExportUnsupported": "Dit bestandsformaat kan geen meerdere partijen per ronde bevatten. Gebruik de Excel- of DWZ-export."
   },
   "errorPage": {
     "title": "Er ging iets mis.",
@@ -560,23 +562,23 @@
     "printExport": "Afdrukken en exporteren",
     "reviewSignups": "Aanmeldingen evalueren",
     "attendanceTracking": "Volgen van aanwezigheid",
-    "organizer": "Organisator:",
-    "chiefArbiterLabel": "Hoofdarbiter:",
-    "directorLabel": "Toernooileider:",
-    "federationLabel": "Federatie:",
-    "dateLabel": "Datum:",
-    "ratedFideLabel": "FIDE-gerated:",
-    "ratedNationalLabel": "Nationaal gerated:",
-    "createdByLabel": "Aangemaakt door:",
+    "organizer": "Organisator",
+    "chiefArbiterLabel": "Hoofdarbiter",
+    "directorLabel": "Toernooileider",
+    "federationLabel": "Federatie",
+    "dateLabel": "Datum",
+    "ratedFideLabel": "FIDE-gerated",
+    "ratedNationalLabel": "Nationaal gerated",
+    "createdByLabel": "Aangemaakt door",
     "getStartedTitle": "Beginnen",
     "getStartedBody": "Je toernooi is leeg. Kies een van de onderstaande acties om te beginnen.",
     "addPlayersManually": "Spelers handmatig toevoegen",
     "importTrfFile": "TRF-bestand importeren",
     "openSelfRegistration": "Open zelfregistratie",
     "getStartedHint": "Zodra spelers zijn toegevoegd, kunt u ronde 1 indelen.",
-    "locationLabel": "Locatie:",
-    "timeControlLabel": "Bedenktijd:",
-    "roundsInfoLabel": "Rondes:",
+    "locationLabel": "Locatie",
+    "timeControlLabel": "Bedenktijd",
+    "roundsInfoLabel": "Rondes",
     "duplicate": "Dupliceren",
     "duplicating": "Dupliceren...",
     "duplicateFailed": "Dupliceren van toernooi is mislukt",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} e-mail(s) verzonden, {failed} mislukt; verstuur opnieuw om het nog eens te proberen.",
       "error": "De rapporten konden niet worden verstuurd.",
       "notPublishedReason": "Pas na publicatie: daarvoor zijn het spelersportaal en de rapporten niet openbaar."
-    }
+    },
+    "pairedRoundLabel": "Ingedeelde ronde",
+    "overdueBadge": "Einddatum verstreken",
+    "overdueHint": "De einddatum ({date}) is verstreken, maar het toernooi loopt nog. Voer ontbrekende uitslagen in en rond het toernooi af, of wijzig de einddatum.",
+    "koRoundGamesHint": "Een eigen aantal voor een ronde stelt u in op de paringspagina onder „Partijen per ronde”.",
+    "koPlayAllGames": "Alle partijen spelen",
+    "koPlayAllGamesHelp": "Uit: een match eindigt zodra hij beslist is. Aan: alle reguliere partijen worden ook daarna gespeeld.",
+    "koArmageddonBidding": "Bieden op zwart in de armageddon",
+    "koArmageddonBiddingHelp": "Spelers bieden via hun eigen account of bij de arbiter. Het laagste bod heeft zwart, en remise is genoeg.",
+    "koArmageddonMaxTime": "Maximale tijd in de armageddon",
+    "koArmageddonMaxTimeHelp": "In minuten en seconden, bijv. 5:00. Dat is de tijd van wit en het hoogste bod.",
+    "koAllStartUpper": "Iedereen begint in het bovenste schema",
+    "koAllStartUpperHelp": "Uit: de best geplaatste helft begint in het bovenste schema, de andere helft direct in het onderste, waar de eerste nederlaag uitschakelt. De verdeling is vóór ronde 1 te wijzigen op de pagina met indelingen."
   },
   "tournamentType": {
     "SWISS": "Zwitsers systeem",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "De groepen konden niet worden ingedeeld.",
     "moveGroupKept": "{name} blijft in groep {group}: het schema heeft deze speler al ingedeeld in ronde(n) {rounds}, dus groep {requested} is niet toegepast.",
     "moveGroupKeptByes": "{name} blijft in groep {group}: de byes van de late inschrijving in ronde(n) {rounds} tellen als indelingen van het schema, dus groep {requested} is niet toegepast.",
-    "accessSlipsLink": "Toegangsbonnen voor de telefoons van spelers"
+    "accessSlipsLink": "Toegangsbonnen voor de telefoons van spelers",
+    "fixedBoard": "Vast bord",
+    "fixedBoardHint": "Blijft in elke ronde gelijk. Alle andere paringen gaan naar de vrije borden."
   },
   "playerImport": {
     "title": "Spelers importeren uit CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "De wedstrijdscore telt de officiële uitslag",
     "officialScoreBoard": "officieel: {result}",
     "lineupsNotPublic": "Opstellingen nog niet gepubliceerd.",
-    "matchStruck": "Nietig verklaard: een team heeft zich teruggetrokken, deze wedstrijd telt voor niemand mee (SVW WTO § 8 (2))."
+    "matchStruck": "Nietig verklaard: een team heeft zich teruggetrokken, deze wedstrijd telt voor niemand mee (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Toetsen: 1 = links wint, 0 = rechts wint, 2 of 5 = remise. Daarna gaat de selectie naar de volgende partij.",
+      "order": "Volgorde",
+      "byMatch": "Match voor match",
+      "byGame": "Eerst partij 1 van alle matches, dan partij 2"
+    },
+    "board": {
+      "changeLabel": "Bord {board} wijzigen",
+      "failed": "Het bord kon niet worden gewijzigd.",
+      "swapped": "Borden {a} en {b} verwisseld.",
+      "conflict": "{a} heeft vast bord {boardA}, {b} vast bord {boardB}. Er wordt gespeeld aan bord {board}. Beslis zelf.",
+      "elsewhere": "{name} heeft vast bord {fixed}, maar zit aan bord {board}.",
+      "use": "Naar bord {board} verplaatsen"
+    }
   },
   "exclusion": {
     "manageExclusions": "Uitsluitingen beheren",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Cel: plaats van de tegenstander in deze tabel en behaalde bordpunten; daaronder de matchpunten na de ronde. + = bye.",
     "progressEmpty": "Nog geen afgeronde rondes.",
     "progressColPlace": "Plaats",
-    "progressKoWinnerRound": "Winnaars R{n}",
-    "progressKoLoserRound": "Verliezers R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "gewonnen",
     "progressKoLost": "verloren",
     "progressKoOpen": "open",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "teruggetrokken",
     "leagueSeasonClub": "Club: {club}",
     "leagueSeasonNoFixtures": "Nog geen wedstrijden vastgesteld.",
-    "leagueSeasonNoTeams": "Geen teams."
+    "leagueSeasonNoTeams": "Geen teams.",
+    "noRows": "Geen gegevens beschikbaar.",
+    "upsets": "Grootste verrassingen"
   },
   "layoutConfig": {
     "title": "Opmaakconfiguratie",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (team)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (Team)",
       "TEAM_DIRECT_ENCOUNTER": "Onderling resultaat (team)",
-      "TEAM_BERLIN": "Berlijnse telling (Team)"
+      "TEAM_BERLIN": "Berlijnse telling (Team)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partijverschil",
+      "SUM_BUCHHOLZ_VARIABLE": "Som van Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Gemiddelde prestatie van de tegenstanders"
     },
     "abbreviations": {
       "POINTS": "Ptn",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "ORT",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Toernooi punten gescoord",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz berekend op teamniveau",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger berekend op teamniveau",
       "TEAM_DIRECT_ENCOUNTER": "Rangschikt gelijk geëindigde teams op hun onderlinge wedstrijden (FIDE C.07 art. 6 en 13.3); de waarde is het aantal gelijk geëindigde teams dat erachter staat.",
-      "TEAM_BERLIN": "Berlijnse telling van de directe ontmoetingen van de gelijkgespeelde teams (SVW WTO § 15 (2)), optioneel over alle wedstrijden: een gewonnen bord is punten waard (borden - bord + 1), een gelijkspel de helft daarvan"
+      "TEAM_BERLIN": "Berlijnse telling van de directe ontmoetingen van de gelijkgespeelde teams (SVW WTO § 15 (2)), optioneel over alle wedstrijden: een gewonnen bord is punten waard (borden - bord + 1), een gelijkspel de helft daarvan",
+      "ENCOUNTER_GAME_DIFFERENCE": "Gewonnen min verloren partijen over alle ontmoetingen."
     },
     "berlinAllMatches": "Over alle wedstrijden (niet alleen de directe ontmoetingen)",
     "berlinAllMatchesHelp": "Als dit niet is aangevinkt, telt alleen de Berlijnse telling van de wedstrijden die de teams tegen elkaar speelden (SVW WTO § 15 (2)); aangevinkt, de som over elke teamwedstrijd.",
@@ -1832,7 +1871,7 @@
     "rejected": "Afgewezen",
     "noRegistrations": "Geen registraties gevonden",
     "selectAllPending": "Alle openstaande aanmeldingen selecteren",
-    "processed": "{count} registratie(s) {action}",
+    "processed": "{count} registratie(s) {action, select, approved {goedgekeurd} other {afgewezen}}",
     "registrationClosed": "Registratie gesloten",
     "registrationNotOpen": "Registratie is momenteel niet open voor dit toernooi.",
     "deadlinePassed": "Registratietermijn verstreken",
@@ -1947,7 +1986,8 @@
     "games": "Partijen",
     "photos": "Foto's",
     "division": "Divisie",
-    "statistics": "Statistieken"
+    "statistics": "Statistieken",
+    "upsets": "Verrassingen"
   },
   "publicRegistration": {
     "playerDetails": "Spelerdetails",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Kon resultaat niet bevestigen",
     "resultDisputed": "Uitslag betwist. De arbiter zal dit controleren.",
     "failedDispute": "Het resultaat kon niet worden betwist",
-    "onlineResultNote": "Deze partij wordt online gespeeld. De uitslag wordt automatisch ingevoerd wanneer de partij eindigt."
+    "onlineResultNote": "Deze partij wordt online gespeeld. De uitslag wordt automatisch ingevoerd wanneer de partij eindigt.",
+    "encounterResultNote": "De arbiter voert de resultaten van de partijen in."
   },
   "portalCheckIn": {
     "checkedIn": "Ingecheckt",
@@ -2249,7 +2290,8 @@
       "greeting": "Hoi {name},",
       "intro": "Je Zwitserse manager account is voor je opgezet. Klik hieronder om in te loggen.",
       "cta": "Meld je nu aan"
-    }
+    },
+    "registrationNoticeSubject": "Nieuwe aanmelding: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Toernooinaam is verplicht",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Geen gearchiveerde toernooien gevonden.",
     "backToHome": "Terug naar huidige toernooien",
     "liveNow": "Nu live",
-    "roundOf": "Ronde {current} van {total}",
     "liveTickerTitle": "Live",
     "liveRoundOf": "Ronde {round}",
     "viewTournament": "Bekijk toernooi",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Registratie geopend",
     "activityEmpty": "Nog geen recente activiteit",
     "highlightsTitle": "Hoogtepunten",
-    "highlightsEmpty": "Nog geen highlights",
     "highlightDescGeneric": "Opvallende prestatie",
     "highlightDescGiantSlayer": "Winst tegen {opponentRating} (rating {playerRating})",
     "highlightDescUpsetGiantSlayer": "Verrassende winst tegen {opponentRating} (rating {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Clubderby",
     "highlightLabelPerfectHalf": "Perfecte helft",
     "highlightLabelBoardHero": "Bordheld",
-    "leaderboardsTitle": "Topspelers",
-    "leaderboardsEmpty": "Nog geen leaderboard gegevens",
-    "leaderboardsPoints": "{points} ptn",
-    "leaderboardsEvents": "{count} evenementen",
     "subscribeTitle": "Abonneren",
     "subscribeIcalLabel": "Toevoegen aan agenda (.ics)",
     "subscribeRssLabel": "RSS-feed",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Nieuw toernooi",
     "newTournamentBlurb": "Zwitsers · Round-robin · KO.<br/>Individueel of team.",
     "createTournamentCta": "+ Toernooi aanmaken",
-    "explorerPage": "Pagina {current} van {total} · {count} hits"
+    "explorerPage": "Pagina {current} van {total} · {count} hits",
+    "heroUpcoming": "Volgend toernooi",
+    "heroFinished": "Laatst afgelopen",
+    "roundPaired": "Ronde {round} ingedeeld",
+    "roundsCompleted": "{done} van {total} ronden voltooid",
+    "intro": "Gratis software voor schaaktoernooien: indelen, uitslagen invoeren, standen publiceren."
   },
   "qrScanner": {
     "cameraError": "Starten van camera is mislukt. Zorg ervoor dat camerarechten worden verleend.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online geschillenbeslechting",
       "disputeContent": "De Europese Commissie biedt een platform voor online geschillenbeslechting (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Wij zijn niet bereid of verplicht deel te nemen aan geschillenbeslechtingsprocedures voor een consumentenarbitragecommissie.",
       "licenseHeading": "Softwarelicentie",
-      "licenseContent": "OpenPairing is vrije software, gepubliceerd onder de GNU Affero General Public License, versie 3 (AGPL-3.0). De broncode en de volledige licentietekst zijn beschikbaar op <a>github.com/tranmh/openpairing</a>. Er bestaat geen verplichting om de software te leveren, te exploiteren, te onderhouden of verder te ontwikkelen.",
+      "licenseContent": "OpenPairing is vrije software, gepubliceerd onder de GNU Affero General Public License, versie 3 (AGPL-3.0). De broncode en de volledige licentietekst zijn beschikbaar op <a>{source}</a>. Er bestaat geen verplichting om de software te leveren, te exploiteren, te onderhouden of verder te ontwikkelen.",
       "softwareLiabilityHeading": "Uitsluiting van garantie en aansprakelijkheid voor de software",
       "softwareLiabilityContent": "De software wordt geleverd \"zoals ze is\", zonder enige garantie. Er wordt geen garantie gegeven op foutloosheid, ononderbroken beschikbaarheid, geschiktheid voor een bepaald doel of de juistheid van de gegenereerde resultaten (bijv. paringen, tabellen en evaluaties). Het gebruik is op eigen risico; gebruikers zijn zelf verantwoordelijk voor het maken van back-ups van hun gegevens en voor het controleren van de resultaten. Aansprakelijkheid voor schade voortvloeiend uit het gebruik of de onmogelijkheid tot gebruik van de software — met name gegevensverlies, gederfde winst of indirecte gevolgschade — is uitgesloten voor zover wettelijk toegestaan. De aansprakelijkheid is beperkt tot opzet en grove nalatigheid. De aansprakelijkheid voor schade aan leven, lichaam en gezondheid en op grond van de productaansprakelijkheidswetgeving blijft onverlet."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Kan een speler die in een opstelling staat niet verwijderen",
     "cannotDeletePlayersInLineups": "Kan spelers die in opstellingen staan niet verwijderen",
     "roundForceCompleteMissingLineups": "Ronde {roundNumber} heeft wedstrijden zonder beide opstellingen: {matches}",
-    "boardEditUseLineups": "In een klasse met opstellingen volgen de borden de twee opstellingen: wijzig de opstelling in het opstellingsvenster van de wedstrijd."
+    "boardEditUseLineups": "In een klasse met opstellingen volgen de borden de twee opstellingen: wijzig de opstelling in het opstellingsvenster van de wedstrijd.",
+    "encounterGameOutOfRange": "Partij {game} bestaat niet: de ontmoeting heeft {games} partijen.",
+    "encounterDrawNotAllowed": "Remises zijn niet toegestaan: elke partij heeft een winnaar nodig.",
+    "encounterGameNotNeeded": "Partij {game} is niet nodig: de ontmoeting is al beslist.",
+    "encounterPreviousGameOpen": "Voer eerst partij {game} in.",
+    "encounterClearLaterGames": "Met dit resultaat zou de ontmoeting eerder eindigen. Wis eerst partij {game}.",
+    "encounterGameRequired": "Deze ontmoeting wordt per partij ingevoerd. Kies de partij.",
+    "encounterNotPlayedHere": "Deze paring heeft maar één partij.",
+    "encounterSettingsLockedAfterRound1": "Er bestaat al een ronde, dus de instellingen voor meerdere partijen per ronde liggen vast.",
+    "swapColorsArmageddonPlayed": "De kleuren in de Armageddon zijn alleen vóór de partij vast te leggen. Wis eerst de uitslag.",
+    "boardUsedTwice": "Bord {board} is in deze ronde twee keer gebruikt.",
+    "fixedBoardTaken": "Bord {board} is al het vaste bord van {name}.",
+    "armageddonBidNotOpen": "In deze partij kan niet worden geboden.",
+    "armageddonBidClosed": "Het bieden voor deze partij is voorbij.",
+    "armageddonBidRange": "Het bod moet tussen 0:01 en {max} liggen.",
+    "koGamesTeamRoundPaired": "De teamronde is al ingedeeld. Het aantal partijen kan niet meer veranderen.",
+    "koGamesLaterRound": "De volgende ronde is al ingedeeld. Het aantal partijen kan niet meer veranderen.",
+    "koGamesConfirm": "Deze ronde heeft al uitslagen. Een ander aantal partijen kan winnaars veranderen. De uitslagen blijven bewaard. Doorgaan?",
+    "koGamesTiebreakPlayed": "Er is al een beslissingspartij gespeeld. Het aantal partijen kan niet meer veranderen.",
+    "koGamesPlayed": "Een partij na partij {games} heeft al een uitslag. Verwijder die eerst.",
+    "koSplitNeedsTwoPerBracket": "Elk schema heeft minstens twee spelers nodig om te beginnen. Wijzig de verdeling of laat iedereen in het bovenste schema beginnen.",
+    "bracketStartsLocked": "De verdeling ligt vast sinds ronde 1 is ingedeeld."
   },
   "stagesApi": {
     "arbiterMustResolve": "De deelnemers op de grens zijn gelijk in score en in elke tiebreak. Kies de gekwalificeerden handmatig.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Toegangsbonnen ingetrokken"
   },
   "knockout": {
-    "noBracketData": "Nog geen schemagegevens.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finale",
@@ -3894,9 +3955,12 @@
       "roundOf": "Ronde van {n}",
       "grandFinal": "Grote finale",
       "grandFinalReset": "Grote finale (reset)",
-      "loserRound": "Verliezers R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Wedstrijd om de derde plaats",
-      "placementRound": "Plaatsingsronde {n}"
+      "placementRound": "Plaatsingsronde {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finale",
+      "lowerFinal": "Lower – Finale"
     },
     "tiebreakStageSuffix": {
       "rapid": "Rapid-barrage",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Winnaarsschema",
-      "losers": "Verliezersschema",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Grote finale"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Match voor plaats {place}",
       "placeSingle": "Plaats {place}",
       "placeRange": "Plaatsen {from} – {to}"
+    },
+    "table": {
+      "rapid": "Rapid {n}",
+      "blitz": "Snel {n}",
+      "forfeitMark": "rgl"
+    },
+    "entry": {
+      "correct": "Uitslag wijzigen",
+      "correctHint": "Heeft de volgende match al een uitslag, dan is de winnaar alleen nog met de hand te wijzigen.",
+      "level": "Gelijk. De arbiter bepaalt de winnaar.",
+      "armageddonWhite": "Wit in de Armageddon",
+      "armageddonHint": "Remise telt ½ voor wit en 1 voor zwart: zwart gaat door.",
+      "clearLaterGames": "Door deze correctie vervallen latere partijen van de match. De ingevoerde uitslagen worden verwijderd. Doorgaan?"
+    },
+    "next": {
+      "title": "Alle matches van deze ronde zijn beslist. Volgende ronde:",
+      "confirm": "Volgende ronde bevestigen"
+    },
+    "tree": {
+      "rounds": "Rondes tonen",
+      "hide": "{round} verbergen",
+      "show": "{round} tonen",
+      "swap": "Kanten wisselen",
+      "winnerOf": "Winnaar {round}",
+      "loserOf": "Verliezer {round}",
+      "matchNo": "{round}, match {n}",
+      "ifNeeded": "indien nodig"
+    },
+    "places": {
+      "title": "Eindklassering"
+    },
+    "saveFailed": "Opslaan mislukt",
+    "bid": {
+      "title": "Bieden op zwart",
+      "rule": "Beide spelers bieden een tijd om met zwart te spelen, hooguit {max}. Het laagste bod heeft zwart met die tijd, en remise is genoeg. Wit speelt met de volle tijd. Bij gelijke biedingen beslist het lot.",
+      "label": "Uw bod (min:sec)",
+      "send": "Bieden",
+      "change": "Bod wijzigen",
+      "range": "Een tijd tussen 0:01 en {max}",
+      "mine": "Uw bod: {time}.",
+      "waiting": "Het bod van de tegenstander ontbreekt nog.",
+      "opponentReady": "De tegenstander heeft geboden.",
+      "youBlack": "U hebt zwart en {time}. Remise is genoeg voor u.",
+      "youWhite": "U hebt wit en {time}. Zwart heeft {black}, en remise is genoeg voor zwart.",
+      "lot": "Gelijke biedingen: het lot heeft beslist.",
+      "times": "Wit {white} · Zwart {black}",
+      "count": "Biedingen: {count} van 2",
+      "open": "Biedingen",
+      "placed": "heeft geboden",
+      "again": "Opnieuw bieden"
+    },
+    "games": {
+      "title": "Partijen per ronde",
+      "hint": "Elke ronde kan een eigen aantal partijen hebben. Zijn er al uitslagen, dan wordt eerst gevraagd."
+    },
+    "starts": {
+      "title": "Verdeling over de schema's",
+      "hint": "Standaard geldt de plaatsingslijst: de beste helft begint boven. U kunt spelers verplaatsen tot ronde 1 is ingedeeld. Elk schema heeft er minstens twee nodig.",
+      "toUpper": "Naar het bovenste schema",
+      "toLower": "Naar het onderste schema",
+      "reset": "Verdelen volgens plaatsing"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Een wedstrijd uit de laatste ronde (ronde {round}) kan niet worden uitgesteld (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Een uitgestelde wedstrijd wordt gespeeld vóór de volgende ronde (SVW WTO § 14 (6)): ronde {next} vindt plaats op {nextDay}, de nieuwe datum is {proposed}.",
       "TEAM_MOVE_STARTED": "{division} heeft al een ronde en het schema telt {team}: een team beweegt zich pas tussen divisies voordat een van beide een ronde heeft. Wis eerst de rondes of trek het team terug (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} is geen andere divisie van hetzelfde competitieseizoen (een teamtoernooi van het seizoen, geen testkopie): {team} kan daar niet naartoe bewegen."
+      "TEAM_MOVE_OTHER_SEASON": "{target} is geen andere divisie van hetzelfde competitieseizoen (een teamtoernooi van het seizoen, geen testkopie): {team} kan daar niet naartoe bewegen.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Er bestaat al een ronde, dus de instellingen voor meerdere partijen per ronde liggen vast.",
+      "KO_RESULT_RECALCULATE": "Een match uit ronde {roundNumber} krijgt een andere winnaar. Daar hangen al gespeelde matches van af: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Het toernooi wordt heropend en weer als lopend getoond, daarna wordt de volgende ronde ingedeeld.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Het team wordt teruggetrokken en deze wedstrijden worden als verloren beschouwd door verbeurdverklaring (elk bord betekent een verbeurde overwinning voor de tegenstander), goedgekeurd door de regel.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Het team wordt hersteld; de gewijzigde borden behouden hun resultaten, de andere verbeurdverklaringen worden gereset.",
       "POSTPONEMENT_LAST_ROUND": "De wedstrijd beweegt hoe dan ook.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "De wedstrijd wordt sowieso verplaatst naar een latere datum."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "De wedstrijd wordt sowieso verplaatst naar een latere datum.",
+      "KO_RESULT_RECALCULATE": "De uitslagen van deze matches worden verwijderd en beide schema's opnieuw berekend. Latere rondes die erop voortbouwen worden verwijderd en daarna opnieuw ingedeeld. Vooraf wordt automatisch een back-up gemaakt."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, beide zijden verliezen reglementair",
@@ -5205,11 +5333,11 @@
       "created": "Testkopie gemaakt. Dit toernooi blijft ongewijzigd."
     },
     "fill": {
-      "button": "Vullen met willekeurige uitslagen",
-      "title": "Ronde {roundNumber}: willekeurige uitslagen",
-      "description": "Elke partij van deze ronde zonder uitslag krijgt via de gewone uitslaginvoer een willekeurige uitslag. Byes blijven zoals ze zijn. Dit kan alleen in een testkopie.",
+      "button": "Ronde simuleren",
+      "title": "Ronde {roundNumber} simuleren",
+      "description": "Elke partij van deze ronde zonder uitslag krijgt via de gewone uitslaginvoer een willekeurige uitslag. Byes blijven zoals ze zijn.",
       "drawRate": "Remises (%)",
-      "drawRateHint": "De sterkere speler wint vaker (op rating); dit aandeel van de partijen eindigt in remise.",
+      "drawRateHint": "De uitslagen volgen de FIDE-tabel voor de Elo-winstverwachting; bij een groot ratingverschil zijn er minder remises dan dit aandeel.",
       "seed": "Startwaarde (optioneel)",
       "seedPlaceholder": "willekeurig",
       "seedHint": "Dezelfde startwaarde vult dezelfde ronde opnieuw op precies dezelfde manier.",
@@ -5218,7 +5346,8 @@
       "confirm": "Ronde vullen",
       "working": "Bezig met vullen…",
       "done": "Ronde {roundNumber}: {filled} partijen gevuld (startwaarde {seed}).",
-      "failed": "De ronde kon niet worden gevuld."
+      "failed": "De ronde kon niet worden gevuld.",
+      "realWarning": "Dit is een echt toernooi: de gesimuleerde uitslagen tellen mee in de stand, ratings en spelersprofielen. Eerst wordt een back-up gemaakt."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telefoon contactpersoon",
         "website": "Website"
       },
-      "contactsHidden": "De contactgegevens van de club zijn zichtbaar voor de maker, beheerders en organisatoren in wier seizoen een team van deze club speelt."
+      "contactsHidden": "De contactgegevens van de club zijn zichtbaar voor de maker, beheerders en organisatoren in wier seizoen een team van deze club speelt.",
+      "monthlyLimit": "U kunt één club per maand aanmaken. De volgende is mogelijk vanaf {date}.",
+      "createHint": "U wordt automatisch lid en beheerder van de club.",
+      "oneClubPerMonth": "U kunt één club per maand aanmaken."
     },
     "venues": {
       "title": "Speellocaties",
@@ -7604,5 +7736,149 @@
     "listPages": "Pagina's van de lijst ({total} spelers)",
     "matchStruck": "Nietig verklaard (§ 8 (2))",
     "withdrawalForfeit": "Verloren door verbeurdverklaring bij opname (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partijen per ronde",
+    "games": "Partijen per ontmoeting",
+    "gamesHelp": "1 = één partij per ronde, zoals gewoonlijk. Bij 2 tot {max} spelen de twee tegenstanders elke ronde meerdere partijen tegen elkaar.",
+    "mode": "Modus van de ontmoeting",
+    "mode_FIXED_GAMES": "Vast aantal: alle partijen worden gespeeld",
+    "mode_BEST_OF": "Best of N: eindigt zodra de ontmoeting beslist is",
+    "drawsAllowed": "Remises toegestaan",
+    "scoring": "Telling in de stand",
+    "scoring_GAMES": "Elke partij levert punten op",
+    "scoring_MATCH": "Alleen het totaalresultaat levert punten op",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Totaalresultaat; bij gelijke punten eerst het partijverschil",
+    "pointsWin": "Punten voor winst",
+    "pointsDraw": "Punten voor remise",
+    "pointsLoss": "Punten voor verlies",
+    "pointsHelp": "Een bye telt {bye} punten. Het algemene puntensysteem en de punten voor een bye gelden hier niet.",
+    "lockedHint": "Er bestaat al een ronde, dus de instellingen voor meerdere partijen per ronde liggen vast.",
+    "issue_oddGames": "Zonder remises moet het aantal partijen oneven zijn.",
+    "issue_pointsOrder": "Winst moet meer punten opleveren dan verlies, en remise mag daar niet buiten liggen.",
+    "issue_fideMode": "Meerdere partijen per ronde zijn niet mogelijk in FIDE-modus.",
+    "issue_acceleration": "Meerdere partijen per ronde kunnen niet worden gecombineerd met versnelde indeling.",
+    "issue_onlinePlay": "Meerdere partijen per ronde kunnen niet worden gecombineerd met online spelen.",
+    "entryHint": "Alle resultaten gelden vanuit de speler links. De kleuren wisselen per partij.",
+    "game": "Partij {game}"
+  },
+  "hall": {
+    "printPairings": "Paringen afdrukken",
+    "printStandings": "Stand afdrukken",
+    "projector": "Beamerweergave",
+    "sorting": "Sortering",
+    "portrait": "Staand",
+    "landscape": "Liggend",
+    "printedAt": "Afgedrukt: {date}",
+    "fullscreen": "Volledig scherm",
+    "light": "Licht ontwerp",
+    "dark": "Donker ontwerp",
+    "connectionLost": "Geen verbinding, weergave mogelijk verouderd"
+  },
+  "clubRating": {
+    "title": "Clubrating",
+    "ranking": "Ranglijst",
+    "allModes": "Alle speeltempo's",
+    "noMembers": "De club heeft nog geen leden.",
+    "winDrawLoss": "Gewonnen / remise / verloren",
+    "enterGame": "Partij invoeren",
+    "openGames": "Openstaande partijen",
+    "memberGames": "Partijen buiten toernooien",
+    "noGames": "Nog geen partijen.",
+    "settings": "Ratinginstellingen",
+    "history": "Ratingverloop",
+    "startRating": "Startwaarde",
+    "kFactor": "K-factor",
+    "myColour": "Jouw kleur",
+    "myResult": "Jouw resultaat",
+    "outcome": {
+      "won": "Gewonnen",
+      "drawn": "Remise",
+      "lost": "Verloren"
+    },
+    "mode": "Speeltempo",
+    "rule": {
+      "OPPONENT": "De partij telt zodra de tegenstander bevestigt. Heeft die geen account, dan bevestigt een beheerder.",
+      "IMMEDIATE": "De partij telt direct. De tegenstander kan bezwaar maken, dan beslist een beheerder.",
+      "ADMIN": "De partij telt zodra een beheerder bevestigt."
+    },
+    "status": {
+      "PENDING": "Wacht op bevestiging",
+      "CONFIRMED": "Telt",
+      "DISPUTED": "Betwist, telt niet",
+      "REJECTED": "Afgewezen"
+    },
+    "dispute": "Bezwaar maken",
+    "reason": "Reden (optioneel)",
+    "deleteGame": "Partij verwijderen?",
+    "variant": "Soort rating",
+    "variantOption": {
+      "PER_MODE": "Gescheiden: een eigen rating per speeltempo",
+      "COMBINED": "Gezamenlijk: één rating voor alles, gewogen per speeltempo (K-factor maal weging)"
+    },
+    "weight": "Weging {mode}",
+    "confirmation": "Wanneer telt een partij buiten een toernooi?",
+    "recalculated": "Startwaarde, K-factor en weging gelden met terugwerkende kracht: de rating wordt uit alle partijen opnieuw berekend. De bevestigingsregel geldt alleen voor nieuwe partijen.",
+    "addMember": "Lid toevoegen",
+    "left": "Vertrokken",
+    "account": "Account gekoppeld",
+    "noAccount": "Geen account",
+    "invite": "Uitnodigingslink",
+    "inviteHelp": "Geef deze link aan het lid. Hij koppelt het account aan dit lid, is 14 dagen geldig en werkt één keer.",
+    "remove": "Verwijderen",
+    "removeHelp": "Het lid verdwijnt uit de ranglijst en verliest de toegang. De gespeelde partijen blijven voor de tegenstanders tellen.",
+    "takeBack": "Weer opnemen",
+    "tournaments": "Clubtoernooien",
+    "addTournament": "Toernooi toevoegen",
+    "addTournamentHelp": "Je kunt toernooien kiezen die je leidt en die nog bij geen club horen.",
+    "counts": "Telt voor de rating",
+    "matched": "{matched} van {total} spelers zijn aan leden gekoppeld",
+    "automatic": "Automatisch: {name}",
+    "noMember": "Geen lid",
+    "join": "Lid worden van club",
+    "joinAs": "Je koppelt je account {email} aan het lid {member} van de club {club}.",
+    "errors": {
+      "inviteInvalid": "Deze uitnodigingslink is ongeldig, verlopen of al gebruikt.",
+      "alreadyMember": "Je account hoort al bij een ander lid van deze club.",
+      "notAPlayer": "Alleen leden met een gekoppeld account kunnen partijen invoeren.",
+      "opponentInvalid": "De tegenstander moet een ander lid van deze club zijn.",
+      "actionNotAllowed": "Dit is voor deze partij niet meer mogelijk of niet toegestaan.",
+      "gameChanged": "De partij is intussen gewijzigd. Bekijk haar opnieuw.",
+      "tournamentTaken": "Dit toernooi hoort al bij een club.",
+      "tournamentIsTestCopy": "Testkopieën van toernooien tellen niet voor de rating.",
+      "needsArbiter": "Alleen een account met de rol ‘Arbiter’ kan toernooien aanmaken. Een beheerder van de site kan die toekennen."
+    },
+    "manage": "Leden en instellingen",
+    "myClubs": "Mijn clubs",
+    "membersOnly": "Alleen zichtbaar voor clubleden",
+    "seedHelp": "Spelers worden geplaatst op clubrating."
+  },
+  "count": {
+    "players": "{count, plural, one {# speler} other {# spelers}}",
+    "teams": "{count, plural, one {# team} other {# teams}}",
+    "rounds": "{count, plural, one {# ronde} other {# ronden}}",
+    "boards": "{count, plural, one {# bord} other {# borden}}",
+    "matches": "{count, plural, one {# wedstrijd} other {# wedstrijden}}"
+  },
+  "helpPage": {
+    "noResults": "Niets gevonden. Probeer een ander of korter woord."
+  },
+  "a11y": {
+    "language": "Taal",
+    "mainNav": "Hoofdnavigatie",
+    "footerNav": "Voettekst",
+    "tournamentSections": "Onderdelen van het toernooi",
+    "progress": "Voortgang"
+  },
+  "upsets": {
+    "title": "Grootste verrassingen",
+    "none": "Geen partij gewonnen door de lager gerate speler.",
+    "showAll": "Alles tonen ({count})",
+    "showTop": "Alleen de eerste {count}",
+    "note": "Alleen partijen aan het bord tellen, met de rating bij het begin van het toernooi. Partijen zonder volledige rating ontbreken."
+  },
+  "playerCard": {
+    "title": "Spelerskaart",
+    "noGames": "Nog geen partijen"
   }
 }

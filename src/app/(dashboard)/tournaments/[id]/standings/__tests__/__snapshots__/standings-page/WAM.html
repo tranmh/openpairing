@@ -5,6 +5,17 @@
 <h2 class="bg-h2">standings.standings</h2>
 <span style="flex:1">
 </span>
+<span class="flex flex-wrap gap-2 print:hidden">
+<a class="bg-btn ghost sm" href="/print/t1?view=standings&amp;round=2" target="_blank" rel="noopener" data-testid="print-standings">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true">
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+</path>
+<path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6">
+</path>
+<rect x="6" y="14" width="12" height="8" rx="1">
+</rect>
+</svg> <!-- -->hall.printStandings</a>
+</span>
 <a href="/tournaments/t1" class="bg-btn ghost sm print:hidden">standings.backToTournament</a>
 </div>
 <p class="mt-1 mb-3 flex items-start gap-1.5 text-[13px] leading-relaxed text-[var(--bg-muted)] max-w-prose print:hidden" data-testid="section-help">
@@ -30,8 +41,12 @@
 <th class="px-3 py-2 text-left font-medium">common.name</th>
 <th class="px-3 py-2 text-right font-medium">common.rating</th>
 <th class="px-3 py-2 text-right font-medium">common.score</th>
-<th class="px-3 py-2 text-right font-medium" title="BUCHHOLZ">BH</th>
-<th class="px-3 py-2 text-right font-medium" title="SONNEBORN_BERGER">SB</th>
+<th class="px-3 py-2 text-right font-medium">
+<abbr title="tiebreak.labels.BUCHHOLZ" style="text-decoration:none">tiebreak.abbreviations.BUCHHOLZ</abbr>
+</th>
+<th class="px-3 py-2 text-right font-medium">
+<abbr title="tiebreak.labels.SONNEBORN_BERGER" style="text-decoration:none">tiebreak.abbreviations.SONNEBORN_BERGER</abbr>
+</th>
 </tr>
 </thead>
 <tbody>
@@ -75,8 +90,12 @@
 <th class="px-3 py-2 text-left font-medium">common.name</th>
 <th class="px-3 py-2 text-right font-medium">common.rating</th>
 <th class="px-3 py-2 text-right font-medium">common.score</th>
-<th class="px-3 py-2 text-right font-medium" title="BUCHHOLZ">BH</th>
-<th class="px-3 py-2 text-right font-medium" title="SONNEBORN_BERGER">SB</th>
+<th class="px-3 py-2 text-right font-medium">
+<abbr title="tiebreak.labels.BUCHHOLZ" style="text-decoration:none">tiebreak.abbreviations.BUCHHOLZ</abbr>
+</th>
+<th class="px-3 py-2 text-right font-medium">
+<abbr title="tiebreak.labels.SONNEBORN_BERGER" style="text-decoration:none">tiebreak.abbreviations.SONNEBORN_BERGER</abbr>
+</th>
 </tr>
 </thead>
 <tbody>

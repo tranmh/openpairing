@@ -11,6 +11,7 @@ import { persistPlacementRound, planPlacementRound } from "./placement";
 import { persistPlayoffRoundRobinRounds, planPlayoffRoundRobinRounds } from "./playoff-round-robin";
 import { persistRoundRobinRounds, planRoundRobinRounds } from "./round-robin";
 import { persistRoundRobinTeamRounds, planRoundRobinTeamRounds } from "./rr-team";
+import { seatPlanned } from "./seat-plan";
 import { persistSwissRound, planSwissRound } from "./swiss";
 import { persistSwissTeamRound, planSwissTeamRound } from "./swiss-team";
 import { persistWamRounds, planWamRounds } from "./wam";
@@ -27,8 +28,18 @@ import { persistWamRounds, planWamRounds } from "./wam";
  * for a multi-stage pipeline. SWISS is the fallthrough — the prelude's type
  * guard makes it the only remaining system. A hand-made round (`?manual=1`)
  * is one generator for every system (manual.ts).
+ *
+ * The finished plan gets its boards last (seat-plan.ts): one per knockout
+ * match, the players' fixed boards respected, the match for third place beside
+ * the final. The prelude always loads `fixedBoards`; a context without them keeps
+ * the generator's own numbers.
  */
-export function planRoundGeneration(ctx: RoundGenerationContext): Promise<PlanResult> {
+export async function planRoundGeneration(ctx: RoundGenerationContext): Promise<PlanResult> {
+  const planned = await planByStageSystem(ctx);
+  return ctx.checkOnly || !ctx.fixedBoards ? planned : seatPlanned(planned, ctx.fixedBoards, { tournamentId: ctx.id, stageId: ctx.activeStage?.id, tournament: ctx.tournament });
+}
+
+function planByStageSystem(ctx: RoundGenerationContext): Promise<PlanResult> {
   if (ctx.manual) return planManualRound(ctx);
   if (ctx.isPlayoffRoundRobin) return planPlayoffRoundRobinRounds(ctx);
   if (isSystem(ctx.stageSystem, "ROUND_ROBIN")) return planRoundRobinRounds(ctx);

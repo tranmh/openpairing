@@ -54,6 +54,8 @@ export const BLOCK_CODES = [
   // A result change that flips a bracket match a later round was paired from
   // (rounds PATCH, submission approval, dispute resolution, tied-match pick).
   "KO_RESULT_LATER_ROUND",
+  // The same in a double elimination, entered by the arbiter: both brackets are recalculated.
+  "KO_RESULT_RECALCULATE",
   // ─── Pairing editors and regenerate (Phase 2) ─────────────────────
   "ROUND_NOT_PAIRED",
   "TEAM_WITHDRAWN",
@@ -129,6 +131,7 @@ export const BLOCK_CODES = [
   // ─── Settings PUT and the conversion before round 1 (final review) ─
   "KO_BRACKET_LOCKED",
   "CHESS960_LOCKED",
+  "ENCOUNTER_SETTINGS_LOCKED",
   "ROUNDS_BELOW_EXISTING",
   "ROUNDS_BELOW_PENDING_ROUND",
   "CONVERT_REPLACES_STAGE_PLAN",
@@ -537,7 +540,7 @@ export const BLOCKS: Record<BlockCode, BlockDefinition> = {
     "pairManually",
     "openSettings",
   ]),
-  NOT_ENOUGH_PARTICIPANTS: classII("NOT_ENOUGH_PARTICIPANTS", ["openPlayers", "openTeams"]),
+  NOT_ENOUGH_PARTICIPANTS: classII("NOT_ENOUGH_PARTICIPANTS", ["openPlayers", "openTeams", "openSettings"]),
   // A team round robin's draw numbers outside the table or one twice (Phase 3).
   DRAW_NUMBERS_INVALID: classII("DRAW_NUMBERS_INVALID", ["openTeams"]),
   // A grouped team round-robin stage has no single table for draw numbers or
@@ -647,6 +650,8 @@ export const BLOCKS: Record<BlockCode, BlockDefinition> = {
   // A decided bracket match gets another winner while a later round already
   // holds its players (altbach-day FINDING-05): delete the later rounds first.
   KO_RESULT_LATER_ROUND: classII("KO_RESULT_LATER_ROUND", ["deleteRound", "openPairings"]),
+  // Accepting drops the results that depend on the corrected match (backup first).
+  KO_RESULT_RECALCULATE: classI("KO_RESULT_RECALCULATE"),
   // Team pairing editor: a round with results is not re-paired.
   ROUND_NOT_PAIRED: classII("ROUND_NOT_PAIRED", ["enterResults"]),
   // Team pairing editor: accepting reinstates the withdrawn team(s).
@@ -799,6 +804,9 @@ export const BLOCKS: Record<BlockCode, BlockDefinition> = {
   // Chess960 settings once a round exists: the drawn positions depend on
   // them. A round's position can still be overridden on the pairings page.
   CHESS960_LOCKED: classII("CHESS960_LOCKED", ["resetTournament", "copyTournament", "openPairings"]),
+  // Encounter settings (several games per Swiss round) once a round exists:
+  // the rounds were paired on the points they give.
+  ENCOUNTER_SETTINGS_LOCKED: classII("ENCOUNTER_SETTINGS_LOCKED", ["resetTournament", "copyTournament"]),
   // Online play or its time control while an online game runs or is paused:
   // its clocks were set from them. Finish, adjudicate or abort the games first.
   ONLINE_SETTINGS_LOCKED: classII("ONLINE_SETTINGS_LOCKED", ["openOnline"]),

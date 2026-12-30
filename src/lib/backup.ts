@@ -3,8 +3,9 @@ import type {
   ColorForHome, PairingsAccordingTo, PairingAlgorithm, Chess960Mode,
   RatingListType, PairingEngineType, FeeStatus, ResultEntryMode,
   WamKoSeedingMethod, WamKoBracketMode, KoTiebreakPolicy, UnratedHandling,
-  TournamentVisibility,
+  TournamentVisibility, EncounterMode, EncounterScoring, Prisma,
 } from "@/generated/prisma/client";
+import { ENCOUNTER_DEFAULTS } from "@/lib/encounter/config";
 import { backupSquadSnapshot } from "@/lib/league/lineup-entries";
 import { db } from "@/lib/db";
 import {
@@ -165,6 +166,14 @@ export function buildTournamentData(t: BackupRecord) {
     onlineBaseMinutes: (t.onlineBaseMinutes ?? ONLINE_SETTINGS_DEFAULTS.onlineBaseMinutes) as number,
     onlineIncrementSeconds: (t.onlineIncrementSeconds ?? ONLINE_SETTINGS_DEFAULTS.onlineIncrementSeconds) as number,
     onlineChatEnabled: (t.onlineChatEnabled ?? ONLINE_SETTINGS_DEFAULTS.onlineChatEnabled) as boolean,
+    // Backups from before encounters: one game per round.
+    encounterGames: (t.encounterGames ?? ENCOUNTER_DEFAULTS.encounterGames) as number,
+    encounterMode: (t.encounterMode ?? ENCOUNTER_DEFAULTS.encounterMode) as EncounterMode,
+    encounterDrawsAllowed: (t.encounterDrawsAllowed ?? ENCOUNTER_DEFAULTS.encounterDrawsAllowed) as boolean,
+    encounterPointsWin: (t.encounterPointsWin ?? ENCOUNTER_DEFAULTS.encounterPointsWin) as number,
+    encounterPointsDraw: (t.encounterPointsDraw ?? ENCOUNTER_DEFAULTS.encounterPointsDraw) as number,
+    encounterPointsLoss: (t.encounterPointsLoss ?? ENCOUNTER_DEFAULTS.encounterPointsLoss) as number,
+    encounterScoring: (t.encounterScoring ?? ENCOUNTER_DEFAULTS.encounterScoring) as EncounterScoring,
     wamKoEnabled: (t.wamKoEnabled ?? false) as boolean,
     wamKoGamesPerMatch: (t.wamKoGamesPerMatch ?? 1) as number,
     wamKoQualifyCount: (t.wamKoQualifyCount ?? null) as number | null,
@@ -181,6 +190,11 @@ export function buildTournamentData(t: BackupRecord) {
     koTiebreakBlitzTime: (t.koTiebreakBlitzTime ?? "5+3") as string,
     koTiebreakArmageddonWhiteTime: (t.koTiebreakArmageddonWhiteTime ?? "5+0") as string,
     koTiebreakArmageddonBlackTime: (t.koTiebreakArmageddonBlackTime ?? "4+0") as string,
+    ...(t.koRoundGames ? { koRoundGames: t.koRoundGames as Prisma.InputJsonValue } : {}),
+    koPlayAllGames: (t.koPlayAllGames ?? false) as boolean,
+    koAllStartUpper: (t.koAllStartUpper ?? true) as boolean,
+    koArmageddonBidding: (t.koArmageddonBidding ?? false) as boolean,
+    koArmageddonMaxSeconds: (t.koArmageddonMaxSeconds ?? 300) as number,
     unratedHandling: (t.unratedHandling ?? "ESTIMATE_REQUIRED") as UnratedHandling,
     unratedDefaultRating: (t.unratedDefaultRating ?? null) as number | null,
     visibility: (t.visibility ?? "PUBLISHED") as TournamentVisibility,
@@ -369,7 +383,7 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
         orderBy: { roundNumber: "asc" },
         include: {
           // Online play: each game's stored game (docs/plans/online-play.md, "Saved games").
-          pairings: { orderBy: { boardNumber: "asc" }, include: { onlineGame: true } },
+          pairings: { orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }], include: { onlineGame: true } },
           teamPairings: {
             orderBy: TEAM_MATCH_ORDER,
             include: {
@@ -632,10 +646,11 @@ export async function createRestoreSafetyBackup(
   tournamentId: string,
   /**
    * `BEFORE_SWT_OVERWRITE`: the snapshot before an `.SWT` overwrite;
-   * `BEFORE_SYNC_PUSH`: before an offline push (src/lib/offline/push-apply.ts).
+   * `BEFORE_SYNC_PUSH`: before an offline push (src/lib/offline/push-apply.ts);
+   * `RESULT_OVERRIDDEN`: before an administrator simulates a round of a real tournament.
    * Same guarantees.
    */
-  trigger: "BEFORE_RESTORE" | "BEFORE_SWT_OVERWRITE" | "BEFORE_SYNC_PUSH" = "BEFORE_RESTORE",
+  trigger: "BEFORE_RESTORE" | "BEFORE_SWT_OVERWRITE" | "BEFORE_SYNC_PUSH" | "RESULT_OVERRIDDEN" = "BEFORE_RESTORE",
 ): Promise<string> {
   const id = await writeSnapshot(tournamentId, trigger);
   if (!id) throw new Error(`[Backup] No snapshot before the restore: tournament ${tournamentId} not found`);

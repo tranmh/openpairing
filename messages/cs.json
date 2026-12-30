@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Příliš mnoho pokusů z tohoto zařízení. Počkejte několik minut a zkuste to znovu, nebo se obraťte na rozhodčího.",
     "slipTournamentFinished": "Turnaj skončil: nové přístupové lístky se nevydávají.",
     "seasonKindLocked": "Tato sezóna je propojena s předchozí nebo následující sezónou: zůstává ligovou sezónou.",
-    "seasonKindHasLeagueData": "Tato sezóna obsahuje ligová data (záznamy na soupiskách: {squads}, funkcionáři družstev: {officials}, zápisy o utkání: {reports}): zůstává ligovou sezónou."
+    "seasonKindHasLeagueData": "Tato sezóna obsahuje ligová data (záznamy na soupiskách: {squads}, funkcionáři družstev: {officials}, zápisy o utkání: {reports}): zůstává ligovou sezónou.",
+    "encounterPlayerResults": "Při více partiích v kole zadává výsledky rozhodčí.",
+    "encounterExportUnsupported": "Tento formát souboru neumí více partií v kole. Použijte export Excel nebo DWZ."
   },
   "errorPage": {
     "title": "Něco se pokazilo.",
@@ -560,23 +562,23 @@
     "printExport": "Tisk a export",
     "reviewSignups": "Zkontrolovat přihlášky",
     "attendanceTracking": "Sledování účasti",
-    "organizer": "Organizátor:",
-    "chiefArbiterLabel": "Hlavní rozhodčí:",
-    "directorLabel": "Ředitel turnaje:",
-    "federationLabel": "Federace:",
-    "dateLabel": "Datum:",
-    "ratedFideLabel": "Na FIDE rating:",
-    "ratedNationalLabel": "Na národní rating:",
-    "createdByLabel": "Vytvořil:",
+    "organizer": "Organizátor",
+    "chiefArbiterLabel": "Hlavní rozhodčí",
+    "directorLabel": "Ředitel turnaje",
+    "federationLabel": "Federace",
+    "dateLabel": "Datum",
+    "ratedFideLabel": "Na FIDE rating",
+    "ratedNationalLabel": "Na národní rating",
+    "createdByLabel": "Vytvořil",
     "getStartedTitle": "Začněte.",
     "getStartedBody": "Váš turnaj je prázdný. Vyberte si jednu z níže uvedených akcí začít.",
     "addPlayersManually": "Přidat hráče ručně",
     "importTrfFile": "Importovat soubor TRF",
     "openSelfRegistration": "Otevřít vlastní registraci",
     "getStartedHint": "Jakmile přidáte hráče, můžete spárovat 1. kolo.",
-    "locationLabel": "Umístění:",
-    "timeControlLabel": "Tempo hry:",
-    "roundsInfoLabel": "Kola:",
+    "locationLabel": "Umístění",
+    "timeControlLabel": "Tempo hry",
+    "roundsInfoLabel": "Kola",
     "duplicate": "Duplikovat",
     "duplicating": "Duplikace...",
     "duplicateFailed": "Nepodařilo se duplikovat turnaj",
@@ -779,7 +781,19 @@
       "someFailed": "Odesláno e-mailů: {sent}, neúspěšných: {failed}; pro nový pokus odešlete znovu.",
       "error": "Zprávy se nepodařilo odeslat.",
       "notPublishedReason": "Až po zveřejnění: do té doby nejsou portál hráčů ani zprávy veřejné."
-    }
+    },
+    "pairedRoundLabel": "Nalosované kolo",
+    "overdueBadge": "Datum konce uplynulo",
+    "overdueHint": "Datum konce ({date}) uplynulo, ale turnaj stále probíhá. Zadejte chybějící výsledky a turnaj ukončete, nebo změňte datum konce.",
+    "koRoundGamesHint": "Vlastní počet pro kolo nastavíte na stránce párování pod „Partie na kolo“.",
+    "koPlayAllGames": "Sehrát všechny partie",
+    "koPlayAllGamesHelp": "Vypnuto: zápas končí, jakmile je rozhodnut. Zapnuto: všechny řádné partie se dohrají.",
+    "koArmageddonBidding": "Dražba o černé v armagedonu",
+    "koArmageddonBiddingHelp": "Hráči nabízejí přes svůj účet nebo u rozhodčího. Nižší nabídka má černé a stačí jí remíza.",
+    "koArmageddonMaxTime": "Nejvyšší čas v armagedonu",
+    "koArmageddonMaxTimeHelp": "V minutách a sekundách, např. 5:00. Je to čas bílého a nejvyšší nabídka.",
+    "koAllStartUpper": "Všichni začínají v horním pavouku",
+    "koAllStartUpperHelp": "Vypnuto: lépe nasazená polovina začíná v horním pavouku, druhá rovnou v dolním, kde první prohra vyřazuje. Rozdělení lze změnit na stránce párování před 1. kolem."
   },
   "tournamentType": {
     "SWISS": "Švýcarský systém",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Skupiny se nepodařilo přiřadit.",
     "moveGroupKept": "{name} zůstává ve skupině {group}: rozpis ho už páruje v kole/kolech {rounds}, proto skupina {requested} nebyla použita.",
     "moveGroupKeptByes": "{name} zůstává ve skupině {group}: volna pozdního vstupu v kole/kolech {rounds} se počítají jako párování rozpisu, proto skupina {requested} nebyla použita.",
-    "accessSlipsLink": "Přístupové lístky pro telefony hráčů"
+    "accessSlipsLink": "Přístupové lístky pro telefony hráčů",
+    "fixedBoard": "Pevná šachovnice",
+    "fixedBoardHint": "Zůstává v každém kole. Všechny ostatní dvojice jdou na volné šachovnice."
   },
   "playerImport": {
     "title": "Importovat hráče z CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Výsledek zápasu počítá oficiální výsledek",
     "officialScoreBoard": "oficiálně: {result}",
     "lineupsNotPublic": "Sestavy zatím nejsou zveřejněny.",
-    "matchStruck": "Anulováno: tým odstoupil, tento zápas se nikomu nepočítá (SVW WTO § 8 (2))."
+    "matchStruck": "Anulováno: tým odstoupil, tento zápas se nikomu nepočítá (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Klávesy: 1 = vyhrává levý, 0 = vyhrává pravý, 2 nebo 5 = remíza. Poté výběr přejde na další partii.",
+      "order": "Pořadí zadávání",
+      "byMatch": "Zápas po zápase",
+      "byGame": "Nejdřív partie 1 všech zápasů, pak partie 2"
+    },
+    "board": {
+      "changeLabel": "Změnit šachovnici {board}",
+      "failed": "Šachovnici se nepodařilo změnit.",
+      "swapped": "Šachovnice {a} a {b} byly prohozeny.",
+      "conflict": "{a} má pevnou šachovnici {boardA}, {b} pevnou šachovnici {boardB}. Hraje se na šachovnici {board}. Rozhodněte prosím.",
+      "elsewhere": "{name} má pevnou šachovnici {fixed}, ale sedí u šachovnice {board}.",
+      "use": "Přesunout na šachovnici {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Správa vyloučení",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Buňka: pořadí soupeře v této tabulce a získané body z šachovnic; pod ní průběžné zápasové body po kole. + = volno.",
     "progressEmpty": "Zatím žádná dokončená kola.",
     "progressColPlace": "Místo",
-    "progressKoWinnerRound": "Vítězové K{n}",
-    "progressKoLoserRound": "Poražení K{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "vyhrál",
     "progressKoLost": "prohrál",
     "progressKoOpen": "otevřený",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "odhlášeno",
     "leagueSeasonClub": "Klub: {club}",
     "leagueSeasonNoFixtures": "Zatím nejsou naplánovány žádné zápasy.",
-    "leagueSeasonNoTeams": "Žádná družstva."
+    "leagueSeasonNoTeams": "Žádná družstva.",
+    "noRows": "Žádná data.",
+    "upsets": "Největší překvapení"
   },
   "layoutConfig": {
     "title": "Nastavení rozložení",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (tým)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (tým)",
       "TEAM_DIRECT_ENCOUNTER": "Vzájemné utkání (tým)",
-      "TEAM_BERLIN": "Berlínské hodnocení (tým)"
+      "TEAM_BERLIN": "Berlínské hodnocení (tým)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Rozdíl partií",
+      "SUM_BUCHHOLZ_VARIABLE": "Součet Buchholzů",
+      "AVG_RECURSIVE_PERFORMANCE": "Průměrný výkon soupeřů"
     },
     "abbreviations": {
       "POINTS": "Body",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Získané body v turnaji",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz vypočtený na úrovni týmu",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger vypočtený na úrovni týmu",
       "TEAM_DIRECT_ENCOUNTER": "Řadí družstva se stejným počtem bodů podle jejich vzájemných zápasů (FIDE C.07 čl. 6 a 13.3); hodnota je počet družstev se stejným počtem bodů zařazených za ním.",
-      "TEAM_BERLIN": "Berlínský počet přímých střetnutí nerozhodných týmů (SVW WTO § 15 (2)), volitelně ve všech zápasech: vyhraný board má hodnotu (board − board + 1) bodů, remíza polovinu z toho"
+      "TEAM_BERLIN": "Berlínský počet přímých střetnutí nerozhodných týmů (SVW WTO § 15 (2)), volitelně ve všech zápasech: vyhraný board má hodnotu (board − board + 1) bodů, remíza polovinu z toho",
+      "ENCOUNTER_GAME_DIFFERENCE": "Vyhrané minus prohrané partie ve všech utkáních."
     },
     "berlinAllMatches": "Ve všech zápasech (nejen přímých střetnutích)",
     "berlinAllMatchesHelp": "Nezaškrtnuto, počítá se pouze berlínský počet zápasů, které proti sobě sehrály nerozhodné týmy (SVW WTO § 15 (2)); zaškrtnutý, součet za každý týmový zápas.",
@@ -1832,7 +1871,7 @@
     "rejected": "ZAMÍTNUTO",
     "noRegistrations": "Nebyly nalezeny žádné registrace",
     "selectAllPending": "Vybrat všechny čekající přihlášky",
-    "processed": "Registrace ({count}): {action}",
+    "processed": "Registrace ({count}): {action, select, approved {schváleno} other {zamítnuto}}",
     "registrationClosed": "Registrace uzavřena",
     "registrationNotOpen": "Registrace není v současné době otevřena pro tento turnaj.",
     "deadlinePassed": "Uzávěrka registrace uplynula",
@@ -1947,7 +1986,8 @@
     "games": "Partie",
     "photos": "Fotografie",
     "division": "Soutěž",
-    "statistics": "Statistika"
+    "statistics": "Statistika",
+    "upsets": "Překvapení"
   },
   "publicRegistration": {
     "playerDetails": "Údaje o hráči",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Nepodařilo se potvrdit výsledek",
     "resultDisputed": "Výsledek rozporován. Rozhodčí jej posoudí.",
     "failedDispute": "Rozporování výsledku se nezdařilo",
-    "onlineResultNote": "Tato partie se hraje online. Výsledek se po skončení partie zapíše automaticky."
+    "onlineResultNote": "Tato partie se hraje online. Výsledek se po skončení partie zapíše automaticky.",
+    "encounterResultNote": "Výsledky partií zadává rozhodčí."
   },
   "portalCheckIn": {
     "checkedIn": "Prezentován",
@@ -2249,7 +2290,8 @@
       "greeting": "Dobrý den, {name},",
       "intro": "Váš účet správce swissu byl pro vás zřízen. Kliknutím níže se přihlaste - není nutné heslo.",
       "cta": "Přihlásit se nyní"
-    }
+    },
+    "registrationNoticeSubject": "Nová přihláška: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Vyžaduje se název turnaje",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Nebyly nalezeny žádné archivované turnaje.",
     "backToHome": "Zpět na aktuální turnaje",
     "liveNow": "Právě živě",
-    "roundOf": "Kolo {current} z {total}",
     "liveTickerTitle": "Živě",
     "liveRoundOf": "Kolo {round}",
     "viewTournament": "Zobrazit turnaj",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Registrace otevřena",
     "activityEmpty": "Zatím žádná nedávná aktivita.",
     "highlightsTitle": "Zajímavosti",
-    "highlightsEmpty": "Zatím žádné zajímavosti",
     "highlightDescGeneric": "Pozoruhodný výkon",
     "highlightDescGiantSlayer": "Porazil(a) soupeře s ratingem {opponentRating} (vlastní rating {playerRating})",
     "highlightDescUpsetGiantSlayer": "Senzační výhra nad soupeřem s ratingem {opponentRating} (vlastní rating {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Klubové derby",
     "highlightLabelPerfectHalf": "Bezchybná polovina",
     "highlightLabelBoardHero": "Hrdina šachovnice",
-    "leaderboardsTitle": "Nejlepší hráči",
-    "leaderboardsEmpty": "Zatím žádné údaje o žebříčku",
-    "leaderboardsPoints": "{points} b.",
-    "leaderboardsEvents": "{count} události",
     "subscribeTitle": "Odebírat",
     "subscribeIcalLabel": "Přidat do kalendáře (.ics)",
     "subscribeRssLabel": "Kanál RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Nový turnaj",
     "newTournamentBlurb": "Švýcarský systém · Každý s každým · K.O.<br/>Jednotlivci nebo družstva.",
     "createTournamentCta": "+ Vytvořit turnaj",
-    "explorerPage": "{current} {total} · {count} hity"
+    "explorerPage": "{current} {total} · {count} hity",
+    "heroUpcoming": "Příští turnaj",
+    "heroFinished": "Naposledy ukončený",
+    "roundPaired": "Kolo {round} nalosováno",
+    "roundsCompleted": "Dokončeno {done} z {total} kol",
+    "intro": "Bezplatný software pro šachové turnaje: losování, zadávání výsledků, zveřejňování tabulek."
   },
   "qrScanner": {
     "cameraError": "Nepodařilo se spustit kameru. Zajistěte, aby byla udělena povolení k kameře.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Řešení on-line sporů",
       "disputeContent": "Evropská komise poskytuje platformu pro řešení sporů online (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Nejsme ochotni ani povinni účastnit se řízení o řešení sporů před spotřebitelským rozhodčím výborem.",
       "licenseHeading": "Licence softwaru",
-      "licenseContent": "OpenPairing je svobodný software zveřejněný pod licencí GNU Affero General Public License, verze 3 (AGPL-3.0). Zdrojový kód a úplné znění licence jsou dostupné na <a>github.com/tranmh/openpairing</a>. Neexistuje žádná povinnost software poskytovat, provozovat, udržovat ani dále vyvíjet.",
+      "licenseContent": "OpenPairing je svobodný software zveřejněný pod licencí GNU Affero General Public License, verze 3 (AGPL-3.0). Zdrojový kód a úplné znění licence jsou dostupné na <a>{source}</a>. Neexistuje žádná povinnost software poskytovat, provozovat, udržovat ani dále vyvíjet.",
       "softwareLiabilityHeading": "Vyloučení záruky a odpovědnosti za software",
       "softwareLiabilityContent": "Software je poskytován \"tak, jak je\", bez jakékoli záruky. Neposkytuje se žádná záruka bezvadnosti, nepřetržité dostupnosti, vhodnosti pro určitý účel ani správnosti vytvořených výsledků (např. losování, tabulek a vyhodnocení). Užívání je na vlastní riziko; uživatelé sami odpovídají za zálohování svých dat a kontrolu výsledků. Odpovědnost za škody vzniklé užíváním nebo nemožností užívat software — zejména ztrátu dat, ušlý zisk nebo nepřímé následné škody — je v rozsahu povoleném zákonem vyloučena. Odpovědnost je omezena na úmysl a hrubou nedbalost. Odpovědnost za újmu na životě, těle a zdraví a podle zákona o odpovědnosti za škodu způsobenou vadou výrobku zůstává nedotčena."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Hráče uvedeného v sestavě nelze smazat",
     "cannotDeletePlayersInLineups": "Hráče uvedené v sestavách nelze smazat",
     "roundForceCompleteMissingLineups": "V kole {roundNumber} jsou zápasy bez obou sestav: {matches}",
-    "boardEditUseLineups": "V soutěži se sestavami se šachovnice řídí oběma sestavami: změňte sestavu v dialogu sestavy zápasu."
+    "boardEditUseLineups": "V soutěži se sestavami se šachovnice řídí oběma sestavami: změňte sestavu v dialogu sestavy zápasu.",
+    "encounterGameOutOfRange": "Partie {game} neexistuje: počet partií v utkání je {games}.",
+    "encounterDrawNotAllowed": "Remízy nejsou povoleny: každá partie musí mít vítěze.",
+    "encounterGameNotNeeded": "Partie {game} není potřeba: utkání je již rozhodnuto.",
+    "encounterPreviousGameOpen": "Nejprve zadejte partii {game}.",
+    "encounterClearLaterGames": "S tímto výsledkem by utkání skončilo dříve. Nejprve vymažte partii {game}.",
+    "encounterGameRequired": "Toto utkání se zadává po jednotlivých partiích. Vyberte partii.",
+    "encounterNotPlayedHere": "Tato dvojice má jen jednu partii.",
+    "encounterSettingsLockedAfterRound1": "Kolo už existuje, proto jsou nastavení více partií v kole pevná.",
+    "swapColorsArmageddonPlayed": "Barvy v armageddonu lze určit jen před partií. Nejprve smažte výsledek.",
+    "boardUsedTwice": "Šachovnice {board} je v tomto kole použita dvakrát.",
+    "fixedBoardTaken": "Šachovnice {board} je už pevnou šachovnicí hráče {name}.",
+    "armageddonBidNotOpen": "V této partii nelze dražit.",
+    "armageddonBidClosed": "Dražba této partie skončila.",
+    "armageddonBidRange": "Nabídka musí být mezi 0:01 a {max}.",
+    "koGamesTeamRoundPaired": "Kolo družstev je už nalosováno. Počet partií nelze změnit.",
+    "koGamesLaterRound": "Další kolo je už nalosováno. Počet partií nelze změnit.",
+    "koGamesConfirm": "V tomto kole už jsou výsledky. Změna počtu může změnit vítěze. Výsledky zůstanou zachovány. Pokračovat?",
+    "koGamesTiebreakPlayed": "Rozhodující partie už byla sehrána. Počet partií nelze změnit.",
+    "koGamesPlayed": "Partie po čísle {games} už má výsledek. Nejprve ho smažte.",
+    "koSplitNeedsTwoPerBracket": "Každý pavouk potřebuje na začátek alespoň dva hráče. Změňte rozdělení, nebo nechte všechny začít v horním pavouku.",
+    "bracketStartsLocked": "Rozdělení je od losu 1. kola pevné."
   },
   "stagesApi": {
     "arbiterMustResolve": "Účastníci na hranici postupu mají stejné body i všechna pomocná hodnocení. Vyberte postupující ručně.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Odvolány přístupové lístky"
   },
   "knockout": {
-    "noBracketData": "Zatím žádná data pavouka.",
     "matchLabel": "Z{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finále",
@@ -3894,9 +3955,12 @@
       "roundOf": "Kolo nejlepších {n}",
       "grandFinal": "Velké finále",
       "grandFinalReset": "Velké finále (reset)",
-      "loserRound": "Poražení K{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Zápas o 3. místo",
-      "placementRound": "Kolo o umístění {n}"
+      "placementRound": "Kolo o umístění {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finále",
+      "lowerFinal": "Lower – Finále"
     },
     "tiebreakStageSuffix": {
       "rapid": "Rozstřel rapid",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Pavouk vítězů",
-      "losers": "Pavouk poražených",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Velké finále"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Zápas o místo {place}",
       "placeSingle": "Místo {place}",
       "placeRange": "Místa {from} – {to}"
+    },
+    "table": {
+      "rapid": "Rapid {n}",
+      "blitz": "Blesk {n}",
+      "forfeitMark": "kont."
+    },
+    "entry": {
+      "correct": "Změnit výsledek",
+      "correctHint": "Má-li navazující zápas už výsledek, lze vítěze změnit jen ručně.",
+      "level": "Nerozhodně. Vítěze určí rozhodčí.",
+      "armageddonWhite": "Bílý v armageddonu",
+      "armageddonHint": "Remíza znamená ½ pro bílého a 1 pro černého: postupuje černý.",
+      "clearLaterGames": "Touto opravou odpadají pozdější partie zápasu. Jejich zadané výsledky budou smazány. Pokračovat?"
+    },
+    "next": {
+      "title": "Všechny zápasy tohoto kola jsou rozhodnuty. Další kolo:",
+      "confirm": "Potvrdit další kolo"
+    },
+    "tree": {
+      "rounds": "Zobrazit kola",
+      "hide": "Skrýt: {round}",
+      "show": "Zobrazit: {round}",
+      "swap": "Prohodit strany",
+      "winnerOf": "Vítěz {round}",
+      "loserOf": "Poražený {round}",
+      "matchNo": "{round}, zápas {n}",
+      "ifNeeded": "v případě potřeby"
+    },
+    "places": {
+      "title": "Konečné pořadí"
+    },
+    "saveFailed": "Uložení se nezdařilo",
+    "bid": {
+      "title": "Dražba o černé",
+      "rule": "Oba hráči nabídnou čas pro hru s černými, nejvýše {max}. Nižší nabídka hraje černými s tímto časem a stačí jí remíza. Bílý hraje s plným časem. Při shodě rozhoduje los.",
+      "label": "Vaše nabídka (min:s)",
+      "send": "Nabídnout",
+      "change": "Změnit nabídku",
+      "range": "Čas mezi 0:01 a {max}",
+      "mine": "Vaše nabídka: {time}.",
+      "waiting": "Nabídka soupeře zatím chybí.",
+      "opponentReady": "Soupeř už nabídl.",
+      "youBlack": "Hrajete černými a máte {time}. Stačí vám remíza.",
+      "youWhite": "Hrajete bílými a máte {time}. Černý má {black} a stačí mu remíza.",
+      "lot": "Stejné nabídky: rozhodl los.",
+      "times": "Bílý {white} · Černý {black}",
+      "count": "Nabídky: {count} ze 2",
+      "open": "Nabídky",
+      "placed": "nabídnuto",
+      "again": "Dražit znovu"
+    },
+    "games": {
+      "title": "Partie na kolo",
+      "hint": "Každé kolo může mít vlastní počet partií. Pokud už jsou výsledky, nejdřív se zeptáme."
+    },
+    "starts": {
+      "title": "Rozdělení do pavouků",
+      "hint": "Výchozí je nasazení: lepší polovina začíná nahoře. Hráče můžete přesouvat až do losu 1. kola. Každý pavouk potřebuje alespoň dva.",
+      "toUpper": "Do horního pavouka",
+      "toLower": "Do dolního pavouka",
+      "reset": "Rozdělit podle nasazení"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Zápas posledního kola (kolo {round}) nelze odložit (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Odložený zápas se hraje před dalším kolem (SVW WTO § 14 (6)): kolo {next} se hraje {nextDay}, nové datum je {proposed}.",
       "TEAM_MOVE_STARTED": "{division} již má kolo a jeho plán se počítá {team}: tým se pohybuje mezi divizemi pouze předtím, než má jedna kolo. Nejprve smažte kola nebo stáhněte tým (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} není žádná jiná divize stejné ligové sezóny (týmový turnaj sezóny, nikoli testovací kopie): {team} se tam nemůže přesunout."
+      "TEAM_MOVE_OTHER_SEASON": "{target} není žádná jiná divize stejné ligové sezóny (týmový turnaj sezóny, nikoli testovací kopie): {team} se tam nemůže přesunout.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Kolo už existuje, proto jsou nastavení více partií v kole pevná.",
+      "KO_RESULT_RECALCULATE": "Zápas {roundNumber}. kola získá jiného vítěze. Závisí na něm už odehrané zápasy: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnaj se znovu otevře a opět se zobrazí jako probíhající, potom se vylosuje další kolo.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Družstvo je staženo a tyto zápasy jsou zapsány prohrané pro něj kontumací (každá deska kontumační výhrou pro soupeře), schváleno pravidlem.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Tým je obnoven; změněné desky si ponechávají své výsledky, ostatní propady jsou resetovány.",
       "POSTPONEMENT_LAST_ROUND": "Zápas se každopádně posouvá.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Zápas se každopádně přesouvá na pozdější termín."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Zápas se každopádně přesouvá na pozdější termín.",
+      "KO_RESULT_RECALCULATE": "Výsledky těchto zápasů se smažou a oba pavouci se přepočítají. Pozdější kola, která na nich stavějí, se smažou a poté znovu nalosují. Předem se automaticky vytvoří záloha."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, obě strany prohrávají kontumačně",
@@ -5205,11 +5333,11 @@
       "created": "Testovací kopie byla vytvořena. Tento turnaj zůstává beze změny."
     },
     "fill": {
-      "button": "Vyplnit náhodnými výsledky",
-      "title": "Kolo {roundNumber}: náhodné výsledky",
-      "description": "Každá partie tohoto kola bez výsledku dostane náhodný výsledek běžným zadáním výsledků. Volna zůstávají beze změny. Umožňuje to pouze testovací kopie.",
+      "button": "Simulovat kolo",
+      "title": "Simulovat kolo {roundNumber}",
+      "description": "Každá partie tohoto kola bez výsledku dostane náhodný výsledek běžným zadáním výsledků. Volna zůstávají beze změny.",
       "drawRate": "Remízy (%)",
-      "drawRateHint": "Silnější hráč vyhrává častěji (podle ratingu); tento podíl partií skončí remízou.",
+      "drawRateHint": "Výsledky vycházejí z tabulky FIDE pro očekávaný výsledek podle Elo; při velkém rozdílu ratingů je remíz méně než tento podíl.",
       "seed": "Počáteční hodnota (nepovinné)",
       "seedPlaceholder": "náhodná",
       "seedHint": "Stejná počáteční hodnota vyplní stejné kolo znovu stejně.",
@@ -5218,7 +5346,8 @@
       "confirm": "Vyplnit kolo",
       "working": "Vyplňuji…",
       "done": "Kolo {roundNumber}: vyplněno partií: {filled} (počáteční hodnota {seed}).",
-      "failed": "Kolo se nepodařilo vyplnit."
+      "failed": "Kolo se nepodařilo vyplnit.",
+      "realWarning": "Toto je skutečný turnaj: simulované výsledky se započítají do tabulky, ratingů a profilů hráčů. Předem se vytvoří záloha."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Kontaktní telefon",
         "website": "Webová stránka"
       },
-      "contactsHidden": "Kontaktní údaje klubu vidí jeho tvůrce, správci a pořadatelé, v jejichž sezóně hraje tým tohoto klubu."
+      "contactsHidden": "Kontaktní údaje klubu vidí jeho tvůrce, správci a pořadatelé, v jejichž sezóně hraje tým tohoto klubu.",
+      "monthlyLimit": "Můžete založit jeden klub za měsíc. Další je možný od {date}.",
+      "createHint": "Automaticky se stanete členem a správcem klubu.",
+      "oneClubPerMonth": "Můžete založit jeden klub za měsíc."
     },
     "venues": {
       "title": "Hrací místnosti",
@@ -7604,5 +7736,149 @@
     "listPages": "Stránky seznamu ({total} hráčů)",
     "matchStruck": "Zrušeno (§ 8 odst. 2)",
     "withdrawalForfeit": "Prohrané propadnutím při odstoupení od smlouvy (§ 8 odst. 2)"
+  },
+  "encounter": {
+    "title": "Partie v kole",
+    "games": "Partie v utkání",
+    "gamesHelp": "1 = jedna partie v kole jako obvykle. Od 2 do {max} hrají oba soupeři v každém kole více partií.",
+    "mode": "Režim utkání",
+    "mode_FIXED_GAMES": "Pevný počet: hrají se všechny partie",
+    "mode_BEST_OF": "Na N partií: končí, jakmile je utkání rozhodnuto",
+    "drawsAllowed": "Remízy povoleny",
+    "scoring": "Bodování v tabulce",
+    "scoring_GAMES": "Každá partie přináší body",
+    "scoring_MATCH": "Body přináší jen celkový výsledek",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Celkový výsledek; při rovnosti nejprve rozdíl partií",
+    "pointsWin": "Body za výhru",
+    "pointsDraw": "Body za remízu",
+    "pointsLoss": "Body za prohru",
+    "pointsHelp": "Volno se počítá za {bye} b. Obecné bodování a body za volno zde neplatí.",
+    "lockedHint": "Kolo už existuje, proto jsou nastavení více partií v kole pevná.",
+    "issue_oddGames": "Bez remíz musí být počet partií lichý.",
+    "issue_pointsOrder": "Výhra musí přinést více než prohra a remíza nesmí ležet mimo tyto hodnoty.",
+    "issue_fideMode": "Více partií v kole není v režimu FIDE možné.",
+    "issue_acceleration": "Více partií v kole nelze kombinovat se zrychleným losováním.",
+    "issue_onlinePlay": "Více partií v kole nelze kombinovat s online hrou.",
+    "entryHint": "Všechny výsledky jsou z pohledu hráče vlevo. Barvy se střídají po každé partii.",
+    "game": "Partie {game}"
+  },
+  "hall": {
+    "printPairings": "Vytisknout nasazení",
+    "printStandings": "Vytisknout tabulku",
+    "projector": "Zobrazení pro projektor",
+    "sorting": "Řazení",
+    "portrait": "Na výšku",
+    "landscape": "Na šířku",
+    "printedAt": "Vytištěno: {date}",
+    "fullscreen": "Celá obrazovka",
+    "light": "Světlý vzhled",
+    "dark": "Tmavý vzhled",
+    "connectionLost": "Bez připojení, údaje mohou být zastaralé"
+  },
+  "clubRating": {
+    "title": "Klubové Elo",
+    "ranking": "Žebříček",
+    "allModes": "Všechna tempa hry",
+    "noMembers": "Klub zatím nemá členy.",
+    "winDrawLoss": "Výhry / remízy / prohry",
+    "enterGame": "Zadat partii",
+    "openGames": "Otevřené partie",
+    "memberGames": "Partie mimo turnaje",
+    "noGames": "Zatím žádné partie.",
+    "settings": "Nastavení Elo",
+    "history": "Vývoj Elo",
+    "startRating": "Počáteční hodnota",
+    "kFactor": "Koeficient K",
+    "myColour": "Tvoje barva",
+    "myResult": "Tvůj výsledek",
+    "outcome": {
+      "won": "Výhra",
+      "drawn": "Remíza",
+      "lost": "Prohra"
+    },
+    "mode": "Tempo hry",
+    "rule": {
+      "OPPONENT": "Partie se počítá, jakmile ji soupeř potvrdí. Pokud nemá účet, potvrdí ji správce.",
+      "IMMEDIATE": "Partie se počítá ihned. Soupeř může vznést námitku, pak rozhodne správce.",
+      "ADMIN": "Partie se počítá, jakmile ji potvrdí správce."
+    },
+    "status": {
+      "PENDING": "Čeká na potvrzení",
+      "CONFIRMED": "Počítá se",
+      "DISPUTED": "Námitka, nepočítá se",
+      "REJECTED": "Zamítnuto"
+    },
+    "dispute": "Vznést námitku",
+    "reason": "Důvod (nepovinné)",
+    "deleteGame": "Smazat partii?",
+    "variant": "Druh Elo",
+    "variantOption": {
+      "PER_MODE": "Odděleně: vlastní Elo pro každé tempo hry",
+      "COMBINED": "Společně: jedno Elo, vážené podle tempa hry (koeficient K krát váha)"
+    },
+    "weight": "Váha {mode}",
+    "confirmation": "Kdy se počítá partie mimo turnaj?",
+    "recalculated": "Počáteční hodnota, koeficient K a váhy platí zpětně: Elo se přepočítá ze všech partií. Pravidlo potvrzení platí jen pro nově zadané partie.",
+    "addMember": "Přidat člena",
+    "left": "Odešel",
+    "account": "Účet propojen",
+    "noAccount": "Bez účtu",
+    "invite": "Odkaz s pozvánkou",
+    "inviteHelp": "Předej tento odkaz členovi. Propojí jeho účet s tímto záznamem, platí 14 dní a jen jednou.",
+    "remove": "Odebrat",
+    "removeHelp": "Člen zmizí ze žebříčku a ztratí přístup. Jeho partie se soupeřům dál počítají.",
+    "takeBack": "Přijmout zpět",
+    "tournaments": "Klubové turnaje",
+    "addTournament": "Přidat turnaj",
+    "addTournamentHelp": "Vybrat lze turnaje, které vedeš a které ještě nepatří žádnému klubu.",
+    "counts": "Počítá se do Elo",
+    "matched": "{matched} z {total} hráčů je přiřazeno ke členům",
+    "automatic": "Automaticky: {name}",
+    "noMember": "Není členem",
+    "join": "Vstoupit do klubu",
+    "joinAs": "Propojuješ svůj účet {email} se členem {member} klubu {club}.",
+    "errors": {
+      "inviteInvalid": "Tento odkaz s pozvánkou je neplatný, vypršel nebo byl už použit.",
+      "alreadyMember": "Tvůj účet v tomto klubu už patří jinému členovi.",
+      "notAPlayer": "Partie mohou zadávat jen členové s propojeným účtem.",
+      "opponentInvalid": "Soupeř musí být jiný člen tohoto klubu.",
+      "actionNotAllowed": "U této partie to už není možné nebo povolené.",
+      "gameChanged": "Partie byla mezitím změněna. Podívej se na ni znovu.",
+      "tournamentTaken": "Tento turnaj už patří klubu.",
+      "tournamentIsTestCopy": "Testovací kopie turnajů se do Elo nepočítají.",
+      "needsArbiter": "Turnaje může vytvářet jen účet s rolí „Rozhodčí“. Přidělit ji může administrátor webu."
+    },
+    "manage": "Členové a nastavení",
+    "myClubs": "Moje kluby",
+    "membersOnly": "Viditelné jen pro členy klubu",
+    "seedHelp": "Hráči se nasazují podle klubového Ela."
+  },
+  "count": {
+    "players": "{count, plural, one {# hráč} few {# hráči} other {# hráčů}}",
+    "teams": "{count, plural, one {# družstvo} few {# družstva} other {# družstev}}",
+    "rounds": "{count, plural, one {# kolo} few {# kola} other {# kol}}",
+    "boards": "{count, plural, one {# šachovnice} few {# šachovnice} other {# šachovnic}}",
+    "matches": "{count, plural, one {# zápas} few {# zápasy} many {# zápasu} other {# zápasů}}"
+  },
+  "helpPage": {
+    "noResults": "Nic nenalezeno. Zkuste jiné nebo kratší slovo."
+  },
+  "a11y": {
+    "language": "Jazyk",
+    "mainNav": "Hlavní navigace",
+    "footerNav": "Zápatí",
+    "tournamentSections": "Části turnaje",
+    "progress": "Průběh"
+  },
+  "upsets": {
+    "title": "Největší překvapení",
+    "none": "Žádná partie vyhraná hráčem s nižším ratingem.",
+    "showAll": "Zobrazit vše ({count})",
+    "showTop": "Jen prvních {count}",
+    "note": "Počítají se jen partie sehrané na šachovnici, s ratingem na začátku turnaje. Partie bez ratingu chybí."
+  },
+  "playerCard": {
+    "title": "Karta hráče",
+    "noGames": "Zatím žádné partie"
   }
 }

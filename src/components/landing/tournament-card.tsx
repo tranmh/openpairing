@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { StatusBar } from "@/components/board-grid/status-bar";
 import type { PublicTournament } from "@/lib/landing/types";
 import { useSavedTournaments } from "@/lib/landing/use-saved-tournaments";
@@ -22,14 +23,16 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
   const t = useTranslations("landing");
   const tType = useTranslations("tournamentType");
   const tEvent = useTranslations("event");
+  const tTimeControl = useTranslations("timeControlType");
+  const format = useFormat();
   const { isSaved, toggle, hydrated } = useSavedTournaments();
   const saved = isSaved(tournament.id);
 
-  const dateRange = formatDateRange(tournament.dateFrom, tournament.dateTo);
+  const dateRange = format.dayRange(tournament.dateFrom, tournament.dateTo);
   const slugOrId = tournament.publicSlug ?? tournament.id;
-  const playerLine = `${tournament.playerCount} / ${tournament.rounds} ${t("rounds", { count: tournament.rounds }).replace(/^\d+\s/, "")}`;
+  const playerLine = `${tournament.playerCount} · ${t("rounds", { count: tournament.rounds })}`;
   const modeLine = [
-    tournament.timeControlType ?? null,
+    tournament.timeControlType ? tTimeControl(tournament.timeControlType) : null,
     tournament.federation ?? null,
   ]
     .filter(Boolean)
@@ -49,7 +52,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
           aria-pressed={saved}
           style={{
             position: "absolute",
-            right: 10,
+            insetInlineEnd: 10,
             top: 10,
             zIndex: 2,
             background: "rgba(245,241,230,.85)",
@@ -66,10 +69,9 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
       )}
       <Link href={`/public/tournaments/${slugOrId}`} className="block" style={{ color: "inherit", textDecoration: "none" }}>
         <div className="bg-panel-pad">
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, gap: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, gap: 8, paddingInlineEnd: showStar ? 26 : 0 }}>
             <span
               style={{
-                fontFamily: "var(--bg-mono)",
                 fontSize: 10,
                 letterSpacing: ".12em",
                 textTransform: "uppercase",
@@ -78,7 +80,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
             >
               {tType(tournament.type as "SWISS")}
             </span>
-            <StatusBar status={tournament.status} />
+            <StatusBar status={tournament.status} live={tournament.live} />
           </div>
           <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 600, lineHeight: 1.25 }}>
             {tournament.name}
@@ -88,7 +90,6 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: "10px 14px",
-              fontFamily: "var(--bg-mono)",
               fontSize: 11,
               marginBottom: 14,
             }}
@@ -105,7 +106,6 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
               alignItems: "center",
               paddingTop: 10,
               borderTop: "1px dashed var(--bg-rule)",
-              fontFamily: "var(--bg-mono)",
               fontSize: 10,
               color: "var(--bg-muted)",
               letterSpacing: ".06em",
@@ -141,7 +141,6 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
             borderTop: "1px solid var(--bg-rule)",
             padding: "8px 24px",
             fontSize: 11,
-            fontFamily: "var(--bg-mono)",
             color: "var(--bg-muted)",
           }}
         >
@@ -178,24 +177,10 @@ function Meta({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div
-        style={{
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-        }}
-        title={value}
+        style={{ overflowWrap: "anywhere" }}
       >
         {value}
       </div>
     </div>
   );
-}
-
-function formatDateRange(fromIso: string | null, toIso: string | null): string {
-  if (!fromIso) return "";
-  const from = new Date(fromIso);
-  const to = toIso ? new Date(toIso) : null;
-  const fmt = (d: Date) => d.toLocaleDateString();
-  if (!to || fmt(from) === fmt(to)) return fmt(from);
-  return `${fmt(from)} – ${fmt(to)}`;
 }

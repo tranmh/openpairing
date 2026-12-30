@@ -21,6 +21,7 @@ Manual smoke is *not* a substitute. Every UI-touching task must include:
 
 - **Forms**: Zod schema + React Hook Form + `@hookform/resolvers`. Schema lives in `src/lib/validations/`.
 - **i18n**: client → `useTranslations("namespace")`; server → `await getTranslations("namespace")`.
+- **Dates and numbers**: `useFormat()` (`@/i18n/use-format`) in client and non-async components, `await getFormat()` (`@/i18n/get-format`) in server pages; never `toLocaleDateString()` / `toLocaleString()`. `day` / `dayRange` for calendar days, `date` / `dateTime` / `time` for moments.
 - **Sweep adjacent surfaces**: when fixing one UX gap (tooltip, help text, empty state, error copy, label), audit sibling fields/components in the same form/tab/family. Don't narrow-scope to the single reported instance.
 
 ## Client data access and component structure

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { ExclusionDialog } from "@/components/pairing/exclusion-dialog";
 import { isSystem } from "@/lib/tournament-types";
-import { formatPairedTime, type RoundData, type RoundSummary } from "./pairing-types";
+import { type RoundData, type RoundSummary } from "./pairing-types";
 import type { PairingEditor } from "./use-pairing-editor";
 import { deletesWholeSchedule } from "./round-logic";
 
@@ -83,6 +84,7 @@ export function RoundToolbar({
   const t = useTranslations("pairing");
   const tc = useTranslations("common");
   const th = useTranslations("arbiterHelp");
+  const format = useFormat();
   // An automatic round robin resets its whole schedule — except from a round
   // made by hand after it, which is deleted on its own.
   const wholeSchedule = deletesWholeSchedule(rrAuto, roundData);
@@ -119,13 +121,13 @@ export function RoundToolbar({
               const summary = rounds.find(
                 (r) => r.roundNumber === roundData.roundNumber
               );
-              const time = formatPairedTime(summary?.createdAt);
+              const time = format.time(summary?.createdAt);
               if (!time || !summary?.createdAt) return null;
               return (
                 <span
                   className="num"
                   style={{ color: "var(--bg-muted)", fontSize: 12 }}
-                  title={new Date(summary.createdAt).toLocaleString()}
+                  title={format.dateTime(summary.createdAt)}
                 >
                   {t("pairedAt", { time })}
                 </span>

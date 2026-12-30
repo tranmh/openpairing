@@ -1,15 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { LandingStats } from "../landing-stats";
-import { AnimatedStatNumber } from "../animated-stat-number";
 import { TournamentsSparkline } from "../tournaments-sparkline";
 import type { PublicStats, TournamentTimeseriesPoint } from "@/lib/landing/types";
 
 /**
- * LandingStats (async server component) had zero coverage. Both
- * AnimatedStatNumber (useCountUp) and TournamentsSparkline
- * (useReducedMotion) use real hooks, so — same pattern as
- * player-detail-view.test.tsx / landing-grid.test.tsx elsewhere in this
- * batch — they're left opaque and only their props are inspected.
+ * LandingStats is an async server component. TournamentsSparkline uses real
+ * hooks (useReducedMotion), so it is left opaque and only its props are read.
  */
 interface ReactEl<P = Record<string, unknown>> {
   type: unknown;
@@ -17,7 +13,7 @@ interface ReactEl<P = Record<string, unknown>> {
 }
 
 function isOpaque(type: unknown): boolean {
-  return type === AnimatedStatNumber || type === TournamentsSparkline;
+  return type === TournamentsSparkline;
 }
 
 function textOf(node: unknown): string {
@@ -86,12 +82,10 @@ describe("LandingStats — 4th tile priority", () => {
   });
 });
 
-describe("LandingStats — numeric tiles feed AnimatedStatNumber, not raw text", () => {
-  it("the first three tiles are all numeric (AnimatedStatNumber), the 4th is not", async () => {
-    const out = await LandingStats({ stats: stats(), timeseries });
-    const numbers = findAll(out, AnimatedStatNumber) as ReactEl<{ value: number }>[];
-    expect(numbers).toHaveLength(3);
-    expect(numbers.map((n) => n.props.value)).toEqual([100, 5000, 20000]);
+describe("LandingStats — numbers", () => {
+  it("renders the final values, in the reader's number format", async () => {
+    const text = textOf(await LandingStats({ stats: stats(), timeseries }));
+    expect(text).toMatch(/100.*5[.,]?000.*20[.,]000/);
   });
 });
 

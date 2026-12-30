@@ -21,6 +21,8 @@ import React from "react";
  * assertions are about `pairing.*` keys.
  */
 
+// Its timer reads `document`; the harness has none.
+vi.mock("@/components/pairing/use-page-refresh", () => ({ usePageRefresh: () => {} }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
 }));

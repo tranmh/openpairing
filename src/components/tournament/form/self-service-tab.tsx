@@ -32,7 +32,7 @@ export function SelfServiceTab({
 
   return (
     <div className="bg-form-card">
-      <h4>{tSelf("title")}</h4>
+      <h2>{tSelf("title")}</h2>
 
       <div style={{ marginBottom: 18 }}>
         <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>{tSelf("registration")}</h3>

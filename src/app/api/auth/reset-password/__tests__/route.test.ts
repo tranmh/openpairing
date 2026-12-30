@@ -1,5 +1,6 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: vi.fn(async () => true) }));
 vi.mock("next/server", () => ({
   NextResponse: {
     json: vi.fn((body: unknown, init?: { status?: number }) => ({

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import {
   Area,
   CartesianGrid,
@@ -53,10 +54,10 @@ interface Props {
 export function PercentileMapChart({ rows, type }: Props) {
   const t = useTranslations("percentileMap");
   const tRankings = useTranslations("rankings");
-  const locale = useLocale();
+  const format = useFormat();
 
   const data = toFanChartData(rows);
-  const num = (v: number) => v.toLocaleString(locale);
+  const num = (v: number) => format.number(v);
   const bandName = (low: MapPercentile, high: MapPercentile) =>
     t("bandLabel", { low, high });
   const typeLabel = tRankings(`type_${type}`);
@@ -203,7 +204,6 @@ function FanTooltip({
         background: "var(--bg-surface)",
         border: "1px solid var(--bg-rule2)",
         borderRadius: 0,
-        fontFamily: "var(--bg-mono)",
         fontSize: 11,
         padding: "6px 8px",
       }}

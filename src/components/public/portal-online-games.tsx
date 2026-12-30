@@ -43,10 +43,10 @@ export function PortalOnlineGames({ slugOrId }: { slugOrId: string }) {
           style={{ borderColor: "var(--bg-accent)", borderWidth: 2 }}
           data-testid="portal-online-running"
         >
-          <h4 style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+          <h2 style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
             <Swords className="h-5 w-5" aria-hidden="true" />
             {g.status === "PAUSED" ? t("pausedTitle") : t("runningTitle")}
-          </h4>
+          </h2>
           <p style={{ margin: "0 0 12px", fontSize: 14 }}>
             {t("runningBody", {
               round: g.roundNumber,
@@ -68,7 +68,7 @@ export function PortalOnlineGames({ slugOrId }: { slugOrId: string }) {
 
       {finished.length > 0 && (
         <div className="bg-form-card" data-testid="portal-online-finished">
-          <h4 style={{ marginBottom: 8 }}>{t("myGames")}</h4>
+          <h2 style={{ marginBottom: 8 }}>{t("myGames")}</h2>
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }}>
             {finished.map((g) => (
               <li

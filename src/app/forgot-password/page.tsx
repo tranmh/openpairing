@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
         }}
       >
         <div className="bg-form-card" style={{ width: "100%", maxWidth: 420 }}>
-          <h2 className="bg-h2">{t("forgotPasswordTitle")}</h2>
+          <h1 className="bg-h2">{t("forgotPasswordTitle")}</h1>
           <div
             style={{
               color: "var(--bg-muted)",

@@ -4,21 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ActivityItem, LandingHighlight, LeaderboardEntry } from "@/lib/landing/types";
+import { useFormat } from "@/i18n/use-format";
+import type { ActivityItem, LandingHighlight } from "@/lib/landing/types";
+import { groupActivity, type ActivityGroup } from "@/lib/landing/group-activity";
 import { HighlightsSection } from "@/components/landing/highlights-section";
 
 interface LandingSidebarProps {
   activity: ActivityItem[];
-  leaderboards: LeaderboardEntry[];
   highlights: LandingHighlight[];
 }
 
-export function LandingSidebar({ activity, leaderboards, highlights }: LandingSidebarProps) {
+export function LandingSidebar({ activity, highlights }: LandingSidebarProps) {
   return (
     <aside style={{ display: "flex", flexDirection: "column", gap: 28 }}>
       <HighlightsSection items={highlights} />
       <ActivitySection items={activity} />
-      <LeaderboardSection items={leaderboards} />
       <SubscribeSection />
       <NewTournamentCta />
     </aside>
@@ -29,124 +29,47 @@ function ActivitySection({ items }: { items: ActivityItem[] }) {
   const t = useTranslations("landing");
   return (
     <section>
-      <h3 className="bg-h3">{t("activityTitle")}</h3>
-      <div style={{ marginTop: 14 }}>
+      <h2 className="bg-h3">{t("activityTitle")}</h2>
+      <div style={{ marginTop: 6 }}>
         {items.length === 0 ? (
           <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: 12 }}>
             {t("activityEmpty")}
           </p>
         ) : (
-          items.map((it, idx) => (
-            <ActivityRow key={`${it.tournamentId}-${it.type}-${idx}`} item={it} />
-          ))
+          groupActivity(items).map((group) => <ActivityGroupRow key={group.tournamentId} group={group} />)
         )}
       </div>
     </section>
   );
 }
 
-function ActivityRow({ item }: { item: ActivityItem }) {
+function ActivityGroupRow({ group }: { group: ActivityGroup }) {
   const t = useTranslations("landing");
-  let label: string;
-  switch (item.type) {
-    case "TOURNAMENT_CREATED":
-      label = t("activityCreated");
-      break;
-    case "TOURNAMENT_COMPLETED":
-      label = t("activityCompleted");
-      break;
-    case "ROUND_COMPLETED":
-      label = t("activityRoundCompleted", { round: item.roundNumber ?? "" });
-      break;
-    case "REGISTRATION_OPENED":
-      label = t("activityRegistrationOpened");
-      break;
-  }
+  const format = useFormat();
+  const labelOf = (item: ActivityItem): string => {
+    switch (item.type) {
+      case "TOURNAMENT_CREATED":
+        return t("activityCreated");
+      case "TOURNAMENT_COMPLETED":
+        return t("activityCompleted");
+      case "ROUND_COMPLETED":
+        return t("activityRoundCompleted", { round: item.roundNumber ?? "" });
+      case "REGISTRATION_OPENED":
+        return t("activityRegistrationOpened");
+    }
+  };
   return (
-    <Link
-      href={`/public/tournaments/${item.publicSlug}`}
-      className="bg-stat-row"
-      style={{ textDecoration: "none", color: "inherit" }}
-    >
-      <div>
-        <div style={{ fontSize: 12, fontWeight: 500 }}>{label}</div>
-        <div
-          style={{
-            fontFamily: "var(--bg-mono)",
-            fontSize: 10,
-            color: "var(--bg-muted)",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-            maxWidth: 200,
-          }}
-          title={item.tournamentName}
-        >
-          {item.tournamentName}
-        </div>
-      </div>
-      <span style={{ fontFamily: "var(--bg-mono)", fontSize: 10, color: "var(--bg-muted)" }}>
-        {new Date(item.at).toLocaleDateString(undefined, { month: "numeric", day: "numeric" })}
-      </span>
-    </Link>
-  );
-}
-
-function LeaderboardSection({ items }: { items: LeaderboardEntry[] }) {
-  const t = useTranslations("landing");
-  return (
-    <section>
-      <h3 className="bg-h3">{t("leaderboardsTitle")}</h3>
-      <div style={{ marginTop: 14 }}>
-        {items.length === 0 ? (
-          <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: 12 }}>
-            {t("leaderboardsEmpty")}
-          </p>
-        ) : (
-          items.map((p, idx) => (
-            <div key={p.playerId} className="bg-stat-row">
-              <div style={{ display: "flex", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-                <span
-                  style={{
-                    fontFamily: "var(--bg-mono)",
-                    fontSize: 10,
-                    color: idx < 3 ? "var(--bg-accent)" : "var(--bg-muted)",
-                    fontWeight: idx < 3 ? 700 : 400,
-                    width: 18,
-                    flexShrink: 0,
-                  }}
-                >
-                  {idx + 1}
-                </span>
-                <span
-                  style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                    fontSize: 13,
-                    minWidth: 0,
-                  }}
-                  title={p.name}
-                >
-                  {p.name}
-                </span>
-              </div>
-              <span
-                className="mono v"
-                style={{ fontFamily: "var(--bg-mono)", fontWeight: 600, flexShrink: 0 }}
-              >
-                {p.points.toFixed(1)}
-                <span
-                  style={{ color: "var(--bg-muted)", fontSize: 9, marginLeft: 2, fontWeight: 400 }}
-                >
-                  P
-                </span>
-              </span>
-            </div>
-          ))
-        )}
-      </div>
-    </section>
+    <div className="landing-activity">
+      <Link href={`/public/tournaments/${group.publicSlug}`}>{group.tournamentName}</Link>
+      <ul>
+        {group.items.map((item, idx) => (
+          <li key={`${item.type}-${item.roundNumber ?? ""}-${idx}`}>
+            <span>{labelOf(item)}</span>
+            <span>{format.instantDayMonth(item.at)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -171,7 +94,7 @@ function SubscribeSection() {
   };
   return (
     <section>
-      <h3 className="bg-h3">{t("subscribeTitle")}</h3>
+      <h2 className="bg-h3">{t("subscribeTitle")}</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 14 }}>
         <div style={{ display: "flex", gap: 6 }}>
           <a href="/api/public/tournaments.ics" className="bg-btn ghost sm" style={{ flex: 1 }}>
@@ -208,7 +131,7 @@ function NewTournamentCta() {
   const t = useTranslations("landing");
   return (
     <section>
-      <h3 className="bg-h3">{t("newTournamentTitle")}</h3>
+      <h2 className="bg-h3">{t("newTournamentTitle")}</h2>
       <div style={{ marginTop: 12 }}>
         <Link
           href="/tournaments/new"
@@ -219,7 +142,6 @@ function NewTournamentCta() {
         </Link>
         <p
           style={{
-            fontFamily: "var(--bg-mono)",
             fontSize: 11,
             color: "var(--bg-muted)",
             marginTop: 10,

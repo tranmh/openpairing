@@ -16,6 +16,7 @@ import {
 import { Download, Trash2, RotateCcw, Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { SectionHelp } from "@/components/ui/section-help";
 import { apiFetch } from "@/lib/client/api-fetch";
 import { BlockedActionDialog } from "@/components/blocks/blocked-action-dialog";
@@ -61,6 +62,7 @@ export function BackupList({
   const tc = useTranslations("common");
   const th = useTranslations("arbiterHelp");
   const tn = useTranslations("restoreNotes");
+  const format = useFormat();
   const router = useRouter();
   const [backups, setBackups] = useState<Backup[]>([]);
   const [loading, setLoading] = useState(true);
@@ -194,7 +196,7 @@ export function BackupList({
           flexWrap: "wrap",
         }}
       >
-        <h4 style={{ margin: 0 }}>{t("title")}</h4>
+        <h2 style={{ margin: 0 }}>{t("title")}</h2>
         <button
           type="button"
           className="bg-btn acc sm"
@@ -244,7 +246,7 @@ export function BackupList({
                 {backups.map((backup) => (
                   <tr key={backup.id}>
                     <td className="mono" style={{ fontSize: 12 }}>
-                      {new Date(backup.createdAt).toLocaleString()}
+                      {format.dateTime(backup.createdAt)}
                     </td>
                     <td>{formatTrigger(backup.trigger)}</td>
                     <td className="num">{backup.roundNumber ?? "-"}</td>

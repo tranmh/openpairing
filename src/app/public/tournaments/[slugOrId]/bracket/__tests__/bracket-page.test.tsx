@@ -20,17 +20,16 @@ vi.mock("@/lib/public/chrome-data", () => ({
   loadChromeData: (...a: unknown[]) => mockLoadChromeData(...a),
 }));
 
-const mockGetKoBracketSnapshot = vi.fn();
-vi.mock("@/lib/kiosk/snapshots", () => ({
-  getKoBracketSnapshot: (...a: unknown[]) => mockGetKoBracketSnapshot(...a),
+const mockLoadPublicBracket = vi.fn();
+vi.mock("@/lib/knockout/load-public-bracket", () => ({
+  loadPublicBracket: (...a: unknown[]) => mockLoadPublicBracket(...a),
 }));
 
 vi.mock("@/components/public/public-tournament-chrome", () => ({
   PublicTournamentChrome: () => null,
 }));
-vi.mock("@/components/kiosk/views/ko-bracket-view", () => ({
-  KioskKoBracketView: () => null,
-}));
+vi.mock("@/components/public/public-bracket", () => ({ PublicBracket: () => null }));
+vi.mock("@/components/public/page-refresher", () => ({ PageRefresher: () => null }));
 vi.mock("next-intl/server", () => ({
   getTranslations: async () => (key: string) => key,
 }));
@@ -46,6 +45,8 @@ vi.mock("@/lib/metadata/tournament-meta", () => ({
 }));
 
 import PublicBracketPage from "../page";
+import { PublicBracketSection } from "@/components/public/public-bracket-section";
+import { findElement } from "@/test/server-page";
 
 function chrome(type: string) {
   return {
@@ -64,14 +65,13 @@ const render = () => PublicBracketPage({ params: Promise.resolve({ slugOrId: "op
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mockGetKoBracketSnapshot.mockResolvedValue({ rounds: [] });
+  mockLoadPublicBracket.mockResolvedValue({ bracket: { winnerRounds: 0, sections: [] }, team: false });
 });
 
 describe("public bracket page", () => {
   test.each(["KNOCKOUT", "KNOCKOUT_TEAM"])("a classic %s draws its bracket", async (type) => {
     mockLoadChromeData.mockResolvedValue(chrome(type));
-    await expect(render()).resolves.toBeTruthy();
-    expect(mockGetKoBracketSnapshot).toHaveBeenCalledWith("t1");
+    expect(findElement(await render(), PublicBracketSection).props.tournamentId).toBe("t1");
   });
 
   test.each(["SWISS", "ROUND_ROBIN", "SWISS_TEAM", "RR_TEAM"])(
@@ -79,8 +79,7 @@ describe("public bracket page", () => {
     async (type) => {
       mockLoadChromeData.mockResolvedValue(chrome(type));
       mockStageCount.mockResolvedValue(1);
-      await expect(render()).resolves.toBeTruthy();
-      expect(mockGetKoBracketSnapshot).toHaveBeenCalledWith("t1");
+      expect(findElement(await render(), PublicBracketSection).props.tournamentId).toBe("t1");
     },
   );
 
@@ -88,6 +87,6 @@ describe("public bracket page", () => {
     mockLoadChromeData.mockResolvedValue(chrome("SWISS"));
     mockStageCount.mockResolvedValue(0);
     await expect(render()).rejects.toThrow("NEXT_NOT_FOUND");
-    expect(mockGetKoBracketSnapshot).not.toHaveBeenCalled();
+    expect(mockLoadPublicBracket).not.toHaveBeenCalled();
   });
 });

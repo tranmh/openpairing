@@ -9,10 +9,14 @@
  * fills them, the block that asks to accept it. The transaction body is
  * ./force-complete-tx.ts.
  */
+import { koGamesOfRound, type KoGamesConfig } from "@/lib/knockout/round-games";
 import type { GameResult, KoTiebreakStage, TournamentType } from "@/generated/prisma/client";
 import { isAcknowledged } from "@/lib/blocks/acks";
 import type { BlockInstance } from "@/lib/blocks/response";
+import type { EncounterConfig } from "@/lib/encounter/config";
+import { encounterState, fillEncounter, hasWinner } from "@/lib/encounter/games";
 import { classifyMatch, gamesForStage } from "@/lib/knockout";
+import type { ResultWrite } from "./encounter-entry";
 import { isBracketRound, type RoundSystemShape } from "./round-system";
 
 /**
@@ -53,7 +57,7 @@ export interface ForceGameRow {
 export function openIndividualGames(
   pairings: readonly ForceGameRow[],
   round: { koTiebreakStage: KoTiebreakStage | null } & RoundSystemShape,
-  tournament: { type: TournamentType; koGamesPerMatch: number | null },
+  tournament: { type: TournamentType } & KoGamesConfig,
 ): string[] {
   const open = (p: ForceGameRow) => p.result === "NOT_PLAYED" && p.blackPlayerId !== null;
   // The round's own system decides (round-system.ts): a knockout stage of a
@@ -62,7 +66,8 @@ export function openIndividualGames(
 
   const gamesPerMatch = round.koTiebreakStage
     ? gamesForStage(round.koTiebreakStage)
-    : (tournament.koGamesPerMatch ?? 1);
+    : koGamesOfRound(tournament, round);
+  const playAll = tournament.koPlayAllGames === true && !round.koTiebreakStage;
   const slots = new Map<number, ForceGameRow[]>();
   for (const p of pairings) {
     const slot = p.koBracketSlot ?? p.boardNumber;
@@ -78,6 +83,7 @@ export function openIndividualGames(
         koMatchNumber: g.koMatchNumber,
       })),
       gamesPerMatch,
+      { playAll },
     );
     if (status.status === "ongoing") ids.push(...games.filter(open).map((g) => g.id));
   }
@@ -92,12 +98,37 @@ export function openTeamBoards(
 }
 
 /**
+ * What forcing writes for the open games. In a round of encounters every
+ * game still needed gets the forced result (the games already entered stay);
+ * without draws only a result with a winner can be forced.
+ */
+export function forcedWrites(
+  rows: readonly { id: string; encounterResults?: unknown }[],
+  openIds: readonly string[],
+  result: ForceCompleteResult,
+  config: EncounterConfig | null,
+): { ok: true; writes: ResultWrite[] } | { ok: false; error: { code: "encounterDrawNotAllowed" } } {
+  if (!config) return { ok: true, writes: openIds.map((pairingId) => ({ pairingId, result })) };
+  if (openIds.length > 0 && !config.drawsAllowed && !hasWinner(result)) {
+    return { ok: false, error: { code: "encounterDrawNotAllowed" } };
+  }
+  const stored = new Map(rows.map((r) => [r.id, r.encounterResults]));
+  return {
+    ok: true,
+    writes: openIds.map((pairingId) => {
+      const encounterResults = fillEncounter(stored.get(pairingId), result, config);
+      return { pairingId, result: encounterState(encounterResults, config).result, encounterResults };
+    }),
+  };
+}
+
+/**
  * The tournament the open-game selection judges an individual round by: the
  * tournament as read, or a single-game Swiss when the row is missing.
  */
 export function forceCompleteTournament(
-  tournament: { type: TournamentType; koGamesPerMatch: number } | null,
-): { type: TournamentType; koGamesPerMatch: number } {
+  tournament: ({ type: TournamentType } & KoGamesConfig) | null,
+): { type: TournamentType } & KoGamesConfig {
   return tournament ?? { type: "SWISS" as TournamentType, koGamesPerMatch: 1 };
 }
 

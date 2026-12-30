@@ -65,10 +65,9 @@ function validateContent(content: HelpContent, lang: string) {
       }
     });
 
-    it("every section has title, icon, and at least one item", () => {
+    it("every section has a title and at least one item", () => {
       for (const section of allSections(content)) {
         expect(section.title).toBeTruthy();
-        expect(section.icon).toBeTruthy();
         expect(section.items.length).toBeGreaterThanOrEqual(1);
       }
     });
@@ -307,13 +306,13 @@ describe("help content", () => {
   });
 
   // Player-section gap closures
-  it("DE player section mentions Knockout, WAM, invite-only, PWA/offline, and magic link", () => {
+  it("DE player section mentions Knockout, WAM, invite-only, PWA/offline, and the sign-in link", () => {
     const text = flatten(contentDe.playerSection).toLowerCase();
     expect(text).toMatch(/knockout|k\.-o\./);
     expect(text).toMatch(/\bwam\b/);
     expect(text).toMatch(/einladung|invite/);
     expect(text).toMatch(/pwa|offline|installieren/);
-    expect(text).toMatch(/magic.?link/);
+    expect(text).toMatch(/anmeldelink/);
   });
 
   it("EN player section mentions Knockout, WAM, invite-only, PWA/offline, and magic link", () => {

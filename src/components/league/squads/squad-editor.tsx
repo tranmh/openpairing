@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { useForm, type UseFormRegister } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -180,6 +181,7 @@ function ClubSquad({
   clubAdmin?: boolean;
 }) {
   const t = useTranslations("squads");
+  const format = useFormat();
   const blocked = useBlockedAction();
   const entries = clubEntries(json, club.id);
   const [editing, setEditing] = useState<SquadEntryJson | "new" | null>(null);
@@ -243,7 +245,7 @@ function ClubSquad({
                 <span className="flex items-center gap-2">
                   <span className="text-muted-foreground" data-testid="participation-state">
                     {team.participationConfirmedAt
-                      ? t("participationConfirmed", { at: new Date(team.participationConfirmedAt).toLocaleDateString() })
+                      ? t("participationConfirmed", { at: format.date(team.participationConfirmedAt) })
                       : t("participationOpen")}
                   </span>
                   <Button type="button" size="sm" variant="outline" onClick={() => void participation(team)} data-testid="participation-toggle">

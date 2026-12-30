@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { LogOut } from "lucide-react";
 import { apiFetch } from "@/lib/client/api-fetch";
@@ -15,6 +16,7 @@ interface Props {
 
 export function PortalWithdraw({ slugOrId, playerId, withdrawnAt, onWithdrawn }: Props) {
   const t = useTranslations("portal.withdraw");
+  const format = useFormat();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -29,7 +31,7 @@ export function PortalWithdraw({ slugOrId, playerId, withdrawnAt, onWithdrawn }:
             margin: 0,
           }}
         >
-          {t("alreadyWithdrawn", { date: new Date(withdrawnAt).toLocaleDateString() })}
+          {t("alreadyWithdrawn", { date: format.date(withdrawnAt) })}
         </p>
       </div>
     );

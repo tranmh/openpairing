@@ -140,7 +140,7 @@ function user(role: string, name = "Anna Schmidt") {
 
 /** The inline header row: `<nav class="hidden …">` … `</nav>`. */
 function inlineRow(html: string): string {
-  const start = html.indexOf('<nav class="hidden');
+  const start = html.indexOf('<nav aria-label="a11y.mainNav" class="hidden');
   expect(start, "the inline nav row renders").toBeGreaterThan(-1);
   return html.slice(start, html.indexOf("</nav>", start));
 }
@@ -201,7 +201,6 @@ describe("navbar integration", () => {
       vi.doMock("@/lib/landing/loaders", () => ({
         loadLandingStats: vi.fn(async () => ({ totalTournaments: 0 })),
         loadLandingActivity: vi.fn(async () => []),
-        loadLandingLeaderboards: vi.fn(async () => ({})),
         loadLandingHighlights: vi.fn(async () => []),
         loadLiveStandings: vi.fn(async () => []),
         loadTournamentTimeseries: vi.fn(async () => []),
@@ -289,7 +288,7 @@ describe("navbar integration", () => {
 
     it("renders the LanguageSwitcher in the header (dark tone)", async () => {
       const html = await renderNavbar("public");
-      const selects = [...html.matchAll(/<select\b[^>]*aria-label="Language"[^>]*>/g)].map((m) => m[0]);
+      const selects = [...html.matchAll(/<select\b[^>]*aria-label="a11y.language"[^>]*>/g)].map((m) => m[0]);
       // Header (dark) + mobile sheet (panel).
       expect(selects).toHaveLength(2);
       expect(selects.filter((tag) => tag.includes('style="color:#fff"'))).toHaveLength(1);
@@ -317,7 +316,7 @@ describe("navbar integration", () => {
         const html = await renderNavbar(variant);
         const expected = inlineNavClasses(inlineNavTier(variant, role !== null, roleArg), "en");
         expect(tagWith(html, "<header")).toMatch(/class="[^"]*@container/);
-        expect(tagWith(html, '<nav class="hidden')).toContain(expected.nav);
+        expect(tagWith(html, '<nav aria-label="a11y.mainNav" class="hidden')).toContain(expected.nav);
         // The hamburger's wrapper is the first div of the header.
         const wrapper = html.slice(html.indexOf("<div", html.indexOf("<header")));
         expect(wrapper.slice(0, wrapper.indexOf(">") + 1)).toContain(expected.hamburger);

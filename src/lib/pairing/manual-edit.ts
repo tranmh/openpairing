@@ -6,6 +6,7 @@
  */
 import {
   assignKoSlots,
+  byBoardAndGame,
   koMatchKey,
   type KoSlotAssignment,
   type KoSlotErrorCode,
@@ -224,7 +225,7 @@ export function koSlotsAfterEdit(
     for (const p of opts.parentRows) {
       if (p.koBracketSlot != null && p.blackPlayerId !== null) slotOfMatch.set(koMatchKey(p), p.koBracketSlot);
     }
-    const ordered = [...final].sort((a, b) => a.boardNumber - b.boardNumber);
+    const ordered = [...final].sort(byBoardAndGame);
     const gamesInSlot = new Map<number, number>();
     const assignments = new Map<string, KoSlotAssignment>();
     for (const row of ordered) {

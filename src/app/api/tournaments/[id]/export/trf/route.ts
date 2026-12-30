@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { requireTournamentReadAccess } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { ENCOUNTER_SELECT, encounterConfigOf } from "@/lib/encounter/config";
 import {
   buildTrfExport,
   isTrfExportableStageSystem,
@@ -86,6 +87,7 @@ export const GET = route<{ id: string }>(
         dateTo: true,
         timeControl: true,
         rounds: true,
+        ...ENCOUNTER_SELECT,
         remarks: true,
         fideEventCode: true,
         fideMode: true,
@@ -170,6 +172,12 @@ export const GET = route<{ id: string }>(
       return new Response(tApi("trfExportIndividualSwissRrOnly"), {
         status: 400,
       });
+    }
+
+    // Several games per round (docs/plans/swiss-encounters.md): the file holds
+    // one game per player and round, so it could only be wrong.
+    if (encounterConfigOf(tournament) && isSystem(multiStage ? stage!.pairingSystem : tournament.type, "SWISS")) {
+      return new Response(tApi("encounterExportUnsupported"), { status: 400 });
     }
 
     // Roster: a pipeline's later stage is scoped to its frozen StageSlot roster

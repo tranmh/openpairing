@@ -7,6 +7,8 @@ import { OtherSortingSection } from "./other-sorting-section";
 import { OtherUnratedSection } from "./other-unrated-section";
 import { OtherSchoolChess960Section } from "./other-school-chess960-section";
 import { OtherScoringSection } from "./other-scoring-section";
+import { isEncounterSettingsLocked } from "@/lib/tournament-settings/settings-locks";
+import { EncounterSection } from "./encounter-section";
 import { OtherPairingControlsSection } from "./other-pairing-controls-section";
 import { OtherDivisionSection } from "./other-division-section";
 
@@ -25,11 +27,12 @@ export function OtherTab(props: OtherTabProps) {
 
   return (
     <div className="bg-form-card">
-      <h4>{t("settings")}</h4>
+      <h2>{t("settings")}</h2>
       <OtherSortingSection {...props} />
       <OtherUnratedSection {...props} />
       <OtherSchoolChess960Section {...props} />
       <OtherScoringSection {...props} />
+      <EncounterSection {...props} locked={isEncounterSettingsLocked(props.hasGeneratedRounds)} />
       <OtherDivisionSection {...props} />
       <OtherPairingControlsSection {...props} />
     </div>

@@ -16,6 +16,8 @@ export const fillRandomSchema = z.object({
   avoidTies: z.boolean().optional(),
   /** Also replace entered results (never byes). */
   overwrite: z.boolean().optional(),
+  /** An administrator confirms: the tournament is real, the results will count. */
+  realTournament: z.boolean().optional(),
 });
 
 export type FillRandomOptions = z.infer<typeof fillRandomSchema>;

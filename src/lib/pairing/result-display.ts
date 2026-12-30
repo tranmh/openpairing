@@ -1,4 +1,5 @@
 import type { GameResult } from "@/generated/prisma/client";
+import { encounterScoreLabel } from "@/lib/encounter/display";
 
 /**
  * Result labels for the pairing UI (dashboard pairings, team and KO views,
@@ -39,6 +40,11 @@ export const RESULT_OPTIONS = [
 export const RESULT_OPTIONS_AS_ITEMS: Record<string, string> = Object.fromEntries(
   RESULT_OPTIONS.map((opt) => [opt.value, opt.label]),
 );
+
+/** A pairing's result in a list: an encounter's score ("2 : 1"), else the result. */
+export function getPairingResultLabel(row: { result: string | null | undefined; encounterResults?: unknown }): string {
+  return encounterScoreLabel(row) ?? getResultLabel(row.result);
+}
 
 export function getResultLabel(value: string | null | undefined): string {
   if (!value) return "—";

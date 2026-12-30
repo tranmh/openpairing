@@ -62,7 +62,6 @@ export function EventSiblingStrip({
           data-testid="event-breadcrumb-link"
           className="inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
-            fontFamily: "var(--bg-mono)",
             fontSize: 11,
             color: "var(--bg-muted)",
             textDecoration: "none",

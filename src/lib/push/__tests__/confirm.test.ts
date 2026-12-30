@@ -83,7 +83,7 @@ describe("confirmationBody", () => {
       { playerId: "p2", name: "Ben" },
     ];
     expect(confirmationBody(targets, "Stadt", "en", tEn)).toBe("You will be notified about Anna, SK Altbach, and Ben in Stadt.");
-    expect(confirmationBody(targets, "Stadt", "de", tDe)).toBe("Du wirst über Anna, SK Altbach und Ben in Stadt benachrichtigt.");
+    expect(confirmationBody(targets, "Stadt", "de", tDe)).toBe("Sie werden über Anna, SK Altbach und Ben in Stadt benachrichtigt.");
   });
 
   it("shortens more than three names with a count", () => {
@@ -130,7 +130,7 @@ describe("sendFollowConfirmation", () => {
     expect(sender).toHaveBeenCalledTimes(1);
     const [endpoint, payload] = sender.mock.calls[0];
     expect(endpoint).toEqual(input().subscription);
-    expect(JSON.parse(payload)).toMatchObject({ body: "Du wirst über Anna Müller in Stadtmeisterschaft 2027 benachrichtigt." });
+    expect(JSON.parse(payload)).toMatchObject({ body: "Sie werden über Anna Müller in Stadtmeisterschaft 2027 benachrichtigt." });
     expect(client.pushSubscription.updateMany).toHaveBeenCalledWith({ where: { id: "sub1" }, data: { lastSuccessAt: now } });
   });
 

@@ -32,6 +32,8 @@ export interface Player {
   type: string | null;
   startingRank: number;
   pointsAdd: number | null;
+  /** The player's fixed board (individual tournaments). */
+  boardNumberPair?: number | null;
   active: boolean;
   publicRemark?: string | null;
   /** Absent for read-only viewers (stripped server-side). */
@@ -57,6 +59,8 @@ export interface PlayerTableProps {
   rrSortOrder?: string;
   /** Round-1 stage has StageGroups (grouped RR applies rrSortOrder for every rrMode). */
   rrGrouped?: boolean;
+  /** A club seeded the field by its own rating (`isSeededByClubRating`): no rating order to compare with. */
+  clubSeeded?: boolean;
   hasRounds?: boolean;
   fideRatingType?: string;
   /** Foreign ARBITER viewing someone else's tournament: hide every mutating control. */

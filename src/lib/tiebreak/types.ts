@@ -8,6 +8,7 @@ import type {
 } from "@/generated/prisma/client";
 import type { DwzSnapshot } from "@/lib/dwz/types";
 import type { EloSnapshot } from "@/lib/fide/elo-change";
+import type { EncounterConfig } from "@/lib/encounter/config";
 
 export interface PlayerData {
   id: string;
@@ -49,6 +50,11 @@ export interface RoundData {
    * (`unplayed-rounds.ts`). Absent = paired on its own (Swiss, art. 16).
    */
   scheduled?: boolean;
+  /**
+   * A Swiss round of encounters: several games per pairing, scored by
+   * `TournamentSettings.encounter` (`round-points.ts`). Absent = ordinary games.
+   */
+  encounter?: boolean;
   pairings: PairingData[];
 }
 
@@ -80,7 +86,10 @@ export interface StandingsScope {
 export interface PairingData {
   whitePlayerId: string;
   blackPlayerId: string | null;
+  /** The game's result; of an encounter its outcome. */
   result: GameResult;
+  /** The single games of an encounter (`Pairing.encounterResults`). */
+  encounterResults?: unknown;
 }
 
 export interface OpponentResult {
@@ -101,6 +110,11 @@ export interface OpponentResult {
   roundNumber: number;
   /** Not played at the board: a forfeit, or a game left NOT_PLAYED (`isGameNotPlayed`). */
   isForfeit: boolean;
+  /**
+   * An encounter's single games on the same normalized scale — what rating
+   * math counts instead of the encounter itself. Absent = one game, this one.
+   */
+  games?: { gameScore: number; isForfeit: boolean }[];
 }
 
 export interface TournamentSettings {
@@ -115,6 +129,8 @@ export interface TournamentSettings {
    */
   unratedHandling?: UnratedHandling;
   unratedDefaultRating?: number | null;
+  /** The encounter rules (several games per Swiss round); absent / null = one game per round. */
+  encounter?: EncounterConfig | null;
 }
 
 export interface TournamentContext {
@@ -217,6 +233,7 @@ export const TIEBREAK_LABELS: Record<string, string> = {
   TEAM_SONNEBORN_BERGER: "Sonneborn-Berger (Team)",
   TEAM_DIRECT_ENCOUNTER: "Direct Encounter (Team)",
   TEAM_BERLIN: "Berlin Count (Team)",
+  ENCOUNTER_GAME_DIFFERENCE: "Game Difference",
 };
 
 export const TIEBREAK_ABBREVIATIONS: Record<string, string> = {
@@ -241,6 +258,7 @@ export const TIEBREAK_ABBREVIATIONS: Record<string, string> = {
   TEAM_SONNEBORN_BERGER: "SBT",
   TEAM_DIRECT_ENCOUNTER: "DET",
   TEAM_BERLIN: "BCT",
+  ENCOUNTER_GAME_DIFFERENCE: "GDiff",
 };
 
 /** Tier 1 tiebreak types shown in the config UI */

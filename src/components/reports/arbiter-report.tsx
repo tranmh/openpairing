@@ -1,6 +1,6 @@
 import { ReportHeader } from "./report-header";
 import { useTranslations } from "next-intl";
-import { formatDateShortMonth } from "@/lib/date-format";
+import { useFormat } from "@/i18n/use-format";
 
 interface ArbiterReportProps {
   tournament: {
@@ -56,10 +56,9 @@ export function ArbiterReport({
   const ts = useTranslations("statistics");
   const ttc = useTranslations("timeControlType");
   const ttt = useTranslations("tournamentType");
-  const dateFromStr = tournament.dateFrom
-    ? formatDateShortMonth(tournament.dateFrom)
-    : null;
-  const dateToStr = tournament.dateTo ? formatDateShortMonth(tournament.dateTo) : null;
+  const format = useFormat();
+  const dateFromStr = format.day(tournament.dateFrom) || null;
+  const dateToStr = format.day(tournament.dateTo) || null;
 
   return (
     <div>

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
+import { ClubHeader } from "@/components/league/club-area/club-header";
 import { ClubForm } from "@/components/league/club-form";
 import { ClubVenues } from "@/components/league/club-venues";
 import { OfficialsPanel } from "@/components/league/captain/officials-panel";
@@ -12,6 +13,7 @@ import { SquadEditor } from "@/components/league/squads/squad-editor";
 import { clubTeamDisplayName } from "@/lib/league/clubs";
 import { loadLeagueClub, loadOfficialClubIds } from "@/lib/league/club-store";
 import { buildPageTitle } from "@/lib/metadata/page-title";
+import { requireCurrentLeagueSession } from "@/lib/page-guards/league";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("captain");
@@ -30,6 +32,7 @@ export default async function ClubAdminPage({ params, searchParams }: { params: 
   const { season } = await searchParams;
   const session = await auth();
   if (!session?.user?.id) redirect(`/login?callbackUrl=/league/my/clubs/${clubId}`);
+  await requireCurrentLeagueSession();
   const officialClubIds = await loadOfficialClubIds(session.user.id);
   if (!officialClubIds.has(clubId)) notFound();
   const role = (session.user as { role?: string }).role ?? "";
@@ -56,12 +59,7 @@ export default async function ClubAdminPage({ params, searchParams }: { params: 
 
   return (
     <ContentWrapper>
-      <p className="mb-2 text-sm">
-        <Link href="/league/my" className="hover:underline">
-          ← {t("myTitle")}
-        </Link>
-      </p>
-      <h1 className="mb-6 text-2xl font-bold">{club.name}</h1>
+      <ClubHeader access={{ club, isAdmin: true, isOfficial: true }} active="club" />
       <div className="space-y-6">
         <ClubForm
           mode="edit"
@@ -84,11 +82,11 @@ export default async function ClubAdminPage({ params, searchParams }: { params: 
           venues={club.venues.map((v) => ({ id: v.id, number: v.number, name: v.name, address: v.address ?? "", city: v.city ?? "", notes: v.notes ?? "" }))}
         />
         <section className="bg-form-card" aria-labelledby="club-admins">
-          <h4 id="club-admins">{t("clubAdminsTitle")}</h4>
+          <h2 id="club-admins">{t("clubAdminsTitle")}</h2>
           <OfficialsPanel target={{ kind: "club", clubId: club.id }} />
         </section>
         <section className="bg-form-card" aria-labelledby="club-team-officials">
-          <h4 id="club-team-officials">{t("clubTeamsTitle")}</h4>
+          <h2 id="club-team-officials">{t("clubTeamsTitle")}</h2>
           {notDelegated > 0 && (
             <p className="mb-2 text-xs text-muted-foreground" data-testid="club-teams-not-delegated">
               {t("clubTeamsNotDelegated", { count: notDelegated })}
@@ -112,7 +110,7 @@ export default async function ClubAdminPage({ params, searchParams }: { params: 
         </section>
         {seasonId && isSeason && (
           <section className="bg-form-card" aria-labelledby="club-squad">
-            <h4 id="club-squad">{t("clubSquadTitle")}</h4>
+            <h2 id="club-squad">{t("clubSquadTitle")}</h2>
             {seasons.length > 1 && (
               <p className="mb-2 flex flex-wrap gap-2 text-sm">
                 {seasons.map((s) => (

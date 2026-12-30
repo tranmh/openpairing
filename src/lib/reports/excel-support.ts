@@ -20,6 +20,7 @@ export const PRINT_ONLY_REPORT_TYPES = [
   "prize-list",
   // v1 of the official DWZ evaluation: print only.
   "official-dwz",
+  "upsets",
 ] as const satisfies readonly ReportType[];
 
 export type PrintOnlyReportType = (typeof PRINT_ONLY_REPORT_TYPES)[number];

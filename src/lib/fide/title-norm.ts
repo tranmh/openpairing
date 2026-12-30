@@ -1,5 +1,6 @@
 // src/lib/fide/title-norm.ts
 import type { GameResult } from "@/generated/prisma/client";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { getScoreForWhite, getScoreForBlack, isForfeit } from "@/lib/tiebreak/score";
 import { getRatingDifference } from "./fide-tables";
 
@@ -237,6 +238,8 @@ export interface NormPairing {
   whitePlayerId: string | null;
   blackPlayerId: string | null;
   result: string;
+  /** The single games of a Swiss encounter: each is a norm game. */
+  encounterResults?: unknown;
 }
 
 /**
@@ -255,7 +258,7 @@ export function collectNormGames(
   let score = 0;
 
   for (const round of rounds) {
-    for (const pairing of round.pairings) {
+    for (const pairing of round.pairings.flatMap(expandEncounter)) {
       const result = pairing.result as GameResult;
       if (result === "NOT_PLAYED") continue;
       if (isForfeit(result)) continue;

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, getFormatter } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { resolvePlayerProfile } from "@/lib/public/resolve-player-profile";
 import { db } from "@/lib/db";
 import { loadProfileData } from "@/lib/profile/load-profile-data";
@@ -303,6 +304,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
   const tPerfGap = await getTranslations("playerProfile.perfGapChip");
   const tMilestone = await getTranslations("playerProfile.milestoneChip");
   const format = await getFormatter();
+  const local = await getFormat();
   const fmtMilestoneAge = (a: number) =>
     format.number(a, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const historyCards = (
@@ -528,7 +530,6 @@ export default async function PlayerProfilePage({ params }: PageProps) {
           >
             <div
               style={{
-                fontFamily: "var(--bg-mono)",
                 fontSize: 10,
                 color: "var(--bg-muted)",
                 letterSpacing: ".14em",
@@ -669,7 +670,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
                       style={{ color: "var(--bg-muted)", fontSize: 12 }}
                     >
                       {trn.tournamentDate
-                        ? new Date(trn.tournamentDate).toLocaleDateString()
+                        ? local.day(trn.tournamentDate)
                         : "—"}
                     </td>
                     <td className="num right">{trn.totalGames}</td>

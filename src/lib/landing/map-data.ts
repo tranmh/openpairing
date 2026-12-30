@@ -62,6 +62,7 @@ export function toMapTournament(row: {
   longitude: number | null;
   status: string;
   type: string;
+  live?: boolean;
 }): MapTournament | null {
   if (!hasCoords(row)) return null;
   return {
@@ -72,5 +73,6 @@ export function toMapTournament(row: {
     lng: row.longitude!,
     status: row.status,
     type: row.type,
+    ...(row.live ? { live: true } : {}),
   };
 }

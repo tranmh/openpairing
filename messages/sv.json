@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "För många försök från den här enheten. Vänta några minuter och försök igen, eller fråga domaren.",
     "slipTournamentFinished": "Turneringen är slut: inga nya åtkomstlappar.",
     "seasonKindLocked": "Den här säsongen är länkad till säsongen före eller efter: den förblir en ligasäsong.",
-    "seasonKindHasLeagueData": "Den här säsongen innehåller ligadata ({squads} truppposter, {officials} lagfunktionärer, {reports} matchrapporter): den förblir en ligasäsong."
+    "seasonKindHasLeagueData": "Den här säsongen innehåller ligadata ({squads} truppposter, {officials} lagfunktionärer, {reports} matchrapporter): den förblir en ligasäsong.",
+    "encounterPlayerResults": "Vid flera partier per rond anger domaren resultaten.",
+    "encounterExportUnsupported": "Filformatet kan inte innehålla flera partier per rond. Använd Excel- eller DWZ-exporten."
   },
   "errorPage": {
     "title": "Något gick fel",
@@ -560,23 +562,23 @@
     "printExport": "Skriv ut och exportera",
     "reviewSignups": "Granska registreringar",
     "attendanceTracking": "Närvaro spårning",
-    "organizer": "Arrangör:",
-    "chiefArbiterLabel": "Huvuddomare:",
-    "directorLabel": "Turneringsledare:",
-    "federationLabel": "Förbund:",
-    "dateLabel": "Datum:",
-    "ratedFideLabel": "FIDE-ratad:",
-    "ratedNationalLabel": "Nationellt ratad:",
-    "createdByLabel": "Skapad av:",
+    "organizer": "Arrangör",
+    "chiefArbiterLabel": "Huvuddomare",
+    "directorLabel": "Turneringsledare",
+    "federationLabel": "Förbund",
+    "dateLabel": "Datum",
+    "ratedFideLabel": "FIDE-ratad",
+    "ratedNationalLabel": "Nationellt ratad",
+    "createdByLabel": "Skapad av",
     "getStartedTitle": "Kom igång",
     "getStartedBody": "Turneringen är tom. Välj en av åtgärderna nedan för att börja.",
     "addPlayersManually": "Lägg till spelare manuellt",
     "importTrfFile": "Importera TRF-fil",
     "openSelfRegistration": "Öppna självanmälan",
     "getStartedHint": "När spelare har lagts till kan du lotta rond 1.",
-    "locationLabel": "Plats:",
-    "timeControlLabel": "Tidskontroll:",
-    "roundsInfoLabel": "Ronder:",
+    "locationLabel": "Plats",
+    "timeControlLabel": "Tidskontroll",
+    "roundsInfoLabel": "Ronder",
     "duplicate": "Duplicera",
     "duplicating": "Duplicerar...",
     "duplicateFailed": "Det gick inte att duplicera turneringen",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} e-post skickade, {failed} misslyckades; skicka igen för att försöka på nytt.",
       "error": "Rapporterna kunde inte skickas.",
       "notPublishedReason": "Först efter publicering: innan dess är spelarportalen och rapporterna inte offentliga."
-    }
+    },
+    "pairedRoundLabel": "Lottad rond",
+    "overdueBadge": "Slutdatum passerat",
+    "overdueHint": "Slutdatumet ({date}) har passerat, men turneringen pågår fortfarande. Ange resultat som saknas och avsluta turneringen, eller ändra slutdatumet.",
+    "koRoundGamesHint": "Ett eget antal för en rond ställs in på lottningssidan under ”Partier per rond”.",
+    "koPlayAllGames": "Spela alla partier",
+    "koPlayAllGamesHelp": "Av: matchen slutar när den är avgjord. På: alla ordinarie partier spelas även därefter.",
+    "koArmageddonBidding": "Budgivning om svart i armageddon",
+    "koArmageddonBiddingHelp": "Spelarna bjuder via sitt eget konto eller hos domaren. Det lägre budet får svart, och remi räcker.",
+    "koArmageddonMaxTime": "Längsta tid i armageddon",
+    "koArmageddonMaxTimeHelp": "I minuter och sekunder, t.ex. 5:00. Det är vits tid och det högsta budet.",
+    "koAllStartUpper": "Alla startar i det övre trädet",
+    "koAllStartUpperHelp": "Av: den bäst seedade halvan startar i det övre trädet, den andra direkt i det nedre, där första förlusten slår ut. Fördelningen kan ändras på lottningssidan före rond 1."
   },
   "tournamentType": {
     "SWISS": "Schweizersystem",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Grupperna kunde inte fördelas.",
     "moveGroupKept": "{name} stannar i grupp {group}: schemat lottar redan spelaren i rond(er) {rounds}, så grupp {requested} tillämpades inte.",
     "moveGroupKeptByes": "{name} stannar i grupp {group}: frironderna för sen anmälan i rond(er) {rounds} räknas som lottningar i schemat, så grupp {requested} tillämpades inte.",
-    "accessSlipsLink": "Åtkomstlappar för spelarnas telefoner"
+    "accessSlipsLink": "Åtkomstlappar för spelarnas telefoner",
+    "fixedBoard": "Fast bord",
+    "fixedBoardHint": "Behålls i varje rond. Alla andra lottningar hamnar vid de lediga borden."
   },
   "playerImport": {
     "title": "Importera spelare från CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Matchens resultat räknar det officiella resultatet",
     "officialScoreBoard": "officiellt: {result}",
     "lineupsNotPublic": "Uppställningarna är ännu inte publicerade.",
-    "matchStruck": "Ogiltigförklarad: ett lag drog sig ur, denna match räknas inte för någon (SVW WTO § 8 (2))."
+    "matchStruck": "Ogiltigförklarad: ett lag drog sig ur, denna match räknas inte för någon (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Tangenter: 1 = vänster vinner, 0 = höger vinner, 2 eller 5 = remi. Sedan går markeringen till nästa parti.",
+      "order": "Ordning",
+      "byMatch": "Match för match",
+      "byGame": "Först parti 1 i alla matcher, sedan parti 2"
+    },
+    "board": {
+      "changeLabel": "Ändra bord {board}",
+      "failed": "Bordet kunde inte ändras.",
+      "swapped": "Bord {a} och {b} har bytt plats.",
+      "conflict": "{a} har fast bord {boardA}, {b} har fast bord {boardB}. Partiet spelas vid bord {board}. Ta ställning.",
+      "elsewhere": "{name} har fast bord {fixed} men sitter vid bord {board}.",
+      "use": "Flytta till bord {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Hantera uteslutningar",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Cell: motståndarens placering i denna tabell och vunna bordspoäng; under den matchpoängsumman efter ronden. + = frirond.",
     "progressEmpty": "Inga avslutade ronder ännu.",
     "progressColPlace": "Plats",
-    "progressKoWinnerRound": "Vinnare R{n}",
-    "progressKoLoserRound": "Förlorare R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "vunnen",
     "progressKoLost": "förlorad",
     "progressKoOpen": "öppen",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "utgått",
     "leagueSeasonClub": "Klubb: {club}",
     "leagueSeasonNoFixtures": "Inga matcher fastställda ännu.",
-    "leagueSeasonNoTeams": "Inga lag."
+    "leagueSeasonNoTeams": "Inga lag.",
+    "noRows": "Inga data.",
+    "upsets": "Största skrällarna"
   },
   "layoutConfig": {
     "title": "Layoutkonfiguration",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (lag)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (lag)",
       "TEAM_DIRECT_ENCOUNTER": "Inbördes möte (lag)",
-      "TEAM_BERLIN": "Berlinräkning (lag)"
+      "TEAM_BERLIN": "Berlinräkning (lag)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partiskillnad",
+      "SUM_BUCHHOLZ_VARIABLE": "Summa av Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Motståndarnas genomsnittliga prestation"
     },
     "abbreviations": {
       "POINTS": "P",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Uppnådda turneringspoäng",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz beräknad på lagnivå",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger beräknad på lagnivå",
       "TEAM_DIRECT_ENCOUNTER": "Rangordnar poänglika lag efter deras inbördes matcher (FIDE C.07 art. 6 och 13.3); värdet är antalet poänglika lag som placeras bakom.",
-      "TEAM_BERLIN": "Berlin räkning av de oavgjorda lagens direkta möten (SVW WTO § 15 (2)), valfritt över alla matcher: en vunnen bräda är värd (brädor − bräda + 1) poäng, oavgjort hälften av det"
+      "TEAM_BERLIN": "Berlin räkning av de oavgjorda lagens direkta möten (SVW WTO § 15 (2)), valfritt över alla matcher: en vunnen bräda är värd (brädor − bräda + 1) poäng, oavgjort hälften av det",
+      "ENCOUNTER_GAME_DIFFERENCE": "Vunna minus förlorade partier i alla möten."
     },
     "berlinAllMatches": "Över alla matcher (inte bara de direkta mötena)",
     "berlinAllMatchesHelp": "Om det inte är markerat, räknas endast Berlin-räkningen av de matcher som de oavgjorda lagen spelade mot varandra (SVW WTO § 15 (2)); bockad, summan över varje lagmatch.",
@@ -1832,7 +1871,7 @@
     "rejected": "AVVISAD",
     "noRegistrations": "Inga registreringar hittades",
     "selectAllPending": "Markera alla väntande anmälningar",
-    "processed": "{count} anmälning(ar) {action}",
+    "processed": "{count} anmälning(ar) {action, select, approved {godkända} other {avslagna}}",
     "registrationClosed": "Registrering stängt",
     "registrationNotOpen": "Registreringen är för närvarande inte öppen för denna turnering.",
     "deadlinePassed": "Sista anmälningsdag har passerat",
@@ -1947,7 +1986,8 @@
     "games": "Partier",
     "photos": "Foton",
     "division": "Division",
-    "statistics": "Statistik"
+    "statistics": "Statistik",
+    "upsets": "Skrällar"
   },
   "publicRegistration": {
     "playerDetails": "Spelaruppgifter",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Det gick inte att bekräfta resultatet",
     "resultDisputed": "Resultatet bestrids. Domaren kommer att granska.",
     "failedDispute": "Det gick inte att bestrida resultatet",
-    "onlineResultNote": "Det här partiet spelas online. Resultatet förs in automatiskt när partiet är slut."
+    "onlineResultNote": "Det här partiet spelas online. Resultatet förs in automatiskt när partiet är slut.",
+    "encounterResultNote": "Domaren anger resultaten av partierna."
   },
   "portalCheckIn": {
     "checkedIn": "Incheckad",
@@ -2249,7 +2290,8 @@
       "greeting": "Hej {name},",
       "intro": "Ditt OpenPairing-konto har skapats för dig. Klicka nedan för att logga in - inget lösenord krävs.",
       "cta": "Logga in nu"
-    }
+    },
+    "registrationNoticeSubject": "Ny anmälan: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Turneringsnamn krävs",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Inga arkiverade turneringar hittades.",
     "backToHome": "Tillbaka till aktuella turneringar",
     "liveNow": "Live nu",
-    "roundOf": "Rond {current} av {total}",
     "liveTickerTitle": "Live",
     "liveRoundOf": "Rond {round}",
     "viewTournament": "Visa turnering",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Anmälan öppnad",
     "activityEmpty": "Ingen ny aktivitet ännu",
     "highlightsTitle": "Höjdpunkter",
-    "highlightsEmpty": "Inga höjdpunkter ännu",
     "highlightDescGeneric": "Anmärkningsvärd prestation",
     "highlightDescGiantSlayer": "Slog en {opponentRating} (rating {playerRating})",
     "highlightDescUpsetGiantSlayer": "Skrällseger mot en {opponentRating} (rating {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Klubbderby",
     "highlightLabelPerfectHalf": "Perfekt halvtid",
     "highlightLabelBoardHero": "Bordshjälte",
-    "leaderboardsTitle": "Toppspelare",
-    "leaderboardsEmpty": "Inga leaderboard-data ännu",
-    "leaderboardsPoints": "{points} p",
-    "leaderboardsEvents": "{count} turneringar",
     "subscribeTitle": "Prenumerera",
     "subscribeIcalLabel": "Lägg till i kalendern (.ics)",
     "subscribeRssLabel": "RSS-flöde",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Ny turnering",
     "newTournamentBlurb": "Schweizer · Alla mot alla · KO.<br/>Individuellt eller lag.",
     "createTournamentCta": "+ Skapa turnering",
-    "explorerPage": "Sida {current} av {total} · {count} träffar"
+    "explorerPage": "Sida {current} av {total} · {count} träffar",
+    "heroUpcoming": "Nästa turnering",
+    "heroFinished": "Senast avslutad",
+    "roundPaired": "Rond {round} lottad",
+    "roundsCompleted": "{done} av {total} ronder klara",
+    "intro": "Gratis programvara för schackturneringar: lotta ronder, mata in resultat, publicera tabeller."
   },
   "qrScanner": {
     "cameraError": "Misslyckades med att starta kameran. Se till att kamerabehörigheter beviljas.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online tvistlösning",
       "disputeContent": "Europeiska kommissionen tillhandahåller en plattform för tvistlösning online (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Vi är varken villiga eller skyldiga att delta i tvistlösningsförfaranden före en konsumentskiljenämnd.",
       "licenseHeading": "Programvarulicens",
-      "licenseContent": "OpenPairing är fri programvara, utgiven under GNU Affero General Public License, version 3 (AGPL-3.0). Källkoden och den fullständiga licenstexten finns på <a>github.com/tranmh/openpairing</a>. Det finns ingen skyldighet att tillhandahålla, driva, underhålla eller vidareutveckla programvaran.",
+      "licenseContent": "OpenPairing är fri programvara, utgiven under GNU Affero General Public License, version 3 (AGPL-3.0). Källkoden och den fullständiga licenstexten finns på <a>{source}</a>. Det finns ingen skyldighet att tillhandahålla, driva, underhålla eller vidareutveckla programvaran.",
       "softwareLiabilityHeading": "Friskrivning från garanti och ansvar för programvaran",
       "softwareLiabilityContent": "Programvaran tillhandahålls \"i befintligt skick\", utan någon som helst garanti. Ingen garanti lämnas för felfrihet, kontinuerlig tillgänglighet, lämplighet för ett visst ändamål eller riktigheten i de resultat som genereras (t.ex. lottningar, tabeller och utvärderingar). Användningen sker på egen risk; användarna ansvarar själva för att säkerhetskopiera sina data och kontrollera resultaten. Ansvar för skador till följd av användningen eller oförmågan att använda programvaran — särskilt dataförlust, utebliven vinst eller indirekta följdskador — är uteslutet i den utsträckning lagen tillåter. Ansvaret är begränsat till uppsåt och grov oaktsamhet. Ansvar för skada på liv, kropp och hälsa samt enligt produktansvarslagen påverkas inte."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Det går inte att radera en spelare som står i en laguppställning",
     "cannotDeletePlayersInLineups": "Det går inte att radera spelare som står i laguppställningar",
     "roundForceCompleteMissingLineups": "Rond {roundNumber} har matcher utan båda laguppställningarna: {matches}",
-    "boardEditUseLineups": "I en division med laguppställningar följer borden de två laguppställningarna: ändra laguppställningen i matchens dialog för laguppställning."
+    "boardEditUseLineups": "I en division med laguppställningar följer borden de två laguppställningarna: ändra laguppställningen i matchens dialog för laguppställning.",
+    "encounterGameOutOfRange": "Parti {game} finns inte: mötet har {games} partier.",
+    "encounterDrawNotAllowed": "Remi är inte tillåten: varje parti måste ha en vinnare.",
+    "encounterGameNotNeeded": "Parti {game} behövs inte: mötet är redan avgjort.",
+    "encounterPreviousGameOpen": "Ange först parti {game}.",
+    "encounterClearLaterGames": "Med detta resultat skulle mötet sluta tidigare. Rensa först parti {game}.",
+    "encounterGameRequired": "Detta möte anges parti för parti. Välj det enskilda partiet.",
+    "encounterNotPlayedHere": "Denna lottning har bara ett parti.",
+    "encounterSettingsLockedAfterRound1": "Det finns redan en rond, så inställningarna för flera partier per rond är låsta.",
+    "swapColorsArmageddonPlayed": "Färgerna i Armageddon kan bara bestämmas före partiet. Ta först bort resultatet.",
+    "boardUsedTwice": "Bord {board} används två gånger i den här ronden.",
+    "fixedBoardTaken": "Bord {board} är redan fast bord för {name}.",
+    "armageddonBidNotOpen": "Det går inte att bjuda i detta parti.",
+    "armageddonBidClosed": "Budgivningen för detta parti är avslutad.",
+    "armageddonBidRange": "Budet måste ligga mellan 0:01 och {max}.",
+    "koGamesTeamRoundPaired": "Lagronden är redan lottad. Antalet partier kan inte ändras.",
+    "koGamesLaterRound": "Nästa rond är redan lottad. Antalet partier kan inte ändras.",
+    "koGamesConfirm": "Ronden har redan resultat. Ett annat antal partier kan ändra vinnare. Resultaten behålls. Fortsätta?",
+    "koGamesTiebreakPlayed": "Ett särspel har redan spelats. Antalet partier kan inte ändras.",
+    "koGamesPlayed": "Ett parti efter parti {games} har redan ett resultat. Ta bort det först.",
+    "koSplitNeedsTwoPerBracket": "Varje träd behöver minst två spelare för att starta. Ändra fördelningen eller låt alla starta i det övre trädet.",
+    "bracketStartsLocked": "Fördelningen ligger fast sedan rond 1 lottades."
   },
   "stagesApi": {
     "arbiterMustResolve": "Deltagarna vid cut är lika på poäng och vid varje särskiljning. Välj kvalificeringarna manuellt.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Åtkomstlappar återkallade"
   },
   "knockout": {
-    "noBracketData": "Inga data för turneringsträdet ännu.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Final",
@@ -3894,9 +3955,12 @@
       "roundOf": "Sista {n}",
       "grandFinal": "Stora finalen",
       "grandFinalReset": "Stora finalen (omstart)",
-      "loserRound": "Förlorare R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Bronsmatch",
-      "placementRound": "Placeringsrond {n}"
+      "placementRound": "Placeringsrond {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Final",
+      "lowerFinal": "Lower – Final"
     },
     "tiebreakStageSuffix": {
       "rapid": "Snabbschack-särspel",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Vinnarsidan",
-      "losers": "Förlorarsidan",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Stora finalen"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Match för plats {place}",
       "placeSingle": "Plats {place}",
       "placeRange": "Platser {from} – {to}"
+    },
+    "table": {
+      "rapid": "Snabb {n}",
+      "blitz": "Blixt {n}",
+      "forfeitMark": "wo"
+    },
+    "entry": {
+      "correct": "Ändra resultat",
+      "correctHint": "Om nästa match redan har ett resultat kan vinnaren bara ändras för hand.",
+      "level": "Oavgjort. Domaren avgör vem som vann.",
+      "armageddonWhite": "Vit i Armageddon",
+      "armageddonHint": "Remi ger ½ till vit och 1 till svart: svart går vidare.",
+      "clearLaterGames": "Med den här rättelsen blir senare partier i matchen överflödiga. Deras inmatade resultat tas bort. Fortsätta?"
+    },
+    "next": {
+      "title": "Alla matcher i ronden är avgjorda. Nästa rond:",
+      "confirm": "Bekräfta nästa rond"
+    },
+    "tree": {
+      "rounds": "Visa ronder",
+      "hide": "Dölj {round}",
+      "show": "Visa {round}",
+      "swap": "Byt sida",
+      "winnerOf": "Vinnare {round}",
+      "loserOf": "Förlorare {round}",
+      "matchNo": "{round}, match {n}",
+      "ifNeeded": "vid behov"
+    },
+    "places": {
+      "title": "Slutplaceringar"
+    },
+    "saveFailed": "Det gick inte att spara",
+    "bid": {
+      "title": "Budgivning om svart",
+      "rule": "Båda spelarna bjuder en tid för svart, högst {max}. Det lägre budet får svart med den tiden, och remi räcker. Vit spelar med full tid. Vid lika bud avgör lotten.",
+      "label": "Ditt bud (min:sek)",
+      "send": "Bjud",
+      "change": "Ändra bud",
+      "range": "En tid mellan 0:01 och {max}",
+      "mine": "Ditt bud: {time}.",
+      "waiting": "Motståndarens bud saknas ännu.",
+      "opponentReady": "Motståndaren har bjudit.",
+      "youBlack": "Du har svart och {time}. Remi räcker för dig.",
+      "youWhite": "Du har vit och {time}. Svart har {black}, och remi räcker för svart.",
+      "lot": "Lika bud: lotten avgjorde.",
+      "times": "Vit {white} · Svart {black}",
+      "count": "Bud: {count} av 2",
+      "open": "Bud",
+      "placed": "har bjudit",
+      "again": "Bjud igen"
+    },
+    "games": {
+      "title": "Partier per rond",
+      "hint": "Varje rond kan ha sitt eget antal partier. Finns det redan resultat frågas du först."
+    },
+    "starts": {
+      "title": "Fördelning på träden",
+      "hint": "Standard är seedningen: den bättre halvan startar överst. Du kan flytta spelare tills rond 1 är lottad. Varje träd behöver minst två.",
+      "toUpper": "Till det övre trädet",
+      "toLower": "Till det nedre trädet",
+      "reset": "Fördela efter seedning"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "En match i den sista omgången (omgång {round}) kan inte skjutas upp (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "En uppskjuten match spelas före nästa omgång (SVW WTO § 14 (6)): omgången {next} är beräknad till {nextDay}, det nya datumet är {proposed}.",
       "TEAM_MOVE_STARTED": "{division} har redan en omgång, och dess schema räknas {team}: ett lag flyttar mellan divisionerna först innan någon av dem har en omgång. Ta bort omgångarna först, eller dra tillbaka laget (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} är ingen annan division i samma ligasäsong (en lagturnering för säsongen, inte en testkopia): {team} kan inte flytta dit."
+      "TEAM_MOVE_OTHER_SEASON": "{target} är ingen annan division i samma ligasäsong (en lagturnering för säsongen, inte en testkopia): {team} kan inte flytta dit.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Det finns redan en rond, så inställningarna för flera partier per rond är låsta.",
+      "KO_RESULT_RECALCULATE": "En match i rond {roundNumber} får en annan vinnare. Redan spelade matcher beror på den: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turneringen öppnas igen och visas som pågående, sedan lottas nästa rond.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Laget dras tillbaka och dessa matcher skrivs förlorade genom förlust för det (varje bräda en förlorad vinst för motståndaren), godkänd enligt regel.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Laget återinförs; de ändrade brädorna behåller sina resultat, de övriga förspelen återställs.",
       "POSTPONEMENT_LAST_ROUND": "Matchen rör sig ändå.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Matchen flyttas till ett senare datum ändå."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Matchen flyttas till ett senare datum ändå.",
+      "KO_RESULT_RECALCULATE": "Resultaten i dessa matcher raderas och båda träden räknas om. Senare ronder som bygger på dem raderas och lottas sedan om. En säkerhetskopia skapas automatiskt först."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, båda sidor förlorar på walkover",
@@ -5205,11 +5333,11 @@
       "created": "Testkopian har skapats. Den här turneringen är oförändrad."
     },
     "fill": {
-      "button": "Fyll med slumpade resultat",
-      "title": "Rond {roundNumber}: slumpade resultat",
-      "description": "Varje parti i den här ronden som saknar resultat får ett slumpat resultat via den vanliga resultatinmatningen. Frironder förblir som de är. Det går bara i en testkopia.",
+      "button": "Simulera ronden",
+      "title": "Simulera rond {roundNumber}",
+      "description": "Varje parti i den här ronden som saknar resultat får ett slumpat resultat via den vanliga resultatinmatningen. Frironder förblir som de är.",
       "drawRate": "Remier (%)",
-      "drawRateHint": "Den starkare spelaren (efter rating) vinner oftare; denna andel av partierna slutar remi.",
+      "drawRateHint": "Resultaten följer FIDE:s tabell för förväntat Elo-resultat; vid stor ratingskillnad blir remierna färre än denna andel.",
       "seed": "Startvärde (valfritt)",
       "seedPlaceholder": "slumpmässigt",
       "seedHint": "Samma startvärde fyller samma rond på samma sätt igen.",
@@ -5218,7 +5346,8 @@
       "confirm": "Fyll ronden",
       "working": "Fyller…",
       "done": "Rond {roundNumber}: {filled} partier ifyllda (startvärde {seed}).",
-      "failed": "Ronden kunde inte fyllas."
+      "failed": "Ronden kunde inte fyllas.",
+      "realWarning": "Detta är en riktig turnering: de simulerade resultaten räknas i tabellen, ratingtalen och spelarprofilerna. En säkerhetskopia skapas först."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Kontaktpersonens telefon",
         "website": "Webbplats"
       },
-      "contactsHidden": "Klubbens kontaktuppgifter visas för dess skapare, administratörer och arrangörer vars säsong har ett lag från klubben."
+      "contactsHidden": "Klubbens kontaktuppgifter visas för dess skapare, administratörer och arrangörer vars säsong har ett lag från klubben.",
+      "monthlyLimit": "Du kan skapa en klubb per månad. Nästa är möjlig från {date}.",
+      "createHint": "Du blir automatiskt medlem och administratör i klubben.",
+      "oneClubPerMonth": "Du kan skapa en klubb per månad."
     },
     "venues": {
       "title": "Spellokaler",
@@ -7604,5 +7736,149 @@
     "listPages": "Listans sidor ({total} spelare)",
     "matchStruck": "Ogiltigförklarad (§ 8 (2))",
     "withdrawalForfeit": "Förlorad genom förverkande vid uttag (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partier per rond",
+    "games": "Partier per möte",
+    "gamesHelp": "1 = ett parti per rond som vanligt. Med 2 till {max} spelar de två motståndarna flera partier mot varandra i varje rond.",
+    "mode": "Mötets form",
+    "mode_FIXED_GAMES": "Fast antal: alla partier spelas",
+    "mode_BEST_OF": "Bäst av N: slutar så snart mötet är avgjort",
+    "drawsAllowed": "Remi tillåten",
+    "scoring": "Poäng i tabellen",
+    "scoring_GAMES": "Varje parti ger poäng",
+    "scoring_MATCH": "Endast slutresultatet ger poäng",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Slutresultat; vid lika poäng avgör partiskillnaden först",
+    "pointsWin": "Poäng för vinst",
+    "pointsDraw": "Poäng för remi",
+    "pointsLoss": "Poäng för förlust",
+    "pointsHelp": "En frirond räknas som {bye} poäng. Det allmänna poängsystemet och poängen för frirond gäller inte här.",
+    "lockedHint": "Det finns redan en rond, så inställningarna för flera partier per rond är låsta.",
+    "issue_oddGames": "Utan remi måste antalet partier vara udda.",
+    "issue_pointsOrder": "En vinst måste ge mer än en förlust, och remi får inte ligga utanför dem.",
+    "issue_fideMode": "Flera partier per rond är inte möjligt i FIDE-läge.",
+    "issue_acceleration": "Flera partier per rond kan inte kombineras med accelererad lottning.",
+    "issue_onlinePlay": "Flera partier per rond kan inte kombineras med onlinespel.",
+    "entryHint": "Alla resultat anges från spelaren till vänster. Färgerna växlar från parti till parti.",
+    "game": "Parti {game}"
+  },
+  "hall": {
+    "printPairings": "Skriv ut lottning",
+    "printStandings": "Skriv ut tabell",
+    "projector": "Projektorvy",
+    "sorting": "Sortering",
+    "portrait": "Stående",
+    "landscape": "Liggande",
+    "printedAt": "Utskrivet: {date}",
+    "fullscreen": "Helskärm",
+    "light": "Ljust utseende",
+    "dark": "Mörkt utseende",
+    "connectionLost": "Ingen anslutning, visningen kan vara inaktuell"
+  },
+  "clubRating": {
+    "title": "Klubbrating",
+    "ranking": "Rankinglista",
+    "allModes": "Alla betänketider",
+    "noMembers": "Klubben har inga medlemmar än.",
+    "winDrawLoss": "Vinster / remier / förluster",
+    "enterGame": "Lägg in parti",
+    "openGames": "Öppna partier",
+    "memberGames": "Partier utanför turneringar",
+    "noGames": "Inga partier än.",
+    "settings": "Ratinginställningar",
+    "history": "Ratingutveckling",
+    "startRating": "Startvärde",
+    "kFactor": "K-faktor",
+    "myColour": "Din färg",
+    "myResult": "Ditt resultat",
+    "outcome": {
+      "won": "Vinst",
+      "drawn": "Remi",
+      "lost": "Förlust"
+    },
+    "mode": "Betänketid",
+    "rule": {
+      "OPPONENT": "Partiet räknas när motståndaren bekräftar det. Saknar motståndaren konto bekräftar en administratör.",
+      "IMMEDIATE": "Partiet räknas direkt. Motståndaren kan invända, då avgör en administratör.",
+      "ADMIN": "Partiet räknas när en administratör bekräftar det."
+    },
+    "status": {
+      "PENDING": "Väntar på bekräftelse",
+      "CONFIRMED": "Räknas",
+      "DISPUTED": "Invändning, räknas inte",
+      "REJECTED": "Avvisat"
+    },
+    "dispute": "Invänd",
+    "reason": "Skäl (valfritt)",
+    "deleteGame": "Ta bort partiet?",
+    "variant": "Ratingtyp",
+    "variantOption": {
+      "PER_MODE": "Separat: en egen rating för varje betänketid",
+      "COMBINED": "Gemensam: en rating för allt, viktad efter betänketid (K-faktor gånger vikt)"
+    },
+    "weight": "Vikt {mode}",
+    "confirmation": "När räknas ett parti utanför en turnering?",
+    "recalculated": "Startvärde, K-faktor och vikter gäller retroaktivt: ratingen räknas om från alla partier. Regeln om bekräftelse gäller bara nya partier.",
+    "addMember": "Lägg till medlem",
+    "left": "Har lämnat",
+    "account": "Konto kopplat",
+    "noAccount": "Inget konto",
+    "invite": "Inbjudningslänk",
+    "inviteHelp": "Ge medlemmen den här länken. Den kopplar kontot till medlemmen, gäller i 14 dagar och bara en gång.",
+    "remove": "Ta bort",
+    "removeHelp": "Medlemmen försvinner från rankinglistan och förlorar åtkomsten. Partierna räknas fortfarande för motståndarna.",
+    "takeBack": "Ta tillbaka",
+    "tournaments": "Klubbturneringar",
+    "addTournament": "Lägg till turnering",
+    "addTournamentHelp": "Du kan välja turneringar som du leder och som ännu inte hör till någon klubb.",
+    "counts": "Räknas för ratingen",
+    "matched": "{matched} av {total} spelare är kopplade till medlemmar",
+    "automatic": "Automatiskt: {name}",
+    "noMember": "Inte medlem",
+    "join": "Gå med i klubben",
+    "joinAs": "Du kopplar ditt konto {email} till medlemmen {member} i klubben {club}.",
+    "errors": {
+      "inviteInvalid": "Inbjudningslänken är ogiltig, har gått ut eller är redan använd.",
+      "alreadyMember": "Ditt konto hör redan till en annan medlem i klubben.",
+      "notAPlayer": "Bara medlemmar med kopplat konto kan lägga in partier.",
+      "opponentInvalid": "Motståndaren måste vara en annan medlem i klubben.",
+      "actionNotAllowed": "Det är inte längre möjligt eller inte tillåtet för det här partiet.",
+      "gameChanged": "Partiet har ändrats under tiden. Titta på det igen.",
+      "tournamentTaken": "Turneringen hör redan till en klubb.",
+      "tournamentIsTestCopy": "Testkopior av turneringar räknas inte för ratingen.",
+      "needsArbiter": "Bara ett konto med rollen ”Domare” kan skapa turneringar. En administratör för webbplatsen kan tilldela den."
+    },
+    "manage": "Medlemmar och inställningar",
+    "myClubs": "Mina klubbar",
+    "membersOnly": "Syns bara för klubbens medlemmar",
+    "seedHelp": "Spelarna seedas efter klubbratingen."
+  },
+  "count": {
+    "players": "{count, plural, one {# spelare} other {# spelare}}",
+    "teams": "{count, plural, one {# lag} other {# lag}}",
+    "rounds": "{count, plural, one {# rond} other {# ronder}}",
+    "boards": "{count, plural, one {# bord} other {# bord}}",
+    "matches": "{count, plural, one {# lagmatch} other {# lagmatcher}}"
+  },
+  "helpPage": {
+    "noResults": "Inget hittades. Prova ett annat eller kortare ord."
+  },
+  "a11y": {
+    "language": "Språk",
+    "mainNav": "Huvudnavigering",
+    "footerNav": "Sidfot",
+    "tournamentSections": "Turneringens avsnitt",
+    "progress": "Förlopp"
+  },
+  "upsets": {
+    "title": "Största skrällarna",
+    "none": "Inget parti vunnet av den lägre rankade.",
+    "showAll": "Visa alla ({count})",
+    "showTop": "Bara de första {count}",
+    "note": "Bara partier spelade vid brädet räknas, med ratingen vid turneringens början. Partier utan rating saknas."
+  },
+  "playerCard": {
+    "title": "Spelarkort",
+    "noGames": "Inga partier ännu"
   }
 }

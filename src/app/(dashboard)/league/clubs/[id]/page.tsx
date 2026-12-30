@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { canManageTournaments, checkOwnership } from "@/lib/auth-helpers";
+import { canManageTournaments, checkOwnership, loadClubRatingAccess } from "@/lib/auth-helpers";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { ClubForm } from "@/components/league/club-form";
 import { ClubVenues } from "@/components/league/club-venues";
@@ -43,7 +43,10 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
   if (!club) notFound();
   const canEdit = checkOwnership(role, session.user.id, club.createdById);
   const adminsPanel = clubAdminsPanelMode({ role, userId: session.user.id, club, isClubAdmin: officialClubIds.has(club.id) });
+  const rating = await loadClubRatingAccess(club.id, { id: session.user.id, role });
+  const canUseRating = rating !== null && (rating.isAdmin || rating.member !== null);
   const t = await getTranslations("league");
+  const tr = await getTranslations("clubRating");
   const tc = await getTranslations("captain");
   const tApi = await getTranslations("leagueApi");
 
@@ -54,7 +57,14 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
           ← {t("clubs.title")}
         </Link>
       </p>
-      <h1 className="mb-6 text-2xl font-bold">{club.name}</h1>
+      <h1 className={canUseRating ? "mb-2 text-2xl font-bold" : "mb-6 text-2xl font-bold"}>{club.name}</h1>
+      {canUseRating && (
+        <p className="mb-6 text-sm">
+          <Link href={`/league/my/clubs/${club.id}/tournaments`} className="hover:underline" data-testid="club-area-link">
+            {tr("tournaments")}, {tr("title")} →
+          </Link>
+        </p>
+      )}
       <div className="space-y-6">
         <ClubForm
           mode="edit"
@@ -85,7 +95,7 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
         />
         {adminsPanel !== "hidden" && (
           <section className="bg-form-card" aria-labelledby="club-admins" data-testid="club-admins-section">
-            <h4 id="club-admins">{tc("clubAdminsTitle")}</h4>
+            <h2 id="club-admins">{tc("clubAdminsTitle")}</h2>
             {adminsPanel === "creatorNote" ? (
               <p className="text-sm text-muted-foreground" data-testid="club-admins-locked">
                 {tApi("officials.clubAdminsByAdmins")}
@@ -96,7 +106,7 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
           </section>
         )}
         <section className="bg-form-card" aria-labelledby="club-teams">
-          <h4 id="club-teams">{t("clubs.teamsTitle")}</h4>
+          <h2 id="club-teams">{t("clubs.teamsTitle")}</h2>
           {club.teams.length === 0 ? (
             <p style={{ color: "var(--bg-muted)" }}>{t("clubs.noTeams")}</p>
           ) : (

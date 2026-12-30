@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PaginationControls } from "@/components/ui/pagination-controls";
@@ -29,6 +30,7 @@ const DEBOUNCE_MS = 300;
 export function EventSearchField({ value, onChange, disabled }: EventSearchFieldProps) {
   const t = useTranslations("event");
   const tc = useTranslations("common");
+  const format = useFormat();
 
   const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -124,12 +126,7 @@ export function EventSearchField({ value, onChange, disabled }: EventSearchField
   }
 
   function formatRange(evt: EventSummary): string | null {
-    const from = evt.dateFrom ? new Date(evt.dateFrom).toLocaleDateString() : null;
-    const to = evt.dateTo ? new Date(evt.dateTo).toLocaleDateString() : null;
-    if (from && to && from !== to) return `${from} – ${to}`;
-    if (from) return from;
-    if (to) return to;
-    return null;
+    return format.dayRange(evt.dateFrom, evt.dateTo) || null;
   }
 
   if (value) {

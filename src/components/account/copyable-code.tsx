@@ -24,9 +24,9 @@ export function McpConfigSnippet({ token }: { token?: string }) {
   const snippet = buildMcpConfigSnippet(origin, token ?? MCP_TOKEN_PLACEHOLDER);
   return (
     <section aria-labelledby={titleId} data-testid="mcp-config" style={{ minWidth: 0 }}>
-      <h4 id={titleId} style={{ margin: "0 0 6px" }}>
+      <h2 id={titleId} style={{ margin: "0 0 6px" }}>
         {t("mcpConfigTitle")}
-      </h4>
+      </h2>
       <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 8px" }}>
         {token ? t("mcpConfigHelpWithToken") : t("mcpConfigHelp")}
       </p>

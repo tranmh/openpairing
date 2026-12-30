@@ -17,6 +17,7 @@ import {
   calculateManuallyInput,
 } from "./simple";
 import { calculateKoya } from "./koya";
+import { calculateEncounterGameDifference } from "./encounter-difference";
 
 export const tiebreakRegistry: Partial<Record<TiebreakType, TiebreakFn>> = {
   POINTS: calculatePoints,
@@ -35,4 +36,6 @@ export const tiebreakRegistry: Partial<Record<TiebreakType, TiebreakFn>> = {
   MANUALLY_INPUT: calculateManuallyInput,
   SUM_BUCHHOLZ_VARIABLE: calculateBuchholzSum,
   AVG_RECURSIVE_PERFORMANCE: calculateAvgOpponentPerformance,
+  // Added in front of the chain by the calculator (MATCH_THEN_GAME_DIFFERENCE).
+  ENCOUNTER_GAME_DIFFERENCE: calculateEncounterGameDifference,
 };

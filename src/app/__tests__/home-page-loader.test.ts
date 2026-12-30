@@ -2,13 +2,9 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { ReactElement, ReactNode } from "react";
 
 /**
- * The root landing page (`src/app/page.tsx`) has a local, non-exported
- * `loadTournaments()` that builds the Prisma `where`/`orderBy` for the
- * DB-backed tournament list and maps the rows into `PublicTournament`s +
- * facet counts. It had zero test coverage of its own — the sibling
- * `src/lib/tournaments/load-tournaments-page.ts` (the dashboard list loader) has a dedicated test
- * (Batch 33), but this page's equivalent logic lives inline in the RSC and
- * was never pinned. We can't export it for testability (guardrail), so we
+ * The root landing page (`src/app/page.tsx`) hands the shared loader
+ * `loadPublicTournamentList` (`src/lib/landing/load-tournament-list.ts`) the
+ * filter of the address and its result to `LandingExplorer`. We
  * call the page's default export directly (an async function, no jsdom
  * needed since we never render — the return value is just a plain React
  * element tree we can walk) with a mocked `@/lib/db` and inspect both the
@@ -39,11 +35,13 @@ vi.mock("@/components/nav/navbar", () => ({
 vi.mock("@/lib/landing/loaders", () => ({
   loadLandingStats: vi.fn(async () => ({ totalTournaments: 0 })),
   loadLandingActivity: vi.fn(async () => []),
-  loadLandingLeaderboards: vi.fn(async () => ({})),
   loadLandingHighlights: vi.fn(async () => []),
   loadLiveStandings: vi.fn(async () => []),
   loadTournamentTimeseries: vi.fn(async () => []),
 }));
+
+// What is live has its own tests (src/lib/public/__tests__/load-live.pglite.test.ts).
+vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: async () => new Set() }));
 
 import HomePage from "../page";
 import { LandingExplorer } from "@/components/landing/landing-explorer";

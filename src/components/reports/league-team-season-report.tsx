@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { ReportHeader } from "./report-header";
 import { LeagueReportNotes } from "./league-report-notes";
-import { formatScore } from "@/lib/reports/format";
 import { LEAGUE_TIME_ZONE } from "@/lib/league/match-facts";
 import {
   formatPercentage,
@@ -65,6 +65,7 @@ export function LeagueTeamSeasonReport({
 
 function TeamSheet({ team }: { team: TeamSeasonSheet }) {
   const t = useTranslations("reports");
+  const format = useFormat();
   const locale = useLocale();
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: LEAGUE_TIME_ZONE });
   return (
@@ -102,7 +103,7 @@ function TeamSheet({ team }: { team: TeamSeasonSheet }) {
                   <td className="px-3 py-2">{f.opponent === null ? "" : f.home ? t("leagueSeasonHome") : t("leagueSeasonAway")}</td>
                   <td className="px-3 py-2">{f.opponent ?? t("leagueSeasonBye")}</td>
                   <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">
-                    {f.ownScore !== null && f.opponentScore !== null ? `${formatScore(f.ownScore)} : ${formatScore(f.opponentScore)}` : ""}
+                    {f.ownScore !== null && f.opponentScore !== null ? `${format.score(f.ownScore)} : ${format.score(f.opponentScore)}` : ""}
                     {f.unconfirmed ? ` (${t("leagueSeasonUnconfirmed")})` : ""}
                   </td>
                   <td className="px-3 py-2">{f.venue ?? ""}</td>
@@ -145,7 +146,7 @@ function TeamSheet({ team }: { team: TeamSeasonSheet }) {
                   <td className="px-3 py-2 text-right tabular-nums">{p.rating || ""}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{p.stats?.appearances ?? 0}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{p.stats?.games ?? 0}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{formatScore(p.stats?.points ?? 0)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{format.score(p.stats?.points ?? 0)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatPercentage(p.stats?.percentage ?? null)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{p.stats?.forfeitWins ?? 0}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{p.stats?.forfeitLosses ?? 0}</td>

@@ -268,9 +268,9 @@ function DeltaCell({ delta }: { delta: number | null }) {
     delta === null
       ? "text-muted-foreground"
       : delta > 0
-        ? "text-emerald-600 dark:text-emerald-400"
+        ? "text-emerald-800 dark:text-emerald-400"
         : delta < 0
-          ? "text-rose-600 dark:text-rose-400"
+          ? "text-rose-800 dark:text-rose-400"
           : "text-muted-foreground";
   return (
     <span className={`tabular-nums ${className}`}>

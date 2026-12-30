@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Zbyt wiele prób z tego urządzenia. Odczekaj kilka minut i spróbuj ponownie albo zapytaj sędziego.",
     "slipTournamentFinished": "Turniej się zakończył: nowe kartki dostępu nie są wydawane.",
     "seasonKindLocked": "Ten sezon jest powiązany z sezonem poprzednim lub następnym: pozostaje sezonem ligowym.",
-    "seasonKindHasLeagueData": "Ten sezon zawiera dane ligowe (wpisy w składach: {squads}, funkcyjni drużyn: {officials}, raporty meczowe: {reports}): pozostaje sezonem ligowym."
+    "seasonKindHasLeagueData": "Ten sezon zawiera dane ligowe (wpisy w składach: {squads}, funkcyjni drużyn: {officials}, raporty meczowe: {reports}): pozostaje sezonem ligowym.",
+    "encounterPlayerResults": "Przy wielu partiach w rundzie wyniki wprowadza sędzia.",
+    "encounterExportUnsupported": "Ten format pliku nie pomieści wielu partii w rundzie. Użyj eksportu Excel lub DWZ."
   },
   "errorPage": {
     "title": "Coś poszło nie tak.",
@@ -560,23 +562,23 @@
     "printExport": "Drukowanie i eksport",
     "reviewSignups": "Przejrzyj zgłoszenia",
     "attendanceTracking": "Kontrola obecności",
-    "organizer": "Organizator:",
-    "chiefArbiterLabel": "Sędzia główny:",
-    "directorLabel": "Dyrektor:",
-    "federationLabel": "Federacja:",
-    "dateLabel": "Data:",
-    "ratedFideLabel": "Rankingowy FIDE:",
-    "ratedNationalLabel": "Rankingowy krajowy:",
-    "createdByLabel": "Stworzony przez:",
+    "organizer": "Organizator",
+    "chiefArbiterLabel": "Sędzia główny",
+    "directorLabel": "Dyrektor",
+    "federationLabel": "Federacja",
+    "dateLabel": "Data",
+    "ratedFideLabel": "Rankingowy FIDE",
+    "ratedNationalLabel": "Rankingowy krajowy",
+    "createdByLabel": "Stworzony przez",
     "getStartedTitle": "Zaczynamy",
     "getStartedBody": "Twój turniej jest pusty. Wybierz jedno z działań poniżej, aby rozpocząć.",
     "addPlayersManually": "Dodaj graczy ręcznie",
     "importTrfFile": "Importuj plik TRF",
     "openSelfRegistration": "Otwórz samodzielną rejestrację",
     "getStartedHint": "Po dodaniu zawodników możesz skojarzyć 1. rundę.",
-    "locationLabel": "Lokalizacja:",
-    "timeControlLabel": "Tempo gry:",
-    "roundsInfoLabel": "Rundy:",
+    "locationLabel": "Lokalizacja",
+    "timeControlLabel": "Tempo gry",
+    "roundsInfoLabel": "Rundy",
     "duplicate": "Duplikuj",
     "duplicating": "Powielanie...",
     "duplicateFailed": "Nie udało się skopiować turnieju",
@@ -779,7 +781,19 @@
       "someFailed": "Wysłano e-maili: {sent}, nieudanych: {failed}; wyślij ponownie, aby spróbować jeszcze raz.",
       "error": "Nie udało się wysłać raportów.",
       "notPublishedReason": "Dopiero po opublikowaniu: wcześniej portal zawodników i raporty nie są publiczne."
-    }
+    },
+    "pairedRoundLabel": "Skojarzona runda",
+    "overdueBadge": "Data końcowa minęła",
+    "overdueHint": "Data końcowa ({date}) minęła, ale turniej nadal trwa. Wprowadź brakujące wyniki i zakończ turniej lub zmień datę końcową.",
+    "koRoundGamesHint": "Osobną liczbę dla rundy ustawia się na stronie kojarzeń w „Partie na rundę”.",
+    "koPlayAllGames": "Rozegraj wszystkie partie",
+    "koPlayAllGamesHelp": "Wyłączone: mecz kończy się po rozstrzygnięciu. Włączone: wszystkie zwykłe partie są rozgrywane także potem.",
+    "koArmageddonBidding": "Licytacja o czarne w armagedonie",
+    "koArmageddonBiddingHelp": "Gracze składają oferty ze swojego konta lub u sędziego. Niższa oferta ma czarne i wystarcza jej remis.",
+    "koArmageddonMaxTime": "Najdłuższy czas w armagedonie",
+    "koArmageddonMaxTimeHelp": "W minutach i sekundach, np. 5:00. To czas białych i najwyższa oferta.",
+    "koAllStartUpper": "Wszyscy zaczynają w górnej drabince",
+    "koAllStartUpperHelp": "Wyłączone: lepiej rozstawiona połowa zaczyna w górnej drabince, druga od razu w dolnej, gdzie pierwsza porażka eliminuje. Podział można zmienić na stronie kojarzeń przed rundą 1."
   },
   "tournamentType": {
     "SWISS": "System szwajcarski",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Nie udało się przydzielić grup.",
     "moveGroupKept": "{name} pozostaje w grupie {group}: harmonogram kojarzy tę osobę już w rundzie/rundach {rounds}, więc grupa {requested} nie została zastosowana.",
     "moveGroupKeptByes": "{name} pozostaje w grupie {group}: pauzy za późne dołączenie w rundzie/rundach {rounds} liczą się jako kojarzenia harmonogramu, więc grupa {requested} nie została zastosowana.",
-    "accessSlipsLink": "Kartki dostępu na telefony zawodników"
+    "accessSlipsLink": "Kartki dostępu na telefony zawodników",
+    "fixedBoard": "Stała szachownica",
+    "fixedBoardHint": "Zachowana w każdej rundzie. Wszystkie inne pary trafiają na wolne szachownice."
   },
   "playerImport": {
     "title": "Importuj graczy z CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Wynik meczu uwzględnia wynik oficjalny",
     "officialScoreBoard": "oficjalnie: {result}",
     "lineupsNotPublic": "Składy nie zostały jeszcze opublikowane.",
-    "matchStruck": "Anulowany: wycofała się drużyna, mecz ten nie jest dla nikogo liczony (SVW WTO § 8 (2))."
+    "matchStruck": "Anulowany: wycofała się drużyna, mecz ten nie jest dla nikogo liczony (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Klawisze: 1 = wygrywa lewy, 0 = wygrywa prawy, 2 lub 5 = remis. Potem wybór przechodzi do następnej partii.",
+      "order": "Kolejność",
+      "byMatch": "Mecz po meczu",
+      "byGame": "Najpierw partia 1 wszystkich meczów, potem partia 2"
+    },
+    "board": {
+      "changeLabel": "Zmień szachownicę {board}",
+      "failed": "Nie udało się zmienić szachownicy.",
+      "swapped": "Zamieniono szachownice {a} i {b}.",
+      "conflict": "{a} ma stałą szachownicę {boardA}, {b} stałą szachownicę {boardB}. Gra toczy się na szachownicy {board}. Proszę zdecydować.",
+      "elsewhere": "{name} ma stałą szachownicę {fixed}, ale siedzi przy szachownicy {board}.",
+      "use": "Przenieś na szachownicę {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Zarządzanie wyłączeniami",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Komórka: miejsce przeciwnika w tej tabeli i zdobyte punkty z szachownic; poniżej suma punktów meczowych po rundzie. + = pauza.",
     "progressEmpty": "Brak zakończonych rund.",
     "progressColPlace": "Miejsce",
-    "progressKoWinnerRound": "Zwycięzcy R{n}",
-    "progressKoLoserRound": "Przegrani R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "wygrany",
     "progressKoLost": "przegrany",
     "progressKoOpen": "otwarty",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "wycofana",
     "leagueSeasonClub": "Klub: {club}",
     "leagueSeasonNoFixtures": "Brak wyznaczonych meczów.",
-    "leagueSeasonNoTeams": "Brak drużyn."
+    "leagueSeasonNoTeams": "Brak drużyn.",
+    "noRows": "Brak danych.",
+    "upsets": "Największe niespodzianki"
   },
   "layoutConfig": {
     "title": "Konfiguracja układu",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (drużyna)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (drużyna)",
       "TEAM_DIRECT_ENCOUNTER": "Bezpośrednia konfrontacja (drużyna)",
-      "TEAM_BERLIN": "Punktacja berlińska (drużyna)"
+      "TEAM_BERLIN": "Punktacja berlińska (drużyna)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Różnica partii",
+      "SUM_BUCHHOLZ_VARIABLE": "Suma Buchholzów",
+      "AVG_RECURSIVE_PERFORMANCE": "Średni wynik rankingowy przeciwników"
     },
     "abbreviations": {
       "POINTS": "Pkt",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Punkty turniejowe zdobyte",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz obliczony na poziomie drużyny",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger obliczony na poziomie drużyny",
       "TEAM_DIRECT_ENCOUNTER": "Szereguje drużyny z równą liczbą punktów według ich wzajemnych meczów (FIDE C.07 art. 6 i 13.3); wartość to liczba drużyn z równą liczbą punktów sklasyfikowanych niżej.",
-      "TEAM_BERLIN": "Berlin zlicza bezpośrednie spotkania remisujących drużyn (SVW WTO § 15 (2)), opcjonalnie we wszystkich meczach: wygrana szachownica jest warta (deski - plansza + 1) punktów, remis połowę tej wartości"
+      "TEAM_BERLIN": "Berlin zlicza bezpośrednie spotkania remisujących drużyn (SVW WTO § 15 (2)), opcjonalnie we wszystkich meczach: wygrana szachownica jest warta (deski - plansza + 1) punktów, remis połowę tej wartości",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partie wygrane minus przegrane we wszystkich meczach."
     },
     "berlinAllMatches": "Po wszystkich meczach (nie tylko bezpośrednich spotkaniach)",
     "berlinAllMatchesHelp": "Niezaznaczone, liczy się tylko liczba meczów rozegranych przez remisujące drużyny w Berlinie (SVW WTO § 15 (2)); zaznaczone, suma z każdego meczu drużynowego.",
@@ -1832,7 +1871,7 @@
     "rejected": "ODRZUCONE",
     "noRegistrations": "Nie znaleziono rejestracji",
     "selectAllPending": "Zaznacz wszystkie oczekujące zgłoszenia",
-    "processed": "Zgłoszenia ({count}): {action}",
+    "processed": "Zgłoszenia ({count}): {action, select, approved {zatwierdzono} other {odrzucono}}",
     "registrationClosed": "Rejestracja zamknięta",
     "registrationNotOpen": "Rejestracja nie jest obecnie otwarta dla tego turnieju.",
     "deadlinePassed": "Termin rejestracji minął",
@@ -1947,7 +1986,8 @@
     "games": "Partie",
     "photos": "Zdjęcia",
     "division": "Liga",
-    "statistics": "Statystyki"
+    "statistics": "Statystyki",
+    "upsets": "Niespodzianki"
   },
   "publicRegistration": {
     "playerDetails": "Szczegóły gracza",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Nie udało się potwierdzić wyniku",
     "resultDisputed": "Wynik jest kwestionowany. Sędzia go sprawdzi.",
     "failedDispute": "Nie udało się zakwestionować wyniku",
-    "onlineResultNote": "Ta partia jest rozgrywana online. Wynik zostanie wprowadzony automatycznie po zakończeniu partii."
+    "onlineResultNote": "Ta partia jest rozgrywana online. Wynik zostanie wprowadzony automatycznie po zakończeniu partii.",
+    "encounterResultNote": "Wyniki partii wprowadza sędzia."
   },
   "portalCheckIn": {
     "checkedIn": "Obecność potwierdzona",
@@ -2249,7 +2290,8 @@
       "greeting": "Cześć {name},",
       "intro": "Konto menedżera swissa zostało skonfigurowane dla ciebie. Kliknij poniżej, aby się zalogować - nie jest wymagane hasło.",
       "cta": "Zaloguj się teraz"
-    }
+    },
+    "registrationNoticeSubject": "Nowe zgłoszenie: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Nazwa turnieju jest wymagana",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Nie znaleziono zarchiwizowanych turniejów.",
     "backToHome": "Powrót do obecnych turniejów",
     "liveNow": "Teraz na żywo",
-    "roundOf": "Runda {current} z {total}",
     "liveTickerTitle": "Na żywo",
     "liveRoundOf": "Runda {round}",
     "viewTournament": "Zobacz turniej",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Rejestracja otwarta",
     "activityEmpty": "Brak aktywności w ostatnim czasie",
     "highlightsTitle": "Najciekawsze momenty",
-    "highlightsEmpty": "Brak najciekawszych momentów",
     "highlightDescGeneric": "Godny uwagi wynik",
     "highlightDescGiantSlayer": "Pokonał zawodnika z rankingiem {opponentRating} (własny ranking {playerRating})",
     "highlightDescUpsetGiantSlayer": "Sensacyjne zwycięstwo nad zawodnikiem z rankingiem {opponentRating} (własny ranking {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Derby klubowe",
     "highlightLabelPerfectHalf": "Idealna połowa",
     "highlightLabelBoardHero": "Bohater szachownicy",
-    "leaderboardsTitle": "Najlepsi gracze",
-    "leaderboardsEmpty": "Brak danych liderów jeszcze",
-    "leaderboardsPoints": "{points} pkt",
-    "leaderboardsEvents": "Turnieje: {count}",
     "subscribeTitle": "Subskrybuj",
     "subscribeIcalLabel": "Dodaj do kalendarza (.ics)",
     "subscribeRssLabel": "Kanał RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Nowy turniej",
     "newTournamentBlurb": "System szwajcarski · kołowy · pucharowy.<br/>Indywidualnie lub drużynowo.",
     "createTournamentCta": "+ Utwórz turniej",
-    "explorerPage": "Strona {current} z {total} · wyniki: {count}"
+    "explorerPage": "Strona {current} z {total} · wyniki: {count}",
+    "heroUpcoming": "Następny turniej",
+    "heroFinished": "Ostatnio zakończony",
+    "roundPaired": "Runda {round} skojarzona",
+    "roundsCompleted": "Zakończone rundy: {done} z {total}",
+    "intro": "Darmowe oprogramowanie do turniejów szachowych: kojarzenie, wpisywanie wyników, publikowanie tabel."
   },
   "qrScanner": {
     "cameraError": "Nie udało się uruchomić kamery. Proszę o zapewnienie dostępu do kamer.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Internetowe rozstrzyganie sporów",
       "disputeContent": "Komisja Europejska zapewnia platformę internetowego rozstrzygania sporów (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Nie jesteśmy ani chętni, ani zobowiązani do udziału w postępowaniach w sprawie rozstrzygania sporów przed komisją arbitrażową ds. konsumentów.",
       "licenseHeading": "Licencja oprogramowania",
-      "licenseContent": "OpenPairing to wolne oprogramowanie, opublikowane na licencji GNU Affero General Public License, wersja 3 (AGPL-3.0). Kod źródłowy i pełny tekst licencji są dostępne pod adresem <a>github.com/tranmh/openpairing</a>. Nie istnieje żaden obowiązek udostępniania, prowadzenia, utrzymywania ani dalszego rozwijania oprogramowania.",
+      "licenseContent": "OpenPairing to wolne oprogramowanie, opublikowane na licencji GNU Affero General Public License, wersja 3 (AGPL-3.0). Kod źródłowy i pełny tekst licencji są dostępne pod adresem <a>{source}</a>. Nie istnieje żaden obowiązek udostępniania, prowadzenia, utrzymywania ani dalszego rozwijania oprogramowania.",
       "softwareLiabilityHeading": "Wyłączenie gwarancji i odpowiedzialności za oprogramowanie",
       "softwareLiabilityContent": "Oprogramowanie jest udostępniane \"takim, jakie jest\", bez jakiejkolwiek gwarancji. Nie udziela się gwarancji co do bezbłędności, ciągłej dostępności, przydatności do określonego celu ani poprawności generowanych wyników (np. kojarzeń, tabel i ocen). Korzystanie odbywa się na własne ryzyko; użytkownicy sami odpowiadają za tworzenie kopii zapasowych swoich danych i za sprawdzanie wyników. Odpowiedzialność za szkody wynikające z użytkowania lub niemożności użytkowania oprogramowania — w szczególności utratę danych, utracone korzyści lub pośrednie szkody następcze — jest wyłączona w zakresie dozwolonym przez prawo. Odpowiedzialność ogranicza się do winy umyślnej i rażącego niedbalstwa. Odpowiedzialność za szkody na życiu, ciele i zdrowiu oraz na podstawie ustawy o odpowiedzialności za produkt pozostaje nienaruszona."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Nie można usunąć zawodnika wpisanego do składu",
     "cannotDeletePlayersInLineups": "Nie można usunąć zawodników wpisanych do składów",
     "roundForceCompleteMissingLineups": "W rundzie {roundNumber} są mecze bez obu składów: {matches}",
-    "boardEditUseLineups": "W klasie ze składami szachownice wynikają z obu składów: zmień skład w oknie składu meczu."
+    "boardEditUseLineups": "W klasie ze składami szachownice wynikają z obu składów: zmień skład w oknie składu meczu.",
+    "encounterGameOutOfRange": "Partia {game} nie istnieje: liczba partii w meczu to {games}.",
+    "encounterDrawNotAllowed": "Remisy są niedozwolone: każda partia musi mieć zwycięzcę.",
+    "encounterGameNotNeeded": "Partia {game} jest niepotrzebna: mecz jest już rozstrzygnięty.",
+    "encounterPreviousGameOpen": "Najpierw wprowadź partię {game}.",
+    "encounterClearLaterGames": "Przy tym wyniku mecz skończyłby się wcześniej. Najpierw wyczyść partię {game}.",
+    "encounterGameRequired": "Ten mecz wprowadza się partia po partii. Wybierz partię.",
+    "encounterNotPlayedHere": "To kojarzenie ma tylko jedną partię.",
+    "encounterSettingsLockedAfterRound1": "Runda już istnieje, więc ustawienia wielu partii w rundzie są ustalone.",
+    "swapColorsArmageddonPlayed": "Kolory w Armagedonie można ustalić tylko przed partią. Najpierw usuń wynik.",
+    "boardUsedTwice": "Szachownica {board} jest w tej rundzie użyta dwa razy.",
+    "fixedBoardTaken": "Szachownica {board} jest już stałą szachownicą gracza {name}.",
+    "armageddonBidNotOpen": "W tej partii nie można licytować.",
+    "armageddonBidClosed": "Licytacja tej partii jest zakończona.",
+    "armageddonBidRange": "Oferta musi być między 0:01 a {max}.",
+    "koGamesTeamRoundPaired": "Runda drużynowa jest już skojarzona. Liczby partii nie można zmienić.",
+    "koGamesLaterRound": "Następna runda jest już skojarzona. Liczby partii nie można zmienić.",
+    "koGamesConfirm": "W tej rundzie są już wyniki. Zmiana liczby partii może zmienić zwycięzców. Wyniki zostają zachowane. Kontynuować?",
+    "koGamesTiebreakPlayed": "Rozegrano już dogrywkę. Liczby partii nie można zmienić.",
+    "koGamesPlayed": "Partia po partii {games} ma już wynik. Najpierw go usuń.",
+    "koSplitNeedsTwoPerBracket": "Każda drabinka potrzebuje na start co najmniej dwóch zawodników. Zmień podział albo pozwól wszystkim zacząć w górnej drabince.",
+    "bracketStartsLocked": "Podział jest ustalony od skojarzenia rundy 1."
   },
   "stagesApi": {
     "arbiterMustResolve": "Uczestnicy na granicy awansu mają równą liczbę punktów i równą punktację pomocniczą. Wybierz zakwalifikowanych ręcznie.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Unieważniono kartki dostępu"
   },
   "knockout": {
-    "noBracketData": "Brak danych drabinki.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finał",
@@ -3894,9 +3955,12 @@
       "roundOf": "Runda {n} najlepszych",
       "grandFinal": "Wielki finał",
       "grandFinalReset": "Wielki finał (reset)",
-      "loserRound": "Przegrani R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Mecz o 3. miejsce",
-      "placementRound": "Runda o miejsca {n}"
+      "placementRound": "Runda o miejsca {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finał",
+      "lowerFinal": "Lower – Finał"
     },
     "tiebreakStageSuffix": {
       "rapid": "Dogrywka w szachach szybkich",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armagedon"
     },
     "bracketLabel": {
-      "winners": "Drabinka zwycięzców",
-      "losers": "Drabinka przegranych",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Wielki finał"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Mecz o miejsce {place}",
       "placeSingle": "Miejsce {place}",
       "placeRange": "Miejsca {from} – {to}"
+    },
+    "table": {
+      "rapid": "Szybkie {n}",
+      "blitz": "Blitz {n}",
+      "forfeitMark": "wo"
+    },
+    "entry": {
+      "correct": "Zmień wynik",
+      "correctHint": "Jeśli następny mecz ma już wynik, zwycięzcę można zmienić tylko ręcznie.",
+      "level": "Remis w meczu. Zwycięzcę wskazuje sędzia.",
+      "armageddonWhite": "Białe w Armagedonie",
+      "armageddonHint": "Remis daje ½ białym i 1 czarnym: awansują czarne.",
+      "clearLaterGames": "Przez tę poprawkę późniejsze partie meczu stają się zbędne. Ich wprowadzone wyniki zostaną usunięte. Kontynuować?"
+    },
+    "next": {
+      "title": "Wszystkie mecze tej rundy są rozstrzygnięte. Następna runda:",
+      "confirm": "Potwierdź następną rundę"
+    },
+    "tree": {
+      "rounds": "Pokaż rundy",
+      "hide": "Ukryj: {round}",
+      "show": "Pokaż: {round}",
+      "swap": "Zamień strony",
+      "winnerOf": "Zwycięzca {round}",
+      "loserOf": "Przegrany {round}",
+      "matchNo": "{round}, mecz {n}",
+      "ifNeeded": "w razie potrzeby"
+    },
+    "places": {
+      "title": "Miejsca końcowe"
+    },
+    "saveFailed": "Nie udało się zapisać",
+    "bid": {
+      "title": "Licytacja o czarne",
+      "rule": "Obaj gracze proponują czas gry czarnymi, najwyżej {max}. Niższa oferta gra czarnymi z tym czasem i wystarcza jej remis. Białe grają z pełnym czasem. Przy równych ofertach decyduje losowanie.",
+      "label": "Twoja oferta (min:s)",
+      "send": "Złóż ofertę",
+      "change": "Zmień ofertę",
+      "range": "Czas między 0:01 a {max}",
+      "mine": "Twoja oferta: {time}.",
+      "waiting": "Brakuje jeszcze oferty przeciwnika.",
+      "opponentReady": "Przeciwnik złożył ofertę.",
+      "youBlack": "Grasz czarnymi i masz {time}. Wystarczy Ci remis.",
+      "youWhite": "Grasz białymi i masz {time}. Czarne mają {black} i wystarczy im remis.",
+      "lot": "Równe oferty: zdecydowało losowanie.",
+      "times": "Białe {white} · Czarne {black}",
+      "count": "Oferty: {count} z 2",
+      "open": "Oferty",
+      "placed": "złożono ofertę",
+      "again": "Licytuj ponownie"
+    },
+    "games": {
+      "title": "Partie na rundę",
+      "hint": "Każda runda może mieć własną liczbę partii. Jeśli są już wyniki, najpierw pojawi się pytanie."
+    },
+    "starts": {
+      "title": "Podział na drabinki",
+      "hint": "Domyślnie według rozstawienia: lepsza połowa zaczyna u góry. Zawodników można przenosić do skojarzenia rundy 1. Każda drabinka potrzebuje co najmniej dwóch.",
+      "toUpper": "Do górnej drabinki",
+      "toLower": "Do dolnej drabinki",
+      "reset": "Podziel według rozstawienia"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Mecz ostatniej rundy (runda {round}) nie może zostać przełożony (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Przełożony mecz rozgrywany jest przed następną rundą (SVW WTO § 14 (6)): runda {next} przypada na {nextDay}, nowy termin to {proposed}.",
       "TEAM_MOVE_STARTED": "{division} ma już rundę, a jej harmonogram liczy się jako {team}: drużyna przechodzi między dywizjami tylko zanim którakolwiek z nich rozegra rundę. Najpierw usuń rundy lub wycofaj drużynę (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} nie jest inną dywizją tego samego sezonu ligowego (zespołowy turniej sezonu, a nie kopia testowa): {team} nie może się tam przenieść."
+      "TEAM_MOVE_OTHER_SEASON": "{target} nie jest inną dywizją tego samego sezonu ligowego (zespołowy turniej sezonu, a nie kopia testowa): {team} nie może się tam przenieść.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Runda już istnieje, więc ustawienia wielu partii w rundzie są ustalone.",
+      "KO_RESULT_RECALCULATE": "Mecz rundy {roundNumber} ma innego zwycięzcę. Zależą od niego już rozegrane mecze: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turniej zostanie ponownie otwarty i znów będzie widoczny jako trwający, a następnie zostanie skojarzona kolejna runda.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Zespół zostaje wycofany, a mecze te zapisywane są jako przegrane przez walkower (każda deska to wygrana dla przeciwnika walkowerem), co jest zatwierdzone przez regulamin.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Zespół zostaje przywrócony; zmienione tablice zachowują swoje wyniki, pozostałe utracone karty są resetowane.",
       "POSTPONEMENT_LAST_ROUND": "Mecz i tak się toczy.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Mecz i tak zostanie przesunięty na późniejszy termin."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Mecz i tak zostanie przesunięty na późniejszy termin.",
+      "KO_RESULT_RECALCULATE": "Wyniki tych meczów zostaną usunięte, a obie drabinki przeliczone. Późniejsze rundy, które na nich bazują, zostaną usunięte, a potem skojarzone ponownie. Wcześniej automatycznie powstanie kopia zapasowa."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, obie strony przegrywają walkowerem",
@@ -5205,11 +5333,11 @@
       "created": "Utworzono kopię testową. Ten turniej pozostaje bez zmian."
     },
     "fill": {
-      "button": "Wypełnij losowymi wynikami",
-      "title": "Runda {roundNumber}: losowe wyniki",
-      "description": "Każda partia tej rundy bez wyniku otrzymuje losowy wynik przez zwykłe wprowadzanie wyników. Pauzy pozostają bez zmian. Jest to możliwe tylko w kopii testowej.",
+      "button": "Symuluj rundę",
+      "title": "Symuluj rundę {roundNumber}",
+      "description": "Każda partia tej rundy bez wyniku otrzymuje losowy wynik przez zwykłe wprowadzanie wyników. Pauzy pozostają bez zmian.",
       "drawRate": "Remisy (%)",
-      "drawRateHint": "Silniejszy zawodnik wygrywa częściej (według rankingu); taki odsetek partii kończy się remisem.",
+      "drawRateHint": "Wyniki są zgodne z tabelą FIDE oczekiwanego wyniku Elo; przy dużej różnicy rankingów remisów jest mniej niż ten odsetek.",
       "seed": "Ziarno (opcjonalnie)",
       "seedPlaceholder": "losowe",
       "seedHint": "To samo ziarno ponownie wypełni tę samą rundę w ten sam sposób.",
@@ -5218,7 +5346,8 @@
       "confirm": "Wypełnij rundę",
       "working": "Wypełnianie…",
       "done": "Runda {roundNumber}: wypełnione partie: {filled} (ziarno {seed}).",
-      "failed": "Nie udało się wypełnić rundy."
+      "failed": "Nie udało się wypełnić rundy.",
+      "realWarning": "To prawdziwy turniej: symulowane wyniki liczą się w tabeli, rankingach i profilach zawodników. Najpierw tworzona jest kopia zapasowa."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telefon kontaktowy",
         "website": "Strona internetowa"
       },
-      "contactsHidden": "Dane kontaktowe klubu widzą jego twórca, administratorzy i organizatorzy, w których sezonie gra drużyna tego klubu."
+      "contactsHidden": "Dane kontaktowe klubu widzą jego twórca, administratorzy i organizatorzy, w których sezonie gra drużyna tego klubu.",
+      "monthlyLimit": "Można utworzyć jeden klub miesięcznie. Następny będzie możliwy od {date}.",
+      "createHint": "Automatycznie zostaje Pan/Pani członkiem i administratorem klubu.",
+      "oneClubPerMonth": "Można utworzyć jeden klub miesięcznie."
     },
     "venues": {
       "title": "Sale gry",
@@ -7604,5 +7736,149 @@
     "listPages": "Strony listy ({total} zawodników)",
     "matchStruck": "Unieważniony (§ 8 ust. 2)",
     "withdrawalForfeit": "Utracony w wyniku przepadku w przypadku odstąpienia (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partie w rundzie",
+    "games": "Partie w meczu",
+    "gamesHelp": "1 = jedna partia w rundzie, jak zwykle. Od 2 do {max}: obaj przeciwnicy rozgrywają w każdej rundzie kilka partii.",
+    "mode": "Tryb meczu",
+    "mode_FIXED_GAMES": "Stała liczba: rozgrywane są wszystkie partie",
+    "mode_BEST_OF": "Do rozstrzygnięcia z N: koniec, gdy mecz jest rozstrzygnięty",
+    "drawsAllowed": "Remisy dozwolone",
+    "scoring": "Punktacja w tabeli",
+    "scoring_GAMES": "Każda partia daje punkty",
+    "scoring_MATCH": "Punkty daje tylko wynik meczu",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Wynik meczu; przy równości najpierw różnica partii",
+    "pointsWin": "Punkty za wygraną",
+    "pointsDraw": "Punkty za remis",
+    "pointsLoss": "Punkty za przegraną",
+    "pointsHelp": "Pauza liczy się jako {bye} pkt. Ogólny system punktacji i punkty za pauzę tu nie obowiązują.",
+    "lockedHint": "Runda już istnieje, więc ustawienia wielu partii w rundzie są ustalone.",
+    "issue_oddGames": "Bez remisów liczba partii musi być nieparzysta.",
+    "issue_pointsOrder": "Wygrana musi dawać więcej niż przegrana, a remis nie może wykraczać poza te wartości.",
+    "issue_fideMode": "Wiele partii w rundzie nie jest możliwe w trybie FIDE.",
+    "issue_acceleration": "Wielu partii w rundzie nie można łączyć z kojarzeniem przyspieszonym.",
+    "issue_onlinePlay": "Wielu partii w rundzie nie można łączyć z grą online.",
+    "entryHint": "Wszystkie wyniki podano z perspektywy zawodnika po lewej. Kolory zmieniają się co partię.",
+    "game": "Partia {game}"
+  },
+  "hall": {
+    "printPairings": "Drukuj kojarzenia",
+    "printStandings": "Drukuj tabelę",
+    "projector": "Widok na projektor",
+    "sorting": "Sortowanie",
+    "portrait": "Pionowo",
+    "landscape": "Poziomo",
+    "printedAt": "Wydrukowano: {date}",
+    "fullscreen": "Pełny ekran",
+    "light": "Jasny motyw",
+    "dark": "Ciemny motyw",
+    "connectionLost": "Brak połączenia, dane mogą być nieaktualne"
+  },
+  "clubRating": {
+    "title": "Elo klubowe",
+    "ranking": "Ranking",
+    "allModes": "Wszystkie tempa gry",
+    "noMembers": "Klub nie ma jeszcze członków.",
+    "winDrawLoss": "Wygrane / remisy / przegrane",
+    "enterGame": "Wpisz partię",
+    "openGames": "Otwarte partie",
+    "memberGames": "Partie poza turniejami",
+    "noGames": "Brak partii.",
+    "settings": "Ustawienia Elo",
+    "history": "Historia Elo",
+    "startRating": "Wartość początkowa",
+    "kFactor": "Współczynnik K",
+    "myColour": "Twój kolor",
+    "myResult": "Twój wynik",
+    "outcome": {
+      "won": "Wygrana",
+      "drawn": "Remis",
+      "lost": "Przegrana"
+    },
+    "mode": "Tempo gry",
+    "rule": {
+      "OPPONENT": "Partia liczy się, gdy przeciwnik ją potwierdzi. Jeśli nie ma konta, potwierdza administrator.",
+      "IMMEDIATE": "Partia liczy się od razu. Przeciwnik może zgłosić sprzeciw, wtedy decyduje administrator.",
+      "ADMIN": "Partia liczy się, gdy potwierdzi ją administrator."
+    },
+    "status": {
+      "PENDING": "Czeka na potwierdzenie",
+      "CONFIRMED": "Liczy się",
+      "DISPUTED": "Sprzeciw, nie liczy się",
+      "REJECTED": "Odrzucona"
+    },
+    "dispute": "Zgłoś sprzeciw",
+    "reason": "Powód (opcjonalnie)",
+    "deleteGame": "Usunąć partię?",
+    "variant": "Rodzaj Elo",
+    "variantOption": {
+      "PER_MODE": "Osobno: własne Elo dla każdego tempa gry",
+      "COMBINED": "Wspólnie: jedno Elo, ważone według tempa gry (współczynnik K razy waga)"
+    },
+    "weight": "Waga {mode}",
+    "confirmation": "Kiedy liczy się partia poza turniejem?",
+    "recalculated": "Wartość początkowa, współczynnik K i wagi działają wstecz: Elo jest liczone od nowa ze wszystkich partii. Zasada potwierdzania dotyczy tylko nowych partii.",
+    "addMember": "Dodaj członka",
+    "left": "Odszedł",
+    "account": "Konto połączone",
+    "noAccount": "Brak konta",
+    "invite": "Link z zaproszeniem",
+    "inviteHelp": "Przekaż ten link członkowi. Łączy jego konto z tym wpisem, jest ważny 14 dni i działa raz.",
+    "remove": "Usuń",
+    "removeHelp": "Członek znika z rankingu i traci dostęp. Jego partie nadal liczą się przeciwnikom.",
+    "takeBack": "Przyjmij ponownie",
+    "tournaments": "Turnieje klubowe",
+    "addTournament": "Dodaj turniej",
+    "addTournamentHelp": "Możesz wybrać turnieje, które prowadzisz i które nie należą jeszcze do żadnego klubu.",
+    "counts": "Liczy się do Elo",
+    "matched": "{matched} z {total} graczy przypisano do członków",
+    "automatic": "Automatycznie: {name}",
+    "noMember": "Nie jest członkiem",
+    "join": "Dołącz do klubu",
+    "joinAs": "Łączysz swoje konto {email} z członkiem {member} klubu {club}.",
+    "errors": {
+      "inviteInvalid": "Ten link z zaproszeniem jest nieprawidłowy, wygasł lub został już użyty.",
+      "alreadyMember": "Twoje konto należy już do innego członka tego klubu.",
+      "notAPlayer": "Tylko członkowie z połączonym kontem mogą wpisywać partie.",
+      "opponentInvalid": "Przeciwnik musi być innym członkiem tego klubu.",
+      "actionNotAllowed": "Dla tej partii nie jest to już możliwe lub dozwolone.",
+      "gameChanged": "Partia została w międzyczasie zmieniona. Sprawdź ją ponownie.",
+      "tournamentTaken": "Ten turniej należy już do klubu.",
+      "tournamentIsTestCopy": "Kopie testowe turniejów nie liczą się do Elo.",
+      "needsArbiter": "Turnieje może tworzyć tylko konto z rolą „Sędzia”. Może ją nadać administrator strony."
+    },
+    "manage": "Członkowie i ustawienia",
+    "myClubs": "Moje kluby",
+    "membersOnly": "Widoczne tylko dla członków klubu",
+    "seedHelp": "Zawodnicy są rozstawiani według Elo klubowego."
+  },
+  "count": {
+    "players": "{count, plural, one {# zawodnik} few {# zawodników} many {# zawodników} other {# zawodników}}",
+    "teams": "{count, plural, one {# drużyna} few {# drużyny} many {# drużyn} other {# drużyny}}",
+    "rounds": "{count, plural, one {# runda} few {# rundy} many {# rund} other {# rundy}}",
+    "boards": "{count, plural, one {# szachownica} few {# szachownice} many {# szachownic} other {# szachownicy}}",
+    "matches": "{count, plural, one {# mecz} few {# mecze} many {# meczów} other {# meczu}}"
+  },
+  "helpPage": {
+    "noResults": "Nic nie znaleziono. Spróbuj innego lub krótszego słowa."
+  },
+  "a11y": {
+    "language": "Język",
+    "mainNav": "Nawigacja główna",
+    "footerNav": "Stopka",
+    "tournamentSections": "Sekcje turnieju",
+    "progress": "Postęp"
+  },
+  "upsets": {
+    "title": "Największe niespodzianki",
+    "none": "Brak partii wygranej przez niżej notowanego gracza.",
+    "showAll": "Pokaż wszystkie ({count})",
+    "showTop": "Tylko pierwsze {count}",
+    "note": "Liczą się tylko partie rozegrane przy szachownicy, z rankingiem z początku turnieju. Brakuje partii bez pełnego rankingu."
+  },
+  "playerCard": {
+    "title": "Karta gracza",
+    "noGames": "Brak partii"
   }
 }

@@ -14,7 +14,6 @@ export const contentSr: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Јавни приказ турнира",
-      "icon": "🌐",
       "items": [
         {
           "title": "Табела уживо и ранг-листа",
@@ -62,7 +61,6 @@ export const contentSr: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Приказ киоска у сали за игру",
-      "icon": "📺",
       "items": [
         {
           "title": "Шта је киоск?",
@@ -89,7 +87,6 @@ export const contentSr: HelpContent = {
     {
       "id": "online-registration",
       "title": "Онлине регистрација",
-      "icon": "📝",
       "items": [
         {
           "title": "Саморегистрација",
@@ -111,7 +108,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-portal",
       "title": "Портал играча и налог",
-      "icon": "🔑",
       "items": [
         {
           "title": "Приступ преко магичног линка",
@@ -156,7 +152,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-profile",
       "title": "Јавни профил играча",
-      "icon": "🪪",
       "items": [
         {
           "title": "Страница профила /public/players/…",
@@ -183,7 +178,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Издвајамо, подсетници и Извештаји",
-      "icon": "✨",
       "items": [
         {
           "title": "Издвајамо и картице за дељење",
@@ -230,7 +224,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Ваши подаци и права (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Извоз података",
@@ -251,7 +244,6 @@ export const contentSr: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Потврда доласка",
-      "icon": "✅",
       "items": [
         {
           "title": "Потврда доласка QR кодом",
@@ -262,7 +254,6 @@ export const contentSr: HelpContent = {
     {
       "id": "result-submission",
       "title": "Подношење резултата",
-      "icon": "📊",
       "items": [
         {
           "title": "Слање резултата",
@@ -294,7 +285,6 @@ export const contentSr: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Табела и додатни критеријуми",
-      "icon": "🏆",
       "items": [
         {
           "title": "Како функционише пласман?",
@@ -339,7 +329,6 @@ export const contentSr: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Читање укрштене табеле",
-      "icon": "📋",
       "items": [
         {
           "title": "Шта показује укрштена табела?",
@@ -350,7 +339,6 @@ export const contentSr: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Турнири у више фаза",
-      "icon": "🔗",
       "items": [
         {
           "title": "Квалификације и финале на једном турниру",
@@ -384,7 +372,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Ранг-листе и статистика играча",
-      "icon": "🧮",
       "items": [
         {
           "title": "Ранг-листе по DWZ и Elo",
@@ -434,7 +421,6 @@ export const contentSr: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Клубови и Укупна статистика",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Именик клубова",
@@ -465,7 +451,6 @@ export const contentSr: HelpContent = {
     {
       "id": "more-features",
       "title": "Више функција за играче",
-      "icon": "✨",
       "items": [
         {
           "title": "Нокаут турнири",
@@ -546,7 +531,6 @@ export const contentSr: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Креирање турнира",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Формати турнира",
@@ -583,7 +567,6 @@ export const contentSr: HelpContent = {
     {
       "id": "events",
       "title": "Догађаји",
-      "icon": "📅",
       "items": [
         {
           "title": "Шта је догађај?",
@@ -617,7 +600,6 @@ export const contentSr: HelpContent = {
     {
       "id": "player-management",
       "title": "Управљање играчима",
-      "icon": "👥",
       "items": [
         {
           "title": "Додавање играча",
@@ -651,7 +633,6 @@ export const contentSr: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Листе рејтинга",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE листе",
@@ -674,7 +655,6 @@ export const contentSr: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Одржавање рејтинга током турнира",
-      "icon": "🪜",
       "items": [
         {
           "title": "Замрзнути почетни рејтинг (турнирски DWZ)",
@@ -721,7 +701,6 @@ export const contentSr: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Програми за упаривање",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentSr: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Системи додатних критеријума",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Конфигурација",
@@ -765,7 +743,6 @@ export const contentSr: HelpContent = {
     {
       "id": "round-management",
       "title": "Управљање колима",
-      "icon": "🔄",
       "items": [
         {
           "title": "Креирање кола и генерисање парова",
@@ -806,7 +783,6 @@ export const contentSr: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Режими уноса резултата",
-      "icon": "📝",
       "items": [
         {
           "title": "Судија одобрава",
@@ -832,7 +808,6 @@ export const contentSr: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Тимски турнири",
-      "icon": "🏅",
       "items": [
         {
           "title": "Управљање тимом",
@@ -855,7 +830,6 @@ export const contentSr: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Категорије и Награде",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Старосне категорије (млади)",
@@ -894,7 +868,6 @@ export const contentSr: HelpContent = {
     {
       "id": "registration-management",
       "title": "Управљање регистрацијом",
-      "icon": "📋",
       "items": [
         {
           "title": "Управљање онлајн регистрацијама",
@@ -914,7 +887,6 @@ export const contentSr: HelpContent = {
     {
       "id": "publishing",
       "title": "Објављивање",
-      "icon": "🌐",
       "items": [
         {
           "title": "Објављивање турнира",
@@ -937,7 +909,6 @@ export const contentSr: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Извештаји и Извози",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Укрштена табела",
@@ -963,7 +934,6 @@ export const contentSr: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Подешавање киоска (приказ у дворани)",
-      "icon": "📺",
       "items": [
         {
           "title": "Страница за подешавање",
@@ -1001,7 +971,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF и SWT извоз",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ извоз (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentSr: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Резервна копија и алати",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Резервна копија турнира",
@@ -1058,7 +1026,6 @@ export const contentSr: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM турнири",
-      "icon": "🎯",
       "items": [
         {
           "title": "Распоређивање у групе",
@@ -1086,7 +1053,6 @@ export const contentSr: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Нокаут турнири",
-      "icon": "🥇",
       "items": [
         {
           "title": "Носиоци и израда турнирског стабла",
@@ -1112,7 +1078,6 @@ export const contentSr: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Сарадници и дозволе",
-      "icon": "🤝",
       "items": [
         {
           "title": "Позивамо сараднике",
@@ -1140,7 +1105,6 @@ export const contentSr: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Увоз и ажурирање из SwissChess датотеке",
-      "icon": "🔄",
       "items": [
         {
           "title": "Која датотека?",
@@ -1170,7 +1134,6 @@ export const contentSr: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Креирање турнира из TRF-а",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF увоз",
@@ -1200,7 +1163,6 @@ export const contentSr: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Јавни профил судије",
-      "icon": "🪪",
       "items": [
         {
           "title": "Страница профила /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentSr: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Зона опасности (ресетовање и брисање)",
-      "icon": "💣",
       "items": [
         {
           "title": "Ко може шта да уради",
@@ -1271,7 +1232,6 @@ export const contentSr: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Турнири у више фаза: израда фаза",
-      "icon": "🔗",
       "items": [
         {
           "title": "Шта је фаза?",
@@ -1328,7 +1288,6 @@ export const contentSr: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Турнири у више фаза: преласци и коначни пласман",
-      "icon": "🏁",
       "items": [
         {
           "title": "Приказ корака фаза",
@@ -1385,7 +1344,6 @@ export const contentSr: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Нокаут варијанте: двострука елиминација и доигравање",
-      "icon": "🌳",
       "items": [
         {
           "title": "Једнострука и двострука елиминација",
@@ -1416,7 +1374,7 @@ export const contentSr: HelpContent = {
         },
         {
           "title": "Како тече коло доигравања",
-          "content": "Када генеришете следећу рунду, систем креира засебно коло доигравања само за нерешене мечеве — садржи само те парове и означено је својом фазом (доигравање у убрзаном, доигравање у блицу, армагедон). Одиграјте то коло, а затим поново генеришите следеће коло. Код тимова се у убрзаном и блиц доигравању поново играју све табле, а армагедон само на табли 1, при чему реми иде у корист гостујућег тима."
+          "content": "Када генеришете следећу рунду, систем креира засебно коло доигравања само за нерешене мечеве — садржи само те парове и означено је својом фазом (доигравање у убрзаном, доигравање у блицу, армагедон). Одиграјте то коло, а затим поново генеришите следеће коло. Код тимова се у убрзаном и блиц доигравању поново играју све табле, а армагедон само на табли 1, при чему реми иде у корист гостујућег тима. На појединачним турнирима ово коло настаје само чим је меч изједначен."
         },
         {
           "title": "Ручно решавање нерешених мечева",
@@ -1439,7 +1397,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: листа, преглед и датотека извештаја",
-      "icon": "🧾",
       "items": [
         {
           "title": "Одакле долази DWZ листа",
@@ -1493,7 +1450,6 @@ export const contentSr: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Чаробњак и Стручни режим",
-      "icon": "🧭",
       "items": [
         {
           "title": "Вођени чаробњак",
@@ -1518,7 +1474,6 @@ export const contentSr: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Пренос партија уживо",
-      "icon": "🎥",
       "items": [
         {
           "title": "Три врсте извора",
@@ -1564,7 +1519,6 @@ export const contentSr: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Слике, фотографије и Текст турнира",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Банер и фото галерија",
@@ -1600,7 +1554,6 @@ export const contentSr: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Дневник активности и Спорови резултата",
-      "icon": "📜",
       "items": [
         {
           "title": "Историја турнира",
@@ -1632,7 +1585,6 @@ export const contentSr: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Резервне копије, враћање и увоз",
-      "icon": "💾",
       "items": [
         {
           "title": "Аутоматске тачке враћања",
@@ -1666,7 +1618,6 @@ export const contentSr: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Омогућавање и одабир режима",
@@ -1694,7 +1645,6 @@ export const contentSr: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Више алата за дан турнира",
-      "icon": "🧰",
       "items": [
         {
           "title": "Читање турнира других судија",
@@ -1736,7 +1686,6 @@ export const contentSr: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Провере пре 1. кола и UX помагачи",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Упозорење о сортирању пре 1. кола",
@@ -1771,7 +1720,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Преглед административне табле",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Приступ преко /admin",
@@ -1797,7 +1745,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Пријава у име другог корисника",
-      "icon": "🎭",
       "items": [
         {
           "title": "Пријавите се као други корисник",
@@ -1822,7 +1769,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-users",
       "title": "Управљање корисницима",
-      "icon": "👤",
       "items": [
         {
           "title": "Листа и креирање корисника",
@@ -1848,7 +1794,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Задаци и Ручни окидачи",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Покретање задатака",
@@ -1879,7 +1824,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-system",
       "title": "Статус система",
-      "icon": "📈",
       "items": [
         {
           "title": "База података и миграције",
@@ -1905,7 +1849,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Обавештења о грешкама",
-      "icon": "📧",
       "items": [
         {
           "title": "Прималац",
@@ -1945,7 +1888,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Директоријуми, рангирања и Дневник ревизије",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Остале административне картице",
@@ -1975,7 +1917,6 @@ export const contentSr: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Увоз листе рејтинга (идемпотентан)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Наставак после делимичног неуспеха",
@@ -1999,7 +1940,6 @@ export const contentSr: HelpContent = {
     {
       "id": "mcp",
       "title": "AI асистенти (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Шта нуди MCP сервер",
@@ -2043,7 +1983,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Изглед пројекта и конвенције",
-      "icon": "📁",
       "items": [
         {
           "title": "Директоријуми",
@@ -2062,7 +2001,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM скрипте",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "База података и Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Направите миграцију",
@@ -2108,7 +2045,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Тестови",
-      "icon": "🧪",
       "items": [
         {
           "title": "Подешавање Vitest-а",
@@ -2135,7 +2071,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Тачке проширења",
-      "icon": "🧩",
       "items": [
         {
           "title": "Додавање програма за упаривање",
@@ -2154,7 +2089,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Интернационализација",
-      "icon": "🌍",
       "items": [
         {
           "title": "Подешавање next-intl",
@@ -2169,7 +2103,6 @@ export const contentSr: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Инструментација и аутентификација",
-      "icon": "🔬",
       "items": [
         {
           "title": "Куке за покретање сервера",

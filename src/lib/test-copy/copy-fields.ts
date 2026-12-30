@@ -230,6 +230,7 @@ export const PAIRING_FIELDS = {
   koBracketSlot: copy,
   koMatchNumber: copy,
   chess960Sp: copy,
+  encounterResults: copyJson,
   createdAt: fresh,
   updatedAt: fresh,
   roundId: remap("round"),

@@ -7,14 +7,16 @@ import { supportsDoubleElimination } from "@/lib/team/system-options";
 import { isSystem } from "@/lib/tournament-types";
 import type { TournamentFormSectionProps } from "./form-context";
 import { help } from "./field-helpers";
+import { ClockField } from "./clock-field";
+import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
 
 /**
  * General tab: knockout bracket settings and the tiebreak playoff config.
  *
  * `koBracketLocked`: a round exists, so the server refuses a change of the
- * bracket shape (format, seeding, games per match — 409
+ * bracket shape (format, seeding, games per match, where the players start, the grand final's rematch — 409
  * knockoutConfigLockedAfterRound1). Those fields are disabled with a hint that
- * names the way out instead of failing on save. The grand-final mode, the
+ * names the way out instead of failing on save. The
  * third-place match and the tiebreak settings stay editable (the server
  * accepts them). A team bracket (KNOCKOUT_TEAM, or a team knockout stage)
  * shows both too (D3.5): it plays a third-place team match and breaks a
@@ -42,6 +44,9 @@ export function GeneralKnockoutSection({
   const doubleOffered = supportsDoubleElimination(bracketSystem);
   // A team bracket plays its tiebreaks as team matches (src/lib/knockout/team-tiebreak.ts).
   const teamBracket = isSystem(bracketSystem, "KNOCKOUT_TEAM");
+
+  // The players bid for the colours and Black's time: no fixed times then.
+  const bidding = !teamBracket && (values.koArmageddonBidding ?? false);
 
   return (
     <>
@@ -109,6 +114,21 @@ export function GeneralKnockoutSection({
                 disabled={koBracketLocked}
                 {...register("koGamesPerMatch", { valueAsNumber: true })}
               />
+              {help(t("koRoundGamesHint"))}
+            </div>
+            <div className="bg-field">
+              <div style={{ display: "flex", alignItems: "center", gap: 8, paddingTop: 24 }}>
+                <input
+                  id="koPlayAllGames"
+                  type="checkbox"
+                  checked={values.koPlayAllGames ?? false}
+                  onChange={(e) => setValue("koPlayAllGames", e.target.checked, { shouldDirty: true })}
+                />
+                <label htmlFor="koPlayAllGames" className="bg-label" style={{ marginBottom: 0 }}>
+                  {t("koPlayAllGames")}
+                </label>
+              </div>
+              {help(t("koPlayAllGamesHelp"))}
             </div>
             {values.koBracketFormat === "SINGLE_ELIMINATION" && (
               <div className="bg-field" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 24 }}>
@@ -124,6 +144,22 @@ export function GeneralKnockoutSection({
               </div>
             )}
             {values.koBracketFormat === "DOUBLE_ELIMINATION" && (
+              <>
+              <div className="bg-field" style={{ gridColumn: "1 / -1" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <input
+                    id="koAllStartUpper"
+                    type="checkbox"
+                    checked={values.koAllStartUpper ?? true}
+                    disabled={koBracketLocked}
+                    onChange={(e) => setValue("koAllStartUpper", e.target.checked, { shouldDirty: true })}
+                  />
+                  <label htmlFor="koAllStartUpper" className="bg-label" style={{ marginBottom: 0 }}>
+                    {t("koAllStartUpper")}
+                  </label>
+                </div>
+                {help(t("koAllStartUpperHelp"))}
+              </div>
               <div className="bg-field" style={{ gridColumn: "1 / -1" }}>
                 <label className="bg-label">{t("grandFinalMode")}</label>
                 <Select
@@ -136,7 +172,7 @@ export function GeneralKnockoutSection({
                     BRACKET_RESET: t("grandFinalReset"),
                   }}
                 >
-                  <SelectTrigger aria-label={t("grandFinalMode")}>
+                  <SelectTrigger aria-label={t("grandFinalMode")} disabled={koBracketLocked}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -150,6 +186,7 @@ export function GeneralKnockoutSection({
                     : t("grandFinalSingleHelp"),
                 )}
               </div>
+              </>
             )}
           </div>
 
@@ -188,8 +225,37 @@ export function GeneralKnockoutSection({
               {teamBracket && help(t("koTeamTiedMatchHelp"))}
             </div>
 
+            {values.koTiebreakPolicy !== "MANUAL" && !teamBracket && (
+              <div className="bg-field" style={{ marginBottom: 14 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <input
+                    id="koArmageddonBidding"
+                    type="checkbox"
+                    checked={bidding}
+                    onChange={(e) => setValue("koArmageddonBidding", e.target.checked, { shouldDirty: true })}
+                  />
+                  <label htmlFor="koArmageddonBidding" className="bg-label" style={{ marginBottom: 0 }}>
+                    {t("koArmageddonBidding")}
+                  </label>
+                </div>
+                {help(t("koArmageddonBiddingHelp"))}
+              </div>
+            )}
             {values.koTiebreakPolicy !== "MANUAL" && (
               <div className="bg-grid-2">
+                {bidding && (
+                  <div className="bg-field">
+                    <label htmlFor="koArmageddonMaxSeconds" className="bg-label">{t("koArmageddonMaxTime")}</label>
+                    <ClockField
+                      id="koArmageddonMaxSeconds"
+                      seconds={values.koArmageddonMaxSeconds ?? 300}
+                      min={ARMAGEDDON_SECONDS.min}
+                      max={ARMAGEDDON_SECONDS.max}
+                      onChange={(seconds) => setValue("koArmageddonMaxSeconds", seconds, { shouldDirty: true })}
+                    />
+                    {help(t("koArmageddonMaxTimeHelp"))}
+                  </div>
+                )}
                 {(values.koTiebreakPolicy === "FIDE_FULL") && (
                   <div className="bg-field">
                     <label htmlFor="koTiebreakRapidTime" className="bg-label">{t("koTiebreakRapidTime")}</label>
@@ -203,6 +269,8 @@ export function GeneralKnockoutSection({
                     <input id="koTiebreakBlitzTime" className="bg-input" {...register("koTiebreakBlitzTime")} placeholder="5+3" />
                   </div>
                 )}
+                {!bidding && (
+                <>
                 <div className="bg-field">
                   <label htmlFor="koTiebreakArmageddonWhiteTime" className="bg-label">{t("koTiebreakArmageddonWhiteTime")}</label>
                   <input
@@ -223,6 +291,8 @@ export function GeneralKnockoutSection({
                   />
                   {help(t("koTiebreakArmageddonBlackHelp"))}
                 </div>
+                </>
+                )}
               </div>
             )}
           </div>

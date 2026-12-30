@@ -271,7 +271,7 @@ const dateOrNull = (v: unknown): Date | null => (v === null || v === undefined |
 
 /** The rows of the `kept` models (sync-columns.ts), read before the delete. */
 async function readKeptRows(tx: Tx, tournamentId: string) {
-  const [submissions, disputes, feedGames, chat, tokens, highlights, follows, sources, images, postponements, matchLinks, centralVenues, teamOfficials] = await Promise.all([
+  const [submissions, disputes, feedGames, chat, tokens, highlights, follows, sources, images, postponements, matchLinks, centralVenues, teamOfficials, bids] = await Promise.all([
     tx.resultSubmission.findMany({ where: { pairing: { round: { tournamentId } } } }),
     // A portal player's disputes, and (team leagues, Phase 5) a captain's,
     // raised by a user against a board of a league match.
@@ -299,8 +299,9 @@ async function readKeptRows(tx: Tx, tournamentId: string) {
     }),
     // Team leagues (Phase 5): the teams' officials are online grants.
     tx.teamOfficial.findMany({ where: { team: { tournamentId } } }),
+    tx.armageddonBid.findMany({ where: { player: { tournamentId } } }),
   ]);
-  return { submissions, disputes, feedGames, chat, tokens, highlights, follows, sources, images, postponements, matchLinks, centralVenues, teamOfficials };
+  return { submissions, disputes, feedGames, chat, tokens, highlights, follows, sources, images, postponements, matchLinks, centralVenues, teamOfficials, bids };
 }
 
 /**
@@ -590,6 +591,7 @@ async function writeKeptRows(tx: Tx, tournamentId: string, kept: KeptRows, plan:
     kept.highlights.filter((r) => players.has(r.playerId)).map((r) => ({ ...r, payload: r.payload ?? PrismaNs.JsonNull })),
   );
   await write(tx.pushFollow, kept.follows.filter((r) => present(players, r.playerId) && present(teams, r.teamId)));
+  await write(tx.armageddonBid, kept.bids.filter((r) => players.has(r.playerId) && pairings.has(r.pairingId)));
   await write(tx.teamOfficial, kept.teamOfficials.filter((r) => teams.has(r.teamId)));
   const matches = ids(plan.teamPairing);
   await write(tx.postponementRequest, kept.postponements.filter((r) => matches.has(r.teamPairingId)));

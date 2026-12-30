@@ -5,6 +5,7 @@ import { footerLinks } from "./nav-links";
 
 export async function Footer() {
   const t = await getTranslations("nav");
+  const ta = await getTranslations("a11y");
   const year = new Date().getFullYear();
 
   return (
@@ -13,7 +14,7 @@ export async function Footer() {
         © {year} <BrandWordmark />
       </span>
       <span className="spacer" />
-      <nav className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <nav aria-label={ta("footerNav")} className="flex flex-wrap items-center gap-x-4 gap-y-1">
         {footerLinks.map((link) => (
           <Link key={link.href} href={link.href}>
             {t(link.labelKey)}

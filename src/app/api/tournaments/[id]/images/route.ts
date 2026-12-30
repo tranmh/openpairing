@@ -15,7 +15,7 @@ import {
   imageUploadMetaSchema,
   MAX_IMAGE_BYTES,
 } from "@/lib/validations/tournament-image";
-import { authed, pass, route, validate } from "@/lib/api/route";
+import { authed, pass, route, validate, readForm } from "@/lib/api/route";
 
 const UPLOAD_RATE_LIMIT_MAX = 30;
 const UPLOAD_RATE_LIMIT_WINDOW_MS = 60_000;
@@ -80,7 +80,7 @@ export const POST = route<Params>(
       return NextResponse.json({ error: tE("imageTooLarge") }, { status: 413 });
     }
 
-    const form = await request.formData();
+    const form = await readForm(request);
     const file = form.get("file");
     if (!(file instanceof File)) {
       return NextResponse.json({ error: tE("imageUploadEmpty") }, { status: 400 });

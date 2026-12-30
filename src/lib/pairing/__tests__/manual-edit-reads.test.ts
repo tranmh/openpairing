@@ -143,7 +143,7 @@ describe("loadRoundWithPairings", () => {
     expect(await loadRoundWithPairings("t1", 4)).toEqual({ id: "r" });
     const args = roundFindUnique.mock.calls[0][0] as { where: unknown; include: { pairings: { orderBy: unknown } } };
     expect(args.where).toEqual({ tournamentId_roundNumber: { tournamentId: "t1", roundNumber: 4 } });
-    expect(args.include.pairings.orderBy).toEqual({ boardNumber: "asc" });
+    expect(args.include.pairings.orderBy).toEqual([{ boardNumber: "asc" }, { koMatchNumber: "asc" }]);
   });
 
   test("the include: both players, the matched broadcast game and the online game of each game, no team matches", async () => {
@@ -154,7 +154,7 @@ describe("loadRoundWithPairings", () => {
     };
     expect((roundFindUnique.mock.calls[0][0] as { include: unknown }).include).toEqual({
       pairings: {
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
         include: {
           whitePlayer: player,
           blackPlayer: player,

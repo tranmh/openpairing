@@ -227,6 +227,7 @@ const PLAYER_RELATIONS = {
   whiteBoardPairings: "file",
   blackBoardPairings: "file",
   stageSlots: "file",
+  armageddonBids: "file",
   excludedRounds: "own",
   forbiddenAs1: "own",
   forbiddenAs2: "own",

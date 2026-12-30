@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Download } from "lucide-react";
+import { SOURCE_CODE_URL } from "@/lib/source-url";
 import { CopyableCode } from "@/components/ui/copyable-code";
 import {
   countedDownloadHref,
@@ -11,8 +12,6 @@ import {
 } from "@/lib/offline/downloads/manifest";
 import type { DownloadView } from "@/lib/offline/downloads/view";
 
-/** The program's public source (AGPL), as the binary's licence notes name it. */
-export const SOURCE_URL = "https://github.com/tranmh/openpairing";
 export const BBPPAIRINGS_URL = "https://github.com/BieremaBoyzProgramming/bbpPairings";
 /** The user settled the credit: exactly "JaVaFo — rrweb.org/javafo", linked. */
 export const JAVAFO_URL = "https://www.rrweb.org/javafo/JaVaFo.htm";
@@ -254,7 +253,7 @@ function Licences() {
       <p style={muted}>
         {t.rich("licencesText", {
           source: (chunks) => (
-            <a href={SOURCE_URL} style={link} target="_blank" rel="noopener noreferrer">
+            <a href={SOURCE_CODE_URL} style={link} target="_blank" rel="noopener noreferrer">
               {chunks}
             </a>
           ),

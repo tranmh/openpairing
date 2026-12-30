@@ -148,7 +148,7 @@ export function CheckInDashboard({
           <div style={{ fontSize: 22, fontWeight: 600 }}>
             {checkedIn}/{total}
           </div>
-          <div className="mono" style={{ fontSize: 11, color: "var(--bg-muted)", letterSpacing: ".14em", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 11, color: "var(--bg-muted)", letterSpacing: ".14em", textTransform: "uppercase" }}>
             {t("checkedIn")}
           </div>
         </div>

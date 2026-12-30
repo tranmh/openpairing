@@ -30,6 +30,8 @@ import {
   homeAwayResultLabel,
   homeResultToApiResult,
 } from "./team-result-logic";
+import { quickResultProps } from "./quick-results";
+import { PlayerCardButton, PlayerName } from "./player-card";
 
 /**
  * One team match of the round on show (TeamPairingsView): the teams, their
@@ -230,6 +232,7 @@ export function TeamMatchCard({
                       roundData.status !== "COMPLETED" &&
                       tp.homeTeam.members &&
                       tp.homeTeam.members.length > 0 ? (
+                        <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
                         <Select
                           value={homePlayer?.id ?? ""}
                           onValueChange={(val) => {
@@ -251,10 +254,12 @@ export function TeamMatchCard({
                             ))}
                           </SelectContent>
                         </Select>
+                        {homePlayer && <PlayerCardButton id={homePlayer.id} name={homePlayer.name} />}
+                        </span>
                       ) : (
                         homePlayer ? (
                           <>
-                            {homePlayer.name}{" "}
+                            <PlayerName id={homePlayer.id} name={homePlayer.name} />{" "}
                             <span className="text-muted-foreground">
                               ({getDisplayRating(homePlayer, sortingDisplay)})
                             </span>
@@ -290,7 +295,7 @@ export function TeamMatchCard({
                         }}
                         items={RESULT_OPTIONS_AS_ITEMS}
                       >
-                        <SelectTrigger className="h-7 w-28 mx-auto text-xs">
+                        <SelectTrigger className="h-7 w-28 mx-auto text-xs" aria-label={`${tc("result")}, ${tc("board")} ${bp.boardNumber}`} {...quickResultProps(homeResult, (val) => handleBoardResultChange(bp.id, homeResultToApiResult(val, isWhiteHome)))}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -319,6 +324,7 @@ export function TeamMatchCard({
                       roundData.status !== "COMPLETED" &&
                       tp.awayTeam?.members &&
                       tp.awayTeam.members.length > 0 ? (
+                        <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
                         <Select
                           value={awayPlayer.id}
                           onValueChange={(val) => {
@@ -340,9 +346,11 @@ export function TeamMatchCard({
                             ))}
                           </SelectContent>
                         </Select>
+                        <PlayerCardButton id={awayPlayer.id} name={awayPlayer.name} />
+                        </span>
                       ) : (
                         <>
-                          {awayPlayer.name}{" "}
+                          <PlayerName id={awayPlayer.id} name={awayPlayer.name} />{" "}
                           <span className="text-muted-foreground">
                             ({getDisplayRating(awayPlayer, sortingDisplay)})
                           </span>

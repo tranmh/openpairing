@@ -14,7 +14,6 @@ export const contentAr: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "العرض العام للبطولة",
-      "icon": "🌐",
       "items": [
         {
           "title": "الترتيب المباشر والتصنيفات",
@@ -62,7 +61,6 @@ export const contentAr: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "شاشة العرض في قاعة اللعب",
-      "icon": "📺",
       "items": [
         {
           "title": "ما هي شاشة العرض؟",
@@ -89,7 +87,6 @@ export const contentAr: HelpContent = {
     {
       "id": "online-registration",
       "title": "التسجيل على الإنترنت",
-      "icon": "📝",
       "items": [
         {
           "title": "التسجيل الذاتي",
@@ -111,7 +108,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-portal",
       "title": "بوابة اللاعب والحساب",
-      "icon": "🔑",
       "items": [
         {
           "title": "الوصول عبر الرابط السحري",
@@ -156,7 +152,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-profile",
       "title": "الملف الشخصي العام للاعب",
-      "icon": "🪪",
       "items": [
         {
           "title": "صفحة الملف الشخصي /public/players/…",
@@ -183,7 +178,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-highlights",
       "title": "اللحظات البارزة والتذكيرات والتقارير",
-      "icon": "✨",
       "items": [
         {
           "title": "أبرز اللحظات وبطاقات المشاركة",
@@ -230,7 +224,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "بياناتك وحقوقك (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "تصدير البيانات",
@@ -251,7 +244,6 @@ export const contentAr: HelpContent = {
     {
       "id": "check-in-en",
       "title": "تسجيل الحضور",
-      "icon": "✅",
       "items": [
         {
           "title": "تسجيل الحضور برمز QR",
@@ -262,7 +254,6 @@ export const contentAr: HelpContent = {
     {
       "id": "result-submission",
       "title": "إرسال النتائج",
-      "icon": "📊",
       "items": [
         {
           "title": "إرسال النتائج",
@@ -294,7 +285,6 @@ export const contentAr: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "الترتيب ومعايير كسر التعادل",
-      "icon": "🏆",
       "items": [
         {
           "title": "كيف يعمل الترتيب؟",
@@ -339,7 +329,6 @@ export const contentAr: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "قراءة الجدول المتقاطع",
-      "icon": "📋",
       "items": [
         {
           "title": "ماذا يعرض الجدول المتقاطع؟",
@@ -350,7 +339,6 @@ export const contentAr: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "البطولات متعددة المراحل",
-      "icon": "🔗",
       "items": [
         {
           "title": "التصفيات والنهائي في بطولة واحدة",
@@ -384,7 +372,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-rankings",
       "title": "الترتيب وإحصاءات اللاعبين",
-      "icon": "🧮",
       "items": [
         {
           "title": "قوائم الترتيب من DWZ وElo",
@@ -434,7 +421,6 @@ export const contentAr: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "الأندية والإحصاءات العامة",
-      "icon": "🏛️",
       "items": [
         {
           "title": "دليل الأندية",
@@ -465,7 +451,6 @@ export const contentAr: HelpContent = {
     {
       "id": "more-features",
       "title": "المزيد من الميزات للاعبين",
-      "icon": "✨",
       "items": [
         {
           "title": "بطولات خروج المغلوب",
@@ -546,7 +531,6 @@ export const contentAr: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "إنشاء البطولة",
-      "icon": "🏗️",
       "items": [
         {
           "title": "أنظمة البطولات",
@@ -583,7 +567,6 @@ export const contentAr: HelpContent = {
     {
       "id": "events",
       "title": "الفعاليات",
-      "icon": "📅",
       "items": [
         {
           "title": "ما هي الفعالية؟",
@@ -617,7 +600,6 @@ export const contentAr: HelpContent = {
     {
       "id": "player-management",
       "title": "إدارة اللاعبين",
-      "icon": "👥",
       "items": [
         {
           "title": "إضافة اللاعبين",
@@ -651,7 +633,6 @@ export const contentAr: HelpContent = {
     {
       "id": "rating-lists",
       "title": "قوائم التصنيف",
-      "icon": "📊",
       "items": [
         {
           "title": "قوائم FIDE",
@@ -674,7 +655,6 @@ export const contentAr: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "تحديث التصنيف أثناء البطولة",
-      "icon": "🪜",
       "items": [
         {
           "title": "تصنيف البداية المجمّد (DWZ البطولة)",
@@ -721,7 +701,6 @@ export const contentAr: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "محركات الاقتران",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentAr: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "أنظمة كسر التعادل",
-      "icon": "⚖️",
       "items": [
         {
           "title": "الإعدادات",
@@ -765,7 +743,6 @@ export const contentAr: HelpContent = {
     {
       "id": "round-management",
       "title": "إدارة الجولات",
-      "icon": "🔄",
       "items": [
         {
           "title": "إنشاء الجولات والاقترانات",
@@ -806,7 +783,6 @@ export const contentAr: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "أوضاع إدخال النتائج",
-      "icon": "📝",
       "items": [
         {
           "title": "موافقة الحكم",
@@ -832,7 +808,6 @@ export const contentAr: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "بطولات الفرق",
-      "icon": "🏅",
       "items": [
         {
           "title": "إدارة الفريق",
@@ -855,7 +830,6 @@ export const contentAr: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "الفئات والجوائز",
-      "icon": "🎖️",
       "items": [
         {
           "title": "الفئات العمرية (الشباب)",
@@ -894,7 +868,6 @@ export const contentAr: HelpContent = {
     {
       "id": "registration-management",
       "title": "إدارة التسجيل",
-      "icon": "📋",
       "items": [
         {
           "title": "إدارة التسجيلات عبر الإنترنت",
@@ -914,7 +887,6 @@ export const contentAr: HelpContent = {
     {
       "id": "publishing",
       "title": "النشر",
-      "icon": "🌐",
       "items": [
         {
           "title": "نشر البطولة",
@@ -937,7 +909,6 @@ export const contentAr: HelpContent = {
     {
       "id": "reports-exports",
       "title": "التقارير والتصدير",
-      "icon": "🖨️",
       "items": [
         {
           "title": "الجدول المتقاطع",
@@ -963,7 +934,6 @@ export const contentAr: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "إعداد شاشة العرض (عرض القاعة)",
-      "icon": "📺",
       "items": [
         {
           "title": "صفحة الإعداد",
@@ -1001,7 +971,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "تصدير DWZ و TRF و SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "تصدير DWZ (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentAr: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "النسخ الاحتياطي والأدوات",
-      "icon": "🛠️",
       "items": [
         {
           "title": "نسخة احتياطية للبطولة",
@@ -1058,7 +1026,6 @@ export const contentAr: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "بطولات WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "توزيع المجموعات",
@@ -1086,7 +1053,6 @@ export const contentAr: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "بطولات خروج المغلوب",
-      "icon": "🥇",
       "items": [
         {
           "title": "التصنيف المسبق وإنشاء جدول خروج المغلوب",
@@ -1112,7 +1078,6 @@ export const contentAr: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "المتعاونون والصلاحيات",
-      "icon": "🤝",
       "items": [
         {
           "title": "دعوة المتعاونين",
@@ -1140,7 +1105,6 @@ export const contentAr: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "الاستيراد والتحديث من ملف SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "أي ملف؟",
@@ -1170,7 +1134,6 @@ export const contentAr: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "إنشاء بطولة من TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "استيراد FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentAr: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "الملف العام للحكم",
-      "icon": "🪪",
       "items": [
         {
           "title": "صفحة الملف الشخصي /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentAr: HelpContent = {
     {
       "id": "danger-zone",
       "title": "منطقة الخطر (إعادة التعيين والحذف)",
-      "icon": "💣",
       "items": [
         {
           "title": "من يستطيع فعل ماذا",
@@ -1271,7 +1232,6 @@ export const contentAr: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "البطولات متعددة المراحل: بناء تسلسل المراحل",
-      "icon": "🔗",
       "items": [
         {
           "title": "ما هي المرحلة؟",
@@ -1328,7 +1288,6 @@ export const contentAr: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "البطولات متعددة المراحل: الانتقالات والترتيب النهائي",
-      "icon": "🏁",
       "items": [
         {
           "title": "مؤشر المراحل",
@@ -1385,7 +1344,6 @@ export const contentAr: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "أنواع خروج المغلوب: الإقصاء المزدوج وكسر التعادل",
-      "icon": "🌳",
       "items": [
         {
           "title": "الإقصاء الفردي والمزدوج",
@@ -1416,7 +1374,7 @@ export const contentAr: HelpContent = {
         },
         {
           "title": "كيف تجري جولة كسر التعادل",
-          "content": "عندما تقوم بإنشاء الجولة التالية، يقوم النظام بإنشاء جولة فاصلة منفصلة للمباريات المتعادلة فقط - تحتوي فقط على الأزواج المتأثرة ويتم تصنيفها حسب المرحلة الخاصة بها (المباراة الفاصلة السريعة، المباراة الفاصلة الخاطفة، هرمجدون). العب تلك الجولة، ثم قم بإنشاء الجولة التالية مرة أخرى. بالنسبة للفرق، يتم إعادة تشغيل جميع اللوحات بسرعة وهجوم خاطف بينما تكون هرمجدون هي اللوحة 1 فقط، مع احتمالات التعادل للفريق الضيف."
+          "content": "عندما تقوم بإنشاء الجولة التالية، يقوم النظام بإنشاء جولة فاصلة منفصلة للمباريات المتعادلة فقط - تحتوي فقط على الأزواج المتأثرة ويتم تصنيفها حسب المرحلة الخاصة بها (المباراة الفاصلة السريعة، المباراة الفاصلة الخاطفة، هرمجدون). العب تلك الجولة، ثم قم بإنشاء الجولة التالية مرة أخرى. بالنسبة للفرق، يتم إعادة تشغيل جميع اللوحات بسرعة وهجوم خاطف بينما تكون هرمجدون هي اللوحة 1 فقط، مع احتمالات التعادل للفريق الضيف. في البطولات الفردية تظهر هذه الجولة تلقائياً بمجرد تعادل المباراة."
         },
         {
           "title": "حسم المواجهات المتعادلة يدويًا",
@@ -1439,7 +1397,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: القائمة والمعاينة وملف التقرير",
-      "icon": "🧾",
       "items": [
         {
           "title": "من أين تأتي قائمة DWZ",
@@ -1493,7 +1450,6 @@ export const contentAr: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "المعالج ووضع الخبراء",
-      "icon": "🧭",
       "items": [
         {
           "title": "معالج موجه",
@@ -1518,7 +1474,6 @@ export const contentAr: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "البث المباشر للمباريات",
-      "icon": "🎥",
       "items": [
         {
           "title": "ثلاثة أنواع من المصادر",
@@ -1564,7 +1519,6 @@ export const contentAr: HelpContent = {
     {
       "id": "media-and-description",
       "title": "الصور والنص الوصفي للبطولة",
-      "icon": "🖼️",
       "items": [
         {
           "title": "الشعار ومعرض الصور",
@@ -1600,7 +1554,6 @@ export const contentAr: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "سجل النشاط واعتراضات النتائج",
-      "icon": "📜",
       "items": [
         {
           "title": "سجل البطولة",
@@ -1632,7 +1585,6 @@ export const contentAr: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "النسخ الاحتياطي والاستعادة والاستيراد",
-      "icon": "💾",
       "items": [
         {
           "title": "نقاط الاستعادة التلقائية",
@@ -1666,7 +1618,6 @@ export const contentAr: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (فيشر العشوائي)",
-      "icon": "♟️",
       "items": [
         {
           "title": "التفعيل واختيار الوضع",
@@ -1694,7 +1645,6 @@ export const contentAr: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "المزيد من الأدوات ليوم البطولة",
-      "icon": "🧰",
       "items": [
         {
           "title": "الاطلاع على بطولات الحكام الآخرين",
@@ -1736,7 +1686,6 @@ export const contentAr: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "فحوصات ما قبل الجولة 1 وأدوات مساعدة",
-      "icon": "⚠️",
       "items": [
         {
           "title": "تحذير الترتيب قبل الجولة 1",
@@ -1771,7 +1720,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-overview",
       "title": "نظرة عامة على لوحة المشرف",
-      "icon": "🛡️",
       "items": [
         {
           "title": "الوصول عبر /admin",
@@ -1797,7 +1745,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "انتحال الهوية",
-      "icon": "🎭",
       "items": [
         {
           "title": "تسجيل الدخول كمستخدم آخر",
@@ -1822,7 +1769,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-users",
       "title": "إدارة المستخدمين",
-      "icon": "👤",
       "items": [
         {
           "title": "عرض المستخدمين وإنشاؤهم",
@@ -1848,7 +1794,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "المهام والتشغيل اليدوي",
-      "icon": "⚙️",
       "items": [
         {
           "title": "تشغيل المهام",
@@ -1879,7 +1824,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-system",
       "title": "حالة النظام",
-      "icon": "📈",
       "items": [
         {
           "title": "قاعدة البيانات والترحيلات",
@@ -1905,7 +1849,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "إشعارات الأعطال",
-      "icon": "📧",
       "items": [
         {
           "title": "المتلقي",
@@ -1945,7 +1888,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-directories",
       "title": "الأدلة وقوائم الترتيب وسجل التدقيق",
-      "icon": "🗂️",
       "items": [
         {
           "title": "علامات تبويب إدارية أخرى",
@@ -1975,7 +1917,6 @@ export const contentAr: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "استيراد قوائم التصنيف (Idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "الاستئناف بعد فشل جزئي",
@@ -1999,7 +1940,6 @@ export const contentAr: HelpContent = {
     {
       "id": "mcp",
       "title": "مساعدو الذكاء الاصطناعي (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "ما يقدمه خادم MCP",
@@ -2043,7 +1983,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "هيكل المشروع والاصطلاحات",
-      "icon": "📁",
       "items": [
         {
           "title": "المجلدات",
@@ -2062,7 +2001,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "سكربتات NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev وBuild وLint",
@@ -2085,7 +2023,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "قاعدة البيانات وPrisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "إنشاء ترحيل",
@@ -2108,7 +2045,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-tests",
       "title": "الاختبارات",
-      "icon": "🧪",
       "items": [
         {
           "title": "إعداد Vitest",
@@ -2135,7 +2071,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-extending",
       "title": "نقاط التوسعة",
-      "icon": "🧩",
       "items": [
         {
           "title": "إضافة محرك اقتران",
@@ -2154,7 +2089,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "التدويل",
-      "icon": "🌍",
       "items": [
         {
           "title": "إعداد next-intl",
@@ -2169,7 +2103,6 @@ export const contentAr: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "التهيئة والمصادقة",
-      "icon": "🔬",
       "items": [
         {
           "title": "خطافات بدء تشغيل الخادم",

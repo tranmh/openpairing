@@ -1,4 +1,6 @@
-import { formatDateShortMonth } from "@/lib/date-format";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
+import type { TournamentType } from "@/generated/prisma/client";
 
 interface ReportHeaderProps {
   tournamentName: string;
@@ -9,13 +11,6 @@ interface ReportHeaderProps {
   reportTitle: string;
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  SWISS: "Swiss System",
-  ROUND_ROBIN: "Round Robin",
-  SWISS_TEAM: "Team Swiss",
-  RR_TEAM: "Team Round Robin",
-};
-
 export function ReportHeader({
   tournamentName,
   tournamentType,
@@ -24,17 +19,14 @@ export function ReportHeader({
   location,
   reportTitle,
 }: ReportHeaderProps) {
-  const dateStr = dateFrom
-    ? dateTo && dateTo.getTime() !== dateFrom.getTime()
-      ? `${formatDateShortMonth(dateFrom)} – ${formatDateShortMonth(dateTo)}`
-      : formatDateShortMonth(dateFrom)
-    : null;
+  const tType = useTranslations("tournamentType");
+  const dateStr = useFormat().dayRange(dateFrom, dateTo);
 
   return (
     <div className="report-header mb-6">
       <h1 className="text-2xl font-bold">{tournamentName}</h1>
       <div className="text-sm text-muted-foreground space-x-3">
-        <span>{TYPE_LABELS[tournamentType] ?? tournamentType}</span>
+        <span>{tType(tournamentType as TournamentType)}</span>
         {dateStr && <span>{dateStr}</span>}
         {location && <span>{location}</span>}
       </div>

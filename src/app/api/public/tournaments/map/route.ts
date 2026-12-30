@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { MAP_CAP, toMapTournament, type MapTournament } from "@/lib/landing/map-data";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { TOURNAMENT_TYPES } from "@/lib/tournament-types";
 import { route } from "@/lib/api/route";
 
@@ -60,8 +61,9 @@ export const GET = route(
       db.tournament.count({ where }),
     ]);
 
+    const liveIds = await loadLiveTournamentIds(rows.filter((t) => t.status === "IN_PROGRESS").map((t) => t.id));
     const points = rows
-      .map(toMapTournament)
+      .map((t) => toMapTournament({ ...t, live: liveIds.has(t.id) }))
       .filter((p): p is MapTournament => p !== null);
 
     return NextResponse.json(

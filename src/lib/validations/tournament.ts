@@ -10,6 +10,10 @@ import { ROUND_ROBIN_LAST_ROUNDS, ROUND_ROBIN_RETURN_LEGS } from "@/lib/pairing/
 import { publicSlugField, RESERVED_SLUGS } from "./slug";
 import { DOUBLE_PRIZES, PRIZE_ROUNDINGS } from "@/lib/prizes/calculator";
 import { ONLINE_SETTINGS_DEFAULTS, onlineSettingsSchema } from "./online";
+import { ENCOUNTER_DEFAULTS, ENCOUNTER_MODES, ENCOUNTER_SCORINGS, MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
+import { ENCOUNTER_ISSUES, encounterIssues } from "@/lib/encounter/settings";
+import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
+import { MAX_KO_GAMES, ROUND_GAMES_KEY } from "@/lib/knockout/round-games";
 
 // Date inputs arrive as strings (date / datetime-local inputs or API JSON) and
 // are converted with `new Date(...)` in toTournamentDbData. An unparseable
@@ -56,6 +60,11 @@ export const DIVISION_NUMBER_FIELDS = {
  * (null = the scoring system's value; halves allowed, negative for a forfeit
  * loss as some regulations deduct) and its size next season.
  */
+/** Round key → games per match (src/lib/knockout/round-games.ts). */
+export const koRoundGamesSchema = z.record(z.string().regex(ROUND_GAMES_KEY), z.number().int().min(1).max(MAX_KO_GAMES));
+
+/** The points of a won / drawn / lost game or encounter, in half points. */
+const encounterPoints = z.number().min(0).max(99).multipleOf(0.5).optional();
 const leagueMatchPoints = z.number().min(-10).max(10).multipleOf(0.5).nullable().optional();
 
 /** The regulation fields of a division (Phase 2b), each `null` / `false` when off. */
@@ -218,6 +227,17 @@ export const tournamentFormObject = z.object({
   onlineBaseMinutes: onlineSettingsSchema.shape.onlineBaseMinutes.optional(),
   onlineIncrementSeconds: onlineSettingsSchema.shape.onlineIncrementSeconds.optional(),
   onlineChatEnabled: onlineSettingsSchema.shape.onlineChatEnabled.optional(),
+  // Encounters: several games per round of an individual Swiss
+  // (docs/plans/swiss-encounters.md). 1 = one game, everything below unused;
+  // the cross-field rules are in `encounterIssues`, the lock once a round
+  // exists is a settings lock (settings-locks.ts).
+  encounterGames: z.number().int().min(1).max(MAX_ENCOUNTER_GAMES).optional(),
+  encounterMode: z.enum(ENCOUNTER_MODES).optional(),
+  encounterDrawsAllowed: z.boolean().optional(),
+  encounterPointsWin: encounterPoints,
+  encounterPointsDraw: encounterPoints,
+  encounterPointsLoss: encounterPoints,
+  encounterScoring: z.enum(ENCOUNTER_SCORINGS).optional(),
   autoBackup: z.boolean().optional(),
   koBracketFormat: z.enum(["SINGLE_ELIMINATION", "DOUBLE_ELIMINATION"]).optional(),
   // Grand-final variant for DOUBLE_ELIMINATION. Only meaningful when
@@ -234,6 +254,14 @@ export const tournamentFormObject = z.object({
   koTiebreakBlitzTime: z.string().min(1).max(32).optional(),
   koTiebreakArmageddonWhiteTime: z.string().min(1).max(32).optional(),
   koTiebreakArmageddonBlackTime: z.string().min(1).max(32).optional(),
+  // Games per match of single rounds, every regular game played, bidding for
+  // Black in the Armageddon (docs/plans/knockout-live-tree.md).
+  koRoundGames: koRoundGamesSchema.nullable().optional(),
+  koPlayAllGames: z.boolean().optional(),
+  // Double elimination: false = half of the field starts in the lower bracket.
+  koAllStartUpper: z.boolean().optional(),
+  koArmageddonBidding: z.boolean().optional(),
+  koArmageddonMaxSeconds: z.number().int().min(ARMAGEDDON_SECONDS.min).max(ARMAGEDDON_SECONDS.max).optional(),
   unratedHandling: z
     .enum(["ESTIMATE_REQUIRED", "SORT_TO_END", "BLANKET_DEFAULT"])
     .optional(),
@@ -523,6 +551,15 @@ export function refineTournamentForm(
       message: "FIDE mode is only available for individual Swiss tournaments",
     });
   }
+  // Several games per Swiss round: draws and an odd number of games, the order
+  // of the points, and the options built on one game per round.
+  for (const issue of encounterIssues(data)) {
+    ctx.addIssue({
+      code: "custom",
+      path: [issue === "pointsOrder" ? "encounterPointsWin" : "encounterGames"],
+      message: ENCOUNTER_ISSUES[issue],
+    });
+  }
   // Vereinsschutz thresholds are meaningful only when clubProtection is on
   // — otherwise the user has saved dead config that silently does nothing.
   if (!data.clubProtection) {
@@ -650,6 +687,7 @@ export const tournamentDefaults: TournamentFormValues = {
   checkInEnabled: false,
   resultEntryMode: "ARBITER_APPROVE",
   ...ONLINE_SETTINGS_DEFAULTS,
+  ...ENCOUNTER_DEFAULTS,
   autoBackup: true,
   koBracketFormat: "SINGLE_ELIMINATION",
   koGrandFinalMode: "SINGLE_FINAL",
@@ -663,6 +701,10 @@ export const tournamentDefaults: TournamentFormValues = {
   koTiebreakBlitzTime: "5+3",
   koTiebreakArmageddonWhiteTime: "5+0",
   koTiebreakArmageddonBlackTime: "4+0",
+  koPlayAllGames: false,
+  koAllStartUpper: true,
+  koArmageddonBidding: false,
+  koArmageddonMaxSeconds: 300,
   unratedHandling: "ESTIMATE_REQUIRED",
   unratedDefaultRating: null,
   descriptionDe: null,

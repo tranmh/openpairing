@@ -25,6 +25,7 @@
 // one exclusion is a KO *tiebreak sub-round* (`koTiebreakStage`), filtered in
 // the query because those are rapid/blitz/Armageddon.
 import type { GameResult, Prisma } from "@/generated/prisma/client";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 
 /** The `roundsList` argument of a tournament query: the DWZ-rated rounds. */
@@ -40,11 +41,12 @@ export const DWZ_RATED_ROUNDS = {
     // pairings in any order, so two exports of the same tournament could
     // differ. The DWZ portal does not care, but a diffable file does.
     pairings: {
-      orderBy: { boardNumber: "asc" },
+      orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
       select: {
         whitePlayerId: true,
         blackPlayerId: true,
         result: true,
+        encounterResults: true,
       },
     },
     teamPairings: {
@@ -80,7 +82,8 @@ export interface DwzRatedRound {
    * tiebreak sub-round is then skipped here too.
    */
   koTiebreakStage?: string | null;
-  pairings: RatedGameSide[];
+  /** A Swiss encounter (several games per pairing) carries them in `encounterResults`. */
+  pairings: (RatedGameSide & { encounterResults?: unknown })[];
   teamPairings: { boardPairings: (RatedGameSide & { withdrawalForfeit?: boolean })[] }[];
 }
 
@@ -96,7 +99,7 @@ export function dwzRatedGames(rounds: readonly DwzRatedRound[]): DwzRatedGame[] 
   const games: DwzRatedGame[] = [];
   for (const round of rounds) {
     if (round.koTiebreakStage != null) continue;
-    for (const pairing of round.pairings) {
+    for (const pairing of round.pairings.flatMap(expandEncounter)) {
       games.push({ round: round.roundNumber, ...side(pairing) });
     }
     for (const tp of round.teamPairings) {

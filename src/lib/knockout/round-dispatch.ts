@@ -72,6 +72,11 @@ export interface DoubleElimDispatchOptions {
    * Not given: every bye holder counts as a loser-bracket survivor.
    */
   loserBracketPlayers?: ReadonlySet<string>;
+  /**
+   * Half of the field started in the loser bracket (`split-start.ts`): it is
+   * one round ahead, loser round i takes in the losers of winner round i - 1.
+   */
+  splitStart?: boolean;
 }
 
 /**
@@ -135,7 +140,7 @@ export function planDoubleElimRounds(
   // was paired — the winner-bracket final was played, or a withdrawal left one
   // player in the winner bracket. Its losers must not drop a second time (they
   // would meet themselves in the loser bracket); its survivors sit idle.
-  const winnerConsumed = prevLoser !== null && prevLoser.roundIndex >= prevWinner.roundIndex;
+  const winnerConsumed = prevLoser !== null && prevLoser.roundIndex - (options.splitStart ? 1 : 0) >= prevWinner.roundIndex;
   const winnerResults = winnerConsumed ? [] : prevWinner.matchResults;
 
   const advance = advanceDoubleElimination(
@@ -158,8 +163,8 @@ export function planDoubleElimRounds(
 
   // Loser bracket: the survivors (match winners and the bye holders who
   // played in the loser bracket, slot order) and the droppers (the waiting
-  // ones in slot order, then the fresh ones reversed, against immediate
-  // rematches), without the withdrawn.
+  // ones in slot order, then the fresh ones in `dropOrder`), without the
+  // withdrawn.
   const loserAdvance = prevLoser ? advancePlayers(prevLoser.matchResults) : null;
   const played = options.loserBracketPlayers;
   const isWaiting = (id: string) => played !== undefined && !played.has(id);
@@ -174,7 +179,7 @@ export function planDoubleElimRounds(
         .filter((id) => !withdrawn.has(id))
     : [];
   const freshDroppers =
-    prevLoser && prevLoser.matchResults.length > 0 ? [...winnerAdvance.losers].reverse() : winnerAdvance.losers;
+    prevLoser && prevLoser.matchResults.length > 0 ? dropOrder(winnerAdvance.losers, prevWinner.roundIndex) : winnerAdvance.losers;
   const droppers = [
     ...prevByes.filter((b) => isWaiting(b.playerId)).map((b) => b.playerId),
     ...freshDroppers,
@@ -339,6 +344,29 @@ export function planDoubleElimRounds(
 }
 
 /**
+ * Where the losers of a winner-bracket round (by its index, slot order) enter
+ * the loser bracket, so that two players who met in the winner bracket meet
+ * again as late as the bracket allows: the second round's losers from the far
+ * end, the third round's with the halves changed over, the fourth round's as
+ * they are. The first round's of a split start as they are, too: nobody who
+ * started in the loser bracket has played them. (Simulated over all fields:
+ * no rematch before the loser bracket's fifth round with 32 players, its
+ * sixth with 64.)
+ */
+export function dropOrder(losers: readonly string[], winnerRoundIndex: number): string[] {
+  switch (winnerRoundIndex % 4) {
+    case 1:
+      return [...losers].reverse();
+    case 2: {
+      const half = Math.ceil(losers.length / 2);
+      return [...losers.slice(half), ...losers.slice(0, half)];
+    }
+    default:
+      return [...losers];
+  }
+}
+
+/**
  * An odd loser-bracket field: the trailing slot is the bye (`padTrailingBye`).
  * Moves the player with the fewest loser-bracket byes so far there — the last
  * of them in slot order, which keeps the plain order when nobody had one — so
@@ -363,6 +391,8 @@ function byeLast(slots: KoBracketSlot[], byeCounts: ReadonlyMap<string, number> 
  */
 export function loserBracketHistory(
   rows: readonly { roundNumber: number; white: string; black: string | null }[],
+  /** Split start: a bye of the first loser round is a starter's rest (nobody waits there). */
+  splitStart = false,
 ): { loserByeCounts: Map<string, number>; loserBracketPlayers: Set<string> } {
   const loserByeCounts = new Map<string, number>();
   const loserBracketPlayers = new Set<string>();
@@ -370,6 +400,7 @@ export function loserBracketHistory(
   for (const row of rows) byRound.set(row.roundNumber, [...(byRound.get(row.roundNumber) ?? []), row]);
   for (const roundNumber of [...byRound.keys()].sort((a, b) => a - b)) {
     const roundRows = byRound.get(roundNumber)!;
+    if (splitStart && loserBracketPlayers.size === 0) for (const row of roundRows) loserBracketPlayers.add(row.white);
     for (const row of roundRows) {
       if (row.black === null && loserBracketPlayers.has(row.white)) {
         loserByeCounts.set(row.white, (loserByeCounts.get(row.white) ?? 0) + 1);

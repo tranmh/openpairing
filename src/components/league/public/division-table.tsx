@@ -7,13 +7,14 @@
  * legend and the league footnotes. Server component; the data is
  * `loadDivisionTable` (src/lib/league/public-division-load.ts).
  */
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import type { DivisionTable } from "@/lib/league/public-division-load";
 import type { LeagueTableNote } from "@/lib/league/table-notes";
 import type { ZoneMark } from "@/lib/league/zones";
-import { formatScore, formatTiebreak } from "@/lib/reports/format";
-import { tiebreakName } from "@/lib/tiebreak/label-key";
+import { tiebreakAbbreviation, tiebreakName } from "@/lib/tiebreak/label-key";
 import { formatTeamCrosstableResult } from "@/lib/reports/crosstable";
 import { withdrawnRowClass } from "@/lib/withdrawn-row";
 import { ZoneLegend, ZoneMarker, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
@@ -39,6 +40,8 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
   const tr = await getTranslations("reports");
   const tn = await getTranslations("league.notes");
   const tbl = await getTranslations("tiebreak.labels");
+  const tab = await getTranslations("tiebreak.abbreviations");
+  const format = await getFormat();
   const labels = await zoneLabels();
   const zones = new Map<string, ZoneMark>(table.rows.filter((r) => r.zone).map((r) => [r.teamId, r.zone!]));
   const hasStruck = table.rows.some((r) => (r.cells ?? []).some((c) => c?.results.some((x) => x.struck)));
@@ -78,7 +81,7 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
               <th scope="col" className="right" title={t("boardPointsName")}>{ts("gp")}</th>
               {table.tiebreakColumns.map((col) => (
                 <th key={col.type} scope="col" className="right" title={nameOf(col)}>
-                  <abbr title={nameOf(col)}>{col.abbreviation}</abbr>
+                  <TiebreakLabel column={col} />
                 </th>
               ))}
             </tr>
@@ -105,18 +108,18 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
                       style={cell === null ? { background: "var(--bg-bg2)", color: "var(--bg-muted)" } : undefined}
                     >
                       {cell === null ? "X" : (
-                        <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, formatScore)} label={tr("struckResult")} />
+                        <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, format.score)} label={tr("struckResult")} />
                       )}
                     </td>
                   ))}
                 <td className="num right" style={{ fontWeight: 700 }}>
-                  {formatScore(row.matchPoints)}
+                  {format.score(row.matchPoints)}
                   <DeductionMark show={row.deducted} label={tn("markLabel")} />
                 </td>
-                <td className="num right">{formatScore(row.gamePoints)}</td>
+                <td className="num right">{format.score(row.gamePoints)}</td>
                 {row.tiebreaks.map((v, i) => (
                   <td key={i} className="num right">
-                    {formatTiebreak(v)}
+                    {format.tiebreak(v)}
                   </td>
                 ))}
               </tr>
@@ -128,7 +131,7 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
       {table.tiebreakColumns.length > 0 && (
         <p className="mt-2 text-xs text-muted-foreground" data-testid="tiebreak-legend">
           <span className="font-medium">{t("tiebreakLegend")}:</span>{" "}
-          {table.tiebreakColumns.map((c) => `${c.abbreviation} = ${nameOf(c)}`).join(" · ")}
+          {table.tiebreakColumns.map((c) => `${tiebreakAbbreviation(c, (key) => tab(key))} = ${nameOf(c)}`).join(" · ")}
         </p>
       )}
       <StruckLegend show={hasStruck} text={tr("struckLegend")} />

@@ -63,6 +63,7 @@ import {
   exclusionPutSchema,
   regenerateRoundSchema,
   resolveTiedMatchSchema,
+  moveBoardSchema,
   swapColorsSchema,
 } from "@/lib/validations/pairing";
 import {
@@ -126,6 +127,17 @@ import {
 import { arbiterControlSchema, onlineChatSchema, onlineStartSchema } from "@/lib/validations/online";
 import { captainReportSchema, directorReportSchema } from "@/lib/validations/match-report";
 import { clubOfficialInviteSchema, teamOfficialInviteSchema } from "@/lib/validations/league-officials";
+import {
+  clubEventSchema,
+  clubGameDecisionSchema,
+  clubGameEditSchema,
+  clubGameSchema,
+  clubMemberSchema,
+  clubRatingSettingsSchema,
+  clubTournamentPlayerSchema,
+  clubTournamentSchema,
+  clubTournamentUpdateSchema,
+} from "@/lib/validations/club-rating";
 import { wamGroupsCreateSchema } from "@/lib/validations/wam";
 
 // ─── Types ───────────────────────────────────────────────────────────────
@@ -466,8 +478,18 @@ const SPECS: ApiRouteSpec[] = [
     body: teamPairingMutationSchema, bodyHint: "optional acknowledge: [\"TEAM_WITHDRAWN\"], breakGlass: true (FIDE mode)", curated: [] },
   { method: "POST", path: `${R}/pairings/swap-colors`, tier: "write", group: "rounds", response: "json",
     description: "Swap white/black of one pairing.", body: swapColorsSchema, curated: ["swap_colors"] },
+  { method: "PUT", path: `${T}/armageddon-bids`, tier: "write", group: "rounds", response: "json",
+    description: "Bidding for Black in an Armageddon: enters a player's bid { pairingId, playerId, seconds }, or { pairingId, clear: true } has both bid again. The lower bid gets Black with that time and draw odds; equal bids are decided by lot. Amounts stay hidden until both have bid." },
+  { method: "PUT", path: `${T}/bracket-starts`, tier: "write", group: "rounds", response: "json",
+    description: "Double elimination with a split start (koAllStartUpper false), before round 1: { upper: [playerId, …] } start in the upper bracket, all other active players in the lower one, at least two each; { upper: null } splits by the seeding again (better half above)." },
+  { method: "PUT", path: `${T}/knockout-games`, tier: "write", group: "rounds", response: "json",
+    description: "Games per match of one knockout round { round, games, confirm? }. round: \"2\" final, \"4\" semi-finals, \"8\" …, \"third\", \"grandFinal\", \"loser1\" …. A round with results answers 409 KO_GAMES_CONFIRM until confirm: true. Results are never deleted." },
+  { method: "GET", path: `${T}/players/{playerId}/card`, tier: "read", group: "players", response: "json",
+    description: "A player's card: name, club or team, ratings at the start, points so far and every game with round, board, opponent, colour and result." },
+  { method: "PATCH", path: `${R}/pairings/board`, tier: "write", group: "rounds", response: "json",
+    description: "Individual rounds: put the table of one game on another board; a knockout match moves with all its games. A taken board: the two tables change places. Not in a COMPLETED round.", body: moveBoardSchema, curated: [] },
   { method: "POST", path: `${R}/fill-random`, tier: "write", group: "rounds", response: "json",
-    description: "TEST COPIES ONLY: fill the round's open games with seeded random results (Elo-aware; drawRate default 0.3, forfeitRate 0; knockout matches never level unless avoidTies:false; team types fill every board). overwrite also replaces entered results (never byes). Answers { seed, filled, status }. A real tournament answers 409 FILL_RANDOM_NOT_TEST_COPY, never overridable.",
+    description: "TEST COPIES ONLY: fill the round's open games with seeded random results (Elo-aware; drawRate default 0.3, forfeitRate 0; knockout matches never level unless avoidTies:false; team types fill every board). overwrite also replaces entered results (never byes). Answers { seed, filled, status }. A real tournament answers 409 FILL_RANDOM_NOT_TEST_COPY, unless an administrator sends realTournament:true: the invented results then count (a backup is taken first). Never send it unasked.",
     body: fillRandomSchema, curated: ["fill_round_random"] },
   { method: "POST", path: `${R}/regenerate`, tier: "write", group: "rounds", response: "json",
     description: "Re-pair a PAIRED round that has no results yet (auto-backup first). keepPaired=true (SWISS): keep hand-paired boards, pair only the rest. Both variants send the pairing notification.",
@@ -483,6 +505,8 @@ const SPECS: ApiRouteSpec[] = [
   { method: "PUT", path: `${R}/exclusions`, tier: "write", group: "rounds", response: "json",
     description: "Set players excluded from pairing in a round.",
     body: exclusionPutSchema, curated: ["set_round_exclusions"] },
+  { method: "GET", path: `${T}/snapshot/pairings`, tier: "read", group: "rounds", response: "json",
+    description: "The current round's pairings as the hall's projector view shows them (the public kiosk's snapshot, for unpublished tournaments too).", curated: [] },
   { method: "GET", path: `${T}/standings`, tier: "read", group: "rounds", response: "json",
     description: "Standings with tiebreak columns, optionally after a given round, for one stage (a single-stage tournament's one stage pairing the type's system without groups: the answer without stageId plus the stages summary), or a specific view.",
     query: ["round", "stageId", "view"], curated: ["get_standings"] },
@@ -903,8 +927,8 @@ const SPECS: ApiRouteSpec[] = [
   { method: "GET", path: "/api/league/clubs", tier: "read", group: "events", response: "json",
     description: "List league clubs (every organizer's), paginated; q searches name, short name and club code (ZPS).",
     query: ["q", "page", "pageSize"], curated: [] },
-  { method: "POST", path: "/api/league/clubs", tier: "write", group: "events", response: "json",
-    description: "Create a league club (name, short name, DSB club code, contact, website).", body: leagueClubSchema, curated: [] },
+  { method: "POST", path: "/api/league/clubs", tier: "player", group: "events", response: "json",
+    description: "Create a league club (name, short name, DSB club code, contact, website). Any account, one per month (409 clubMonthlyLimit; no limit for admins); the creator becomes its admin and a member.", body: leagueClubSchema, curated: [] },
   { method: "GET", path: "/api/league/clubs/{id}", tier: "read", group: "events", response: "json",
     description: "One league club with its venues and the teams it fields; canEdit = the caller may change it.", curated: [] },
   { method: "PUT", path: "/api/league/clubs/{id}", tier: "write", group: "events", response: "json",
@@ -917,6 +941,38 @@ const SPECS: ApiRouteSpec[] = [
     description: "Update a club's venue.", body: clubVenueSchema, curated: [] },
   { method: "DELETE", path: "/api/league/clubs/{id}/venues/{venueId}", tier: "write", group: "events", response: "json",
     description: "Delete a club's venue.", body: "none", curated: [] },
+
+  // ── Club rating (docs/plans/club-rating.md) ──────────────────────────
+  { method: "GET", path: "/api/league/clubs/{id}/rating", tier: "player", group: "events", response: "json",
+    description: "A club's own rating: its settings and the ranked tables (one per time control, or one for all). Guard: the club's members with a linked account and its admins.", curated: [] },
+  { method: "PUT", path: "/api/league/clubs/{id}/rating", tier: "player", group: "events", response: "json",
+    description: "Set a club's rating rules: start value, K-factor, one rating per time control or a combined one with weights, and when a game outside tournaments counts. The ratings are recomputed from all games. Guard: the club's admins.", body: clubRatingSettingsSchema, curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/members", tier: "player", group: "events", response: "json",
+    description: "Add a member to a club. Guard: the club's admins.", body: clubMemberSchema, curated: [] },
+  { method: "PUT", path: "/api/league/clubs/{id}/members/{memberId}", tier: "player", group: "events", response: "json",
+    description: "Update a club member; active: true takes back one who had left. Guard: the club's admins.", body: clubMemberSchema, curated: [] },
+  { method: "DELETE", path: "/api/league/clubs/{id}/members/{memberId}", tier: "player", group: "events", response: "json",
+    description: "Remove a club member: deleted without games, else marked as left (the games keep counting for the opponents). Guard: the club's admins.", body: "none", curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/members/{memberId}/invite", tier: "player", group: "events", response: "json",
+    description: "A new single-use link (14 days) with which a member links their account; an earlier link stops working. Guard: the club's admins.", body: "none", curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/tournaments", tier: "write", group: "events", response: "json",
+    description: "Create a tournament of the club (SWISS, ROUND_ROBIN or KNOCKOUT) with the chosen members as its players, seeded by the club's rating; membersOnly keeps it off every public page. Guard: a club admin whose account may run tournaments.", body: clubEventSchema, curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/rating-tournaments", tier: "player", group: "events", response: "json",
+    description: "Make a tournament one of the club's; countsForRating says whether its games count. A tournament belongs to one club at most: 409 tournamentTaken. Guard: a club admin who may also edit the tournament.", body: clubTournamentSchema, curated: [] },
+  { method: "PATCH", path: "/api/league/clubs/{id}/rating-tournaments/{tournamentId}", tier: "player", group: "events", response: "json",
+    description: "Switch whether a club tournament counts for the club's rating. Guard: the club's admins.", body: clubTournamentUpdateSchema, curated: [] },
+  { method: "DELETE", path: "/api/league/clubs/{id}/rating-tournaments/{tournamentId}", tier: "player", group: "events", response: "json",
+    description: "Take a tournament out of the club (the tournament stays). Guard: the club's admins.", body: "none", curated: [] },
+  { method: "PUT", path: "/api/league/clubs/{id}/rating-tournaments/{tournamentId}/players", tier: "player", group: "events", response: "json",
+    description: "Say which club member a tournament player is (memberId null: none; auto: match by identity again). Guard: the club's admins.", body: clubTournamentPlayerSchema, curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/games", tier: "player", group: "events", response: "json",
+    description: "Enter a game against another member of the club, outside a tournament; the club's rule says when it counts. Guard: a member with a linked account.", body: clubGameSchema, curated: [] },
+  { method: "PUT", path: "/api/league/clubs/{id}/games/{gameId}", tier: "player", group: "events", response: "json",
+    description: "Correct a member game; revision = the version read (409 gameChanged). Guard: who entered it while it is open, the club's admins at any time.", body: clubGameEditSchema, curated: [] },
+  { method: "DELETE", path: "/api/league/clubs/{id}/games/{gameId}", tier: "player", group: "events", response: "json",
+    description: "Delete a member game. Guard: as the correction.", body: "none", curated: [] },
+  { method: "POST", path: "/api/league/clubs/{id}/games/{gameId}/decision", tier: "player", group: "events", response: "json",
+    description: "Confirm, dispute or reject a member game; a disputed game does not count until an admin decides. Guard: the opponent or a club admin, by the club's rule.", body: clubGameDecisionSchema, curated: [] },
 
   // ── Rating lists ─────────────────────────────────────────────────────
   { method: "GET", path: "/api/rating-lists", tier: "player", group: "rating_lists", response: "json",
@@ -1207,6 +1263,8 @@ export const EXCLUDED_ROUTES: readonly ExcludedRoute[] = Object.freeze([
   { path: "/api/auth/email-link/verify", reason: "auth-bootstrap" },
   // Team leagues, Phase 5: accepting an invitation creates or links an account.
   { method: "POST", path: "/api/league/invites/accept", reason: "auth-bootstrap" },
+  // Club rating: links the signed-in account to a club member.
+  { method: "POST", path: "/api/league/clubs/join", reason: "auth-bootstrap" },
   { method: "POST", path: "/api/account/change-password", reason: "auth-bootstrap" },
   { method: "POST", path: "/api/account/players/{profileKey}/split", reason: "auth-bootstrap" },
   { method: "POST", path: "/api/me/tokens", reason: "auth-bootstrap" },
@@ -1285,6 +1343,7 @@ export const EXCLUDED_ROUTES: readonly ExcludedRoute[] = Object.freeze([
   // Portal-cookie / e-mail-token player self-service.
   { method: "POST", path: `${P}/withdraw`, reason: "portal-cookie" },
   { path: `${P}/byes`, reason: "portal-cookie" },
+  { path: `${P}/armageddon`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/check-in`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/results`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/results/confirm`, reason: "portal-cookie" },

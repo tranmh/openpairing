@@ -746,7 +746,7 @@ describe("i18n keys exist in de + en", () => {
 
   it("keeps the placeholders identical between de and en", () => {
     const placeholders = (value: string) =>
-      [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+      [...value.matchAll(/\{(\w+)[},]/g)].map((m) => m[1]).sort();
     for (const key of KEYS) {
       const deValue = leaf(de.stages, key) as string;
       const enValue = leaf(en.stages, key) as string;

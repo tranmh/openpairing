@@ -1,11 +1,12 @@
 /**
  * Pure decisions of KnockoutView (src/components/CLAUDE.md, `*-logic.ts`):
- * the round-1 slot counts behind the label precedence chain, the matches of
- * one bracket round (BracketTree's input) and the names of a generation's
- * tied matches. Same for KNOCKOUT (single and double elimination, both
+ * the round-1 slot counts behind the label precedence chain, the rounds as
+ * the bracket view reads them, a round's match chain and the names of a
+ * generation's tied matches. Same for KNOCKOUT (single and double elimination, both
  * grand-final modes) and KNOCKOUT_TEAM (a team takes a player's place).
  */
-import { classifyMatch } from "@/lib/knockout";
+import type { MatchViewRound } from "@/lib/knockout/match-view";
+import { parallelBracketRound } from "@/lib/knockout/parallel-rounds";
 import type { TiedMatchInfo } from "./tied-match-resolver";
 
 /** A round of the bracket, as the page passes it. */
@@ -17,6 +18,10 @@ export interface KoRoundInfo {
   koRoundIndex?: number | null;
   koTiebreakStage?: string | null;
   chess960Sp?: number | null;
+  /** A tiebreak sub-round: the round it breaks. */
+  koParentRoundNumber?: number | null;
+  /** The arbiter's picks of level matches. */
+  koManualResolutions?: unknown;
 }
 
 /** One game of a bracket round (a team match for KNOCKOUT_TEAM). */
@@ -33,6 +38,8 @@ export interface KoPairingData {
   broadcastGame?: { id: string; status: string } | null;
   /** The online game (online play): a started one locks the match in the editor. */
   onlineGame?: { status: string } | null;
+  /** A team match: its board points and the boards still open. */
+  points?: { white: number; black: number; open: number };
 }
 
 /** The games of one round, as the page passes them. */
@@ -67,89 +74,79 @@ export function countRoundOneSlots(r1Pairings: readonly KoPairingData[]): { matc
   return { matchSlots: r1MatchSlots, byeSlots: r1ByeSlots };
 }
 
-/**
- * The matches of one bracket round, by slot (a row without a slot: its
- * board), for BracketTree: players anchored on game 1, the running score per
- * player, the winner once decided (a bye: its player) and the match status
- * (`roundStatus`: the round's). A row without a slot is a match of its own
- * under the key `board:<n>`, never merged into slot n's match (`key`, unique
- * in the round); `slotNumber` is the number shown (the slot, else the board).
- */
-export function buildBracketMatches(
-  roundPairings: readonly KoPairingData[],
-  roundStatus: string,
-  koGamesPerMatch: number,
-) {
-  const matchMap = new Map<string, { slotNumber: number; slotless: boolean; rows: KoPairingData[] }>();
-  for (const p of roundPairings) {
-    const slotless = p.koBracketSlot === null;
-    const slotNumber = p.koBracketSlot ?? p.boardNumber;
-    const key = `${slotless ? "board" : "slot"}:${slotNumber}`;
-    if (!matchMap.has(key)) matchMap.set(key, { slotNumber, slotless, rows: [] });
-    matchMap.get(key)!.rows.push(p);
+/** The rounds with their games as the bracket view reads them (match-view.ts). */
+export function koMatchRounds(
+  rounds: readonly KoRoundInfo[],
+  pairingsOf: (roundId: string) => readonly KoPairingData[],
+): MatchViewRound[] {
+  const side = (p: KoPairingData["whitePlayer"]) => p && { id: p.id, name: p.name, seed: p.startingRank };
+  return rounds.map((r) => ({
+    roundNumber: r.roundNumber,
+    status: r.status,
+    koBracketType: r.koBracketType ?? null,
+    koRoundIndex: r.koRoundIndex ?? null,
+    koTiebreakStage: r.koTiebreakStage ?? null,
+    koParentRoundNumber: r.koParentRoundNumber ?? null,
+    koManualResolutions: r.koManualResolutions ?? null,
+    games: pairingsOf(r.id).map((p) => ({
+      id: p.id,
+      boardNumber: p.boardNumber,
+      result: p.result,
+      koBracketSlot: p.koBracketSlot,
+      koMatchNumber: p.koMatchNumber,
+      white: side(p.whitePlayer),
+      black: side(p.blackPlayer),
+      live: p.broadcastGame?.status === "LIVE",
+      ...(p.points ? { points: p.points } : {}),
+    })),
+  }));
+}
+
+/** The classical round of a match chain and its tiebreak sub-rounds, for any round of it. */
+export function matchChainOf<R extends { roundNumber: number; koParentRoundNumber?: number | null; koTiebreakStage?: string | null }>(
+  rounds: readonly R[],
+  roundNumber: number,
+): R[] {
+  const byNumber = new Map(rounds.map((r) => [r.roundNumber, r]));
+  let head = byNumber.get(roundNumber);
+  while (head?.koTiebreakStage && head.koParentRoundNumber != null && byNumber.has(head.koParentRoundNumber)) {
+    head = byNumber.get(head.koParentRoundNumber);
   }
+  const chain: R[] = [];
+  while (head) {
+    chain.push(head);
+    const parent: number = head.roundNumber;
+    head = rounds.find((r) => r.koTiebreakStage && r.koParentRoundNumber === parent);
+  }
+  return chain;
+}
 
-  const matches = Array.from(matchMap.entries())
-    .sort(([, a], [, b]) => a.slotNumber - b.slotNumber || Number(a.slotless) - Number(b.slotless))
-    .map(([key, { slotNumber, rows: slotPairings }]) => {
-      const firstGame = slotPairings.find((p) => p.koMatchNumber === 1) ?? slotPairings[0];
-      if (!firstGame) return null;
-
-      const isBye = !firstGame.blackPlayer;
-
-      // For non-bye slots, classifyMatch reports decided/tied/ongoing
-      // and the running score per PLAYER (not per color). A "decided"
-      // match is treated as completed even if some games are still
-      // NOT_PLAYED — they are mathematically moot. The tournament's
-      // koGamesPerMatch drives the threshold. Per-player aggregation is
-      // mandatory because multi-game KO matches alternate colors per
-      // game (game 1 white plays game 2 as black, etc.).
-      const status = isBye
-        ? null
-        : classifyMatch(
-            slotPairings.map((p) => ({
-              result: p.result,
-              whitePlayerId: p.whitePlayer?.id ?? "",
-              blackPlayerId: p.blackPlayer?.id ?? null,
-              koMatchNumber: p.koMatchNumber,
-            })),
-            koGamesPerMatch,
-          );
-
-      // player1/player2 are anchored on game 1 (firstGame), so
-      // status.playerAScore matches player1 and playerBScore matches player2.
-      const score1 = status ? status.playerAScore : 1;
-      const score2 = status ? status.playerBScore : 0;
-      const isCompleted = isBye || status?.status !== "ongoing";
-      const anyGamePlayed = slotPairings.some((p) => p.result !== "NOT_PLAYED");
-      const showScore = !isBye && (isCompleted || anyGamePlayed);
-
-      let winnerId: string | null = null;
-      if (isBye) {
-        winnerId = firstGame.whitePlayer?.id ?? null;
-      } else if (status?.status === "decided") {
-        winnerId = status.winnerId;
-      }
-
-      return {
-        key,
-        slotNumber,
-        player1: firstGame.whitePlayer
-          ? { id: firstGame.whitePlayer.id, name: firstGame.whitePlayer.name, seed: firstGame.whitePlayer.startingRank }
-          : null,
-        player2: firstGame.blackPlayer
-          ? { id: firstGame.blackPlayer.id, name: firstGame.blackPlayer.name, seed: firstGame.blackPlayer.startingRank }
-          : null,
-        score1: showScore ? score1 : null,
-        score2: showScore ? score2 : null,
-        winnerId,
-        status: (isBye || isCompleted ? "completed" : roundStatus === "PAIRED" ? "pending" : "in_progress") as "pending" | "in_progress" | "completed",
-        live: slotPairings.some((p) => p.broadcastGame?.status === "LIVE"),
-      };
-    })
-    .filter((m): m is NonNullable<typeof m> => m !== null);
-
-  return matches;
+/**
+ * The rounds of one tab: the round asked for with its tiebreaks — and the
+ * final and the match for third place together, which are played at the same
+ * time (the final first). Double elimination: the upper and the lower round
+ * played side by side, the upper one first.
+ */
+export function roundTabOf<R extends { roundNumber: number; koBracketType?: string | null; koRoundIndex?: number | null; koParentRoundNumber?: number | null; koTiebreakStage?: string | null }>(
+  rounds: readonly R[],
+  roundNumber: number,
+  winnerRounds: number,
+  double?: { splitStart: boolean },
+): R[][] {
+  const own = matchChainOf(rounds, roundNumber);
+  if (double && own[0]) {
+    const heads = rounds.filter((r) => !r.koTiebreakStage);
+    const beside = parallelBracketRound(heads, heads.indexOf(own[0]), double.splitStart);
+    if (!beside) return [own];
+    return [own[0], beside]
+      .sort((a, b) => (a.koBracketType === "LOSER" ? 1 : 0) - (b.koBracketType === "LOSER" ? 1 : 0))
+      .map((h) => matchChainOf(rounds, h.roundNumber));
+  }
+  const isFinal = (r: R) => !r.koTiebreakStage && (r.koBracketType ?? "WINNER") === "WINNER" && r.koRoundIndex === winnerRounds - 1;
+  const isThird = (r: R) => !r.koTiebreakStage && r.koBracketType === "THIRD_PLACE";
+  if (!own[0] || !(isFinal(own[0]) || isThird(own[0]))) return own.length > 0 ? [own] : [];
+  const heads = [rounds.findLast(isFinal), rounds.findLast(isThird)].flatMap((r) => (r ? [r] : []));
+  return heads.map((h) => matchChainOf(rounds, h.roundNumber));
 }
 
 /**

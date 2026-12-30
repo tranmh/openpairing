@@ -35,6 +35,7 @@ export function MatchProtocolReport({
   matches,
 }: MatchProtocolReportProps) {
   const t = useTranslations("reports");
+  const tc = useTranslations("common");
   const tm = useTranslations("matchFacts");
   return (
     <div>
@@ -72,12 +73,12 @@ export function MatchProtocolReport({
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50 print:bg-transparent">
-                      <th className="px-3 py-2 text-left font-medium w-14">Bd.</th>
-                      <th className="px-3 py-2 text-left font-medium">White</th>
-                      <th className="px-3 py-2 text-right font-medium w-14">Rtg</th>
-                      <th className="px-3 py-2 text-center font-medium w-20">Result</th>
-                      <th className="px-3 py-2 text-left font-medium">Black</th>
-                      <th className="px-3 py-2 text-right font-medium w-14">Rtg</th>
+                      <th className="px-3 py-2 text-left font-medium w-14">{tc("board")}</th>
+                      <th className="px-3 py-2 text-left font-medium">{tc("white")}</th>
+                      <th className="px-3 py-2 text-right font-medium w-14">{tc("rating")}</th>
+                      <th className="px-3 py-2 text-center font-medium w-20">{tc("result")}</th>
+                      <th className="px-3 py-2 text-left font-medium">{tc("black")}</th>
+                      <th className="px-3 py-2 text-right font-medium w-14">{tc("rating")}</th>
                     </tr>
                   </thead>
                   <tbody>

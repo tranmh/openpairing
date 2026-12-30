@@ -1,3 +1,4 @@
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -13,7 +14,7 @@ import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import type { WamStandingsResult } from "@/lib/wam/wam-calculator";
 import type { KoStandingsResult } from "@/lib/knockout/ko-calculator";
 import { calculateBoardPerformanceFromData } from "@/lib/tiebreak/board-performance";
-import { isRoundRobinSystem, isTeamTournament } from "@/lib/tournament-types";
+import { isKnockoutTournament, isRoundRobinSystem, isTeamTournament } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneMarksByTeam, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import type { ZoneSlots } from "@/lib/league/zones";
@@ -23,8 +24,8 @@ import { DeductionMark, LeagueTableNotes } from "@/components/league/table-notes
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getPlayerRating } from "@/lib/pairing/converter";
-import { formatTiebreak } from "@/lib/reports/format";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import type { SortingDisplay, CategoryType } from "@/generated/prisma/client";
 import {
   RatingPreviewCell,
@@ -32,15 +33,15 @@ import {
 } from "@/components/dwz/rating-preview-cell";
 import { DashboardPrintRow } from "@/components/print/dashboard-print-row";
 import { SectionHelp } from "@/components/ui/section-help";
+import { HallLinks } from "@/components/hall/hall-links";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 import { withdrawnRowClass } from "@/lib/withdrawn-row";
 import { SEASON_FACT_SELECT } from "@/lib/league/season-fact";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -260,6 +261,7 @@ async function TeamStandingsView({
     ? await loadTeamPenalties(tournamentId)
     : [];
   const tn = await getTranslations("league.notes");
+  const format = await getFormat();
   const noteText = (note: LeagueTableNote) => tn(note.key, note.params);
 
   return (
@@ -277,7 +279,7 @@ async function TeamStandingsView({
       {tables.map(({ group, standings: teamStandings }) => {
         const zones = zoneMarksByTeam(teamStandings.rows, zoneSlots);
         const table = (
-      <div key={group?.id} className="overflow-x-auto rounded-md border">
+      <div key={group?.id ?? "all"} className="overflow-x-auto rounded-md border">
         <table className="w-full text-sm" aria-labelledby={group ? groupHeadingId(group.id) : undefined}>
           <thead>
             <tr className="border-b bg-muted/50">
@@ -290,9 +292,8 @@ async function TeamStandingsView({
                 <th
                   key={col.type}
                   className="px-3 py-2 text-right font-medium"
-                  title={col.type}
                 >
-                  {col.abbreviation}
+                  <TiebreakLabel column={col} />
                 </th>
               ))}
             </tr>
@@ -312,19 +313,15 @@ async function TeamStandingsView({
                 </td>
                 <td className="px-3 py-2 text-right">{row.averageRating}</td>
                 <td className="px-3 py-2 text-right font-semibold">
-                  {row.matchPoints % 1 === 0
-                    ? row.matchPoints.toFixed(0)
-                    : row.matchPoints.toFixed(1)}
+                  {format.score(row.matchPoints)}
                   <DeductionMark show={rowHasDeduction(row)} label={tn("markLabel")} />
                 </td>
                 <td className="px-3 py-2 text-right">
-                  {row.gamePoints % 1 === 0
-                    ? row.gamePoints.toFixed(0)
-                    : row.gamePoints.toFixed(1)}
+                  {format.score(row.gamePoints)}
                 </td>
                 {row.tiebreaks.map((tb, i) => (
                   <td key={i} className="px-3 py-2 text-right">
-                    {formatTiebreak(tb.value)}
+                    {format.tiebreak(tb.value)}
                   </td>
                 ))}
               </tr>
@@ -379,12 +376,10 @@ async function TeamStandingsView({
                       {entry.gamesPlayed}
                     </td>
                     <td className="px-3 py-1.5 text-right">
-                      {entry.score % 1 === 0
-                        ? entry.score.toFixed(0)
-                        : entry.score.toFixed(1)}
+                      {format.score(entry.score)}
                     </td>
                     <td className="px-3 py-1.5 text-right">
-                      {entry.percentage.toFixed(1)}%
+                      {format.number(entry.percentage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                     </td>
                   </tr>
                 ))}
@@ -410,6 +405,7 @@ export default async function StandingsPage({
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
   const { round: roundParam, category: categoryParam } = await searchParams;
 
   const tournament = await db.tournament.findUnique({
@@ -459,6 +455,9 @@ export default async function StandingsPage({
   if (!tournament) {
     return <p className="text-muted-foreground">Tournament not found.</p>;
   }
+
+  // A knockout has no table, its matches are the bracket.
+  if (isKnockoutTournament(tournament.type)) redirect(`/tournaments/${id}/pairings`);
 
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
@@ -632,6 +631,7 @@ export default async function StandingsPage({
         <div className="bg-toolbar" style={{ marginBottom: 14 }}>
           <h2 className="bg-h2">{ts("standings")}</h2>
           <span style={{ flex: 1 }} />
+          <HallLinks tournamentId={id} view="standings" round={selectedRound} category={categoryParam} />
           <Link
             href={`/tournaments/${id}`}
             className="bg-btn ghost sm print:hidden"
@@ -735,6 +735,7 @@ async function IndividualStandingsView({
     ratingCurrentTooltip: string;
   };
 }) {
+  const format = await getFormat();
   const categories = tournament.categoryConfigs;
   // Each table keeps the rows of the selected category (a group without one is
   // omitted, open issues A12); ranks are renumbered per table.
@@ -815,7 +816,7 @@ async function IndividualStandingsView({
       {displayTables.map(({ group, standings, rows: displayRows }) => {
         const showDwz = anyPlayerHasRatingPreview(standings.rows);
         const table = (
-      <div key={group?.id} className="overflow-x-auto rounded-md border">
+      <div key={group?.id ?? "all"} className="overflow-x-auto rounded-md border">
         <table className="w-full text-sm" aria-labelledby={group ? groupHeadingId(group.id) : undefined}>
           <thead>
             <tr className="border-b bg-muted/50">
@@ -835,9 +836,8 @@ async function IndividualStandingsView({
                 <th
                   key={col.type}
                   className="px-3 py-2 text-right font-medium"
-                  title={col.type}
                 >
-                  {col.abbreviation}
+                  <TiebreakLabel column={col} />
                 </th>
               ))}
             </tr>
@@ -867,9 +867,7 @@ async function IndividualStandingsView({
                   )}
                 </td>
                 <td className="px-3 py-2 text-right font-semibold">
-                  {row.score % 1 === 0
-                    ? row.score.toFixed(0)
-                    : row.score.toFixed(1)}
+                  {format.score(row.score)}
                 </td>
                 {showDwz && (
                   <td className="px-3 py-2 text-right">
@@ -882,7 +880,7 @@ async function IndividualStandingsView({
                 )}
                 {row.tiebreaks.map((tb, i) => (
                   <td key={i} className="px-3 py-2 text-right">
-                    {formatTiebreak(tb.value)}
+                    {format.tiebreak(tb.value)}
                   </td>
                 ))}
               </tr>
@@ -983,6 +981,7 @@ async function WamStandingsView({
 }) {
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
+  const format = await getFormat();
 
   const dwzPreviewLabel = ts("dwzPreview");
   const dwzPreviewTooltip = ts("dwzPreviewTooltip");
@@ -1024,9 +1023,8 @@ async function WamStandingsView({
                     <th
                       key={col.type}
                       className="px-3 py-2 text-right font-medium"
-                      title={col.type}
                     >
-                      {col.abbreviation}
+                      <TiebreakLabel column={col} />
                     </th>
                   ))}
                 </tr>
@@ -1051,9 +1049,7 @@ async function WamStandingsView({
                       )}
                     </td>
                     <td className="px-3 py-2 text-right font-semibold">
-                      {row.score % 1 === 0
-                        ? row.score.toFixed(0)
-                        : row.score.toFixed(1)}
+                      {format.score(row.score)}
                     </td>
                     {showDwz && (
                       <td className="px-3 py-2 text-right">
@@ -1066,7 +1062,7 @@ async function WamStandingsView({
                     )}
                     {row.tiebreaks.map((tb, i) => (
                       <td key={i} className="px-3 py-2 text-right">
-                        {formatTiebreak(tb.value)}
+                        {format.tiebreak(tb.value)}
                       </td>
                     ))}
                   </tr>

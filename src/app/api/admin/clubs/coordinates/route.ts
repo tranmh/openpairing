@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth-helpers";
 import { getTranslations } from "next-intl/server";
 import { importCoordinates } from "@/lib/clubs/import-coordinates";
-import { authed, route } from "@/lib/api/route";
+import { authed, route, readForm } from "@/lib/api/route";
 
 /**
  * Admin upload of a club-coordinates CSV. Accepts either a multipart form with
@@ -26,7 +26,7 @@ export const POST = route(
 
     const contentType = request.headers.get("content-type") ?? "";
     if (contentType.includes("multipart/form-data")) {
-      const form = await request.formData();
+      const form = await readForm(request);
       const file = form.get("file");
       if (file && typeof file !== "string") {
         content = await file.text();

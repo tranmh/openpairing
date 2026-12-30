@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cumulativeDisplayScores, orderPairingsForDisplay } from "@/lib/pairing/board-order";
 import { buildExcludedRoundPairings, getByeResult } from "@/lib/pairing/converter";
+import { encounterConfigOf } from "@/lib/encounter/config";
+import { encounterTableScores } from "@/lib/encounter/pairing-input";
 import { engineFailedBlock } from "@/lib/blocks/engine";
 import { blockAnswer, refusalAnswer, unratedPreflightAnswer } from "./block-answer";
 import type { RoundGenerationContext } from "./context";
@@ -91,6 +93,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },
@@ -145,16 +148,20 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
     where: { tournamentId: id, roundNumber: { lt: nextRoundNumber } },
     orderBy: { roundNumber: "asc" },
     select: {
+      // Which rounds are Swiss matters only with several games per round.
+      ...(encounterConfigOf(tournament) ? { pairingSystem: true } : {}),
       pairings: {
         select: {
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },
   });
-  const cumulativeScoreByPlayer = cumulativeDisplayScores(roundsWithResults);
+  const cumulativeScoreByPlayer =
+    encounterTableScores(tournament, roundsWithResults) ?? cumulativeDisplayScores(roundsWithResults);
   // Starting rank: allPlayers is already ordered by startingRank ASC, so
   // index gives a stable, lower-is-better rank fallback for round 1.
   const startingRankByPlayer = new Map<string, number>();

@@ -31,6 +31,7 @@ export function GameProtocolReport({
   pairings,
 }: GameProtocolReportProps) {
   const t = useTranslations("reports");
+  const tc = useTranslations("common");
   return (
     <div>
       <div className="print:hidden">
@@ -56,7 +57,7 @@ export function GameProtocolReport({
 
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div className="border rounded p-3 print:border-black">
-                  <div className="text-xs text-muted-foreground mb-1">White</div>
+                  <div className="text-xs text-muted-foreground mb-1">{tc("white")}</div>
                   <div className="font-bold">{pairing.whitePlayer}</div>
                   <div className="text-sm tabular-nums">
                     {pairing.whiteRating > 0 ? pairing.whiteRating : "—"}
@@ -64,7 +65,7 @@ export function GameProtocolReport({
                   </div>
                 </div>
                 <div className="border rounded p-3 print:border-black">
-                  <div className="text-xs text-muted-foreground mb-1">Black</div>
+                  <div className="text-xs text-muted-foreground mb-1">{tc("black")}</div>
                   <div className="font-bold">{pairing.blackPlayer}</div>
                   <div className="text-sm tabular-nums">
                     {pairing.blackRating > 0 ? pairing.blackRating : "—"}
@@ -77,11 +78,11 @@ export function GameProtocolReport({
                 <thead>
                   <tr>
                     <th className="border px-1 py-0.5 w-8 print:border-black">#</th>
-                    <th className="border px-1 py-0.5 print:border-black">White</th>
-                    <th className="border px-1 py-0.5 print:border-black">Black</th>
+                    <th className="border px-1 py-0.5 print:border-black">{tc("white")}</th>
+                    <th className="border px-1 py-0.5 print:border-black">{tc("black")}</th>
                     <th className="border px-1 py-0.5 w-8 print:border-black">#</th>
-                    <th className="border px-1 py-0.5 print:border-black">White</th>
-                    <th className="border px-1 py-0.5 print:border-black">Black</th>
+                    <th className="border px-1 py-0.5 print:border-black">{tc("white")}</th>
+                    <th className="border px-1 py-0.5 print:border-black">{tc("black")}</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -230,7 +230,7 @@ Path shorthand: `T` = `/api/tournaments/{id}`, `R` = `T/rounds/{roundNumber}`, `
 | `enter_results` | write | lean | `PATCH R` | Individual types (SWISS, ROUND_ROBIN, WAM, KNOCKOUT): set game results by pairingId (KNOCKOUT multi-game matches have several pairings per slot). |
 | `enter_board_results` | write | lean | `PATCH R` | Team types only (SWISS_TEAM, RR_TEAM, KNOCKOUT_TEAM): set board results by boardPairingId (from get_round matches[].boards[]); match scores are recomputed. |
 | `set_board_lineup` | write | lean | `PATCH R` | Team types only (SWISS_TEAM, RR_TEAM, KNOCKOUT_TEAM): change which team members play on which board of a match (white/black player per boardPairingId). |
-| `fill_round_random` | write | lean | `POST R/fill-random` | TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results through normal result entry. |
+| `fill_round_random` | write | lean | `POST R/fill-random` | TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results (all seven types; knockout matches never level unless avoi… |
 | `reopen_round` | write | lean | `PATCH R` | Reopen a COMPLETED round (status → IN_PROGRESS) to correct a result; later rounds are untouched and the round re-locks once all results are in. |
 | `delete_round` | destructive | lean | `DELETE R` | Delete a round (auto-backup first). |
 | `edit_pairings` | write | lean | `PATCH R/pairings` | Manually update, delete and add pairings of a PAIRED or IN_PROGRESS round in one batch (blackPlayerId null = bye); a game with a result stays as it is (409 PAI… |

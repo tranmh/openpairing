@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Previše pokušaja s ovog uređaja. Pričekajte nekoliko minuta i pokušajte ponovno ili se obratite sucu.",
     "slipTournamentFinished": "Turnir je završio: nema novih pristupnih listića.",
     "seasonKindLocked": "Ova je sezona povezana s prethodnom ili sljedećom sezonom: ostaje ligaška sezona.",
-    "seasonKindHasLeagueData": "Ova sezona sadrži podatke lige (unosa u popisima: {squads}, dužnosnika momčadi: {officials}, zapisnika mečeva: {reports}): ostaje ligaška sezona."
+    "seasonKindHasLeagueData": "Ova sezona sadrži podatke lige (unosa u popisima: {squads}, dužnosnika momčadi: {officials}, zapisnika mečeva: {reports}): ostaje ligaška sezona.",
+    "encounterPlayerResults": "Kod više partija po kolu rezultate unosi sudac.",
+    "encounterExportUnsupported": "Ovaj format datoteke ne podržava više partija po kolu. Koristite izvoz u Excel ili DWZ."
   },
   "errorPage": {
     "title": "Nešto nije u redu",
@@ -560,23 +562,23 @@
     "printExport": "Ispis i izvoz",
     "reviewSignups": "Pregledajte prijave",
     "attendanceTracking": "Praćenje posjećenosti",
-    "organizer": "Organizator:",
-    "chiefArbiterLabel": "Glavni sudac:",
-    "directorLabel": "Voditelj turnira:",
-    "federationLabel": "Federacija:",
-    "dateLabel": "Datum:",
-    "ratedFideLabel": "FIDE rejting:",
-    "ratedNationalLabel": "Nacionalni rejting:",
-    "createdByLabel": "Izradio:",
+    "organizer": "Organizator",
+    "chiefArbiterLabel": "Glavni sudac",
+    "directorLabel": "Voditelj turnira",
+    "federationLabel": "Federacija",
+    "dateLabel": "Datum",
+    "ratedFideLabel": "FIDE rejting",
+    "ratedNationalLabel": "Nacionalni rejting",
+    "createdByLabel": "Izradio",
     "getStartedTitle": "Započnite",
     "getStartedBody": "Vaš turnir je prazan. Za početak odaberite jednu od radnji u nastavku.",
     "addPlayersManually": "Dodavanje igrača ručno",
     "importTrfFile": "Uvezi TRF datoteku",
     "openSelfRegistration": "Otvorena samoregistracija",
     "getStartedHint": "Nakon dodavanja igrača, možete upariti 1. kolo.",
-    "locationLabel": "Lokacija:",
-    "timeControlLabel": "Tempo igre:",
-    "roundsInfoLabel": "Kola:",
+    "locationLabel": "Lokacija",
+    "timeControlLabel": "Tempo igre",
+    "roundsInfoLabel": "Kola",
     "duplicate": "Dupliciraj",
     "duplicating": "Umnožavanje...",
     "duplicateFailed": "Dupliciranje turnira nije uspjelo",
@@ -779,7 +781,19 @@
       "someFailed": "Poslano e-poruka: {sent}, neuspješno: {failed}; pošaljite ponovno za novi pokušaj.",
       "error": "Izvješća nije bilo moguće poslati.",
       "notPublishedReason": "Tek nakon objave: prije toga portal igrača i izvješća nisu javni."
-    }
+    },
+    "pairedRoundLabel": "Upareno kolo",
+    "overdueBadge": "Datum završetka je prošao",
+    "overdueHint": "Datum završetka ({date}) je prošao, ali turnir još traje. Unesite rezultate koji nedostaju i završite turnir ili promijenite datum završetka.",
+    "koRoundGamesHint": "Poseban broj za kolo postavlja se na stranici parova pod „Partije po kolu”.",
+    "koPlayAllGames": "Odigraj sve partije",
+    "koPlayAllGamesHelp": "Isključeno: meč završava čim je odlučen. Uključeno: sve redovne partije igraju se i nakon toga.",
+    "koArmageddonBidding": "Nadmetanje za crne u armagedonu",
+    "koArmageddonBiddingHelp": "Igrači nude putem svog računa ili kod suca. Niža ponuda ima crne i dovoljan joj je remi.",
+    "koArmageddonMaxTime": "Najviše vremena u armagedonu",
+    "koArmageddonMaxTimeHelp": "U minutama i sekundama, npr. 5:00. To je vrijeme bijelog i najviša ponuda.",
+    "koAllStartUpper": "Svi počinju u gornjem stablu",
+    "koAllStartUpperHelp": "Isključeno: bolje postavljena polovica počinje u gornjem stablu, druga odmah u donjem, gdje ispada nakon prvog poraza. Podjela se može promijeniti na stranici parova prije 1. kola."
   },
   "tournamentType": {
     "SWISS": "Švicarski sustav",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Grupe nije bilo moguće rasporediti.",
     "moveGroupKept": "{name} ostaje u skupini {group}: raspored ga već uparuje u kolu/kolima {rounds}, pa skupina {requested} nije primijenjena.",
     "moveGroupKeptByes": "{name} ostaje u skupini {group}: slobodna kola kasnog ulaska u kolu/kolima {rounds} računaju se kao uparivanja rasporeda, pa skupina {requested} nije primijenjena.",
-    "accessSlipsLink": "Pristupni listići za telefone igrača"
+    "accessSlipsLink": "Pristupni listići za telefone igrača",
+    "fixedBoard": "Stalna ploča",
+    "fixedBoardHint": "Zadržava se u svakom kolu. Svi ostali parovi idu na slobodne ploče."
   },
   "playerImport": {
     "title": "Uvoz igrača iz CSV-a",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Rezultat meča računa službeni rezultat",
     "officialScoreBoard": "službeno: {result}",
     "lineupsNotPublic": "Postave još nisu objavljene.",
-    "matchStruck": "Poništeno: momčad se povukla, ova utakmica se ne računa nikome (SVW WTO § 8 (2))."
+    "matchStruck": "Poništeno: momčad se povukla, ova utakmica se ne računa nikome (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Tipke: 1 = pobjeđuje lijevi, 0 = pobjeđuje desni, 2 ili 5 = remi. Zatim odabir prelazi na sljedeću partiju.",
+      "order": "Redoslijed unosa",
+      "byMatch": "Meč po meč",
+      "byGame": "Prvo partija 1 svih mečeva, zatim partija 2"
+    },
+    "board": {
+      "changeLabel": "Promijeni ploču {board}",
+      "failed": "Ploča se nije mogla promijeniti.",
+      "swapped": "Ploče {a} i {b} zamijenjene su.",
+      "conflict": "{a} ima stalnu ploču {boardA}, {b} ima stalnu ploču {boardB}. Igra se na ploči {board}. Molimo odlučite.",
+      "elsewhere": "{name} ima stalnu ploču {fixed}, ali sjedi za pločom {board}.",
+      "use": "Premjesti na ploču {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Upravljanje izuzecima",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Polje: plasman protivnika u ovoj tablici i osvojeni bodovi na pločama; ispod ukupni meč-bodovi nakon kola. + = slobodno kolo.",
     "progressEmpty": "Još nema završenih kola.",
     "progressColPlace": "Mjesto",
-    "progressKoWinnerRound": "Pobjednici K{n}",
-    "progressKoLoserRound": "Poraženi K{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "dobiven",
     "progressKoLost": "izgubljen",
     "progressKoOpen": "otvoren",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "povučen",
     "leagueSeasonClub": "Klub: {club}",
     "leagueSeasonNoFixtures": "Još nema zakazanih susreta.",
-    "leagueSeasonNoTeams": "Nema timova."
+    "leagueSeasonNoTeams": "Nema timova.",
+    "noRows": "Nema podataka.",
+    "upsets": "Najveća iznenađenja"
   },
   "layoutConfig": {
     "title": "Konfiguracija izgleda",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (momčad)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (momčad)",
       "TEAM_DIRECT_ENCOUNTER": "Izravan susret (tim)",
-      "TEAM_BERLIN": "Berlinsko bodovanje (momčad)"
+      "TEAM_BERLIN": "Berlinsko bodovanje (momčad)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Razlika partija",
+      "SUM_BUCHHOLZ_VARIABLE": "Zbroj Buchholza",
+      "AVG_RECURSIVE_PERFORMANCE": "Prosječni učinak protivnika"
     },
     "abbreviations": {
       "POINTS": "Bod",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Osvojeni turnirski bodovi",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz izračunat na razini momčadi",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger izračunat na razini momčadi",
       "TEAM_DIRECT_ENCOUNTER": "Rangira ekipe s jednakim brojem bodova prema njihovim međusobnim mečevima (FIDE C.07 čl. 6 i 13.3); vrijednost je broj ekipa s jednakim brojem bodova rangiranih iza.",
-      "TEAM_BERLIN": "Berlinsko brojanje izravnih susreta izjednačenih timova (SVW WTO § 15 (2)), izborno u svim utakmicama: osvojena ploča vrijedi (ploče − ploča + 1) bodova, neriješeno polovicu toga"
+      "TEAM_BERLIN": "Berlinsko brojanje izravnih susreta izjednačenih timova (SVW WTO § 15 (2)), izborno u svim utakmicama: osvojena ploča vrijedi (ploče − ploča + 1) bodova, neriješeno polovicu toga",
+      "ENCOUNTER_GAME_DIFFERENCE": "Dobivene minus izgubljene partije u svim susretima."
     },
     "berlinAllMatches": "Tijekom svih utakmica (ne samo izravnih susreta)",
     "berlinAllMatchesHelp": "Neoznačeno, računa se samo Berlinski broj mečeva koje su izjednačene momčadi igrale jedna protiv druge (SVW WTO § 15 (2)); označeno, zbroj svake momčadske utakmice.",
@@ -1832,7 +1871,7 @@
     "rejected": "ODBIJENO",
     "noRegistrations": "Nisu pronađene registracije",
     "selectAllPending": "Odaberi sve prijave na čekanju",
-    "processed": "{count} registracija(e) {action}",
+    "processed": "{count} registracija(e) {action, select, approved {odobreno} other {odbijeno}}",
     "registrationClosed": "Registracija zatvorena",
     "registrationNotOpen": "Prijave za ovaj turnir trenutno nisu otvorene.",
     "deadlinePassed": "Rok za registraciju prošao",
@@ -1947,7 +1986,8 @@
     "games": "Partije",
     "photos": "Fotografije",
     "division": "Liga",
-    "statistics": "Statistika"
+    "statistics": "Statistika",
+    "upsets": "Iznenađenja"
   },
   "publicRegistration": {
     "playerDetails": "Podaci o igraču",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Potvrda rezultata nije uspjela",
     "resultDisputed": "Rezultat sporan. Sudac će pregledati.",
     "failedDispute": "Osporavanje rezultata nije uspjelo",
-    "onlineResultNote": "Ova se partija igra online. Rezultat se upisuje automatski kada partija završi."
+    "onlineResultNote": "Ova se partija igra online. Rezultat se upisuje automatski kada partija završi.",
+    "encounterResultNote": "Rezultate partija unosi sudac."
   },
   "portalCheckIn": {
     "checkedIn": "Dolazak potvrđen",
@@ -2249,7 +2290,8 @@
       "greeting": "Bok {name},",
       "intro": "Vaš OpenPairing račun je postavljen za vas. Kliknite ispod za prijavu — nije potrebna lozinka.",
       "cta": "Prijavite se sada"
-    }
+    },
+    "registrationNoticeSubject": "Nova prijava: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Naziv turnira je obavezan",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Nisu pronađeni arhivirani turniri.",
     "backToHome": "Povratak na trenutne turnire",
     "liveNow": "Uživo sada",
-    "roundOf": "Kolo {current} od {total}",
     "liveTickerTitle": "Uživo",
     "liveRoundOf": "{round}. kolo",
     "viewTournament": "Pogledajte turnir",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Registracija je otvorena",
     "activityEmpty": "Još nema nedavnih aktivnosti",
     "highlightsTitle": "Istaknuto",
-    "highlightsEmpty": "Još nema istaknutih trenutaka",
     "highlightDescGeneric": "Zapažen nastup",
     "highlightDescGiantSlayer": "Pobijedio igrača s rejtingom {opponentRating} (vlastiti rejting {playerRating})",
     "highlightDescUpsetGiantSlayer": "Iznenađujuća pobjeda nad igračem s rejtingom {opponentRating} (vlastiti rejting {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Klupski derbi",
     "highlightLabelPerfectHalf": "Savršena polovica",
     "highlightLabelBoardHero": "Junak ploče",
-    "leaderboardsTitle": "Vrhunski igrači",
-    "leaderboardsEmpty": "Još nema podataka o ploči s najboljim rezultatima",
-    "leaderboardsPoints": "{points} bodovi",
-    "leaderboardsEvents": "{count} događaji",
     "subscribeTitle": "Pretplatite se",
     "subscribeIcalLabel": "Dodaj u kalendar (.ics)",
     "subscribeRssLabel": "RSS feed",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Novi turnir",
     "newTournamentBlurb": "Švicarski · Kružni · KO.<br/>Pojedinačno ili ekipno.",
     "createTournamentCta": "+ Stvori turnir",
-    "explorerPage": "Stranica {current} od {total} · {count} pogodaka"
+    "explorerPage": "Stranica {current} od {total} · {count} pogodaka",
+    "heroUpcoming": "Sljedeći turnir",
+    "heroFinished": "Posljednji završen",
+    "roundPaired": "Kolo {round} upareno",
+    "roundsCompleted": "Završeno {done} od {total} kola",
+    "intro": "Besplatan softver za šahovske turnire: ždrijebanje, unos rezultata, objava ljestvica."
   },
   "qrScanner": {
     "cameraError": "Pokretanje kamere nije uspjelo. Provjerite jesu li dopuštenja za kameru odobrena.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online rješavanje sporova",
       "disputeContent": "Europska komisija pruža platformu za online rješavanje sporova (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Nismo niti voljni niti obvezni sudjelovati u postupcima rješavanja sporova pred arbitražom potrošača.",
       "licenseHeading": "Licenca softvera",
-      "licenseContent": "OpenPairing je slobodni softver, objavljen pod licencom GNU Affero General Public License, verzija 3 (AGPL-3.0). Izvorni kôd i cjeloviti tekst licence dostupni su na <a>github.com/tranmh/openpairing</a>. Ne postoji nikakva obveza pružanja, rada, održavanja ni daljnjeg razvoja softvera.",
+      "licenseContent": "OpenPairing je slobodni softver, objavljen pod licencom GNU Affero General Public License, verzija 3 (AGPL-3.0). Izvorni kôd i cjeloviti tekst licence dostupni su na <a>{source}</a>. Ne postoji nikakva obveza pružanja, rada, održavanja ni daljnjeg razvoja softvera.",
       "softwareLiabilityHeading": "Isključenje jamstva i odgovornosti za softver",
       "softwareLiabilityContent": "Softver se pruža \"kakav jest\", bez ikakvog jamstva. Ne daje se jamstvo za ispravnost, neprekinutu dostupnost, prikladnost za određenu svrhu ni točnost dobivenih rezultata (npr. parova, tablica i vrednovanja). Korištenje je na vlastiti rizik; korisnici su sami odgovorni za izradu sigurnosnih kopija svojih podataka i za provjeru rezultata. Odgovornost za štetu nastalu korištenjem ili nemogućnošću korištenja softvera — osobito gubitak podataka, izmaklu dobit ili neizravnu posljedičnu štetu — isključena je u mjeri dopuštenoj zakonom. Odgovornost je ograničena na namjeru i krajnju nepažnju. Odgovornost za povredu života, tijela i zdravlja te prema propisima o odgovornosti za proizvode ostaje nenarušena."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Nije moguće izbrisati igrača koji je naveden u postavi",
     "cannotDeletePlayersInLineups": "Nije moguće izbrisati igrače koji su navedeni u postavama",
     "roundForceCompleteMissingLineups": "U kolu {roundNumber} ima susreta bez obiju postava: {matches}",
-    "boardEditUseLineups": "U ligi s postavama ploče prate dvije postave: promijenite postavu u dijalogu postave susreta."
+    "boardEditUseLineups": "U ligi s postavama ploče prate dvije postave: promijenite postavu u dijalogu postave susreta.",
+    "encounterGameOutOfRange": "Partija {game} ne postoji: broj partija u susretu je {games}.",
+    "encounterDrawNotAllowed": "Remi nije dopušten: svaka partija mora imati pobjednika.",
+    "encounterGameNotNeeded": "Partija {game} nije potrebna: susret je već odlučen.",
+    "encounterPreviousGameOpen": "Najprije unesite partiju {game}.",
+    "encounterClearLaterGames": "S ovim rezultatom susret bi završio ranije. Najprije obrišite partiju {game}.",
+    "encounterGameRequired": "Ovaj se susret unosi partiju po partiju. Odaberite partiju.",
+    "encounterNotPlayedHere": "Ovaj par ima samo jednu partiju.",
+    "encounterSettingsLockedAfterRound1": "Kolo već postoji, pa su postavke za više partija po kolu fiksne.",
+    "swapColorsArmageddonPlayed": "Boje u armagedonu mogu se odrediti samo prije partije. Najprije izbrišite rezultat.",
+    "boardUsedTwice": "Ploča {board} u ovom je kolu upotrijebljena dvaput.",
+    "fixedBoardTaken": "Ploča {board} već je stalna ploča igrača {name}.",
+    "armageddonBidNotOpen": "U ovoj partiji nije moguće nadmetanje.",
+    "armageddonBidClosed": "Nadmetanje za ovu partiju je završeno.",
+    "armageddonBidRange": "Ponuda mora biti između 0:01 i {max}.",
+    "koGamesTeamRoundPaired": "Ekipno kolo već je upareno. Broj partija ne može se promijeniti.",
+    "koGamesLaterRound": "Sljedeće kolo već je upareno. Broj partija ne može se promijeniti.",
+    "koGamesConfirm": "U ovom kolu već ima rezultata. Promjena broja može promijeniti pobjednike. Rezultati ostaju. Nastaviti?",
+    "koGamesTiebreakPlayed": "Doigravanje je već odigrano. Broj partija ne može se promijeniti.",
+    "koGamesPlayed": "Partija nakon broja {games} već ima rezultat. Prvo ga izbrišite.",
+    "koSplitNeedsTwoPerBracket": "Svako stablo treba najmanje dva igrača za početak. Promijenite podjelu ili neka svi počnu u gornjem stablu.",
+    "bracketStartsLocked": "Podjela je utvrđena od ždrijeba 1. kola."
   },
   "stagesApi": {
     "arbiterMustResolve": "Sudionici u cutu jednaki su u rezultatu i u svakom dodatnom kriteriju. Odaberite kvalifikatore ručno.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Opozvani pristupni listići"
   },
   "knockout": {
-    "noBracketData": "Još nema podataka o turnirskom stablu.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finale",
@@ -3894,9 +3955,12 @@
       "roundOf": "Kolo najboljih {n}",
       "grandFinal": "Veliko finale",
       "grandFinalReset": "Veliko finale (Reset)",
-      "loserRound": "Poraženi K{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Meč za treće mjesto",
-      "placementRound": "Kolo za plasman {n}"
+      "placementRound": "Kolo za plasman {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finale",
+      "lowerFinal": "Lower – Finale"
     },
     "tiebreakStageSuffix": {
       "rapid": "Doigravanje (ubrzani)",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armagedon"
     },
     "bracketLabel": {
-      "winners": "Stablo pobjednika",
-      "losers": "Stablo poraženih",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Veliko finale"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Meč za {place}. mjesto",
       "placeSingle": "{place}. mjesto",
       "placeRange": "Mjesta {from}–{to}"
+    },
+    "table": {
+      "rapid": "Ubrzani {n}",
+      "blitz": "Brzopotezni {n}",
+      "forfeitMark": "bb"
+    },
+    "entry": {
+      "correct": "Promijeni rezultat",
+      "correctHint": "Ako sljedeći meč već ima rezultat, pobjednik se može promijeniti samo ručno.",
+      "level": "Neriješeno. Sudac određuje pobjednika.",
+      "armageddonWhite": "Bijeli u armagedonu",
+      "armageddonHint": "Remi donosi ½ bijelom i 1 crnom: crni ide dalje.",
+      "clearLaterGames": "Ovim ispravkom otpadaju kasnije partije ovog meča. Njihovi uneseni rezultati bit će izbrisani. Nastaviti?"
+    },
+    "next": {
+      "title": "Svi mečevi ovog kola su odlučeni. Sljedeće kolo:",
+      "confirm": "Potvrdi sljedeće kolo"
+    },
+    "tree": {
+      "rounds": "Prikaži kola",
+      "hide": "Sakrij: {round}",
+      "show": "Prikaži: {round}",
+      "swap": "Zamijeni strane",
+      "winnerOf": "Pobjednik {round}",
+      "loserOf": "Poraženi {round}",
+      "matchNo": "{round}, meč {n}",
+      "ifNeeded": "ako je potrebno"
+    },
+    "places": {
+      "title": "Konačni poredak"
+    },
+    "saveFailed": "Spremanje nije uspjelo",
+    "bid": {
+      "title": "Nadmetanje za crne",
+      "rule": "Oba igrača nude vrijeme za igru crnim, najviše {max}. Niža ponuda igra crnim s tim vremenom i dovoljan joj je remi. Bijeli igra s punim vremenom. Kod jednakih ponuda odlučuje ždrijeb.",
+      "label": "Vaša ponuda (min:sek)",
+      "send": "Ponudi",
+      "change": "Promijeni ponudu",
+      "range": "Vrijeme između 0:01 i {max}",
+      "mine": "Vaša ponuda: {time}.",
+      "waiting": "Ponuda protivnika još nedostaje.",
+      "opponentReady": "Protivnik je dao ponudu.",
+      "youBlack": "Igrate crnim i imate {time}. Remi vam je dovoljan.",
+      "youWhite": "Igrate bijelim i imate {time}. Crni ima {black} i dovoljan mu je remi.",
+      "lot": "Jednake ponude: odlučio je ždrijeb.",
+      "times": "Bijeli {white} · Crni {black}",
+      "count": "Ponude: {count} od 2",
+      "open": "Ponude",
+      "placed": "ponuda dana",
+      "again": "Ponovno nadmetanje"
+    },
+    "games": {
+      "title": "Partije po kolu",
+      "hint": "Svako kolo može imati svoj broj partija. Ako već ima rezultata, prvo ćete biti upitani."
+    },
+    "starts": {
+      "title": "Podjela po stablima",
+      "hint": "Zadano je prema postavljanju: bolja polovica počinje gore. Igrače možete premještati do ždrijeba 1. kola. Svako stablo treba najmanje dvojicu.",
+      "toUpper": "U gornje stablo",
+      "toLower": "U donje stablo",
+      "reset": "Podijeli prema postavljanju"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Meč posljednjeg kola (runda {round}) ne može se odgoditi (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Odgođena utakmica igra se prije sljedećeg kola (SVW WTO § 14 (6)): runda {next} treba biti {nextDay}, novi datum je {proposed}.",
       "TEAM_MOVE_STARTED": "{division} već ima rundu, a njegov raspored se računa {team}: tim prelazi između divizija samo prije nego što bilo koja od njih ima rundu. Prvo izbrišite runde ili povucite tim (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} nije druga divizija iste ligaške sezone (momčadski turnir sezone, a ne testna kopija): {team} se ne može tamo preseliti."
+      "TEAM_MOVE_OTHER_SEASON": "{target} nije druga divizija iste ligaške sezone (momčadski turnir sezone, a ne testna kopija): {team} se ne može tamo preseliti.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Kolo već postoji, pa su postavke za više partija po kolu fiksne.",
+      "KO_RESULT_RECALCULATE": "Meč iz {roundNumber}. kola dobiva drugog pobjednika. O njemu ovise već odigrani mečevi: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnir se ponovno otvara i opet se prikazuje kao u tijeku, a zatim se uparuje sljedeće kolo.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Momčad se povlači i ovi se mečevi vode kao izgubljeni gubitkom (svaka ploča gubi pobjedu za protivnika), što je odobreno pravilom.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Tim je ponovno uspostavljen; promijenjene ploče zadržavaju svoje rezultate, ostali gubici se poništavaju.",
       "POSTPONEMENT_LAST_ROUND": "Utakmica se ipak pomiče.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Utakmica se ionako pomiče za kasniji datum."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Utakmica se ionako pomiče za kasniji datum.",
+      "KO_RESULT_RECALCULATE": "Rezultati tih mečeva brišu se i oba se stabla ponovno računaju. Kasnija kola koja se na njima temelje brišu se i zatim ponovno ždrijebaju. Prije toga automatski se izrađuje sigurnosna kopija."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, obje strane gube bez borbe",
@@ -5205,11 +5333,11 @@
       "created": "Testna kopija je izrađena. Ovaj turnir ostaje nepromijenjen."
     },
     "fill": {
-      "button": "Popuni nasumičnim rezultatima",
-      "title": "Kolo {roundNumber}: nasumični rezultati",
-      "description": "Svaka partija ovog kola bez rezultata dobiva nasumičan rezultat putem uobičajenog unosa rezultata. Slobodna kola ostaju kakva jesu. To je moguće samo u testnoj kopiji.",
+      "button": "Simuliraj kolo",
+      "title": "Simuliraj kolo {roundNumber}",
+      "description": "Svaka partija ovog kola bez rezultata dobiva nasumičan rezultat putem uobičajenog unosa rezultata. Slobodna kola ostaju kakva jesu.",
       "drawRate": "Remiji (%)",
-      "drawRateHint": "Jači igrač češće pobjeđuje (prema rejtingu); ovaj udio partija završava remijem.",
+      "drawRateHint": "Rezultati slijede FIDE-ovu tablicu očekivanja prema Elo rejtingu; kod velike razlike u rejtingu remija je manje od ovog udjela.",
       "seed": "Početna vrijednost (neobavezno)",
       "seedPlaceholder": "nasumično",
       "seedHint": "Ista početna vrijednost ponovno popunjava isto kolo na isti način.",
@@ -5218,7 +5346,8 @@
       "confirm": "Popuni kolo",
       "working": "Popunjavanje…",
       "done": "Kolo {roundNumber}: popunjene partije: {filled} (početna vrijednost {seed}).",
-      "failed": "Kolo se nije moglo popuniti."
+      "failed": "Kolo se nije moglo popuniti.",
+      "realWarning": "Ovo je pravi turnir: simulirani rezultati računaju se u tablici, rejtinzima i profilima igrača. Prije toga izrađuje se sigurnosna kopija."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telefon za kontakt",
         "website": "Web stranica"
       },
-      "contactsHidden": "Kontaktne podatke kluba vide njegov autor, administratori i organizatori u čijoj sezoni igra tim ovog kluba."
+      "contactsHidden": "Kontaktne podatke kluba vide njegov autor, administratori i organizatori u čijoj sezoni igra tim ovog kluba.",
+      "monthlyLimit": "Možete izraditi jedan klub mjesečno. Sljedeći je moguć od {date}.",
+      "createHint": "Automatski postajete član i administrator kluba.",
+      "oneClubPerMonth": "Možete izraditi jedan klub mjesečno."
     },
     "venues": {
       "title": "Mjesta igranja",
@@ -7604,5 +7736,149 @@
     "listPages": "Stranice popisa ({total} igrača)",
     "matchStruck": "Poništen (§ 8 (2))",
     "withdrawalForfeit": "Izgubljen gubitkom pri povlačenju (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partije po kolu",
+    "games": "Partije po susretu",
+    "gamesHelp": "1 = jedna partija po kolu, kao i obično. Od 2 do {max} protivnici u svakom kolu igraju više partija.",
+    "mode": "Način susreta",
+    "mode_FIXED_GAMES": "Stalan broj: igraju se sve partije",
+    "mode_BEST_OF": "Najbolji od N: završava čim je susret odlučen",
+    "drawsAllowed": "Remi dopušten",
+    "scoring": "Bodovanje u poretku",
+    "scoring_GAMES": "Svaka partija donosi bodove",
+    "scoring_MATCH": "Bodove donosi samo ukupni rezultat",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Ukupni rezultat; kod istih bodova prvo razlika partija",
+    "pointsWin": "Bodovi za pobjedu",
+    "pointsDraw": "Bodovi za remi",
+    "pointsLoss": "Bodovi za poraz",
+    "pointsHelp": "Slobodno kolo vrijedi {bye} bod. Opći sustav bodovanja i bodovi za slobodno kolo ovdje ne vrijede.",
+    "lockedHint": "Kolo već postoji, pa su postavke za više partija po kolu fiksne.",
+    "issue_oddGames": "Bez remija broj partija mora biti neparan.",
+    "issue_pointsOrder": "Pobjeda mora donijeti više od poraza, a remi ne smije biti izvan tih vrijednosti.",
+    "issue_fideMode": "Više partija po kolu nije moguće u načinu FIDE.",
+    "issue_acceleration": "Više partija po kolu ne može se kombinirati s ubrzanim parovanjem.",
+    "issue_onlinePlay": "Više partija po kolu ne može se kombinirati s igrom na mreži.",
+    "entryHint": "Svi su rezultati iz perspektive igrača lijevo. Boje se mijenjaju iz partije u partiju.",
+    "game": "Partija {game}"
+  },
+  "hall": {
+    "printPairings": "Ispiši parove",
+    "printStandings": "Ispiši tablicu",
+    "projector": "Prikaz za projektor",
+    "sorting": "Poredak",
+    "portrait": "Okomito",
+    "landscape": "Vodoravno",
+    "printedAt": "Ispisano: {date}",
+    "fullscreen": "Cijeli zaslon",
+    "light": "Svijetli izgled",
+    "dark": "Tamni izgled",
+    "connectionLost": "Nema veze, prikaz je možda zastario"
+  },
+  "clubRating": {
+    "title": "Klupski Elo",
+    "ranking": "Rang-lista",
+    "allModes": "Sva tempa igre",
+    "noMembers": "Klub još nema članova.",
+    "winDrawLoss": "Pobjede / remiji / porazi",
+    "enterGame": "Unesi partiju",
+    "openGames": "Otvorene partije",
+    "memberGames": "Partije izvan turnira",
+    "noGames": "Još nema partija.",
+    "settings": "Postavke Ela",
+    "history": "Kretanje Ela",
+    "startRating": "Početna vrijednost",
+    "kFactor": "K-faktor",
+    "myColour": "Tvoja boja",
+    "myResult": "Tvoj rezultat",
+    "outcome": {
+      "won": "Pobjeda",
+      "drawn": "Remi",
+      "lost": "Poraz"
+    },
+    "mode": "Tempo igre",
+    "rule": {
+      "OPPONENT": "Partija se računa kad je protivnik potvrdi. Ako nema račun, potvrđuje administrator.",
+      "IMMEDIATE": "Partija se računa odmah. Protivnik može prigovoriti, tada odlučuje administrator.",
+      "ADMIN": "Partija se računa kad je potvrdi administrator."
+    },
+    "status": {
+      "PENDING": "Čeka potvrdu",
+      "CONFIRMED": "Računa se",
+      "DISPUTED": "Prigovor, ne računa se",
+      "REJECTED": "Odbijeno"
+    },
+    "dispute": "Prigovori",
+    "reason": "Razlog (neobavezno)",
+    "deleteGame": "Izbrisati partiju?",
+    "variant": "Vrsta Ela",
+    "variantOption": {
+      "PER_MODE": "Odvojeno: zaseban Elo za svaki tempo igre",
+      "COMBINED": "Zajednički: jedan Elo za sve, ponderiran po tempu igre (K-faktor puta ponder)"
+    },
+    "weight": "Ponder {mode}",
+    "confirmation": "Kada se računa partija izvan turnira?",
+    "recalculated": "Početna vrijednost, K-faktor i ponderi vrijede unatrag: Elo se ponovno računa iz svih partija. Pravilo potvrde vrijedi samo za nove partije.",
+    "addMember": "Dodaj člana",
+    "left": "Napustio",
+    "account": "Račun povezan",
+    "noAccount": "Nema račun",
+    "invite": "Pozivna poveznica",
+    "inviteHelp": "Daj ovu poveznicu članu. Povezuje njegov račun s ovim unosom, vrijedi 14 dana i samo jednom.",
+    "remove": "Ukloni",
+    "removeHelp": "Član nestaje s rang-liste i gubi pristup. Njegove partije i dalje se računaju protivnicima.",
+    "takeBack": "Vrati u klub",
+    "tournaments": "Klupski turniri",
+    "addTournament": "Dodaj turnir",
+    "addTournamentHelp": "Možeš odabrati turnire koje vodiš i koji još ne pripadaju nijednom klubu.",
+    "counts": "Računa se za Elo",
+    "matched": "{matched} od {total} igrača povezano je s članovima",
+    "automatic": "Automatski: {name}",
+    "noMember": "Nije član",
+    "join": "Pridruži se klubu",
+    "joinAs": "Povezuješ svoj račun {email} s članom {member} kluba {club}.",
+    "errors": {
+      "inviteInvalid": "Ova pozivna poveznica nije valjana, istekla je ili je već iskorištena.",
+      "alreadyMember": "Tvoj račun u ovom klubu već pripada drugom članu.",
+      "notAPlayer": "Partije mogu unositi samo članovi s povezanim računom.",
+      "opponentInvalid": "Protivnik mora biti drugi član ovog kluba.",
+      "actionNotAllowed": "To za ovu partiju više nije moguće ili nije dopušteno.",
+      "gameChanged": "Partija je u međuvremenu promijenjena. Pogledaj je ponovno.",
+      "tournamentTaken": "Ovaj turnir već pripada klubu.",
+      "tournamentIsTestCopy": "Probne kopije turnira ne računaju se za Elo.",
+      "needsArbiter": "Turnire može izraditi samo račun s ulogom „Sudac“. Dodijeliti je može administrator stranice."
+    },
+    "manage": "Članovi i postavke",
+    "myClubs": "Moji klubovi",
+    "membersOnly": "Vidljivo samo članovima kluba",
+    "seedHelp": "Igrači se postavljaju prema klupskom Elu."
+  },
+  "count": {
+    "players": "{count, plural, one {# igrač} few {# igrača} other {# igrača}}",
+    "teams": "{count, plural, one {# ekipa} few {# ekipe} other {# ekipa}}",
+    "rounds": "{count, plural, one {# kolo} few {# kola} other {# kola}}",
+    "boards": "{count, plural, one {# ploča} few {# ploče} other {# ploča}}",
+    "matches": "{count, plural, one {# meč} few {# meča} other {# mečeva}}"
+  },
+  "helpPage": {
+    "noResults": "Ništa nije pronađeno. Pokušajte s drugom ili kraćom riječi."
+  },
+  "a11y": {
+    "language": "Jezik",
+    "mainNav": "Glavna navigacija",
+    "footerNav": "Podnožje",
+    "tournamentSections": "Dijelovi turnira",
+    "progress": "Napredak"
+  },
+  "upsets": {
+    "title": "Najveća iznenađenja",
+    "none": "Nema partije koju je dobio niže rangirani igrač.",
+    "showAll": "Prikaži sve ({count})",
+    "showTop": "Samo prvih {count}",
+    "note": "Broje se samo partije odigrane za pločom, s rejtingom na početku turnira. Partije bez rejtinga nedostaju."
+  },
+  "playerCard": {
+    "title": "Karton igrača",
+    "noGames": "Još nema partija"
   }
 }

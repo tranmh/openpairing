@@ -7,10 +7,12 @@
  * same arguments: the routes' statement order is pinned by characterization
  * tests. No audit, no backup, no status sync — the route keeps those.
  */
+import { KO_GAMES_SELECT } from "@/lib/knockout/round-games";
 import { countOpenLeagueMatches } from "@/lib/league/awaiting-lineups";
 import { loadStruckTeamsOfRound, NO_STRUCK, notStruckMatchWhere } from "@/lib/league/struck-matches";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
-import type { GameResult, Prisma, RoundStatus } from "@/generated/prisma/client";
+import { Prisma, type GameResult, type RoundStatus } from "@/generated/prisma/client";
+import type { ResultWrite } from "./encounter-entry";
 import { calculateTeamMatchScore } from "@/lib/pairing/team-score";
 import { lockRound } from "@/lib/rounds/lock";
 import {
@@ -56,15 +58,19 @@ export async function lockRoundForResultWrite(tx: Tx, roundId: string): Promise<
   return lockRound(tx, roundId);
 }
 
-/** Writes each individual result, one `pairing.update` per entry, in request order. */
-export async function applyIndividualResults(
-  tx: Tx,
-  results: readonly { pairingId: string; result: GameResult }[],
-): Promise<void> {
+/**
+ * Writes each individual result, one `pairing.update` per entry, in request
+ * order. An encounter (`encounterResults` present) stores its single games
+ * with the outcome.
+ */
+export async function applyIndividualResults(tx: Tx, results: readonly ResultWrite[]): Promise<void> {
   for (const r of results) {
     await tx.pairing.update({
       where: { id: r.pairingId },
-      data: { result: r.result },
+      data:
+        r.encounterResults === undefined
+          ? { result: r.result }
+          : { result: r.result, encounterResults: r.encounterResults ?? Prisma.DbNull },
     });
   }
 }
@@ -344,13 +350,13 @@ async function writeIndividualDisputeRoundStatus(tx: Tx, pairingId: string): Pro
   if (!round) return false;
   const tournament = await tx.tournament.findUnique({
     where: { id: round.tournamentId },
-    select: { type: true, koGamesPerMatch: true },
+    select: { type: true, ...KO_GAMES_SELECT },
   });
   const stagePairingSystem = await loadStagePairingSystem(tx, round);
   const games = await loadRoundPairings(tx, game.roundId);
   const status = disputeIndividualRoundStatus(
     { ...round, stagePairingSystem },
-    tournament ? { type: tournament.type, koGamesPerMatch: tournament.koGamesPerMatch ?? null } : null,
+    tournament,
     games,
   );
   await writeRoundStatus(tx, game.roundId, status);

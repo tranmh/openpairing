@@ -96,6 +96,14 @@ export const TOURNAMENT_CLONEABLE_FIELDS = [
   "onlineBaseMinutes",
   "onlineIncrementSeconds",
   "onlineChatEnabled",
+  // Encounters: several games per Swiss round (docs/plans/swiss-encounters.md).
+  "encounterGames",
+  "encounterMode",
+  "encounterDrawsAllowed",
+  "encounterPointsWin",
+  "encounterPointsDraw",
+  "encounterPointsLoss",
+  "encounterScoring",
   "wamKoEnabled",
   "wamKoGamesPerMatch",
   "wamKoQualifyCount",
@@ -111,6 +119,11 @@ export const TOURNAMENT_CLONEABLE_FIELDS = [
   "koTiebreakBlitzTime",
   "koTiebreakArmageddonWhiteTime",
   "koTiebreakArmageddonBlackTime",
+  "koRoundGames",
+  "koPlayAllGames",
+  "koAllStartUpper",
+  "koArmageddonBidding",
+  "koArmageddonMaxSeconds",
   "unratedHandling",
   "unratedDefaultRating",
   "visibility",
@@ -218,8 +231,9 @@ export const TOURNAMENT_NON_CLONEABLE_FIELDS: Record<string, string> = {
  */
 export function cloneTournamentFields<
   T extends Record<TournamentCloneableField, unknown>,
->(source: T): Pick<T, TournamentCloneableField> {
+>(source: T): Omit<Pick<T, TournamentCloneableField>, "koRoundGames"> & { koRoundGames?: Prisma.InputJsonValue } {
   return Object.fromEntries(
-    TOURNAMENT_CLONEABLE_FIELDS.map((field) => [field, source[field]]),
-  ) as Pick<T, TournamentCloneableField>;
+    // An empty JSON column is left out: null is no value for it (and its default anyway).
+    TOURNAMENT_CLONEABLE_FIELDS.filter((field) => field !== "koRoundGames" || source[field] != null).map((field) => [field, source[field]]),
+  ) as Omit<Pick<T, TournamentCloneableField>, "koRoundGames"> & { koRoundGames?: Prisma.InputJsonValue };
 }

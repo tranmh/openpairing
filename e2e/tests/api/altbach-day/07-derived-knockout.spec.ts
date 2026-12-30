@@ -1952,8 +1952,8 @@ test.describe("Altbach group winners — a derived knockout", () => {
       track!.expectNoServerErrors(from);
     });
 
-    // F-C3: the progress table of a double elimination — "Gewinner R n" /
-    // "Verlierer R n" columns, the grand final (and its reset); a player is out
+    // F-C3: the progress table of a double elimination — "Upper R n" /
+    // "Lower R n" columns, the grand final (and its reset); a player is out
     // after the second lost match and has empty cells on the side of the
     // bracket they never played.
     for (const mode of ["SINGLE_FINAL", "BRACKET_RESET"] as const) {
@@ -1976,10 +1976,10 @@ test.describe("Altbach group winners — a derived knockout", () => {
         const name = new Map((await players(driver, ctx)).map((p) => [p.id, p.name]));
         const table = await knockoutProgress(driver, ctx.tournamentId, await slugOf(driver, ctx));
         expect(table.columns).toEqual([
-          "Gewinner R1",
-          "Gewinner R2",
-          "Verlierer R1",
-          "Verlierer R2",
+          "Upper R1",
+          "Upper R2",
+          "Lower R1",
+          "Lower R2",
           "Großes Finale",
           ...(mode === "BRACKET_RESET" ? ["Großes Finale (Reset)"] : []),
         ]);

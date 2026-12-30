@@ -101,6 +101,12 @@ describe("getTournamentTabs", () => {
     }
   });
 
+  it.each(["KNOCKOUT", "KNOCKOUT_TEAM"])("%s: no standings", (tournamentType) => {
+    const keys = getTournamentTabs(buildOptions({ tournamentType })).map((t) => t.labelKey);
+    expect(keys).toContain("pairings");
+    expect(keys).not.toContain("standings");
+  });
+
   describe("tab ordering", () => {
     it("overview tab is always first", () => {
       for (const type of allTypes) {

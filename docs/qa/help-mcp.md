@@ -1,8 +1,8 @@
-# QA checklist — help page MCP section (`/help#mcp`)
+# QA checklist — help page MCP section (`/help/dev#mcp`)
 
 Change under test:
 
-- New section `mcp` (🔌, first entry of the "For Developers" group) on the public `/help` page with six items: what the MCP server offers, JSON config for HTTP clients, Claude Code CLI, stdio clients via `mcp-remote`, personal API token (link to `/account/tokens`), token in Claude Code / stdio. Five items carry a copyable LTR code block; `{origin}` is substituted server-side with `getServerBaseUrl()` (production: `https://openpairing.org`).
+- New section `mcp` (🔌, first entry of the "For Developers" group) on the public `/help/dev` page with six items: what the MCP server offers, JSON config for HTTP clients, Claude Code CLI, stdio clients via `mcp-remote`, personal API token (link to `/account/tokens`), token in Claude Code / stdio. Five items carry a copyable LTR code block; `{origin}` is substituted server-side with `getServerBaseUrl()` (production: `https://openpairing.org`).
 - Snippets live once in `src/app/help/mcp-snippets.ts` and are shared by all 31 locales.
 - `CopyableCode` moved from `components/account/` to `components/ui/copyable-code.tsx` (namespace `copyable`: `copy`, `copied`, `copyFailed`, `copyNamed`); the account token page uses the shared component.
 - Help item paragraphs now wrap long unbreakable tokens (`overflow-wrap: anywhere`), which also fixes a pre-existing 375 px page overflow from the kiosk "URL parameters" item.
@@ -18,7 +18,7 @@ Status: the UI spec ran green on 2026-11-08 against `next dev` (5 passed); the s
 
 The page is public and role-independent (no session-dependent content in the section).
 
-- [x] anonymous — `/help#mcp` — 375 / 768 / 1280 — DE / EN / ar / ja (automated)
+- [x] anonymous — `/help/dev#mcp` — 375 / 768 / 1280 — DE / EN / ar / ja (automated)
 - [ ] PLAYER, ARBITER, ADMIN, SUPER_ADMIN — same page, same content (spot-check one role, DE, 1280)
 - [ ] Token link: anonymous → `/login?next=/account/tokens`; signed-in → token page
 

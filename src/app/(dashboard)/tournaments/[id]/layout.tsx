@@ -8,10 +8,8 @@ import { TestCopyBanner } from "@/components/tournament/test-copy-banner";
 import { CheckoutBanner } from "@/components/offline/checkout-banner";
 import { LocalSyncChip } from "@/components/offline/local-sync-chip";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 
 export async function generateMetadata({
   params,

@@ -1,7 +1,8 @@
 /**
  * The knockout later-round guard (altbach-day FINDING-05): a result change
- * that gives a decided bracket match another winner is refused while a later
- * round already holds one of its players.
+ * that gives a decided bracket match another winner moves the two players in
+ * the later rounds while nothing was played there, and is refused once it was
+ * (decision 2026-12-30; before, every such change was refused).
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -72,6 +73,20 @@ function fakeTx(rounds: FakeRound[], type = "KNOCKOUT", stageSystem: string | nu
       findMany: async ({ where }: { where: Record<string, unknown> }) =>
         rounds.filter((r) => matches(r, where)).sort((a, b) => a.roundNumber - b.roundNumber),
     },
+    pairing: {
+      findMany: async ({ where }: { where: { roundId: { in: string[] }; OR: [{ whitePlayerId: { in: string[] } }, unknown] } }) => {
+        const ids = where.OR[0].whitePlayerId.in;
+        return rounds
+          .filter((r) => where.roundId.in.includes(r.id))
+          .flatMap((r) => r.pairings.map((p, i) => ({ ...p, id: `${r.id}/${i}`, onlineGame: null, broadcastGame: null, _count: { resultSubmissions: 0 } })))
+          .filter((p) => ids.includes(p.whitePlayerId) || (p.blackPlayerId !== null && ids.includes(p.blackPlayerId)));
+      },
+      update: async ({ where, data }: { where: { id: string }; data: object }) => {
+        const [roundId, i] = where.id.split("/");
+        Object.assign(rounds.find((r) => r.id === roundId)!.pairings[Number(i)], data);
+      },
+    },
+    $queryRaw: async () => [],
     tournament: { findUnique: async () => ({ type }) },
     stage: { findUnique: async () => (stageSystem ? { pairingSystem: stageSystem } : null) },
   } as never;
@@ -113,8 +128,31 @@ describe("snapshotKoOutcome + koOutcomeChangeBlock", () => {
     return { r1, r2, tx: fakeTx([r1, r2]) };
   }
 
-  it("refuses a change that gives a match another winner after the next round was paired from it", async () => {
-    const { r1, tx } = bracket();
+  it("the new winner takes the old one's seat while the next match is not played", async () => {
+    const { r1, r2, tx } = bracket();
+    const seats = () => r2.pairings.map((p) => [p.whitePlayerId, p.blackPlayerId]);
+    const [a, b] = [r1.pairings[0].whitePlayerId, r1.pairings[0].blackPlayerId];
+    const before = seats();
+    const snapshot = await snapshotKoOutcome(tx, "r1");
+    setResult(r1, 1, "BLACK_WIN");
+    expect(await koOutcomeChangeBlock(tx, snapshot)).toBeNull();
+    expect(seats()).toEqual(before.map((pair) => pair.map((id) => (id === a ? b : id))));
+  });
+
+  it("double elimination: the loser changes places too (winner and loser bracket)", async () => {
+    const r1 = round(1, { pairings: [game(1, "A", "B", "WHITE_WIN"), game(2, "C", "D", "WHITE_WIN")] });
+    const r2 = round(2, { pairings: [game(1, "A", "C")] });
+    const r3 = round(3, { koBracketType: "LOSER", koRoundIndex: 0, pairings: [game(1, "B", "D")] });
+    const tx = fakeTx([r1, r2, r3]);
+    const snapshot = await snapshotKoOutcome(tx, "r1");
+    setResult(r1, 2, "BLACK_WIN");
+    expect(await koOutcomeChangeBlock(tx, snapshot)).toBeNull();
+    expect([r2, r3].map((r) => [r.pairings[0].whitePlayerId, r.pairings[0].blackPlayerId])).toEqual([["A", "D"], ["B", "C"]]);
+  });
+
+  it("refuses a change that gives a match another winner once the next match has a result", async () => {
+    const { r1, r2, tx } = bracket();
+    r2.pairings[0].result = "DRAW";
     const snapshot = await snapshotKoOutcome(tx, "r1");
     setResult(r1, 1, "BLACK_WIN");
     const block = await koOutcomeChangeBlock(tx, snapshot);
@@ -155,7 +193,7 @@ describe("snapshotKoOutcome + koOutcomeChangeBlock", () => {
   it("reads a knockout stage of a pipeline through the stage's system, and only that stage's rounds", async () => {
     const r1 = round(1, { stageId: "s1", koBracketType: null, koRoundIndex: null, pairings: [game(1, "A", "B", "WHITE_WIN")] });
     const r2 = round(2, { stageId: "s2", koBracketType: null, koRoundIndex: null, pairings: [game(1, "A", "B", "WHITE_WIN")] });
-    const r3 = round(3, { stageId: "s2", koBracketType: null, koRoundIndex: null, pairings: [game(1, "A", "C")] });
+    const r3 = round(3, { stageId: "s2", koBracketType: null, koRoundIndex: null, pairings: [game(1, "A", "C", "DRAW")] });
     // Swiss stage s1: nothing.
     expect(await snapshotKoOutcome(fakeTx([r1, r2, r3], "SWISS", "SWISS"), "r1")).toBeNull();
     // Knockout stage s2: round 3 depends on round 2.
@@ -168,7 +206,7 @@ describe("snapshotKoOutcome + koOutcomeChangeBlock", () => {
   it("double elimination: the loser bracket round counts as a later round of the winner round", async () => {
     const r1 = round(1, { pairings: [game(1, "A", "B", "WHITE_WIN"), game(2, "C", "D", "WHITE_WIN")] });
     const r2 = round(2, { pairings: [game(1, "A", "C")] });
-    const r3 = round(3, { koBracketType: "LOSER", koRoundIndex: 0, pairings: [game(1, "B", "D")] });
+    const r3 = round(3, { koBracketType: "LOSER", koRoundIndex: 0, pairings: [game(1, "B", "D", "WHITE_WIN")] });
     const tx = fakeTx([r1, r2, r3]);
     const snapshot = await snapshotKoOutcome(tx, "r1");
     setResult(r1, 2, "BLACK_WIN");
@@ -184,7 +222,7 @@ describe("snapshotKoOutcome + koOutcomeChangeBlock", () => {
       pairings: [game(1, "A", "B", "DRAW")],
     });
     // Armageddon drawn: black (B) advances.
-    const r3 = round(3, { koRoundIndex: 1, pairings: [game(1, "B", "C")] });
+    const r3 = round(3, { koRoundIndex: 1, pairings: [game(1, "B", "C", "DRAW")] });
     const tx = fakeTx([r1, r2, r3]);
     const snapshot = await snapshotKoOutcome(tx, "r1");
     expect(snapshot?.laterRounds.get("B")).toBe(3);
@@ -199,7 +237,7 @@ describe("snapshotKoOutcome + koOutcomeChangeBlock", () => {
       koManualResolutions: [{ slotNumber: 1, winnerId: "A" }],
       pairings: [game(1, "A", "B", "DRAW"), game(2, "C", "D", "WHITE_WIN")],
     });
-    const r2 = round(2, { pairings: [game(1, "A", "C")] });
+    const r2 = round(2, { pairings: [game(1, "A", "C", "DRAW")] });
     const tx = fakeTx([r1, r2]);
     const snapshot = await snapshotKoOutcome(tx, "r1");
     r1.koManualResolutions = [{ slotNumber: 1, winnerId: "B" }];

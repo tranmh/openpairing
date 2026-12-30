@@ -14,6 +14,7 @@ import { exit, route } from "@/lib/api/route";
 import { lockRoundForResultWrite } from "@/lib/results/apply";
 import { fireNextRoundPaired } from "@/lib/push/next-round";
 import { identityActor, identityIsSubmitter, identityOwnsPlayer, portalIdentity } from "@/lib/access-slips/portal-identity";
+import { ENCOUNTER_PLAYER_RESULTS_CODE, ENCOUNTER_PLAYER_RESULTS_KEY, isEncounterRound } from "@/lib/encounter/player-results";
 import { acceptsPlayerResults, ONLINE_PLAY_RESULTS_CODE, ONLINE_PLAY_RESULTS_KEY } from "@/lib/online/player-results";
 
 /**
@@ -96,7 +97,7 @@ export const POST = route<Params>(
           include: {
             whitePlayer: { select: { id: true, email: true } },
             blackPlayer: { select: { id: true, email: true } },
-            round: { select: { id: true, tournamentId: true, status: true, roundNumber: true } },
+            round: { select: { id: true, tournamentId: true, status: true, roundNumber: true, pairingSystem: true, stageId: true, koRoundIndex: true } },
           },
         },
       },
@@ -117,6 +118,14 @@ export const POST = route<Params>(
       return NextResponse.json(
         { error: t("submissionAlreadyProcessed") },
         { status: 409 }
+      );
+    }
+
+    // Encounters are entered game by game, by the arbiter (docs/plans/swiss-encounters.md).
+    if (await isEncounterRound(db, tournament, submission.pairing.round)) {
+      return NextResponse.json(
+        { error: t(ENCOUNTER_PLAYER_RESULTS_KEY), code: ENCOUNTER_PLAYER_RESULTS_CODE },
+        { status: 409 },
       );
     }
 

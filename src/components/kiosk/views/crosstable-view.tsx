@@ -1,6 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
+import type { LocaleFormat } from "@/lib/locale-format";
 import type { KioskCrosstableSnapshot } from "@/lib/kiosk/snapshots";
 import { formatTeamCrosstableResult, teamCrosstableHasStruck, type CrosstableRow, type TeamCrosstableRow } from "@/lib/reports/crosstable";
 import { StruckLegend, TeamCrosstableResults } from "@/components/reports/struck-result";
@@ -9,7 +11,6 @@ import type { LeagueTableNote } from "@/lib/league/table-notes";
 
 type IndividualRows = CrosstableRow[];
 type TeamRows = TeamCrosstableRow[];
-import { formatScore } from "@/lib/reports/format";
 
 const HEAD: React.CSSProperties = { fontSize: 12 };
 const CELL: React.CSSProperties = { padding: "12px 12px" };
@@ -35,6 +36,7 @@ function shell(children: React.ReactNode) {
  * grouped stage); an ungrouped table renders exactly as before without it.
  */
 function teamCrosstable(
+  format: LocaleFormat,
   rows: TeamRows,
   headers: { team: string; mp: string; struckResult: string; struckLegend: string; deducted: string },
   labelledBy?: string,
@@ -74,7 +76,7 @@ function teamCrosstable(
               <DeductionMark show={row.deducted === true} label={headers.deducted} />
             </td>
             <td className="num right" style={{ ...CELL_RIGHT, fontWeight: 700 }}>
-              {formatScore(row.matchPoints)}
+              {format.score(row.matchPoints)}
             </td>
             {row.cells.map((cell, idx) => (
               <td
@@ -99,6 +101,7 @@ function teamCrosstable(
 
 /** An individual crosstable (see `teamCrosstable` for `labelledBy`). */
 function individualCrosstable(
+  format: LocaleFormat,
   rows: IndividualRows,
   headers: { name: string; rating: string; score: string },
   labelledBy?: string,
@@ -135,7 +138,7 @@ function individualCrosstable(
             <td style={{ ...CELL, fontWeight: i < 3 ? 600 : 500 }}>{row.name}</td>
             <td className="num right" style={{ ...CELL_RIGHT, color: "var(--bg-muted)" }}>{row.rating}</td>
             <td className="num right" style={{ ...CELL_RIGHT, fontWeight: 700 }}>
-              {formatScore(row.score)}
+              {format.score(row.score)}
             </td>
             {row.cells.map((cell, idx) => (
               <td key={idx} className="num center" style={cell === null ? EMPTY_CELL : CELL_CENTER}>
@@ -158,6 +161,7 @@ export function KioskCrosstableView({
   snapshot: KioskCrosstableSnapshot;
 }) {
   const t = useTranslations("kiosk");
+  const format = useFormat();
   const tr = useTranslations("reports");
   const tn = useTranslations("league.notes");
   const teamHeaders = {
@@ -180,13 +184,13 @@ export function KioskCrosstableView({
           ? snapshot.groups.map((g) => (
               <section key={g.groupId} data-testid="kiosk-crosstable-group">
                 <h3 id={`kiosk-cross-group-${g.groupId}`} style={GROUP_HEADING}>{g.label}</h3>
-                {teamCrosstable(g.rows, teamHeaders, `kiosk-cross-group-${g.groupId}`)}
+                {teamCrosstable(format, g.rows, teamHeaders, `kiosk-cross-group-${g.groupId}`)}
               </section>
             ))
           : snapshot.groups.map((g) => (
               <section key={g.groupId} data-testid="kiosk-crosstable-group">
                 <h3 id={`kiosk-cross-group-${g.groupId}`} style={GROUP_HEADING}>{g.label}</h3>
-                {individualCrosstable(
+                {individualCrosstable(format,
                   g.rows,
                   { name: t("name"), rating: t("rating"), score: t("score") },
                   `kiosk-cross-group-${g.groupId}`,
@@ -203,12 +207,12 @@ export function KioskCrosstableView({
 
   if (snapshot.variant === "team") {
     // The league footnotes (Phase 2b review finding 12), as the standings show them.
-    return teamCrosstable(snapshot.rows, teamHeaders, undefined, {
+    return teamCrosstable(format, snapshot.rows, teamHeaders, undefined, {
       notes: snapshot.notes ?? [],
       title: tn("title"),
       text: (note) => tn(note.key, note.params),
     });
   }
 
-  return individualCrosstable(snapshot.rows, { name: t("name"), rating: t("rating"), score: t("score") });
+  return individualCrosstable(format, snapshot.rows, { name: t("name"), rating: t("rating"), score: t("score") });
 }

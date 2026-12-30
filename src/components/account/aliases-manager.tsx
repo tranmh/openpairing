@@ -90,7 +90,7 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
 
   return (
     <div className="bg-form-card">
-      <h4>{t("aliasesHeading")}</h4>
+      <h2>{t("aliasesHeading")}</h2>
       <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 12px" }}>
         {t("aliasesHint")}
       </p>
@@ -158,12 +158,12 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
       </div>
 
       <div>
-        <h4
+        <h3
           className="bg-h3"
           style={{ margin: "0 0 10px" }}
         >
           {t("suggestionsHeading")}
-        </h4>
+        </h3>
         {suggestions.length === 0 ? (
           <p style={{ color: "var(--bg-muted)", fontSize: 12, margin: 0 }}>
             {t("noSuggestions")}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getArchivePlayer } from "@/lib/legacy-archive/queries";
 import { loadRatingHistory } from "@/lib/profile/rating-history";
@@ -29,10 +30,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function fmtDate(d: Date | null): string {
-  return d ? new Date(d).toLocaleDateString() : "—";
-}
-
 function signed(n: number): string {
   return n > 0 ? `+${n}` : String(n);
 }
@@ -53,6 +50,7 @@ export default async function DwzArchivePlayerPage({ params }: PageProps) {
   if (!profile) notFound();
 
   const t = await getTranslations("dwzArchive");
+  const format = await getFormat();
   const { person, evaluations, memberships, gameCount } = profile;
   const history = await loadRatingHistory({ pkz, fideId: null });
 
@@ -137,8 +135,8 @@ export default async function DwzArchivePlayerPage({ params }: PageProps) {
                   </td>
                   <td>{m.clubVkz}</td>
                   <td>{m.spielernummer ?? "—"}</td>
-                  <td>{fmtDate(m.von)}</td>
-                  <td>{m.bis ? fmtDate(m.bis) : t("membershipOpen")}</td>
+                  <td>{(format.day(m.von) || "—")}</td>
+                  <td>{m.bis ? format.day(m.bis) : t("membershipOpen")}</td>
                 </tr>
               ))}
             </tbody>
@@ -168,7 +166,7 @@ export default async function DwzArchivePlayerPage({ params }: PageProps) {
             <tbody>
               {evaluations.map((e) => (
                 <tr key={e.legacyId}>
-                  <td>{fmtDate(e.observedAt ?? e.tournament.finishedOn)}</td>
+                  <td>{(format.day(e.observedAt ?? e.tournament.finishedOn) || "—")}</td>
                   <td>
                     <Link
                       href={`/public/dwz-archive/tournaments/${e.tournament.legacyId}`}

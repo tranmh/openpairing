@@ -36,6 +36,7 @@ export function MobileNav({
   userRole,
 }: MobileNavProps) {
   const t = useTranslations("nav");
+  const ta = useTranslations("a11y");
   // Root-scoped resolver for link labels borrowed from other namespaces
   // (dotted labelKeys, e.g. rankings.presets.default).
   const tRoot = useTranslations();
@@ -67,7 +68,7 @@ export function MobileNav({
           </SheetTitle>
         </SheetHeader>
 
-        <nav className="flex flex-1 flex-col">
+        <nav aria-label={ta("mainNav")} className="flex flex-1 flex-col">
           <div className="flex flex-col gap-0.5 p-2">
             {links.map((link) => {
               const isActive = link.href === activeHref;

@@ -158,7 +158,7 @@ export default async function AccountProfilePage() {
         }
       />
       <div className="bg-2col">
-        <main className="main">
+        <div className="main">
           <ProfileForm initial={initial} />
           <AliasesManager initialClaimed={aliases} />
           <PlayerProfilesTab
@@ -177,7 +177,7 @@ export default async function AccountProfilePage() {
             })}
           />
           <div className="bg-form-card">
-            <h4>{tPlayerProfile("unclaimedLinkedPlayers")}</h4>
+            <h2>{tPlayerProfile("unclaimedLinkedPlayers")}</h2>
             <p
               style={{
                 color: "var(--bg-muted)",
@@ -199,7 +199,6 @@ export default async function AccountProfilePage() {
                       <div style={{ fontWeight: 500 }}>{g.name}</div>
                       <div
                         style={{
-                          fontFamily: "var(--bg-mono)",
                           fontSize: 11,
                           color: "var(--bg-muted)",
                           marginTop: 2,
@@ -219,7 +218,7 @@ export default async function AccountProfilePage() {
               </ul>
             )}
           </div>
-        </main>
+        </div>
         <aside className="side">
           <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>
             {t("pageTitle")}

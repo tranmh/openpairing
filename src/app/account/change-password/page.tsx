@@ -57,7 +57,7 @@ export default function ChangePasswordPage() {
       }}
     >
       <div className="bg-form-card" style={{ width: "100%", maxWidth: 420, marginBottom: 0 }}>
-        <h4>{t("changePasswordTitle")}</h4>
+        <h2>{t("changePasswordTitle")}</h2>
         <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 16px" }}>
           {t("changePasswordDescription")}
         </p>

@@ -208,7 +208,7 @@ export function RegisterClient({
 
           {teamRegistrationEnabled && teamRegistrations.length > 0 && (
             <div className="bg-form-card">
-              <h4 style={{ marginBottom: 12 }}>{treg("yourTeamRegistrations")}</h4>
+              <h2 style={{ marginBottom: 12 }}>{treg("yourTeamRegistrations")}</h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {teamRegistrations.map((reg) => (
                   <div
@@ -251,7 +251,7 @@ export function RegisterClient({
 
           {portalData.registrations.length > 0 && (
             <div className="bg-form-card">
-              <h4 style={{ marginBottom: 12 }}>{treg("yourRegistrations")}</h4>
+              <h2 style={{ marginBottom: 12 }}>{treg("yourRegistrations")}</h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {portalData.registrations.map((reg) => (
                   <div

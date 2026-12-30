@@ -6,7 +6,11 @@ import { countUnpairedPlayers } from "./pairing-editor-logic";
 import { useChecklist } from "./use-checklist";
 import { ChecklistPanel } from "./checklist-panel";
 import type { RoundData, RoundSummary } from "./pairing-types";
+import { encounterConfigOfRound, type EncounterColumns } from "@/lib/encounter/config";
 import { PairingsTable } from "./pairings-table";
+import { BoardNotices, type FixedBoardMap } from "./board-notices";
+import { QuickResults } from "./quick-results";
+import { useBoardMove } from "./use-board-move";
 import {
   computeRoundGates,
   deletedWholeSchedule,
@@ -45,7 +49,6 @@ import { useReadiness } from "@/components/blocks/use-readiness";
 
 // Tests and callers import these from this module.
 export { PairingsTable } from "./pairings-table";
-export { formatPairedTime } from "./pairing-types";
 
 interface PairingsViewProps {
   tournamentId: string;
@@ -115,6 +118,10 @@ interface PairingsViewProps {
    * so a real tournament's DOM is unchanged.
    */
   isTestCopy?: boolean;
+  /** Player id → fixed board. */
+  fixedBoards?: FixedBoardMap;
+  /** The tournament's encounter columns (several games per Swiss round); absent = one game. */
+  encounter?: EncounterColumns;
 }
 
 // --- Component ---
@@ -145,8 +152,11 @@ export function PairingsView({
   generationSuppressed = false,
   stageRoundBudget,
   isTestCopy = false,
+  encounter,
+  fixedBoards = {},
 }: PairingsViewProps) {
   const t = useTranslations("pairing");
+  const tEncounter = useTranslations("encounter");
   const tc = useTranslations("common");
   const round = useRoundData(tournamentId, initialRounds, { adapter: PAIRING_ROUND_ADAPTER });
   const {
@@ -159,6 +169,7 @@ export function PairingsView({
     setRounds,
     currentScores,
   } = round;
+  const encounterConfig = roundData && encounterConfigOfRound({ ...encounter, type: tournamentType }, roundData);
   const blocked = useBlockedAction();
   const editor = usePairingEditor(tournamentId, round, blocked);
   const { editMode, localPairings } = editor;
@@ -209,6 +220,7 @@ export function PairingsView({
     },
   });
   const colorSwap = useColorSwap({ tournamentId, round });
+  const { handleMoveBoard } = useBoardMove({ tournamentId, round });
   const { colorSwapPairingId, requestColorSwap } = colorSwap;
   const [selectedHostId, setSelectedHostId] = useState<string>(rrHostPlayerId ?? "");
 
@@ -462,7 +474,17 @@ export function PairingsView({
             editor={editor}
           />
         ) : (
+          <>
+          {encounterConfig && (
+            <p style={{ fontSize: 13, color: "var(--bg-muted)", marginBottom: 8 }}>{tEncounter("entryHint")}</p>
+          )}
+          {!readOnly && roundData.status !== "COMPLETED" && (
+            <BoardNotices rows={roundData.pairings} fixedBoards={fixedBoards} onMove={handleMoveBoard} />
+          )}
+          <QuickResults enabled={!encounterConfig && !readOnly && roundData.status !== "COMPLETED" && roundData.pairings.some((p) => p.blackPlayer)}>
           <PairingsTable
+            onMoveBoard={readOnly || roundData.status === "COMPLETED" ? undefined : handleMoveBoard}
+            encounter={encounterConfig}
             pairings={roundData.pairings}
             status={roundData.status}
             sortingDisplay={sortingDisplay}
@@ -482,6 +504,8 @@ export function PairingsView({
                 : null
             }
           />
+          </QuickResults>
+          </>
         )
       ) : null}
         </>

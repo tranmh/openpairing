@@ -9,10 +9,9 @@ import type { StatusKind } from "@/components/board-grid";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -40,6 +39,7 @@ export default async function ResultSubmissionsPage({
   if (!session?.user) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -97,7 +97,7 @@ export default async function ResultSubmissionsPage({
       whitePlayer: { select: { id: true, name: true } },
       blackPlayer: { select: { id: true, name: true } },
     },
-    orderBy: [{ round: { roundNumber: "asc" } }, { boardNumber: "asc" }],
+    orderBy: [{ round: { roundNumber: "asc" } }, { boardNumber: "asc" }, { koMatchNumber: "asc" }],
   });
   const openPairings = openPairingRows.map((p) => ({
     id: p.id,

@@ -14,7 +14,6 @@ export const contentAz: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "İctimai turnir səhifəsi",
-      "icon": "🌐",
       "items": [
         {
           "title": "Canlı turnir cədvəli və sıralamalar",
@@ -62,7 +61,6 @@ export const contentAz: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Oyun zalında kiosk ekranı",
-      "icon": "📺",
       "items": [
         {
           "title": "Kiosk nədir?",
@@ -89,7 +87,6 @@ export const contentAz: HelpContent = {
     {
       "id": "online-registration",
       "title": "Onlayn qeydiyyat",
-      "icon": "📝",
       "items": [
         {
           "title": "Özünüqeydiyyat",
@@ -111,7 +108,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-portal",
       "title": "Oyunçu portalı və hesab",
-      "icon": "🔑",
       "items": [
         {
           "title": "Sehrli link ilə giriş",
@@ -156,7 +152,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-profile",
       "title": "İctimai oyunçu profili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profil səhifəsi /public/players/…",
@@ -183,7 +178,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Məqamlar, xatırlatmalar və hesabatlar",
-      "icon": "✨",
       "items": [
         {
           "title": "Məqamlar və paylaşım kartları",
@@ -230,7 +224,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Məlumatlarınız və hüquqlarınız (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Məlumatların ixracı",
@@ -251,7 +244,6 @@ export const contentAz: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Gəliş qeydi",
-      "icon": "✅",
       "items": [
         {
           "title": "QR kod ilə gəliş qeydi",
@@ -262,7 +254,6 @@ export const contentAz: HelpContent = {
     {
       "id": "result-submission",
       "title": "Nəticə göndərişi",
-      "icon": "📊",
       "items": [
         {
           "title": "Nəticələrin göndərilməsi",
@@ -294,7 +285,6 @@ export const contentAz: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Turnir cədvəli və əlavə göstəricilər",
-      "icon": "🏆",
       "items": [
         {
           "title": "Sıralama necə işləyir?",
@@ -339,7 +329,6 @@ export const contentAz: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Çarpaz cədvəlin oxunması",
-      "icon": "📋",
       "items": [
         {
           "title": "Çarpaz cədvəl nəyi göstərir?",
@@ -350,7 +339,6 @@ export const contentAz: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Çoxmərhələli Turnirlər",
-      "icon": "🔗",
       "items": [
         {
           "title": "Bir turnirdə seçmə və final",
@@ -384,7 +372,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Reytinq siyahıları və oyunçu statistikası",
-      "icon": "🧮",
       "items": [
         {
           "title": "DWZ və Elo üzrə reytinq siyahıları",
@@ -434,7 +421,6 @@ export const contentAz: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Klublar və ümumi statistika",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Klub kataloqu",
@@ -465,7 +451,6 @@ export const contentAz: HelpContent = {
     {
       "id": "more-features",
       "title": "Oyunçular üçün daha çox xüsusiyyət",
-      "icon": "✨",
       "items": [
         {
           "title": "Uduzan çıxır turnirləri",
@@ -546,7 +531,6 @@ export const contentAz: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Turnirin yaradılması",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turnir formatları",
@@ -583,7 +567,6 @@ export const contentAz: HelpContent = {
     {
       "id": "events",
       "title": "Tədbirlər",
-      "icon": "📅",
       "items": [
         {
           "title": "Tədbir nədir?",
@@ -617,7 +600,6 @@ export const contentAz: HelpContent = {
     {
       "id": "player-management",
       "title": "Oyunçuların idarə edilməsi",
-      "icon": "👥",
       "items": [
         {
           "title": "Oyunçuların əlavə edilməsi",
@@ -651,7 +633,6 @@ export const contentAz: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Reytinq siyahıları",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE siyahıları",
@@ -674,7 +655,6 @@ export const contentAz: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Turnir zamanı reytinqlərin yenilənməsi",
-      "icon": "🪜",
       "items": [
         {
           "title": "Dondurulmuş başlanğıc reytinqi (turnir DWZ-si)",
@@ -721,7 +701,6 @@ export const contentAz: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Cütləşdirmə proqramları",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentAz: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Əlavə göstərici sistemləri",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Konfiqurasiya",
@@ -765,7 +743,6 @@ export const contentAz: HelpContent = {
     {
       "id": "round-management",
       "title": "Turların idarə edilməsi",
-      "icon": "🔄",
       "items": [
         {
           "title": "Turların yaradılması və cütləşmə",
@@ -806,7 +783,6 @@ export const contentAz: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Nəticə daxiletmə rejimləri",
-      "icon": "📝",
       "items": [
         {
           "title": "Hakim təsdiqi",
@@ -832,7 +808,6 @@ export const contentAz: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Komanda turnirləri",
-      "icon": "🏅",
       "items": [
         {
           "title": "Komandaların idarə edilməsi",
@@ -855,7 +830,6 @@ export const contentAz: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kateqoriyalar və mükafatlar",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Yaş kateqoriyaları (gənclər)",
@@ -894,7 +868,6 @@ export const contentAz: HelpContent = {
     {
       "id": "registration-management",
       "title": "Qeydiyyatın idarə edilməsi",
-      "icon": "📋",
       "items": [
         {
           "title": "Onlayn qeydiyyatların idarə edilməsi",
@@ -914,7 +887,6 @@ export const contentAz: HelpContent = {
     {
       "id": "publishing",
       "title": "Dərc etmə",
-      "icon": "🌐",
       "items": [
         {
           "title": "Turnirin dərc edilməsi",
@@ -937,7 +909,6 @@ export const contentAz: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Hesabatlar və ixrac",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Çarpaz cədvəl",
@@ -963,7 +934,6 @@ export const contentAz: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kioskun qurulması (zal ekranı)",
-      "icon": "📺",
       "items": [
         {
           "title": "Quraşdırma səhifəsi",
@@ -1001,7 +971,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF və SWT İxracı",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ İxracı (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentAz: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Ehtiyat nüsxə və alətlər",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Turnirin ehtiyat nüsxəsi",
@@ -1058,7 +1026,6 @@ export const contentAz: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM turnirləri",
-      "icon": "🎯",
       "items": [
         {
           "title": "Qruplara bölgü",
@@ -1086,7 +1053,6 @@ export const contentAz: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Uduzan çıxır turnirləri",
-      "icon": "🥇",
       "items": [
         {
           "title": "Yerləşdirmə və turnir şəbəkəsinin yaradılması",
@@ -1112,7 +1078,6 @@ export const contentAz: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Əməkdaşlar və icazələr",
-      "icon": "🤝",
       "items": [
         {
           "title": "Əməkdaşların dəvət edilməsi",
@@ -1140,7 +1105,6 @@ export const contentAz: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "SwissChess faylından idxal və yeniləmə",
-      "icon": "🔄",
       "items": [
         {
           "title": "Hansı fayl?",
@@ -1170,7 +1134,6 @@ export const contentAz: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "TRF-dən turnir yaratmaq",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF idxalı",
@@ -1200,7 +1163,6 @@ export const contentAz: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "İctimai hakim profili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profil səhifəsi /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentAz: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Təhlükəli zona (sıfırlama və silmə)",
-      "icon": "💣",
       "items": [
         {
           "title": "Kim nə edə bilər",
@@ -1271,7 +1232,6 @@ export const contentAz: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Çoxmərhələli turnirlər: mərhələlər ardıcıllığının qurulması",
-      "icon": "🔗",
       "items": [
         {
           "title": "Mərhələ nədir?",
@@ -1328,7 +1288,6 @@ export const contentAz: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Çoxmərhələli turnirlər: keçidlər və yekun sıralama",
-      "icon": "🏁",
       "items": [
         {
           "title": "Mərhələ addımları",
@@ -1385,7 +1344,6 @@ export const contentAz: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Uduzan çıxır variantları: iki məğlubiyyətə qədər sistem və tay-breyklər",
-      "icon": "🌳",
       "items": [
         {
           "title": "Bir və iki məğlubiyyətə qədər uduzan çıxır",
@@ -1416,7 +1374,7 @@ export const contentAz: HelpContent = {
         },
         {
           "title": "Tay-breyk turu necə keçir",
-          "content": "Növbəti raund yaratdığınız zaman sistem yalnız heç-heçə edilmiş matçlar üçün ayrıca taybreyk raundu yaradır - yalnız təsirə məruz qalan cütləşmələri ehtiva edir və onun mərhələsi ilə işarələnir (sürətli pley-off, blits-pley-off, armageddon). Həmin raundda oynayın, sonra növbəti raundu yenidən yaradın. Komandalar üçün sürətli və blits bütün lövhələri təkrar oynayır, armageddon isə yalnız lövhə 1-dir, heç-heçə əmsalı qonaq komandaya gedir."
+          "content": "Növbəti raund yaratdığınız zaman sistem yalnız heç-heçə edilmiş matçlar üçün ayrıca taybreyk raundu yaradır - yalnız təsirə məruz qalan cütləşmələri ehtiva edir və onun mərhələsi ilə işarələnir (sürətli pley-off, blits-pley-off, armageddon). Həmin raundda oynayın, sonra növbəti raundu yenidən yaradın. Komandalar üçün sürətli və blits bütün lövhələri təkrar oynayır, armageddon isə yalnız lövhə 1-dir, heç-heçə əmsalı qonaq komandaya gedir. Fərdi turnirlərdə bu raund matç bərabər bitən kimi avtomatik yaranır."
         },
         {
           "title": "Heç-heçə bitmiş görüşlərin əl ilə həlli",
@@ -1439,7 +1397,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: siyahı, önizləmə və hesabat faylı",
-      "icon": "🧾",
       "items": [
         {
           "title": "DWZ siyahısı haradan gəlir",
@@ -1493,7 +1450,6 @@ export const contentAz: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Sehrbaz & Ekspert rejimi",
-      "icon": "🧭",
       "items": [
         {
           "title": "Addım-addım sehrbaz",
@@ -1518,7 +1474,6 @@ export const contentAz: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Canlı Oyun Yayımı",
-      "icon": "🎥",
       "items": [
         {
           "title": "Üç mənbə növü",
@@ -1564,7 +1519,6 @@ export const contentAz: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Şəkillər, fotolar və turnir mətni",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner & foto qalereyası",
@@ -1600,7 +1554,6 @@ export const contentAz: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Fəaliyyət jurnalı və nəticə etirazları",
-      "icon": "📜",
       "items": [
         {
           "title": "Turnirin tarixi",
@@ -1632,7 +1585,6 @@ export const contentAz: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Ehtiyat nüsxələr, bərpa və idxal",
-      "icon": "💾",
       "items": [
         {
           "title": "Avtomatik bərpa nöqtələri",
@@ -1666,7 +1618,6 @@ export const contentAz: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Onu aktivləşdirmək və rejimi seçmək",
@@ -1694,7 +1645,6 @@ export const contentAz: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Turnir Günü üçün Əlavə Alətlər",
-      "icon": "🧰",
       "items": [
         {
           "title": "Digər hakimlərin turnirlərinə baxış",
@@ -1736,7 +1686,6 @@ export const contentAz: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "1-ci turdan əvvəl yoxlamalar və UX köməkçiləri",
-      "icon": "⚠️",
       "items": [
         {
           "title": "1-ci turdan əvvəl sıralama xəbərdarlığı",
@@ -1771,7 +1720,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Admin panelinin icmalı",
-      "icon": "🛡️",
       "items": [
         {
           "title": "/admin vasitəsilə giriş",
@@ -1797,7 +1745,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Başqa istifadəçi adından daxil olma",
-      "icon": "🎭",
       "items": [
         {
           "title": "Başqa istifadəçi kimi daxil olmaq",
@@ -1822,7 +1769,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-users",
       "title": "İstifadəçilərin idarə edilməsi",
-      "icon": "👤",
       "items": [
         {
           "title": "İstifadəçilərin siyahısı və yaradılması",
@@ -1848,7 +1794,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Fon işləri və əl ilə işə salma",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Tapşırıqların işə salınması",
@@ -1879,7 +1824,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-system",
       "title": "Sistem statusu",
-      "icon": "📈",
       "items": [
         {
           "title": "Verilənlər bazası və miqrasiyalar",
@@ -1905,7 +1849,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Xəta bildirişləri",
-      "icon": "📧",
       "items": [
         {
           "title": "Alıcı",
@@ -1945,7 +1888,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Kataloqlar, reytinq siyahıları və audit jurnalı",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Əlavə admin nişanları",
@@ -1975,7 +1917,6 @@ export const contentAz: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Reytinq siyahısının idxalı (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Qismən xətada davam etmə",
@@ -1999,7 +1940,6 @@ export const contentAz: HelpContent = {
     {
       "id": "mcp",
       "title": "Süni intellekt köməkçiləri (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "MCP serverinin təklif etdikləri",
@@ -2043,7 +1983,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Layihə strukturu və konvensiyalar",
-      "icon": "📁",
       "items": [
         {
           "title": "Qovluqlar",
@@ -2062,7 +2001,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM skriptləri",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Verilənlər bazası və Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Miqrasiya yaratmaq",
@@ -2108,7 +2045,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testlər",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest quraşdırılması",
@@ -2135,7 +2071,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Genişləndirmə nöqtələri",
-      "icon": "🧩",
       "items": [
         {
           "title": "Cütləşdirmə proqramının əlavə edilməsi",
@@ -2154,7 +2089,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Beynəlmiləlləşdirmə",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl quraşdırılması",
@@ -2169,7 +2103,6 @@ export const contentAz: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "İnstrumentasiya və autentifikasiya",
-      "icon": "🔬",
       "items": [
         {
           "title": "Server başlanğıc hook-ları",

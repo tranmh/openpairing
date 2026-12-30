@@ -11,7 +11,6 @@ import {
   loadCrosstableRounds,
   loadTeamCrosstableRounds,
 } from "@/lib/reports/crosstable-rounds";
-import { formatScore } from "@/lib/reports/format";
 import { formatTeamCrosstableResult, teamCrosstableHasStruck } from "@/lib/reports/crosstable";
 import { teamProgressHasStruck } from "@/lib/reports/progress";
 import { StruckLegend, StruckText, TeamCrosstableResults } from "@/components/reports/struck-result";
@@ -29,6 +28,7 @@ import {
 import { loadKnockoutProgressTable } from "@/lib/reports/knockout-progress-data";
 import { formatKnockoutProgressCell, knockoutProgressColumnLabel } from "@/lib/reports/knockout-progress";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { loadChromeData } from "@/lib/public/chrome-data";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -338,19 +338,21 @@ async function IndividualCrosstable({
 
   const rows = buildCrosstableMatrix(standings.rows, roundPairings);
   const tr = await getTranslations("reports");
+  const tCount = await getTranslations("count");
   const tc = await getTranslations("common");
   const ts = await getTranslations("standings");
   const tT = await getTranslations("tournament");
+  const format = await getFormat();
 
   return (
     <>
       {group && groupId ? (
         <GroupHeading group={group} groupId={groupId}>
-          {rows.length} {tc("players").toLowerCase()}
+          {tCount("players", { count: rows.length })}
         </GroupHeading>
       ) : (
         <h2 className="bg-h2" style={{ marginBottom: 14 }}>
-          {tr("crosstable")} <span className="count">{rows.length} {tc("players").toLowerCase()}</span>
+          {tr("crosstable")} <span className="count">{tCount("players", { count: rows.length })}</span>
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
@@ -378,7 +380,7 @@ async function IndividualCrosstable({
                   {row.rating}
                 </td>
                 <td className="num right" style={{ fontWeight: 700 }}>
-                  {formatScore(row.score)}
+                  {format.score(row.score)}
                 </td>
                 {row.cells.map((cell, colIdx) => (
                   <td
@@ -436,18 +438,20 @@ async function TeamCrosstable({
   // The league footnotes of the table (Phase 2b review finding 12).
   const notes = await loadLeagueTableNotes(tournamentId, teamStandings.rows, round, undefined, scoreStandings.reportCounts);
   const tr = await getTranslations("reports");
+  const tCount = await getTranslations("count");
   const tt = await getTranslations("team");
   const ts = await getTranslations("standings");
+  const format = await getFormat();
 
   return (
     <>
       {group && groupId ? (
         <GroupHeading group={group} groupId={groupId}>
-          {teamRows.length} {tt("team").toLowerCase()}
+          {tCount("teams", { count: teamRows.length })}
         </GroupHeading>
       ) : (
         <h2 className="bg-h2" style={{ marginBottom: 14 }}>
-          {tr("crosstable")} <span className="count">{teamRows.length} {tt("team").toLowerCase()}</span>
+          {tr("crosstable")} <span className="count">{tCount("teams", { count: teamRows.length })}</span>
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
@@ -474,7 +478,7 @@ async function TeamCrosstable({
                   <TranslatedDeductionMark show={row.deducted} />
                 </td>
                 <td className="num right" style={{ fontWeight: 700 }}>
-                  {formatScore(row.matchPoints)}
+                  {format.score(row.matchPoints)}
                 </td>
                 {row.cells.map((cell, colIdx) => (
                   <td
@@ -488,7 +492,7 @@ async function TeamCrosstable({
                   >
                     {cell === null
                       ? "X"
-                      : <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, formatScore)} label={tr("struckResult")} />}
+                      : <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, format.score)} label={tr("struckResult")} />}
                   </td>
                 ))}
               </tr>
@@ -572,6 +576,7 @@ async function IndividualProgress({
 }) {
   const table = await loadProgressTable(tournamentId, { upToRound: round, scope });
   const tr = await getTranslations("reports");
+  const tCount = await getTranslations("count");
   const tc = await getTranslations("common");
   const colors = { white: tr("progressColorWhite"), black: tr("progressColorBlack") };
 
@@ -579,13 +584,13 @@ async function IndividualProgress({
     <>
       {group && groupId ? (
         <GroupHeading group={group} groupId={groupId}>
-          {table.rows.length} {tc("players").toLowerCase()}
+          {tCount("players", { count: table.rows.length })}
         </GroupHeading>
       ) : (
         <h2 className="bg-h2" style={{ marginBottom: 14 }}>
           {tr("progressTable")}{" "}
           <span className="count">
-            {table.rows.length} {tc("players").toLowerCase()}
+            {tCount("players", { count: table.rows.length })}
           </span>
         </h2>
       )}
@@ -658,19 +663,20 @@ async function TeamProgress({
 }) {
   const table = await loadTeamProgressTable(tournamentId, { upToRound: round, scope, publicView: true });
   const tr = await getTranslations("reports");
+  const tCount = await getTranslations("count");
   const tt = await getTranslations("team");
 
   return (
     <>
       {group && groupId ? (
         <GroupHeading group={group} groupId={groupId}>
-          {table.rows.length} {tt("team").toLowerCase()}
+          {tCount("teams", { count: table.rows.length })}
         </GroupHeading>
       ) : (
         <h2 className="bg-h2" style={{ marginBottom: 14 }}>
           {tr("progressTable")}{" "}
           <span className="count">
-            {table.rows.length} {tt("team").toLowerCase()}
+            {tCount("teams", { count: table.rows.length })}
           </span>
         </h2>
       )}
@@ -756,6 +762,7 @@ async function KnockoutProgress({
     ...(isTeamSystem(system) ? { publicView: true } : {}),
   });
   const tr = await getTranslations("reports");
+  const tCount = await getTranslations("count");
   const tk = await getTranslations("knockout");
   const tc = await getTranslations("common");
   const tt = await getTranslations("team");
@@ -771,7 +778,7 @@ async function KnockoutProgress({
       <h2 className="bg-h2" style={{ marginBottom: 14 }}>
         {tr("progressTable")}{" "}
         <span className="count">
-          {table.rows.length} {(table.team ? tt("team") : tc("players")).toLowerCase()}
+          {tCount(table.team ? "teams" : "players", { count: table.rows.length })}
         </span>
       </h2>
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>

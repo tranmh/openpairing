@@ -4,6 +4,7 @@
  * src/lib/results/validate.ts, the transaction bodies in
  * src/lib/results/entry.ts.
  */
+import type { KoGamesConfig } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { updateResultsSchema, updateTeamResultsSchema } from "@/lib/validations/round";
@@ -12,6 +13,8 @@ import { createAutoBackup } from "@/lib/backup";
 import { classifyChanges, validateIndividualResults, validateTeamBoardResults } from "@/lib/results/validate";
 import { loadStagePairingSystem } from "@/lib/results/round-system";
 import { enterIndividualResultsTx, enterTeamResultsTx, TEAM_RESULT_PAIRING_INCLUDE } from "@/lib/results/entry";
+import { planResultEntries } from "@/lib/results/encounter-entry";
+import { encounterConfigOfRound, type EncounterColumns } from "@/lib/encounter/config";
 import { logAudit, userActor } from "@/lib/audit";
 import { syncTournamentStatus } from "@/lib/tournament-status";
 import { ROUND_WRITE_TX } from "@/lib/tx-policy";
@@ -19,6 +22,9 @@ import { fireNextRoundPaired } from "@/lib/push/next-round";
 import { approveMatchesOfDirectorEntry, logReport, type DirectorEntryReportChange } from "@/lib/league/match-report-apply";
 import { recheckSameDayPartnersOfBoards, recordReportFindingsOfBoards } from "@/lib/league/report-findings";
 import { fireMatchResult } from "@/lib/push/change";
+import { syncKoTiebreaks } from "@/lib/pairing/round-generation/ko-tiebreak-auto";
+import { isAcknowledged, parseAcknowledgements } from "@/lib/blocks/acks";
+import type { RecalculateRequest } from "@/lib/results/ko-recalculate";
 import { getRound, refuse, refusePreCheck, type PatchContext } from "./shared";
 
 /** The user id of the PATCH's session (null: none). */
@@ -145,8 +151,9 @@ export async function enterTeamResults(ctx: PatchContext, body: unknown, options
 /** Individual tournaments (SWISS, ROUND_ROBIN, WAM, KNOCKOUT): enter or override game results. */
 export async function enterIndividualResults(
   ctx: PatchContext,
-  tournament: { type: TournamentType; koGamesPerMatch: number } | null,
+  tournament: ({ type: TournamentType } & KoGamesConfig & Partial<EncounterColumns>) | null,
   body: unknown,
+  searchParams: URLSearchParams | null = null,
 ) {
   const { id, roundNumber, session, round } = ctx;
   const { results } = updateResultsSchema.parse(body);
@@ -157,24 +164,27 @@ export async function enterIndividualResults(
     return refusePreCheck(ctx, { ok: false, code: "INVALID", error: resultError });
   }
 
-  // Snapshot prior pairing results to decide the auto-backup (overrides
+  // A knockout stage of a Swiss pipeline keeps tournament.type SWISS: the
+  // round's own system decides the completion rule (round-system.ts) and
+  // whether its pairings are encounters (docs/plans/swiss-encounters.md).
+  const stagePairingSystem = await loadStagePairingSystem(db, round);
+
+  // Classify against the prior results to decide the auto-backup (overrides
   // only). Validation, classification and the audit are repeated on the
   // games as locked inside the transaction.
-  const beforePairingResults = new Map(
-    round.pairings.map((p) => [p.id, p.result]),
+  const individualChanges = planResultEntries(
+    round.pairings,
+    results,
+    encounterConfigOfRound(tournament, { ...round, stagePairingSystem }),
   );
-
-  const individualChanges = classifyChanges(
-    beforePairingResults,
-    results.map((r) => ({ id: r.pairingId, result: r.result })),
-  );
+  if (!individualChanges.ok) {
+    return refusePreCheck(ctx, { ok: false, code: "INVALID", error: individualChanges.error });
+  }
   if (individualChanges.overrideCount > 0) {
     await createAutoBackup(id, "RESULT_OVERRIDDEN", roundNumber);
   }
-  // A knockout stage of a Swiss pipeline keeps tournament.type SWISS: the
-  // round's own system decides the completion rule (round-system.ts).
-  const stagePairingSystem = await loadStagePairingSystem(db, round);
 
+  const recalculate: RecalculateRequest = { accepted: isAcknowledged("KO_RESULT_RECALCULATE", parseAcknowledgements({ searchParams, body })) };
   const completed = await db.$transaction(async (tx) => {
     // The round lock, the games re-validated and classified as locked, the
     // writes and the round status (lib); a refusal rolls back.
@@ -184,6 +194,7 @@ export async function enterIndividualResults(
       tournament,
       results,
       overridesBefore: individualChanges.overrideCount,
+      recalculate,
     });
     if (!lockedChanges.ok) return refuse(ctx, lockedChanges);
 
@@ -199,9 +210,11 @@ export async function enterIndividualResults(
           overrideCount: lockedChanges.overrideCount,
           changes: lockedChanges.changes.map((c) => ({
             pairingId: c.id,
+            ...(c.game === undefined ? {} : { game: c.game }),
             from: c.from,
             to: c.to,
           })),
+          ...(recalculate.done ? { bracketsRecalculated: { ...recalculate.done } } : {}),
         },
       },
       tx,
@@ -212,6 +225,8 @@ export async function enterIndividualResults(
   // Auto-finish the tournament once the final round's results are all in (or
   // revert if a result was cleared). No-op for knockout.
   await syncTournamentStatus(id);
+  // A level knockout match gets its tiebreak games at once (none elsewhere).
+  await syncKoTiebreaks(id, roundNumber);
   // The next round of a schedule is announced when this one completes.
   if (completed) fireNextRoundPaired(id, roundNumber);
 

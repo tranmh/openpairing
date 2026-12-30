@@ -35,6 +35,8 @@ import { SET_STATUS_MESSAGE_KEYS } from "@/lib/tournament-settings/set-status";
 import { MOVE_REFUSAL_KEYS } from "@/lib/player-move";
 import { DIVISION_SETTINGS_MESSAGE_KEYS } from "@/lib/league/division-settings";
 import { ROLLOVER_REFUSAL_CODES } from "@/lib/league/rollover";
+import { BID_REFUSALS } from "@/lib/knockout/armageddon-bids";
+import { CLUB_RATING_ERRORS } from "@/lib/club-rating/error-keys";
 
 /**
  * Lib functions that return a bare i18n key (`{ code }`, `messageKey`) for a
@@ -99,6 +101,11 @@ const LIB_KEYS: { source: string; ns: string; keys: readonly string[] }[] = [
   { source: "league/division-settings.ts", ns: "tournamentApi", keys: DIVISION_SETTINGS_MESSAGE_KEYS },
   // Season rollover: the plan's refusals, translated by the rollover dialog.
   { source: "league/rollover.ts (refusals)", ns: "leagueRollover", keys: ROLLOVER_REFUSAL_CODES.map((c) => `refusal.${c}`) },
+  // Bids for Black in an Armageddon, and the games per knockout round.
+  { source: "knockout/armageddon-bids.ts", ns: "tournamentApi", keys: BID_REFUSALS },
+  { source: "knockout/round-games-change.ts", ns: "tournamentApi", keys: ["koGamesPlayed"] },
+  // The club rating routes' refusals (`refuseClubRating`).
+  { source: "club-rating/error-keys.ts", ns: "clubRating", keys: CLUB_RATING_ERRORS.map((c) => `errors.${c}`) },
 ];
 
 const BUNDLES = { en, de } as Record<string, Record<string, unknown>>;

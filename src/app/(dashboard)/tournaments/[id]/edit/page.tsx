@@ -9,16 +9,16 @@ import { STAGE_SYSTEMS, isBracketSystem, isKnockoutSystem, isLeagueDivisionType,
 import { teamOptionPatch } from "@/lib/team/system-options";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
+import { ENCOUNTER_SELECT } from "@/lib/encounter/config";
 import { isChess960SettingsLocked, isOnlineSettingsLocked } from "@/lib/tournament-settings/settings-locks";
 import {
   RUNNING_ONLINE_GAME_STATUSES,
   SETTINGS_LOCK_ROUND_STATUS,
   settingsLockRoundsWhere,
 } from "@/lib/tournament-settings/round-facts";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 /** The systems a bracket is drawn by. */
 const BRACKET_SYSTEMS = STAGE_SYSTEMS.filter((system) => isBracketSystem(system));
@@ -48,6 +48,7 @@ export default async function EditTournamentPage({
   searchParams?: Promise<{ tab?: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
   // `?tab=other`: the resetTournament workaround of an explained block lands
   // on the tab whose danger zone resets the tournament (final review).
   const { tab } = (await searchParams) ?? {};
@@ -145,6 +146,7 @@ export default async function EditTournamentPage({
       checkInEnabled: true,
       resultEntryMode: true,
       onlinePlay: true,
+      ...ENCOUNTER_SELECT,
       onlineBaseMinutes: true,
       onlineIncrementSeconds: true,
       onlineChatEnabled: true,
@@ -162,6 +164,10 @@ export default async function EditTournamentPage({
       koTiebreakBlitzTime: true,
       koTiebreakArmageddonWhiteTime: true,
       koTiebreakArmageddonBlackTime: true,
+      koPlayAllGames: true,
+      koAllStartUpper: true,
+      koArmageddonBidding: true,
+      koArmageddonMaxSeconds: true,
       unratedHandling: true,
       unratedDefaultRating: true,
       chess960: true,
@@ -307,6 +313,13 @@ export default async function EditTournamentPage({
     checkInEnabled: tournament.checkInEnabled,
     resultEntryMode: tournament.resultEntryMode,
     onlinePlay: tournament.onlinePlay,
+    encounterGames: tournament.encounterGames,
+    encounterMode: tournament.encounterMode,
+    encounterDrawsAllowed: tournament.encounterDrawsAllowed,
+    encounterPointsWin: tournament.encounterPointsWin,
+    encounterPointsDraw: tournament.encounterPointsDraw,
+    encounterPointsLoss: tournament.encounterPointsLoss,
+    encounterScoring: tournament.encounterScoring,
     onlineBaseMinutes: tournament.onlineBaseMinutes,
     onlineIncrementSeconds: tournament.onlineIncrementSeconds,
     onlineChatEnabled: tournament.onlineChatEnabled,
@@ -324,6 +337,10 @@ export default async function EditTournamentPage({
     koTiebreakBlitzTime: tournament.koTiebreakBlitzTime,
     koTiebreakArmageddonWhiteTime: tournament.koTiebreakArmageddonWhiteTime,
     koTiebreakArmageddonBlackTime: tournament.koTiebreakArmageddonBlackTime,
+    koPlayAllGames: tournament.koPlayAllGames,
+    koAllStartUpper: tournament.koAllStartUpper,
+    koArmageddonBidding: tournament.koArmageddonBidding,
+    koArmageddonMaxSeconds: tournament.koArmageddonMaxSeconds,
     // A team system stored with an option it does not have (team double
     // elimination, a Scheveningen / simultaneous team round robin) opens
     // with what it has; saving stores it (src/lib/team/system-options.ts).

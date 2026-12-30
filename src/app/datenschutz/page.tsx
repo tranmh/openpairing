@@ -60,7 +60,7 @@ export default async function DatenschutzPage() {
 
         {SECTIONS.map((s) => (
           <section key={s} style={{ marginTop: 22 }}>
-            <h3
+            <h2
               style={{
                 fontSize: 15,
                 margin: "0 0 6px",
@@ -69,7 +69,7 @@ export default async function DatenschutzPage() {
               }}
             >
               {t(`${s}Heading`)}
-            </h3>
+            </h2>
             <p
               style={{
                 color: "var(--bg-ink2)",
@@ -86,7 +86,6 @@ export default async function DatenschutzPage() {
         <p
           style={{
             marginTop: 32,
-            fontFamily: "var(--bg-mono)",
             fontSize: 11,
             color: "var(--bg-muted)",
           }}

@@ -1,13 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { buildKoRoundLabel } from "@/lib/knockout";
+import { buildKoRoundLabel, type DoubleElimLabels } from "@/lib/knockout";
 import { FillRandomButton } from "./fill-random-button";
 import { canFillRandom } from "./fill-random-logic";
 import type { KoRoundInfo } from "./ko-bracket-logic";
 
 /**
- * KnockoutView's toolbar: one tab per round (its bracket label) and the
+ * KnockoutView's toolbar: one tab per round with its tiebreaks (its bracket label) and the
  * actions on the round on show — fill with random results (test copy),
  * reopen, delete, edit matches — then a round made by hand, the pairing
  * preview and generation (or the stage's close action in its place).
@@ -15,9 +15,13 @@ import type { KoRoundInfo } from "./ko-bracket-logic";
 export function KoRoundToolbar({
   tournamentId,
   rounds,
+  tabSuffix = {},
+  extra,
   selectedRoundId,
-  selectedRound,
+  editableRounds,
+  fillRounds,
   totalKoRounds,
+  double,
   isTeam,
   isTestCopy,
   readOnly,
@@ -26,7 +30,6 @@ export function KoRoundToolbar({
   canGenerateNext,
   canReopenSelected,
   canDeleteSelected,
-  canEditSelected,
   canCreateManual,
   creatingManual,
   generating,
@@ -42,9 +45,18 @@ export function KoRoundToolbar({
 }: {
   tournamentId: string;
   rounds: readonly KoRoundInfo[];
+  /** A second name of a tab, by its round's id: the match for third place beside the final, the lower bracket's round beside the upper one's. */
+  tabSuffix?: Readonly<Record<string, string>>;
+  /** Beside the round's actions: the games per round. */
+  extra?: React.ReactNode;
   selectedRoundId: string | null;
-  selectedRound: KoRoundInfo | null | undefined;
+  /** The rounds of the tab whose matches may be edited. */
+  editableRounds: readonly KoRoundInfo[];
+  /** The rounds "fill with random results" fills: the open ones of the tab. */
+  fillRounds: readonly KoRoundInfo[];
   totalKoRounds: number;
+  /** Double elimination: the rounds are named by their bracket. */
+  double?: DoubleElimLabels;
   isTeam: boolean;
   isTestCopy: boolean;
   readOnly: boolean;
@@ -54,7 +66,6 @@ export function KoRoundToolbar({
   canGenerateNext: boolean;
   canReopenSelected: boolean;
   canDeleteSelected: boolean;
-  canEditSelected: boolean;
   canCreateManual: boolean;
   creatingManual: boolean;
   /** A generation runs. */
@@ -65,7 +76,7 @@ export function KoRoundToolbar({
   onFilled: () => void;
   onReopenRound: () => unknown;
   onDeleteRound: () => unknown;
-  /** Opens the match editor on the round on show (`selectedRound`). */
+  /** Opens the match editor on a round on show. */
   onEditMatches: (round: KoRoundInfo) => unknown;
   onCreateManual: () => void;
   onPreview: () => void;
@@ -101,15 +112,19 @@ export function KoRoundToolbar({
               },
               totalKoRounds,
               tk,
+              double,
             )}
+            {tabSuffix[r.id] && ` / ${tabSuffix[r.id]}`}
           </button>
         ))}
       </div>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-        {!isTeam && selectedRound && canFillRandom({ isTestCopy, readOnly, status: selectedRound.status }) && (
+        {extra}
+        {!isTeam && fillRounds[0] && canFillRandom({ isTestCopy, readOnly, status: fillRounds[0].status }) && (
           <FillRandomButton
             tournamentId={tournamentId}
-            roundNumber={selectedRound.roundNumber}
+            roundNumber={fillRounds[0].roundNumber}
+            alongside={fillRounds.slice(1).map((r) => r.roundNumber)}
             onFilled={onFilled}
           />
         )}
@@ -135,16 +150,19 @@ export function KoRoundToolbar({
             {t("deleteRound")}
           </button>
         )}
-        {canEditSelected && selectedRound && (
+        {editableRounds.map((round) => (
           <button
+            key={round.id}
             type="button"
             className="bg-btn ghost sm"
-            onClick={() => void onEditMatches(selectedRound)}
+            onClick={() => void onEditMatches(round)}
             data-testid="ko-edit-pairings"
           >
             {t("manualRound.editMatches")}
+            {editableRounds.length > 1 &&
+              `: ${buildKoRoundLabel({ koBracketType: round.koBracketType ?? null, koRoundIndex: round.koRoundIndex ?? 0, koTiebreakStage: null }, totalKoRounds, tk, double)}`}
           </button>
-        )}
+        ))}
         {!stageAction && !generationSuppressed && !readOnly && (
           <button
             type="button"

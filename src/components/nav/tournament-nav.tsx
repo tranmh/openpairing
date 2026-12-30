@@ -37,6 +37,7 @@ export function TournamentNav({
   onlinePlay = false,
 }: TournamentNavProps) {
   const t = useTranslations("tournamentNav");
+  const ta = useTranslations("a11y");
   const pathname = usePathname();
   const basePath = `/tournaments/${tournamentId}`;
 
@@ -56,7 +57,7 @@ export function TournamentNav({
   );
 
   return (
-    <div className="bg-tabs" role="tablist" aria-label="Tournament sections">
+    <div className="bg-tabs" role="tablist" aria-label={ta("tournamentSections")}>
       {tabs.map((tab) => {
         const href = `${basePath}${tab.path}`;
         const isActive = href === activeHref;

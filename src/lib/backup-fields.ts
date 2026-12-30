@@ -303,6 +303,7 @@ export const PAIRING_BACKUP_FIELDS: BackupFieldTable = {
   koBracketSlot: carry,
   koMatchNumber: carry,
   chess960Sp: carry,
+  encounterResults: carryJson,
   // Carried (players carry theirs): the TRF export tells a late entrant's
   // credited missed round from the pairing-allocated bye by comparing the
   // two (`trfRequestedByePlayerIds`); a fresh stamp made every entrant look
@@ -588,6 +589,9 @@ export const BACKUP_MODELS: Readonly<Record<string, BackupFieldTable | { notCarr
   ResultDispute: {
     notCarried: "a portal dispute workflow of a game (or a captain's of a league match, Phase 5): the decided result is on the pairing / board",
   },
+  ArmageddonBid: {
+    notCarried: "the players' bids before an Armageddon: who has Black is on the pairing; a restore rewinds to games the bids may not fit",
+  },
   TeamOfficial: {
     // Team leagues, Phase 5, decided: a grant is personal (an account's
     // access, its e-mail), not a tournament record — a backup carries none (an
@@ -617,6 +621,12 @@ export const BACKUP_MODELS: Readonly<Record<string, BackupFieldTable | { notCarr
   Highlight: { notCarried: "derived feed items, recomputed from results" },
   TournamentCollaborator: {
     notCarried: "access rights of the target tournament: a restore keeps them, an import is the importer's",
+  },
+  ClubTournament: {
+    notCarried: "the club rating a tournament belongs to: the club's record, not the tournament's; a restore keeps it, an import belongs to no club",
+  },
+  ClubTournamentPlayer: {
+    notCarried: "a club admin's assignment of players to club members (by player id): kept by a restore, which gives the rows their ids back",
   },
   TournamentBackup: { notCarried: "the backups themselves" },
   TournamentAuditEvent: { notCarried: "the audit trail survives every restore and is the target's" },

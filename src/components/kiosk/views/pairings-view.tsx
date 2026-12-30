@@ -89,7 +89,7 @@ function IndividualTable({
                 className="num center"
                 style={{ ...CELL, fontWeight: 600, color: cellColor, textAlign: "center" }}
               >
-                {p.blackPlayer ? formatKioskResult(p.result) : "BYE"}
+                {p.blackPlayer ? (p.encounterScore ?? formatKioskResult(p.result)) : "BYE"}
                 {p.liveGame?.live && (
                   <span style={{ marginLeft: 8 }}>
                     <Tag variant="live" dot>
@@ -126,7 +126,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
   if (snapshot.variant === "wam") {
     return (
       <div data-testid="kiosk-pairings-wam" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+        <p style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
           {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
         </p>
         {chess960Banner(snapshot.chess960)}
@@ -150,7 +150,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
   if (snapshot.variant === "team") {
     return (
       <div data-testid="kiosk-pairings-team" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+        <p style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
           {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
         </p>
         {chess960Banner(snapshot.chess960)}
@@ -249,7 +249,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+      <p style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
         {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
       </p>
       {chess960Banner(snapshot.chess960)}

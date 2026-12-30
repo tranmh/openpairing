@@ -48,9 +48,9 @@ describe("/tournaments/[id]/disputes page — access gate", () => {
     expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/login" });
   });
 
-  it("redirects no-access and READ_ONLY visitors to the overview, as getTournamentAccess() decides", async () => {
+  it("redirects no-access visitors to the public view and READ_ONLY ones to the overview, as getTournamentAccess() decides", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/tournaments/t1" });
+    expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
     vi.mocked(getTournamentAccess).mockResolvedValue(READ_ONLY_ACCESS);
     expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/tournaments/t1" });
     expect(getTournamentAccess).toHaveBeenCalledWith("t1");
@@ -66,7 +66,7 @@ describe("/tournaments/[id]/disputes page — access gate", () => {
   it("does NOT read the role from the JWT session claim: an ADMIN claim without access is bounced", async () => {
     vi.mocked(auth).mockResolvedValue({ user: { id: "u1", role: "ADMIN" } } as never);
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/tournaments/t1" });
+    expect(await runPage(() => DisputesPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
   });
 
   it("does NOT recompute permission from the session role: a stale PLAYER claim with access stays", async () => {

@@ -179,7 +179,7 @@ describe("aggregateAcrossTiebreakChain — the anchor is game 1 by number, not t
         { roundNumber: 4, koTiebreakStage: null, pairings: rows },
         { roundNumber: 5, koTiebreakStage: "ARMAGEDDON", pairings: [g("p1", "p2", "DRAW", 1)] },
       ]);
-      expect(m).toMatchObject({ playerAId: "p1", playerBId: "p2", playerAScore: 2, playerBScore: 2 });
+      expect(m).toMatchObject({ playerAId: "p1", playerBId: "p2", playerAScore: 2, playerBScore: 2.5 });
     }
   });
 });

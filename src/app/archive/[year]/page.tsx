@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { Navbar } from "@/components/nav/navbar";
 import { PageHeader } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { REAL_TOURNAMENT } from "@/lib/test-copy";
+import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 
 export async function generateMetadata({
   params,
@@ -36,6 +37,7 @@ export default async function ArchiveYearPage({
 
   const t = await getTranslations("landing");
   const tType = await getTranslations("tournamentType");
+  const format = await getFormat();
 
   const startOfYear = new Date(year, 0, 1);
   const endOfYear = new Date(year + 1, 0, 1);
@@ -43,8 +45,8 @@ export default async function ArchiveYearPage({
   const tournaments = await db.tournament.findMany({
     where: {
       status: "COMPLETED",
-      // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) is never archived.
-      ...REAL_TOURNAMENT,
+      // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) or a draft is never archived.
+      ...PUBLISHED_TOURNAMENT_WHERE,
       dateFrom: { gte: startOfYear, lt: endOfYear },
     },
     include: { _count: { select: { players: true } } },
@@ -63,7 +65,7 @@ export default async function ArchiveYearPage({
 
   // Find available years for navigation
   const earliest = await db.tournament.findFirst({
-    where: { status: "COMPLETED", ...REAL_TOURNAMENT },
+    where: { status: "COMPLETED", ...PUBLISHED_TOURNAMENT_WHERE },
     orderBy: { dateFrom: "asc" },
     select: { dateFrom: true },
   });
@@ -134,7 +136,6 @@ export default async function ArchiveYearPage({
                 <div className="bg-panel-pad">
                   <span
                     style={{
-                      fontFamily: "var(--bg-mono)",
                       fontSize: 10,
                       letterSpacing: ".12em",
                       textTransform: "uppercase",
@@ -160,7 +161,6 @@ export default async function ArchiveYearPage({
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr",
                       gap: "8px 14px",
-                      fontFamily: "var(--bg-mono)",
                       fontSize: 11,
                       color: "var(--bg-ink2)",
                     }}
@@ -169,12 +169,7 @@ export default async function ArchiveYearPage({
                     <div>{t("rounds", { count: tournament.rounds })}</div>
                     {tournament.location && <div>{tournament.location}</div>}
                     {tournament.dateFrom && (
-                      <div>
-                        {new Date(tournament.dateFrom).toLocaleDateString()}
-                        {tournament.dateTo && (
-                          <> – {new Date(tournament.dateTo).toLocaleDateString()}</>
-                        )}
-                      </div>
+                      <div>{format.dayRange(tournament.dateFrom, tournament.dateTo)}</div>
                     )}
                   </div>
                 </div>

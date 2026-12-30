@@ -356,7 +356,7 @@ function CreateUserDialog({
         className="bg-form-card"
         style={{ width: "100%", maxWidth: 420, margin: 0 }}
       >
-        <h4>{t("addUser")}</h4>
+        <h2>{t("addUser")}</h2>
         <div className="bg-field" style={{ marginBottom: 10 }}>
           <label className="bg-label" htmlFor="create-user-email">
             {t("colEmail")}
@@ -444,7 +444,7 @@ function TempPasswordDialog({
         className="bg-form-card"
         style={{ width: "100%", maxWidth: 420, margin: 0 }}
       >
-        <h4>{t("tempPasswordTitle")}</h4>
+        <h2>{t("tempPasswordTitle")}</h2>
         <p
           style={{
             color: "var(--bg-muted)",
@@ -506,7 +506,7 @@ function FallbackResetLinkDialog({
         className="bg-form-card"
         style={{ width: "100%", maxWidth: 520, margin: 0 }}
       >
-        <h4>{t("passwordResetFallbackTitle")}</h4>
+        <h2>{t("passwordResetFallbackTitle")}</h2>
         <p
           style={{
             color: "var(--bg-muted)",

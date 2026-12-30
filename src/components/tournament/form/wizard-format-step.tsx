@@ -157,7 +157,21 @@ export function WizardFormatStep({
           gamesPerMatchInputProps={register("koGamesPerMatch", { valueAsNumber: true })}
           footer={
             // A team bracket breaks a level match with team matches: its help says how (D3.5).
-            isSystem(type, "KNOCKOUT_TEAM") ? (
+            isSystem(type, "KNOCKOUT") && watch("koBracketFormat") === "DOUBLE_ELIMINATION" ? (
+              <>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
+                  <input
+                    id="koAllStartUpper"
+                    type="checkbox"
+                    checked={watch("koAllStartUpper") ?? true}
+                    onChange={(e) => setValue("koAllStartUpper", e.target.checked)}
+                  />
+                  <label htmlFor="koAllStartUpper" className="bg-label" style={{ marginBottom: 0 }}>{t("koAllStartUpper")}</label>
+                </div>
+                {help(t("koAllStartUpperHelp"))}
+                {help(tw("koTiebreakDefaultsNote"))}
+              </>
+            ) : isSystem(type, "KNOCKOUT_TEAM") ? (
               <>
                 {help(tw("koTiebreakDefaultsNote"))}
                 {help(t("koTeamTiedMatchHelp"))}

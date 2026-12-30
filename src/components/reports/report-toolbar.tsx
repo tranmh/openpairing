@@ -50,6 +50,7 @@ const REPORT_TYPE_KEYS: Record<string, string> = {
   "prize-list": "prizeList",
   "rating-report": "ratingReport",
   "official-dwz": "officialDwz",
+  upsets: "upsets",
   "league-top-scorers": "leagueTopScorers",
   "league-team-season": "leagueTeamSeason",
 };

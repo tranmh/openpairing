@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine } from "recharts";
 import { MeasuredChart } from "@/components/charts/measured-chart";
 import { formatDwzWithIndex } from "@/lib/dwz/format";
@@ -28,7 +29,7 @@ interface Props {
 
 export function RatingHistoryCard({ ratingType, series }: Props) {
   const t = useTranslations("playerProfile.ratingHistory");
-  const locale = useLocale();
+  const format = useFormat();
 
   // A single point is not a "progression" — nothing to plot. The parent already
   // skips empty series, but guard here too.
@@ -37,8 +38,7 @@ export function RatingHistoryCard({ ratingType, series }: Props) {
   const isDwz = ratingType === "DWZ";
 
   const labelOf = (p: RatingHistoryPoint) =>
-    p.validityPeriod ??
-    p.observedAt.toLocaleDateString(locale, { year: "numeric", month: "short" });
+    p.validityPeriod ?? format.month(p.observedAt);
 
   const data = series.map((p) => ({
     label: labelOf(p),
@@ -120,7 +120,6 @@ export function RatingHistoryCard({ ratingType, series }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontFamily: "var(--bg-mono)",
                 fontSize: 11,
               }}
             />
@@ -172,7 +171,7 @@ export function RatingHistoryCard({ ratingType, series }: Props) {
                     className="bg-tag muted"
                     style={{ marginLeft: 8 }}
                     title={t("correctedHint", {
-                      date: p.correctedAt.toLocaleDateString(locale),
+                      date: format.date(p.correctedAt),
                     })}
                   >
                     {t("corrected")}

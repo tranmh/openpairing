@@ -45,7 +45,6 @@ export function KioskKoBracketView({
     <div data-testid="kiosk-ko-bracket" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {snapshot.bracketFormat && (
         <p
-          className="mono"
           style={{ fontSize: 13, letterSpacing: ".08em", color: "var(--bg-muted)", margin: 0 }}
         >
           {t("bracketFormat")}: {snapshot.bracketFormat}

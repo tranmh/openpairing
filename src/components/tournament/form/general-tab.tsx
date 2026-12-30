@@ -24,7 +24,7 @@ export function GeneralTab({
 
   return (
     <div className="bg-form-card">
-      <h4>{t("tournamentDetails")}</h4>
+      <h2>{t("tournamentDetails")}</h2>
       <GeneralBasicsSection {...props} />
       <GeneralTimeControlSection {...props} visibilityLocked={visibilityLocked} />
       <GeneralOfficialsSection {...props} />

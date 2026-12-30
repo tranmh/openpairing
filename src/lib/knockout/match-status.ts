@@ -76,6 +76,7 @@ interface SlotPairingInput {
 export function summarizeKoRoundStatus(
   pairings: readonly SlotPairingInput[],
   gamesPerMatch: number,
+  options: { playAll?: boolean } = {},
 ): KoRoundStatusSummary {
   if (pairings.length === 0) {
     return { isCompleted: false, hasAnyResult: false };
@@ -98,6 +99,7 @@ export function summarizeKoRoundStatus(
         koMatchNumber: p.koMatchNumber,
       })),
       gamesPerMatch,
+      options,
     );
     if (status.status === "ongoing") {
       isCompleted = false;
@@ -116,9 +118,11 @@ interface ClassifyInput {
   koMatchNumber: number | null;
 }
 
+/** `playAll`: the match goes on until its last regular game, even once it is decided. */
 export function classifyMatch(
   slotPairings: ClassifyInput[],
   gamesPerMatch: number,
+  { playAll = false }: { playAll?: boolean } = {},
 ): MatchStatus {
   // Anchor on game 1 (smallest koMatchNumber). Pairings may arrive
   // out of order from the DB and legacy rows may have null koMatchNumber;
@@ -193,6 +197,9 @@ export function classifyMatch(
 
   const gamesRemaining = Math.max(0, gamesPerMatch - gamesPlayed);
 
+  if (playAll && gamesRemaining > 0) {
+    return { status: "ongoing", playerAId, playerBId, playerAScore, playerBScore };
+  }
   if (playerAScore - playerBScore > gamesRemaining) {
     return {
       status: "decided",

@@ -14,7 +14,6 @@ export const contentZh: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "公开比赛视图",
-      "icon": "🌐",
       "items": [
         {
           "title": "实时排名与名次",
@@ -62,7 +61,6 @@ export const contentZh: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "赛场大屏显示",
-      "icon": "📺",
       "items": [
         {
           "title": "什么是大屏？",
@@ -89,7 +87,6 @@ export const contentZh: HelpContent = {
     {
       "id": "online-registration",
       "title": "在线报名",
-      "icon": "📝",
       "items": [
         {
           "title": "自助报名",
@@ -111,7 +108,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-portal",
       "title": "棋手门户与账户",
-      "icon": "🔑",
       "items": [
         {
           "title": "魔法链接访问",
@@ -156,7 +152,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-profile",
       "title": "公开棋手资料",
-      "icon": "🪪",
       "items": [
         {
           "title": "资料页 /public/players/…",
@@ -183,7 +178,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-highlights",
       "title": "亮点、提醒与报告",
-      "icon": "✨",
       "items": [
         {
           "title": "亮点与分享卡片",
@@ -230,7 +224,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "您的数据与权利(GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "数据导出",
@@ -251,7 +244,6 @@ export const contentZh: HelpContent = {
     {
       "id": "check-in-en",
       "title": "报到",
-      "icon": "✅",
       "items": [
         {
           "title": "二维码报到",
@@ -262,7 +254,6 @@ export const contentZh: HelpContent = {
     {
       "id": "result-submission",
       "title": "结果提交",
-      "icon": "📊",
       "items": [
         {
           "title": "提交结果",
@@ -294,7 +285,6 @@ export const contentZh: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "排名与破同分",
-      "icon": "🏆",
       "items": [
         {
           "title": "排名如何计算？",
@@ -339,7 +329,6 @@ export const contentZh: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "阅读交叉表",
-      "icon": "📋",
       "items": [
         {
           "title": "交叉表显示什么？",
@@ -350,7 +339,6 @@ export const contentZh: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "多阶段比赛",
-      "icon": "🔗",
       "items": [
         {
           "title": "一场比赛中的预选赛和决赛",
@@ -384,7 +372,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-rankings",
       "title": "排行榜与棋手统计",
-      "icon": "🧮",
       "items": [
         {
           "title": "DWZ 和 Elo 排名",
@@ -434,7 +421,6 @@ export const contentZh: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "俱乐部与总体统计",
-      "icon": "🏛️",
       "items": [
         {
           "title": "俱乐部名录",
@@ -465,7 +451,6 @@ export const contentZh: HelpContent = {
     {
       "id": "more-features",
       "title": "面向棋手的更多功能",
-      "icon": "✨",
       "items": [
         {
           "title": "淘汰赛",
@@ -546,7 +531,6 @@ export const contentZh: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "创建比赛",
-      "icon": "🏗️",
       "items": [
         {
           "title": "比赛赛制",
@@ -583,7 +567,6 @@ export const contentZh: HelpContent = {
     {
       "id": "events",
       "title": "活动",
-      "icon": "📅",
       "items": [
         {
           "title": "什么是活动?",
@@ -617,7 +600,6 @@ export const contentZh: HelpContent = {
     {
       "id": "player-management",
       "title": "棋手管理",
-      "icon": "👥",
       "items": [
         {
           "title": "添加棋手",
@@ -651,7 +633,6 @@ export const contentZh: HelpContent = {
     {
       "id": "rating-lists",
       "title": "等级分表",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE 等级分表",
@@ -674,7 +655,6 @@ export const contentZh: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "比赛期间的等级分维护",
-      "icon": "🪜",
       "items": [
         {
           "title": "冻结的开赛等级分（比赛 DWZ）",
@@ -721,7 +701,6 @@ export const contentZh: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "配对引擎",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentZh: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "破同分规则",
-      "icon": "⚖️",
       "items": [
         {
           "title": "配置",
@@ -765,7 +743,6 @@ export const contentZh: HelpContent = {
     {
       "id": "round-management",
       "title": "轮次管理",
-      "icon": "🔄",
       "items": [
         {
           "title": "创建轮次与生成配对",
@@ -806,7 +783,6 @@ export const contentZh: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "结果录入模式",
-      "icon": "📝",
       "items": [
         {
           "title": "核准",
@@ -832,7 +808,6 @@ export const contentZh: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "团体赛",
-      "icon": "🏅",
       "items": [
         {
           "title": "团队管理",
@@ -855,7 +830,6 @@ export const contentZh: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "类别与奖项",
-      "icon": "🎖️",
       "items": [
         {
           "title": "年龄组（青少年）",
@@ -894,7 +868,6 @@ export const contentZh: HelpContent = {
     {
       "id": "registration-management",
       "title": "报名管理",
-      "icon": "📋",
       "items": [
         {
           "title": "管理在线报名",
@@ -914,7 +887,6 @@ export const contentZh: HelpContent = {
     {
       "id": "publishing",
       "title": "出版",
-      "icon": "🌐",
       "items": [
         {
           "title": "发布比赛",
@@ -937,7 +909,6 @@ export const contentZh: HelpContent = {
     {
       "id": "reports-exports",
       "title": "报告与导出",
-      "icon": "🖨️",
       "items": [
         {
           "title": "交叉表",
@@ -963,7 +934,6 @@ export const contentZh: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "大屏设置（赛场显示）",
-      "icon": "📺",
       "items": [
         {
           "title": "设置页面",
@@ -1001,7 +971,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ、TRF 与 SWT 导出",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ 导出(Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentZh: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "备份与实用工具",
-      "icon": "🛠️",
       "items": [
         {
           "title": "比赛备份",
@@ -1058,7 +1026,6 @@ export const contentZh: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM 比赛",
-      "icon": "🎯",
       "items": [
         {
           "title": "分组分配",
@@ -1086,7 +1053,6 @@ export const contentZh: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "淘汰赛",
-      "icon": "🥇",
       "items": [
         {
           "title": "种子排序与对阵图生成",
@@ -1112,7 +1078,6 @@ export const contentZh: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "合作者与权限",
-      "icon": "🤝",
       "items": [
         {
           "title": "邀请合作者",
@@ -1140,7 +1105,6 @@ export const contentZh: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "从 SwissChess 文件导入和更新",
-      "icon": "🔄",
       "items": [
         {
           "title": "应使用哪个文件？",
@@ -1170,7 +1134,6 @@ export const contentZh: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "从 TRF 创建比赛",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF 导入",
@@ -1200,7 +1163,6 @@ export const contentZh: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "公开裁判资料",
-      "icon": "🪪",
       "items": [
         {
           "title": "资料页 /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentZh: HelpContent = {
     {
       "id": "danger-zone",
       "title": "危险区（重置与删除）",
-      "icon": "💣",
       "items": [
         {
           "title": "谁能做什么",
@@ -1271,7 +1232,6 @@ export const contentZh: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "多阶段比赛：构建阶段流程",
-      "icon": "🔗",
       "items": [
         {
           "title": "什么是阶段？",
@@ -1328,7 +1288,6 @@ export const contentZh: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "多阶段比赛：阶段转换与最终排名",
-      "icon": "🏁",
       "items": [
         {
           "title": "阶段步骤条",
@@ -1385,7 +1344,6 @@ export const contentZh: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "淘汰赛变体：双败淘汰与加赛",
-      "icon": "🌳",
       "items": [
         {
           "title": "单败淘汰与双败淘汰",
@@ -1416,7 +1374,7 @@ export const contentZh: HelpContent = {
         },
         {
           "title": "加赛轮如何进行",
-          "content": "当您生成下一轮时，系统只会为打平的对抗创建一个单独的加赛轮 - 仅包含受影响的配对并标有其阶段（快棋加赛、超快棋加赛、绝杀局）。玩该轮次，然后再次生成下一轮。对于队伍来说，快棋和超快棋会重赛所有台次，而绝杀局只下第一台，和棋优势归客队。"
+          "content": "当您生成下一轮时，系统只会为打平的对抗创建一个单独的加赛轮 - 仅包含受影响的配对并标有其阶段（快棋加赛、超快棋加赛、绝杀局）。玩该轮次，然后再次生成下一轮。对于队伍来说，快棋和超快棋会重赛所有台次，而绝杀局只下第一台，和棋优势归客队。在个人赛中，一旦对抗打平，该轮次会自动创建。"
         },
         {
           "title": "手动判定平局对抗",
@@ -1439,7 +1397,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ：等级分表、预览与报告文件",
-      "icon": "🧾",
       "items": [
         {
           "title": "DWZ 等级分表从何而来",
@@ -1493,7 +1450,6 @@ export const contentZh: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "向导与专家模式",
-      "icon": "🧭",
       "items": [
         {
           "title": "引导向导",
@@ -1518,7 +1474,6 @@ export const contentZh: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "比赛直播",
-      "icon": "🎥",
       "items": [
         {
           "title": "三种来源",
@@ -1564,7 +1519,6 @@ export const contentZh: HelpContent = {
     {
       "id": "media-and-description",
       "title": "图片、照片 & 比赛文字",
-      "icon": "🖼️",
       "items": [
         {
           "title": "横幅与照片库",
@@ -1600,7 +1554,6 @@ export const contentZh: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "活动日志 & 结果争议",
-      "icon": "📜",
       "items": [
         {
           "title": "赛事历史",
@@ -1632,7 +1585,6 @@ export const contentZh: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "备份、恢复与导入",
-      "icon": "💾",
       "items": [
         {
           "title": "自动还原点",
@@ -1666,7 +1618,6 @@ export const contentZh: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960（费舍尔随机）",
-      "icon": "♟️",
       "items": [
         {
           "title": "启用它并选择模式",
@@ -1694,7 +1645,6 @@ export const contentZh: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "比赛日的更多工具",
-      "icon": "🧰",
       "items": [
         {
           "title": "查看其他裁判的比赛",
@@ -1736,7 +1686,6 @@ export const contentZh: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "第 1 轮前检查与界面辅助",
-      "icon": "⚠️",
       "items": [
         {
           "title": "第 1 轮前的排序警告",
@@ -1771,7 +1720,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-overview",
       "title": "管理面板概览",
-      "icon": "🛡️",
       "items": [
         {
           "title": "通过/admin访问",
@@ -1797,7 +1745,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "模拟登录",
-      "icon": "🎭",
       "items": [
         {
           "title": "以其他用户身份登录",
@@ -1822,7 +1769,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-users",
       "title": "用户管理",
-      "icon": "👤",
       "items": [
         {
           "title": "列出与创建用户",
@@ -1848,7 +1794,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "后台任务与手动触发",
-      "icon": "⚙️",
       "items": [
         {
           "title": "运行任务",
@@ -1879,7 +1824,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-system",
       "title": "系统状态",
-      "icon": "📈",
       "items": [
         {
           "title": "数据库与迁移",
@@ -1905,7 +1849,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "失败通知",
-      "icon": "📧",
       "items": [
         {
           "title": "收件人",
@@ -1945,7 +1888,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-directories",
       "title": "目录、排名与审计日志",
-      "icon": "🗂️",
       "items": [
         {
           "title": "更多管理选项卡",
@@ -1975,7 +1917,6 @@ export const contentZh: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "等级分表导入（幂等）",
-      "icon": "🔁",
       "items": [
         {
           "title": "部分失败的恢复",
@@ -1999,7 +1940,6 @@ export const contentZh: HelpContent = {
     {
       "id": "mcp",
       "title": "AI 助手 (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "MCP 服务器提供的功能",
@@ -2043,7 +1983,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "项目结构与约定",
-      "icon": "📁",
       "items": [
         {
           "title": "目录",
@@ -2062,7 +2001,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM 脚本",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev、Build、Lint",
@@ -2085,7 +2023,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "数据库与 Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "创建迁移",
@@ -2108,7 +2045,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-tests",
       "title": "测试",
-      "icon": "🧪",
       "items": [
         {
           "title": "虚拟设置",
@@ -2135,7 +2071,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-extending",
       "title": "扩展点",
-      "icon": "🧩",
       "items": [
         {
           "title": "添加对等引擎",
@@ -2154,7 +2089,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "国际化",
-      "icon": "🌍",
       "items": [
         {
           "title": "下次插入设置",
@@ -2169,7 +2103,6 @@ export const contentZh: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "插桩与认证",
-      "icon": "🔬",
       "items": [
         {
           "title": "服务器启动钩",

@@ -6,6 +6,7 @@
 // `ingestPgnText` touches the database.
 
 import { db } from "@/lib/db";
+import { ENCOUNTER_SELECT, encounterConfigOf } from "@/lib/encounter/config";
 import {
   candidatesFromIndividualRound,
   candidatesFromTeamRound,
@@ -248,7 +249,7 @@ export async function ingestPgnText(
     where: { id: sourceId },
     include: {
       tournament: {
-        select: { id: true, type: true, chess960: true, chess960Mode: true, chess960Sp: true },
+        select: { id: true, type: true, chess960: true, chess960Mode: true, chess960Sp: true, ...ENCOUNTER_SELECT },
       },
     },
   });
@@ -342,10 +343,11 @@ export async function ingestPgnText(
           round,
           await db.pairing.findMany({
             where: { roundId: round.id },
-            orderBy: { boardNumber: "asc" },
+            orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
             select: {
               id: true,
               boardNumber: true,
+              result: true,
               chess960Sp: true,
               whitePlayer: { select: { name: true } },
               blackPlayer: { select: { name: true } },
@@ -424,7 +426,9 @@ export async function ingestPgnText(
         (d): d is typeof d & { pairingId: string; resultTag: string } =>
           d.pairingId !== null && d.resultTag !== null && d.resultTag in RESULT_TAG_TO_GAME_RESULT,
       );
-      for (const data of finished) {
+      // A game of a Swiss encounter cannot be told from the pairing alone
+      // (which of its games?): no suggestion, the arbiter enters it.
+      for (const data of encounterConfigOf(tournament) ? [] : finished) {
         const pairing = await tx.pairing.findUnique({
           where: { id: data.pairingId! },
           select: { id: true, result: true, whitePlayerId: true },

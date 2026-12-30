@@ -19,6 +19,34 @@ interface ChainRound {
 }
 
 /**
+ * The matches of a chain that have an Armageddon game. A sub-round holds only
+ * the matches that were level when it was made: another match of the round may
+ * be level without one (a double forfeit), and no draw odds decide that.
+ */
+export function armageddonSlots(
+  chain: readonly { koTiebreakStage: string | null; pairings: readonly { koBracketSlot: number | null }[] }[],
+): ReadonlySet<number> {
+  return new Set(
+    chain
+      .filter((r) => r.koTiebreakStage === "ARMAGEDDON")
+      .flatMap((r) => r.pairings.flatMap((p) => (p.koBracketSlot === null ? [] : [p.koBracketSlot]))),
+  );
+}
+
+/** Per match the games of the last round of the chain it was in (the classical round first). */
+export function latestGamesBySlot<P extends { koBracketSlot: number | null }>(chain: readonly { pairings: readonly P[] }[]): P[] {
+  const latest = new Map<number, P[]>();
+  for (const round of chain) {
+    const own = new Map<number, P[]>();
+    for (const p of round.pairings) {
+      if (p.koBracketSlot !== null) own.set(p.koBracketSlot, [...(own.get(p.koBracketSlot) ?? []), p]);
+    }
+    for (const [slot, games] of own) latest.set(slot, games);
+  }
+  return [...latest.values()].flat();
+}
+
+/**
  * Aggregate scores per koBracketSlot across a parent classical KO round and
  * any tiebreak sub-rounds spawned from it. The first round in the input is
  * the parent (koTiebreakStage = null); subsequent rounds are tiebreak
@@ -30,6 +58,10 @@ interface ChainRound {
  *   sub-rounds) may flip colors; scores are reattributed to playerA /
  *   playerB based on who was white THAT game.
  * - Sums playerAScore/playerBScore across all rounds and all games.
+ * - Scores a drawn Armageddon game ½ for White and 1 for Black (Black has draw
+ *   odds): the match is decided for whoever had Black THAT game — the arbiter
+ *   chooses the colours of an Armageddon, so it may be either player. Only the
+ *   match score: the stored result stays DRAW.
  * - Skips bye pairings (null blackPlayerId) — bye slots are handled
  *   separately by the caller.
  *
@@ -67,6 +99,7 @@ export function aggregateAcrossTiebreakChain(
       const c = canonical.get(p.koBracketSlot);
       if (!c) continue;
 
+      const armageddon = round.koTiebreakStage === "ARMAGEDDON";
       let whiteAdd = 0;
       let blackAdd = 0;
       switch (p.result) {
@@ -81,7 +114,7 @@ export function aggregateAcrossTiebreakChain(
         case "DRAW":
         case "DRAW_FORFEIT":
           whiteAdd = 0.5;
-          blackAdd = 0.5;
+          blackAdd = armageddon ? 1 : 0.5;
           break;
         default:
           break;
@@ -96,6 +129,7 @@ export function aggregateAcrossTiebreakChain(
       if (existing) {
         existing.playerAScore += playerAAdd;
         existing.playerBScore += playerBAdd;
+        if (armageddon && !aIsWhite) existing.levelGoesTo = c.playerAId;
       } else {
         aggregated.set(p.koBracketSlot, {
           slotNumber: p.koBracketSlot,

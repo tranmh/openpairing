@@ -20,7 +20,6 @@ const NAME_ROW: React.CSSProperties = {
 };
 
 const CLOCK: React.CSSProperties = {
-  fontFamily: "var(--bg-mono)",
   fontSize: 14,
   color: "var(--bg-muted)",
 };
@@ -50,7 +49,6 @@ export function KioskGamesView({ snapshot }: { snapshot: BroadcastSnapshot }) {
     <div data-testid="kiosk-games">
       <div
         style={{
-          fontFamily: "var(--bg-mono)",
           fontSize: 13,
           letterSpacing: ".06em",
           color: "var(--bg-muted)",

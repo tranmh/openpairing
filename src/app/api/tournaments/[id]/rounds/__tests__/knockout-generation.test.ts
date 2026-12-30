@@ -252,8 +252,8 @@ describe("KNOCKOUT — BY_RATING tie-break (R5)", () => {
       ["pt", "pz"],
       ["pa", "pb"],
     ]);
-    // The roster read (calls[0] is the round-1 participant snapshot, R2).
-    expect(playerFindMany.mock.calls[1][0]).toMatchObject({ select: { title: true } });
+    // The roster read (before it: the round-1 participant snapshot, R2, and the fixed boards).
+    expect(playerFindMany.mock.calls.map((c) => c[0])).toContainEqual(expect.objectContaining({ select: expect.objectContaining({ title: true }) }));
   });
 
   // N1: the tie-break is the starting-order key of the tournament's

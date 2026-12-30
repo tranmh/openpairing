@@ -9,6 +9,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
  * every change; no swap-colors request may go out and no swap control may show.
  */
 
+// Its timer reads `document`; the harness has none.
+vi.mock("@/components/pairing/use-page-refresh", () => ({ usePageRefresh: () => {} }));
 vi.mock("react", async (orig) => (await import("@/test/component-harness")).harnessReact(await orig()));
 vi.mock("sonner", async () => (await import("./spies")).sonnerModule());
 vi.mock("next/navigation", async () => (await import("./spies")).navigationModule());

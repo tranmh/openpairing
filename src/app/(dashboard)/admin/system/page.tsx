@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUserRole } from "@/lib/current-user";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { readSettingState } from "@/lib/app-settings";
 import { RuntimeSettingsCard } from "@/components/admin/runtime-settings-card";
@@ -39,6 +40,7 @@ export default async function AdminSystemPage() {
   if (role !== "SUPER_ADMIN") redirect("/admin/jobs");
 
   const t = await getTranslations("admin");
+  const format = await getFormat();
 
   let dbOk = true;
   let dbError: string | null = null;
@@ -121,7 +123,7 @@ export default async function AdminSystemPage() {
               {t("lastMigration")}: <code className="break-all">{lastMigration.name}</code>{" "}
               {lastMigration.finishedAt ? (
                 <span className="tabular-nums">
-                  ({lastMigration.finishedAt.toLocaleString()})
+                  ({format.dateTime(lastMigration.finishedAt)})
                 </span>
               ) : null}
             </p>
@@ -156,7 +158,7 @@ export default async function AdminSystemPage() {
                         : t("statusFailed")}
                   </span>
                   <span className="text-stone-600 dark:text-stone-400 tabular-nums">
-                    {run.startedAt.toLocaleString()}
+                    {format.dateTime(run.startedAt)}
                   </span>
                   <span className="text-stone-600 dark:text-stone-400">
                     ({run.trigger === "MANUAL" ? t("triggerManual") : t("triggerCron")})

@@ -39,7 +39,7 @@ import { usePlayerActions } from "./use-player-actions";
  * player-table-dialogs.tsx. Scan tests read all of them through
  * readComponentSources (src/test/read-component-sources.ts).
  */
-export function PlayerTable({ tournamentId, tournamentType, isSchoolTournament = false, publicSlug, initialPlayers, ageGroups, ageClassCutoff, categories = [], sortingDisplay = DEFAULT_SORTING_DISPLAY, rrMode = "standard", rrSortOrder = "rank", rrGrouped = false, hasRounds = false, fideRatingType, readOnly = false, moveTargets = [], hasEvent = false, initialSubgroups = [], pairingEngine, fideModeActive = false }: PlayerTableProps) {
+export function PlayerTable({ tournamentId, tournamentType, isSchoolTournament = false, publicSlug, initialPlayers, ageGroups, ageClassCutoff, categories = [], sortingDisplay = DEFAULT_SORTING_DISPLAY, rrMode = "standard", rrSortOrder = "rank", rrGrouped = false, clubSeeded = false, hasRounds = false, fideRatingType, readOnly = false, moveTargets = [], hasEvent = false, initialSubgroups = [], pairingEngine, fideModeActive = false }: PlayerTableProps) {
   const t = useTranslations("player");
   const tc = useTranslations("common");
   const th = useTranslations("arbiterHelp");
@@ -92,7 +92,7 @@ export function PlayerTable({ tournamentId, tournamentType, isSchoolTournament =
     readOnly,
     hasRounds,
     checksOrder: checksPlayerStartingOrder(tournamentType, { rrSortOrder, rrMode, rrGrouped }),
-    sorted: isSortedByRating(
+    sorted: clubSeeded || isSortedByRating(
       players.filter((p) => p.active),
       sortingDisplay,
     ),
@@ -258,7 +258,6 @@ export function PlayerTable({ tournamentId, tournamentType, isSchoolTournament =
       {/* Filtered count caption */}
       {activeFilterLabel && (
         <p
-          className="mono"
           style={{ fontSize: 11, color: "var(--bg-muted)", letterSpacing: ".04em" }}
           data-testid="players-filter-count"
         >

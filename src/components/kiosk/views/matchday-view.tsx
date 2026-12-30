@@ -201,7 +201,7 @@ export function KioskMatchDayView({ snapshot }: { snapshot: KioskMatchDaySnapsho
 
   return (
     <div data-testid="kiosk-matchday" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <p className="mono" style={{ fontSize: 14, ...MUTED, margin: 0, letterSpacing: ".08em" }}>
+      <p style={{ fontSize: 14, ...MUTED, margin: 0, letterSpacing: ".08em" }}>
         {roundLabel}
         {day && <> · {day}</>}
       </p>

@@ -17,26 +17,24 @@ const SECTION_GROUPS = [
   "developerSection",
 ] as const;
 
-// Language-independent skeleton: section/item counts and icons (emoji) must be
+// Language-independent skeleton: section/item counts must be
 // identical across ALL four locales so the page renders structurally the same
 // regardless of language. German authors its own ids/badges, so those are NOT
 // compared cross-locale here.
 function countsShape(content: HelpContent) {
   return SECTION_GROUPS.map((group) =>
     (content[group] as HelpSection[]).map((section) => ({
-      icon: section.icon,
       itemCount: section.items.length,
     })),
   );
 }
 
 // Stricter shape (ids + badges) — fr/ro were translated FROM contentEn with the
-// instruction to keep ids/icons/badges byte-identical, so they must match it.
+// instruction to keep ids/badges byte-identical, so they must match it.
 function idBadgeShape(content: HelpContent) {
   return SECTION_GROUPS.map((group) =>
     (content[group] as HelpSection[]).map((section) => ({
       id: section.id,
-      icon: section.icon,
       items: section.items.map((item) => ({ badges: item.badges ?? null })),
     })),
   );
@@ -62,7 +60,7 @@ const referenceIdBadges = JSON.stringify(idBadgeShape(contentEn));
 describe("help content parity across locales", () => {
   for (const [locale, content] of Object.entries(LOCALES)) {
     describe(locale, () => {
-      it("matches the reference section/item counts and icons", () => {
+      it("matches the reference section/item counts", () => {
         expect(JSON.stringify(countsShape(content))).toBe(referenceCounts);
       });
 
@@ -96,7 +94,7 @@ describe("help content parity across locales", () => {
     }
   });
 
-  it("every non-source locale preserves the English ids, icons, and badges", () => {
+  it("every non-source locale preserves the English ids and badges", () => {
     for (const locale of locales) {
       if (locale === "de" || locale === "en") continue;
       expect(JSON.stringify(idBadgeShape(allHelpContent[locale])), locale).toBe(

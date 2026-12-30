@@ -7,8 +7,9 @@
  */
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
+import type { LocaleFormat } from "@/lib/locale-format";
 import type { StatsLineJson, StatsListPage, StatsViewJson } from "@/lib/league/player-stats-view";
-import { formatScore } from "@/lib/reports/format";
 
 type Translator = Awaited<ReturnType<typeof getTranslations>>;
 
@@ -57,12 +58,14 @@ async function Pager({ page, href, testId }: { page: StatsListPage; href: (page:
 function LinesTable({
   lines,
   t,
+  format,
   teamHref,
   testId,
   showTeams,
 }: {
   lines: readonly StatsLineJson[];
   t: Translator;
+  format: LocaleFormat;
   teamHref?: (team: StatsLineJson["teams"][number]) => string | null;
   testId: string;
   showTeams: boolean;
@@ -113,7 +116,7 @@ function LinesTable({
               <td className="num right">{l.rating > 0 ? l.rating : "–"}</td>
               <td className="num right">{l.games}</td>
               <td className="num right" style={{ fontWeight: 700 }}>
-                {formatScore(l.points)}
+                {format.score(l.points)}
                 {l.official && (
                   <sup title={t("officialMark")} className="text-muted-foreground">
                     <span aria-hidden="true">†</span>
@@ -121,7 +124,7 @@ function LinesTable({
                   </sup>
                 )}
               </td>
-              <td className="num right">{l.percentage === null ? "–" : l.percentage.toFixed(1)}</td>
+              <td className="num right">{l.percentage === null ? "–" : format.number(l.percentage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
               <td className="num right">{forfeitsCell(l)}</td>
               <td className="num right">{l.performance ?? "–"}</td>
             </tr>
@@ -146,6 +149,7 @@ export async function StatsTables({
   pageHref?: (list: "topScorers" | "bestPercentage", page: number) => string;
 }) {
   const t = await getTranslations("leaguePublic");
+  const format = await getFormat();
   const perBoard = "perBoard" in stats ? stats.perBoard : [];
   return (
     <div data-testid="league-stats">
@@ -153,7 +157,7 @@ export async function StatsTables({
         <h2 id="top-scorers-heading" className="bg-h2" style={{ marginBottom: 10 }}>
           {t("topScorers")}
         </h2>
-        <LinesTable lines={stats.topScorers} t={t} teamHref={teamHref} testId="top-scorers" showTeams />
+        <LinesTable lines={stats.topScorers} t={t} format={format} teamHref={teamHref} testId="top-scorers" showTeams />
         {stats.pages && pageHref && <Pager page={stats.pages.topScorers} href={(p) => pageHref("topScorers", p)} testId="top-scorers" />}
       </section>
       <section aria-labelledby="best-percentage-heading" style={{ marginBottom: 24 }}>
@@ -165,7 +169,7 @@ export async function StatsTables({
             ? t("minGamesSet", { count: stats.minGames })
             : t("minGamesDefault", { count: stats.minGames, rounds: stats.roundsCounted })}
         </p>
-        <LinesTable lines={stats.bestPercentage} t={t} teamHref={teamHref} testId="best-percentage" showTeams />
+        <LinesTable lines={stats.bestPercentage} t={t} format={format} teamHref={teamHref} testId="best-percentage" showTeams />
         {stats.pages && pageHref && <Pager page={stats.pages.bestPercentage} href={(p) => pageHref("bestPercentage", p)} testId="best-percentage" />}
       </section>
       {scope === "division" && (
@@ -202,8 +206,8 @@ export async function StatsTables({
                           </th>
                           <td>{e.teamName}</td>
                           <td className="num right">{e.games}</td>
-                          <td className="num right">{formatScore(e.points)}</td>
-                          <td className="num right">{e.percentage.toFixed(1)}</td>
+                          <td className="num right">{format.score(e.points)}</td>
+                          <td className="num right">{format.number(e.percentage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
                         </tr>
                       )),
                   )}

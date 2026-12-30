@@ -14,7 +14,6 @@ export const contentHy: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Հանրային մրցաշարի տեսք",
-      "icon": "🌐",
       "items": [
         {
           "title": "Ուղիղ աղյուսակներ & վարկանիշներ",
@@ -62,7 +61,6 @@ export const contentHy: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Կիոսկի ցուցադրություն խաղասրահում",
-      "icon": "📺",
       "items": [
         {
           "title": "Ի՞նչ է կիոսկը:",
@@ -89,7 +87,6 @@ export const contentHy: HelpContent = {
     {
       "id": "online-registration",
       "title": "Առցանց գրանցում",
-      "icon": "📝",
       "items": [
         {
           "title": "Ինքնագրանցում",
@@ -111,7 +108,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-portal",
       "title": "Խաղացողի պորտալ & հաշիվ",
-      "icon": "🔑",
       "items": [
         {
           "title": "Մուտք կախարդական հղումով",
@@ -156,7 +152,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-profile",
       "title": "Խաղացողի հանրային պրոֆիլը",
-      "icon": "🪪",
       "items": [
         {
           "title": "Պրոֆիլի էջ /public/players/…",
@@ -183,7 +178,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Կարևորություններ, հիշեցումներ & հաշվետվություններ",
-      "icon": "✨",
       "items": [
         {
           "title": "Ուշագրավ պահեր & կիսվելու քարտեր",
@@ -230,7 +224,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Ձեր տվյալների & իրավունքները (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Տվյալների արտահանում",
@@ -251,7 +244,6 @@ export const contentHy: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Չեք-ին",
-      "icon": "✅",
       "items": [
         {
           "title": "Չեք-ին QR կոդով",
@@ -262,7 +254,6 @@ export const contentHy: HelpContent = {
     {
       "id": "result-submission",
       "title": "Արդյունքների ներկայացում",
-      "icon": "📊",
       "items": [
         {
           "title": "Արդյունքների ներկայացում",
@@ -294,7 +285,6 @@ export const contentHy: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Մրցաշարային աղյուսակ & թայբրեյքեր",
-      "icon": "🏆",
       "items": [
         {
           "title": "Ինչպե՞ս են աշխատում վարկանիշները:",
@@ -339,7 +329,6 @@ export const contentHy: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Խաչաձև աղյուսակի ընթերցում",
-      "icon": "📋",
       "items": [
         {
           "title": "Ի՞նչ է ցույց տալիս խաչաձև աղյուսակը:",
@@ -350,7 +339,6 @@ export const contentHy: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Բազմափուլ մրցաշարեր",
-      "icon": "🔗",
       "items": [
         {
           "title": "Որակավորման փուլ և եզրափակիչ մեկ մրցաշարում",
@@ -384,7 +372,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Վարկանիշներ & Խաղացողների վիճակագրություն",
-      "icon": "🧮",
       "items": [
         {
           "title": "Վարկանիշներ DWZ-ից և Elo-ից",
@@ -434,7 +421,6 @@ export const contentHy: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Ակումբներ & Ընդհանուր վիճակագրություն",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Ակումբի գրացուցակ",
@@ -465,7 +451,6 @@ export const contentHy: HelpContent = {
     {
       "id": "more-features",
       "title": "Լրացուցիչ հնարավորություններ խաղացողների համար",
-      "icon": "✨",
       "items": [
         {
           "title": "Նոկաուտի մրցաշարեր",
@@ -546,7 +531,6 @@ export const contentHy: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Մրցաշարի ստեղծում",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Մրցաշարի ձևաչափեր",
@@ -583,7 +567,6 @@ export const contentHy: HelpContent = {
     {
       "id": "events",
       "title": "Միջոցառումներ",
-      "icon": "📅",
       "items": [
         {
           "title": "Ի՞նչ է միջոցառումը:",
@@ -617,7 +600,6 @@ export const contentHy: HelpContent = {
     {
       "id": "player-management",
       "title": "Խաղացողների կառավարում",
-      "icon": "👥",
       "items": [
         {
           "title": "Խաղացողների ավելացում",
@@ -651,7 +633,6 @@ export const contentHy: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Վարկանիշային ցուցակներ",
-      "icon": "📊",
       "items": [
         {
           "title": "ՖԻԴԵ-ի ցուցակները",
@@ -674,7 +655,6 @@ export const contentHy: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Վարկանիշի պահպանում մրցաշարի ընթացքում",
-      "icon": "🪜",
       "items": [
         {
           "title": "Սառեցված մեկնարկային վարկանիշ (Մրցաշար-DWZ)",
@@ -721,7 +701,6 @@ export const contentHy: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Զույգավորման շարժիչներ",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentHy: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Թայբրեյքի համակարգեր",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Կոնֆիգուրացիա",
@@ -765,7 +743,6 @@ export const contentHy: HelpContent = {
     {
       "id": "round-management",
       "title": "Տուրերի կառավարում",
-      "icon": "🔄",
       "items": [
         {
           "title": "Ռաունդների ստեղծում & Զույգերի ստեղծում",
@@ -806,7 +783,6 @@ export const contentHy: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Արդյունքների մուտքագրման ռեժիմներ",
-      "icon": "📝",
       "items": [
         {
           "title": "Արբիտրի հաստատում",
@@ -832,7 +808,6 @@ export const contentHy: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Թիմային մրցաշարեր",
-      "icon": "🏅",
       "items": [
         {
           "title": "Թիմի կառավարում",
@@ -855,7 +830,6 @@ export const contentHy: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Կատեգորիաներ & մրցանակներ",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Տարիքային կատեգորիաներ (Երիտասարդություն)",
@@ -894,7 +868,6 @@ export const contentHy: HelpContent = {
     {
       "id": "registration-management",
       "title": "Գրանցման կառավարում",
-      "icon": "📋",
       "items": [
         {
           "title": "Առցանց գրանցումների կառավարում",
@@ -914,7 +887,6 @@ export const contentHy: HelpContent = {
     {
       "id": "publishing",
       "title": "Հրապարակում",
-      "icon": "🌐",
       "items": [
         {
           "title": "Մրցաշարի հրապարակում",
@@ -937,7 +909,6 @@ export const contentHy: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Հաշվետվություններ & արտահանում",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Խաչաձև աղյուսակ",
@@ -963,7 +934,6 @@ export const contentHy: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Կիոսկի տեղադրում (դահլիճի ցուցադրություն)",
-      "icon": "📺",
       "items": [
         {
           "title": "Կարգավորման էջ",
@@ -1001,7 +971,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF & SWT Արտահանում",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ արտահանում (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentHy: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Կրկնօրինակում & օժանդակ գործիքներ",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Մրցաշարի կրկնօրինակում",
@@ -1058,7 +1026,6 @@ export const contentHy: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM մրցաշարեր",
-      "icon": "🎯",
       "items": [
         {
           "title": "Խմբերի բաշխում",
@@ -1086,7 +1053,6 @@ export const contentHy: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Նոկաուտի մրցաշարեր",
-      "icon": "🥇",
       "items": [
         {
           "title": "Դասակարգում & մրցաշարային ցանցի ստեղծում",
@@ -1112,7 +1078,6 @@ export const contentHy: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Համագործակիցներ & թույլտվություններ",
-      "icon": "🤝",
       "items": [
         {
           "title": "Համագործակիցների հրավիրում",
@@ -1140,7 +1105,6 @@ export const contentHy: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Ներմուծում և թարմացում SwissChess ֆայլից",
-      "icon": "🔄",
       "items": [
         {
           "title": "Ո՞ր ֆայլը։",
@@ -1170,7 +1134,6 @@ export const contentHy: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Ստեղծեք մրցաշար TRF-ից",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF ներմուծում",
@@ -1200,7 +1163,6 @@ export const contentHy: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Հանրային արբիտրի պրոֆիլը",
-      "icon": "🪪",
       "items": [
         {
           "title": "Պրոֆիլի էջ /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentHy: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Վտանգավոր գոտի (Վերակայում & ջնջում)",
-      "icon": "💣",
       "items": [
         {
           "title": "Ով ինչ կարող է անել",
@@ -1271,7 +1232,6 @@ export const contentHy: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Բազմափուլ մրցաշարեր. Խողովակաշարի կառուցում",
-      "icon": "🔗",
       "items": [
         {
           "title": "Ի՞նչ է փուլը:",
@@ -1328,7 +1288,6 @@ export const contentHy: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Բազմափուլ մրցաշարեր. Անցումներ & վերջնական դասակարգում",
-      "icon": "🏁",
       "items": [
         {
           "title": "Փուլերի քայլացույց",
@@ -1385,7 +1344,6 @@ export const contentHy: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Նոկաուտի տարբերակներ. կրկնակի նոկաուտ & թայբրեյքեր",
-      "icon": "🌳",
       "items": [
         {
           "title": "Մեկ պարտությամբ և կրկնակի նոկաուտ",
@@ -1416,7 +1374,7 @@ export const contentHy: HelpContent = {
         },
         {
           "title": "Ինչպես է անցնում թայբրեյքի ռաունդը",
-          "content": "Երբ դուք ստեղծում եք հաջորդ փուլը, համակարգը ստեղծում է առանձին թայբրեյք փուլ միայն խաղարկված հանդիպումների համար՝ պարունակելով միայն տուժած զույգերը և պիտակավորված դրա փուլով (արագ փլեյ-օֆ, կայծակնային փլեյ-օֆ, արմագեդոն): Խաղացեք այդ փուլը, ապա նորից ստեղծեք հաջորդ փուլը: Թիմերի համար արագ և կայծակնային խաղատախտակները կրկնում են բոլոր տախտակները, մինչդեռ արմագեդոնը միայն 1-ին խաղատախտակն է, ընդ որում ոչ-ոքիի հավանականությունը բաժին է ընկնում հյուրերին:"
+          "content": "Երբ դուք ստեղծում եք հաջորդ փուլը, համակարգը ստեղծում է առանձին թայբրեյք փուլ միայն խաղարկված հանդիպումների համար՝ պարունակելով միայն տուժած զույգերը և պիտակավորված դրա փուլով (արագ փլեյ-օֆ, կայծակնային փլեյ-օֆ, արմագեդոն): Խաղացեք այդ փուլը, ապա նորից ստեղծեք հաջորդ փուլը: Թիմերի համար արագ և կայծակնային խաղատախտակները կրկնում են բոլոր տախտակները, մինչդեռ արմագեդոնը միայն 1-ին խաղատախտակն է, ընդ որում ոչ-ոքիի հավանականությունը բաժին է ընկնում հյուրերին: Անհատական մրցաշարերում այս տուրը ստեղծվում է ինքնաբերաբար, հենց որ մրցախաղն ավարտվում է հավասար։"
         },
         {
           "title": "Ոչ-ոքի խաղերը ձեռքով լուծելը",
@@ -1439,7 +1397,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ. Ցուցակ, նախադիտել & հաշվետվության ֆայլը",
-      "icon": "🧾",
       "items": [
         {
           "title": "Որտեղի՞ց է գալիս DWZ-ի ցանկը",
@@ -1493,7 +1450,6 @@ export const contentHy: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Վիզարդ & փորձագիտական ռեժիմ",
-      "icon": "🧭",
       "items": [
         {
           "title": "Ուղղորդվող վիզարդ",
@@ -1518,7 +1474,6 @@ export const contentHy: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Խաղի ուղիղ հեռարձակում",
-      "icon": "🎥",
       "items": [
         {
           "title": "Աղբյուրի երեք տեսակ",
@@ -1564,7 +1519,6 @@ export const contentHy: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Նկարներ, լուսանկարներ & մրցաշարի տեքստ",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Բաններ & լուսանկարների պատկերասրահ",
@@ -1600,7 +1554,6 @@ export const contentHy: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Գործունեության մատյան & արդյունքների վեճեր",
-      "icon": "📜",
       "items": [
         {
           "title": "Մրցաշարի պատմություն",
@@ -1632,7 +1585,6 @@ export const contentHy: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Կրկնօրինակումներ, վերականգնել & ներմուծումը",
-      "icon": "💾",
       "items": [
         {
           "title": "Ավտոմատ վերականգնման կետեր",
@@ -1666,7 +1618,6 @@ export const contentHy: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Միացնելով այն և ընտրելով ռեժիմը",
@@ -1694,7 +1645,6 @@ export const contentHy: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Լրացուցիչ գործիքներ մրցաշարի օրվա համար",
-      "icon": "🧰",
       "items": [
         {
           "title": "Այլ արբիտրների մրցաշարերի ընթերցում",
@@ -1736,7 +1686,6 @@ export const contentHy: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Ստուգումներ 1-ին տուրից առաջ & UX օգնականներ",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Տեսակավորման զգուշացում 1-ին տուրից առաջ",
@@ -1771,7 +1720,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Ադմինիստրատորի վահանակի ակնարկ",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Մուտք գործեք /admin-ի միջոցով",
@@ -1797,7 +1745,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Անձնավորում",
-      "icon": "🎭",
       "items": [
         {
           "title": "Մուտք գործեք որպես այլ օգտվող",
@@ -1822,7 +1769,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-users",
       "title": "Օգտագործողի կառավարում",
-      "icon": "👤",
       "items": [
         {
           "title": "Ցուցակ & Ստեղծել օգտվողներ",
@@ -1848,7 +1794,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Աշխատանքներ & ձեռքով գործարկում",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Գործարկել աշխատանքները",
@@ -1879,7 +1824,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-system",
       "title": "Համակարգի կարգավիճակը",
-      "icon": "📈",
       "items": [
         {
           "title": "Տվյալների բազա & Միգրացիաներ",
@@ -1905,7 +1849,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Անհաջողության ծանուցումներ",
-      "icon": "📧",
       "items": [
         {
           "title": "Ստացող",
@@ -1945,7 +1888,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Տեղեկատուներ, վարկանիշներ & աուդիտի մատյան",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Ադմինիստրատորի հետագա ներդիրները",
@@ -1975,7 +1917,6 @@ export const contentHy: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Վարկանիշային ցուցակի ներմուծում (իդեմպոտենտ)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Շարունակում մասնակի ձախողումից հետո",
@@ -1999,7 +1940,6 @@ export const contentHy: HelpContent = {
     {
       "id": "mcp",
       "title": "ԱԲ օգնականներ (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Ինչ է առաջարկում MCP սերվերը",
@@ -2043,7 +1983,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Ծրագրի դասավորությունը & կոնվենցիաներ",
-      "icon": "📁",
       "items": [
         {
           "title": "Թղթապանակներ",
@@ -2062,7 +2001,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM սցենարներ",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Տվյալների բազա & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Ստեղծեք միգրացիա",
@@ -2108,7 +2045,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Թեստեր",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest-ի կարգավորում",
@@ -2135,7 +2071,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Ընդլայնման կետեր",
-      "icon": "🧩",
       "items": [
         {
           "title": "Զույգավորման շարժիչի ավելացում",
@@ -2154,7 +2089,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Միջազգայնացում",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl Կարգավորում",
@@ -2169,7 +2103,6 @@ export const contentHy: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Գործիքավորում & նույնականացում",
-      "icon": "🔬",
       "items": [
         {
           "title": "Սերվերի գործարկման կեռիկներ",

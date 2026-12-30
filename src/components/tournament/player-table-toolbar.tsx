@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import type { Table } from "@tanstack/react-table";
 import {
   DropdownMenu,
@@ -71,6 +72,7 @@ export function PlayerTableToolbar({
   const tc = useTranslations("common");
   const th = useTranslations("arbiterHelp");
   const tApi = useTranslations("tournamentApi");
+  const format = useFormat();
   const {
     players,
     globalFilter,
@@ -196,7 +198,7 @@ export function PlayerTableToolbar({
                     {RATING_LIST_TYPE_LABELS[list.type] || list.type}
                     {list.validityPeriod
                       ? ` (${list.validityPeriod})`
-                      : ` (${t("listImportedAt", { date: new Date(list.importedAt).toLocaleDateString() })})`}
+                      : ` (${t("listImportedAt", { date: format.date(list.importedAt) })})`}
                   </DropdownMenuItem>
                 ))}
                 {fideRatingType && ratingLists.length > visibleRatingLists.length && (

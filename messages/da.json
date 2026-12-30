@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "For mange forsøg fra denne enhed. Vent et par minutter, og prøv igen, eller spørg dommeren.",
     "slipTournamentFinished": "Turneringen er slut: ingen nye adgangssedler.",
     "seasonKindLocked": "Denne sæson er knyttet til sæsonen før eller efter: den forbliver en ligasæson.",
-    "seasonKindHasLeagueData": "Denne sæson indeholder ligadata ({squads} trupposter, {officials} holdledere, {reports} kamprapporter): den forbliver en ligasæson."
+    "seasonKindHasLeagueData": "Denne sæson indeholder ligadata ({squads} trupposter, {officials} holdledere, {reports} kamprapporter): den forbliver en ligasæson.",
+    "encounterPlayerResults": "Ved flere partier pr. runde indtaster dommeren resultaterne.",
+    "encounterExportUnsupported": "Dette filformat kan ikke indeholde flere partier pr. runde. Brug Excel- eller DWZ-eksporten."
   },
   "errorPage": {
     "title": "Noget gik galt",
@@ -560,23 +562,23 @@
     "printExport": "Udskriv & eksport",
     "reviewSignups": "Gennemse tilmeldinger",
     "attendanceTracking": "Fremmøderegistrering",
-    "organizer": "Arrangør:",
-    "chiefArbiterLabel": "Overdommer:",
-    "directorLabel": "Turneringsleder:",
-    "federationLabel": "Forbund:",
-    "dateLabel": "Dato:",
-    "ratedFideLabel": "FIDE-ratet:",
-    "ratedNationalLabel": "Nationalt ratet:",
-    "createdByLabel": "Oprettet af:",
+    "organizer": "Arrangør",
+    "chiefArbiterLabel": "Overdommer",
+    "directorLabel": "Turneringsleder",
+    "federationLabel": "Forbund",
+    "dateLabel": "Dato",
+    "ratedFideLabel": "FIDE-ratet",
+    "ratedNationalLabel": "Nationalt ratet",
+    "createdByLabel": "Oprettet af",
     "getStartedTitle": "Kom i gang",
     "getStartedBody": "Din turnering er tom. Vælg en af handlingerne nedenfor for at begynde.",
     "addPlayersManually": "Tilføj spillere manuelt",
     "importTrfFile": "Importér TRF-fil",
     "openSelfRegistration": "Åbn selvtilmelding",
     "getStartedHint": "Når spillerne er tilføjet, kan du parre runde 1.",
-    "locationLabel": "Sted:",
-    "timeControlLabel": "Betænkningstid:",
-    "roundsInfoLabel": "Runder:",
+    "locationLabel": "Sted",
+    "timeControlLabel": "Betænkningstid",
+    "roundsInfoLabel": "Runder",
     "duplicate": "Duplikér",
     "duplicating": "Duplikerer...",
     "duplicateFailed": "Kunne ikke kopiere turneringen",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} e-mail(s) sendt, {failed} mislykkedes; send igen for at prøve igen.",
       "error": "Rapporterne kunne ikke sendes.",
       "notPublishedReason": "Først efter offentliggørelse: før da er spillerportalen og rapporterne ikke offentlige."
-    }
+    },
+    "pairedRoundLabel": "Parret runde",
+    "overdueBadge": "Slutdato overskredet",
+    "overdueHint": "Slutdatoen ({date}) er passeret, men turneringen er stadig i gang. Indtast manglende resultater og afslut turneringen, eller ret slutdatoen.",
+    "koRoundGamesHint": "Et eget antal for en runde sættes på parringssiden under „Partier pr. runde“.",
+    "koPlayAllGames": "Spil alle partier",
+    "koPlayAllGamesHelp": "Fra: matchen slutter, når den er afgjort. Til: alle ordinære partier spilles også derefter.",
+    "koArmageddonBidding": "Bud på sort i armageddon",
+    "koArmageddonBiddingHelp": "Spillerne byder via deres egen konto eller hos dommeren. Det laveste bud får sort, og remis er nok.",
+    "koArmageddonMaxTime": "Maksimal tid i armageddon",
+    "koArmageddonMaxTimeHelp": "I minutter og sekunder, fx 5:00. Det er hvids tid og det højeste bud.",
+    "koAllStartUpper": "Alle starter i det øvre bracket",
+    "koAllStartUpperHelp": "Fra: Den bedst seedede halvdel starter i det øvre bracket, den anden direkte i det nedre, hvor første nederlag slår ud. Fordelingen kan ændres på parringssiden før runde 1."
   },
   "tournamentType": {
     "SWISS": "Schweizersystem",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Grupperne kunne ikke fordeles.",
     "moveGroupKept": "{name} forbliver i gruppe {group}: programmet parrer allerede spilleren i runde(r) {rounds}, så gruppe {requested} blev ikke anvendt.",
     "moveGroupKeptByes": "{name} forbliver i gruppe {group}: fri runder ved sen tilmelding i runde(r) {rounds} tæller som parringer i programmet, så gruppe {requested} blev ikke anvendt.",
-    "accessSlipsLink": "Adgangssedler til spillernes telefoner"
+    "accessSlipsLink": "Adgangssedler til spillernes telefoner",
+    "fixedBoard": "Fast bræt",
+    "fixedBoardHint": "Beholdes i hver runde. Alle andre parringer kommer på de ledige brætter."
   },
   "playerImport": {
     "title": "Importér spillere fra CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Holdkampens resultat tæller det officielle resultat",
     "officialScoreBoard": "officielt: {result}",
     "lineupsNotPublic": "Opstillingerne er endnu ikke offentliggjort.",
-    "matchStruck": "Annulleret: et hold trak sig, denne kamp tælles ikke for nogen (SVW WTO § 8 (2))."
+    "matchStruck": "Annulleret: et hold trak sig, denne kamp tælles ikke for nogen (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Taster: 1 = venstre vinder, 0 = højre vinder, 2 eller 5 = remis. Derefter går markeringen til næste parti.",
+      "order": "Rækkefølge",
+      "byMatch": "Match for match",
+      "byGame": "Først parti 1 i alle matcher, så parti 2"
+    },
+    "board": {
+      "changeLabel": "Skift bræt {board}",
+      "failed": "Brættet kunne ikke ændres.",
+      "swapped": "Bræt {a} og {b} er byttet.",
+      "conflict": "{a} har fast bræt {boardA}, {b} har fast bræt {boardB}. Der spilles på bræt {board}. Tag venligst stilling.",
+      "elsewhere": "{name} har fast bræt {fixed}, men sidder ved bræt {board}.",
+      "use": "Flyt til bræt {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Håndtér udelukkelser",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Celle: modstanderens placering i denne tabel og scorede brætpoint; nedenunder de samlede matchpoint efter runden. + = oversidder.",
     "progressEmpty": "Ingen afsluttede runder endnu.",
     "progressColPlace": "Plads",
-    "progressKoWinnerRound": "Vindere R{n}",
-    "progressKoLoserRound": "Tabere R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "vundet",
     "progressKoLost": "tabt",
     "progressKoOpen": "åben",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "trukket sig",
     "leagueSeasonClub": "Klub: {club}",
     "leagueSeasonNoFixtures": "Endnu ingen holdkampe fastsat.",
-    "leagueSeasonNoTeams": "Ingen hold."
+    "leagueSeasonNoTeams": "Ingen hold.",
+    "noRows": "Ingen data.",
+    "upsets": "Største overraskelser"
   },
   "layoutConfig": {
     "title": "Konfiguration af layout",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (hold)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (hold)",
       "TEAM_DIRECT_ENCOUNTER": "Indbyrdes opgør (hold)",
-      "TEAM_BERLIN": "Berliner-optælling (hold)"
+      "TEAM_BERLIN": "Berliner-optælling (hold)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partiforskel",
+      "SUM_BUCHHOLZ_VARIABLE": "Sum af Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Modstandernes gennemsnitlige præstation"
     },
     "abbreviations": {
       "POINTS": "Pts",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "IOH",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Opnåede turneringspoint",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz beregnet på holdniveau",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger beregnet på holdniveau",
       "TEAM_DIRECT_ENCOUNTER": "Rangerer pointlige hold efter deres indbyrdes matcher (FIDE C.07 art. 6 og 13.3); værdien er antallet af pointlige hold, der placeres bagved.",
-      "TEAM_BERLIN": "Berlin optælling af de uafgjorte holds direkte møder (SVW WTO § 15 (2)), eventuelt over alle kampe: en vundet bræt er værd (brætter − bræt + 1) point, uafgjort halvdelen af dette"
+      "TEAM_BERLIN": "Berlin optælling af de uafgjorte holds direkte møder (SVW WTO § 15 (2)), eventuelt over alle kampe: en vundet bræt er værd (brætter − bræt + 1) point, uafgjort halvdelen af dette",
+      "ENCOUNTER_GAME_DIFFERENCE": "Vundne minus tabte partier i alle opgør."
     },
     "berlinAllMatches": "Over alle kampe (ikke kun de direkte møder)",
     "berlinAllMatchesHelp": "Uafkrydset tæller kun Berlin-tælleren af de kampe, som de uafgjorte hold spillede mod hinanden (SVW WTO § 15 (2)); afkrydset, summen over hver holdkamp.",
@@ -1832,7 +1871,7 @@
     "rejected": "AFVIST",
     "noRegistrations": "Ingen registreringer fundet",
     "selectAllPending": "Vælg alle afventende tilmeldinger",
-    "processed": "{count} tilmelding(er) {action}",
+    "processed": "{count} tilmelding(er) {action, select, approved {godkendt} other {afvist}}",
     "registrationClosed": "Tilmelding lukket",
     "registrationNotOpen": "Tilmeldingen er ikke åben for denne turnering i øjeblikket.",
     "deadlinePassed": "Tilmeldingsfristen er overskredet",
@@ -1947,7 +1986,8 @@
     "games": "Partier",
     "photos": "Fotos",
     "division": "Division",
-    "statistics": "Statistik"
+    "statistics": "Statistik",
+    "upsets": "Overraskelser"
   },
   "publicRegistration": {
     "playerDetails": "Spillerdetaljer",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Kunne ikke bekræfte resultatet",
     "resultDisputed": "Indsigelse mod resultatet indsendt. Dommeren vil gennemgå den.",
     "failedDispute": "Kunne ikke gøre indsigelse mod resultatet",
-    "onlineResultNote": "Dette parti spilles online. Resultatet indføres automatisk, når partiet slutter."
+    "onlineResultNote": "Dette parti spilles online. Resultatet indføres automatisk, når partiet slutter.",
+    "encounterResultNote": "Dommeren indtaster resultaterne af partierne."
   },
   "portalCheckIn": {
     "checkedIn": "Checket ind",
@@ -2249,7 +2290,8 @@
       "greeting": "Hej {name},",
       "intro": "Din OpenPairing-konto er oprettet til dig. Klik nedenfor for at logge ind — ingen adgangskode påkrævet.",
       "cta": "Log ind nu"
-    }
+    },
+    "registrationNoticeSubject": "Ny tilmelding: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Turneringsnavn er påkrævet",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Ingen arkiverede turneringer fundet.",
     "backToHome": "Tilbage til aktuelle turneringer",
     "liveNow": "Live nu",
-    "roundOf": "Runde {current} af {total}",
     "liveTickerTitle": "Live",
     "liveRoundOf": "Runde {round}",
     "viewTournament": "Vis turnering",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Tilmelding åbnet",
     "activityEmpty": "Ingen nylige aktiviteter endnu",
     "highlightsTitle": "Højdepunkter",
-    "highlightsEmpty": "Ingen højdepunkter endnu",
     "highlightDescGeneric": "Bemærkelsesværdig præstation",
     "highlightDescGiantSlayer": "Slog en {opponentRating} (rating {playerRating})",
     "highlightDescUpsetGiantSlayer": "Overraskende sejr over en {opponentRating} (rating {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Klubderby",
     "highlightLabelPerfectHalf": "Perfekt halvdel",
     "highlightLabelBoardHero": "Brættets helt",
-    "leaderboardsTitle": "Topspillere",
-    "leaderboardsEmpty": "Ingen leaderboard data endnu",
-    "leaderboardsPoints": "{points} p",
-    "leaderboardsEvents": "{count} arrangementer",
     "subscribeTitle": "Abonnér",
     "subscribeIcalLabel": "Tilføj til kalender (.ics)",
     "subscribeRssLabel": "RSS-feed",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Ny turnering",
     "newTournamentBlurb": "Schweizer · Alle-mod-alle · KO.<br/>Individuelt eller hold.",
     "createTournamentCta": "+ Opret turnering",
-    "explorerPage": "Side {current} for {total} · {count}hits"
+    "explorerPage": "Side {current} for {total} · {count}hits",
+    "heroUpcoming": "Næste turnering",
+    "heroFinished": "Senest afsluttet",
+    "roundPaired": "Runde {round} er parret",
+    "roundsCompleted": "{done} af {total} runder afsluttet",
+    "intro": "Gratis software til skakturneringer: lav parringer, indtast resultater, offentliggør stillinger."
   },
   "qrScanner": {
     "cameraError": "Kunne ikke starte kameraet. Sørg for, at der gives kameratilladelser.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online tvistbilæggelse",
       "disputeContent": "Europa-Kommissionen tilbyder en platform for onlinekonfliktløsning (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. Vi er hverken villige eller forpligtet til at deltage i en tvistbilæggelsesprocedure for en forbrugervoldgiftsinstans.",
       "licenseHeading": "Softwarelicens",
-      "licenseContent": "OpenPairing er fri software, udgivet under GNU Affero General Public License, version 3 (AGPL-3.0). Kildekoden og den fulde licenstekst er tilgængelige på <a>github.com/tranmh/openpairing</a>. Der er ingen forpligtelse til at levere, drive, vedligeholde eller videreudvikle softwaren.",
+      "licenseContent": "OpenPairing er fri software, udgivet under GNU Affero General Public License, version 3 (AGPL-3.0). Kildekoden og den fulde licenstekst er tilgængelige på <a>{source}</a>. Der er ingen forpligtelse til at levere, drive, vedligeholde eller videreudvikle softwaren.",
       "softwareLiabilityHeading": "Ansvarsfraskrivelse og garanti for softwaren",
       "softwareLiabilityContent": "Softwaren stilles til rådighed \"som den er og forefindes\", uden nogen form for garanti. Der gives ingen garanti for fejlfrihed, uafbrudt tilgængelighed, egnethed til et bestemt formål eller rigtigheden af de frembragte resultater (f.eks. parringer, tabeller og evalueringer). Brugen sker på eget ansvar; brugerne er selv ansvarlige for at sikkerhedskopiere deres data og kontrollere resultaterne. Ansvar for skader som følge af brugen eller manglende mulighed for at bruge softwaren — navnlig tab af data, tabt fortjeneste eller indirekte følgeskader — er udelukket i det omfang, loven tillader. Ansvaret er begrænset til forsæt og grov uagtsomhed. Ansvar for skade på liv, legeme og helbred samt efter produktansvarsloven berøres ikke."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "En spiller, der står i en opstilling, kan ikke slettes",
     "cannotDeletePlayersInLineups": "Spillere, der står i opstillinger, kan ikke slettes",
     "roundForceCompleteMissingLineups": "Runde {roundNumber} har kampe uden begge opstillinger: {matches}",
-    "boardEditUseLineups": "I en række med opstillinger følger brætterne de to opstillinger: ændr opstillingen i kampens opstillingsdialog."
+    "boardEditUseLineups": "I en række med opstillinger følger brætterne de to opstillinger: ændr opstillingen i kampens opstillingsdialog.",
+    "encounterGameOutOfRange": "Parti {game} findes ikke: opgøret har {games} partier.",
+    "encounterDrawNotAllowed": "Remis er ikke tilladt: hvert parti skal have en vinder.",
+    "encounterGameNotNeeded": "Parti {game} er ikke nødvendigt: opgøret er allerede afgjort.",
+    "encounterPreviousGameOpen": "Indtast først parti {game}.",
+    "encounterClearLaterGames": "Med dette resultat ville opgøret slutte tidligere. Ryd først parti {game}.",
+    "encounterGameRequired": "Dette opgør indtastes parti for parti. Vælg det enkelte parti.",
+    "encounterNotPlayedHere": "Denne parring har kun ét parti.",
+    "encounterSettingsLockedAfterRound1": "Der findes allerede en runde, så indstillingerne for flere partier pr. runde ligger fast.",
+    "swapColorsArmageddonPlayed": "Farverne i armageddon kan kun fastlægges før partiet. Slet først resultatet.",
+    "boardUsedTwice": "Bræt {board} er brugt to gange i denne runde.",
+    "fixedBoardTaken": "Bræt {board} er allerede det faste bræt for {name}.",
+    "armageddonBidNotOpen": "Der kan ikke bydes i dette parti.",
+    "armageddonBidClosed": "Budgivningen i dette parti er slut.",
+    "armageddonBidRange": "Buddet skal være mellem 0:01 og {max}.",
+    "koGamesTeamRoundPaired": "Holdrunden er allerede parret. Antallet af partier kan ikke ændres.",
+    "koGamesLaterRound": "Næste runde er allerede parret. Antallet af partier kan ikke ændres.",
+    "koGamesConfirm": "Der er allerede resultater i denne runde. En ændring kan give andre vindere. Resultaterne bevares. Fortsæt?",
+    "koGamesTiebreakPlayed": "Et omspil er allerede spillet. Antallet af partier kan ikke ændres.",
+    "koGamesPlayed": "Et parti efter nummer {games} har allerede et resultat. Slet det først.",
+    "koSplitNeedsTwoPerBracket": "Hvert bracket kræver mindst to spillere for at starte. Ændr fordelingen, eller lad alle starte i det øvre bracket.",
+    "bracketStartsLocked": "Fordelingen har ligget fast, siden runde 1 blev parret."
   },
   "stagesApi": {
     "arbiterMustResolve": "Deltagerne ved grænsen står lige på point og på alle tiebreaks. Vælg de kvalificerede manuelt.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Adgangssedler tilbagekaldt"
   },
   "knockout": {
-    "noBracketData": "Ingen data for turneringstræet endnu.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finale",
@@ -3894,9 +3955,12 @@
       "roundOf": "1/{n}-finale",
       "grandFinal": "Storfinale",
       "grandFinalReset": "Storfinale (omkamp)",
-      "loserRound": "Tabere R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Kamp om 3. pladsen",
-      "placementRound": "Placeringsrunde {n}"
+      "placementRound": "Placeringsrunde {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finale",
+      "lowerFinal": "Lower – Finale"
     },
     "tiebreakStageSuffix": {
       "rapid": "Rapid-omkamp",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Vinderside",
-      "losers": "Taberside",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Storfinale"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Match for plads {place}",
       "placeSingle": "Plads {place}",
       "placeRange": "Pladser {from}–{to}"
+    },
+    "table": {
+      "rapid": "Hurtig {n}",
+      "blitz": "Lyn {n}",
+      "forfeitMark": "wo"
+    },
+    "entry": {
+      "correct": "Ret resultat",
+      "correctHint": "Har den næste match allerede et resultat, kan vinderen kun ændres manuelt.",
+      "level": "Uafgjort. Dommeren afgør, hvem der vandt.",
+      "armageddonWhite": "Hvid i armageddon",
+      "armageddonHint": "Remis giver ½ til hvid og 1 til sort: sort går videre.",
+      "clearLaterGames": "Med denne rettelse bortfalder senere partier i matchen. Deres indtastede resultater slettes. Fortsæt?"
+    },
+    "next": {
+      "title": "Alle matcher i denne runde er afgjort. Næste runde:",
+      "confirm": "Bekræft næste runde"
+    },
+    "tree": {
+      "rounds": "Vis runder",
+      "hide": "Skjul {round}",
+      "show": "Vis {round}",
+      "swap": "Byt sider",
+      "winnerOf": "Vinder {round}",
+      "loserOf": "Taber {round}",
+      "matchNo": "{round}, match {n}",
+      "ifNeeded": "hvis nødvendigt"
+    },
+    "places": {
+      "title": "Slutplaceringer"
+    },
+    "saveFailed": "Kunne ikke gemme",
+    "bid": {
+      "title": "Bud på sort",
+      "rule": "Begge spillere byder en tid for sort, højst {max}. Det laveste bud får sort med den tid, og remis er nok. Hvid spiller med fuld tid. Ved lige bud trækkes der lod.",
+      "label": "Dit bud (min:sek)",
+      "send": "Byd",
+      "change": "Ret bud",
+      "range": "En tid mellem 0:01 og {max}",
+      "mine": "Dit bud: {time}.",
+      "waiting": "Modstanderens bud mangler endnu.",
+      "opponentReady": "Modstanderen har budt.",
+      "youBlack": "Du har sort og {time}. Remis er nok for dig.",
+      "youWhite": "Du har hvid og {time}. Sort har {black}, og remis er nok for sort.",
+      "lot": "Lige bud: lodtrækning afgjorde.",
+      "times": "Hvid {white} · Sort {black}",
+      "count": "Bud: {count} af 2",
+      "open": "Bud",
+      "placed": "har budt",
+      "again": "Byd igen"
+    },
+    "games": {
+      "title": "Partier pr. runde",
+      "hint": "Hver runde kan have sit eget antal partier. Er der allerede resultater, spørges der først."
+    },
+    "starts": {
+      "title": "Fordeling på brackets",
+      "hint": "Standard er seedningen: Den bedste halvdel starter øverst. Du kan flytte spillere, indtil runde 1 er parret. Hvert bracket kræver mindst to.",
+      "toUpper": "Til det øvre bracket",
+      "toLower": "Til det nedre bracket",
+      "reset": "Fordel efter seedning"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "En kamp i sidste runde (runde {round}) kan ikke udsættes (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "En udsat kamp spilles inden næste runde (SVW WTO § 14 (6)): runde {next} er planlagt til {nextDay}, den nye dato er {proposed}.",
       "TEAM_MOVE_STARTED": "{division} har allerede en runde, og dens tidsplan tæller {team}: et hold flytter kun mellem divisioner, før begge har en runde. Slet først runderne, eller træk holdet tilbage (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} er ingen anden division i den samme ligasæson (en sæsonens holdturnering, ikke en testkopi): {team} kan ikke flytte dertil."
+      "TEAM_MOVE_OTHER_SEASON": "{target} er ingen anden division i den samme ligasæson (en sæsonens holdturnering, ikke en testkopi): {team} kan ikke flytte dertil.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Der findes allerede en runde, så indstillingerne for flere partier pr. runde ligger fast.",
+      "KO_RESULT_RECALCULATE": "En match i runde {roundNumber} får en anden vinder. Allerede spillede matcher afhænger af den: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turneringen genåbnes og vises igen som igangværende, derefter parres næste runde.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Holdet trækkes tilbage, og disse kampe skrives tabt ved fortabt for det (hvert bord en tabt gevinst for modstanderen), godkendt af regel.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Holdet genindsættes; de ændrede tavler beholder deres resultater, de øvrige fortabelser nulstilles.",
       "POSTPONEMENT_LAST_ROUND": "Kampen bevæger sig alligevel.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Kampen flytter alligevel til en senere dato."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Kampen flytter alligevel til en senere dato.",
+      "KO_RESULT_RECALCULATE": "Resultaterne af disse matcher slettes, og begge brackets beregnes igen. Senere runder, der bygger på dem, slettes og parres igen bagefter. Der laves automatisk en sikkerhedskopi først."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, begge parter taber uden kamp",
@@ -5205,11 +5333,11 @@
       "created": "Testkopien er oprettet. Denne turnering er uændret."
     },
     "fill": {
-      "button": "Udfyld med tilfældige resultater",
-      "title": "Runde {roundNumber}: tilfældige resultater",
-      "description": "Hvert parti i denne runde uden resultat får et tilfældigt resultat via den normale resultatindtastning. Oversiddere forbliver, som de er. Det er kun muligt i en testkopi.",
+      "button": "Simulér runden",
+      "title": "Simulér runde {roundNumber}",
+      "description": "Hvert parti i denne runde uden resultat får et tilfældigt resultat via den normale resultatindtastning. Oversiddere forbliver, som de er.",
       "drawRate": "Remis (%)",
-      "drawRateHint": "Den stærkere spiller vinder oftere (efter rating); denne andel af partierne ender remis.",
+      "drawRateHint": "Resultaterne følger FIDE's Elo-tabel over forventet score; ved stor ratingforskel er der færre remiser end denne andel.",
       "seed": "Seed-værdi (valgfri)",
       "seedPlaceholder": "tilfældig",
       "seedHint": "Den samme startværdi udfylder den samme runde på samme måde igen.",
@@ -5218,7 +5346,8 @@
       "confirm": "Udfyld runde",
       "working": "Udfylder…",
       "done": "Runde {roundNumber}: {filled} partier udfyldt (startværdi {seed}).",
-      "failed": "Runden kunne ikke udfyldes."
+      "failed": "Runden kunne ikke udfyldes.",
+      "realWarning": "Dette er en rigtig turnering: De simulerede resultater tæller i stillingen, ratings og spillerprofiler. Der oprettes først en sikkerhedskopi."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Kontaktpersonens telefon",
         "website": "Hjemmeside"
       },
-      "contactsHidden": "Klubbens kontaktoplysninger vises for dens opretter, administratorer og arrangører, hvis sæson har et hold fra denne klub."
+      "contactsHidden": "Klubbens kontaktoplysninger vises for dens opretter, administratorer og arrangører, hvis sæson har et hold fra denne klub.",
+      "monthlyLimit": "De kan oprette én klub om måneden. Den næste er mulig fra {date}.",
+      "createHint": "De bliver automatisk medlem og administrator af klubben.",
+      "oneClubPerMonth": "De kan oprette én klub om måneden."
     },
     "venues": {
       "title": "Spillesteder",
@@ -7604,5 +7736,149 @@
     "listPages": "Sider i listen ({total} spillere)",
     "matchStruck": "Annulleret (§ 8, stk. 2)",
     "withdrawalForfeit": "Tabt ved fortabelse ved tilbagetrækning (§ 8, stk. 2)"
+  },
+  "encounter": {
+    "title": "Partier pr. runde",
+    "games": "Partier pr. opgør",
+    "gamesHelp": "1 = ét parti pr. runde som normalt. Med 2 til {max} spiller de to modstandere flere partier mod hinanden i hver runde.",
+    "mode": "Opgørets form",
+    "mode_FIXED_GAMES": "Fast antal: alle partier spilles",
+    "mode_BEST_OF": "Bedst af N: slutter, så snart opgøret er afgjort",
+    "drawsAllowed": "Remis tilladt",
+    "scoring": "Pointgivning i stillingen",
+    "scoring_GAMES": "Hvert parti giver point",
+    "scoring_MATCH": "Kun det samlede resultat giver point",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Samlet resultat; ved pointlighed først partiforskellen",
+    "pointsWin": "Point for gevinst",
+    "pointsDraw": "Point for remis",
+    "pointsLoss": "Point for tab",
+    "pointsHelp": "En oversidder tæller {bye} point. Det generelle pointsystem og point for oversidder gælder ikke her.",
+    "lockedHint": "Der findes allerede en runde, så indstillingerne for flere partier pr. runde ligger fast.",
+    "issue_oddGames": "Uden remis skal antallet af partier være ulige.",
+    "issue_pointsOrder": "En gevinst skal give mere end et tab, og remis må ikke ligge uden for de to.",
+    "issue_fideMode": "Flere partier pr. runde er ikke muligt i FIDE-tilstand.",
+    "issue_acceleration": "Flere partier pr. runde kan ikke kombineres med accelereret parring.",
+    "issue_onlinePlay": "Flere partier pr. runde kan ikke kombineres med onlinespil.",
+    "entryHint": "Alle resultater er set fra spilleren til venstre. Farverne skifter fra parti til parti.",
+    "game": "Parti {game}"
+  },
+  "hall": {
+    "printPairings": "Udskriv parringer",
+    "printStandings": "Udskriv stilling",
+    "projector": "Projektorvisning",
+    "sorting": "Sortering",
+    "portrait": "Stående",
+    "landscape": "Liggende",
+    "printedAt": "Udskrevet: {date}",
+    "fullscreen": "Fuld skærm",
+    "light": "Lyst design",
+    "dark": "Mørkt design",
+    "connectionLost": "Ingen forbindelse, visningen kan være forældet"
+  },
+  "clubRating": {
+    "title": "Klubrating",
+    "ranking": "Rangliste",
+    "allModes": "Alle betænkningstider",
+    "noMembers": "Klubben har endnu ingen medlemmer.",
+    "winDrawLoss": "Sejre / remiser / nederlag",
+    "enterGame": "Indtast parti",
+    "openGames": "Åbne partier",
+    "memberGames": "Partier uden for turneringer",
+    "noGames": "Ingen partier endnu.",
+    "settings": "Ratingindstillinger",
+    "history": "Ratingudvikling",
+    "startRating": "Startværdi",
+    "kFactor": "K-faktor",
+    "myColour": "Din farve",
+    "myResult": "Dit resultat",
+    "outcome": {
+      "won": "Vundet",
+      "drawn": "Remis",
+      "lost": "Tabt"
+    },
+    "mode": "Betænkningstid",
+    "rule": {
+      "OPPONENT": "Partiet tæller, når modstanderen bekræfter det. Har modstanderen ingen konto, bekræfter en administrator.",
+      "IMMEDIATE": "Partiet tæller med det samme. Modstanderen kan gøre indsigelse, så afgør en administrator det.",
+      "ADMIN": "Partiet tæller, når en administrator bekræfter det."
+    },
+    "status": {
+      "PENDING": "Afventer bekræftelse",
+      "CONFIRMED": "Tæller",
+      "DISPUTED": "Indsigelse, tæller ikke",
+      "REJECTED": "Afvist"
+    },
+    "dispute": "Gør indsigelse",
+    "reason": "Begrundelse (valgfri)",
+    "deleteGame": "Slet partiet?",
+    "variant": "Ratingtype",
+    "variantOption": {
+      "PER_MODE": "Adskilt: én rating for hver betænkningstid",
+      "COMBINED": "Fælles: én rating for alt, vægtet efter betænkningstid (K-faktor gange vægt)"
+    },
+    "weight": "Vægt {mode}",
+    "confirmation": "Hvornår tæller et parti uden for en turnering?",
+    "recalculated": "Startværdi, K-faktor og vægte gælder med tilbagevirkende kraft: ratingen beregnes igen ud fra alle partier. Reglen for bekræftelse gælder kun nye partier.",
+    "addMember": "Tilføj medlem",
+    "left": "Udmeldt",
+    "account": "Konto tilknyttet",
+    "noAccount": "Ingen konto",
+    "invite": "Invitationslink",
+    "inviteHelp": "Giv medlemmet dette link. Det knytter kontoen til medlemmet, gælder i 14 dage og kun én gang.",
+    "remove": "Fjern",
+    "removeHelp": "Medlemmet forsvinder fra ranglisten og mister adgangen. Partierne tæller fortsat for modstanderne.",
+    "takeBack": "Optag igen",
+    "tournaments": "Klubturneringer",
+    "addTournament": "Tilføj turnering",
+    "addTournamentHelp": "Du kan vælge turneringer, du leder, og som endnu ikke hører til en klub.",
+    "counts": "Tæller for ratingen",
+    "matched": "{matched} af {total} spillere er knyttet til medlemmer",
+    "automatic": "Automatisk: {name}",
+    "noMember": "Ikke medlem",
+    "join": "Bliv medlem af klubben",
+    "joinAs": "Du knytter din konto {email} til medlemmet {member} i klubben {club}.",
+    "errors": {
+      "inviteInvalid": "Dette invitationslink er ugyldigt, udløbet eller allerede brugt.",
+      "alreadyMember": "Din konto hører allerede til et andet medlem af klubben.",
+      "notAPlayer": "Kun medlemmer med tilknyttet konto kan indtaste partier.",
+      "opponentInvalid": "Modstanderen skal være et andet medlem af klubben.",
+      "actionNotAllowed": "Det er ikke længere muligt eller ikke tilladt for dette parti.",
+      "gameChanged": "Partiet er blevet ændret i mellemtiden. Se på det igen.",
+      "tournamentTaken": "Turneringen hører allerede til en klub.",
+      "tournamentIsTestCopy": "Testkopier af turneringer tæller ikke for ratingen.",
+      "needsArbiter": "Kun en konto med rollen »Dommer« kan oprette turneringer. En administrator af siden kan tildele den."
+    },
+    "manage": "Medlemmer og indstillinger",
+    "myClubs": "Mine klubber",
+    "membersOnly": "Kun synlig for klubbens medlemmer",
+    "seedHelp": "Spillerne seedes efter klubratingen."
+  },
+  "count": {
+    "players": "{count, plural, one {# spiller} other {# spillere}}",
+    "teams": "{count, plural, one {# hold} other {# hold}}",
+    "rounds": "{count, plural, one {# runde} other {# runder}}",
+    "boards": "{count, plural, one {# bræt} other {# brætter}}",
+    "matches": "{count, plural, one {# holdkamp} other {# holdkampe}}"
+  },
+  "helpPage": {
+    "noResults": "Intet fundet. Prøv et andet eller kortere ord."
+  },
+  "a11y": {
+    "language": "Sprog",
+    "mainNav": "Hovednavigation",
+    "footerNav": "Sidefod",
+    "tournamentSections": "Turneringens afsnit",
+    "progress": "Fremskridt"
+  },
+  "upsets": {
+    "title": "Største overraskelser",
+    "none": "Intet parti vundet af den lavest ratede.",
+    "showAll": "Vis alle ({count})",
+    "showTop": "Kun de første {count}",
+    "note": "Kun partier spillet ved brættet tæller, med ratingen ved turneringens start. Partier uden rating mangler."
+  },
+  "playerCard": {
+    "title": "Spillerkort",
+    "noGames": "Ingen partier endnu"
   }
 }

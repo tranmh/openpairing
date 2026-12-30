@@ -153,7 +153,9 @@ export interface PairingDiff {
 /**
  * Diff the editor's local pairings against the round as loaded — the body of
  * `PATCH /rounds/[n]/pairings`. Board numbers follow the local list order;
- * rows whose id starts with `new-` are additions.
+ * rows whose id starts with `new-` are additions. A round whose boards are
+ * not simply 1, 2, 3 … (a fixed board, a board the director changed) keeps
+ * them: every row stays on its board and an added one takes the first free.
  */
 export function computePairingDiff<T extends DiffablePairing & { boardNumber: number }>(
   original: readonly T[],
@@ -166,8 +168,16 @@ export function computePairingDiff<T extends DiffablePairing & { boardNumber: nu
   for (const orig of original) {
     if (!localIds.has(orig.id)) diff.deletions.push(orig.id);
   }
+  const ownBoards = original.some((p, i) => p.boardNumber !== i + 1);
+  const used = new Set(local.flatMap((p) => originalById.get(p.id)?.boardNumber ?? []));
+  const firstFree = () => {
+    let board = 1;
+    while (used.has(board)) board++;
+    used.add(board);
+    return board;
+  };
   for (const [index, row] of local.entries()) {
-    const boardNumber = index + 1;
+    const boardNumber = ownBoards ? (originalById.get(row.id)?.boardNumber ?? firstFree()) : index + 1;
     const whitePlayerId = row.whitePlayer.id;
     const blackPlayerId = row.blackPlayer?.id ?? null;
     if (row.id.startsWith("new-")) {

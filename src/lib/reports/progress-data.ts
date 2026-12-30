@@ -8,6 +8,7 @@ import { loadLeagueTableNotes } from "@/lib/league/penalties";
 import { playedRoundsOf, tableRuleOf } from "@/lib/league/played-matches";
 import { tableRoundsWhere } from "@/lib/league/played-matches-load";
 import { db } from "@/lib/db";
+import { ENCOUNTER_SELECT, encounterConfigOf, isSwissRound } from "@/lib/encounter/config";
 import { calculateStandings } from "@/lib/tiebreak/calculator";
 import { calculateTeamStandings } from "@/lib/tiebreak/team-calculator";
 import { loadPublicTeamStandings } from "@/lib/standings/score-standings";
@@ -61,7 +62,7 @@ export async function loadProgressTable(
     calculateStandings(tournamentId, opts.upToRound, opts.scope),
     db.tournament.findUnique({
       where: { id: tournamentId },
-      select: { pairingsAccordingTo: true, type: true, rrMode: true },
+      select: { pairingsAccordingTo: true, type: true, rrMode: true, ...ENCOUNTER_SELECT },
     }),
     db.player.findMany({
       where: { tournamentId },
@@ -73,7 +74,7 @@ export async function loadProgressTable(
       include: {
         ...SCHEDULED_ROUND_INCLUDE,
         pairings: {
-          select: { whitePlayerId: true, blackPlayerId: true, result: true },
+          select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true },
         },
       },
     }),
@@ -91,6 +92,7 @@ export async function loadProgressTable(
     foldedIsAll: opts.upToRound === undefined && !opts.scope?.stageId,
   });
 
+  const encounter = encounterConfigOf(tournament);
   return buildProgressTable(
     standings.rows.map((r) => ({
       playerId: r.playerId,
@@ -101,8 +103,10 @@ export async function loadProgressTable(
       withdrawn: r.withdrawn,
       pointsAdd: pointsAdd.get(r.playerId) ?? null,
     })),
-    creditRounds,
-    { pairingsAccordingTo: tournament?.pairingsAccordingTo ?? null, creditCutoffs },
+    encounter
+      ? creditRounds.map((r, i) => ({ ...r, encounter: isSwissRound(rounds[i], tournament?.type) }))
+      : creditRounds,
+    { pairingsAccordingTo: tournament?.pairingsAccordingTo ?? null, encounter, creditCutoffs },
   );
 }
 

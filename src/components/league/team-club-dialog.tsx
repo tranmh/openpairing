@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -175,6 +176,10 @@ function TeamClubBody({
             <small className="text-muted-foreground">{t("teamClub.moreMatches", { shown: options.length, total })}</small>
           )}
         </label>
+        {/* A new tab: the dialog's choices stay; the new club is found by the search. */}
+        <Link href="/league/clubs/new" target="_blank" className="inline-block font-medium underline" data-testid="team-club-new">
+          {t("clubs.create")}
+        </Link>
         <label className="block" htmlFor={`${ids}-number`}>
           {t("teamClub.number")}
           <select id={`${ids}-number`} className="bg-input" disabled={!clubId} {...register("clubTeamNumber")}>

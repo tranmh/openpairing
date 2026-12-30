@@ -1,3 +1,4 @@
+import { KO_GAMES_SELECT } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { getTranslations } from "next-intl/server";
@@ -5,9 +6,10 @@ import { db } from "@/lib/db";
 import type { GameResult } from "@/generated/prisma/client";
 import { requireTournamentAccess } from "@/lib/auth-helpers";
 import { authed, blocked, exit, parseRoundNumber, route, validate } from "@/lib/api/route";
-import { createAutoBackup } from "@/lib/backup";
+import { createAutoBackup, createRestoreSafetyBackup } from "@/lib/backup";
 import { logAudit, userActor } from "@/lib/audit";
 import { syncTournamentStatus } from "@/lib/tournament-status";
+import { syncKoTiebreaks } from "@/lib/pairing/round-generation/ko-tiebreak-auto";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { isStruckMatch, loadStruckTeamsOf } from "@/lib/league/struck-matches";
@@ -23,9 +25,11 @@ import {
 } from "@/lib/results/apply";
 import { individualRoundStatusAfterEntry, teamRoundStatusAfterEntry } from "@/lib/results/round-status";
 import { loadStagePairingSystem } from "@/lib/results/round-system";
-import { fillRandomNotTestCopyBlock } from "@/lib/test-copy";
+import { canSimulateRounds, fillRandomNotTestCopyBlock, isPracticeTournament } from "@/lib/test-copy";
 import { fillRandomSchema } from "@/lib/validations/fill-random";
 import { fillRandomResults, type RandomWrite } from "@/lib/simulation/random-results";
+import { ENCOUNTER_SELECT, encounterConfigOfRound } from "@/lib/encounter/config";
+import { fillRandomEncounters } from "@/lib/simulation/fill-encounters";
 import { individualRandomGames, isBracketRound, teamRandomGames } from "@/lib/simulation/fill-round";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 import { ROUND_WRITE_TX } from "@/lib/tx-policy";
@@ -48,8 +52,9 @@ const ENTERED: { notIn: GameResult[] } = { notIn: ["NOT_PLAYED", "BYE", "HALF_PO
  * Fill a round of a TEST COPY with random results
  * (docs/plans/arbiter-flexibility.md, Phase 6).
  *
- * The guard comes first and is absolute: a tournament that is not a test
- * copy answers the explained FILL_RANDOM_NOT_TEST_COPY block (class ii,
+ * The guard comes first: a tournament that is not a test copy (nor in a
+ * local test app) — unless an administrator says `realTournament: true`,
+ * then a backup is always taken first — answers the explained FILL_RANDOM_NOT_TEST_COPY block (class ii,
  * never overridable). It is decided from the tournament row alone, before
  * the round is looked up or the body is read, so no acknowledgement, `?ack=`,
  * `force=1`, `breakGlass` or other spelling can reach anything else.
@@ -73,13 +78,18 @@ export const POST = route<Params>(
 
     const tournament = await db.tournament.findUnique({
       where: { id },
-      select: { id: true, name: true, type: true, koGamesPerMatch: true, isTestCopy: true, leagueLineups: true },
+      select: { id: true, name: true, type: true, ...KO_GAMES_SELECT, isTestCopy: true, leagueLineups: true, ...ENCOUNTER_SELECT },
     });
     if (!tournament) {
       const tE = await getTranslations("apiError");
       return NextResponse.json({ error: tE("tournamentNotFound") }, { status: 404 });
     }
-    if (tournament.isTestCopy !== true) blocked(fillRandomNotTestCopyBlock(tournament.name), id);
+    const practice = isPracticeTournament(tournament);
+    if (!canSimulateRounds(tournament, session.user.role)) blocked(fillRandomNotTestCopyBlock(tournament.name), id);
+    const body: unknown = (await request.json().catch(() => null)) ?? {};
+    if (!practice && (body as { realTournament?: unknown }).realTournament !== true) {
+      blocked(fillRandomNotTestCopyBlock(tournament.name), id);
+    }
 
     const tApi = await getTranslations("tournamentApi");
     const round = await db.round.findUnique({
@@ -103,7 +113,7 @@ export const POST = route<Params>(
       return NextResponse.json({ error: tApi("roundAlreadyCompleted") }, { status: 400 });
     }
 
-    const options = validate(fillRandomSchema, (await request.json().catch(() => null)) ?? {}, {
+    const options = validate(fillRandomSchema, body, {
       ns: "common",
       key: "validationFailed",
     });
@@ -117,6 +127,7 @@ export const POST = route<Params>(
       drawRate: options.drawRate,
       forfeitRate: options.forfeitRate,
       avoidTies: bracket && options.avoidTies !== false,
+      stopWhenDecided: bracket && !isTeamTournament(tournament.type) && (!tournament.koPlayAllGames || round.koTiebreakStage !== null),
       overwrite,
     };
     const team = isTeamTournament(tournament.type);
@@ -128,7 +139,8 @@ export const POST = route<Params>(
         ? await db.boardPairing.count({ where: { teamPairing: { roundId: round.id }, result: ENTERED } })
         : await db.pairing.count({ where: { roundId: round.id, result: ENTERED } })
       : 0;
-    if (enteredBefore > 0) await createAutoBackup(id, "RESULT_OVERRIDDEN", roundNumber);
+    if (!practice) await createRestoreSafetyBackup(id, "RESULT_OVERRIDDEN");
+    else if (enteredBefore > 0) await createAutoBackup(id, "RESULT_OVERRIDDEN", roundNumber);
 
     const writes = await db.$transaction(async (tx) => {
       // First: the round lock (src/lib/rounds/lock.ts), then the games as
@@ -180,13 +192,16 @@ export const POST = route<Params>(
           include: { whitePlayer: RATED, blackPlayer: RATED },
         });
         const games = individualRandomGames(pairings, bracket);
-        written = fillRandomResults(games, fill);
+        // Encounters (docs/plans/swiss-encounters.md): every single game is drawn.
+        const encounter = encounterConfigOfRound(tournament, roundSystem);
+        const stored = new Map(pairings.map((p) => [p.id, p.encounterResults]));
+        const rowWrites = encounter
+          ? fillRandomEncounters(games.map((g) => ({ ...g, encounterResults: stored.get(g.id) })), fill, encounter)
+          : fillRandomResults(games, fill).map((w) => ({ pairingId: w.id, result: w.result }));
+        written = rowWrites.map((w) => ({ id: w.pairingId, result: w.result }));
         overrides = countOverrides(games, written);
         if (overrides > 0 && enteredBefore === 0) exit(await overrideSeenUnderLock());
-        await applyIndividualResults(
-          tx,
-          written.map((w) => ({ pairingId: w.id, result: w.result })),
-        );
+        await applyIndividualResults(tx, rowWrites);
         const updated = await loadRoundPairings(tx, round.id);
         await writeRoundStatus(
           tx,
@@ -224,6 +239,7 @@ export const POST = route<Params>(
 
     // The final round's results can finish the tournament (no-op for knockout).
     await syncTournamentStatus(id);
+    await syncKoTiebreaks(id, roundNumber);
 
     const after = await db.round.findUnique({
       where: { tournamentId_roundNumber: { tournamentId: id, roundNumber } },

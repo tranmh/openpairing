@@ -1,5 +1,4 @@
 import { ReportHeader } from "./report-header";
-import { formatScore } from "@/lib/reports/format";
 import {
   formatTeamCrosstableResult,
   teamCrosstableHasStruck,
@@ -7,6 +6,7 @@ import {
   type TeamCrosstableRow,
 } from "@/lib/reports/crosstable";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { StruckLegend, TeamCrosstableResults } from "./struck-result";
 import type { LeagueTableNote } from "@/lib/league/table-notes";
 import { TranslatedDeductionMark, TranslatedLeagueTableNotes } from "@/components/league/translated-table-notes";
@@ -60,8 +60,10 @@ export function CrosstableReport({
 }
 
 function IndividualCrosstableTable({ rows }: { rows: CrosstableRow[] }) {
+  const t = useTranslations("reports");
+  const format = useFormat();
   if (rows.length === 0) {
-    return <p className="text-muted-foreground">No data available.</p>;
+    return <p className="text-muted-foreground">{t("noRows")}</p>;
   }
 
   return (
@@ -70,10 +72,10 @@ function IndividualCrosstableTable({ rows }: { rows: CrosstableRow[] }) {
         <table className="text-sm border-collapse">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-2 py-1.5 text-left font-medium">Rk</th>
-              <th className="px-2 py-1.5 text-left font-medium">Name</th>
-              <th className="px-2 py-1.5 text-right font-medium">Rtg</th>
-              <th className="px-2 py-1.5 text-right font-medium">Pts</th>
+              <th className="px-2 py-1.5 text-left font-medium">{t("progressColRank")}</th>
+              <th className="px-2 py-1.5 text-left font-medium">{t("progressColName")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{t("leagueStatsColRating")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{t("progressColPoints")}</th>
               {rows.map((_, i) => (
                 <th
                   key={i}
@@ -95,7 +97,7 @@ function IndividualCrosstableTable({ rows }: { rows: CrosstableRow[] }) {
                   {row.rating}
                 </td>
                 <td className="px-2 py-1 text-right font-semibold tabular-nums">
-                  {formatScore(row.score)}
+                  {format.score(row.score)}
                 </td>
                 {row.cells.map((cell, colIdx) => (
                   <td
@@ -135,10 +137,11 @@ function TeamCrosstableTable({
   zones?: Map<string, ZoneMark>;
 }) {
   const t = useTranslations("reports");
+  const format = useFormat();
   const zoneLabels = zoneLabelsFrom(useTranslations("league"));
   const zoneMarks = zones ?? new Map<string, ZoneMark>();
   if (rows.length === 0) {
-    return <p className="text-muted-foreground">No data available.</p>;
+    return <p className="text-muted-foreground">{t("noRows")}</p>;
   }
 
   return (
@@ -147,10 +150,10 @@ function TeamCrosstableTable({
         <table className="text-sm border-collapse">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-2 py-1.5 text-left font-medium">Rk</th>
-              <th className="px-2 py-1.5 text-left font-medium">Team</th>
-              <th className="px-2 py-1.5 text-right font-medium">MP</th>
-              <th className="px-2 py-1.5 text-right font-medium">GP</th>
+              <th className="px-2 py-1.5 text-left font-medium">{t("progressColRank")}</th>
+              <th className="px-2 py-1.5 text-left font-medium">{t("progressColTeam")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{t("progressColMatchPoints")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{t("progressColGamePoints")}</th>
               {rows.map((_, i) => (
                 <th
                   key={i}
@@ -173,10 +176,10 @@ function TeamCrosstableTable({
                   <TranslatedDeductionMark show={row.deducted} />
                 </td>
                 <td className="px-2 py-1 text-right font-semibold tabular-nums">
-                  {formatScore(row.matchPoints)}
+                  {format.score(row.matchPoints)}
                 </td>
                 <td className="px-2 py-1 text-right tabular-nums">
-                  {formatScore(row.gamePoints)}
+                  {format.score(row.gamePoints)}
                 </td>
                 {row.cells.map((cell, colIdx) => (
                   <td
@@ -187,7 +190,7 @@ function TeamCrosstableTable({
                   >
                     {cell === null
                       ? "X"
-                      : <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, formatScore)} label={t("struckResult")} />}
+                      : <TeamCrosstableResults results={cell.results} format={(x) => formatTeamCrosstableResult(x, format.score)} label={t("struckResult")} />}
                   </td>
                 ))}
               </tr>

@@ -14,7 +14,6 @@ export const contentCa: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Vista d' urnament pública",
-      "icon": "🌐",
       "items": [
         {
           "title": "Classificació i rànquings en directe",
@@ -62,7 +61,6 @@ export const contentCa: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Mostra el Kiosk al saló de joc",
-      "icon": "📺",
       "items": [
         {
           "title": "Quin és el local?",
@@ -89,7 +87,6 @@ export const contentCa: HelpContent = {
     {
       "id": "online-registration",
       "title": "Registre en línia",
-      "icon": "📝",
       "items": [
         {
           "title": "Auto- reforçació",
@@ -111,7 +108,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-portal",
       "title": "Portal del jugador i compte",
-      "icon": "🔑",
       "items": [
         {
           "title": "Accés d' enllaç màgic",
@@ -156,7 +152,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-profile",
       "title": "Perfil públic del jugador",
-      "icon": "🪪",
       "items": [
         {
           "title": "Pàgina de perfil /public/players /...",
@@ -183,7 +178,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Destacats, recordatoris i informes",
-      "icon": "✨",
       "items": [
         {
           "title": "Destacats i targetes per compartir",
@@ -230,7 +224,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Les vostres dades i drets (RGPD)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Exportació de dades",
@@ -251,7 +244,6 @@ export const contentCa: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Comprova... Entrada",
-      "icon": "✅",
       "items": [
         {
           "title": "Comprovació del codi QR",
@@ -262,7 +254,6 @@ export const contentCa: HelpContent = {
     {
       "id": "result-submission",
       "title": "Submissió del resultat",
-      "icon": "📊",
       "items": [
         {
           "title": "Resultats de l' enviament",
@@ -294,7 +285,6 @@ export const contentCa: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Classificació i desempats",
-      "icon": "🏆",
       "items": [
         {
           "title": "Com funcionen els rangs?",
@@ -339,7 +329,6 @@ export const contentCa: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "S' està llegint la taula ràpida",
-      "icon": "📋",
       "items": [
         {
           "title": "Què mostra la vista interior?",
@@ -350,7 +339,6 @@ export const contentCa: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Tornejos de diverses etapes",
-      "icon": "🔗",
       "items": [
         {
           "title": "Classificació i final en un torneig",
@@ -384,7 +372,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Rànquings & Estadístiques del jugador",
-      "icon": "🧮",
       "items": [
         {
           "title": "Rànquings de DWZ i Elo",
@@ -434,7 +421,6 @@ export const contentCa: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Clubs & Estadístiques generals",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Directori del club",
@@ -465,7 +451,6 @@ export const contentCa: HelpContent = {
     {
       "id": "more-features",
       "title": "Més característiques per als jugadors",
-      "icon": "✨",
       "items": [
         {
           "title": "Tornejos d'eliminatòria",
@@ -546,7 +531,6 @@ export const contentCa: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Creació d' urnament",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Formats de Tornament",
@@ -583,7 +567,6 @@ export const contentCa: HelpContent = {
     {
       "id": "events",
       "title": "Esdeveniments",
-      "icon": "📅",
       "items": [
         {
           "title": "Què és un esdeveniment?",
@@ -617,7 +600,6 @@ export const contentCa: HelpContent = {
     {
       "id": "player-management",
       "title": "Gestió del jugador",
-      "icon": "👥",
       "items": [
         {
           "title": "Afegint jugadors",
@@ -651,7 +633,6 @@ export const contentCa: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Llistes de puntuació",
-      "icon": "📊",
       "items": [
         {
           "title": "Llistes FIDE",
@@ -674,7 +655,6 @@ export const contentCa: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Puntuació Manteniment durant el Toünament",
-      "icon": "🪜",
       "items": [
         {
           "title": "Puntuació congelada d' inici (Turnament- DWZ)",
@@ -721,7 +701,6 @@ export const contentCa: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Motors de parella",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbParings",
@@ -743,7 +722,6 @@ export const contentCa: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Sistemas de connexió",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Configuració",
@@ -765,7 +743,6 @@ export const contentCa: HelpContent = {
     {
       "id": "round-management",
       "title": "Gestió de rondes",
-      "icon": "🔄",
       "items": [
         {
           "title": "Crear rondes i generar aparellaments",
@@ -806,7 +783,6 @@ export const contentCa: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Modes d' entrada resultant",
-      "icon": "📝",
       "items": [
         {
           "title": "Aprovació d' Arbiter",
@@ -832,7 +808,6 @@ export const contentCa: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Equip Toingaments",
-      "icon": "🏅",
       "items": [
         {
           "title": "Gestió d' equips",
@@ -855,7 +830,6 @@ export const contentCa: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Categories i premis",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Categories de l' any:",
@@ -894,7 +868,6 @@ export const contentCa: HelpContent = {
     {
       "id": "registration-management",
       "title": "Gestió de registre",
-      "icon": "📋",
       "items": [
         {
           "title": "Gestionar els registres en línia",
@@ -914,7 +887,6 @@ export const contentCa: HelpContent = {
     {
       "id": "publishing",
       "title": "Publicació",
-      "icon": "🌐",
       "items": [
         {
           "title": "Publicant un Tornament",
@@ -937,7 +909,6 @@ export const contentCa: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Informes i exportacions",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Crosstable",
@@ -963,7 +934,6 @@ export const contentCa: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Configuració del Kiosk (tal mostra)",
-      "icon": "📺",
       "items": [
         {
           "title": "Configura la pàgina",
@@ -1001,7 +971,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Exportació DWZ, TRF i SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Exportació DWZ (XML Wertungsportal)",
@@ -1032,7 +1001,6 @@ export const contentCa: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Còpia de seguretat i utilitats",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Còpia de seguretat del Tornament",
@@ -1058,7 +1026,6 @@ export const contentCa: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM Toingaments",
-      "icon": "🎯",
       "items": [
         {
           "title": "Assignació de grup",
@@ -1086,7 +1053,6 @@ export const contentCa: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Tornejos d'eliminatòria",
-      "icon": "🥇",
       "items": [
         {
           "title": "Caps de sèrie i generació del quadre",
@@ -1112,7 +1078,6 @@ export const contentCa: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Col·laboradors i permisos",
-      "icon": "🤝",
       "items": [
         {
           "title": "Col· laboració",
@@ -1140,7 +1105,6 @@ export const contentCa: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importa i actualitza des d’un fitxer SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Quin fitxer?",
@@ -1170,7 +1134,6 @@ export const contentCa: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Creeu Tornament des del TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Importació FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentCa: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Perfil públic d'àrbitre",
-      "icon": "🪪",
       "items": [
         {
           "title": "Pàgina de perfil /public/arbiters /...",
@@ -1237,7 +1199,6 @@ export const contentCa: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Zona perillosa (restablir i esborrar)",
-      "icon": "💣",
       "items": [
         {
           "title": "Qui pot fer el què",
@@ -1271,7 +1232,6 @@ export const contentCa: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Tornejos de diverses etapes: Construcció de la canalització",
-      "icon": "🔗",
       "items": [
         {
           "title": "Què és una etapa?",
@@ -1328,7 +1288,6 @@ export const contentCa: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Tornejos de diverses etapes: Transicions & Classificació final",
-      "icon": "🏁",
       "items": [
         {
           "title": "Indicador d'etapes",
@@ -1385,7 +1344,6 @@ export const contentCa: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Variants eliminatòries: Doble eliminació & Desempat",
-      "icon": "🌳",
       "items": [
         {
           "title": "Eliminació simple i doble",
@@ -1416,7 +1374,7 @@ export const contentCa: HelpContent = {
         },
         {
           "title": "Com passa una ronda de desempat",
-          "content": "Quan genereu la següent ronda, el sistema crea una ronda de desempat separada només per als partits empatats, que conté només els aparellaments afectats i s'etiqueta amb la seva etapa (playoff ràpid, eliminatòria blitz, armagedon). Juga aquesta ronda i torna a generar la següent. Per als equips, la repetició ràpida i blitz de tots els taulers mentre Armageddon és només el tauler 1, amb les probabilitats d'empat per a l'equip visitant."
+          "content": "Quan genereu la següent ronda, el sistema crea una ronda de desempat separada només per als partits empatats, que conté només els aparellaments afectats i s'etiqueta amb la seva etapa (playoff ràpid, eliminatòria blitz, armagedon). Juga aquesta ronda i torna a generar la següent. Per als equips, la repetició ràpida i blitz de tots els taulers mentre Armageddon és només el tauler 1, amb les probabilitats d'empat per a l'equip visitant. En els tornejos individuals aquesta ronda apareix tota sola quan el matx queda empatat."
         },
         {
           "title": "Resolució manual de partits empatats",
@@ -1439,7 +1397,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: llista, previsualització del fitxer d'informe &",
-      "icon": "🧾",
       "items": [
         {
           "title": "D'on prové la llista DWZ",
@@ -1493,7 +1450,6 @@ export const contentCa: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Assistent & Mode expert",
-      "icon": "🧭",
       "items": [
         {
           "title": "Assistent guiat",
@@ -1518,7 +1474,6 @@ export const contentCa: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Transmissió del joc en directe",
-      "icon": "🎥",
       "items": [
         {
           "title": "Tres tipus de fonts",
@@ -1564,7 +1519,6 @@ export const contentCa: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Imatges, Fotos & Torneig Text",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Galeria de fotos del bàner &",
@@ -1600,7 +1554,6 @@ export const contentCa: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Registre d'activitats & Conflictes de resultats",
-      "icon": "📜",
       "items": [
         {
           "title": "Història del torneig",
@@ -1632,7 +1585,6 @@ export const contentCa: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Còpies de seguretat, restauració & Importació",
-      "icon": "💾",
       "items": [
         {
           "title": "Punts de restauració automàtica",
@@ -1666,7 +1618,6 @@ export const contentCa: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Habilitant-lo i escollint el mode",
@@ -1694,7 +1645,6 @@ export const contentCa: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Més eines per al Dia del Torneig",
-      "icon": "🧰",
       "items": [
         {
           "title": "Lectura de tornejos d'altres àrbitres",
@@ -1736,7 +1686,6 @@ export const contentCa: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Comprovacions prèvies a la ronda 1 i ajudes d'UX",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Avís d' ordenació abans de la ronda 1",
@@ -1771,7 +1720,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Resum del plafó d' administració",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Accés via / admin",
@@ -1797,7 +1745,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Impersonació",
-      "icon": "🎭",
       "items": [
         {
           "title": "Signa com a un altre usuari",
@@ -1822,7 +1769,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-users",
       "title": "Gestió d' usuari",
-      "icon": "👤",
       "items": [
         {
           "title": "Llistar i crear usuaris",
@@ -1848,7 +1794,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Treballs i activadors manuals",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Executa treballs",
@@ -1879,7 +1824,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-system",
       "title": "Estat del sistema",
-      "icon": "📈",
       "items": [
         {
           "title": "Base de dades i migracions",
@@ -1905,7 +1849,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Notificacions de l' error",
-      "icon": "📧",
       "items": [
         {
           "title": "Destinatari",
@@ -1945,7 +1888,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Directoris, rànquings & Registre d'auditoria",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Més pestanyes d'administració",
@@ -1975,7 +1917,6 @@ export const contentCa: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Importació de la llista de puntuació (Idpotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Continua en un error parcial",
@@ -1999,7 +1940,6 @@ export const contentCa: HelpContent = {
     {
       "id": "mcp",
       "title": "Assistents d'IA (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Què ofereix el servidor MCP",
@@ -2043,7 +1983,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Estructura del projecte i convencions",
-      "icon": "📁",
       "items": [
         {
           "title": "Directoris",
@@ -2062,7 +2001,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Scripts NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, construcció, Lint",
@@ -2085,7 +2023,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Base de dades i Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Crea una migració",
@@ -2108,7 +2045,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Proves",
-      "icon": "🧪",
       "items": [
         {
           "title": "Configuració de Vitest",
@@ -2135,7 +2071,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Punts d' extensió",
-      "icon": "🧩",
       "items": [
         {
           "title": "Afegir un motor de parella",
@@ -2154,7 +2089,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internacionalització",
-      "icon": "🌍",
       "items": [
         {
           "title": "Configuració del següentintl",
@@ -2169,7 +2103,6 @@ export const contentCa: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentació i autenticació",
-      "icon": "🔬",
       "items": [
         {
           "title": "Startup Hooks del servidor",

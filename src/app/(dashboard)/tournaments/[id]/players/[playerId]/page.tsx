@@ -7,7 +7,8 @@ import { PlayerDetailView } from "@/components/dwz/player-detail-view";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { getTournamentMeta } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 const getPlayerName = cache(
   async (
@@ -55,6 +56,7 @@ export default async function PlayerDetailPage({
   if (!session?.user?.id) redirect("/login");
 
   const { id, playerId } = await params;
+  await requireTournamentPage(id);
   // The dashboard sees every entered captain result (team leagues, Phase 6 item 7).
   const payload = await loadPlayerDwzHistory(id, playerId, { publicView: false });
   if (!payload) notFound();
@@ -62,6 +64,7 @@ export default async function PlayerDetailPage({
   return (
     <PlayerDetailView
       payload={payload}
+      // A knockout's standings address leads on to its pairings.
       backHref={`/tournaments/${id}/standings`}
     />
   );

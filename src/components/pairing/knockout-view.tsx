@@ -4,7 +4,13 @@ import { cloneElement, isValidElement, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { resolveKoTotalRounds } from "@/lib/knockout";
+import type { ApiResult } from "@/lib/client/api-fetch";
+import { buildKoRoundLabel, resolveKoTotalRounds } from "@/lib/knockout";
+import { knockoutFinalTable } from "@/lib/knockout/final-table";
+import { bracketView, matchViews, supersededGames } from "@/lib/knockout/match-view";
+import { koGamesOfRound, type KoGamesConfig } from "@/lib/knockout/round-games";
+import type { BiddingGame } from "@/lib/knockout/armageddon-bids";
+import { FinalPlaces } from "@/components/knockout/final-places";
 import { SortWarningDialog } from "@/components/pairing/sort-warning-dialog";
 import {
   TiedMatchResolver,
@@ -12,9 +18,12 @@ import {
 } from "@/components/pairing/tied-match-resolver";
 import {
   generateManualRound,
+  moveBoard,
   patchPairings,
   patchResult,
+  reopenRound,
   resolveTiedMatch,
+  swapPairingColors,
 } from "./round-api";
 import { koPairingsBody, koRoundToEditor } from "./match-editor-logic";
 import { loadPlayerParticipants } from "./match-editor-api";
@@ -25,13 +34,22 @@ import { useGenerationFlow } from "./use-generation-flow";
 import {
   countRoundOneSlots,
   hydrateTiedMatches,
+  koMatchRounds,
+  matchChainOf,
+  roundTabOf,
   type KoPairingData,
   type KoRoundInfo,
   type KoRoundPairings,
 } from "./ko-bracket-logic";
 import { KoBracketPanel } from "./ko-bracket-panel";
+import { KoRoundGames } from "./ko-round-games";
+import { ArmageddonBids } from "./armageddon-bids";
 import { KoRoundToolbar, KoSidePicker, KoViewTabs } from "./ko-round-toolbar";
-import { KoListTable } from "./ko-list-table";
+import { KoMatchDialog } from "./ko-match-dialog";
+import { KoMatchList, type KoMatchActions } from "./ko-match-list";
+import { KoNextRound, upcomingMatches } from "./ko-next-round";
+import { BoardNotices, type FixedBoardMap } from "./board-notices";
+import { usePageRefresh } from "./use-page-refresh";
 import { RoundDialogs } from "./round-dialogs";
 import { FideModeBreakGlassDialog } from "@/components/tournament/fide-mode-break-glass-dialog";
 import { Chess960Banner } from "./chess960-banner";
@@ -61,6 +79,12 @@ interface KoGenerateResult {
   gamesPerMatch?: number;
 }
 
+/** One entry of the arbiter: what they accepted so far, and how it is sent again. */
+interface EntryAttempt {
+  acks: string[];
+  again: (acks: string[]) => Promise<void>;
+}
+
 interface KnockoutViewProps {
   tournamentId: string;
   initialRounds: KoRoundInfo[];
@@ -70,8 +94,12 @@ interface KnockoutViewProps {
   persistedKoTotalRounds?: number | null;
   /** Active player or team count, used pre-R1 only. */
   activeEntrantCount?: number;
-  /** `tournament.koGamesPerMatch` — drives match-decided detection and the "Game X/N" label in list view. */
-  koGamesPerMatch?: number;
+  /** The games per match, round by round, and whether all of them are played (round-games.ts). */
+  koRules?: KoGamesConfig;
+  /** `tournament.koGrandFinalMode` (the final table). */
+  grandFinalMode?: "SINGLE_FINAL" | "BRACKET_RESET" | null;
+  /** The Armageddon games whose colours are bid for, by pairing id; empty while bidding is off. */
+  bidding?: Readonly<Record<string, BiddingGame>>;
   /**
    * KNOCKOUT_TEAM: the embedded team result entry (TeamPairingsView). It is
    * handed `steerRoundNumber` = the round selected here.
@@ -112,6 +140,12 @@ interface KnockoutViewProps {
    * which bracket side it belongs to (docs/plans/arbiter-flexibility.md, Phase 2).
    */
   doubleElimination?: boolean;
+  /** `tournament.koAllStartUpper` is off: half of the field starts in the lower bracket (split-start.ts). */
+  splitStart?: boolean;
+  /** `tournament.koThirdPlaceMatch`: the bracket shows its box from the start. */
+  thirdPlaceMatch?: boolean;
+  /** Player id → fixed board (individual brackets). */
+  fixedBoards?: FixedBoardMap;
   /**
    * A test copy (Phase 6): "Fill with random results" for the round on show.
    * Teams: the embedded team view carries the button (it shows the boards).
@@ -126,7 +160,9 @@ export function KnockoutView({
   isTeam = false,
   persistedKoTotalRounds = null,
   activeEntrantCount = 0,
-  koGamesPerMatch = 1,
+  koRules = { koGamesPerMatch: 1 },
+  grandFinalMode = null,
+  bidding = {},
   teamResultEntry,
   chess960 = null,
   readOnly = false,
@@ -135,6 +171,9 @@ export function KnockoutView({
   stageAction,
   generationSuppressed = false,
   doubleElimination = false,
+  splitStart = false,
+  thirdPlaceMatch = false,
+  fixedBoards = {},
   isTestCopy = false,
 }: KnockoutViewProps) {
   const t = useTranslations("pairing");
@@ -165,12 +204,17 @@ export function KnockoutView({
 
   // Selection survives a refresh as long as the round still exists; if it
   // disappeared (or nothing was selected yet), jump to the newest round so
-  // the bracket reflects the freshly-generated state.
+  // the bracket reflects the freshly-generated state. A new round of the
+  // bracket comes on show by itself (its tiebreak games belong to the matches
+  // already on show).
   const [prevInitialRounds, setPrevInitialRounds] = useState(initialRounds);
   if (initialRounds !== prevInitialRounds) {
     setPrevInitialRounds(initialRounds);
+    const added = prevInitialRounds.length === 0 ? undefined : initialRounds.find((r) => !r.koTiebreakStage && !prevInitialRounds.some((p) => p.id === r.id));
     if (initialRounds.length === 0) {
       setSelectedRoundId(null);
+    } else if (added) {
+      setSelectedRoundId(added.id);
     } else if (!initialRounds.some((r) => r.id === selectedRoundId)) {
       setSelectedRoundId(initialRounds[initialRounds.length - 1].id);
     }
@@ -187,9 +231,33 @@ export function KnockoutView({
   // several entries of one game overlap.
   const resultLedger = useRef<KoResultLedger>(new Map());
 
-  async function handleResultChange(pairingId: string, result: string) {
-    const selectedRound = rounds.find((r) => r.id === selectedRoundId);
-    if (!selectedRound) return;
+  /**
+   * A result from the list or the dialog. A correction may leave played games
+   * without a purpose (the match was decided before them, or is no longer
+   * level before its tiebreak): the arbiter confirms before they are cleared.
+   */
+  async function handleEntry(roundNumber: number, pairingId: string, result: string, acks: string[] = []) {
+    const completed = roundStatus(roundNumber) === "COMPLETED";
+    const before = findPairing(pairingId)?.result ?? "NOT_PLAYED";
+    const superseded = before === "NOT_PLAYED" ? [] : supersededGames(matchChainOf(matchRounds, roundNumber), pairingId, result, { playAll });
+    if (superseded.length > 0 && acks.length === 0 && !window.confirm(tk("entry.clearLaterGames"))) return;
+    // What the arbiter accepted in the dialog of a refused entry, and the entry to send again with it.
+    const entry = { acks, again: (accepted: string[]) => handleEntry(roundNumber, pairingId, result, accepted) };
+    const enter = (round: number, id: string, value: string) =>
+      roundStatus(round) === "COMPLETED" ? handleCorrection(round, id, value, entry) : handleResultChange(round, id, value, entry);
+    if (!(await enter(roundNumber, pairingId, result))) return;
+    // The last game first. Refused (a later match was played): the correction goes back, too.
+    for (const game of [...superseded].reverse()) {
+      if (await enter(game.roundNumber, game.pairingId, "NOT_PLAYED")) continue;
+      await (completed ? handleCorrection : handleResultChange)(roundNumber, pairingId, before);
+      return;
+    }
+  }
+
+  /** Enters one game's result; false when the server refused it (shown already). */
+  async function handleResultChange(roundNumber: number, pairingId: string, result: string, entry?: EntryAttempt): Promise<boolean> {
+    const selectedRound = rounds.find((r) => r.roundNumber === roundNumber);
+    if (!selectedRound) return false;
 
     // Optimistic update. A failure rolls back only this game
     // (rollbackKnockoutResult): an overlapping PATCH on another game keeps
@@ -202,7 +270,7 @@ export function KnockoutView({
     beginKoResultEntry(resultLedger.current, pairingId, shownResult);
     setAllPairings((prev) =>
       prev.map((rp) =>
-        rp.roundId === selectedRoundId
+        rp.roundId === selectedRound.id
           ? { ...rp, pairings: rp.pairings.map((p) => p.id === pairingId ? { ...p, result } : p) }
           : rp
       )
@@ -214,7 +282,7 @@ export function KnockoutView({
         selectedRound.roundNumber,
         pairingId,
         result,
-        { parse: "none" },
+        { parse: "none", acknowledge: entry?.acks },
       );
 
       if (!res.ok) {
@@ -225,22 +293,68 @@ export function KnockoutView({
         // (KO_RESULT_LATER_ROUND): explained, with its ways out (F-A9).
         const block = res.status === 409 ? blockOf(data) : null;
         if (block) {
-          blocked.present({ block, sent: [], retry: async () => {} });
-          return;
+          setOpenMatchKey(null);
+          blocked.present({ block, sent: entry?.acks ?? [], retry: async (acks) => entry?.again(acks) });
+          return false;
         }
         toast.error(data.error || t("failedSaveResult"));
-        return;
+        return false;
       }
       settleKoResultEntry(resultLedger.current, pairingId, result);
     } catch {
       const previousResult = settleKoResultEntry(resultLedger.current, pairingId, null);
       setAllPairings((prev) => rollbackKnockoutResult(prev, selectedRound.id, pairingId, result, previousResult));
       toast.error(t("failedSaveResult"));
-      return;
+      return false;
     }
 
     // Refresh to get updated round status
     router.refresh();
+    return true;
+  }
+
+  /**
+   * Another result in a completed round: the round is reopened for it and
+   * completes itself again with the entry. A refused one (a later match was
+   * played already) puts the old result back, which completes it as before.
+   */
+  async function handleCorrection(roundNumber: number, pairingId: string, result: string, entry?: EntryAttempt): Promise<boolean> {
+    const before = findPairing(pairingId)?.result;
+    try {
+      const reopened = await reopenRound(tournamentId, roundNumber);
+      if (!reopened.ok) {
+        toast.error(reopened.body.error || t("failedSaveResult"));
+        return false;
+      }
+    } catch {
+      toast.error(t("failedSaveResult"));
+      return false;
+    }
+    if (await handleResultChange(roundNumber, pairingId, result, entry)) return true;
+    if (before) {
+      await patchResult(tournamentId, roundNumber, pairingId, before, { parse: "none" }).catch(() => undefined);
+      router.refresh();
+    }
+    return false;
+  }
+
+  /** One of the small changes of a game (board, Armageddon colours): save, then the page again. */
+  async function saveGame(request: () => Promise<ApiResult<unknown>>, failed: string) {
+    try {
+      const res = await request();
+      if (!res.ok) toast.error(res.body.error || failed);
+    } catch {
+      toast.error(failed);
+    }
+    router.refresh();
+  }
+
+  function findPairing(pairingId: string): KoPairingData | undefined {
+    for (const rp of allPairings) {
+      const found = rp.pairings.find((p) => p.id === pairingId);
+      if (found) return found;
+    }
+    return undefined;
   }
 
   const blocked = useBlockedAction();
@@ -345,13 +459,9 @@ export function KnockoutView({
     await flow.generate();
   };
 
-  // Separate winner bracket rounds from third-place rounds
+  const playAll = koRules.koPlayAllGames ?? false;
   const winnerRounds = rounds.filter(
     (r) => !r.koBracketType || r.koBracketType === "WINNER"
-  );
-  const loserRounds = rounds.filter((r) => r.koBracketType === "LOSER");
-  const grandFinalRounds = rounds.filter(
-    (r) => r.koBracketType === "GRAND_FINAL" || r.koBracketType === "GRAND_FINAL_RESET"
   );
 
   // Resolve total winner-bracket rounds via precedence chain so labels
@@ -372,13 +482,72 @@ export function KnockoutView({
     activePlayerCount: activeEntrantCount,
   });
 
-  // Selected round pairings for list view
-  const selectedPairings = selectedRoundId
-    ? (pairingsMap.get(selectedRoundId) ?? [])
+
+  // One view of the matches for the bracket, the dialog and the round list
+  // (src/lib/knockout/match-view.ts), from the results as shown here.
+  const matchRounds = koMatchRounds(rounds, (roundId) => pairingsMap.get(roundId) ?? []);
+  const bracket = bracketView(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch, playAll });
+  const places = knockoutFinalTable(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch });
+  // A round and its tiebreak sub-rounds are one tab, the final and the match
+  // for third place too. A team round keeps its
+  // own: its boards are entered round by round in the embedded view.
+  const tabOf = (roundNumber: number) => (isTeam ? [] : roundTabOf(matchRounds, roundNumber, totalKoRounds, bracket.double));
+  const picked = rounds.find((r) => r.id === selectedRoundId) ?? null;
+  const chainNumbers = picked ? tabOf(picked.roundNumber).flatMap((chain) => chain.map((r) => r.roundNumber)) : [];
+  const selectedRound = rounds.find((r) => r.roundNumber === chainNumbers[0]) ?? picked;
+  const chainRounds = chainNumbers.length > 0 ? rounds.filter((r) => chainNumbers.includes(r.roundNumber)) : selectedRound ? [selectedRound] : [];
+  // Reopening and deleting work on the newest of them, filling in on the one still open.
+  const newestOfTab = chainRounds.at(-1) ?? null;
+  const openRounds = chainRounds.filter((r) => r.status !== "COMPLETED");
+  const openOfTab = openRounds[0] ?? newestOfTab;
+  // The rounds of the bracket themselves, without their tiebreaks.
+  const headRounds = isTeam ? chainRounds : chainRounds.filter((r) => !r.koTiebreakStage || r.id === selectedRound?.id);
+  const tabRounds = rounds.filter((r) => (tabOf(r.roundNumber)[0]?.[0]?.roundNumber ?? r.roundNumber) === r.roundNumber);
+  const labelOf = (r: { koBracketType?: string | null; koRoundIndex?: number | null }) =>
+    buildKoRoundLabel({ koBracketType: r.koBracketType ?? null, koRoundIndex: r.koRoundIndex ?? 0, koTiebreakStage: null }, totalKoRounds, tk, bracket.double);
+  const tabSuffix = Object.fromEntries(
+    tabRounds.flatMap((r) => {
+      const second = tabOf(r.roundNumber)[1]?.[0];
+      return second ? [[r.id, labelOf(second)]] : [];
+    }),
+  );
+  // As the tree has them: a player waiting for an opponent in the lower bracket has no match yet.
+  const matchesOfRound = (chain: typeof matchRounds) =>
+    bracket.double
+      ? (bracket.sections.flatMap((s) => s.columns).find((c) => c.roundNumbers.includes(chain[0].roundNumber))?.matches ?? [])
+      : matchViews(chain, { playAll });
+  const roundMatches = selectedRound
+    ? isTeam
+      ? matchViews(matchChainOf(matchRounds, selectedRound.roundNumber), { playAll })
+      : tabOf(selectedRound.roundNumber).flatMap((chain) => matchesOfRound(chain))
     : [];
-  const selectedRound = selectedRoundId
-    ? rounds.find((r) => r.id === selectedRoundId)
-    : null;
+  // Double elimination: which bracket a match belongs to.
+  const roundGroups =
+    selectedRound && bracket.double && !isTeam
+      ? tabOf(selectedRound.roundNumber).map((chain) => ({ label: labelOf(chain[0]), first: matchesOfRound(chain)[0]?.key }))
+      : undefined;
+  const [openMatchKey, setOpenMatchKey] = useState<string | null>(null);
+  const openMatch =
+    openMatchKey === null
+      ? null
+      : (bracket.sections.flatMap((s) => s.columns.flatMap((c) => c.matches)).find((m) => m.key === openMatchKey) ?? null);
+  const roundStatus = (roundNumber: number) => rounds.find((r) => r.roundNumber === roundNumber)?.status;
+  const moveTable = (roundNumber: number, pairingId: string, board: number) =>
+    saveGame(() => moveBoard(tournamentId, roundNumber, pairingId, board), t("board.failed"));
+  // Team matches are entered board by board in the embedded team view.
+  const matchActions: KoMatchActions | undefined = readOnly || isTeam
+    ? undefined
+    : {
+        enterResult: handleEntry,
+        correctResult: canReopenRound ? handleEntry : undefined,
+        swapArmageddon: (roundNumber, pairingId) =>
+          saveGame(() => swapPairingColors(tournamentId, roundNumber, pairingId, false), t("failedSwapColors")),
+        moveBoard: moveTable,
+        position: { tournamentId, onUpdated: () => router.refresh() },
+      };
+  // Results entered elsewhere appear by themselves (the embedded team view
+  // of the list loads its own round).
+  usePageRefresh(rounds.length > 0 && !(isTeam && view === "list"), () => resultLedger.current.size > 0);
 
   // Why-blocked panel and stuck-round recovery (docs/plans/arbiter-flexibility.md).
   const { readiness, reload: reloadReadiness } = useReadiness(tournamentId, readinessKey(rounds), !generationSuppressed);
@@ -388,8 +557,8 @@ export function KnockoutView({
   const lifecycle = useRoundLifecycle({
     tournamentId,
     rounds,
-    reopenTarget: selectedRound?.roundNumber ?? null,
-    deleteTarget: selectedRound?.roundNumber ?? null,
+    reopenTarget: newestOfTab?.roundNumber ?? null,
+    deleteTarget: newestOfTab?.roundNumber ?? null,
     blocked,
     reloadReadiness,
     // The browser's confirm() asks first; one plain DELETE; one busy flag
@@ -444,7 +613,7 @@ export function KnockoutView({
     const round = rounds.find((r) => r.roundNumber === roundNumber);
     // The round's rows as loaded: a locked match (a result, a round under way) keeps its rows.
     const originalRows = round ? (pairingsMap.get(round.id) ?? []) : [];
-    const body = koPairingsBody(originalRows, editor.local, koGamesPerMatch);
+    const body = koPairingsBody(originalRows, editor.local, round ? koGamesOfRound(koRules, round) : (koRules.koGamesPerMatch ?? 1));
     editor.setSaving(true);
     try {
       await blocked.run(
@@ -510,21 +679,36 @@ export function KnockoutView({
   // Reopen / delete the round on show, as in PairingsView. Only the latest
   // round can be deleted (the bracket advances from it), and a completed one
   // must be reopened first.
-  const selectedIsLatest = selectedRound != null && lastRound != null && selectedRound.id === lastRound.id;
-  const canReopenSelected = !readOnly && canReopenRound && selectedRound?.status === "COMPLETED";
-  const canDeleteSelected = !readOnly && selectedIsLatest && selectedRound?.status !== "COMPLETED";
+  const selectedIsLatest = newestOfTab != null && lastRound != null && newestOfTab.id === lastRound.id;
+  const canReopenSelected = !readOnly && canReopenRound && newestOfTab?.status === "COMPLETED";
+  const canDeleteSelected = !readOnly && selectedIsLatest && newestOfTab?.status !== "COMPLETED";
+  // Every match decided and more to play: the arbiter confirms the next round.
+  const upcoming =
+    !readOnly && !generationSuppressed && stageAction === undefined && lastRound?.status === "COMPLETED" && canGenerateNext && !editor.open
+      ? upcomingMatches(bracket)
+      : null;
   // A round made by hand: whenever every block it meets can be accepted.
   const canCreateManual = manualRoundAllowed(readiness, canGenerateNext);
   // The match editor works on a PAIRED round of players (teams: the embedded
   // team view), and on a round under way — its matches with a result stay
   // locked (final review of docs/plans/arbiter-flexibility.md, finding 5).
   // Not a tiebreak sub-round: its games belong to the parent match's slot.
-  const canEditSelected =
-    !readOnly &&
-    !isTeam &&
-    (selectedRound?.status === "PAIRED" || selectedRound?.status === "IN_PROGRESS") &&
-    !selectedRound.koTiebreakStage &&
-    !editor.open;
+  const editableRounds =
+    readOnly || isTeam || editor.open
+      ? []
+      : headRounds.filter((r) => (r.status === "PAIRED" || r.status === "IN_PROGRESS") && !r.koTiebreakStage);
+
+  // An Armageddon with bidding: who has bid, then the colours and times.
+  const allMatches = bracket.sections.flatMap((s) => s.columns.flatMap((c) => c.matches));
+  const bidNotes = Object.fromEntries(
+    Object.values(bidding).flatMap((game) => {
+      const match = allMatches.find((m) => m.cells.some((c) => c.pairingId === game.pairingId));
+      if (!match) return [];
+      const over = findPairing(game.pairingId)?.result !== "NOT_PLAYED";
+      return [[game.pairingId, <ArmageddonBids key={game.pairingId} tournamentId={tournamentId} game={game} match={match} readOnly={readOnly || over} />]];
+    }),
+  );
+  const isBidFor = (pairingId: string) => pairingId in bidding;
 
   return (
     <div className="space-y-4">
@@ -572,10 +756,26 @@ export function KnockoutView({
       />
       <KoRoundToolbar
         tournamentId={tournamentId}
-        rounds={rounds}
-        selectedRoundId={selectedRoundId}
-        selectedRound={selectedRound}
+        rounds={tabRounds}
+        selectedRoundId={selectedRound?.id ?? null}
+        tabSuffix={tabSuffix}
+        extra={
+          !readOnly && canReopenRound && totalKoRounds > 0 ? (
+            <KoRoundGames
+              tournamentId={tournamentId}
+              rules={koRules}
+              winnerRounds={totalKoRounds}
+              doubleElimination={doubleElimination}
+              splitStart={splitStart}
+              loserRounds={bracket.double?.loserRounds}
+              thirdPlaceMatch={thirdPlaceMatch}
+            />
+          ) : null
+        }
+        editableRounds={editableRounds}
+        fillRounds={openRounds.length > 0 ? openRounds : openOfTab ? [openOfTab] : []}
         totalKoRounds={totalKoRounds}
+        double={bracket.double}
         isTeam={isTeam}
         isTestCopy={isTestCopy}
         readOnly={readOnly}
@@ -584,7 +784,6 @@ export function KnockoutView({
         canGenerateNext={canGenerateNext}
         canReopenSelected={canReopenSelected}
         canDeleteSelected={canDeleteSelected}
-        canEditSelected={canEditSelected}
         canCreateManual={canCreateManual}
         creatingManual={creatingManual}
         generating={flow.generating}
@@ -596,7 +795,7 @@ export function KnockoutView({
         }}
         onReopenRound={lifecycle.handleReopenRound}
         onDeleteRound={() => lifecycle.handleDeleteRound()}
-        onEditMatches={(round) => editor.start(round.roundNumber, koRoundToEditor(selectedPairings))}
+        onEditMatches={(round) => editor.start(round.roundNumber, koRoundToEditor(pairingsMap.get(round.id) ?? []))}
         onCreateManual={handleManualClick}
         onPreview={() => preview.openPreview()}
         onGenerate={() => flow.generate()}
@@ -622,26 +821,59 @@ export function KnockoutView({
         />
       )}
 
+      {upcoming && (
+        <KoNextRound matches={upcoming} generating={flow.generating} onConfirm={() => flow.generate()} />
+      )}
+
+      {!isTeam &&
+        !readOnly &&
+        headRounds
+          .filter((r) => r.status !== "COMPLETED" && !r.koTiebreakStage)
+          .map((r) => (
+            <BoardNotices
+              key={r.id}
+              rows={pairingsMap.get(r.id) ?? []}
+              fixedBoards={fixedBoards}
+              onMove={(pairingId, board) => moveTable(r.roundNumber, pairingId, board)}
+            />
+          ))}
+
       {/* View-switcher tabs styled as Board Grid tabs */}
       <KoViewTabs view={view} onViewChange={setView} />
 
       {view === "bracket" && (
         <KoBracketPanel
-          winnerRounds={winnerRounds}
-          loserRounds={loserRounds}
-          grandFinalRounds={grandFinalRounds}
-          pairingsMap={pairingsMap}
-          totalKoRounds={totalKoRounds}
-          koGamesPerMatch={koGamesPerMatch}
+          bracket={bracket}
+          tournamentId={tournamentId}
+          onSelect={(match) => {
+            if (!isTeam) {
+              setOpenMatchKey(match.key);
+              return;
+            }
+            // A team match is entered board by board in the team view.
+            const round = rounds.find((r) => r.roundNumber === (match.cells.find((c) => c.open)?.roundNumber ?? match.roundNumber));
+            if (round) setSelectedRoundId(round.id);
+            setView("list");
+          }}
         />
       )}
+      <KoMatchDialog
+        match={openMatch}
+        onClose={() => setOpenMatchKey(null)}
+        pairingOf={findPairing}
+        roundStatus={roundStatus}
+        chess960Game={chess960?.mode === "GAME"}
+        actions={matchActions}
+        notes={bidNotes}
+        bidding={isBidFor}
+      />
 
       {/* Chess960 starting position for the selected round (team KO shows
           its banner inside the embedded TeamPairingsView instead) */}
       <Chess960Banner
         tournamentId={tournamentId}
         chess960={chess960}
-        round={teamResultEntry ? null : (selectedRound ?? null)}
+        round={teamResultEntry ? null : openOfTab}
         readOnly={readOnly}
         onUpdated={() => router.refresh()}
         // GAME mode: "redraw all" of the round on show, as in the other views
@@ -657,21 +889,35 @@ export function KnockoutView({
             ? cloneElement(teamResultEntry, { steerRoundNumber: selectedRound?.roundNumber ?? null })
             : teamResultEntry
         ) : (
-          <KoListTable
-            tournamentId={tournamentId}
-            rounds={rounds}
-            selectedRoundId={selectedRoundId}
-            selectedRound={selectedRound}
-            selectedPairings={selectedPairings}
-            totalKoRounds={totalKoRounds}
-            isTeam={isTeam}
-            readOnly={readOnly}
-            koGamesPerMatch={koGamesPerMatch}
-            chess960={chess960}
-            onResultChange={handleResultChange}
-            onPositionUpdated={() => router.refresh()}
-          />
+          <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
+            <h2>
+              {selectedRound
+                ? labelOf(selectedRound) + (tabSuffix[selectedRound.id] ? ` / ${tabSuffix[selectedRound.id]}` : "")
+                : t("pairings")}
+            </h2>
+            {roundMatches.length > 0 ? (
+              <KoMatchList
+                matches={roundMatches}
+                groups={roundGroups}
+                pairingOf={findPairing}
+                roundStatus={roundStatus}
+                chess960Game={chess960?.mode === "GAME"}
+                actions={matchActions}
+                notes={bidNotes}
+                bidding={isBidFor}
+              />
+            ) : (
+              <p style={{ color: "var(--bg-muted)" }}>{t("noPairings")}</p>
+            )}
+          </div>
         )
+      )}
+
+      {/* Under the bracket: the tree stays the first thing to see, also after the end. */}
+      {places && (
+        <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
+          <FinalPlaces places={places} />
+        </div>
       )}
     </div>
   );

@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("manifest");
+  const t = await getTranslations("landing");
   // Anchor relative og/twitter image URLs so Next stops warning during dev.
   // Hardcoded to the canonical prod URL in production (see getServerBaseUrl);
   // dev overrides via NEXTAUTH_URL.
@@ -38,7 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
       template: BRAND_TITLE_TEMPLATE,
       default: BRAND_TITLE_DEFAULT,
     },
-    description: t("description"),
+    description: t("intro"),
+    // Title and description of a link preview follow each page's own; a page
+    // that sets its own `openGraph` replaces this whole object.
+    openGraph: {
+      siteName: "OpenPairing",
+      type: "website",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "OpenPairing" }],
+    },
+    twitter: { card: "summary_large_image" },
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
@@ -84,10 +92,10 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <ImpersonationBanner />
           {/* `<main>` provides the page-level landmark every accessibility
-              audit (axe + Playwright getByRole("main")) needs. Wrapping all
-              page content here means individual pages don't have to repeat
-              the wrapper, and the page-owned `<Navbar />` lives inside main
-              which is acceptable for our single-region pages. */}
+              audit (axe + Playwright getByRole("main")) needs. It is the only one:
+              pages and nested layouts use `<div>`, a second `<main>` on a
+              page is an error for assistive technology. The page-owned
+              `<Navbar />` and the footers of nested layouts live inside it. */}
           <main className="flex-1 flex flex-col">{children}</main>
           <Footer />
         </NextIntlClientProvider>

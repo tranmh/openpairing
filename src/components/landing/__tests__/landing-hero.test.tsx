@@ -12,6 +12,11 @@ const mockFindFirst = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: { tournament: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
 }));
+// What is live is decided by src/lib/public/live-status.ts (own tests).
+const mockLiveIds = vi.fn();
+vi.mock("@/lib/public/load-live", () => ({
+  loadLiveTournamentIds: (...a: unknown[]) => mockLiveIds(...a),
+}));
 
 import { LandingHero } from "../landing-hero";
 
@@ -65,18 +70,22 @@ const baseFeatured = {
   publicSlug: "spring-open",
   organizer: "Chess Club X",
   _count: { players: 42 },
-  roundsList: [{ id: "r1" }, { id: "r2" }],
+  roundsList: [
+    { roundNumber: 1, status: "COMPLETED" },
+    { roundNumber: 2, status: "COMPLETED" },
+    { roundNumber: 3, status: "PAIRED" },
+  ],
 };
 
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
+  mockFindFirst.mockResolvedValue(null);
+  mockLiveIds.mockResolvedValue(new Set(["t1"]));
 });
 
 describe("LandingHero — no featured tournament", () => {
   it("shows the organize-your-own CTA when there is nothing live, upcoming, or completed", async () => {
-    mockFindFirst.mockResolvedValueOnce(null); // live
-    mockFindFirst.mockResolvedValueOnce(null); // upcoming
-    mockFindFirst.mockResolvedValueOnce(null); // completed
+    mockLiveIds.mockResolvedValue(new Set());
     const out = await LandingHero({ totalTournaments: 0 });
     const text = textOf(out);
     expect(text).toContain("landing.beTheFirstTitle");
@@ -88,72 +97,65 @@ describe("LandingHero — no featured tournament", () => {
   });
 });
 
-describe("LandingHero — pickFeatured priority ladder", () => {
-  it("prefers an IN_PROGRESS tournament (by player count) over anything else", async () => {
+describe("LandingHero — which tournament", () => {
+  const where = (call: number) => mockFindFirst.mock.calls[call][0].where;
+
+  it("shows the live tournament with the most players first", async () => {
     mockFindFirst.mockResolvedValueOnce(baseFeatured);
-    const out = await LandingHero({ totalTournaments: 1 });
-    expect(textOf(out)).toContain("Spring Open");
-    // Only the first findFirst call (live) should have been needed.
+    const text = textOf(await LandingHero({ totalTournaments: 1 }));
+    expect(text).toContain("Spring Open");
+    expect(text).toContain("landing.liveNow");
     expect(mockFindFirst).toHaveBeenCalledTimes(1);
-    expect(mockFindFirst.mock.calls[0][0].where).toEqual({ status: "IN_PROGRESS" });
+    expect(where(0)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, id: { in: ["t1"] } });
   });
 
-  it("falls back to the nearest upcoming SETUP tournament with registration open", async () => {
-    mockFindFirst.mockResolvedValueOnce(null); // no live
-    mockFindFirst.mockResolvedValueOnce({
-      ...baseFeatured,
-      status: "SETUP",
-      roundsList: [],
-    });
-    const out = await LandingHero({ totalTournaments: 1 });
-    expect(mockFindFirst.mock.calls[1][0].where).toEqual({
-      status: "SETUP",
-      registrationOpen: true,
-    });
-    expect(textOf(out)).toContain("Spring Open");
+  it("without a live one shows the next tournament to start, labelled as such", async () => {
+    mockLiveIds.mockResolvedValue(new Set());
+    mockFindFirst.mockResolvedValueOnce({ ...baseFeatured, status: "SETUP", roundsList: [] });
+    const text = textOf(await LandingHero({ totalTournaments: 1 }));
+    expect(where(0)).toMatchObject({ visibility: "PUBLISHED", status: "SETUP", dateFrom: { gte: expect.any(Date) } });
+    expect(text).toContain("landing.heroUpcoming");
+    expect(text).not.toContain("landing.liveNow");
   });
 
-  it("falls back to the most recently completed tournament as a last resort", async () => {
-    mockFindFirst.mockResolvedValueOnce(null); // no live
-    mockFindFirst.mockResolvedValueOnce(null); // no upcoming
-    mockFindFirst.mockResolvedValueOnce({
-      ...baseFeatured,
-      status: "COMPLETED",
-      roundsList: [{ id: "r1" }, { id: "r2" }, { id: "r3" }],
-    });
-    const out = await LandingHero({ totalTournaments: 1 });
-    expect(mockFindFirst).toHaveBeenCalledTimes(3);
-    expect(mockFindFirst.mock.calls[2][0].where).toEqual({ status: "COMPLETED" });
-    expect(textOf(out)).toContain("tournament.statusCompleted");
+  it("else the one finished last", async () => {
+    mockLiveIds.mockResolvedValue(new Set());
+    mockFindFirst.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce({ ...baseFeatured, status: "COMPLETED" });
+    const text = textOf(await LandingHero({ totalTournaments: 1 }));
+    expect(where(1)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, status: "COMPLETED" });
+    expect(text).toContain("landing.heroFinished");
+    expect(text).not.toContain("landing.liveNow");
+  });
+
+  it("a running tournament that is not live never says \"live\"", async () => {
+    mockLiveIds.mockResolvedValue(new Set());
+    mockFindFirst.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce(baseFeatured);
+    const text = textOf(await LandingHero({ totalTournaments: 1 }));
+    expect(text).toContain("tournament.statusInProgress");
+    expect(text).not.toContain("landing.liveNow");
   });
 });
 
 describe("LandingHero — live tournament details", () => {
-  it("shows the pulsing 'live now' kicker and round progress only when status is IN_PROGRESS", async () => {
+  const chips = async (out: unknown) =>
+    findAll(out, (await import("@/components/board-grid/round-chips")).RoundChips)[0]!.props;
+
+  it("tells the paired round from the completed rounds", async () => {
     mockFindFirst.mockResolvedValueOnce(baseFeatured);
     const out = await LandingHero({ totalTournaments: 1 });
-    const text = textOf(out);
-    expect(text).toContain("landing.liveNow");
-    expect(text).toContain("landing.heroMetaPhase");
-    // playedRounds = roundsList.length = 2
-    expect(text).toContain("2 / 7");
+    expect(textOf(out)).toContain("landing.roundPaired");
+    expect(textOf(out)).toContain("landing.roundsCompleted");
+    expect(await chips(out)).toMatchObject({ total: 7, played: 2, current: 3 });
   });
 
-  it("passes played/total/current to RoundChips consistently with the displayed count", async () => {
-    mockFindFirst.mockResolvedValueOnce(baseFeatured);
+  it("names no paired round while the next one is not paired", async () => {
+    mockFindFirst.mockResolvedValueOnce({ ...baseFeatured, roundsList: baseFeatured.roundsList.slice(0, 2) });
     const out = await LandingHero({ totalTournaments: 1 });
-    const roundsChipsProps = findAll(out, (await import("@/components/board-grid/round-chips")).RoundChips);
-    expect(roundsChipsProps).toHaveLength(1);
-    expect(roundsChipsProps[0]!.props).toMatchObject({ total: 7, played: 2, current: 3 });
-  });
-
-  it("does not show the live kicker or round-progress bar for a non-live (SETUP/COMPLETED) featured tournament", async () => {
-    mockFindFirst.mockResolvedValueOnce({ ...baseFeatured, status: "SETUP" });
-    const out = await LandingHero({ totalTournaments: 1 });
-    const text = textOf(out);
-    expect(text).not.toContain("landing.liveNow");
-    expect(text).not.toContain("landing.heroMetaPhase");
-    expect(text).toContain("tournament.statusSetup");
+    expect(textOf(out)).not.toContain("landing.roundPaired");
+    expect(await chips(out)).toMatchObject({ played: 2, current: undefined });
   });
 
   it("omits the location line when the tournament has none", async () => {

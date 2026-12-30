@@ -9,7 +9,9 @@ import { AccessSlipsPanel } from "@/components/tournament/access-slips/access-sl
 import { slipsPrintedFor, validSlips } from "@/lib/access-slips/store";
 import { slipLinkBase } from "@/lib/access-slips/link-base";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { getTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
  */
 export default async function AccessSlipsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  await requireTournamentPage(id);
   const access = await getTournamentAccess(id);
   if (!access || access.readOnly) notFound();
   const tournament = await db.tournament.findUnique({

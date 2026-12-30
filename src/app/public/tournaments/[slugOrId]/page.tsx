@@ -1,26 +1,28 @@
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { loadScoreStandings } from "@/lib/standings/score-standings";
 import { loadBracketRanks, rankRowsByBracket } from "@/lib/standings/bracket-ranks";
 import { calculateWamStandings } from "@/lib/wam/wam-calculator";
-import { isTeamTournament, isTeamContext, isSystem, isBracketSystem, isKnockoutSystem } from "@/lib/tournament-types";
+import { isKnockoutTournament, isTeamTournament, isTeamContext, isSystem, isBracketSystem, isKnockoutSystem } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneMarksByTeam, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import { DeductionMark, LeagueTableNotes } from "@/components/league/table-notes";
 import { leagueTableNotes, rowHasDeduction, type LeagueTableNote } from "@/lib/league/table-notes";
 import { loadTeamPenalties } from "@/lib/league/penalties";
 import type { ZoneSlots } from "@/lib/league/zones";
-import { formatTiebreak } from "@/lib/reports/format";
 import { filterRowsByCategoryId } from "@/lib/category/load-filter";
 import type { SortingDisplay } from "@/generated/prisma/client";
 import { getTranslations, getLocale } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import {
   RatingPreviewCell,
   anyPlayerHasRatingPreview,
 } from "@/components/dwz/rating-preview-cell";
 import { sanitize } from "@/lib/description/sanitize";
 import { loadChromeData } from "@/lib/public/chrome-data";
+import { PublicBracketSection } from "@/components/public/public-bracket-section";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { RoundChips } from "@/components/board-grid/round-chips";
 import { fideFlavor, ratingPreviewLabelKey, type FideFlavor } from "@/lib/public/fide-flavor";
@@ -132,6 +134,32 @@ export default async function PublicStandingsPage({
         data-testid="stage-standings-tabs"
       />
     ) : null;
+
+  // A knockout has no table: the tournament's address shows its bracket.
+  if (isKnockoutTournament(tournament.type) && !pipeline.multiStage) {
+    const onDescription = view === "description" && hasDescription;
+    return (
+      <>
+        <PublicTournamentChrome
+          activeTab={onDescription ? "description" : "bracket"}
+          basePath={basePath}
+          tournament={tournament}
+          currentRound={chrome.currentRound}
+          roundsPlayed={chrome.roundsPlayed}
+          event={chrome.event}
+          editHref={chrome.editHref}
+          playerCount={chrome.playerCount}
+          hasBroadcastGames={chrome.hasBroadcastGames}
+        />
+        <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
+          {onDescription ? <TournamentDescription tournament={tournament} /> : <PublicBracketSection tournamentId={tournament.id} />}
+          <div style={{ marginTop: 24 }}>
+            <TournamentInfo tournament={tournament} />
+          </div>
+        </div>
+      </>
+    );
+  }
 
   // A public table (team leagues, Phase 5 review M1): captain reports the
   // division does not release before approval are held back.
@@ -428,6 +456,7 @@ async function TournamentInfo({
   };
 }) {
   const tt = await getTranslations("tournament");
+  const tTimeControl = await getTranslations("timeControlType");
   const tc = await getTranslations("common");
 
   return (
@@ -443,7 +472,6 @@ async function TournamentInfo({
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
           gap: "6px 24px",
-          fontFamily: "var(--bg-mono)",
           fontSize: 12,
         }}
       >
@@ -480,7 +508,7 @@ async function TournamentInfo({
         {tournament.timeControl && (
           <div>
             <span style={{ color: "var(--bg-muted)" }}>{tt("timeControlLabel")}:</span>{" "}
-            {tournament.timeControl} ({tournament.timeControlType})
+            {tournament.timeControl} ({tTimeControl(tournament.timeControlType)})
           </div>
         )}
         <div>
@@ -752,6 +780,7 @@ async function IndividualStandingsTable({
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
   const tT = await getTranslations("tournament");
+  const format = await getFormat();
 
   // Public standings honor the same ?category= filter as the dashboard,
   // reusing filterStandingsByCategory so both surfaces classify identically.
@@ -781,8 +810,8 @@ async function IndividualStandingsTable({
               </th>
             )}
             {standings.tiebreakColumns.map((col) => (
-              <th key={col.type} className="right" title={col.type}>
-                {col.abbreviation}
+              <th key={col.type} className="right">
+                <TiebreakLabel column={col} />
               </th>
             ))}
           </tr>
@@ -816,7 +845,7 @@ async function IndividualStandingsTable({
                 {row.rating}
               </td>
               <td className="num right" style={{ fontWeight: 700 }}>
-                {row.score % 1 === 0 ? row.score.toFixed(0) : row.score.toFixed(1)}
+                {format.score(row.score)}
               </td>
               {showDwz && (
                 <td className="num right">
@@ -829,7 +858,7 @@ async function IndividualStandingsTable({
               )}
               {row.tiebreaks.map((tb, i) => (
                 <td key={i} className="num right">
-                  {formatTiebreak(tb.value)}
+                  {format.tiebreak(tb.value)}
                 </td>
               ))}
             </tr>
@@ -856,6 +885,7 @@ async function WamStandingsTable({
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
   const tT = await getTranslations("tournament");
+  const format = await getFormat();
   const previewKey = ratingPreviewLabelKey(flavor);
   const dwzPreviewLabel = ts(previewKey);
   const dwzPreviewTooltip = ts(`${previewKey}Tooltip`);
@@ -891,8 +921,8 @@ async function WamStandingsTable({
                       </th>
                     )}
                     {group.standings.tiebreakColumns.map((col) => (
-                      <th key={col.type} className="right" title={col.type}>
-                        {col.abbreviation}
+                      <th key={col.type} className="right">
+                        <TiebreakLabel column={col} />
                       </th>
                     ))}
                   </tr>
@@ -929,7 +959,7 @@ async function WamStandingsTable({
                         {row.rating}
                       </td>
                       <td className="num right" style={{ fontWeight: 700 }}>
-                        {row.score % 1 === 0 ? row.score.toFixed(0) : row.score.toFixed(1)}
+                        {format.score(row.score)}
                       </td>
                       {showDwz && (
                         <td className="num right">
@@ -942,7 +972,7 @@ async function WamStandingsTable({
                       )}
                       {row.tiebreaks.map((tb, i) => (
                         <td key={i} className="num right">
-                          {formatTiebreak(tb.value)}
+                          {format.tiebreak(tb.value)}
                         </td>
                       ))}
                     </tr>
@@ -1006,6 +1036,7 @@ async function TeamStandingsTable({
   };
   // Team leagues (Phase 2b): the table's footnotes (deductions, withdrawn last).
   const tn = await getTranslations("league.notes");
+  const format = await getFormat();
   const penalties = teamStandings.rows.some((r) => r.penalty) ? await loadTeamPenalties(tournamentId) : [];
   const notes = leagueTableNotes(teamStandings.rows, penalties, { withdrawnLast, upToRound: round, reports: scoreStandings.reportCounts });
 
@@ -1024,8 +1055,8 @@ async function TeamStandingsTable({
             <th className="right">{ts("mp")}</th>
             <th className="right">{ts("gp")}</th>
             {teamStandings.tiebreakColumns.map((col) => (
-              <th key={col.type} className="right" title={col.type}>
-                {col.abbreviation}
+              <th key={col.type} className="right">
+                <TiebreakLabel column={col} />
               </th>
             ))}
           </tr>
@@ -1052,19 +1083,15 @@ async function TeamStandingsTable({
                 {row.averageRating}
               </td>
               <td className="num right" style={{ fontWeight: 700 }}>
-                {row.matchPoints % 1 === 0
-                  ? row.matchPoints.toFixed(0)
-                  : row.matchPoints.toFixed(1)}
+                {format.score(row.matchPoints)}
                 <DeductionMark show={rowHasDeduction(row)} label={tn("markLabel")} />
               </td>
               <td className="num right">
-                {row.gamePoints % 1 === 0
-                  ? row.gamePoints.toFixed(0)
-                  : row.gamePoints.toFixed(1)}
+                {format.score(row.gamePoints)}
               </td>
               {row.tiebreaks.map((tb, i) => (
                 <td key={i} className="num right">
-                  {formatTiebreak(tb.value)}
+                  {format.tiebreak(tb.value)}
                 </td>
               ))}
             </tr>

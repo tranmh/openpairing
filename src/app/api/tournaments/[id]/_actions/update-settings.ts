@@ -34,6 +34,7 @@ import {
 } from "@/lib/fide-mode";
 import { blocked, exit, isUniqueViolation, pass } from "@/lib/api/route";
 import { fireTournamentCompleted } from "@/lib/tournament-completed-hooks";
+import { refreshKoRounds } from "@/lib/rounds/ko-refresh";
 import type { PutActionContext } from "./context";
 import { checkDivisionParentInTx, checkDivisionParentUpdate, leagueLineupsLocked, lockDivisionSeasons } from "@/lib/league/division-settings";
 import { STAGE_SYSTEMS, isBracketSystem, isKnockoutSystem } from "@/lib/tournament-types";
@@ -341,6 +342,8 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
   });
 
   if (completedNow) fireTournamentCompleted(id);
+  // "Play every game" switched over: an open bracket round may be complete now, or open again.
+  if (currentTournament && validated.koPlayAllGames !== undefined && validated.koPlayAllGames !== currentTournament.koPlayAllGames) await refreshKoRounds(id);
 
   if (validated.chiefArbiter) {
     await upsertArbiterAlias(validated.chiefArbiter).catch((e) => {

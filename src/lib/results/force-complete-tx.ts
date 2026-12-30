@@ -10,6 +10,7 @@
  * transaction opener, the ROUND_STATUS_FORCED / BLOCK_OVERRIDDEN audit
  * entries, the status sync and the response.
  */
+import type { KoGamesConfig } from "@/lib/knockout/round-games";
 import { closeRequestsOfDecidedMatches } from "@/lib/league/postponement-apply";
 import type { Prisma, RoundStatus, TournamentType } from "@/generated/prisma/client";
 import {
@@ -31,10 +32,12 @@ import {
   forceCompleteMissingLineupsBlock,
   forceCompleteNeedsAck,
   forceCompleteNeedsLineupAck,
+  forcedWrites,
   openIndividualGames,
   openTeamBoards,
   type ForceCompleteResult,
 } from "./force-complete";
+import { encounterConfigOfRound, type EncounterColumns } from "@/lib/encounter/config";
 import { awaitingMatchNames } from "@/lib/league/awaiting-lineups";
 import { matchAwaitsLineups } from "@/lib/league/match-decided";
 import { individualRoundStatusAfterEntry, teamRoundStatusAfterEntry } from "./round-status";
@@ -72,8 +75,8 @@ export async function forceCompleteRoundTx(
     round: IndividualEntryRound;
     roundNumber: number;
     team: boolean;
-    tournament: { type: TournamentType; koGamesPerMatch: number } | null;
-    individualTournament: { type: TournamentType; koGamesPerMatch: number };
+    tournament: ({ type: TournamentType } & KoGamesConfig & Partial<EncounterColumns>) | null;
+    individualTournament: { type: TournamentType } & KoGamesConfig;
     forcedResult: ForceCompleteResult;
     acks: ReadonlySet<string>;
     resultLabel: string;
@@ -138,10 +141,9 @@ export async function forceCompleteRoundTx(
     const lockedGames = await loadRoundPairings(tx, round.id);
     forcedIds = openIndividualGames(lockedGames, round, individualTournament);
     if (forceCompleteNeedsAck(forcedIds.length, acks)) return refusal(forcedIds.length);
-    await applyIndividualResults(
-      tx,
-      forcedIds.map((pairingId) => ({ pairingId, result: forcedResult })),
-    );
+    const forced = forcedWrites(lockedGames, forcedIds, forcedResult, encounterConfigOfRound(tournament, round));
+    if (!forced.ok) return { ok: false, code: "INVALID", error: forced.error };
+    await applyIndividualResults(tx, forced.writes);
     const updatedPairings = await loadRoundPairings(tx, round.id);
     await writeRoundStatus(
       tx,

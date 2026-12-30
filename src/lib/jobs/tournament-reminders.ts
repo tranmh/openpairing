@@ -1,3 +1,4 @@
+import { localeFormat } from "@/lib/locale-format";
 import { Cron } from "croner";
 import { db } from "@/lib/db";
 import { REAL_TOURNAMENT } from "@/lib/test-copy";
@@ -166,7 +167,7 @@ export async function runTournamentReminders(now: Date = new Date()): Promise<vo
                 <h2>${t("title")}</h2>
                 <p>${t("intro", { tournament: escapeHtml(tournament.name) })}</p>
                 <ul>${playerList}</ul>
-                ${tournament.dateFrom ? `<p><strong>${t("startsOn")}</strong> ${tournament.dateFrom.toLocaleDateString(group.locale)}</p>` : ""}
+                ${tournament.dateFrom ? `<p><strong>${t("startsOn")}</strong> ${localeFormat(group.locale).day(tournament.dateFrom)}</p>` : ""}
                 ${tournament.location ? `<p><strong>${t("location")}</strong> ${escapeHtml(tournament.location)}</p>` : ""}
                 <p style="text-align: center; margin: 32px 0;">
                   <a href="${portalUrl}" style="display: inline-block; padding: 12px 24px; background: #18181b; color: #fff; text-decoration: none; border-radius: 6px;">${tCommon("openPortal")}</a>

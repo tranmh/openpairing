@@ -3,6 +3,7 @@
  * The rules live in src/lib/results/force-complete.ts, the transaction body in
  * src/lib/results/force-complete-tx.ts.
  */
+import { KO_GAMES_SELECT } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
@@ -15,6 +16,7 @@ import { logAudit, userActor } from "@/lib/audit";
 import { syncTournamentStatus } from "@/lib/tournament-status";
 import { blocked, pass, validate } from "@/lib/api/route";
 import { ackSearchParams, parseAcknowledgements } from "@/lib/blocks/acks";
+import { ENCOUNTER_SELECT } from "@/lib/encounter/config";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { awaitingMatchNames, loadMatchesAwaitingLineups } from "@/lib/league/awaiting-lineups";
 import { loadStruckTeamsOfRound, NO_STRUCK, notStruckMatchWhere } from "@/lib/league/struck-matches";
@@ -73,7 +75,7 @@ export async function forceCompleteRound(
 
   const tournament = await db.tournament.findUnique({
     where: { id },
-    select: { type: true, koGamesPerMatch: true, leagueLineups: true, leagueStrikeWithdrawnPercent: true },
+    select: { type: true, ...KO_GAMES_SELECT, leagueLineups: true, leagueStrikeWithdrawnPercent: true, ...ENCOUNTER_SELECT },
   });
   const team = tournament?.type ? isTeamTournament(tournament.type) : false;
   // Team leagues (Phase 4 review finding M1): in league mode a match without

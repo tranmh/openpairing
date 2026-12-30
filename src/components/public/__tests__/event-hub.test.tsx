@@ -11,6 +11,9 @@ import { StatusBar } from "@/components/board-grid/status-bar";
 // ImpersonationBanner (also an async server component) — without rendering
 // via ReactDOM (no jsdom here).
 
+// What is live has its own tests (src/lib/public/__tests__/load-live.pglite.test.ts).
+vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: async () => new Set() }));
+
 import { EventHub } from "../event-hub";
 
 function flatten(node: unknown): string {

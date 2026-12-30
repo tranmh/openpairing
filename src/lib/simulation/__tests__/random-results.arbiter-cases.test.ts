@@ -5,8 +5,7 @@
  * results that follow the Elo expectation, the draw / forfeit share asked
  * for, byes untouched, and no knockout match left level.
  *
- * Expected values are worked out by hand from the Elo formula
- * E = 1 / (1 + 10^((Rb − Ra) / 400)) and the documented rules of
+ * Expected values are read by hand from FIDE's table 8.1.2 (B.02) and the documented rules of
  * random-results.ts, never copied from a run.
  */
 import { describe, expect, it } from "vitest";
@@ -146,11 +145,11 @@ describe("createRng (mulberry32)", () => {
 describe("expectedScore (Elo)", () => {
   it.each([
     [2000, 2000, 0.5],
-    [2400, 2000, 1 / 1.1], // diff 400 → 10^-1
-    [2000, 2400, 1 / 11], // diff -400 → 10^1
-    [2200, 2000, 1 / (1 + 10 ** -0.5)], // 0.7597…
-    [2100, 2000, 1 / (1 + 10 ** -0.25)], // 0.6400…
-    [1200, 2800, 1 / (1 + 10 ** 4)], // 1600 points: practically zero
+    [2400, 2000, 0.92], // 392–411
+    [2000, 2400, 0.08],
+    [2200, 2000, 0.76], // 198–206
+    [2100, 2000, 0.64], // 99–106
+    [1200, 2800, 0], // above 735
   ])("white %i vs black %i → %f", (w, b, e) => {
     expect(expectedScore(w, b)).toBeCloseTo(e, 10);
   });
@@ -168,7 +167,7 @@ describe("expectedScore (Elo)", () => {
   });
 
   it("a rating of 1 counts as rated (only ≤ 0 is unrated)", () => {
-    expect(expectedScore(1, 401)).toBeCloseTo(1 / 11, 10);
+    expect(expectedScore(1, 401)).toBeCloseTo(0.08, 10);
   });
 
   it("white's and black's expectations add up to 1 for any pair of rated players", () => {
@@ -180,11 +179,11 @@ describe("expectedScore (Elo)", () => {
     }
   });
 
-  it("is strictly increasing in white's rating", () => {
+  it("never falls as white's rating rises", () => {
     let last = -1;
     for (let r = 1000; r <= 2800; r += 100) {
       const e = expectedScore(r, 2000);
-      expect(e).toBeGreaterThan(last);
+      expect(e).toBeGreaterThanOrEqual(last);
       last = e;
     }
   });
@@ -404,13 +403,13 @@ describe("fillRandomResults: rates", () => {
     expect(Math.abs((c.DRAW ?? 0) / n - 0.24)).toBeLessThan(0.03);
   });
 
-  it("forfeits follow the Elo expectation too: a 400-point favourite wins ~91 % of the forfeits", () => {
+  it("forfeits follow the Elo expectation too: a 400-point favourite wins ~92 % of the forfeits", () => {
     const n = 3000;
     const c = tally(fillRandomResults(many(n, { whiteRating: 2400, blackRating: 2000 }), { seed: 66, forfeitRate: 1 }));
-    expect(Math.abs((c.WHITE_WIN_FORFEIT ?? 0) / n - 1 / 1.1)).toBeLessThan(0.03);
+    expect(Math.abs((c.WHITE_WIN_FORFEIT ?? 0) / n - 0.92)).toBeLessThan(0.03);
   });
 
-  it("decisive games of a 200-point favourite with white: white wins ~76 % (E = 0.7597)", () => {
+  it("decisive games of a 200-point favourite with white: white wins ~76 % (E = 0.76)", () => {
     const n = 5000;
     const c = tally(fillRandomResults(many(n, { whiteRating: 2200, blackRating: 2000 }), { seed: 71, drawRate: 0 }));
     expect(Math.abs((c.WHITE_WIN ?? 0) / n - 1 / (1 + 10 ** -0.5))).toBeLessThan(0.03);

@@ -43,6 +43,7 @@ import { useGenerationFlow } from "./use-generation-flow";
 import { useRoundLifecycle } from "./use-round-lifecycle";
 import { applyBoardSwap, boardSwapUpdates } from "./team-result-logic";
 import { TeamMatchCard } from "./team-match-card";
+import { QuickResults } from "./quick-results";
 import { TeamRoundTabs } from "./team-round-tabs";
 import { TeamRoundToolbar } from "./team-round-toolbar";
 import { MatchFactsDialog, type FactsDialogMatch } from "@/components/league/match-facts/match-facts-dialog";
@@ -674,6 +675,7 @@ export function TeamPairingsView({
 
       {/* Team pairings */}
       {!loading && roundData && !(editorOnShow && !readOnly) && (
+        <QuickResults enabled={!readOnly && roundData.status !== "COMPLETED" && roundData.teamPairings.some((tp) => tp.boardPairings.length > 0)}>
         <div className="space-y-4">
           {roundData.teamPairings.map((tp, idx) => (
             <TeamMatchCard
@@ -720,6 +722,7 @@ export function TeamPairingsView({
             />
           ))}
         </div>
+        </QuickResults>
       )}
 
       <MatchFactsDialog

@@ -167,12 +167,12 @@ describe("availability: inputs outside the seven types", () => {
     }
   });
 
-  it("a non-FIDE individual Swiss offers 14 of 20 types to a normal arbiter", () => {
+  it("a non-FIDE individual Swiss offers 15 of 21 types to a normal arbiter", () => {
     // minus norm-list, it1, it3, rating-report, match-protocols, official-dwz
     expect(availableReportTypes({ tournamentType: "SWISS", ratedFide: false }).map((x) => x.key)).toEqual([
       "starting-rank", "alphabetical", "pairings", "results", "standings", "standings-2col",
       "crosstable", "progress", "statistics", "arbiter-report", "player-cards", "name-cards",
-      "game-protocols", "prize-list",
+      "game-protocols", "prize-list", "upsets",
     ]);
   });
 
@@ -186,7 +186,7 @@ describe("availability: inputs outside the seven types", () => {
 });
 
 describe("excel-support", () => {
-  it.each(["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz"] as ReportType[])(
+  it.each(["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz", "upsets"] as ReportType[])(
     "%s is print only",
     (type) => {
       expect(hasExcelExport(type)).toBe(false);

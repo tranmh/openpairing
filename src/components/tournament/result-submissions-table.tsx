@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Check, AlertTriangle, Monitor } from "lucide-react";
@@ -69,6 +70,7 @@ export function ResultSubmissionsTable({
   const router = useRouter();
   const t = useTranslations("resultSubmissions");
   const tc = useTranslations("common");
+  const format = useFormat();
   const [filter, setFilter] = useState<FilterStatus>("ALL");
   const [loading, setLoading] = useState<string | null>(null);
 
@@ -227,7 +229,7 @@ export function ResultSubmissionsTable({
                   className="hidden md:table-cell print:table-cell"
                   style={{ color: "var(--bg-muted)" }}
                 >
-                  {new Date(sub.createdAt).toLocaleString()}
+                  {format.dateTime(sub.createdAt)}
                 </td>
                 <td className="right print:hidden">
                   {(sub.status === "PENDING" ||

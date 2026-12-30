@@ -21,6 +21,7 @@ interface NavbarProps {
 export async function Navbar({ variant }: NavbarProps) {
   const session = await auth();
   const t = await getTranslations("nav");
+  const ta = await getTranslations("a11y");
   // Root-scoped resolver for link labels borrowed from other namespaces
   // (dotted labelKeys, e.g. rankings.presets.default).
   const tRoot = await getTranslations();
@@ -62,6 +63,7 @@ export async function Navbar({ variant }: NavbarProps) {
           longer translation: a wrapped row beats a page that scrolls
           sideways. */}
       <nav
+        aria-label={ta("mainNav")}
         className={`hidden ${inlineNav.nav} min-w-0 flex-wrap items-center gap-x-5 gap-y-1`}
       >
         {primary.map((link) => (

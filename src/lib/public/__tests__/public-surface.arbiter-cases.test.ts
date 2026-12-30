@@ -32,9 +32,10 @@ describe("public tab row per tournament type", () => {
     expect(k.includes("crosstable")).toBe(!KO.has(type));
   });
 
-  it.each(TYPES)("%s: standings, pairings, players, activity, portal always present, standings first, portal last", (type) => {
+  it.each(TYPES)("%s: pairings, players, activity, portal always present; standings (a knockout: the bracket) first, portal last", (type) => {
     const k = keys(plain(type));
-    expect(k[0]).toBe("standings");
+    expect(k[0]).toBe(KO.has(type) ? "bracket" : "standings");
+    expect(k.includes("standings")).toBe(!KO.has(type));
     expect(k[k.length - 1]).toBe("portal");
     for (const key of ["pairings", "players", "activity"] as const) expect(k).toContain(key);
   });
@@ -51,7 +52,7 @@ describe("public tab row per tournament type", () => {
   it("everything on: the full order", () => {
     expect(
       keys(plain("SWISS", { registrationOpen: true, hasBroadcastGames: true, hasPhotos: true, hasDescription: true })),
-    ).toEqual(["description", "standings", "pairings", "games", "crosstable", "players", "photos", "activity", "register", "portal"]);
+    ).toEqual(["description", "standings", "pairings", "games", "crosstable", "players", "upsets", "photos", "activity", "register", "portal"]);
   });
 
   it("no tab key appears twice in any combination", () => {
@@ -81,6 +82,7 @@ describe("public tab row per tournament type", () => {
       "/pairings",
       "/crosstable",
       "/players",
+      "/upsets",
       "/activity",
       "/portal",
     ]);

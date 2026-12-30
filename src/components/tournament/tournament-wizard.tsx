@@ -46,6 +46,7 @@ import {
 import { WizardTypeStep } from "./form/wizard-type-step";
 import { WizardFormatStep } from "./form/wizard-format-step";
 import { WizardScoringStep } from "./form/wizard-scoring-step";
+import { EncounterSection } from "./form/encounter-section";
 import { Review } from "./form/wizard-review";
 import { WizardNavigation } from "./form/wizard-navigation";
 
@@ -344,7 +345,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
       </div>
 
       <div className="bg-form-card">
-        <h4>{current.title}</h4>
+        <h2>{current.title}</h2>
         <p style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
           {current.subtitle}
         </p>
@@ -438,6 +439,9 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             isKnockout={isKnockout}
             teamByeScored={isSystem(type, "SWISS_TEAM", "RR_TEAM")}
           />
+        )}
+        {current.key === "scoring" && (
+          <EncounterSection values={watch()} setValue={setValue} register={register} />
         )}
 
         {/* STEP 5 — Review */}

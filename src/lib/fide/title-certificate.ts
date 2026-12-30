@@ -8,6 +8,7 @@
 // A certificate is only produced for players who achieved at least one norm.
 import type { GameResult } from "@/generated/prisma/client";
 import { getScoreForWhite, getScoreForBlack, isForfeit } from "@/lib/tiebreak/score";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { selectReportedPlayers } from "@/lib/player-participation";
 import {
   calculateNormEligibility,
@@ -37,6 +38,8 @@ export interface CertificatePairing {
   whitePlayerId: string | null;
   blackPlayerId: string | null;
   result: string;
+  /** The single games of a Swiss encounter: each is a game of the certificate. */
+  encounterResults?: unknown;
 }
 
 export interface CertificateRound {
@@ -102,7 +105,7 @@ export function buildTitleCertificates(
     let score = 0;
 
     for (const round of rounds) {
-      for (const pairing of round.pairings) {
+      for (const pairing of round.pairings.flatMap(expandEncounter)) {
         const result = pairing.result as GameResult;
         if (result === "NOT_PLAYED") continue;
         if (isForfeit(result)) continue;

@@ -13,6 +13,7 @@
 // passes `{ publicView: false }` and sees every entered result.
 import { ageFromBirthDate } from "./age";
 import { db } from "@/lib/db";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { computeDwzHistory } from "./calculator";
 import {
@@ -154,6 +155,7 @@ export async function loadPlayerDwzHistory(
     },
     select: {
       result: true,
+      encounterResults: true,
       whitePlayerId: true,
       blackPlayerId: true,
       round: { select: { roundNumber: true } },
@@ -161,7 +163,7 @@ export async function loadPlayerDwzHistory(
       blackPlayer: { select: { name: true, ratingNational: true, ratingNationalAtStart: true, ratingInternational: true, ratingInternationalAtStart: true } },
     },
   });
-  for (const p of pairings) {
+  for (const p of pairings.flatMap(expandEncounter)) {
     const isWhite = p.whitePlayerId === playerId;
     const opponent = isWhite ? p.blackPlayer : p.whitePlayer;
     rawGames.push({

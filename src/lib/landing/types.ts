@@ -11,6 +11,8 @@ export interface PublicTournament {
   name: string;
   type: string;
   status: "SETUP" | "IN_PROGRESS" | "COMPLETED";
+  /** Played right now (`src/lib/public/live-status.ts`), not merely IN_PROGRESS. */
+  live?: boolean;
   location: string | null;
   latitude: number | null;
   longitude: number | null;
@@ -67,6 +69,7 @@ export interface LandingHighlight {
   type: HighlightType;
   payload: Record<string, unknown>;
   playerName: string;
+  tournamentId: string;
   tournamentName: string;
   publicSlug: string | null;
   at: string;
@@ -104,6 +107,7 @@ export interface MapTournament {
   lat: number;
   lng: number;
   status: string;
+  live?: boolean;
   type: string;
 }
 

@@ -44,10 +44,6 @@ const REPEAT_ALLOWLIST: Record<string, string> = {
   "de:tournament.trfMissingDataBody": "German grammar: relative 'die' + article 'die'",
   // "…, die die Schwelle … erreicht haben" — same construction.
   "de:playerProfile.milestoneChip.hint": "German grammar: relative 'die' + article 'die'",
-  // "können Sie sie … abbrechen" — formal 'Sie' (you) + object 'sie' (it).
-  "de:legal.datenschutz.s15Content": "German grammar: subject 'Sie' + object 'sie'",
-  // "schließen Sie sie ab" — formal 'Sie' + object 'sie'.
-  "de:stagesApi.stageTransitionPending": "German grammar: subject 'Sie' + object 'sie'",
   // "Stel … in in de toernooiinstellingen" — separable verb particle 'in' + preposition 'in'.
   "nl:pairing.preflightBlanketDefaultNotConfigured": "Dutch grammar: verb particle 'in' + preposition 'in'",
   // "Seorang pemain baru baru saja mendaftar" — 'baru' (new) + 'baru saja' (just).

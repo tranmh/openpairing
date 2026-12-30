@@ -1,36 +1,54 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
+import { getFormat } from "@/i18n/get-format";
+import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
+import { todayAsStoredDay } from "@/lib/public/live-status";
 import { Hero } from "@/components/board-grid/hero";
 import { HeroArt } from "@/components/board-grid/hero-art";
 import { RoundChips } from "@/components/board-grid/round-chips";
 
 /**
- * Picks the best featured tournament:
- *   1. IN_PROGRESS with most players (most "live" feel)
- *   2. nearest upcoming SETUP with registrationOpen
- *   3. most recent COMPLETED
+ * Picks the featured tournament:
+ *   1. the live one (`live-status.ts`) with the most players
+ *   2. the next one to start
+ *   3. the one finished last
+ *   4. a running one that is not live (a club championship over months), so a
+ *      site with nothing else does not look empty
+ * Published tournaments only: a draft is the arbiter's (or a club's) own.
  */
-async function pickFeatured() {
-  const live = await db.tournament.findFirst({
-    where: { status: "IN_PROGRESS" },
-    orderBy: { players: { _count: "desc" } },
-    select: featuredSelect(),
-  });
-  if (live) return live;
+async function pickFeatured(now: Date) {
+  const liveIds = await loadLiveTournamentIds(undefined, now);
+  if (liveIds.size > 0) {
+    const live = await db.tournament.findFirst({
+      where: { ...PUBLISHED_TOURNAMENT_WHERE, id: { in: [...liveIds] } },
+      orderBy: { players: { _count: "desc" } },
+      select: featuredSelect(),
+    });
+    if (live) return { tournament: live, kind: "live" as const };
+  }
 
   const upcoming = await db.tournament.findFirst({
-    where: { status: "SETUP", registrationOpen: true },
+    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "SETUP", dateFrom: { gte: todayAsStoredDay(now) } },
     orderBy: { dateFrom: "asc" },
     select: featuredSelect(),
   });
-  if (upcoming) return upcoming;
+  if (upcoming) return { tournament: upcoming, kind: "upcoming" as const };
 
-  return db.tournament.findFirst({
-    where: { status: "COMPLETED" },
+  const finished = await db.tournament.findFirst({
+    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "COMPLETED" },
+    orderBy: [{ dateTo: { sort: "desc", nulls: "last" } }, { updatedAt: "desc" }],
+    select: featuredSelect(),
+  });
+  if (finished) return { tournament: finished, kind: "finished" as const };
+
+  const running = await db.tournament.findFirst({
+    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "IN_PROGRESS" },
     orderBy: { updatedAt: "desc" },
     select: featuredSelect(),
   });
+  return running && { tournament: running, kind: "running" as const };
 }
 
 function featuredSelect() {
@@ -47,8 +65,9 @@ function featuredSelect() {
     organizer: true,
     _count: { select: { players: true } },
     roundsList: {
-      where: { status: "COMPLETED" as const },
-      select: { id: true },
+      where: { status: { not: "PENDING" as const } },
+      orderBy: { roundNumber: "asc" as const },
+      select: { roundNumber: true, status: true },
     },
   };
 }
@@ -57,9 +76,10 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
   const t = await getTranslations("landing");
   const tType = await getTranslations("tournamentType");
   const tStatus = await getTranslations("tournament");
-  const featured = await pickFeatured();
+  const format = await getFormat();
+  const picked = await pickFeatured(new Date());
 
-  if (!featured) {
+  if (!picked) {
     return (
       <Hero
         kicker={
@@ -71,6 +91,7 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
           </span>
         }
         title={t("beTheFirstTitle")}
+        titleLevel={2}
         meta={
           <div>
             <span className="l">&nbsp;</span>
@@ -88,15 +109,20 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
     );
   }
 
+  const { tournament: featured, kind } = picked;
   const slug = featured.publicSlug ?? featured.id;
-  const playedRounds = featured.roundsList.length;
-  const isLive = featured.status === "IN_PROGRESS";
-  const dateRange = formatRange(featured.dateFrom, featured.dateTo);
-  const statusLabel = isLive
-    ? tStatus("statusInProgress")
-    : featured.status === "SETUP"
-    ? tStatus("statusSetup")
-    : tStatus("statusCompleted");
+  const completedRounds = featured.roundsList.filter((r) => r.status === "COMPLETED").length;
+  // The first paired round still being played; a round robin pairs all at once.
+  const pairedRound = featured.roundsList.find((r) => r.status !== "COMPLETED")?.roundNumber;
+  const isLive = kind === "live";
+  const isRunning = isLive || kind === "running";
+  const dateRange = format.dayRange(featured.dateFrom, featured.dateTo);
+  const kickerLabel = {
+    live: t("liveNow"),
+    upcoming: t("heroUpcoming"),
+    finished: t("heroFinished"),
+    running: tStatus("statusInProgress"),
+  }[kind];
 
   return (
     <Hero
@@ -119,7 +145,7 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
                 animation: "bgPulse 1.4s ease-in-out infinite",
               }}
             />
-            {t("liveNow")}
+            {kickerLabel}
           </span>
         ) : (
           <span
@@ -130,11 +156,12 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
               padding: "5px 12px",
             }}
           >
-            {statusLabel}
+            {kickerLabel}
           </span>
         )
       }
       title={featured.name}
+      titleLevel={2}
       meta={
         <>
           <div>
@@ -157,23 +184,20 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
               {dateRange}
             </div>
           )}
-          {isLive && (
+          {isRunning && pairedRound !== undefined && (
             <div>
               <span className="l">{t("heroMetaPhase")}</span>
-              {t("roundOf", { current: playedRounds, total: featured.rounds })}
+              {t("roundPaired", { round: pairedRound })}
             </div>
           )}
         </>
       }
       actions={
         <>
-          {isLive && featured.rounds > 0 && (
+          {isRunning && featured.rounds > 0 && (
             <div style={{ marginRight: 18, marginBottom: 4 }}>
               <div
                 style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  fontFamily: "var(--bg-mono)",
                   fontSize: 11,
                   color: "#a8a191",
                   letterSpacing: ".08em",
@@ -183,33 +207,25 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
                   width: "100%",
                 }}
               >
-                <span>{t("heroMetaRounds")}</span>
-                <span>
-                  {playedRounds} / {featured.rounds}
-                </span>
+                {t("roundsCompleted", { done: completedRounds, total: featured.rounds })}
               </div>
-              <RoundChips total={featured.rounds} played={playedRounds} current={playedRounds + 1} />
+              <RoundChips total={featured.rounds} played={completedRounds} current={isLive ? pairedRound : undefined} />
             </div>
           )}
           <Link href={`/public/tournaments/${slug}`} className="bg-btn acc lg">
             {t("viewTournament")} →
           </Link>
-          <Link
-            href={`/public/tournaments/${slug}/pairings`}
-            className="bg-btn ghost on-dark lg"
-          >
-            {t("viewPairings")}
-          </Link>
+          {featured.roundsList.length > 0 && (
+            <Link
+              href={`/public/tournaments/${slug}/pairings`}
+              className="bg-btn ghost on-dark lg"
+            >
+              {t("viewPairings")}
+            </Link>
+          )}
         </>
       }
       rightSlot={<HeroArt />}
     />
   );
-}
-
-function formatRange(from: Date | null, to: Date | null): string {
-  if (!from) return "";
-  const fmt = (d: Date) => d.toLocaleDateString();
-  if (!to || fmt(from) === fmt(to)) return fmt(from);
-  return `${fmt(from)} – ${fmt(to)}`;
 }

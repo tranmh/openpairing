@@ -1,4 +1,6 @@
 import { db } from "@/lib/db";
+import { ENCOUNTER_SELECT } from "@/lib/encounter/config";
+import { encounterTableScores } from "@/lib/encounter/pairing-input";
 import { cumulativeDisplayScores, cumulativeTeamDisplayScores } from "@/lib/pairing/board-order";
 import type { TeamScoringRule } from "@/lib/team/bye-points";
 import type { GenerationPlan, PlannedPairing } from "./plan";
@@ -106,7 +108,8 @@ export async function buildPreviewDisplay(
     where: { tournamentId, roundNumber: { lt: plan.nextRoundNumber }, status: { not: "PENDING" } },
     orderBy: { roundNumber: "asc" },
     select: {
-      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true } },
+      pairingSystem: true,
+      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true } },
       teamPairings: { select: { homeTeamId: true, awayTeamId: true, homeScore: true, awayScore: true } },
     },
   });
@@ -151,8 +154,13 @@ export async function buildPreviewDisplay(
     })),
   }));
 
+  // Encounters: the table points the round is paired by.
+  const tournament = earlier.some((r) => r.pairings.length > 0)
+    ? await db.tournament.findUnique({ where: { id: tournamentId }, select: { type: true, ...ENCOUNTER_SELECT } })
+    : null;
+  const scores = (tournament && encounterTableScores(tournament, earlier)) ?? cumulativeDisplayScores(earlier);
   const scoresBefore: Record<string, number> = Object.fromEntries(players.map((p) => [p.id, 0]));
-  for (const [id, points] of cumulativeDisplayScores(earlier)) {
+  for (const [id, points] of scores) {
     if (id in scoresBefore) scoresBefore[id] = points;
   }
   const teamScoresBefore: Record<string, number> = Object.fromEntries(

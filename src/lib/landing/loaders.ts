@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { getStandingsSnapshot } from "@/lib/kiosk/snapshots";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { movedOutRowSql } from "@/lib/event/moved-out";
 import type {
   ActivityItem,
@@ -278,7 +279,7 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
       player: {
         select: {
           name: true,
-          tournament: { select: { name: true, publicSlug: true } },
+          tournament: { select: { id: true, name: true, publicSlug: true } },
         },
       },
     },
@@ -288,6 +289,7 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
     type: r.type,
     payload: (r.payload ?? {}) as Record<string, unknown>,
     playerName: r.player.name,
+    tournamentId: r.player.tournament.id,
     tournamentName: r.player.tournament.name,
     publicSlug: r.player.tournament.publicSlug,
     at: r.createdAt.toISOString(),
@@ -295,8 +297,10 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
 }
 
 async function loadLiveStandingsUncached(): Promise<LiveStanding[]> {
+  const liveIds = await loadLiveTournamentIds();
+  if (liveIds.size === 0) return [];
   const tournaments = await db.tournament.findMany({
-    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "IN_PROGRESS" },
+    where: { ...PUBLISHED_TOURNAMENT_WHERE, id: { in: [...liveIds] } },
     orderBy: { players: { _count: "desc" } },
     take: LIVE_LIMIT,
     select: { id: true, name: true, publicSlug: true },
@@ -394,13 +398,13 @@ export const loadLandingLeaderboards = unstable_cache(
 
 export const loadLandingHighlights = unstable_cache(
   loadLandingHighlightsUncached,
-  ["landing:highlights:v1"],
+  ["landing:highlights:v2"],
   { tags: [HIGHLIGHTS_TAG], revalidate: 60 },
 );
 
 export const loadLiveStandings = unstable_cache(
   loadLiveStandingsUncached,
-  ["landing:live:v1"],
+  ["landing:live:v2"],
   { tags: [LIVE_STANDINGS_TAG], revalidate: 30 },
 );
 

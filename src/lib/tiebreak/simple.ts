@@ -1,5 +1,6 @@
 import { effectiveRating } from "@/lib/pairing/rating-snapshot";
 import { applyUnratedPolicy } from "@/lib/pairing/unrated";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { isNonForfeitWin } from "./score";
 import type { TournamentContext } from "./types";
 
@@ -19,7 +20,7 @@ export function calculatePoints(
   return ctx.playerScores.get(playerId) ?? 0;
 }
 
-/** Greater Number of Victories: count of non-forfeit wins */
+/** Greater Number of Victories: count of non-forfeit wins (of an encounter: one, for its outcome) */
 export function calculateVictories(
   ctx: TournamentContext,
   playerId: string,
@@ -55,7 +56,10 @@ export function calculateGamesAsBlack(
   let count = 0;
   for (const round of ctx.rounds) {
     for (const pairing of round.pairings) {
-      if (pairing.blackPlayerId === playerId && PLAYED_AT_BOARD.has(pairing.result)) count++;
+      if (pairing.whitePlayerId !== playerId && pairing.blackPlayerId !== playerId) continue;
+      for (const game of expandEncounter(pairing)) {
+        if (game.blackPlayerId === playerId && PLAYED_AT_BOARD.has(game.result)) count++;
+      }
     }
   }
   return count;

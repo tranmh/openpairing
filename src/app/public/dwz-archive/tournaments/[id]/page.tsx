@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getArchiveTournament } from "@/lib/legacy-archive/queries";
 import { formatDwzWithIndex } from "@/lib/dwz/format";
@@ -23,10 +24,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       contexts: detail ? [detail.tournament.name] : [],
     }),
   };
-}
-
-function fmtDate(d: Date | null): string {
-  return d ? new Date(d).toLocaleDateString() : "—";
 }
 
 function signed(n: number): string {
@@ -55,6 +52,7 @@ export default async function DwzArchiveTournamentPage({
   if (!detail) notFound();
 
   const t = await getTranslations("dwzArchive");
+  const format = await getFormat();
   const { tournament, evaluations, games, gameCount } = detail;
 
   return (
@@ -80,9 +78,9 @@ export default async function DwzArchiveTournamentPage({
         <dt>{t("labelRounds")}</dt>
         <dd style={{ margin: 0 }}>{tournament.rounds ?? "—"}</dd>
         <dt>{t("labelFinishedOn")}</dt>
-        <dd style={{ margin: 0 }}>{fmtDate(tournament.finishedOn)}</dd>
+        <dd style={{ margin: 0 }}>{(format.day(tournament.finishedOn) || "—")}</dd>
         <dt>{t("labelComputedOn")}</dt>
-        <dd style={{ margin: 0 }}>{fmtDate(tournament.computedOn)}</dd>
+        <dd style={{ margin: 0 }}>{(format.day(tournament.computedOn) || "—")}</dd>
       </dl>
 
       <h2 className="bg-h2">{t("evaluationsTitle")}</h2>
@@ -164,7 +162,7 @@ export default async function DwzArchiveTournamentPage({
                   <td>{g.whiteName ?? g.whitePkz ?? "—"}</td>
                   <td>{g.blackName ?? g.blackPkz ?? "—"}</td>
                   <td className="num">{g.result}</td>
-                  <td>{fmtDate(g.playedOn)}</td>
+                  <td>{(format.day(g.playedOn) || "—")}</td>
                 </tr>
               ))}
             </tbody>

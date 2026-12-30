@@ -8,6 +8,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
  * the router for fresh props.
  */
 
+// Its timer reads `document`; the harness has none.
+vi.mock("@/components/pairing/use-page-refresh", () => ({ usePageRefresh: () => {} }));
 vi.mock("react", async (orig) => (await import("@/test/component-harness")).harnessReact(await orig()));
 vi.mock("sonner", async () => (await import("./spies")).sonnerModule());
 vi.mock("next/navigation", async () => (await import("./spies")).navigationModule());
@@ -16,7 +18,8 @@ vi.mock("next-intl", async () => (await import("./spies")).intlModule());
 import { KnockoutView } from "../../knockout-view";
 import { SortWarningDialog } from "../../sort-warning-dialog";
 import { TiedMatchResolver } from "../../tied-match-resolver";
-import { BracketTree } from "../../bracket-tree";
+import { KoBracketPanel } from "../../ko-bracket-panel";
+import type { BracketView } from "@/lib/knockout/match-view";
 import { MatchListEditor } from "../../match-list-editor";
 import { BlockedActionDialog } from "@/components/blocks/blocked-action-dialog";
 import { ReadinessPanel } from "@/components/blocks/readiness-panel";
@@ -28,7 +31,6 @@ import {
   READINESS,
   T,
   blockBody,
-  boardRow,
   compactText,
   controls,
   deferred,
@@ -73,8 +75,21 @@ function mountKo(props: Partial<Props> = {}) {
 const LIST = { label: "pairing.listView" };
 const FIRST = { label: "pairing.generateFirstRound" };
 const NEXT = { label: "pairing.generateNextRound" };
-const matchCell = (slot: number, gameNo = 1, total = 1) =>
-  `knockout.matchLabel${JSON.stringify({ match: slot, game: gameNo, total })}`;
+/** A game of the list: its match's block (boards as ko-data.ts numbers them) and its place in it. */
+const matchCell = (slot: number, gameNo = 1) => ({ board: slot * 10 + 1, gameNo });
+type Tree = Parameters<typeof propsOf>[0];
+const withClass = (tree: Tree, name: string) => findAll(tree, (el) => typeof el.props.className === "string" && el.props.className.split(" ").includes(name));
+function blockOf(tree: Tree, board: number) {
+  const found = withClass(tree, "ko-block").filter((el) => compactText(withClass(el, "ko-block-board")[0]).endsWith(String(board)));
+  if (found.length !== 1) throw new Error(`expected one block of board ${board}, found ${found.length}`);
+  return found[0];
+}
+function boardRow(tree: Tree, { board, gameNo }: ReturnType<typeof matchCell>) {
+  const row = withClass(blockOf(tree, board), "ko-block-game")[gameNo - 1];
+  if (!row) throw new Error(`no game ${gameNo} on board ${board}`);
+  return row;
+}
+const bracketOf = (tree: Parameters<typeof propsOf>[0]) => propsOf(tree, KoBracketPanel).bracket as BracketView;
 
 /** The view with the semi-finals (round 1) in `status`, list view open. */
 async function semisInList(status = "PAIRED", props: Partial<Props> = {}) {
@@ -370,7 +385,7 @@ describe("round made by hand", () => {
       expect(has((await semisInList("PAIRED", props)).tree, { testId: "ko-edit-pairings" })).toBe(false);
     }
     expect(has((await semisInList("COMPLETED")).tree, { testId: "ko-edit-pairings" })).toBe(false);
-    const tb = koRound(2, "PAIRED", { koRoundIndex: 0, koTiebreakStage: "RAPID" });
+    const tb = koRound(2, "PAIRED", { koRoundIndex: 0, koTiebreakStage: "RAPID", koParentRoundNumber: 1 });
     const v = mountKo({ initialRounds: [semis("COMPLETED").round, tb], initialPairings: [semis("COMPLETED").pairings, { roundId: "k2", pairings: [] }] });
     await v.settle();
     expect(has(v.tree, { testId: "ko-edit-pairings" })).toBe(false);
@@ -634,13 +649,13 @@ describe("results in the round list", () => {
     expect(router.refresh).toHaveBeenCalledTimes(1);
   });
 
-  it("results show as text for teams (the embedded team view enters them) and read-only; a completed round's select is disabled", async () => {
+  it("results show as text for teams (the embedded team view enters them) and read-only, and once the round is completed", async () => {
     for (const props of [{ isTeam: true }, { readOnly: true }]) {
       const v = await semisInList("PAIRED", props);
       expect(() => resultSelect(boardRow(v.tree, matchCell(1)))).toThrow(/found 0/);
     }
     const done = await semisInList("COMPLETED");
-    expect(resultSelect(boardRow(done.tree, matchCell(1))).props.disabled).toBe(true);
+    expect(() => resultSelect(boardRow(done.tree, matchCell(1)))).toThrow(/found 0/);
   });
 
   it("KNOCKOUT_TEAM's list view is the embedded team result entry", async () => {
@@ -654,7 +669,7 @@ describe("results in the round list", () => {
   });
 });
 
-const rowsIn = (tree: unknown) => findAll(tree, (el) => el.type === "tr").length;
+const rowsIn = (tree: Tree) => withClass(tree, "ko-block").length;
 
 // ─── Workarounds, readiness, preview, fill random ───────────────────────────
 
@@ -707,11 +722,11 @@ describe("workarounds", () => {
     api.on("GET", READINESS, json(200, readiness({ blocks: [blockBody("ROUND_NOT_FINISHED", { workarounds })] })));
     const v = mountKo({ initialRounds: [r1.round, r2.round], initialPairings: [r1.pairings, r2.pairings] });
     await v.settle();
-    expect(has(v.tree, (el) => el.type === BracketTree)).toBe(true);
+    expect(has(v.tree, (el) => el.type === KoBracketPanel)).toBe(true);
     await v.click({ testId: "workaround-enterResults" });
-    expect(has(v.tree, (el) => el.type === BracketTree)).toBe(false);
+    expect(has(v.tree, (el) => el.type === KoBracketPanel)).toBe(false);
     expect(resultSelect(boardRow(v.tree, matchCell(1))).props.disabled).toBeFalsy();
-    expect(compactText(boardRow(v.tree, matchCell(1)))).toContain("Anna");
+    expect(compactText(blockOf(v.tree, 11))).toContain("Anna");
   });
 
   it("KNOCKOUT_TEAM: enterResults from the bracket view opens the embedded team result entry", async () => {
@@ -723,7 +738,7 @@ describe("workarounds", () => {
     expect(has(v.tree, { testId: "embedded-team-view" })).toBe(false);
     await v.click({ testId: "workaround-enterResults" });
     expect(has(v.tree, { testId: "embedded-team-view" })).toBe(true);
-    expect(has(v.tree, (el) => el.type === BracketTree)).toBe(false);
+    expect(has(v.tree, (el) => el.type === KoBracketPanel)).toBe(false);
   });
 
   it("decision 2026-12-13 (A15): KNOCKOUT_TEAM: the embedded team view shows the round the bracket view selects (enterResults of round 1 lands on round 1)", async () => {
@@ -808,8 +823,7 @@ describe("bracket", () => {
     await v.settle();
     expect(has(v.tree, { testId: "bracket-section-winner" })).toBe(true);
     expect(has(v.tree, { testId: "bracket-section-loser" })).toBe(false);
-    const rounds = propsOf(v.tree, BracketTree).rounds as { matches: { winnerId: string; score1: number; score2: number }[] }[];
-    expect(rounds[0].matches.map((m) => [m.winnerId, m.score1, m.score2])).toEqual([
+    expect(bracketOf(v.tree).sections[0].columns[0].matches.map((m) => [m.winnerId, m.totalA, m.totalB])).toEqual([
       ["p1", 1, 0],
       ["p3", 0, 1],
     ]);
@@ -827,15 +841,11 @@ describe("bracket", () => {
     const pairings = rounds.map((r) => ({ roundId: r.id, pairings: [game(`g${r.roundNumber}`, 1, 1, A, B)] }));
     const v = mountKo({ initialRounds: rounds, initialPairings: pairings, doubleElimination: true });
     await v.settle();
-    for (const id of ["bracket-section-winner", "bracket-section-loser", "bracket-section-grand-final"]) {
-      expect(has(v.tree, { testId: id })).toBe(true);
-    }
-    const sections = findAll(v.tree, (el) => el.type === BracketTree).map((el) => [el.props.bracketType, (el.props.rounds as unknown[]).length]);
-    expect(sections).toEqual([
-      ["WINNER", 1],
-      ["LOSER", 1],
-      ["GRAND_FINAL", finals.length],
-    ]);
+    // One drawing for both brackets (double-elim-layout.ts).
+    expect(has(v.tree, { testId: "bracket-section-winner" })).toBe(false);
+    expect(bracketOf(v.tree).sections.map((s) => s.kind)).toEqual(["WINNER", "LOSER", "GRAND_FINAL"]);
+    const grandFinal = bracketOf(v.tree).sections.find((s) => s.kind === "GRAND_FINAL")!;
+    expect(grandFinal.columns.map((c) => c.koBracketType)).toEqual(finals);
   });
 
   it("the bracket/list switcher and round tabs stay for read-only viewers", async () => {
@@ -851,7 +861,7 @@ describe("round tabs say which round is on show", () => {
     const r2 = { round: koRound(2, "PAIRED"), pairings: { roundId: "k2", pairings: [game("g3", 1, 1, A, C)] } };
     const v = mountKo({ initialRounds: [r1.round, r2.round], initialPairings: [r1.pairings, r2.pairings] });
     await v.settle();
-    const isRoundButton = (el: { type: unknown }) => el.type === "button" && /^knockout\.roundLabel/.test(compactText(el));
+    const isRoundButton = (el: { type: unknown; props: Record<string, unknown> }) => el.type === "button" && "aria-pressed" in el.props && /^knockout\.roundLabel/.test(compactText(el));
     const roundButtons = () => controls(v.tree, isRoundButton);
     const pressed = () => roundButtons().map((el) => el.props["aria-pressed"]);
     expect(pressed()).toEqual([false, true]);
@@ -862,14 +872,14 @@ describe("round tabs say which round is on show", () => {
 });
 
 describe("multi-game matches and tiebreak rounds", () => {
-  it("the list shows every game of a match as 'match X, game Y of N'", async () => {
+  it("the list shows every game of a match from the start", async () => {
     const r = koRound(1, "IN_PROGRESS");
     const games = [game("g1", 1, 1, A, D, "WHITE_WIN"), game("g1b", 1, 2, D, A), game("g2", 2, 1, B, C), game("g2b", 2, 2, C, B)];
-    const v = mountKo({ initialRounds: [r], initialPairings: [{ roundId: "k1", pairings: games }], koGamesPerMatch: 2 });
+    const v = mountKo({ initialRounds: [r], initialPairings: [{ roundId: "k1", pairings: games }], koRules: { koGamesPerMatch: 2 } });
     await v.settle();
     await v.click(LIST);
     for (const [slot, g] of [[1, 1], [1, 2], [2, 1], [2, 2]]) {
-      expect(() => boardRow(v.tree, matchCell(slot, g, 2)), `match ${slot} game ${g}`).not.toThrow();
+      expect(() => boardRow(v.tree, matchCell(slot, g)), `match ${slot} game ${g}`).not.toThrow();
     }
   });
 
@@ -881,26 +891,25 @@ describe("multi-game matches and tiebreak rounds", () => {
   ] as const)("the bracket scores a two-game match per player, not per colour: %s", async (_what, second, expected) => {
     const r = koRound(1, "COMPLETED");
     const games = [game("g1", 1, 1, A, D, "WHITE_WIN"), game("g1b", 1, 2, D, A, second), game("g2", 2, 1, B, C, "DRAW"), game("g2b", 2, 2, C, B, "DRAW")];
-    const v = mountKo({ initialRounds: [r], initialPairings: [{ roundId: "k1", pairings: games }], koGamesPerMatch: 2 });
+    const v = mountKo({ initialRounds: [r], initialPairings: [{ roundId: "k1", pairings: games }], koRules: { koGamesPerMatch: 2 } });
     await v.settle();
-    const match = (propsOf(v.tree, BracketTree).rounds as { matches: { score1: number; score2: number; winnerId: string | null; player1: { id: string } }[] }[])[0].matches[0];
-    expect(match.player1.id).toBe("p1");
-    expect([match.score1, match.score2, match.winnerId]).toEqual(expected);
+    const match = bracketOf(v.tree).sections[0].columns[0].matches[0];
+    expect(match.a!.id).toBe("p1");
+    expect([match.totalA, match.totalB, match.winnerId]).toEqual(expected);
   });
 
-  it("a tiebreak round shares its parent's bracket position and carries the stage in its tab, its bracket column and its list title", async () => {
+  it("a tiebreak round shares the tab of its round; tree and list show its games with the match, named by their stage", async () => {
     const parent = semis("COMPLETED", "DRAW", "WHITE_WIN");
-    const tb = koRound(2, "PAIRED", { koRoundIndex: 0, koTiebreakStage: "RAPID" });
+    const tb = koRound(2, "PAIRED", { koRoundIndex: 0, koTiebreakStage: "RAPID", koParentRoundNumber: 1 });
     const v = mountKo({ initialRounds: [parent.round, tb], initialPairings: [parent.pairings, { roundId: "k2", pairings: [game("g3", 1, 1, D, A)] }] });
     await v.settle();
-    const suffix = "knockout.tiebreakStageSuffix.rapid";
-    const labels = (propsOf(v.tree, BracketTree).rounds as { label: string }[]).map((r) => r.label);
-    expect(labels).toHaveLength(2);
-    expect(labels[1]).toBe(`${labels[0]} — ${suffix}`);
-    const tabs = controls(v.tree, (el) => el.type === "button" && /^knockout\./.test(compactText(el)) && typeof el.props.onClick === "function" && el.props.role !== "tab");
-    expect(tabs.map((el) => compactText(el).includes(suffix))).toEqual([false, true]);
+    const column = bracketOf(v.tree).sections[0].columns[0];
+    expect(column.roundNumbers).toEqual([1, 2]);
+    expect(column.matches[0].cells.map((c) => c.stage)).toEqual([null, "RAPID"]);
+    const tabs = controls(v.tree, (el) => el.type === "button" && "aria-pressed" in el.props && /^knockout\./.test(compactText(el)) && typeof el.props.onClick === "function" && el.props.role !== "tab");
+    expect(tabs.map(compactText)).toEqual(["knockout.roundLabel.semiFinal"]);
     await v.click(LIST);
-    expect(findAll(v.tree, (el) => el.type === "h4").map(compactText)).toContain(labels[1].replace(/\s+/g, ""));
+    expect(withClass(v.tree, "ko-block").map(compactText)).toContainEqual(expect.stringContaining("knockout.table.rapid"));
   });
 });
 

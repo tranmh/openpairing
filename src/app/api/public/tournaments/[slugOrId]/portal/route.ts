@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { resolvePublicTournamentForApi } from "@/lib/public/resolve-public-tournament";
 import { getPortalEmail } from "@/lib/portal-auth";
 import { db } from "@/lib/db";
+import { isEncounterRound } from "@/lib/encounter/player-results";
 import { getTranslations } from "next-intl/server";
 import { loadPlayerDwzHistory } from "@/lib/dwz/loader";
 import { route } from "@/lib/api/route";
@@ -224,7 +225,9 @@ export const GET = route<Params>(
       registrations,
       players,
       currentRound: currentRound
-        ? { id: currentRound.id, roundNumber: currentRound.roundNumber, status: currentRound.status }
+        ? { id: currentRound.id, roundNumber: currentRound.roundNumber, status: currentRound.status,
+            // Several games per pairing: entered by the arbiter only.
+            ...((await isEncounterRound(db, tournament, currentRound)) ? { encounters: true } : {}) }
         : null,
       pairings,
       schedule: schedule.map((s) => ({

@@ -18,7 +18,7 @@ import {
 } from "@/lib/rating-lists/constants";
 import { getTranslations } from "next-intl/server";
 import { errorResponse } from "@/lib/api-error";
-import { authed, isRouteExit, route } from "@/lib/api/route";
+import { authed, isRouteExit, route, readForm } from "@/lib/api/route";
 
 // The route() 500 is the errorResponse(500, apiError.internalServerError,
 // { route, error }) this handler used to build by hand.
@@ -93,7 +93,7 @@ export const POST = route(
 
       // Multipart form data → File upload
       if (contentType.includes("multipart/form-data")) {
-        const formData = await request.formData();
+        const formData = await readForm(request);
         const file = formData.get("file") as File | null;
         const type = formData.get("type") as string | null;
 

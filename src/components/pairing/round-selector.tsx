@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { roundChipClass } from "@/components/board-grid/round-chips";
 import { isSystem } from "@/lib/tournament-types";
 import type { RoundSummary } from "./pairing-types";
@@ -53,6 +54,7 @@ export function RoundSelector({
   const t = useTranslations("pairing");
   const tc = useTranslations("common");
   const tType = useTranslations("tournamentType");
+  const format = useFormat();
   // Which system paired each round, once rounds of several systems are listed
   // (a tournament converted mid-event).
   const systems = roundSystemLabels(rounds);
@@ -103,7 +105,7 @@ export function RoundSelector({
               )}
               {scheduleMap?.[r.roundNumber] && (
                 <span style={{ fontSize: 9, opacity: 0.7 }}>
-                  {new Date(scheduleMap[r.roundNumber]).toLocaleDateString([], { month: "short", day: "numeric" })}
+                  {format.instantDayMonth(scheduleMap[r.roundNumber])}
                 </span>
               )}
             </button>

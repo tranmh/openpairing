@@ -659,6 +659,12 @@ function model(name: string, table: Table) {
       const row = table().find((r) => matches(r, args.where));
       return project(row, args);
     },
+    findUniqueOrThrow: async (args: Spec) => {
+      logDb(`${name}.findUniqueOrThrow`, args as Row);
+      const row = table().find((r) => matches(r, args.where));
+      if (!row) throw new Error(`no ${name}`);
+      return project(row, args);
+    },
     findFirst: async (args: Spec = {}) => {
       logDb(`${name}.findFirst`, args as Row);
       const rows = sortRows(table().filter((r) => matches(r, args.where)), args.orderBy);

@@ -8,6 +8,7 @@ import {
 import { buildFideRatingReportWorkbook } from "@/lib/export/excel";
 import { slugify } from "@/lib/slug";
 import { resolveStartRating } from "@/lib/pairing/rating-snapshot";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { isTeamTournament } from "@/lib/tournament-types";
 import type { GameResult } from "@/generated/prisma/client";
 import { getTranslations } from "next-intl/server";
@@ -77,6 +78,7 @@ export const GET = route<{ id: string }>(
                 whitePlayerId: true,
                 blackPlayerId: true,
                 result: true,
+                encounterResults: true,
               },
             },
             teamPairings: {
@@ -119,7 +121,7 @@ export const GET = route<{ id: string }>(
           }
         }
       } else {
-        for (const pairing of round.pairings) {
+        for (const pairing of round.pairings.flatMap(expandEncounter)) {
           games.push({
             roundNumber: round.roundNumber,
             whitePlayerId: pairing.whitePlayerId,

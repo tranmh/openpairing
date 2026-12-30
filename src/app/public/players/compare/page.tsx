@@ -209,7 +209,6 @@ export default async function ComparePlayersPage(props: PageProps) {
           aria-hidden="true"
           style={{
             alignSelf: "center",
-            fontFamily: "var(--bg-mono)",
             fontSize: 20,
             fontWeight: 700,
             color: "var(--bg-muted)",

@@ -33,6 +33,7 @@ exports[`getCrosstableSnapshot > KNOCKOUT · classic 1`] = `
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -742,6 +743,7 @@ exports[`getCrosstableSnapshot > ROUND_ROBIN · classic 1`] = `
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -1451,6 +1453,7 @@ exports[`getCrosstableSnapshot > SWISS · classic 1`] = `
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -2160,6 +2163,7 @@ exports[`getCrosstableSnapshot > WAM · classic 1`] = `
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -2519,6 +2523,7 @@ exports[`getCrosstableSnapshot > multi-stage SWISS → KNOCKOUT (active stage 1)
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -2789,6 +2794,7 @@ exports[`getCrosstableSnapshot > multi-stage SWISS → ROUND_ROBIN (active stage
             "pairings": {
               "select": {
                 "blackPlayerId": true,
+                "encounterResults": true,
                 "result": true,
                 "whitePlayerId": true,
               },
@@ -3352,9 +3358,14 @@ exports[`getPairingsSnapshot > 'KNOCKOUT' · 'default round' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r3",
           },
@@ -3567,9 +3578,14 @@ exports[`getPairingsSnapshot > 'KNOCKOUT' · 'selectedRound=1' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r1",
           },
@@ -4289,9 +4305,14 @@ exports[`getPairingsSnapshot > 'ROUND_ROBIN' · 'default round' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r3",
           },
@@ -4504,9 +4525,14 @@ exports[`getPairingsSnapshot > 'ROUND_ROBIN' · 'selectedRound=1' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r1",
           },
@@ -5226,9 +5252,14 @@ exports[`getPairingsSnapshot > 'SWISS' · 'default round' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r3",
           },
@@ -5441,9 +5472,14 @@ exports[`getPairingsSnapshot > 'SWISS' · 'selectedRound=1' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r1",
           },
@@ -6163,9 +6199,14 @@ exports[`getPairingsSnapshot > 'WAM' · 'default round' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r3",
           },
@@ -6383,9 +6424,14 @@ exports[`getPairingsSnapshot > 'WAM' · 'selectedRound=1' 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r1",
           },
@@ -7118,9 +7164,14 @@ exports[`getPairingsSnapshot > SWISS · selectedRound=9 (no such round) 1`] = `
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r3",
           },
@@ -7537,9 +7588,14 @@ exports[`getPairingsSnapshot > multi-stage SWISS → KNOCKOUT (active stage 1) 1
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r4",
           },
@@ -7786,9 +7842,14 @@ exports[`getPairingsSnapshot > multi-stage SWISS → ROUND_ROBIN (active stage 1
               },
             },
           },
-          "orderBy": {
-            "boardNumber": "asc",
-          },
+          "orderBy": [
+            {
+              "boardNumber": "asc",
+            },
+            {
+              "koMatchNumber": "asc",
+            },
+          ],
           "where": {
             "roundId": "r4",
           },

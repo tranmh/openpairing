@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { getTournamentAccess } from "@/lib/tournament-access";
 import { loadPlayerDwzHistory } from "@/lib/dwz/loader";
-import { getTournamentMeta } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
 import { PlayerDetailView } from "@/components/dwz/player-detail-view";
-import { findElement, rendered, runPage } from "@/test/server-page";
+import { dashboardAccess, findElement, rendered, runPage } from "@/test/server-page";
 import PlayerDetailPage, { generateMetadata } from "../page";
 
 /**
@@ -15,13 +16,15 @@ import PlayerDetailPage, { generateMetadata } from "../page";
 vi.mock("next/navigation", async () => (await import("@/test/server-page")).nextNavigationMock());
 vi.mock("@/lib/db", async () => ({ db: (await import("@/test/server-page")).createDbStub() }));
 vi.mock("@/lib/auth", () => ({ auth: vi.fn() }));
+vi.mock("@/lib/tournament-access", () => ({ getTournamentAccess: vi.fn() }));
 vi.mock("@/lib/dwz/loader", () => ({ loadPlayerDwzHistory: vi.fn() }));
-vi.mock("@/lib/metadata/tournament-meta", () => ({ getTournamentMeta: vi.fn() }));
+vi.mock("@/lib/metadata/dashboard-meta", () => ({ getTournamentMeta: vi.fn() }));
 
 const params = Promise.resolve({ id: "t1", playerId: "p1" });
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.mocked(getTournamentAccess).mockResolvedValue(dashboardAccess());
   vi.mocked(auth).mockResolvedValue({ user: { id: "u1", role: "ARBITER" } } as never);
   vi.mocked(loadPlayerDwzHistory).mockResolvedValue({ player: { id: "p1" } } as never);
 });
@@ -32,6 +35,12 @@ describe("/tournaments/[id]/players/[playerId] page — access gate", () => {
     expect(await runPage(() => PlayerDetailPage({ params }))).toEqual({ redirect: "/login" });
     vi.mocked(auth).mockResolvedValue({ user: {} } as never);
     expect(await runPage(() => PlayerDetailPage({ params }))).toEqual({ redirect: "/login" });
+    expect(loadPlayerDwzHistory).not.toHaveBeenCalled();
+  });
+
+  it("sends a visitor without access to the public view, without reading the player", async () => {
+    vi.mocked(getTournamentAccess).mockResolvedValue(null);
+    expect(await runPage(() => PlayerDetailPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
     expect(loadPlayerDwzHistory).not.toHaveBeenCalled();
   });
 

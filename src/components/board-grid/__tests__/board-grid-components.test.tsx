@@ -2,7 +2,7 @@ import { describe, test, expect } from "vitest";
 import type { ReactElement } from "react";
 
 // Direct-call render tests (no jsdom/ReactDOM in this repo — see
-// impersonation-banner.test.tsx / bracket-tree.test.tsx for the established
+// impersonation-banner.test.tsx for the established
 // technique). All of Hero, PageHeader, Tabs, ChessBoard, Tag, StatusBar and
 // the RoundChips COMPONENT (as opposed to its already-tested roundChipClass
 // helper) had zero coverage before this file.
@@ -110,12 +110,12 @@ describe("Hero", () => {
     expect(flatten(out)).toContain("My Tournament");
   });
 
-  test("with rightSlot: two-column grid layout is used instead", () => {
+  test("with rightSlot: two columns from md on, one below (the board is hidden there)", () => {
     const out = Hero({
       title: "My Tournament",
       rightSlot: "BOARD",
-    }) as ReactElement<{ style?: Record<string, unknown> }>;
-    expect(out.props.style?.gridTemplateColumns).toBe("minmax(0, 1.5fr) minmax(0, 1fr)");
+    }) as ReactElement<{ className?: string }>;
+    expect(out.props.className).toContain("md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]");
     expect(flatten(out)).toContain("BOARD");
   });
 

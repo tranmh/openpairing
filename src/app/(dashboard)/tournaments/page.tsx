@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { isOfflineProfile } from "@/lib/offline/profile";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ImportBackupDialog } from "@/components/tournament/import-backup-dialog";
@@ -14,6 +17,7 @@ import { ImportUrlDialog } from "@/components/tournament/import-url-dialog";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { canManageTournaments, isAdminTier } from "@/lib/auth-helpers";
 import { DemoDataPanel } from "@/components/offline/demo-data-panel";
+import { isOverdueTournament } from "@/lib/public/live-status";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import {
   loadTournamentsPage,
@@ -59,8 +63,11 @@ export default async function TournamentsPage({
   const t = await getTranslations("tournament");
   const tType = await getTranslations("tournamentType");
   const tc = await getTranslations("common");
+  const tLeague = await getTranslations("league");
   const tp = await getTranslations("pagination");
   const tTestCopy = await getTranslations("testCopy");
+  const format = await getFormat();
+  const now = new Date();
 
   const typeLabels: Record<string, string> = {
     SWISS: tType("SWISS"),
@@ -118,18 +125,28 @@ export default async function TournamentsPage({
           <h1 className="text-2xl font-bold">{t("tournaments")}</h1>
           <p className="text-muted-foreground">{t("manageTournaments")}</p>
         </div>
-        {canManage && (
-          <div className="flex flex-wrap items-center gap-2">
-            <TrfImportDialog />
-            <SwiImportDialog />
-            <SwtImportDialog />
-            <ImportUrlDialog />
-            <ImportBackupDialog />
+        <div className="flex flex-wrap items-center gap-2">
+          {canManage && (
+            <>
+              <TrfImportDialog />
+              <SwiImportDialog />
+              <SwtImportDialog />
+              <ImportUrlDialog />
+              <ImportBackupDialog />
+            </>
+          )}
+          {/* Clubs live on the hosted server only. */}
+          {!isOfflineProfile() && (
+            <Link href="/league/clubs/new" className={buttonVariants({ variant: "outline" })} data-testid="club-create">
+              {tLeague("clubs.create")}
+            </Link>
+          )}
+          {canManage && (
             <Link href="/tournaments/new">
               <Button>{t("newTournament")}</Button>
             </Link>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {canSeeAll && (
@@ -195,6 +212,13 @@ export default async function TournamentsPage({
                         {statusLabels[tournament.status]}
                       </Badge>
                     </div>
+                    {isOverdueTournament(tournament, now) && (
+                      <div>
+                        <Badge variant="outline" className="text-xs">
+                          {t("overdueBadge")}
+                        </Badge>
+                      </div>
+                    )}
                     <CardDescription>
                       {typeLabels[tournament.type]}
                     </CardDescription>
@@ -205,7 +229,7 @@ export default async function TournamentsPage({
                       <p>{tournament.rounds} {tc("rounds")}</p>
                       {tournament.location && <p>{tournament.location}</p>}
                       {tournament.dateFrom && (
-                        <p>{new Date(tournament.dateFrom).toLocaleDateString()}</p>
+                        <p>{format.day(tournament.dateFrom)}</p>
                       )}
                       <p className="text-xs">{tc("createdBy")} {tournament.createdBy.name}</p>
                       {tournament.collaborators.length > 0 && (

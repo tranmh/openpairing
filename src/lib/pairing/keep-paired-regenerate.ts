@@ -7,6 +7,8 @@ import { stampChess960Positions } from "@/lib/chess960";
 import { lockRound } from "@/lib/rounds/lock";
 import { cumulativeDisplayScores } from "@/lib/pairing/board-order";
 import { getByeResult } from "@/lib/pairing/converter";
+import { encounterConfigOf } from "@/lib/encounter/config";
+import { allocatedByeResult, encounterTableScores } from "@/lib/encounter/pairing-input";
 import { loadRegenerateHistory } from "@/lib/pairing/regenerate-history";
 import {
   assembleKeepPairedBoards,
@@ -204,10 +206,13 @@ export async function planSwissKeepPaired(args: {
     where: { tournamentId: id, roundNumber: { lt: roundNumber } },
     orderBy: { roundNumber: "asc" },
     select: {
-      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true } },
+      // Which rounds are Swiss matters only with several games per round.
+      ...(encounterConfigOf(tournament) ? { pairingSystem: true } : {}),
+      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true } },
     },
   });
-  const cumulativeScoreByPlayer = cumulativeDisplayScores(roundsWithResults);
+  const cumulativeScoreByPlayer =
+    encounterTableScores(tournament, roundsWithResults) ?? cumulativeDisplayScores(roundsWithResults);
   const startingRankByPlayer = new Map<string, number>();
   allPlayers.forEach((p, idx) => startingRankByPlayer.set(p.id, idx + 1));
 
@@ -221,7 +226,7 @@ export async function planSwissKeepPaired(args: {
   });
 
   const keptById = new Map(selection.keptRows.map((r) => [r.id, r]));
-  const byeResult = getByeResult(tournament.pointsForBye);
+  const byeResult = allocatedByeResult(tournament);
   const requestedByeResult = getByeResult(tournament.pointsForRequestedBye);
 
   // The statements of the rebuild, and the round as it will look afterwards.

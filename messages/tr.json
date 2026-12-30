@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Bu cihazdan çok fazla deneme yapıldı. Birkaç dakika bekleyip yeniden deneyin ya da hakeme sorun.",
     "slipTournamentFinished": "Turnuva bitti: yeni erişim fişi verilmiyor.",
     "seasonKindLocked": "Bu sezon, öncesindeki veya sonrasındaki sezonla bağlantılı: lig sezonu olarak kalır.",
-    "seasonKindHasLeagueData": "Bu sezon lig verileri içeriyor (kadro kaydı: {squads}, takım yetkilisi: {officials}, maç raporu: {reports}): lig sezonu olarak kalır."
+    "seasonKindHasLeagueData": "Bu sezon lig verileri içeriyor (kadro kaydı: {squads}, takım yetkilisi: {officials}, maç raporu: {reports}): lig sezonu olarak kalır.",
+    "encounterPlayerResults": "Tur başına birden çok oyunda sonuçları hakem girer.",
+    "encounterExportUnsupported": "Bu dosya biçimi tur başına birden çok oyunu içeremez. Excel veya DWZ dışa aktarımını kullanın."
   },
   "errorPage": {
     "title": "Bir şeyler ters gitti",
@@ -560,23 +562,23 @@
     "printExport": "Yazdır ve dışa aktar",
     "reviewSignups": "Kayıtları incele",
     "attendanceTracking": "Katılım takibi",
-    "organizer": "Organizatör:",
-    "chiefArbiterLabel": "Başhakem:",
-    "directorLabel": "Turnuva direktörü:",
-    "federationLabel": "Federasyon:",
-    "dateLabel": "Tarih:",
-    "ratedFideLabel": "FIDE puanlı:",
-    "ratedNationalLabel": "Ulusal puanlı:",
-    "createdByLabel": "Oluşturan:",
+    "organizer": "Organizatör",
+    "chiefArbiterLabel": "Başhakem",
+    "directorLabel": "Turnuva direktörü",
+    "federationLabel": "Federasyon",
+    "dateLabel": "Tarih",
+    "ratedFideLabel": "FIDE puanlı",
+    "ratedNationalLabel": "Ulusal puanlı",
+    "createdByLabel": "Oluşturan",
     "getStartedTitle": "Başlayın",
     "getStartedBody": "Turnuvanız boş. Başlamak için aşağıdaki eylemlerden birini seçin.",
     "addPlayersManually": "Oyuncular manuel olarak ekle",
     "importTrfFile": "TRF dosyasını içe aktar",
     "openSelfRegistration": "Kendi kendine kaydı aç",
     "getStartedHint": "Oyuncular eklendiğinde 1. turu eşlendirebilirsiniz.",
-    "locationLabel": "Konum:",
-    "timeControlLabel": "Düşünme Süresi:",
-    "roundsInfoLabel": "Turlar:",
+    "locationLabel": "Konum",
+    "timeControlLabel": "Düşünme Süresi",
+    "roundsInfoLabel": "Turlar",
     "duplicate": "Çoğalt",
     "duplicating": "Çoğaltılıyor...",
     "duplicateFailed": "Turnuvayı tekrarlamak için başarısız oldu",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} e-posta gönderildi, {failed} başarısız oldu; yeniden denemek için tekrar gönderin.",
       "error": "Raporlar gönderilemedi.",
       "notPublishedReason": "Yalnızca yayımlandıktan sonra: öncesinde oyuncu portalı ve raporlar herkese açık değildir."
-    }
+    },
+    "pairedRoundLabel": "Eşlendirilen tur",
+    "overdueBadge": "Bitiş tarihi geçti",
+    "overdueHint": "Bitiş tarihi ({date}) geçti ancak turnuva hâlâ sürüyor. Eksik sonuçları girip turnuvayı bitirin veya bitiş tarihini değiştirin.",
+    "koRoundGamesHint": "Tek bir turun sayısı eşleşmeler sayfasında “Tur başına parti” altında ayarlanır.",
+    "koPlayAllGames": "Tüm partileri oyna",
+    "koPlayAllGamesHelp": "Kapalı: maç sonuç belli olunca biter. Açık: tüm normal partiler sonrasında da oynanır.",
+    "koArmageddonBidding": "Armageddon’da siyah için teklif",
+    "koArmageddonBiddingHelp": "Oyuncular kendi hesabından veya hakemde teklif verir. Düşük teklif siyahı alır ve beraberlik yeter.",
+    "koArmageddonMaxTime": "Armageddon’da en uzun süre",
+    "koArmageddonMaxTimeHelp": "Dakika ve saniye olarak, örn. 5:00. Beyazın süresi ve en yüksek tekliftir.",
+    "koAllStartUpper": "Herkes üst tabloda başlar",
+    "koAllStartUpperHelp": "Kapalı: daha iyi seribaşı olan yarı üst tabloda, diğer yarı doğrudan alt tabloda başlar ve orada ilk yenilgide elenir. Dağılım 1. turdan önce eşleştirme sayfasında değiştirilebilir."
   },
   "tournamentType": {
     "SWISS": "İsviçre Sistemi",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Gruplar atanamadı.",
     "moveGroupKept": "{name} {group} grubunda kalıyor: program onu zaten {rounds}. tur(lar)da eşledi, bu yüzden {requested} grubu uygulanmadı.",
     "moveGroupKeptByes": "{name} {group} grubunda kalıyor: {rounds}. tur(lar)daki geç katılım bay'leri programın eşleşmeleri sayılır, bu yüzden {requested} grubu uygulanmadı.",
-    "accessSlipsLink": "Oyuncuların telefonları için erişim fişleri"
+    "accessSlipsLink": "Oyuncuların telefonları için erişim fişleri",
+    "fixedBoard": "Sabit masa",
+    "fixedBoardHint": "Her turda korunur. Diğer tüm eşleşmeler boş masalara yerleştirilir."
   },
   "playerImport": {
     "title": "CSV'den Oyuncu İçe Aktar",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Maç skoru resmi sonucu sayar",
     "officialScoreBoard": "resmi: {result}",
     "lineupsNotPublic": "Kadrolar henüz yayımlanmadı.",
-    "matchStruck": "İptal edildi: Bir takım çekildi, bu maç hiç kimse için sayılmaz (SVW WTO § 8 (2))."
+    "matchStruck": "İptal edildi: Bir takım çekildi, bu maç hiç kimse için sayılmaz (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Tuşlar: 1 = soldaki kazanır, 0 = sağdaki kazanır, 2 veya 5 = berabere. Ardından seçim sonraki oyuna geçer.",
+      "order": "Giriş sırası",
+      "byMatch": "Maç sırasıyla",
+      "byGame": "Önce tüm maçların 1. oyunu, sonra 2. oyunu"
+    },
+    "board": {
+      "changeLabel": "Masa {board} değiştir",
+      "failed": "Masa değiştirilemedi.",
+      "swapped": "Masa {a} ve {b} yer değiştirdi.",
+      "conflict": "{a} için sabit masa {boardA}, {b} için sabit masa {boardB}. Oyun {board} numaralı masada. Lütfen karar verin.",
+      "elsewhere": "{name} için sabit masa {fixed}, ancak {board} numaralı masada oturuyor.",
+      "use": "{board} numaralı masaya taşı"
+    }
   },
   "exclusion": {
     "manageExclusions": "Hariç tutmaları yönet",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Hücre: rakibin bu tablodaki sırası ve kazanılan masa puanları; altında turdan sonraki toplam maç puanı. + = bay.",
     "progressEmpty": "Henüz tamamlanmış tur yok.",
     "progressColPlace": "Sıra",
-    "progressKoWinnerRound": "Kazananlar T{n}",
-    "progressKoLoserRound": "Kaybedenler T{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "kazandı",
     "progressKoLost": "kaybetti",
     "progressKoOpen": "açık",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "çekildi",
     "leagueSeasonClub": "Kulüp: {club}",
     "leagueSeasonNoFixtures": "Henüz maç belirlenmedi.",
-    "leagueSeasonNoTeams": "Takım yok."
+    "leagueSeasonNoTeams": "Takım yok.",
+    "noRows": "Veri yok.",
+    "upsets": "En büyük sürprizler"
   },
   "layoutConfig": {
     "title": "Düzen Yapılandırması",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (Takım)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (Takım)",
       "TEAM_DIRECT_ENCOUNTER": "Doğrudan Karşılaşma (Takım)",
-      "TEAM_BERLIN": "Berlin sayımı (Takım)"
+      "TEAM_BERLIN": "Berlin sayımı (Takım)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Oyun averajı",
+      "SUM_BUCHHOLZ_VARIABLE": "Buchholz toplamı",
+      "AVG_RECURSIVE_PERFORMANCE": "Rakiplerin ortalama performansı"
     },
     "abbreviations": {
       "POINTS": "Puan",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Turnuvada kazanılan puanlar",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz takım seviyesinde hesaplandı",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger takım seviyesinde hesaplandı",
       "TEAM_DIRECT_ENCOUNTER": "Eşit puanlı takımları birbirleriyle oynadıkları maçlara göre sıralar (FIDE C.07 md. 6 ve 13.3); değer, gerisinde sıralanan eşit puanlı takım sayısıdır.",
-      "TEAM_BERLIN": "Berabere kalan takımların doğrudan karşılaşmalarının Berlin sayımı (SVW WTO § 15 (2)), isteğe bağlı olarak tüm maçlarda: kazanılan bir tahta, (bordlar - tahta + 1) puan değerindedir, bunun yarısı beraberliktir."
+      "TEAM_BERLIN": "Berabere kalan takımların doğrudan karşılaşmalarının Berlin sayımı (SVW WTO § 15 (2)), isteğe bağlı olarak tüm maçlarda: kazanılan bir tahta, (bordlar - tahta + 1) puan değerindedir, bunun yarısı beraberliktir.",
+      "ENCOUNTER_GAME_DIFFERENCE": "Tüm karşılaşmalarda kazanılan eksi kaybedilen oyunlar."
     },
     "berlinAllMatches": "Tüm maçlarda (sadece doğrudan karşılaşmalar değil)",
     "berlinAllMatchesHelp": "İşaretlenmemişse, yalnızca berabere kalan takımların birbirlerine karşı oynadıkları maçların Berlin sayısı sayılır (SVW WTO § 15 (2)); işaretlendi, her takım maçının toplamı.",
@@ -1832,7 +1871,7 @@
     "rejected": "REDDEDİLDİ",
     "noRegistrations": "Hiçbir kayıt bulunamadı",
     "selectAllPending": "Bekleyen tüm kayıtları seç",
-    "processed": "{count} kayıt {action}",
+    "processed": "{count} kayıt {action, select, approved {onaylandı} other {reddedildi}}",
     "registrationClosed": "Kayıt Kapalı",
     "registrationNotOpen": "Kayıt şu anda bu turnuva için açık değil.",
     "deadlinePassed": "Kayıt Süresi Doldu",
@@ -1947,7 +1986,8 @@
     "games": "Oyunlar",
     "photos": "Fotoğraflar",
     "division": "Lig",
-    "statistics": "İstatistikler"
+    "statistics": "İstatistikler",
+    "upsets": "Sürprizler"
   },
   "publicRegistration": {
     "playerDetails": "Oyuncu Detayları",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Sonuç doğrulamak için başarısız oldu",
     "resultDisputed": "Sonuca itiraz edildi. Hakem inceleyecek.",
     "failedDispute": "Tartışma sonucu başarısız oldu",
-    "onlineResultNote": "Bu oyun çevrim içi oynanıyor. Sonuç oyun bittiğinde otomatik olarak girilir."
+    "onlineResultNote": "Bu oyun çevrim içi oynanıyor. Sonuç oyun bittiğinde otomatik olarak girilir.",
+    "encounterResultNote": "Oyunların sonuçlarını hakem girer."
   },
   "portalCheckIn": {
     "checkedIn": "Check-in yapıldı",
@@ -2249,7 +2290,8 @@
       "greeting": "Merhaba {name},",
       "intro": "OpenPairing hesabınız sizin için oluşturuldu. Giriş yapmak için aşağıya tıklayın — şifre gerekmez.",
       "cta": "Şimdi giriş yap"
-    }
+    },
+    "registrationNoticeSubject": "Yeni kayıt: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Turnuva adı gereklidir",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Hiçbir arşivli turnuva bulunamadı.",
     "backToHome": "Mevcut turnuvalara geri dön",
     "liveNow": "Canlı şimdi",
-    "roundOf": "Tur {current} / {total}",
     "liveTickerTitle": "Canlı",
     "liveRoundOf": "Tur {round}",
     "viewTournament": "Turnuvayı görüntüle",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Kayıt açıldı",
     "activityEmpty": "Son etkinlik henüz yok",
     "highlightsTitle": "Öne çıkanlar",
-    "highlightsEmpty": "Henüz öne çıkan yok",
     "highlightDescGeneric": "Dikkat çekici performans",
     "highlightDescGiantSlayer": "{opponentRating} puanlı rakibi yendi (kendi puanı {playerRating})",
     "highlightDescUpsetGiantSlayer": "{opponentRating} puanlı rakibe karşı sürpriz galibiyet (kendi puanı {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Kulüp derbisi",
     "highlightLabelPerfectHalf": "Kusursuz yarı",
     "highlightLabelBoardHero": "Masa kahramanı",
-    "leaderboardsTitle": "En iyi oyuncular",
-    "leaderboardsEmpty": "Hiçbir lider yedek veri henüz",
-    "leaderboardsPoints": "{points} puan",
-    "leaderboardsEvents": "{count} turnuva",
     "subscribeTitle": "Abone ol",
     "subscribeIcalLabel": "Takvim ekleyin (.ics)",
     "subscribeRssLabel": "RSS akışı",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Yeni turnuva",
     "newTournamentBlurb": "İsviçre · Lig Usulü · Eleme.<br/>Bireysel veya takım.",
     "createTournamentCta": "+ Turnuva oluştur",
-    "explorerPage": "Sayfa {current} / {total} · {count} sonuç"
+    "explorerPage": "Sayfa {current} / {total} · {count} sonuç",
+    "heroUpcoming": "Sıradaki turnuva",
+    "heroFinished": "Son tamamlanan",
+    "roundPaired": "{round}. tur eşlendirildi",
+    "roundsCompleted": "{total} turdan {done} tamamlandı",
+    "intro": "Satranç turnuvaları için ücretsiz yazılım: eşlendirme yapın, sonuçları girin, sıralamaları yayımlayın."
   },
   "qrScanner": {
     "cameraError": "Kameraya başlamak için başarısız oldu. Lütfen kamera izinleri verilir.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online anlaşmazlığın çözümü",
       "disputeContent": "Avrupa Komisyonu çevrimiçi uyuşmazlık çözümü (ODR) için bir platform sunar: <a>https://ec.europa.eu/consumers/odr/</a>. Bir tüketici hakem heyeti önündeki uyuşmazlık çözüm süreçlerine katılmaya istekli değiliz ve yükümlü de değiliz.",
       "licenseHeading": "Yazılım lisansı",
-      "licenseContent": "OpenPairing, GNU Affero General Public License sürüm 3 (AGPL-3.0) altında yayımlanan özgür bir yazılımdır. Kaynak kodu ve lisansın tam metni <a>github.com/tranmh/openpairing</a> adresinde bulunabilir. Yazılımın sağlanması, işletilmesi, bakımı veya geliştirilmeye devam edilmesi konusunda hiçbir yükümlülük yoktur.",
+      "licenseContent": "OpenPairing, GNU Affero General Public License sürüm 3 (AGPL-3.0) altında yayımlanan özgür bir yazılımdır. Kaynak kodu ve lisansın tam metni <a>{source}</a> adresinde bulunabilir. Yazılımın sağlanması, işletilmesi, bakımı veya geliştirilmeye devam edilmesi konusunda hiçbir yükümlülük yoktur.",
       "softwareLiabilityHeading": "Yazılım için garanti ve sorumluluk reddi",
       "softwareLiabilityContent": "Yazılım, hiçbir garanti verilmeksizin \"olduğu gibi\" sağlanır. Hatasızlık, kesintisiz erişilebilirlik, belirli bir amaca uygunluk veya üretilen sonuçların (ör. eşleştirmeler, tablolar ve değerlendirmeler) doğruluğu konusunda hiçbir garanti verilmez. Kullanım kendi sorumluluğunuzdadır; kullanıcılar verilerini yedeklemekten ve sonuçları kontrol etmekten kendileri sorumludur. Yazılımın kullanımından veya kullanılamamasından doğan zararlardan — özellikle veri kaybı, kâr kaybı veya dolaylı sonuç zararları — yasaların izin verdiği ölçüde hiçbir sorumluluk kabul edilmez. Sorumluluk kast ve ağır ihmalle sınırlıdır. Yaşam, vücut ve sağlığın zarar görmesine ilişkin sorumluluk ile ürün sorumluluğu mevzuatı kapsamındaki sorumluluk saklıdır."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Bir dizilişte yer alan oyuncu silinemez",
     "cannotDeletePlayersInLineups": "Dizilişlerde yer alan oyuncular silinemez",
     "roundForceCompleteMissingLineups": "{roundNumber}. turda iki dizilişi birden olmayan maçlar var: {matches}",
-    "boardEditUseLineups": "Dizilişli bir bölümde tahtalar iki dizilişi izler: dizilişi maçın diziliş penceresinde değiştirin."
+    "boardEditUseLineups": "Dizilişli bir bölümde tahtalar iki dizilişi izler: dizilişi maçın diziliş penceresinde değiştirin.",
+    "encounterGameOutOfRange": "Oyun {game} yok: karşılaşmada {games} oyun var.",
+    "encounterDrawNotAllowed": "Beraberliğe izin verilmiyor: her oyunun bir kazananı olmalı.",
+    "encounterGameNotNeeded": "Oyun {game} gerekli değil: karşılaşma zaten belli oldu.",
+    "encounterPreviousGameOpen": "Önce oyun {game} sonucunu girin.",
+    "encounterClearLaterGames": "Bu sonuçla karşılaşma daha erken biter. Önce oyun {game} sonucunu silin.",
+    "encounterGameRequired": "Bu karşılaşmada her oyun ayrı girilir. Lütfen oyunu seçin.",
+    "encounterNotPlayedHere": "Bu eşleşmede yalnızca bir oyun var.",
+    "encounterSettingsLockedAfterRound1": "Zaten bir tur var, bu yüzden tur başına birden çok oyun ayarları sabittir.",
+    "swapColorsArmageddonPlayed": "Armageddon renkleri yalnızca oyundan önce belirlenebilir. Önce sonucu silin.",
+    "boardUsedTwice": "Masa {board} bu turda iki kez kullanılmış.",
+    "fixedBoardTaken": "Masa {board} zaten {name} için sabit masadır.",
+    "armageddonBidNotOpen": "Bu partide teklif verilemez.",
+    "armageddonBidClosed": "Bu parti için teklifler kapandı.",
+    "armageddonBidRange": "Teklif 0:01 ile {max} arasında olmalıdır.",
+    "koGamesTeamRoundPaired": "Takım turu zaten eşlendirildi. Parti sayısı artık değiştirilemez.",
+    "koGamesLaterRound": "Sonraki tur zaten eşlendirildi. Parti sayısı artık değiştirilemez.",
+    "koGamesConfirm": "Bu turda zaten sonuçlar var. Farklı parti sayısı kazananları değiştirebilir. Sonuçlar korunur. Devam edilsin mi?",
+    "koGamesTiebreakPlayed": "Bir eşitlik bozma partisi oynandı. Parti sayısı artık değiştirilemez.",
+    "koGamesPlayed": "{games}. partiden sonraki bir partinin sonucu var. Önce onu silin.",
+    "koSplitNeedsTwoPerBracket": "Başlamak için her tabloda en az iki oyuncu gerekir. Dağılımı değiştirin veya herkesi üst tabloda başlatın.",
+    "bracketStartsLocked": "Dağılım 1. tur eşleştirildiğinden beri sabittir."
   },
   "stagesApi": {
     "arbiterMustResolve": "Kesim çizgisindeki katılımcılar puanda ve tüm eşitlik bozma kriterlerinde eşit. Üst aşamaya çıkanları elle seçin.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Erişim fişleri iptal edildi"
   },
   "knockout": {
-    "noBracketData": "Henüz eleme tablosu verisi yok.",
     "matchLabel": "M{match}·G{game}/{total}",
     "roundLabel": {
       "final": "Final",
@@ -3894,9 +3955,12 @@
       "roundOf": "Son {n}",
       "grandFinal": "Büyük Final",
       "grandFinalReset": "Büyük Final (Tekrar)",
-      "loserRound": "Kaybedenler T{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Üçüncülük maçı",
-      "placementRound": "Sıralama turu {n}"
+      "placementRound": "Sıralama turu {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Final",
+      "lowerFinal": "Lower – Final"
     },
     "tiebreakStageSuffix": {
       "rapid": "Hızlı baraj maçı",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Kazananlar Tablosu",
-      "losers": "Kaybedenler Tablosu",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Büyük Final"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "{place}. sıra maçı",
       "placeSingle": "{place}. sıra",
       "placeRange": "{from}–{to}. sıralar"
+    },
+    "table": {
+      "rapid": "Hızlı {n}",
+      "blitz": "Yıldırım {n}",
+      "forfeitMark": "hük"
+    },
+    "entry": {
+      "correct": "Sonucu değiştir",
+      "correctHint": "Sonraki maçın sonucu varsa, kazanan yalnızca elle değiştirilebilir.",
+      "level": "Eşitlik. Kazananı hakem belirler.",
+      "armageddonWhite": "Armageddon’da beyaz",
+      "armageddonHint": "Beraberlik beyaza ½, siyaha 1 sayılır: siyah tur atlar.",
+      "clearLaterGames": "Bu düzeltmeyle maçın sonraki oyunları gereksiz hale geliyor. Girilen sonuçları silinecek. Devam edilsin mi?"
+    },
+    "next": {
+      "title": "Bu turun tüm maçları sonuçlandı. Sonraki tur:",
+      "confirm": "Sonraki turu onayla"
+    },
+    "tree": {
+      "rounds": "Turları göster",
+      "hide": "{round} gizle",
+      "show": "{round} göster",
+      "swap": "Tarafları değiştir",
+      "winnerOf": "{round} galibi",
+      "loserOf": "{round} mağlubu",
+      "matchNo": "{round}, maç {n}",
+      "ifNeeded": "gerekirse"
+    },
+    "places": {
+      "title": "Son sıralama"
+    },
+    "saveFailed": "Kaydedilemedi",
+    "bid": {
+      "title": "Siyah için teklif",
+      "rule": "İki oyuncu da siyahla oynayacağı süreyi teklif eder, en fazla {max}. Düşük teklif bu süreyle siyahı alır ve ona beraberlik yeter. Beyaz tam süreyle oynar. Eşit tekliflerde kura belirler.",
+      "label": "Teklifiniz (dk:sn)",
+      "send": "Teklif ver",
+      "change": "Teklifi değiştir",
+      "range": "0:01 ile {max} arasında bir süre",
+      "mine": "Teklifiniz: {time}.",
+      "waiting": "Rakibin teklifi henüz yok.",
+      "opponentReady": "Rakip teklif verdi.",
+      "youBlack": "Siyahsınız ve {time} süreniz var. Beraberlik size yeter.",
+      "youWhite": "Beyazsınız ve {time} süreniz var. Siyahın {black} süresi var ve ona beraberlik yeter.",
+      "lot": "Eşit teklifler: kura belirledi.",
+      "times": "Beyaz {white} · Siyah {black}",
+      "count": "Teklifler: {count}/2",
+      "open": "Teklifler",
+      "placed": "teklif verdi",
+      "again": "Yeniden teklif"
+    },
+    "games": {
+      "title": "Tur başına parti",
+      "hint": "Her turun kendi parti sayısı olabilir. Sonuç varsa önce sorulur."
+    },
+    "starts": {
+      "title": "Tablolara dağılım",
+      "hint": "Varsayılan seribaşı sırasıdır: daha iyi yarı üstte başlar. 1. tur eşleştirilene kadar oyuncuları taşıyabilirsiniz. Her tablo için en az iki oyuncu gerekir.",
+      "toUpper": "Üst tabloya",
+      "toLower": "Alt tabloya",
+      "reset": "Seribaşına göre dağıt"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Son turun ({round} turu) maçı ertelenemez (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Bir sonraki turdan önce ertelenen bir maç oynanır (SVW WTO § 14 (6)): {next} turu {nextDay} tarihinde oynanacaktır, yeni tarih {proposed}'dur.",
       "TEAM_MOVE_STARTED": "{division}'nun zaten bir raundu var ve programı da sayılıyor {team}: bir takım sadece ikisinden biri tura çıkmadan önce bölümler arasında geçiş yapar. Önce turları silin veya takımı geri çekin (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} aynı lig sezonunun başka bir bölümü değildir (sezonun bir takım turnuvası, test kopyası değil): {team} oraya taşınamaz."
+      "TEAM_MOVE_OTHER_SEASON": "{target} aynı lig sezonunun başka bir bölümü değildir (sezonun bir takım turnuvası, test kopyası değil): {team} oraya taşınamaz.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Zaten bir tur var, bu yüzden tur başına birden çok oyun ayarları sabittir.",
+      "KO_RESULT_RECALCULATE": "{roundNumber}. turdaki bir maçın galibi değişiyor. Oynanmış maçlar buna bağlı: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnuva yeniden açılır ve tekrar devam ediyor olarak gösterilir, ardından sonraki tur eşlendirilir.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Takım çekilir ve bu maçlar kendisi için hükmen mağlup olarak yazılır (her board rakip için bir hükmen galibiyettir), kuralla onaylanır.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Ekip yeniden görevlendirildi; Değiştirilen boardların sonuçları korunur, diğer cezalar sıfırlanır.",
       "POSTPONEMENT_LAST_ROUND": "Maç yine de ilerliyor.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Maç yine de ileri bir tarihe alınıyor."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Maç yine de ileri bir tarihe alınıyor.",
+      "KO_RESULT_RECALCULATE": "Bu maçların sonuçları silinir ve iki tablo yeniden hesaplanır. Bunlara dayanan sonraki turlar silinir ve ardından yeniden eşleştirilir. Önce otomatik olarak bir yedek alınır."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, iki taraf da hükmen kaybeder",
@@ -5205,11 +5333,11 @@
       "created": "Test kopyası oluşturuldu. Bu turnuva değişmedi."
     },
     "fill": {
-      "button": "Rastgele sonuçlarla doldur",
-      "title": "{roundNumber}. tur: rastgele sonuçlar",
-      "description": "Bu turda sonucu olmayan her parti, normal sonuç girişi yoluyla rastgele bir sonuç alır. Baylar olduğu gibi kalır. Bu yalnızca bir test kopyasında mümkündür.",
+      "button": "Turu simüle et",
+      "title": "{roundNumber}. turu simüle et",
+      "description": "Bu turda sonucu olmayan her parti, normal sonuç girişi yoluyla rastgele bir sonuç alır. Baylar olduğu gibi kalır.",
       "drawRate": "Beraberlik (%)",
-      "drawRateHint": "Güçlü oyuncu (kuvvet puanına göre) daha sık kazanır; oyunların bu oranı berabere biter.",
+      "drawRateHint": "Sonuçlar FIDE'nin Elo beklenti tablosuna uyar; kuvvet puanı farkı büyükse beraberlikler bu orandan az olur.",
       "seed": "Başlangıç değeri (isteğe bağlı)",
       "seedPlaceholder": "rastgele",
       "seedHint": "Aynı başlangıç değeri aynı turu yine aynı şekilde doldurur.",
@@ -5218,7 +5346,8 @@
       "confirm": "Turu doldur",
       "working": "Dolduruluyor…",
       "done": "{roundNumber}. tur: {filled} parti dolduruldu (başlangıç değeri {seed}).",
-      "failed": "Tur doldurulamadı."
+      "failed": "Tur doldurulamadı.",
+      "realWarning": "Bu gerçek bir turnuva: simüle edilen sonuçlar puan durumuna, reytinglere ve oyuncu profillerine sayılır. Önce bir yedek oluşturulur."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "İrtibat telefonu",
         "website": "Web sitesi"
       },
-      "contactsHidden": "Kulübün iletişim bilgilerini oluşturucusu, yöneticiler ve sezonunda bu kulübün bir takımı bulunan organizatörler görür."
+      "contactsHidden": "Kulübün iletişim bilgilerini oluşturucusu, yöneticiler ve sezonunda bu kulübün bir takımı bulunan organizatörler görür.",
+      "monthlyLimit": "Ayda bir kulüp oluşturabilirsiniz. Sonraki {date} tarihinden itibaren mümkün.",
+      "createHint": "Otomatik olarak kulübün üyesi ve yöneticisi olursunuz.",
+      "oneClubPerMonth": "Ayda bir kulüp oluşturabilirsiniz."
     },
     "venues": {
       "title": "Oyun salonları",
@@ -7604,5 +7736,149 @@
     "listPages": "Listenin sayfaları ({total} oyuncu)",
     "matchStruck": "İptal edildi (§ 8 (2))",
     "withdrawalForfeit": "Geri çekilme sırasında hükmen kaybedilen (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Tur başına oyun",
+    "games": "Karşılaşma başına oyun",
+    "gamesHelp": "1 = her zamanki gibi turda tek oyun. 2 ile {max} arasında iki rakip her turda birkaç oyun oynar.",
+    "mode": "Karşılaşma türü",
+    "mode_FIXED_GAMES": "Sabit sayı: tüm oyunlar oynanır",
+    "mode_BEST_OF": "N oyunun en iyisi: karşılaşma belli olunca biter",
+    "drawsAllowed": "Beraberliğe izin ver",
+    "scoring": "Tabloda puanlama",
+    "scoring_GAMES": "Her oyun puan getirir",
+    "scoring_MATCH": "Yalnızca toplam sonuç puan getirir",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Toplam sonuç; eşitlikte önce oyun averajı",
+    "pointsWin": "Galibiyet puanı",
+    "pointsDraw": "Beraberlik puanı",
+    "pointsLoss": "Mağlubiyet puanı",
+    "pointsHelp": "Bay {bye} puan sayılır. Genel puanlama sistemi ve bay puanı burada geçerli değildir.",
+    "lockedHint": "Zaten bir tur var, bu yüzden tur başına birden çok oyun ayarları sabittir.",
+    "issue_oddGames": "Beraberlik yoksa oyun sayısı tek olmalıdır.",
+    "issue_pointsOrder": "Galibiyet mağlubiyetten fazla puan getirmeli, beraberlik bu aralığın dışında olmamalıdır.",
+    "issue_fideMode": "FIDE modunda tur başına birden çok oyun mümkün değildir.",
+    "issue_acceleration": "Tur başına birden çok oyun, hızlandırılmış eşleştirmeyle birlikte kullanılamaz.",
+    "issue_onlinePlay": "Tur başına birden çok oyun, çevrimiçi oyunla birlikte kullanılamaz.",
+    "entryHint": "Tüm sonuçlar soldaki oyuncunun açısından verilir. Renkler oyundan oyuna değişir.",
+    "game": "Oyun {game}"
+  },
+  "hall": {
+    "printPairings": "Eşleştirmeleri yazdır",
+    "printStandings": "Tabloyu yazdır",
+    "projector": "Projektör görünümü",
+    "sorting": "Sıralama",
+    "portrait": "Dikey",
+    "landscape": "Yatay",
+    "printedAt": "Yazdırıldı: {date}",
+    "fullscreen": "Tam ekran",
+    "light": "Açık tema",
+    "dark": "Koyu tema",
+    "connectionLost": "Bağlantı yok, görüntü güncel olmayabilir"
+  },
+  "clubRating": {
+    "title": "Kulüp Elosu",
+    "ranking": "Sıralama tablosu",
+    "allModes": "Tüm oyun tempoları",
+    "noMembers": "Kulübün henüz üyesi yok.",
+    "winDrawLoss": "Galibiyet / beraberlik / mağlubiyet",
+    "enterGame": "Oyun gir",
+    "openGames": "Açık oyunlar",
+    "memberGames": "Turnuva dışı oyunlar",
+    "noGames": "Henüz oyun yok.",
+    "settings": "Elo ayarları",
+    "history": "Elo geçmişi",
+    "startRating": "Başlangıç değeri",
+    "kFactor": "K katsayısı",
+    "myColour": "Rengin",
+    "myResult": "Sonucun",
+    "outcome": {
+      "won": "Kazandım",
+      "drawn": "Beraberlik",
+      "lost": "Kaybettim"
+    },
+    "mode": "Oyun temposu",
+    "rule": {
+      "OPPONENT": "Oyun, rakip onaylayınca sayılır. Rakibin hesabı yoksa bir yönetici onaylar.",
+      "IMMEDIATE": "Oyun hemen sayılır. Rakip itiraz edebilir, o zaman bir yönetici karar verir.",
+      "ADMIN": "Oyun, bir yönetici onaylayınca sayılır."
+    },
+    "status": {
+      "PENDING": "Onay bekliyor",
+      "CONFIRMED": "Sayılıyor",
+      "DISPUTED": "İtiraz edildi, sayılmıyor",
+      "REJECTED": "Reddedildi"
+    },
+    "dispute": "İtiraz et",
+    "reason": "Gerekçe (isteğe bağlı)",
+    "deleteGame": "Oyun silinsin mi?",
+    "variant": "Elo türü",
+    "variantOption": {
+      "PER_MODE": "Ayrı: her oyun temposu için ayrı Elo",
+      "COMBINED": "Ortak: hepsi için tek Elo, tempoya göre ağırlıklı (K katsayısı çarpı ağırlık)"
+    },
+    "weight": "Ağırlık {mode}",
+    "confirmation": "Turnuva dışı bir oyun ne zaman sayılır?",
+    "recalculated": "Başlangıç değeri, K katsayısı ve ağırlıklar geriye dönük uygulanır: Elo tüm oyunlardan yeniden hesaplanır. Onay kuralı yalnızca yeni girilen oyunlar için geçerlidir.",
+    "addMember": "Üye ekle",
+    "left": "Ayrıldı",
+    "account": "Hesap bağlı",
+    "noAccount": "Hesap yok",
+    "invite": "Davet bağlantısı",
+    "inviteHelp": "Bu bağlantıyı üyeye ver. Hesabını bu kayda bağlar, 14 gün ve yalnızca bir kez geçerlidir.",
+    "remove": "Kaldır",
+    "removeHelp": "Üye sıralamadan çıkar ve erişimini kaybeder. Oynadığı oyunlar rakipler için sayılmaya devam eder.",
+    "takeBack": "Geri al",
+    "tournaments": "Kulüp turnuvaları",
+    "addTournament": "Turnuva ekle",
+    "addTournamentHelp": "Yönettiğin ve henüz bir kulübe ait olmayan turnuvaları seçebilirsin.",
+    "counts": "Elo için sayılır",
+    "matched": "{total} oyuncudan {matched} tanesi üyelerle eşleşti",
+    "automatic": "Otomatik: {name}",
+    "noMember": "Üye değil",
+    "join": "Kulübe katıl",
+    "joinAs": "{email} hesabını {club} kulübünün {member} üyesine bağlıyorsun.",
+    "errors": {
+      "inviteInvalid": "Bu davet bağlantısı geçersiz, süresi dolmuş veya kullanılmış.",
+      "alreadyMember": "Hesabın bu kulüpte zaten başka bir üyeye ait.",
+      "notAPlayer": "Yalnızca hesabı bağlı üyeler oyun girebilir.",
+      "opponentInvalid": "Rakip bu kulübün başka bir üyesi olmalıdır.",
+      "actionNotAllowed": "Bu oyun için bu artık mümkün değil veya izin verilmiyor.",
+      "gameChanged": "Oyun bu arada değişti. Lütfen yeniden bak.",
+      "tournamentTaken": "Bu turnuva zaten bir kulübe ait.",
+      "tournamentIsTestCopy": "Turnuvaların test kopyaları Elo için sayılmaz.",
+      "needsArbiter": "Turnuvayı yalnızca “Hakem” rolüne sahip bir hesap oluşturabilir. Bu rolü site yöneticisi verebilir."
+    },
+    "manage": "Üyeler ve ayarlar",
+    "myClubs": "Kulüplerim",
+    "membersOnly": "Yalnızca kulüp üyeleri görebilir",
+    "seedHelp": "Oyuncular kulüp Elosuna göre sıralanır."
+  },
+  "count": {
+    "players": "{count, plural, one {# oyuncu} other {# oyuncu}}",
+    "teams": "{count, plural, one {# takım} other {# takım}}",
+    "rounds": "{count, plural, one {# tur} other {# tur}}",
+    "boards": "{count, plural, one {# masa} other {# masa}}",
+    "matches": "{count, plural, one {# karşılaşma} other {# karşılaşma}}"
+  },
+  "helpPage": {
+    "noResults": "Hiçbir şey bulunamadı. Başka veya daha kısa bir sözcük deneyin."
+  },
+  "a11y": {
+    "language": "Dil",
+    "mainNav": "Ana gezinme",
+    "footerNav": "Alt bilgi",
+    "tournamentSections": "Turnuva bölümleri",
+    "progress": "İlerleme"
+  },
+  "upsets": {
+    "title": "En büyük sürprizler",
+    "none": "Düşük puanlı oyuncunun kazandığı parti yok.",
+    "showAll": "Tümünü göster ({count})",
+    "showTop": "Yalnızca ilk {count}",
+    "note": "Yalnızca tahtada oynanan partiler, turnuva başındaki puanlarla sayılır. Puanı eksik partiler yer almaz."
+  },
+  "playerCard": {
+    "title": "Oyuncu kartı",
+    "noGames": "Henüz parti yok"
   }
 }

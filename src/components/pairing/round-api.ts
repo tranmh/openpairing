@@ -20,6 +20,7 @@ import type { BlockPayload } from "@/lib/blocks/response";
 import type { BlockErrorBody } from "@/components/blocks/blocks-api";
 import type { TeamPairingsBody } from "./match-editor-logic";
 import type { RoundPreviewData } from "./round-preview-logic";
+import type { PlayerCard } from "@/lib/player-card";
 
 type FetchImpl = ApiFetchOptions["fetchImpl"];
 
@@ -126,12 +127,12 @@ export function patchResult(
   roundNumber: number,
   pairingId: string,
   result: string,
-  opts: { parse?: "json" | "none" } = {},
+  opts: { parse?: "json" | "none"; game?: number; acknowledge?: string[] } = {},
   fetchImpl?: FetchImpl,
 ): Promise<ApiResult<RoundData>> {
   return apiFetch<RoundData>(`/api/tournaments/${tournamentId}/rounds/${roundNumber}`, {
     method: "PATCH",
-    body: { results: [{ pairingId, result }] },
+    body: { results: [{ pairingId, ...(opts.game === undefined ? {} : { game: opts.game }), result }], ...(opts.acknowledge?.length ? { acknowledge: opts.acknowledge } : {}) },
     parse: opts.parse ?? "json",
     errorBody: "strict",
     fetchImpl,
@@ -170,6 +171,23 @@ export function swapPairingColors(
       errorBody: "lenient",
       fetchImpl,
     },
+  );
+}
+
+/**
+ * PATCH the board of one table (a knockout match moves with all its games).
+ * A taken board: the two tables change places (`swapped`).
+ */
+export function moveBoard(
+  tournamentId: string,
+  roundNumber: number,
+  pairingId: string,
+  boardNumber: number,
+  fetchImpl?: FetchImpl,
+): Promise<ApiResult<{ round: RoundData; swapped: boolean }>> {
+  return apiFetch<{ round: RoundData; swapped: boolean }>(
+    `/api/tournaments/${tournamentId}/rounds/${roundNumber}/pairings/board`,
+    { method: "PATCH", body: { pairingId, boardNumber }, errorBody: "lenient", fetchImpl },
   );
 }
 
@@ -385,4 +403,32 @@ export function resolveTiedMatch(
     errorBody: "lenient",
     fetchImpl,
   });
+}
+
+/** Knockout view: the games per match of one bracket round. 409 `KO_GAMES_CONFIRM`: results exist, ask first. */
+export function putRoundGames(
+  tournamentId: string,
+  body: { round: string; games: number; confirm?: boolean },
+  fetchImpl?: FetchImpl,
+): Promise<ApiResult<{ koRoundGames: Record<string, number> }>> {
+  return apiFetch<{ koRoundGames: Record<string, number> }>(`/api/tournaments/${tournamentId}/knockout-games`, { method: "PUT", body, errorBody: "lenient", fetchImpl });
+}
+
+/** Pairings page of a double elimination before round 1: who starts in the upper bracket; null = by the seeding. */
+export function putBracketStarts(tournamentId: string, upper: string[] | null, fetchImpl?: FetchImpl): Promise<ApiResult<undefined>> {
+  return apiFetch<undefined>(`/api/tournaments/${tournamentId}/bracket-starts`, { method: "PUT", body: { upper }, parse: "none", errorBody: "lenient", fetchImpl });
+}
+
+/** Knockout view: a player's bid for Black entered by the arbiter, or both bids dropped. */
+export function sendBid(
+  tournamentId: string,
+  body: { pairingId: string; playerId: string; seconds: number } | { pairingId: string; clear: true },
+  fetchImpl?: FetchImpl,
+): Promise<ApiResult<undefined>> {
+  return apiFetch<undefined>(`/api/tournaments/${tournamentId}/armageddon-bids`, { method: "PUT", body, parse: "none", errorBody: "lenient", fetchImpl });
+}
+
+/** All views: the card behind a player's name. */
+export function loadPlayerCard(tournamentId: string, playerId: string, fetchImpl?: FetchImpl): Promise<ApiResult<{ card: PlayerCard }>> {
+  return apiFetch<{ card: PlayerCard }>(`/api/tournaments/${tournamentId}/players/${playerId}/card`, { cache: "no-store", errorBody: "lenient", fetchImpl });
 }

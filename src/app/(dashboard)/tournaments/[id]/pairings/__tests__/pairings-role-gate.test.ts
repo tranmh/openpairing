@@ -93,13 +93,10 @@ describe("/tournaments/[id]/pairings page — access wiring", () => {
     }
   });
 
-  it("fails closed when access is absent: readOnly true, canReopenRound false", async () => {
+  it("turns a visitor without access away before the page reads the tournament", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    for (const type of TOURNAMENT_TYPES) {
-      for (const props of await views(type)) {
-        expect(props).toMatchObject({ readOnly: true, canReopenRound: false });
-      }
-    }
+    expect(await runPage(() => PairingsPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
     expect(getTournamentAccess).toHaveBeenCalledWith("t1");
+    expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 });

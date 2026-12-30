@@ -216,7 +216,6 @@ export function PublicAuditList({
                 <div style={{ fontWeight: 500 }}>{tEvents(ev.type)}</div>
                 <div
                   style={{
-                    fontFamily: "var(--bg-mono)",
                     fontSize: 11,
                     color: "var(--bg-muted)",
                     marginTop: 2,

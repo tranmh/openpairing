@@ -116,7 +116,7 @@ describe("enterIndividualResultsTx", () => {
       'round.update {"where":{"id":"r1"},"data":{"status":"IN_PROGRESS"}}',
     ]);
     expect(ko.snapshotKoOutcome).not.toHaveBeenCalled();
-    expect(ko.koOutcomeChangeBlock).toHaveBeenCalledWith(expect.anything(), null);
+    expect(ko.koOutcomeChangeBlock).toHaveBeenCalledWith(expect.anything(), null, undefined);
   });
 
   // The completion rule of every individual type: one game, its result entered.
@@ -161,7 +161,7 @@ describe("enterIndividualResultsTx", () => {
     const out = await enterIndividualResultsTx(m.tx, input({ overridesBefore: 1 }));
     expect(out).toEqual({ ok: false, code: "BLOCKED", block });
     expect(ko.snapshotKoOutcome).toHaveBeenCalledWith(expect.anything(), "r1");
-    expect(ko.koOutcomeChangeBlock).toHaveBeenCalledWith(expect.anything(), { snapshot: true });
+    expect(ko.koOutcomeChangeBlock).toHaveBeenCalledWith(expect.anything(), { snapshot: true }, undefined);
     // The write happened (the route's exit rolls it back); no status write.
     expect(m.calls.at(-1)).toBe('pairing.update {"where":{"id":"p1"},"data":{"result":"WHITE_WIN"}}');
   });

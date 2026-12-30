@@ -18,6 +18,7 @@ import {
   type RegistrationIdentity,
 } from "@/lib/profile/key";
 import { route } from "@/lib/api/route";
+import { notifyNewRegistration } from "@/lib/notify/new-registration";
 import { withSchoolGrade } from "@/lib/registration/school-grade";
 
 /**
@@ -253,6 +254,14 @@ export const POST = route<Params>(
       }
       throw err;
     }
+
+    // The owner hears of it; a failed mail never fails the registration.
+    void notifyNewRegistration({
+      tournamentId: tournament.id,
+      team: teamData.name,
+      players: submission.players.map((p) => ({ name: p.name, club: p.club })),
+      at: created.createdAt,
+    });
 
     const { value: icsValue } = buildSingleEvent(
       {

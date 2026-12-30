@@ -1,0 +1,98 @@
+import { paginate } from "../paginate";
+import { byBoard, byName, type PrintPairing } from "../print-pairings";
+import { fixedEm, nameEm, projectorLayout, ROW_EM } from "../projector-layout";
+import { decimalScore, projectorRows } from "../projector-rows";
+import type { KioskPairingRowIndividual, KioskPairingsSnapshot } from "@/lib/kiosk/types";
+
+describe("paginate", () => {
+  const table = (rows: number, titleHeight = 0) => ({ titleHeight, headHeight: 10, rowHeights: Array.from({ length: rows }, () => 10) });
+
+  test("every row once, no sheet over its height, the head on every sheet", () => {
+    const sheets = paginate([table(25)], 105, 5);
+    expect(sheets).toEqual([[{ table: 0, from: 0, to: 9 }], [{ table: 0, from: 9, to: 18 }], [{ table: 0, from: 18, to: 25 }]]);
+  });
+
+  test("groups share a sheet while a row of the next one fits", () => {
+    expect(paginate([table(2, 10), table(3, 10)], 105, 5)).toEqual([[{ table: 0, from: 0, to: 2 }, { table: 1, from: 0, to: 3 }]]);
+    // Only its title and head would fit: the group starts on the next sheet.
+    expect(paginate([table(6, 10), table(3, 10)], 110, 5)[1]).toEqual([{ table: 1, from: 0, to: 3 }]);
+  });
+
+  test("a row higher than a sheet ends", () => {
+    expect(paginate([{ titleHeight: 0, headHeight: 10, rowHeights: [500, 10] }], 100, 0)).toHaveLength(2);
+  });
+});
+
+describe("print order", () => {
+  const e = (name: string) => ({ name, points: 1 });
+  const pairings: PrintPairing[] = [
+    { board: 3, white: e("Zorn"), black: null },
+    { board: 2, white: e("Ärmel"), black: e("Bach") },
+    { board: 1, white: e("Conrad"), black: e("Adler") },
+  ];
+  test("by board, byes last", () => {
+    expect(byBoard(pairings).map((p) => p.board)).toEqual([1, 2, 3]);
+  });
+  test("one line per player in alphabetical order, byes last", () => {
+    expect(byName([{ name: null, pairings: [...pairings, { board: 4, white: e("Aal"), black: null }] }], "de").map((l) => [l.name, l.board, l.colour, l.opponent?.name ?? null])).toEqual([
+      ["Adler", 1, "BLACK", "Conrad"],
+      ["Ärmel", 2, "WHITE", "Bach"],
+      ["Bach", 2, "BLACK", "Ärmel"],
+      ["Conrad", 1, "WHITE", "Adler"],
+      ["Aal", 4, "WHITE", null],
+      ["Zorn", 3, "WHITE", null],
+    ]);
+  });
+});
+
+describe("projectorLayout", () => {
+  const names = [7.9, 5.1];
+  const fixed = fixedEm(50, false);
+  test.each([[5, 1920, 960], [20, 1920, 960], [50, 1920, 960], [5, 1280, 630], [20, 1280, 630], [50, 1280, 630], [150, 1920, 960], [1, 800, 600]])("%i rows on %i×%i fit, and no other column count is larger", (count, width, height) => {
+    const best = projectorLayout(count, names, fixed, width, height);
+    expect(best.columns * best.rows).toBeGreaterThanOrEqual(count);
+    expect(best.rows * best.fontSize * ROW_EM).toBeLessThanOrEqual(height);
+    expect(best.fontSize).toBeGreaterThan(8);
+  });
+  test("a long name does not shrink the font of everyone", () => {
+    const many = Array.from({ length: 40 }, () => 5);
+    expect(nameEm([...many, 40])).toBe(nameEm(many));
+  });
+  test("a name a little longer than the others is shown in full", () => {
+    expect(nameEm([...Array.from({ length: 40 }, () => 6), 6.6, 40])).toBeGreaterThan(6.6);
+  });
+  test("a running score gets more room than a single result", () => {
+    expect(fixedEm(20, true).result).toBeGreaterThan(fixedEm(20, false).result);
+  });
+  test("no pairings", () => {
+    expect(projectorLayout(0, [], fixed, 800, 600).rows).toBe(1);
+  });
+});
+
+describe("projectorRows", () => {
+  const row = (patch: Partial<KioskPairingRowIndividual>): KioskPairingRowIndividual => ({
+    id: "p", boardNumber: 1, whitePlayer: { id: "w", name: "W" }, blackPlayer: { id: "b", name: "B" }, result: "NOT_PLAYED", group: null, chess960Sp: null, liveGame: null, ...patch,
+  });
+  const snapshot = (pairings: KioskPairingRowIndividual[]) =>
+    ({ variant: "individual", tournamentName: "T", tournamentType: "SWISS", round: 1, roundStatus: "PAIRED", availableRounds: [], chess960: null, pairings, updatedAt: "" }) as KioskPairingsSnapshot;
+  const results = (pairings: KioskPairingRowIndividual[]) => projectorRows(snapshot(pairings), ",", (g) => g).map((r) => (r.kind === "pairing" ? [r.white, r.black, r.result] : r.name));
+
+  test("results as entered, an open game without one, byes last", () => {
+    expect(results([row({ id: "1", blackPlayer: null, result: "BYE" }), row({ id: "2", result: "DRAW" }), row({ id: "3" }), row({ id: "4", result: "BLACK_WIN_FORFEIT" })])).toEqual([
+      ["W", "B", "½:½"],
+      ["W", "B", null],
+      ["W", "B", "−:+"],
+      ["W", null, null],
+    ]);
+  });
+  test("an encounter is one row with its running score", () => {
+    expect(results([row({ encounterScore: "1½ : ½" })])).toEqual([["W", "B", "1,5:0,5"]]);
+    expect(decimalScore("2 : 1", ",")).toBe("2:1");
+  });
+  test("a team match shows a score once a board is played, none that is held back", () => {
+    const board = (result: string) => ({ boardNumber: 1, whitePlayerName: "", blackPlayerName: "", result, chess960Sp: null });
+    const match = (result: string, extra = {}) => ({ id: "m", homeTeam: { id: "h", name: "H" }, awayTeam: { id: "a", name: "A" }, homeScore: 1.5, awayScore: 0.5, boards: [board(result)], ...extra });
+    const team = { ...snapshot([]), variant: "team", teamPairings: [match("NOT_PLAYED"), match("DRAW"), match("DRAW", { report: "held" })] } as unknown as KioskPairingsSnapshot;
+    expect(projectorRows(team, ",", (g) => g).map((r) => r.kind === "pairing" && r.result)).toEqual([null, "1,5:0,5", null]);
+  });
+});

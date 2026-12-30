@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "此设备尝试次数过多。请等待几分钟后重试，或询问裁判。",
     "slipTournamentFinished": "比赛已结束：不再发放新的访问凭条。",
     "seasonKindLocked": "本赛季与前一赛季或后一赛季相关联：它仍是联赛赛季。",
-    "seasonKindHasLeagueData": "本赛季包含联赛数据（名单条目 {squads} 条、球队负责人 {officials} 名、比赛报告 {reports} 份）：仍为联赛赛季。"
+    "seasonKindHasLeagueData": "本赛季包含联赛数据（名单条目 {squads} 条、球队负责人 {officials} 名、比赛报告 {reports} 份）：仍为联赛赛季。",
+    "encounterPlayerResults": "每轮多局时，由裁判录入结果。",
+    "encounterExportUnsupported": "此文件格式无法容纳每轮多局。请使用 Excel 或 DWZ 导出。"
   },
   "errorPage": {
     "title": "出问题了",
@@ -560,23 +562,23 @@
     "printExport": "打印与导出",
     "reviewSignups": "审查注册",
     "attendanceTracking": "出席情况追踪",
-    "organizer": "主办方：",
-    "chiefArbiterLabel": "裁判长：",
-    "directorLabel": "赛事总监：",
-    "federationLabel": "协会：",
-    "dateLabel": "日期:",
-    "ratedFideLabel": "计 FIDE 等级分：",
-    "ratedNationalLabel": "计国内等级分：",
-    "createdByLabel": "创建者:",
+    "organizer": "主办方",
+    "chiefArbiterLabel": "裁判长",
+    "directorLabel": "赛事总监",
+    "federationLabel": "协会",
+    "dateLabel": "日期",
+    "ratedFideLabel": "计 FIDE 等级分",
+    "ratedNationalLabel": "计国内等级分",
+    "createdByLabel": "创建者",
     "getStartedTitle": "开始吧",
     "getStartedBody": "你的比赛是空的 选择下面的动作开始 。",
     "addPlayersManually": "手动添加棋手",
     "importTrfFile": "导入 TRF 文件",
     "openSelfRegistration": "开放自助报名",
     "getStartedHint": "添加棋手后，即可编排第 1 轮。",
-    "locationLabel": "地点:",
-    "timeControlLabel": "用时：",
-    "roundsInfoLabel": "轮数：",
+    "locationLabel": "地点",
+    "timeControlLabel": "用时",
+    "roundsInfoLabel": "轮数",
     "duplicate": "复制",
     "duplicating": "正在复制...",
     "duplicateFailed": "复制锦标赛失败",
@@ -779,7 +781,19 @@
       "someFailed": "已发送 {sent} 封邮件，{failed} 封失败；请再次发送以重试。",
       "error": "无法发送报告。",
       "notPublishedReason": "仅在发布后：在此之前，选手门户和报告不公开。"
-    }
+    },
+    "pairedRoundLabel": "已编排轮次",
+    "overdueBadge": "已过结束日期",
+    "overdueHint": "结束日期（{date}）已过，但赛事仍在进行。请录入缺失的成绩并结束赛事，或修改结束日期。",
+    "koRoundGamesHint": "单独一轮的局数在编排页面的“每轮局数”中设置。",
+    "koPlayAllGames": "下完所有对局",
+    "koPlayAllGamesHelp": "关：胜负已定即结束。开：即使已定胜负，所有常规对局仍要进行。",
+    "koArmageddonBidding": "突然死亡局竞价执黑",
+    "koArmageddonBiddingHelp": "棋手用自己的账户或在裁判处报价。报价低者执黑，和棋即可。",
+    "koArmageddonMaxTime": "突然死亡局最长时间",
+    "koArmageddonMaxTimeHelp": "以分和秒填写，如5:00。这是白方时间，也是最高报价。",
+    "koAllStartUpper": "全部从胜者组开始",
+    "koAllStartUpperHelp": "关闭时：种子排名靠前的一半从胜者组（Upper）开始，另一半直接进入败者组（Lower），在那里输一次即淘汰。第1轮编排前可在对阵页面更改分配。"
   },
   "tournamentType": {
     "SWISS": "瑞士制",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "无法分组。",
     "moveGroupKept": "{name} 保留在 {group} 组：赛程已在第 {rounds} 轮为其编排，因此未应用 {requested} 组。",
     "moveGroupKeptByes": "{name} 保留在 {group} 组：第 {rounds} 轮的迟到轮空计为赛程中的编排，因此未应用 {requested} 组。",
-    "accessSlipsLink": "用于棋手手机的访问凭条"
+    "accessSlipsLink": "用于棋手手机的访问凭条",
+    "fixedBoard": "固定台号",
+    "fixedBoardHint": "每轮保持不变。其他对阵安排到空闲的台次。"
   },
   "playerImport": {
     "title": "从 CSV 导入棋手",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "团体赛比分按正式结果计算",
     "officialScoreBoard": "正式：{result}",
     "lineupsNotPublic": "出场名单尚未公布。",
-    "matchStruck": "无效：一支队伍退出，这场比赛不计入任何人的成绩（SVW WTO § 8 (2)）。"
+    "matchStruck": "无效：一支队伍退出，这场比赛不计入任何人的成绩（SVW WTO § 8 (2)）。",
+    "quickEntry": {
+      "hint": "按键：1 = 左方胜，0 = 右方胜，2 或 5 = 和棋。然后自动跳到下一局。",
+      "order": "录入顺序",
+      "byMatch": "逐场对抗",
+      "byGame": "先录入所有对抗的第 1 局，再录入第 2 局"
+    },
+    "board": {
+      "changeLabel": "更改第 {board} 台",
+      "failed": "无法更改台号。",
+      "swapped": "第 {a} 台与第 {b} 台已互换。",
+      "conflict": "{a} 的固定台是 {boardA}，{b} 的固定台是 {boardB}。现在第 {board} 台对局，请您决定。",
+      "elsewhere": "{name} 的固定台是 {fixed}，但现在坐在第 {board} 台。",
+      "use": "移到第 {board} 台"
+    }
   },
   "exclusion": {
     "manageExclusions": "管理排除",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "单元格：对手在本表中的名次和所得台分；下方为该轮后的累计大分。+ = 轮空。",
     "progressEmpty": "尚无已完成的轮次。",
     "progressColPlace": "名次",
-    "progressKoWinnerRound": "胜者组 第{n}轮",
-    "progressKoLoserRound": "败者组 第{n}轮",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "胜",
     "progressKoLost": "负",
     "progressKoOpen": "未决",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "已退赛",
     "leagueSeasonClub": "俱乐部：{club}",
     "leagueSeasonNoFixtures": "尚未安排比赛。",
-    "leagueSeasonNoTeams": "无队伍。"
+    "leagueSeasonNoTeams": "无队伍。",
+    "noRows": "没有数据。",
+    "upsets": "最大冷门"
   },
   "layoutConfig": {
     "title": "布局配置",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "布赫霍尔茨（团体）",
       "TEAM_SONNEBORN_BERGER": "索伯分（团体）",
       "TEAM_DIRECT_ENCOUNTER": "直接对局（团体）",
-      "TEAM_BERLIN": "柏林计分（团体）"
+      "TEAM_BERLIN": "柏林计分（团体）",
+      "ENCOUNTER_GAME_DIFFERENCE": "局差",
+      "SUM_BUCHHOLZ_VARIABLE": "布赫霍尔茨分总和",
+      "AVG_RECURSIVE_PERFORMANCE": "对手平均表现分"
     },
     "abbreviations": {
       "POINTS": "积分",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "比赛中获得的积分",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "按队伍计算的布赫霍尔茨分",
       "TEAM_SONNEBORN_BERGER": "按队伍计算的索伯分",
       "TEAM_DIRECT_ENCOUNTER": "按同分队伍之间的对抗给它们排名（FIDE C.07 第6条和第13.3条）；数值是排在其后的同分队伍数。",
-      "TEAM_BERLIN": "柏林对平局球队直接交锋的计数（SVW WTO § 15 (2)），可选地在所有比赛中：赢得一局得分为（局 - 局 + 1）分，平局则为一半"
+      "TEAM_BERLIN": "柏林对平局球队直接交锋的计数（SVW WTO § 15 (2)），可选地在所有比赛中：赢得一局得分为（局 - 局 + 1）分，平局则为一半",
+      "ENCOUNTER_GAME_DIFFERENCE": "所有对阵中胜局数减去负局数。"
     },
     "berlinAllMatches": "所有比赛（不仅是直接交锋）",
     "berlinAllMatchesHelp": "未勾选时，仅计算柏林比赛中平局球队相互交锋的比赛次数（SVW WTO § 15 (2)）；勾选，每场球队比赛的总和。",
@@ -1832,7 +1871,7 @@
     "rejected": "已拒绝",
     "noRegistrations": "未找到报名",
     "selectAllPending": "选择所有待审核的报名",
-    "processed": "{count} 份报名已{action}",
+    "processed": "{count} 份报名已{action, select, approved {已批准} other {已拒绝}}",
     "registrationClosed": "报名已截止",
     "registrationNotOpen": "此锦标赛目前尚未开放注册.",
     "deadlinePassed": "报名截止日期已过",
@@ -1947,7 +1986,8 @@
     "games": "对局",
     "photos": "照片",
     "division": "级别联赛",
-    "statistics": "统计"
+    "statistics": "统计",
+    "upsets": "冷门"
   },
   "publicRegistration": {
     "playerDetails": "棋手细节",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "确认结果失败",
     "resultDisputed": "结果有争议。 裁判将复审。",
     "failedDispute": "申诉结果失败",
-    "onlineResultNote": "本局在线进行。对局结束时结果自动录入。"
+    "onlineResultNote": "本局在线进行。对局结束时结果自动录入。",
+    "encounterResultNote": "各局结果由裁判录入。"
   },
   "portalCheckIn": {
     "checkedIn": "已报到",
@@ -2249,7 +2290,8 @@
       "greeting": "{name}，您好：",
       "intro": "你的瑞士管理者账户已经为你建立。 在下面单击以签名 —— 不需要密码 。",
       "cta": "立即登录"
-    }
+    },
+    "registrationNoticeSubject": "新报名：{name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "需要比赛名称",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "未找到存档的锦标赛 。",
     "backToHome": "回到目前的锦标赛",
     "liveNow": "正在直播",
-    "roundOf": "第 {current} 轮，共 {total} 轮",
     "liveTickerTitle": "直播",
     "liveRoundOf": "第 {round} 轮",
     "viewTournament": "查看锦标赛",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "报名已开放",
     "activityEmpty": "最近没有活动",
     "highlightsTitle": "精彩看点",
-    "highlightsEmpty": "暂无精彩看点",
     "highlightDescGeneric": "出色表现",
     "highlightDescGiantSlayer": "击败 {opponentRating} 的对手（自身 {playerRating}）",
     "highlightDescUpsetGiantSlayer": "爆冷战胜 {opponentRating} 的对手（自身 {playerRating}）",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "俱乐部德比",
     "highlightLabelPerfectHalf": "完美半程",
     "highlightLabelBoardHero": "台次英雄",
-    "leaderboardsTitle": "顶尖棋手",
-    "leaderboardsEmpty": "还没有领导板数据",
-    "leaderboardsPoints": "{points} 分",
-    "leaderboardsEvents": "{count} 场比赛",
     "subscribeTitle": "订阅",
     "subscribeIcalLabel": "添加到日历(.ics)",
     "subscribeRssLabel": "RSS 订阅",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "新建锦标赛",
     "newTournamentBlurb": "瑞士制 · 循环赛 · 淘汰赛。<br/>个人或团体。",
     "createTournamentCta": "+ 创建比赛",
-    "explorerPage": "第 {current} 页，共 {total} 页 · {count} 条结果"
+    "explorerPage": "第 {current} 页，共 {total} 页 · {count} 条结果",
+    "heroUpcoming": "下一场赛事",
+    "heroFinished": "最近结束",
+    "roundPaired": "第 {round} 轮已编排",
+    "roundsCompleted": "已完成 {done}/{total} 轮",
+    "intro": "免费的国际象棋比赛软件：编排对局、录入成绩、发布排名。"
   },
   "qrScanner": {
     "cameraError": "启动相机失败 。 请确保获得相机许可 。",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "网上争议解决",
       "disputeContent": "欧洲联盟委员会为网上解决争端提供了一个平台:<a>https://ec.europa.eu/consumers/odr/</a>。 我们既不愿意也不有义务参加消费者仲裁委员会的争端解决程序。",
       "licenseHeading": "软件许可证",
-      "licenseContent": "OpenPairing 是自由软件，依据 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）发布。源代码和完整的许可证文本可在 <a>github.com/tranmh/openpairing</a> 获取。我们没有任何提供、运行、维护或继续开发本软件的义务。",
+      "licenseContent": "OpenPairing 是自由软件，依据 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）发布。源代码和完整的许可证文本可在 <a>{source}</a> 获取。我们没有任何提供、运行、维护或继续开发本软件的义务。",
       "softwareLiabilityHeading": "软件的保证与责任免责声明",
       "softwareLiabilityContent": "本软件按“原样”提供，不附带任何形式的保证。对于无缺陷、持续可用性、对特定用途的适用性或所生成结果（如配对、成绩表和评估）的正确性，均不作任何保证。使用风险自负；用户须自行负责备份其数据并核对结果。在法律允许的范围内，对因使用或无法使用本软件而产生的损害——特别是数据丢失、利润损失或间接后果性损害——概不承担任何责任。责任仅限于故意和重大过失。对生命、身体和健康受到侵害的责任，以及依据产品责任法的责任，不受影响。"
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "无法删除出场名单中的棋手",
     "cannotDeletePlayersInLineups": "无法删除出场名单中的多名棋手",
     "roundForceCompleteMissingLineups": "第 {roundNumber} 轮有未齐备双方出场名单的对阵：{matches}",
-    "boardEditUseLineups": "在使用出场名单的组别中，台次以双方出场名单为准：请在对阵的出场名单对话框中修改出场名单。"
+    "boardEditUseLineups": "在使用出场名单的组别中，台次以双方出场名单为准：请在对阵的出场名单对话框中修改出场名单。",
+    "encounterGameOutOfRange": "不存在第 {game} 局：该对阵共 {games} 局。",
+    "encounterDrawNotAllowed": "不允许和棋：每局必须分出胜负。",
+    "encounterGameNotNeeded": "第 {game} 局无需进行：对阵胜负已定。",
+    "encounterPreviousGameOpen": "请先录入第 {game} 局。",
+    "encounterClearLaterGames": "按此结果对阵会更早结束。请先清除第 {game} 局。",
+    "encounterGameRequired": "该对阵需逐局录入。请选择具体对局。",
+    "encounterNotPlayedHere": "该配对只有一局。",
+    "encounterSettingsLockedAfterRound1": "已有轮次，因此每轮多局的设置已固定。",
+    "swapColorsArmageddonPlayed": "决胜局的颜色只能在对局前确定。请先删除结果。",
+    "boardUsedTwice": "本轮中第 {board} 台被使用了两次。",
+    "fixedBoardTaken": "第 {board} 台已是 {name} 的固定台。",
+    "armageddonBidNotOpen": "此局不能报价。",
+    "armageddonBidClosed": "此局的报价已结束。",
+    "armageddonBidRange": "报价必须在0:01到{max}之间。",
+    "koGamesTeamRoundPaired": "团体赛该轮已编排，局数不能再更改。",
+    "koGamesLaterRound": "下一轮已编排，局数不能再更改。",
+    "koGamesConfirm": "本轮已有结果。更改局数可能改变胜者。结果会保留。是否继续？",
+    "koGamesTiebreakPlayed": "加赛已经进行，局数不能再更改。",
+    "koGamesPlayed": "第{games}局之后的对局已有结果，请先删除。",
+    "koSplitNeedsTwoPerBracket": "每个组别开始时至少需要两名棋手。请更改分配，或让所有人从胜者组开始。",
+    "bracketStartsLocked": "第1轮编排后分配不可更改。"
   },
   "stagesApi": {
     "arbiterMustResolve": "晋级的参赛者在得分和每次破同分中都是平等的。手动选择限定符。",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "已撤销访问凭条"
   },
   "knockout": {
-    "noBracketData": "没有对阵图数据 。",
     "matchLabel": "场{match}·局{game}/{total}",
     "roundLabel": {
       "final": "决赛",
@@ -3894,9 +3955,12 @@
       "roundOf": "{n} 强",
       "grandFinal": "总决赛",
       "grandFinalReset": "总决赛（重赛）",
-      "loserRound": "败者组 第{n}轮",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "季军赛",
-      "placementRound": "排位赛第 {n} 轮"
+      "placementRound": "排位赛第 {n} 轮",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper 决赛",
+      "lowerFinal": "Lower 决赛"
     },
     "tiebreakStageSuffix": {
       "rapid": "快棋加赛",
@@ -3904,8 +3968,8 @@
       "armageddon": "绝杀局"
     },
     "bracketLabel": {
-      "winners": "胜者组",
-      "losers": "败者组",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "总决赛"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "第 {place} 名排位赛",
       "placeSingle": "第 {place} 名",
       "placeRange": "第 {from}–{to} 名"
+    },
+    "table": {
+      "rapid": "快棋 {n}",
+      "blitz": "超快棋 {n}",
+      "forfeitMark": "弃权"
+    },
+    "entry": {
+      "correct": "更改结果",
+      "correctHint": "如果下一场对抗已有结果，则只能手动更改胜者。",
+      "level": "平局。由裁判决定胜者。",
+      "armageddonWhite": "决胜局执白方",
+      "armageddonHint": "和棋计白方 ½ 分、黑方 1 分：黑方晋级。",
+      "clearLaterGames": "此更正使该对抗的后续对局不再需要。已录入的结果将被删除。是否继续？"
+    },
+    "next": {
+      "title": "本轮所有对抗均已决出。下一轮：",
+      "confirm": "确认下一轮"
+    },
+    "tree": {
+      "rounds": "显示轮次",
+      "hide": "隐藏{round}",
+      "show": "显示{round}",
+      "swap": "交换左右",
+      "winnerOf": "{round} 胜者",
+      "loserOf": "{round} 败者",
+      "matchNo": "{round} 第{n}场",
+      "ifNeeded": "如有需要"
+    },
+    "places": {
+      "title": "最终名次"
+    },
+    "saveFailed": "保存失败",
+    "bid": {
+      "title": "竞价执黑",
+      "rule": "双方各报出执黑时愿意使用的时间，最多{max}。报价低者以该时间执黑，和棋即晋级。白方使用全部时间。报价相同则抽签决定。",
+      "label": "您的报价（分:秒）",
+      "send": "报价",
+      "change": "修改报价",
+      "range": "0:01到{max}之间的时间",
+      "mine": "您的报价：{time}。",
+      "waiting": "对手尚未报价。",
+      "opponentReady": "对手已报价。",
+      "youBlack": "您执黑，有{time}。和棋即可。",
+      "youWhite": "您执白，有{time}。黑方有{black}，和棋即可。",
+      "lot": "报价相同：由抽签决定。",
+      "times": "白 {white} · 黑 {black}",
+      "count": "报价：{count}/2",
+      "open": "报价",
+      "placed": "已报价",
+      "again": "重新报价"
+    },
+    "games": {
+      "title": "每轮局数",
+      "hint": "每轮可以有自己的局数。如已有结果，会先询问。"
+    },
+    "starts": {
+      "title": "分配到两个组别",
+      "hint": "默认按种子排名：较强的一半从胜者组开始。第1轮编排前可以移动棋手。每个组别至少需要两人。",
+      "toUpper": "移到胜者组",
+      "toLower": "移到败者组",
+      "reset": "按种子排名分配"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "最后一轮（回合 {round} ）的比赛不能推迟（SVW WTO § 14 (6)）。",
       "POSTPONEMENT_PAST_NEXT_ROUND": "推迟的比赛在下一轮之前进行（SVW WTO § 14 (6)）： {next} 回合的比赛日期为 {nextDay} ，新日期为 {proposed} 。",
       "TEAM_MOVE_STARTED": "{division} 已经进行了一轮比赛，并且其日程安排也算在 {team} 中：只有在任何一方进行一轮比赛之前，球队才会在不同的分区之间移动。首先删除轮次，或者撤回队伍（SVW WTO § 8 (2)）。",
-      "TEAM_MOVE_OTHER_SEASON": "{target} 不是同一联赛赛季的其他赛区（该赛季的团体赛，不是测试副本）： {team} 无法移动到那里。"
+      "TEAM_MOVE_OTHER_SEASON": "{target} 不是同一联赛赛季的其他赛区（该赛季的团体赛，不是测试副本）： {team} 无法移动到那里。",
+      "ENCOUNTER_SETTINGS_LOCKED": "已有轮次，因此每轮多局的设置已固定。",
+      "KO_RESULT_RECALCULATE": "第{roundNumber}轮的一场对局胜者改变。以下已进行的对局受其影响： {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "锦标赛将重新开放并再次显示为进行中，然后配对下一轮。",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "根据规则，该队将被退出，并且这些比赛将被视为弃权输掉（每局比赛均视为对手获胜）。",
       "TEAM_REINSTATE_RESULTS_CHANGED": "球队恢复；变更后的董事会保留其结果，其他损失将被重置。",
       "POSTPONEMENT_LAST_ROUND": "无论如何，比赛都会进行。",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "无论如何，比赛都会推迟到晚些时候。"
+      "POSTPONEMENT_PAST_NEXT_ROUND": "无论如何，比赛都会推迟到晚些时候。",
+      "KO_RESULT_RECALCULATE": "这些对局的成绩将被删除，两个组别重新计算。基于它们的后续轮次将被删除，随后重新编排。此前会自动创建备份。"
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0，双方均判负",
@@ -5205,11 +5333,11 @@
       "created": "测试副本已创建。本比赛保持不变。"
     },
     "fill": {
-      "button": "用随机结果填充",
-      "title": "第 {roundNumber} 轮：随机结果",
-      "description": "本轮每盘尚无结果的对局都会通过常规结果录入获得一个随机结果。轮空保持不变。仅测试副本允许此操作。",
+      "button": "模拟本轮",
+      "title": "模拟第 {roundNumber} 轮",
+      "description": "本轮每盘尚无结果的对局都会通过常规结果录入获得一个随机结果。轮空保持不变。",
       "drawRate": "和棋（%）",
-      "drawRateHint": "较强的棋手（按等级分）获胜更频繁；此比例的对局以和棋结束。",
+      "drawRateHint": "结果遵循国际棋联的 Elo 预期得分表；等级分差距较大时，和棋少于此比例。",
       "seed": "随机种子（可选）",
       "seedPlaceholder": "随机",
       "seedHint": "相同的随机种子会以相同方式再次填充同一轮。",
@@ -5218,7 +5346,8 @@
       "confirm": "填充本轮",
       "working": "正在填充…",
       "done": "第 {roundNumber} 轮：已填充 {filled} 盘对局（随机种子 {seed}）。",
-      "failed": "无法填充本轮。"
+      "failed": "无法填充本轮。",
+      "realWarning": "这是真实赛事：模拟结果会计入排名、等级分和棋手档案。系统会先创建备份。"
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "联系电话",
         "website": "网站"
       },
-      "contactsHidden": "俱乐部的联系方式仅对其创建者、管理员以及赛季中有该俱乐部队伍的组织者可见。"
+      "contactsHidden": "俱乐部的联系方式仅对其创建者、管理员以及赛季中有该俱乐部队伍的组织者可见。",
+      "monthlyLimit": "每月可以创建一个俱乐部。下一个可从 {date} 起创建。",
+      "createHint": "您将自动成为俱乐部的成员和管理员。",
+      "oneClubPerMonth": "每月可以创建一个俱乐部。"
     },
     "venues": {
       "title": "比赛场地",
@@ -7604,5 +7736,149 @@
     "listPages": "列表分页（{total} 名棋手）",
     "matchStruck": "废止（§ 8 (2)）",
     "withdrawalForfeit": "因提款而丧失的损失（§ 8 (2)）"
+  },
+  "encounter": {
+    "title": "每轮对局数",
+    "games": "每场对阵局数",
+    "gamesHelp": "1 = 与平常一样每轮一局。设为 2 至 {max} 时，双方在每轮中对弈多局。",
+    "mode": "对阵模式",
+    "mode_FIXED_GAMES": "固定局数：全部对局都要下完",
+    "mode_BEST_OF": "N 局制胜：胜负一定即结束",
+    "drawsAllowed": "允许和棋",
+    "scoring": "积分榜计分",
+    "scoring_GAMES": "每一局都计分",
+    "scoring_MATCH": "仅总结果计分",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "总结果计分；同分时先比较局差",
+    "pointsWin": "胜局得分",
+    "pointsDraw": "和局得分",
+    "pointsLoss": "负局得分",
+    "pointsHelp": "轮空计 {bye} 分。通用计分制和轮空得分在此不适用。",
+    "lockedHint": "已有轮次，因此每轮多局的设置已固定。",
+    "issue_oddGames": "不允许和棋时，局数必须为奇数。",
+    "issue_pointsOrder": "胜局得分必须高于负局，和局得分不得超出两者之间。",
+    "issue_fideMode": "FIDE 模式下不能每轮多局。",
+    "issue_acceleration": "每轮多局不能与加速编排同时使用。",
+    "issue_onlinePlay": "每轮多局不能与在线对局同时使用。",
+    "entryHint": "所有结果均以左侧棋手的角度记录。每局交换颜色。",
+    "game": "第 {game} 局"
+  },
+  "hall": {
+    "printPairings": "打印对阵表",
+    "printStandings": "打印排名表",
+    "projector": "投影视图",
+    "sorting": "排序",
+    "portrait": "纵向",
+    "landscape": "横向",
+    "printedAt": "打印时间：{date}",
+    "fullscreen": "全屏",
+    "light": "浅色外观",
+    "dark": "深色外观",
+    "connectionLost": "连接中断，显示内容可能已过时"
+  },
+  "clubRating": {
+    "title": "俱乐部等级分",
+    "ranking": "排名",
+    "allModes": "所有时限",
+    "noMembers": "俱乐部还没有成员。",
+    "winDrawLoss": "胜 / 和 / 负",
+    "enterGame": "录入对局",
+    "openGames": "待处理对局",
+    "memberGames": "比赛之外的对局",
+    "noGames": "还没有对局。",
+    "settings": "等级分设置",
+    "history": "等级分走势",
+    "startRating": "初始分",
+    "kFactor": "K 系数",
+    "myColour": "你的执子颜色",
+    "myResult": "你的结果",
+    "outcome": {
+      "won": "胜",
+      "drawn": "和棋",
+      "lost": "负"
+    },
+    "mode": "时限类型",
+    "rule": {
+      "OPPONENT": "对手确认后对局计入。如果对手没有账户，则由管理员确认。",
+      "IMMEDIATE": "对局立即计入。对手可以提出异议，届时由管理员决定。",
+      "ADMIN": "管理员确认后对局计入。"
+    },
+    "status": {
+      "PENDING": "等待确认",
+      "CONFIRMED": "已计入",
+      "DISPUTED": "有异议，不计入",
+      "REJECTED": "已拒绝"
+    },
+    "dispute": "提出异议",
+    "reason": "理由（可选）",
+    "deleteGame": "删除对局？",
+    "variant": "等级分类型",
+    "variantOption": {
+      "PER_MODE": "分开：每种时限各有一个等级分",
+      "COMBINED": "合并：所有对局共用一个等级分，按时限加权（K 系数乘以权重）"
+    },
+    "weight": "权重 {mode}",
+    "confirmation": "比赛之外的对局何时计入？",
+    "recalculated": "初始分、K 系数和权重追溯生效：等级分会根据所有对局重新计算。确认规则只适用于新录入的对局。",
+    "addMember": "添加成员",
+    "left": "已退出",
+    "account": "已关联账户",
+    "noAccount": "无账户",
+    "invite": "邀请链接",
+    "inviteHelp": "把此链接交给该成员。它会将其账户与此条目关联，有效期 14 天，仅可使用一次。",
+    "remove": "移除",
+    "removeHelp": "该成员将从排名中消失并失去访问权限。其对局仍为对手计分。",
+    "takeBack": "重新接纳",
+    "tournaments": "俱乐部比赛",
+    "addTournament": "添加比赛",
+    "addTournamentHelp": "可以选择你主持且尚未属于任何俱乐部的比赛。",
+    "counts": "计入等级分",
+    "matched": "{total} 名棋手中有 {matched} 名已对应成员",
+    "automatic": "自动：{name}",
+    "noMember": "不是成员",
+    "join": "加入俱乐部",
+    "joinAs": "你将把账户 {email} 关联到俱乐部 {club} 的成员 {member}。",
+    "errors": {
+      "inviteInvalid": "此邀请链接无效、已过期或已被使用。",
+      "alreadyMember": "你的账户在该俱乐部已属于另一名成员。",
+      "notAPlayer": "只有已关联账户的成员才能录入对局。",
+      "opponentInvalid": "对手必须是该俱乐部的另一名成员。",
+      "actionNotAllowed": "对此对局已无法执行该操作，或不允许执行。",
+      "gameChanged": "对局在此期间已被修改，请重新查看。",
+      "tournamentTaken": "该比赛已属于一个俱乐部。",
+      "tournamentIsTestCopy": "比赛的测试副本不计入等级分。",
+      "needsArbiter": "只有具有“裁判”角色的账号才能创建比赛。网站管理员可以授予该角色。"
+    },
+    "manage": "成员与设置",
+    "myClubs": "我的俱乐部",
+    "membersOnly": "仅俱乐部成员可见",
+    "seedHelp": "棋手按俱乐部等级分排定种子顺序。"
+  },
+  "count": {
+    "players": "{count}名棋手",
+    "teams": "{count}支队伍",
+    "rounds": "{count}轮",
+    "boards": "{count}台",
+    "matches": "{count, plural, other {# 场团体赛}}"
+  },
+  "helpPage": {
+    "noResults": "未找到结果。请尝试其他或更短的词。"
+  },
+  "a11y": {
+    "language": "语言",
+    "mainNav": "主导航",
+    "footerNav": "页脚",
+    "tournamentSections": "比赛栏目",
+    "progress": "进度"
+  },
+  "upsets": {
+    "title": "最大冷门",
+    "none": "没有等级分较低者获胜的对局。",
+    "showAll": "显示全部（{count}）",
+    "showTop": "只显示前{count}局",
+    "note": "只统计实际对弈的对局，按比赛开始时的等级分计算。等级分不全的对局不列入。"
+  },
+  "playerCard": {
+    "title": "棋手卡片",
+    "noGames": "还没有对局"
   }
 }

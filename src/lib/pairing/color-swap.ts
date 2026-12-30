@@ -1,4 +1,5 @@
 import type { GameResult } from "@/generated/prisma/client";
+import { parseEncounterResults } from "@/lib/encounter/games";
 
 /**
  * Color-swap correction (docs/qa/pairing-color-correction.md).
@@ -44,6 +45,14 @@ export function mirrorResultForColorSwap(result: GameResult): GameResult {
       return exhaustive;
     }
   }
+}
+
+/**
+ * The single games of an encounter, read from the other side: like `result`
+ * they are stored from the row's white player's side. Null when none is stored.
+ */
+export function mirrorEncounterResults(stored: unknown): GameResult[] | null {
+  return parseEncounterResults(stored)?.map(mirrorResultForColorSwap) ?? null;
 }
 
 /**

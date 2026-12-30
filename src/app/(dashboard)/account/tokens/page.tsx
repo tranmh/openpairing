@@ -46,9 +46,9 @@ export default async function AccountTokensPage() {
       {/* min-w-0: grid items default to min-width:auto, so the unwrapped MCP
           JSON snippet would widen the 1fr track past the viewport on mobile. */}
       <div className="bg-2col">
-        <main className="main min-w-0">
+        <div className="main min-w-0">
           <ApiTokensManager initialTokens={tokens} maxActive={MAX_ACTIVE_TOKENS_PER_USER} />
-        </main>
+        </div>
         <aside className="side min-w-0">
           <McpConfigSnippet />
         </aside>

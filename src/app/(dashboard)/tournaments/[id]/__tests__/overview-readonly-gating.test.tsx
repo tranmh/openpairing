@@ -64,6 +64,9 @@ vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => {
     throw new Error("NOT_FOUND");
   }),
+  redirect: vi.fn((to: string) => {
+    throw new Error(`REDIRECT:${to}`);
+  }),
 }));
 
 import TournamentDetailPage from "../page";
@@ -142,10 +145,20 @@ beforeEach(() => vi.clearAllMocks());
 
 describe("/tournaments/[id] overview page — readOnly gating", () => {
   it("returns notFound for a nonexistent tournament", async () => {
+    getTournamentAccess.mockResolvedValue({ readOnly: false });
     db.tournament.findUnique.mockResolvedValue(null);
     await expect(TournamentDetailPage({ params: Promise.resolve({ id: "nope" }) })).rejects.toThrow(
       "NOT_FOUND",
     );
+  });
+
+  it("sends a visitor without access to the public view before reading the tournament", async () => {
+    getTournamentAccess.mockResolvedValue(null);
+    db.tournament.findUnique.mockClear();
+    await expect(TournamentDetailPage({ params: Promise.resolve({ id: "t1" }) })).rejects.toThrow(
+      "REDIRECT:/public/tournaments/t1",
+    );
+    expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 
   it("a writer (readOnly false from getTournamentAccess) gets every mutating affordance", async () => {
@@ -161,7 +174,6 @@ describe("/tournaments/[id] overview page — readOnly gating", () => {
 
   it.each([
     ["READ_ONLY access", { readOnly: true }],
-    ["no access result (defaults to read-only)", null],
   ])("%s hides every mutating affordance, the backup export and edit setup", async (_label, access) => {
     const html = await render(access);
     for (const name of MUTATING) expect(names(html)).not.toContain(name);

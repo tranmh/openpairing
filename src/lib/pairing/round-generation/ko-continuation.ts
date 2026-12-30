@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import {
   aggregateAcrossTiebreakChain,
+  armageddonSlots,
   aggregateTeamAcrossTiebreakChain,
   resolveTiedResults,
   type KoMatchResult,
@@ -12,6 +13,7 @@ import {
   type KoChainSummary,
   type KoContinuationIssue,
 } from "@/lib/knockout/manual-continuation";
+import { lowerStarters } from "@/lib/knockout/split-start";
 import type { BlockInstance } from "@/lib/blocks/response";
 
 interface ChainRound {
@@ -128,9 +130,16 @@ export async function loadKoContinuationBlock(args: {
   if (!winner) return null;
   const loser = doubleElim ? latestOf("LOSER") : null;
 
+  // A split start: who began in the loser bracket is out with the first loss.
+  const starters = team
+    ? new Set<string>()
+    : lowerStarters(rounds.map((r) => ({ ...r, games: r.pairings.map((p) => ({ slot: null, matchNumber: null, a: p.whitePlayerId, b: p.blackPlayerId, aScore: 0, bScore: 0, open: 0 })) })));
+  const losses = countLosses(chains.map((c) => c.summary));
+  for (const id of starters) losses.set(id, (losses.get(id) ?? 0) + 1);
+
   const koTotalRounds = args.koTotalRounds ?? 0;
   const winnerConsumed =
-    loser !== null && koTotalRounds > 0 && (loser.chain[0].koRoundIndex ?? 0) >= koTotalRounds - 1;
+    loser !== null && koTotalRounds > 0 && (loser.chain[0].koRoundIndex ?? 0) - (starters.size > 0 ? 1 : 0) >= koTotalRounds - 1;
 
   const activeIds = new Set(
     team
@@ -143,7 +152,7 @@ export async function loadKoContinuationBlock(args: {
     winner: winner.summary,
     loser: loser?.summary ?? null,
     winnerConsumed,
-    losses: countLosses(chains.map((c) => c.summary)),
+    losses,
     bracketParticipants,
     activeIds,
   });
@@ -220,5 +229,5 @@ function summarize(chain: ChainRound[], team: boolean): KoChainSummary {
   for (let i = chain.length - (armageddon ? 2 : 1); i >= 0; i--) {
     matches = resolveTiedResults(matches, chain[i].koManualResolutions);
   }
-  return summarizeChain(head.roundNumber, headRows, matches, { armageddon });
+  return summarizeChain(head.roundNumber, headRows, matches, { armageddon: team ? armageddon : armageddonSlots(chain) });
 }

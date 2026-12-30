@@ -5,6 +5,7 @@
  */
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
 import { getTournamentAccess } from "@/lib/tournament-access";
 import { loadEventSiblings } from "@/lib/event/siblings";
@@ -34,11 +35,11 @@ export async function loadChromeData(slugOrId: string) {
     where: { tournamentId: tournament.id, active: true },
   });
 
-  // currentRound: the highest IN_PROGRESS round, falling back to the most
-  // recent COMPLETED. Used in the hero meta strip.
-  const inProgress = await db.round.findFirst({
-    where: { tournamentId: tournament.id, status: "IN_PROGRESS" },
-    orderBy: { roundNumber: "desc" },
+  // currentRound: the first paired round still being played (a round robin
+  // pairs all its rounds at once), falling back to the most recent COMPLETED.
+  const paired = await db.round.findFirst({
+    where: { tournamentId: tournament.id, status: { in: ["PAIRED", "IN_PROGRESS"] } },
+    orderBy: { roundNumber: "asc" },
     select: { roundNumber: true },
   });
   const completed = await db.round.findFirst({
@@ -46,7 +47,7 @@ export async function loadChromeData(slugOrId: string) {
     orderBy: { roundNumber: "desc" },
     select: { roundNumber: true },
   });
-  const currentRound = inProgress?.roundNumber ?? completed?.roundNumber;
+  const currentRound = paired?.roundNumber ?? completed?.roundNumber;
   // Number of rounds whose results are final. Used for the unambiguous
   // "rounds played" meta field — distinct from the active round a spectator
   // may be viewing on the pairings tab. A league division that holds captain
@@ -67,8 +68,11 @@ export async function loadChromeData(slugOrId: string) {
       where: { round: { tournamentId: tournament.id } },
     })) > 0;
 
+  const live =
+    tournament.status === "IN_PROGRESS" && (await loadLiveTournamentIds([tournament.id])).has(tournament.id);
+
   return {
-    tournament,
+    tournament: { ...tournament, live },
     basePath,
     editHref,
     playerCount,

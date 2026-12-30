@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Receipt } from "lucide-react";
 import type { FeeStatus } from "@/generated/prisma/client";
 
@@ -12,6 +13,7 @@ interface Props {
 
 export function PortalFeeStatus({ status, amount, currency = "EUR" }: Props) {
   const t = useTranslations("portal.feeStatus");
+  const format = useFormat();
   const tagClass: Record<FeeStatus, string> = {
     PAID: "bg-tag ok",
     UNPAID: "bg-tag warn",
@@ -42,7 +44,7 @@ export function PortalFeeStatus({ status, amount, currency = "EUR" }: Props) {
                 className="mono"
                 style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 2 }}
               >
-                {amount.toFixed(2)} {currency}
+                {format.number(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {currency}
               </div>
             )}
           </div>

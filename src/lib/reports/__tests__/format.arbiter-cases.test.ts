@@ -143,10 +143,10 @@ describe("formatTiebreak — always two decimals", () => {
 describe("REPORT_TYPES — the catalogue of printable reports", () => {
   const keys = REPORT_TYPES.map((r) => r.key);
 
-  it("has 22 report types with unique keys and labels", () => {
-    expect(keys).toHaveLength(22);
-    expect(new Set(keys).size).toBe(22);
-    expect(new Set(REPORT_TYPES.map((r) => r.label)).size).toBe(22);
+  it("has 23 report types with unique keys and labels", () => {
+    expect(keys).toHaveLength(23);
+    expect(new Set(keys).size).toBe(23);
+    expect(new Set(REPORT_TYPES.map((r) => r.label)).size).toBe(23);
   });
 
   it("only the per-round reports ask for a round (pairings, results, standings, standings 2-col, game and match protocols)", () => {

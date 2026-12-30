@@ -46,10 +46,6 @@ const ROOTS = [join(SRC, "components"), join(SRC, "app")];
  */
 const VALUE_NAMED_DIR = "components/pairing/";
 const VALUE_NAMED: Record<string, number> = {
-  // The result select: individual pairings table, knockout round list.
-  ' className="h-8 w-28 mx-auto"': 2,
-  // A team board's result (home perspective).
-  ' className="h-7 w-28 mx-auto text-xs"': 1,
   // A team board's player, home and away column (board order).
   ' className="h-7 w-full text-xs text-left"': 2,
 };

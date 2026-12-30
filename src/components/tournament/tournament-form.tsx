@@ -237,7 +237,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
 
       {tab === "description" && (
         <div className="bg-form-card">
-          <h4>{tTabs("description")}</h4>
+          <h2>{tTabs("description")}</h2>
           <DescriptionTab
             tournamentId={initialData?.id}
             valueDe={values.descriptionDe ?? ""}

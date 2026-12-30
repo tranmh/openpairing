@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Prea multe încercări de pe acest dispozitiv. Așteptați câteva minute și încercați din nou sau întrebați arbitrul.",
     "slipTournamentFinished": "Turneul s-a încheiat: nu se mai emit bonuri de acces noi.",
     "seasonKindLocked": "Acest sezon este legat de sezonul dinainte sau de după: rămâne un sezon de ligă.",
-    "seasonKindHasLeagueData": "Acest sezon conține date de ligă ({squads} intrări în loturi, {officials} oficiali de echipă, {reports} rapoarte de meci): rămâne un sezon de ligă."
+    "seasonKindHasLeagueData": "Acest sezon conține date de ligă ({squads} intrări în loturi, {officials} oficiali de echipă, {reports} rapoarte de meci): rămâne un sezon de ligă.",
+    "encounterPlayerResults": "La mai multe partide pe rundă, arbitrul introduce rezultatele.",
+    "encounterExportUnsupported": "Acest format nu poate conține mai multe partide pe rundă. Folosiți exportul Excel sau DWZ."
   },
   "errorPage": {
     "title": "Ceva nu a mers bine",
@@ -560,23 +562,23 @@
     "printExport": "Tipăriți & exportați",
     "reviewSignups": "Examinați înscrierile",
     "attendanceTracking": "Urmărirea prezenței",
-    "organizer": "Organizator:",
-    "chiefArbiterLabel": "Arbitru principal:",
-    "directorLabel": "Director:",
-    "federationLabel": "Federație:",
-    "dateLabel": "Data:",
-    "ratedFideLabel": "Cotat FIDE:",
-    "ratedNationalLabel": "Cotat național:",
-    "createdByLabel": "Creat de:",
+    "organizer": "Organizator",
+    "chiefArbiterLabel": "Arbitru principal",
+    "directorLabel": "Director",
+    "federationLabel": "Federație",
+    "dateLabel": "Data",
+    "ratedFideLabel": "Cotat FIDE",
+    "ratedNationalLabel": "Cotat național",
+    "createdByLabel": "Creat de",
     "getStartedTitle": "Începeți",
     "getStartedBody": "Turneul dvs. este gol. Alegeți una dintre acțiunile de mai jos pentru a începe.",
     "addPlayersManually": "Adăugați jucători manual",
     "importTrfFile": "Importați un fișier TRF",
     "openSelfRegistration": "Deschideți auto-înscrierea",
     "getStartedHint": "Odată ce jucătorii sunt adăugați, puteți împerechea runda 1.",
-    "locationLabel": "Locație:",
-    "timeControlLabel": "Cadență de joc:",
-    "roundsInfoLabel": "Runde:",
+    "locationLabel": "Locație",
+    "timeControlLabel": "Cadență de joc",
+    "roundsInfoLabel": "Runde",
     "duplicate": "Duplicați",
     "duplicating": "Se duplică...",
     "duplicateFailed": "Duplicarea turneului a eșuat",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} e-mailuri trimise, {failed} eșuate; trimiteți din nou pentru a reîncerca.",
       "error": "Rapoartele nu au putut fi trimise.",
       "notPublishedReason": "Doar după publicare: înainte, portalul jucătorilor și rapoartele nu sunt publice."
-    }
+    },
+    "pairedRoundLabel": "Runda împerecheată",
+    "overdueBadge": "Data de încheiere a trecut",
+    "overdueHint": "Data de încheiere ({date}) a trecut, dar turneul este încă în desfășurare. Introduceți rezultatele lipsă și încheiați turneul sau modificați data de încheiere.",
+    "koRoundGamesHint": "Numărul propriu al unei runde se stabilește pe pagina de împerecheri, la „Partide pe rundă”.",
+    "koPlayAllGames": "Joacă toate partidele",
+    "koPlayAllGamesHelp": "Oprit: meciul se încheie când este decis. Pornit: toate partidele obișnuite se joacă și după aceea.",
+    "koArmageddonBidding": "Licitație pentru negru la armaghedon",
+    "koArmageddonBiddingHelp": "Jucătorii licitează din propriul cont sau la arbitru. Oferta mai mică are negrul și îi ajunge remiza.",
+    "koArmageddonMaxTime": "Timp maxim la armaghedon",
+    "koArmageddonMaxTimeHelp": "În minute și secunde, de ex. 5:00. Este timpul albului și oferta cea mai mare.",
+    "koAllStartUpper": "Toți încep în tabloul superior",
+    "koAllStartUpperHelp": "Dezactivat: jumătatea mai bine cotată începe în tabloul superior, cealaltă direct în cel inferior, unde prima înfrângere elimină. Împărțirea se poate modifica pe pagina de împerecheri înainte de runda 1."
   },
   "tournamentType": {
     "SWISS": "Sistem elvețian",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "Grupele nu au putut fi alocate.",
     "moveGroupKept": "{name} rămâne în grupa {group}: programul îl împerechează deja în runda/rundele {rounds}, așa că grupa {requested} nu a fost aplicată.",
     "moveGroupKeptByes": "{name} rămâne în grupa {group}: pauzele de intrare târzie din runda/rundele {rounds} contează ca împerecheri ale programului, așa că grupa {requested} nu a fost aplicată.",
-    "accessSlipsLink": "Bonuri de acces pentru telefoanele jucătorilor"
+    "accessSlipsLink": "Bonuri de acces pentru telefoanele jucătorilor",
+    "fixedBoard": "Masă fixă",
+    "fixedBoardHint": "Se păstrează în fiecare rundă. Toate celelalte perechi merg la mesele libere."
   },
   "playerImport": {
     "title": "Importă jucători din CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "Scorul meciului ia în calcul rezultatul oficial",
     "officialScoreBoard": "oficial: {result}",
     "lineupsNotPublic": "Formațiile nu au fost încă publicate.",
-    "matchStruck": "Anulat: o echipă s-a retras, acest meci nu este luat în calcul pentru nimeni (SVW WTO § 8 (2))."
+    "matchStruck": "Anulat: o echipă s-a retras, acest meci nu este luat în calcul pentru nimeni (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Taste: 1 = câștigă stânga, 0 = câștigă dreapta, 2 sau 5 = remiză. Apoi selecția trece la partida următoare.",
+      "order": "Ordinea introducerii",
+      "byMatch": "Meci cu meci",
+      "byGame": "Întâi partida 1 din toate meciurile, apoi partida 2"
+    },
+    "board": {
+      "changeLabel": "Schimbă masa {board}",
+      "failed": "Masa nu a putut fi schimbată.",
+      "swapped": "Mesele {a} și {b} au fost schimbate între ele.",
+      "conflict": "{a} are masa fixă {boardA}, {b} are masa fixă {boardB}. Se joacă la masa {board}. Vă rugăm să decideți.",
+      "elsewhere": "{name} are masa fixă {fixed}, dar stă la masa {board}.",
+      "use": "Mută la masa {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Administrează excluderile",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Celulă: locul adversarului în acest tabel și punctele individuale obținute; dedesubt punctele de meci cumulate după rundă. + = liber.",
     "progressEmpty": "Nicio rundă încheiată încă.",
     "progressColPlace": "Loc",
-    "progressKoWinnerRound": "Câștigători R{n}",
-    "progressKoLoserRound": "Învinși R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "câștigat",
     "progressKoLost": "pierdut",
     "progressKoOpen": "deschis",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "retrasă",
     "leagueSeasonClub": "Club: {club}",
     "leagueSeasonNoFixtures": "Încă nu există meciuri programate.",
-    "leagueSeasonNoTeams": "Nicio echipă."
+    "leagueSeasonNoTeams": "Nicio echipă.",
+    "noRows": "Nu există date.",
+    "upsets": "Cele mai mari surprize"
   },
   "layoutConfig": {
     "title": "Configurarea aspectului",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (Echipă)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (Echipă)",
       "TEAM_DIRECT_ENCOUNTER": "Întâlnire directă (Echipă)",
-      "TEAM_BERLIN": "Punctaj berlinez (Echipă)"
+      "TEAM_BERLIN": "Punctaj berlinez (Echipă)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Diferența de partide",
+      "SUM_BUCHHOLZ_VARIABLE": "Suma valorilor Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Performanța medie a adversarilor"
     },
     "abbreviations": {
       "POINTS": "Pct",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucE",
       "TEAM_SONNEBORN_BERGER": "SBE",
       "TEAM_DIRECT_ENCOUNTER": "IDE",
-      "TEAM_BERLIN": "PBE"
+      "TEAM_BERLIN": "PBE",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Puncte obținute în turneu",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz calculat la nivel de echipă",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger calculat la nivel de echipă",
       "TEAM_DIRECT_ENCOUNTER": "Ordonează echipele la egalitate după meciurile dintre ele (FIDE C.07 art. 6 și 13.3); valoarea este numărul echipelor la egalitate clasate în urmă.",
-      "TEAM_BERLIN": "Numărul de la Berlin al întâlnirilor directe ale echipelor aflate la egalitate (SVW WTO § 15 (2)), opțional pentru toate meciurile: o tablă câștigată valorează (tablete − tablă + 1) puncte, o remiză jumătate din aceasta"
+      "TEAM_BERLIN": "Numărul de la Berlin al întâlnirilor directe ale echipelor aflate la egalitate (SVW WTO § 15 (2)), opțional pentru toate meciurile: o tablă câștigată valorează (tablete − tablă + 1) puncte, o remiză jumătate din aceasta",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partide câștigate minus partide pierdute în toate întâlnirile."
     },
     "berlinAllMatches": "Peste toate meciurile (nu doar intalnirile directe)",
     "berlinAllMatchesHelp": "Nebifat, contează doar numărul Berlin al meciurilor jucate de echipele aflate la egalitate între ele (SVW WTO § 15 (2)); bifată, suma pentru fiecare meci de echipă.",
@@ -1832,7 +1871,7 @@
     "rejected": "RESPINSĂ",
     "noRegistrations": "Nu s-au găsit înscrieri",
     "selectAllPending": "Selectează toate înscrierile în așteptare",
-    "processed": "{count} înscriere(i) {action}",
+    "processed": "{count} înscriere(i) {action, select, approved {aprobate} other {respinse}}",
     "registrationClosed": "Înscrieri închise",
     "registrationNotOpen": "Înscrierile pentru acest turneu nu sunt deschise în prezent.",
     "deadlinePassed": "Termenul limită de înscriere a trecut",
@@ -1947,7 +1986,8 @@
     "games": "Partide",
     "photos": "Fotografii",
     "division": "Divizie",
-    "statistics": "Statistici"
+    "statistics": "Statistici",
+    "upsets": "Surprize"
   },
   "publicRegistration": {
     "playerDetails": "Detalii jucător",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Confirmarea rezultatului a eșuat",
     "resultDisputed": "Rezultat contestat. Arbitrul va verifica.",
     "failedDispute": "Contestarea rezultatului a eșuat",
-    "onlineResultNote": "Această partidă se joacă online. Rezultatul este introdus automat la încheierea partidei."
+    "onlineResultNote": "Această partidă se joacă online. Rezultatul este introdus automat la încheierea partidei.",
+    "encounterResultNote": "Arbitrul introduce rezultatele partidelor."
   },
   "portalCheckIn": {
     "checkedIn": "Prezență confirmată",
@@ -2249,7 +2290,8 @@
       "greeting": "Bună {name},",
       "intro": "Contul tău OpenPairing a fost creat pentru tine. Apasă mai jos pentru a te conecta — fără parolă.",
       "cta": "Conectează-te acum"
-    }
+    },
+    "registrationNoticeSubject": "Înscriere nouă: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Numele turneului este obligatoriu",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "Nu s-au găsit turnee arhivate.",
     "backToHome": "Înapoi la turneele curente",
     "liveNow": "În direct acum",
-    "roundOf": "Runda {current} din {total}",
     "liveTickerTitle": "În direct",
     "liveRoundOf": "Runda {round}",
     "viewTournament": "Vezi turneul",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Înscrieri deschise",
     "activityEmpty": "Încă nu există activitate recentă",
     "highlightsTitle": "Momente importante",
-    "highlightsEmpty": "Încă nu există momente importante",
     "highlightDescGeneric": "Performanță remarcabilă",
     "highlightDescGiantSlayer": "Victorie împotriva unui {opponentRating} (cotat {playerRating})",
     "highlightDescUpsetGiantSlayer": "Victorie surpriză împotriva unui {opponentRating} (cotat {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Derby de club",
     "highlightLabelPerfectHalf": "Jumătate perfectă",
     "highlightLabelBoardHero": "Eroul mesei",
-    "leaderboardsTitle": "Cei mai buni jucători",
-    "leaderboardsEmpty": "Încă nu există date pentru clasament",
-    "leaderboardsPoints": "{points} pct.",
-    "leaderboardsEvents": "{count} evenimente",
     "subscribeTitle": "Abonează-te",
     "subscribeIcalLabel": "Adaugă în calendar (.ics)",
     "subscribeRssLabel": "Flux RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Turneu nou",
     "newTournamentBlurb": "Elvețian · Fiecare-cu-fiecare · KO.<br/>Individual sau pe echipe.",
     "createTournamentCta": "+ Creează turneu",
-    "explorerPage": "Pagina {current} din {total} · {count} rezultate"
+    "explorerPage": "Pagina {current} din {total} · {count} rezultate",
+    "heroUpcoming": "Următorul turneu",
+    "heroFinished": "Ultimul turneu încheiat",
+    "roundPaired": "Runda {round} împerecheată",
+    "roundsCompleted": "{done} din {total} runde încheiate",
+    "intro": "Software gratuit pentru turnee de șah: faceți împerecherile, introduceți rezultatele, publicați clasamentele."
   },
   "qrScanner": {
     "cameraError": "Pornirea camerei a eșuat. Te rugăm să te asiguri că permisiunile camerei sunt acordate.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Soluționarea online a litigiilor",
       "disputeContent": "Comisia Europeană pune la dispoziție o platformă pentru soluționarea online a litigiilor (SOL): <a>https://ec.europa.eu/consumers/odr/</a>. Nu suntem nici dispuși, nici obligați să participăm la o procedură de soluționare a litigiilor în fața unui organism de conciliere a consumatorilor.",
       "licenseHeading": "Licența software",
-      "licenseContent": "OpenPairing este software liber, publicat sub licența GNU Affero General Public License, versiunea 3 (AGPL-3.0). Codul sursă și textul integral al licenței sunt disponibile la <a>github.com/tranmh/openpairing</a>. Nu există nicio obligație de a furniza, opera, întreține sau dezvolta în continuare software-ul.",
+      "licenseContent": "OpenPairing este software liber, publicat sub licența GNU Affero General Public License, versiunea 3 (AGPL-3.0). Codul sursă și textul integral al licenței sunt disponibile la <a>{source}</a>. Nu există nicio obligație de a furniza, opera, întreține sau dezvolta în continuare software-ul.",
       "softwareLiabilityHeading": "Excluderea garanției și a răspunderii pentru software",
       "softwareLiabilityContent": "Software-ul este furnizat \"ca atare\", fără nicio garanție. Nu se oferă nicio garanție privind lipsa defectelor, disponibilitatea continuă, adecvarea pentru un anumit scop sau corectitudinea rezultatelor produse (de ex. împerecheri, clasamente și evaluări). Utilizarea se face pe propriul risc; utilizatorii sunt ei înșiși responsabili de salvarea datelor lor și de verificarea rezultatelor. Răspunderea pentru daunele rezultate din utilizarea sau imposibilitatea utilizării software-ului — în special pierderea de date, pierderea de profit sau daunele indirecte — este exclusă în măsura permisă de lege. Răspunderea este limitată la intenție și culpă gravă. Răspunderea pentru vătămarea vieții, integrității corporale și sănătății, precum și în temeiul legislației privind răspunderea pentru produse, rămâne neafectată."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Nu se poate șterge un jucător menționat într-o formație",
     "cannotDeletePlayersInLineups": "Nu se pot șterge jucători menționați în formații",
     "roundForceCompleteMissingLineups": "Runda {roundNumber} are meciuri fără ambele formații: {matches}",
-    "boardEditUseLineups": "Într-o divizie cu formații, mesele urmează cele două formații: modifică formația în dialogul de formație al meciului."
+    "boardEditUseLineups": "Într-o divizie cu formații, mesele urmează cele două formații: modifică formația în dialogul de formație al meciului.",
+    "encounterGameOutOfRange": "Partida {game} nu există: întâlnirea are {games} partide.",
+    "encounterDrawNotAllowed": "Remizele nu sunt permise: fiecare partidă trebuie să aibă un câștigător.",
+    "encounterGameNotNeeded": "Partida {game} nu este necesară: întâlnirea este deja decisă.",
+    "encounterPreviousGameOpen": "Introduceți mai întâi partida {game}.",
+    "encounterClearLaterGames": "Cu acest rezultat întâlnirea s-ar încheia mai devreme. Ștergeți mai întâi partida {game}.",
+    "encounterGameRequired": "Această întâlnire se introduce partidă cu partidă. Alegeți partida.",
+    "encounterNotPlayedHere": "Această împerechere are o singură partidă.",
+    "encounterSettingsLockedAfterRound1": "Există deja o rundă, deci setările pentru mai multe partide pe rundă sunt fixate.",
+    "swapColorsArmageddonPlayed": "Culorile la Armaghedon se pot stabili doar înainte de partidă. Ștergeți mai întâi rezultatul.",
+    "boardUsedTwice": "Masa {board} este folosită de două ori în această rundă.",
+    "fixedBoardTaken": "Masa {board} este deja masa fixă a jucătorului {name}.",
+    "armageddonBidNotOpen": "La această partidă nu se poate licita.",
+    "armageddonBidClosed": "Licitația pentru această partidă s-a încheiat.",
+    "armageddonBidRange": "Oferta trebuie să fie între 0:01 și {max}.",
+    "koGamesTeamRoundPaired": "Runda pe echipe este deja împerecheată. Numărul de partide nu mai poate fi schimbat.",
+    "koGamesLaterRound": "Runda următoare este deja împerecheată. Numărul de partide nu mai poate fi schimbat.",
+    "koGamesConfirm": "Runda are deja rezultate. Alt număr de partide poate schimba câștigători. Rezultatele se păstrează. Continuați?",
+    "koGamesTiebreakPlayed": "S-a jucat deja un baraj. Numărul de partide nu mai poate fi schimbat.",
+    "koGamesPlayed": "O partidă după partida {games} are deja rezultat. Ștergeți-l întâi.",
+    "koSplitNeedsTwoPerBracket": "Fiecare tablou are nevoie de cel puțin doi jucători la început. Modificați împărțirea sau lăsați-i pe toți să înceapă în tabloul superior.",
+    "bracketStartsLocked": "Împărțirea este fixată de la împerecherea rundei 1."
   },
   "stagesApi": {
     "arbiterMustResolve": "Participanții de la limita de calificare sunt egali la punctaj și la fiecare departajare. Alegeți manual jucătorii calificați.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Bonuri de acces revocate"
   },
   "knockout": {
-    "noBracketData": "Niciun fel de date despre tablou încă.",
     "matchLabel": "M{match}·P{game}/{total}",
     "roundLabel": {
       "final": "Finală",
@@ -3894,9 +3955,12 @@
       "roundOf": "Turul celor {n}",
       "grandFinal": "Marea finală",
       "grandFinalReset": "Marea finală (rejucare)",
-      "loserRound": "Învinși R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Meci pentru locul trei",
-      "placementRound": "Plasare runda {n}"
+      "placementRound": "Plasare runda {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Finală",
+      "lowerFinal": "Lower – Finală"
     },
     "tiebreakStageSuffix": {
       "rapid": "Departajare la rapid",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Tabloul câștigătorilor",
-      "losers": "Tabloul învinșilor",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Marea finală"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Meci pentru locul {place}",
       "placeSingle": "Așezați {place}",
       "placeRange": "Locuri {from} – {to}"
+    },
+    "table": {
+      "rapid": "Rapid {n}",
+      "blitz": "Blitz {n}",
+      "forfeitMark": "np"
+    },
+    "entry": {
+      "correct": "Modifică rezultatul",
+      "correctHint": "Dacă meciul următor are deja un rezultat, câștigătorul poate fi schimbat doar manual.",
+      "level": "Egalitate. Arbitrul decide câștigătorul.",
+      "armageddonWhite": "Albul la Armaghedon",
+      "armageddonHint": "Remiza valorează ½ pentru alb și 1 pentru negru: negrul merge mai departe.",
+      "clearLaterGames": "Prin această corectură, partidele ulterioare ale meciului devin inutile. Rezultatele introduse vor fi șterse. Continuați?"
+    },
+    "next": {
+      "title": "Toate meciurile acestei runde sunt decise. Runda următoare:",
+      "confirm": "Confirmă runda următoare"
+    },
+    "tree": {
+      "rounds": "Afișează rundele",
+      "hide": "Ascunde {round}",
+      "show": "Afișează {round}",
+      "swap": "Schimbă părțile",
+      "winnerOf": "Câștigător {round}",
+      "loserOf": "Învins {round}",
+      "matchNo": "{round}, meci {n}",
+      "ifNeeded": "dacă e nevoie"
+    },
+    "places": {
+      "title": "Clasament final"
+    },
+    "saveFailed": "Salvarea a eșuat",
+    "bid": {
+      "title": "Licitație pentru negru",
+      "rule": "Ambii jucători oferă un timp pentru a juca cu negrul, cel mult {max}. Oferta mai mică are negrul cu acest timp și îi ajunge remiza. Albul joacă cu timpul întreg. La egalitate decide tragerea la sorți.",
+      "label": "Oferta dvs. (min:s)",
+      "send": "Licitează",
+      "change": "Modifică oferta",
+      "range": "Un timp între 0:01 și {max}",
+      "mine": "Oferta dvs.: {time}.",
+      "waiting": "Oferta adversarului lipsește încă.",
+      "opponentReady": "Adversarul a licitat.",
+      "youBlack": "Aveți negrul și {time}. Vă ajunge remiza.",
+      "youWhite": "Aveți albul și {time}. Negrul are {black} și îi ajunge remiza.",
+      "lot": "Oferte egale: au decis sorții.",
+      "times": "Alb {white} · Negru {black}",
+      "count": "Oferte: {count} din 2",
+      "open": "Oferte",
+      "placed": "a licitat",
+      "again": "Licitează din nou"
+    },
+    "games": {
+      "title": "Partide pe rundă",
+      "hint": "Fiecare rundă poate avea propriul număr de partide. Dacă există deja rezultate, se cere mai întâi confirmarea."
+    },
+    "starts": {
+      "title": "Împărțirea pe tablouri",
+      "hint": "Implicit după capii de serie: jumătatea mai bună începe sus. Puteți muta jucători până la împerecherea rundei 1. Fiecare tablou are nevoie de cel puțin doi.",
+      "toUpper": "În tabloul superior",
+      "toLower": "În tabloul inferior",
+      "reset": "Împarte după capii de serie"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Un meci din ultima rundă (runda {round}) nu poate fi amânat (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Un meci amânat se joacă înainte de runda următoare (SVW WTO § 14 (6)): runda {next} este programată pe {nextDay}, noua dată este {proposed}.",
       "TEAM_MOVE_STARTED": "{division} are deja o rundă, iar programul său contează {team}: o echipă trece între divizii numai înainte ca oricare dintre ele să aibă o rundă. Ștergeți mai întâi rundele sau retrageți echipa (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} nu este o altă divizie a aceluiași sezon de ligă (un turneu de echipe al sezonului, nu o copie de test): {team} nu se poate muta acolo."
+      "TEAM_MOVE_OTHER_SEASON": "{target} nu este o altă divizie a aceluiași sezon de ligă (un turneu de echipe al sezonului, nu o copie de test): {team} nu se poate muta acolo.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Există deja o rundă, deci setările pentru mai multe partide pe rundă sunt fixate.",
+      "KO_RESULT_RECALCULATE": "Un meci din runda {roundNumber} primește alt câștigător. De el depind meciuri deja jucate: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turneul este redeschis și afișat din nou ca în desfășurare, apoi se împerechează runda următoare.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "Echipa este retrasă și aceste meciuri sunt scrise pierdute prin forfeit pentru ea (fiecare tablă este o victorie forfeit pentru adversar), aprobată prin regulă.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "Echipa este reintegrată; tablele schimbate își păstrează rezultatele, celelalte pierderi sunt resetate.",
       "POSTPONEMENT_LAST_ROUND": "Meciul se muta oricum.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "Meciul se mută oricum la data ulterioară."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "Meciul se mută oricum la data ulterioară.",
+      "KO_RESULT_RECALCULATE": "Rezultatele acestor meciuri se șterg și ambele tablouri se recalculează. Rundele ulterioare bazate pe ele se șterg și apoi se împerechează din nou. Înainte se creează automat o copie de siguranță."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, ambele părți pierd prin neprezentare",
@@ -5205,11 +5333,11 @@
       "created": "Copia de test a fost creată. Acest turneu a rămas neschimbat."
     },
     "fill": {
-      "button": "Completați cu rezultate aleatorii",
-      "title": "Runda {roundNumber}: rezultate aleatorii",
-      "description": "Fiecare partidă din această rundă fără rezultat primește un rezultat aleatoriu prin introducerea normală a rezultatelor. Bye-urile rămân așa cum sunt. Acest lucru este posibil doar într-o copie de test.",
+      "button": "Simulați runda",
+      "title": "Simulați runda {roundNumber}",
+      "description": "Fiecare partidă din această rundă fără rezultat primește un rezultat aleatoriu prin introducerea normală a rezultatelor. Bye-urile rămân așa cum sunt.",
       "drawRate": "Remize (%)",
-      "drawRateHint": "Jucătorul mai puternic câștigă mai des (după rating); această proporție din partide se încheie remiză.",
+      "drawRateHint": "Rezultatele urmează tabelul FIDE al scorului așteptat Elo; la o diferență mare de rating sunt mai puține remize decât această proporție.",
       "seed": "Valoare inițială (opțional)",
       "seedPlaceholder": "aleatoriu",
       "seedHint": "Aceeași valoare inițială completează din nou aceeași rundă în același mod.",
@@ -5218,7 +5346,8 @@
       "confirm": "Completați runda",
       "working": "Se completează…",
       "done": "Runda {roundNumber}: {filled} partide completate (valoare inițială {seed}).",
-      "failed": "Runda nu a putut fi completată."
+      "failed": "Runda nu a putut fi completată.",
+      "realWarning": "Acesta este un turneu real: rezultatele simulate contează în clasament, ratinguri și profilurile jucătorilor. Mai întâi se creează o copie de rezervă."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telefon de contact",
         "website": "Site web"
       },
-      "contactsHidden": "Datele de contact ale clubului sunt vizibile creatorului său, administratorilor și organizatorilor în al căror sezon joacă o echipă a acestui club."
+      "contactsHidden": "Datele de contact ale clubului sunt vizibile creatorului său, administratorilor și organizatorilor în al căror sezon joacă o echipă a acestui club.",
+      "monthlyLimit": "Puteți crea un club pe lună. Următorul este posibil începând cu {date}.",
+      "createHint": "Deveniți automat membru și administrator al clubului.",
+      "oneClubPerMonth": "Puteți crea un club pe lună."
     },
     "venues": {
       "title": "Săli de joc",
@@ -7604,5 +7736,149 @@
     "listPages": "Paginile listei ({total} jucători)",
     "matchStruck": "Anulat (§ 8 (2))",
     "withdrawalForfeit": "Pierdut prin pierdere la retragere (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partide pe rundă",
+    "games": "Partide pe întâlnire",
+    "gamesHelp": "1 = o partidă pe rundă, ca de obicei. De la 2 la {max}, cei doi adversari joacă mai multe partide în fiecare rundă.",
+    "mode": "Modul întâlnirii",
+    "mode_FIXED_GAMES": "Număr fix: se joacă toate partidele",
+    "mode_BEST_OF": "Cel mai bun din N: se încheie imediat ce întâlnirea este decisă",
+    "drawsAllowed": "Remize permise",
+    "scoring": "Punctaj în clasament",
+    "scoring_GAMES": "Fiecare partidă aduce puncte",
+    "scoring_MATCH": "Doar rezultatul general aduce puncte",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Rezultatul general; la egalitate, întâi diferența de partide",
+    "pointsWin": "Puncte pentru victorie",
+    "pointsDraw": "Puncte pentru remiză",
+    "pointsLoss": "Puncte pentru înfrângere",
+    "pointsHelp": "O rundă liberă valorează {bye} puncte. Sistemul general de punctaj și punctele pentru liber nu se aplică aici.",
+    "lockedHint": "Există deja o rundă, deci setările pentru mai multe partide pe rundă sunt fixate.",
+    "issue_oddGames": "Fără remize, numărul de partide trebuie să fie impar.",
+    "issue_pointsOrder": "O victorie trebuie să valoreze mai mult decât o înfrângere, iar o remiză nu poate fi în afara acestor valori.",
+    "issue_fideMode": "Mai multe partide pe rundă nu sunt posibile în modul FIDE.",
+    "issue_acceleration": "Mai multe partide pe rundă nu pot fi combinate cu împerecherea accelerată.",
+    "issue_onlinePlay": "Mai multe partide pe rundă nu pot fi combinate cu jocul online.",
+    "entryHint": "Toate rezultatele sunt din perspectiva jucătorului din stânga. Culorile alternează de la o partidă la alta.",
+    "game": "Partida {game}"
+  },
+  "hall": {
+    "printPairings": "Tipărește împerecherile",
+    "printStandings": "Tipărește clasamentul",
+    "projector": "Vizualizare pentru proiector",
+    "sorting": "Sortare",
+    "portrait": "Portret",
+    "landscape": "Peisaj",
+    "printedAt": "Tipărit: {date}",
+    "fullscreen": "Ecran complet",
+    "light": "Aspect luminos",
+    "dark": "Aspect întunecat",
+    "connectionLost": "Fără conexiune, afișajul poate fi depășit"
+  },
+  "clubRating": {
+    "title": "Elo-ul clubului",
+    "ranking": "Clasament",
+    "allModes": "Toate ritmurile de joc",
+    "noMembers": "Clubul nu are încă membri.",
+    "winDrawLoss": "Victorii / remize / înfrângeri",
+    "enterGame": "Introdu partida",
+    "openGames": "Partide deschise",
+    "memberGames": "Partide în afara turneelor",
+    "noGames": "Nicio partidă încă.",
+    "settings": "Setări Elo",
+    "history": "Evoluția Elo",
+    "startRating": "Valoare inițială",
+    "kFactor": "Factor K",
+    "myColour": "Culoarea ta",
+    "myResult": "Rezultatul tău",
+    "outcome": {
+      "won": "Câștigată",
+      "drawn": "Remiză",
+      "lost": "Pierdută"
+    },
+    "mode": "Ritm de joc",
+    "rule": {
+      "OPPONENT": "Partida contează după ce adversarul o confirmă. Dacă nu are cont, confirmă un administrator.",
+      "IMMEDIATE": "Partida contează imediat. Adversarul poate contesta, apoi decide un administrator.",
+      "ADMIN": "Partida contează după ce o confirmă un administrator."
+    },
+    "status": {
+      "PENDING": "Așteaptă confirmarea",
+      "CONFIRMED": "Contează",
+      "DISPUTED": "Contestată, nu contează",
+      "REJECTED": "Respinsă"
+    },
+    "dispute": "Contestă",
+    "reason": "Motiv (opțional)",
+    "deleteGame": "Ștergi partida?",
+    "variant": "Tip de Elo",
+    "variantOption": {
+      "PER_MODE": "Separat: câte un Elo pentru fiecare ritm de joc",
+      "COMBINED": "Comun: un singur Elo, ponderat după ritmul de joc (factorul K ori ponderea)"
+    },
+    "weight": "Pondere {mode}",
+    "confirmation": "Când contează o partidă în afara unui turneu?",
+    "recalculated": "Valoarea inițială, factorul K și ponderile se aplică retroactiv: Elo-ul se recalculează din toate partidele. Regula de confirmare se aplică doar partidelor noi.",
+    "addMember": "Adaugă membru",
+    "left": "Plecat",
+    "account": "Cont conectat",
+    "noAccount": "Fără cont",
+    "invite": "Link de invitație",
+    "inviteHelp": "Dă acest link membrului. Îi leagă contul de această înregistrare, este valabil 14 zile și o singură dată.",
+    "remove": "Elimină",
+    "removeHelp": "Membrul dispare din clasament și pierde accesul. Partidele lui contează în continuare pentru adversari.",
+    "takeBack": "Reprimește",
+    "tournaments": "Turneele clubului",
+    "addTournament": "Adaugă turneu",
+    "addTournamentHelp": "Poți alege turnee pe care le conduci și care nu aparțin încă niciunui club.",
+    "counts": "Contează pentru Elo",
+    "matched": "{matched} din {total} jucători sunt asociați cu membri",
+    "automatic": "Automat: {name}",
+    "noMember": "Nu este membru",
+    "join": "Intră în club",
+    "joinAs": "Îți legi contul {email} de membrul {member} al clubului {club}.",
+    "errors": {
+      "inviteInvalid": "Acest link de invitație este nevalid, expirat sau deja folosit.",
+      "alreadyMember": "Contul tău aparține deja altui membru al acestui club.",
+      "notAPlayer": "Doar membrii cu cont conectat pot introduce partide.",
+      "opponentInvalid": "Adversarul trebuie să fie alt membru al acestui club.",
+      "actionNotAllowed": "Acest lucru nu mai este posibil sau permis pentru această partidă.",
+      "gameChanged": "Partida a fost modificată între timp. Verific-o din nou.",
+      "tournamentTaken": "Acest turneu aparține deja unui club.",
+      "tournamentIsTestCopy": "Copiile de test ale turneelor nu contează pentru Elo.",
+      "needsArbiter": "Doar un cont cu rolul „Arbitru” poate crea turnee. Îl poate acorda un administrator al site-ului."
+    },
+    "manage": "Membri și setări",
+    "myClubs": "Cluburile mele",
+    "membersOnly": "Vizibil doar pentru membrii clubului",
+    "seedHelp": "Jucătorii sunt ordonați după Elo-ul clubului."
+  },
+  "count": {
+    "players": "{count, plural, one {# jucător} few {# jucători} other {# de jucători}}",
+    "teams": "{count, plural, one {# echipă} few {# echipe} other {# de echipe}}",
+    "rounds": "{count, plural, one {# rundă} few {# runde} other {# de runde}}",
+    "boards": "{count, plural, one {# masă} few {# mese} other {# de mese}}",
+    "matches": "{count, plural, one {# meci} few {# meciuri} other {# de meciuri}}"
+  },
+  "helpPage": {
+    "noResults": "Niciun rezultat. Încercați alt cuvânt sau unul mai scurt."
+  },
+  "a11y": {
+    "language": "Limbă",
+    "mainNav": "Navigare principală",
+    "footerNav": "Subsol",
+    "tournamentSections": "Secțiunile turneului",
+    "progress": "Progres"
+  },
+  "upsets": {
+    "title": "Cele mai mari surprize",
+    "none": "Nicio partidă câștigată de jucătorul cu rating mai mic.",
+    "showAll": "Afișează toate ({count})",
+    "showTop": "Doar primele {count}",
+    "note": "Contează doar partidele jucate la tablă, cu ratingul de la începutul turneului. Lipsesc partidele fără rating complet."
+  },
+  "playerCard": {
+    "title": "Fișa jucătorului",
+    "noGames": "Încă nicio partidă"
   }
 }

@@ -52,7 +52,7 @@ export function ClubForm({ mode, initialData, readOnly = false, contactsHidden =
           return;
         }
         toast.success(t("clubs.saved"));
-        router.push(`/league/clubs/${r.data.id}`);
+        router.push(`/league/my/clubs/${r.data.id}/tournaments`);
       } else if (initialData) {
         const r = await updateClub(initialData.id, values);
         if (!r.ok) {
@@ -88,7 +88,7 @@ export function ClubForm({ mode, initialData, readOnly = false, contactsHidden =
   return (
     <form onSubmit={handleSubmit(onSubmit)} data-testid="club-form">
       <fieldset disabled={readOnly || busy} className="bg-form-card" style={{ border: 0 }}>
-        <h4>{t("clubs.details")}</h4>
+        <h2>{t("clubs.details")}</h2>
         {readOnly && <p style={{ color: "var(--bg-muted)" }}>{t("clubs.readOnly")}</p>}
         {contactsHidden && (
           <p style={{ color: "var(--bg-muted)" }} data-testid="club-contacts-hidden">

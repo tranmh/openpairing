@@ -72,7 +72,7 @@ export async function loadRound(tournamentId: string, roundNumber: number, optio
     },
     include: {
       pairings: {
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
         include: {
           whitePlayer: PLAYER_SELECT,
           blackPlayer: PLAYER_SELECT,

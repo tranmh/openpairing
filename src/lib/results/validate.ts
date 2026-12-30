@@ -9,6 +9,7 @@
  * route translates it into the 400 body. No user-facing strings live here.
  */
 import type { GameResult } from "@/generated/prisma/client";
+import type { EncounterResultError } from "./encounter-entry";
 import { boardWhiteIsHome } from "@/lib/pairing/team-score";
 import { isLockingOnlineGame, type OnlineGameRef } from "@/lib/pairing/locked-games";
 
@@ -21,7 +22,8 @@ export type ResultValidationError =
   | { code: "cannotChangeLineupAfterResult"; params?: undefined }
   | { code: "playerNotInHomeTeam"; params: { playerId: string } }
   | { code: "playerNotInAwayTeam"; params: { playerId: string } }
-  | { code: "duplicatePlayerOnBoards"; params?: undefined };
+  | { code: "duplicatePlayerOnBoards"; params?: undefined }
+  | EncounterResultError;
 
 /**
  * Every code a validator here can return (exhaustive both ways: the object
@@ -37,6 +39,13 @@ export const RESULT_VALIDATION_CODES = Object.keys({
   playerNotInHomeTeam: true,
   playerNotInAwayTeam: true,
   duplicatePlayerOnBoards: true,
+  encounterGameOutOfRange: true,
+  encounterDrawNotAllowed: true,
+  encounterGameNotNeeded: true,
+  encounterPreviousGameOpen: true,
+  encounterClearLaterGames: true,
+  encounterGameRequired: true,
+  encounterNotPlayedHere: true,
 } satisfies Record<ResultValidationError["code"], true>);
 
 /**

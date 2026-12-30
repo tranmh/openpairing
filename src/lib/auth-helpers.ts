@@ -720,6 +720,65 @@ export async function requireClubOfficialAccess(
   return { error: NextResponse.json({ error: te("forbidden") }, { status: 403 }) };
 }
 
+export type RequireClubRatingAccessResult =
+  | { error: NextResponse }
+  | {
+      session: Session;
+      user: AuthUser;
+      club: { id: string; name: string };
+      /** The user's own active membership, if any. */
+      member: { id: string } | null;
+      /** A club admin, the club's creator or the admin tier. */
+      isAdmin: boolean;
+    };
+
+/**
+ * Guard of a club's own rating and its games (docs/plans/club-rating.md): the
+ * club's active members with an account and its admins (the club's admins,
+ * its creator, the admin tier); `adminOnly` = the admins alone.
+ */
+export async function requireClubRatingAccess(clubId: string, options: { adminOnly?: boolean } = {}): Promise<RequireClubRatingAccessResult> {
+  const authResult = await requireAuth();
+  if ("error" in authResult) return { error: authResult.error };
+  const { session, user, authKind } = authResult;
+  const te = await getTranslations("apiError");
+  const access = await loadClubRatingAccess(clubId, user);
+  if (!access) return { error: NextResponse.json({ error: te("notFound") }, { status: 404 }) };
+  if (access.viaOfficial) {
+    const stale = await officialSessionRefusal(session, user.id, authKind);
+    if (stale) return { error: stale };
+  }
+  if (!access.isAdmin && (options.adminOnly || !access.member)) {
+    return { error: NextResponse.json({ error: te("forbidden") }, { status: 403 }) };
+  }
+  return { session, user, club: access.club, member: access.member, isAdmin: access.isAdmin };
+}
+
+/** The rule of `requireClubRatingAccess`, for the pages; null = no such club. */
+export async function loadClubRatingAccess(clubId: string, user: { id: string; role: string }) {
+  const club = await db.leagueClub.findUnique({
+    where: { id: clubId },
+    select: {
+      id: true,
+      name: true,
+      createdById: true,
+      officials: { where: { userId: user.id, role: "CLUB_ADMIN" }, select: { id: true } },
+      members: { where: { userId: user.id, active: true }, select: { id: true } },
+    },
+  });
+  if (!club) return null;
+  const owner = checkOwnership(user.role, user.id, club.createdById);
+  const official = club.officials.length > 0;
+  return {
+    club: { id: club.id, name: club.name },
+    member: club.members[0] ?? null,
+    isAdmin: owner || official,
+    isOfficial: official,
+    // Admin only through the club grant: a stale session is refused (final review M2).
+    viaOfficial: official && !owner,
+  };
+}
+
 /**
  * Cross-owner guard for attaching a tournament to an event.
  *

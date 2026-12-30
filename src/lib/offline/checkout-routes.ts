@@ -69,6 +69,7 @@ export const PORTAL_ROUTE_RULES: Readonly<Record<string, CheckoutRouteRule>> = {
   "POST /api/public/tournaments/{slugOrId}/disputes": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/kiosk/submit-result": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/check-in": { kind: "blocked", why: RUN_ON_SITE },
+  "PUT /api/public/tournaments/{slugOrId}/armageddon": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/byes": { kind: "blocked", why: RUN_ON_SITE },
   "DELETE /api/public/tournaments/{slugOrId}/byes": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/withdraw": { kind: "blocked", why: RUN_ON_SITE },
@@ -105,6 +106,7 @@ const ACCOUNT = "the caller's own account, tokens or aliases; no tournament row"
 const ADMIN_LIST = "rating lists / clubs / rankings / derived statistics; players carry ratings as values, no tournament row";
 const AUTH = "sign-in, session or credential bootstrap; no tournament row";
 const LEAGUE_CLUBS = "league clubs and their venues: server-only rows (Team.leagueClubId is server-kept), no tournament row";
+const CLUB_RATING = "a club's own rating (docs/plans/club-rating.md): server-only rows, computed from the tournament's results as read, no tournament row";
 const SQUADS = "squad lists of a league season (Phase 4): SquadEntry rows are season rows the push never touches, no tournament row (a checked-out division validates against the snapshot it took)";
 
 const CAPTAIN_MATCH = "a team official's step on a division's match (lineup, results, report, dispute, postponement): rows the push carries";
@@ -174,6 +176,21 @@ export const OTHER_ROUTE_RULES: Readonly<Record<string, OtherRouteRule>> = {
   "POST /api/league/clubs/{id}/venues": nts(LEAGUE_CLUBS),
   "PUT /api/league/clubs/{id}/venues/{venueId}": nts(LEAGUE_CLUBS),
   "DELETE /api/league/clubs/{id}/venues/{venueId}": nts(LEAGUE_CLUBS),
+  "PUT /api/league/clubs/{id}/rating": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/members": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/members/{memberId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/members/{memberId}": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/members/{memberId}/invite": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/tournaments": nts("creates a new tournament of a club; no existing tournament row"),
+  "POST /api/league/clubs/{id}/rating-tournaments": nts(CLUB_RATING),
+  "PATCH /api/league/clubs/{id}/rating-tournaments/{tournamentId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/rating-tournaments/{tournamentId}": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/rating-tournaments/{tournamentId}/players": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/games": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/games/{gameId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/games/{gameId}": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/games/{gameId}/decision": nts(CLUB_RATING),
+  "POST /api/league/clubs/join": nts(CLUB_RATING),
   "POST /api/league/seasons/{id}/squads": nts(SQUADS),
   "PATCH /api/league/seasons/{id}/squads/{entryId}": nts(SQUADS),
   "DELETE /api/league/seasons/{id}/squads/{entryId}": nts(`${SQUADS}; an entry that played is refused, a materialised player keeps its value`),

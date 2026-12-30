@@ -98,7 +98,7 @@ export function MatchListEditor({
             data-testid={`match-editor-row-${index}`}
             style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}
           >
-            <span className="mono" style={{ minWidth: 70, fontSize: 12, color: "var(--bg-muted)" }}>
+            <span style={{ minWidth: 70, fontSize: 12, color: "var(--bg-muted)" }}>
               {t("teamEditor.matchLabel", { index: index + 1 })}
             </span>
             {(["home", "away"] as const).map((side) => {

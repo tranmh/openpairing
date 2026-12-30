@@ -31,6 +31,7 @@ import { ackSearchParams, isAcknowledged, parseAcknowledgements } from "@/lib/bl
 import { createAutoBackup } from "@/lib/backup";
 import { activeElsewhereBlock, loadActiveElsewhere, type ActiveElsewhere } from "@/lib/event/active-elsewhere";
 import { noticePayload } from "@/lib/api/late-entry";
+import { fixedBoardOwner } from "@/lib/player-fixed-board";
 import { loadReinstatedNotice } from "@/lib/late-entry/reinstated";
 import { lockTournamentRow } from "@/lib/rounds/lock";
 import { findWamGroupChangeBlock } from "@/lib/wam/group-change";
@@ -74,6 +75,14 @@ export const PUT = route<Params>(
     });
     if (!existing) {
       return NextResponse.json({ error: tApi("playerNotFound") }, { status: 404 });
+    }
+
+    const boardOwner = await fixedBoardOwner(db, id, validated.boardNumberPair, playerId);
+    if (boardOwner !== null) {
+      return NextResponse.json(
+        { error: tApi("fixedBoardTaken", { board: validated.boardNumberPair!, name: boardOwner }) },
+        { status: 400 },
+      );
     }
 
     // Freeze policy and the refreeze escape hatch (atStartSyncFor).

@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Too many attempts from this device. Wait a few minutes and try again, or ask the arbiter.",
     "slipTournamentFinished": "The tournament is finished: no new access slips.",
     "seasonKindLocked": "This season is linked to the season before or after it: it stays a league season.",
-    "seasonKindHasLeagueData": "This season holds league data ({squads} squad entries, {officials} team officials, {reports} match reports): it stays a league season."
+    "seasonKindHasLeagueData": "This season holds league data ({squads} squad entries, {officials} team officials, {reports} match reports): it stays a league season.",
+    "encounterPlayerResults": "With several games per round, the arbiter enters the results.",
+    "encounterExportUnsupported": "This file format cannot hold several games per round. Please use the Excel or DWZ export."
   },
   "errorPage": {
     "title": "Something went wrong",
@@ -428,11 +430,11 @@
     "seedManual": "Manual",
     "gamesPerMatch": "Games per Match",
     "thirdPlaceMatch": "3rd Place Match",
-    "grandFinalMode": "Grand Final Variant",
-    "grandFinalSingle": "Single final (no reset)",
-    "grandFinalReset": "Bracket reset (true double-elim)",
-    "grandFinalSingleHelp": "The grand final winner takes the title — even if they came from the loser bracket. Simpler scheduling, but the winner-bracket player gets no advantage for arriving undefeated.",
-    "grandFinalResetHelp": "If the loser-bracket player wins the grand final, one reset match is scheduled; its winner takes the title. Both players end with exactly one loss — matches the classical double-elimination convention.",
+    "grandFinalMode": "Grand final rematch",
+    "grandFinalSingle": "Off: one match decides",
+    "grandFinalReset": "On: a second match if the lower bracket player wins",
+    "grandFinalSingleHelp": "Whoever wins the grand final wins the tournament, even coming from the lower bracket.",
+    "grandFinalResetHelp": "If the player from the lower bracket wins the grand final, both have exactly one loss. A second match then decides.",
     "koTiebreakSettings": "Tiebreak playoff",
     "koTiebreakPolicy": "Tiebreak policy",
     "koTiebreakPolicyHelp": "How a tied knockout match is resolved. Armageddon is a single asymmetric game where white must win — black has draw odds. The chain always converges because Armageddon decides.",
@@ -549,7 +551,7 @@
     "wamMethodSequential": "Sequential",
     "wamMethodSerpentine": "Serpentine (recommended)",
     "wamMethodRandom": "Random",
-    "wamGroupPreview": "Preview: {count} groups",
+    "wamGroupPreview": "Preview: {count, plural, one {# group} other {# groups}}",
     "wamClubConflict": "Club conflict: {players} in Group {group}",
     "assigning": "Assigning...",
     "editSetup": "Edit Setup",
@@ -560,23 +562,23 @@
     "printExport": "Print & export",
     "reviewSignups": "Review sign-ups",
     "attendanceTracking": "Attendance tracking",
-    "organizer": "Organizer:",
-    "chiefArbiterLabel": "Chief Arbiter:",
-    "directorLabel": "Director:",
-    "federationLabel": "Federation:",
-    "dateLabel": "Date:",
-    "ratedFideLabel": "Rated FIDE:",
-    "ratedNationalLabel": "Rated National:",
-    "createdByLabel": "Created by:",
+    "organizer": "Organizer",
+    "chiefArbiterLabel": "Chief Arbiter",
+    "directorLabel": "Director",
+    "federationLabel": "Federation",
+    "dateLabel": "Date",
+    "ratedFideLabel": "Rated FIDE",
+    "ratedNationalLabel": "Rated National",
+    "createdByLabel": "Created by",
     "getStartedTitle": "Get started",
     "getStartedBody": "Your tournament is empty. Pick one of the actions below to begin.",
     "addPlayersManually": "Add players manually",
     "importTrfFile": "Import TRF file",
     "openSelfRegistration": "Open self-registration",
     "getStartedHint": "Once players are added, you can pair round 1.",
-    "locationLabel": "Location:",
-    "timeControlLabel": "Time Control:",
-    "roundsInfoLabel": "Rounds:",
+    "locationLabel": "Location",
+    "timeControlLabel": "Time Control",
+    "roundsInfoLabel": "Rounds",
     "duplicate": "Duplicate",
     "duplicating": "Duplicating...",
     "duplicateFailed": "Failed to duplicate tournament",
@@ -664,8 +666,8 @@
     "statusSetup": "Setup",
     "statusInProgress": "In Progress",
     "statusInProgressHint": "The tournament ends automatically once the final round is finished.",
-    "roundsPlayedLabel": "Rounds played",
-    "roundsPlayedValue": "{played} / {total} played",
+    "roundsPlayedLabel": "Rounds completed",
+    "roundsPlayedValue": "{played} of {total}",
     "statusCompleted": "Completed",
     "markFinished": "Mark as finished",
     "reopenTournament": "Reopen",
@@ -697,7 +699,7 @@
       "resetDescription": "Delete all rounds, pairings, and results. Players, teams, and configuration are kept.",
       "resetButton": "Reset tournament…",
       "resetDialogTitle": "Reset {name}?",
-      "resetImpact": "{rounds} rounds, {pairings} games, and {results} entered results will be deleted. {players} players and {teams} teams will be kept.",
+      "resetImpact": "{rounds, plural, one {# round} other {# rounds}}, {pairings, plural, one {# game} other {# games}}, and {results} entered results will be deleted. {players} players and {teams} teams will be kept.",
       "resetTypeSlug": "Type the slug exactly to confirm:",
       "resetConfirmButton": "Reset tournament",
       "resetSuccess": "Tournament reset",
@@ -707,7 +709,7 @@
       "deleteDescription": "Permanently delete this tournament and all its data. This cannot be undone.",
       "deleteButton": "Delete tournament…",
       "deleteDialogTitle": "Delete {name}?",
-      "deleteImpact": "{players} players, {rounds} rounds, {pairings} games, and {backups} backups will be permanently deleted.",
+      "deleteImpact": "{players} players, {rounds, plural, one {# round} other {# rounds}}, {pairings, plural, one {# game} other {# games}}, and {backups, plural, one {# backup} other {# backups}} will be permanently deleted.",
       "deleteDownloadFirst": "Download a backup before deleting:",
       "deleteDownloadButton": "Download backup (.json)",
       "deleteDownloadedHint": "Backup downloaded. You can now confirm deletion.",
@@ -731,7 +733,7 @@
     "convertNoteKnockout": "The bracket starts with the default settings (single elimination, seeding by rating, one game per match). You can change them in the settings before round 1.",
     "convertNoteWam": "Before round 1, assign the players to groups (“Assign Groups” on the overview page).",
     "typeChangeViaConvertHint": "The tournament type cannot be changed here. Use the “Convert Tournament Type” button on the tournament overview page (within individual or team formats); after rounds were played it shows what is kept.",
-    "koBracketLockedHint": "Bracket format, seeding and games per match are locked because the first round exists: changing them would break the matches already paired. To change them, reset the tournament (Danger zone) or copy it.",
+    "koBracketLockedHint": "Bracket format, seeding, games per match, start in the upper bracket and grand final rematch are locked because the first round exists: changing them would break the matches already paired. To change them, reset the tournament (Danger zone) or copy it.",
     "lateEntry": {
       "sectionTitle": "Missed rounds",
       "sectionHelp": "Rounds already played count as missed. Choose what the player gets for each one; zero points is preset.",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} email(s) sent, {failed} failed; send again to retry.",
       "error": "The reports could not be sent.",
       "notPublishedReason": "Only after publishing: the player portal and the reports are not public before that."
-    }
+    },
+    "pairedRoundLabel": "Paired round",
+    "overdueBadge": "End date passed",
+    "overdueHint": "The end date ({date}) has passed, but the tournament is still running. Enter any missing results and finish the tournament, or change the end date.",
+    "koRoundGamesHint": "Set a different number for single rounds on the pairings page under “Games per round”.",
+    "koPlayAllGames": "Play every game",
+    "koPlayAllGamesHelp": "Off: a match ends once it is decided. On: every regular game is created and played, also after the decision.",
+    "koArmageddonBidding": "Bid for Black in the Armageddon",
+    "koArmageddonBiddingHelp": "Players bid through their own account or at the arbiter's desk. The lower bid has Black, and a draw is enough.",
+    "koArmageddonMaxTime": "Longest time in the Armageddon",
+    "koArmageddonMaxTimeHelp": "In minutes and seconds, e.g. 5:00. It is White's time and the highest bid.",
+    "koAllStartUpper": "Everyone starts in the upper bracket",
+    "koAllStartUpperHelp": "Off: the better seeded half starts in the upper bracket, the other half directly in the lower bracket, where the first loss eliminates. The split can be changed on the pairings page before round 1."
   },
   "tournamentType": {
     "SWISS": "Swiss System",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "The groups could not be assigned.",
     "moveGroupKept": "{name} keeps group {group}: the schedule already pairs them in round(s) {rounds}, so group {requested} was not applied.",
     "moveGroupKeptByes": "{name} keeps group {group}: their late-entry byes in round(s) {rounds} count as pairings of the schedule, so group {requested} was not applied.",
-    "accessSlipsLink": "Access slips for players' phones"
+    "accessSlipsLink": "Access slips for players' phones",
+    "fixedBoard": "Fixed board",
+    "fixedBoardHint": "Kept in every round. All other pairings go to the free boards."
   },
   "playerImport": {
     "title": "Import Players from CSV",
@@ -1351,7 +1367,7 @@
       "completeTournamentNotice": "No new round: the bracket is decided. “Complete” completes the tournament.",
       "complete": "Complete",
       "create": "Create this round",
-      "createRounds": "Create these {count} rounds",
+      "createRounds": "Create {count, plural, one {this round} other {these # rounds}}",
       "again": "Preview again",
       "close": "Close",
       "round": "Round {round}",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "The match score counts the official score",
     "officialScoreBoard": "official: {result}",
     "lineupsNotPublic": "Lineups not published yet.",
-    "matchStruck": "Annulled: a team withdrew, this match is not counted for anyone (SVW WTO § 8 (2))."
+    "matchStruck": "Annulled: a team withdrew, this match is not counted for anyone (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Keys: 1 = left wins, 0 = right wins, 2 or 5 = draw. The selection then moves to the next game.",
+      "order": "Order",
+      "byMatch": "Match by match",
+      "byGame": "Game 1 of every match first, then game 2"
+    },
+    "board": {
+      "changeLabel": "Change board {board}",
+      "failed": "The board could not be changed.",
+      "swapped": "Boards {a} and {b} swapped.",
+      "conflict": "{a} has the fixed board {boardA}, {b} the fixed board {boardB}. They play at board {board}. Please decide.",
+      "elsewhere": "{name} has the fixed board {fixed} but sits at board {board}.",
+      "use": "Move to board {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Manage Exclusions",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Cell: opponent's rank in this table and board points scored; below it the running match points after that round. + = bye.",
     "progressEmpty": "No completed rounds yet.",
     "progressColPlace": "Place",
-    "progressKoWinnerRound": "Winners R{n}",
-    "progressKoLoserRound": "Losers R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "won",
     "progressKoLost": "lost",
     "progressKoOpen": "open",
@@ -1507,7 +1537,7 @@
     "matchProtocols": "Match Protocols",
     "prizeList": "Prize List",
     "selectReports": "Select reports to generate in bulk.",
-    "generateCount": "Generate ({count} reports)",
+    "generateCount": "Generate ({count, plural, one {# report} other {# reports}})",
     "stageOverallSheet": "Overall ranking",
     "stageOverallTitle": "Overall ranking (all stages)",
     "stageOverallPartial": "Provisional — the tournament is not finished yet.",
@@ -1551,7 +1581,7 @@
     "ratingReportColorBlack": "B",
     "ratingReportUnrated": "unrated",
     "ratingReportTotal": "Total",
-    "ratingReportGamesCounted": "{count} games",
+    "ratingReportGamesCounted": "{count, plural, one {# game} other {# games}}",
     "ratingReportDeltaRaw": "ΔR (exact)",
     "ratingReportDeltaRounded": "ΔR (rounded)",
     "ratingReportNewRating": "New rating",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "withdrawn",
     "leagueSeasonClub": "Club: {club}",
     "leagueSeasonNoFixtures": "No fixtures yet.",
-    "leagueSeasonNoTeams": "No teams."
+    "leagueSeasonNoTeams": "No teams.",
+    "noRows": "No data available.",
+    "upsets": "Biggest upsets"
   },
   "layoutConfig": {
     "title": "Layout Configuration",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (Team)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (Team)",
       "TEAM_DIRECT_ENCOUNTER": "Direct Encounter (Team)",
-      "TEAM_BERLIN": "Berlin Count (Team)"
+      "TEAM_BERLIN": "Berlin Count (Team)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Game Difference",
+      "SUM_BUCHHOLZ_VARIABLE": "Sum of Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Average opponent performance"
     },
     "abbreviations": {
       "POINTS": "Pts",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Tournament points scored",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz calculated at the team level",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger calculated at the team level",
       "TEAM_DIRECT_ENCOUNTER": "Ranks tied teams by their matches against each other (FIDE C.07 art. 6 and 13.3); the value is the number of tied teams ranked behind.",
-      "TEAM_BERLIN": "Berlin count of the tied teams' direct encounters (SVW WTO § 15 (2)), optionally over all matches: a board won is worth (boards − board + 1) points, a draw half of that"
+      "TEAM_BERLIN": "Berlin count of the tied teams' direct encounters (SVW WTO § 15 (2)), optionally over all matches: a board won is worth (boards − board + 1) points, a draw half of that",
+      "ENCOUNTER_GAME_DIFFERENCE": "Single games won minus single games lost over all encounters."
     },
     "berlinAllMatches": "Over all matches (not only the direct encounters)",
     "berlinAllMatchesHelp": "Unticked, only the Berlin count of the matches the tied teams played against each other counts (SVW WTO § 15 (2)); ticked, the sum over every team match.",
@@ -1832,7 +1871,7 @@
     "rejected": "REJECTED",
     "noRegistrations": "No registrations found",
     "selectAllPending": "Select all pending registrations",
-    "processed": "{count} registration(s) {action}",
+    "processed": "{count, plural, one {# registration} other {# registrations}} {action, select, approved {approved} other {rejected}}",
     "registrationClosed": "Registration Closed",
     "registrationNotOpen": "Registration is not currently open for this tournament.",
     "deadlinePassed": "Registration Deadline Passed",
@@ -1908,7 +1947,7 @@
     "closeScanner": "Close Scanner",
     "scanQr": "Scan QR Code",
     "markAbsent": "Mark Absent Inactive ({count})",
-    "markAbsentConfirm": "This will mark {count} unchecked player(s) as inactive. They will not be paired. Continue?",
+    "markAbsentConfirm": "{count, plural, one {# player who is not checked in is} other {# players who are not checked in are}} set inactive and not paired. Continue?",
     "markedInactive": "{count} player(s) marked inactive",
     "invalidQr": "Invalid QR code",
     "method": "Method",
@@ -1947,7 +1986,8 @@
     "games": "Games",
     "photos": "Photos",
     "division": "Division",
-    "statistics": "Statistics"
+    "statistics": "Statistics",
+    "upsets": "Upsets"
   },
   "publicRegistration": {
     "playerDetails": "Player Details",
@@ -1994,7 +2034,7 @@
   "magicLink": {
     "getAccess": "Get access",
     "emailLabel": "Email address",
-    "emailPlaceholder": "your@email.com",
+    "emailPlaceholder": "name@example.com",
     "description": "Enter your email to receive an access link for registration, check-in, and result entry.",
     "sending": "Sending...",
     "sendMagicLink": "Send Magic Link",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "Failed to confirm result",
     "resultDisputed": "Result disputed. The arbiter will review.",
     "failedDispute": "Failed to dispute result",
-    "onlineResultNote": "This game is played online. The result is entered automatically when the game ends."
+    "onlineResultNote": "This game is played online. The result is entered automatically when the game ends.",
+    "encounterResultNote": "The arbiter enters the results of the single games."
   },
   "portalCheckIn": {
     "checkedIn": "Checked in",
@@ -2139,7 +2180,7 @@
     "orBrowse": "or click to browse",
     "mapColumns": "Map columns from {fileName}",
     "nameAndRatingRequired": "At least \"Name\" and \"Rating\" must be mapped.",
-    "importEntries": "Import {count} entries",
+    "importEntries": "Import {count, plural, one {# entry} other {# entries}}",
     "importingFile": "Importing {fileName}...",
     "failedParse": "Failed to parse file",
     "failedRead": "Failed to read file",
@@ -2249,7 +2290,8 @@
       "greeting": "Hi {name},",
       "intro": "Your OpenPairing account has been set up for you. Click below to sign in — no password required.",
       "cta": "Sign in now"
-    }
+    },
+    "registrationNoticeSubject": "New registration: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Tournament name is required",
@@ -2441,7 +2483,7 @@
     "registrationClosed": "Registration Closed",
     "arbiterLogin": "Arbiter Login",
     "playerCount": "{count} players",
-    "rounds": "{count} rounds",
+    "rounds": "{count, plural, one {# round} other {# rounds}}",
     "viewArchive": "View past tournaments",
     "archiveTitle": "Tournament Archive",
     "archiveYear": "Archive {year}",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "No archived tournaments found.",
     "backToHome": "Back to current tournaments",
     "liveNow": "Live now",
-    "roundOf": "Round {current} of {total}",
     "liveTickerTitle": "Live",
     "liveRoundOf": "Round {round}",
     "viewTournament": "View tournament",
@@ -2469,7 +2510,7 @@
     "sortSizeDesc": "Largest first",
     "sortNameAsc": "A → Z",
     "view": "View",
-    "viewGrid": "Grid",
+    "viewGrid": "List",
     "viewCalendar": "Calendar",
     "viewMap": "Map",
     "allTypes": "All types",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "Registration opened",
     "activityEmpty": "No recent activity yet",
     "highlightsTitle": "Highlights",
-    "highlightsEmpty": "No highlights yet",
     "highlightDescGeneric": "Notable performance",
     "highlightDescGiantSlayer": "Beat a {opponentRating} (rated {playerRating})",
     "highlightDescUpsetGiantSlayer": "Upset win over a {opponentRating} (rated {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Club derby",
     "highlightLabelPerfectHalf": "Perfect half",
     "highlightLabelBoardHero": "Board hero",
-    "leaderboardsTitle": "Top players",
-    "leaderboardsEmpty": "No leaderboard data yet",
-    "leaderboardsPoints": "{points} pts",
-    "leaderboardsEvents": "{count} events",
     "subscribeTitle": "Subscribe",
     "subscribeIcalLabel": "Add to calendar (.ics)",
     "subscribeRssLabel": "RSS feed",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "New tournament",
     "newTournamentBlurb": "Swiss · Round-Robin · KO.<br/>Individual or team.",
     "createTournamentCta": "+ Create tournament",
-    "explorerPage": "Page {current} of {total} · {count} hits"
+    "explorerPage": "Page {current} of {total} · {count} hits",
+    "heroUpcoming": "Next tournament",
+    "heroFinished": "Last finished",
+    "roundPaired": "Round {round} paired",
+    "roundsCompleted": "{done} of {total} rounds completed",
+    "intro": "Free software for chess tournaments: pair rounds, enter results, publish standings."
   },
   "qrScanner": {
     "cameraError": "Failed to start camera. Please ensure camera permissions are granted.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Online dispute resolution",
       "disputeContent": "The European Commission provides a platform for online dispute resolution (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
       "licenseHeading": "Software Licence",
-      "licenseContent": "OpenPairing is free software, published under the GNU Affero General Public License, version 3 (AGPL-3.0). The source code and the full licence text are available at <a>github.com/tranmh/openpairing</a>. There is no obligation to provide, operate, maintain or further develop the software.",
+      "licenseContent": "OpenPairing is free software, published under the GNU Affero General Public License, version 3 (AGPL-3.0). The source code and the full licence text are available at <a>{source}</a>. There is no obligation to provide, operate, maintain or further develop the software.",
       "softwareLiabilityHeading": "Disclaimer of Warranty and Liability for the Software",
       "softwareLiabilityContent": "The software is provided \"as is\", without warranty of any kind. No warranty is given as to freedom from defects, continuous availability, fitness for a particular purpose, or the correctness of the results it produces (e.g. pairings, tables and evaluations). Use is at your own risk; users are themselves responsible for backing up their data and for checking the results. Liability for damages arising from the use or inability to use the software — in particular loss of data, lost profits or indirect consequential damages — is excluded to the extent permitted by law. Liability is limited to intent and gross negligence. Liability for injury to life, body or health and under the Product Liability Act remains unaffected."
     },
@@ -3074,7 +3115,7 @@
       "hint": "Rating minus the median rating of the player’s birth-year peers — positive means stronger than a typical player of the same age."
     },
     "perfGapChip": {
-      "label": "{gap} vs. DWZ over {games} games (12 months)",
+      "label": "{gap} vs. DWZ over {games, plural, one {# game} other {# games}} (12 months)",
       "lagging": " — the rating lags behind",
       "hint": "Tournament performance on this platform over the last 12 months (standard time control, rated games only) minus the published DWZ — positive means the results outrun the rating."
     },
@@ -3362,7 +3403,7 @@
     "manualSeedingMissingPlayers": "Player list must include every tournament player exactly once",
     "noPendingRegistrations": "No pending registrations found",
     "noResultsToAdvance": "No results to advance",
-    "knockoutConfigLockedAfterRound1": "Bracket format, games per match and seeding method cannot be changed after round 1 has been generated. Tiebreak policy and time controls remain editable.",
+    "knockoutConfigLockedAfterRound1": "Bracket format, games per match, seeding method, start in the upper bracket and grand final rematch cannot be changed after round 1 has been generated. Tiebreak policy and time controls remain editable.",
     "koMatchTiedNeedsResolution": "One or more knockout matches ended tied. Pick an advancer for each tied match before generating the next round.",
     "koMatchDoubleForfeit": "At least one knockout match was not played: both players forfeited. No tiebreak game is paired. Pick who advances, as the tournament regulations say, before generating the next round.",
     "koResultChangesLaterRound": "This result changes who advances, but round {laterRound} was already paired from it. Delete the later rounds first (latest first, round {latestRound}).",
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "Cannot delete a player named in a lineup",
     "cannotDeletePlayersInLineups": "Cannot delete players named in lineups",
     "roundForceCompleteMissingLineups": "Round {roundNumber} has matches without both lineups: {matches}",
-    "boardEditUseLineups": "In a division with lineups the boards follow the two lineups: change the lineup in the match's lineup dialog."
+    "boardEditUseLineups": "In a division with lineups the boards follow the two lineups: change the lineup in the match's lineup dialog.",
+    "encounterGameOutOfRange": "Game {game} does not exist: the encounter has {games} games.",
+    "encounterDrawNotAllowed": "Draws are not allowed: every game needs a winner.",
+    "encounterGameNotNeeded": "Game {game} is not needed: the encounter is already decided.",
+    "encounterPreviousGameOpen": "Please enter game {game} first.",
+    "encounterClearLaterGames": "This result would end the encounter earlier. Please clear game {game} first.",
+    "encounterGameRequired": "This encounter is entered game by game. Please choose the single game.",
+    "encounterNotPlayedHere": "This pairing has only one game.",
+    "encounterSettingsLockedAfterRound1": "A round already exists, so the settings for several games per round are fixed.",
+    "swapColorsArmageddonPlayed": "The colours of an Armageddon game can only be set before it is played. Clear the result first.",
+    "boardUsedTwice": "Board {board} is used twice in this round.",
+    "fixedBoardTaken": "Board {board} is already the fixed board of {name}.",
+    "armageddonBidNotOpen": "There is no bidding in this game.",
+    "armageddonBidClosed": "The bidding for this game is over.",
+    "armageddonBidRange": "The bid must be between 0:01 and {max}.",
+    "koGamesTeamRoundPaired": "The team round is paired already. Its number of games can no longer change.",
+    "koGamesLaterRound": "The next round is paired already. The number of games can no longer change.",
+    "koGamesConfirm": "This round already has results. Another number of games can change who wins a match. The results are kept. Continue?",
+    "koGamesTiebreakPlayed": "A tiebreak game was played already. The number of games can no longer change.",
+    "koGamesPlayed": "A game after game {games} already has a result. Delete it first.",
+    "koSplitNeedsTwoPerBracket": "Each bracket needs at least two players to start. Change the split or let everyone start in the upper bracket.",
+    "bracketStartsLocked": "The split has been fixed since round 1 was paired."
   },
   "stagesApi": {
     "arbiterMustResolve": "The entrants at the cut are equal on score and on every tiebreak. Pick the qualifiers manually.",
@@ -3567,7 +3629,7 @@
       "groupCount": "Groups",
       "groupCountHelp": "1 = a single round robin. From 2 groups on, the field is distributed across the groups in a snake order by seeding (group A to Z).",
       "issuesTitle": "Please fix:",
-      "maxStages": "More than {count} stages are not possible.",
+      "maxStages": "More than {count, plural, one {# stage} other {# stages}} are not possible.",
       "nonPow2": "Entry size is not a power of two",
       "nonPow2Byes": "Pad with byes",
       "nonPow2Help": "A placement bracket needs an entry size such as 4, 8 or 16. Byes go to the top seeds.",
@@ -3575,7 +3637,7 @@
       "removeStage": "Remove stage",
       "reorderHint": "Reorder by drag and drop. The last stage decides the final standings.",
       "roundsDerived": "Derived from the entry size ({rounds})",
-      "stageCount": "{count} stages",
+      "stageCount": "{count, plural, one {# stage} other {# stages}}",
       "stageLabel": "Stage {index}",
       "stageName": "Label",
       "system": "System",
@@ -3701,7 +3763,7 @@
       "modeCard": "Multi-stage",
       "modeCardDesc": "Qualifier and final round in one tournament, for example Swiss system followed by a knockout.",
       "reviewPipeline": "Stages",
-      "reviewStage": "{name} ({rounds} rounds)",
+      "reviewStage": "{name} ({rounds, plural, one {# round} other {# rounds}})",
       "stageSubmitError": "The tournament was created, but its stages could not be saved.",
       "starterQualifierName": "Qualifier",
       "starterFinalName": "Final round",
@@ -3722,7 +3784,7 @@
         "COMPLETED": "Completed"
       },
       "playoffBadge": "Playoff",
-      "roundsPlayed": "{count} rounds",
+      "roundsPlayed": "{count, plural, one {# round} other {# rounds}}",
       "reopen": "Reopen stage",
       "reopenTitle": "Reopen this stage?",
       "reopenBody": "The confirmed qualifiers are discarded and the next stage loses its roster. You can then correct results and close the stage again.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Access slips revoked"
   },
   "knockout": {
-    "noBracketData": "No bracket data yet.",
     "matchLabel": "M{match}·G{game}/{total}",
     "roundLabel": {
       "final": "Final",
@@ -3893,10 +3954,13 @@
       "quarterFinal": "Quarter-Final",
       "roundOf": "Round of {n}",
       "grandFinal": "Grand Final",
-      "grandFinalReset": "Grand Final (Reset)",
-      "loserRound": "Losers R{n}",
+      "grandFinalReset": "Grand Final (Rematch)",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Third place match",
-      "placementRound": "Placement round {n}"
+      "placementRound": "Placement round {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper Final",
+      "lowerFinal": "Lower Final"
     },
     "tiebreakStageSuffix": {
       "rapid": "Rapid Tiebreak",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Winners Bracket",
-      "losers": "Losers Bracket",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Grand Final"
     },
     "seeding": {
@@ -3933,8 +3997,8 @@
       "berlinCount": "Berlin count: {white} {whitePoints} : {blackPoints} {black}"
     },
     "tiebreakRoundGenerated": {
-      "rapid": "Rapid tiebreak round generated ({games} games)",
-      "blitz": "Blitz tiebreak round generated ({games} games)",
+      "rapid": "Rapid tiebreak round generated ({games, plural, one {# game} other {# games}})",
+      "blitz": "Blitz tiebreak round generated ({games, plural, one {# game} other {# games}})",
       "armageddon": "Armageddon tiebreak round generated",
       "teamRapid": "Rapid tiebreak round generated ({games} team matches on every board)",
       "teamBlitz": "Blitz tiebreak round generated ({games} team matches on every board)",
@@ -3946,6 +4010,67 @@
       "placeMatch": "Match for place {place}",
       "placeSingle": "Place {place}",
       "placeRange": "Places {from}–{to}"
+    },
+    "table": {
+      "rapid": "Rapid {n}",
+      "blitz": "Blitz {n}",
+      "forfeitMark": "ff"
+    },
+    "entry": {
+      "correct": "Change result",
+      "correctHint": "Once the next match has a result, the winner can only be changed by hand.",
+      "level": "Level. The arbiter decides who won.",
+      "armageddonWhite": "White in the Armageddon game",
+      "armageddonHint": "A draw counts ½ for White and 1 for Black: Black advances.",
+      "clearLaterGames": "This correction makes later games of the match superfluous. Their entered results will be deleted. Continue?"
+    },
+    "next": {
+      "title": "All matches of this round are decided. Next round:",
+      "confirm": "Confirm next round"
+    },
+    "tree": {
+      "rounds": "Show rounds",
+      "hide": "Hide {round}",
+      "show": "Show {round}",
+      "swap": "Swap sides",
+      "winnerOf": "Winner {round}",
+      "loserOf": "Loser {round}",
+      "matchNo": "{round}, match {n}",
+      "ifNeeded": "if needed"
+    },
+    "places": {
+      "title": "Final placings"
+    },
+    "saveFailed": "Saving failed",
+    "bid": {
+      "title": "Bidding for Black",
+      "rule": "Both players bid a time to play Black with, {max} at most. The lower bid has Black with that time, and a draw is enough. White plays with the full time. Equal bids are decided by lot.",
+      "label": "Your bid (min:sec)",
+      "send": "Place bid",
+      "change": "Change bid",
+      "range": "A time between 0:01 and {max}",
+      "mine": "Your bid: {time}.",
+      "waiting": "Your opponent has not bid yet.",
+      "opponentReady": "Your opponent has bid.",
+      "youBlack": "You have Black and {time}. A draw is enough for you.",
+      "youWhite": "You have White and {time}. Black has {black}, and a draw is enough for Black.",
+      "lot": "Equal bids: decided by lot.",
+      "times": "White {white} · Black {black}",
+      "count": "Bids: {count} of 2",
+      "open": "Bids",
+      "placed": "has bid",
+      "again": "Bid again"
+    },
+    "games": {
+      "title": "Games per round",
+      "hint": "Each round can have its own number of games. If there are results already, you are asked first."
+    },
+    "starts": {
+      "title": "Split into the brackets",
+      "hint": "The default is the seeding: the better half starts in the upper bracket. You can move players until round 1 is paired. Each bracket needs at least two.",
+      "toUpper": "To the upper bracket",
+      "toLower": "To the lower bracket",
+      "reset": "Split by seeding"
     }
   },
   "kiosk": {
@@ -4177,9 +4302,9 @@
     "uploadHint": "Re-uploading replaces the previously uploaded games. Maximum 2 MB.",
     "uploadTooLarge": "PGN file is too large (maximum 2 MB)",
     "uploadFailed": "Upload failed",
-    "uploadDone": "{games} games ingested, {unmatched} unmatched",
+    "uploadDone": "{games, plural, one {# game} other {# games}} ingested, {unmatched} unmatched",
     "gamesHeading": "Games",
-    "gamesCount": "{count} games",
+    "gamesCount": "{count, plural, one {# game} other {# games}}",
     "noGames": "No live games yet",
     "noGamesHint": "Games appear here as soon as a source delivers them.",
     "colRound": "Round",
@@ -4398,7 +4523,7 @@
     "expectedTeams": "Expected teams (optional)",
     "expectedHelp": "Used only to suggest a round count — it is not saved.",
     "useSuggested": "Use {rounds}",
-    "suggestedRounds": "Suggested: {rounds} rounds for {players} participants",
+    "suggestedRounds": "Suggested: {rounds, plural, one {# round} other {# rounds}} for {players} participants",
     "step": {
       "type": {
         "label": "Type",
@@ -4458,7 +4583,7 @@
     "viewList": "List",
     "viewMap": "Map",
     "loading": "Loading…",
-    "resultCount": "{count} clubs",
+    "resultCount": "{count, plural, one {# club} other {# clubs}}",
     "noResults": "No clubs found.",
     "colName": "Club",
     "colCity": "Location",
@@ -4608,7 +4733,7 @@
   "clubsAdmin": {
     "refreshTitle": "Club directory",
     "refreshHelp": "Rebuild the club directory from the current rating-list data.",
-    "currentCount": "Currently {count} clubs.",
+    "currentCount": "Currently {count, plural, one {# club} other {# clubs}}.",
     "refreshNow": "Refresh now",
     "refreshing": "Refreshing…",
     "refreshDone": "Refreshed: {clubs} clubs, {members} memberships, {emptied} emptied.",
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "A match of the last round (round {round}) cannot be postponed (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "A postponed match is played before the next round (SVW WTO § 14 (6)): round {next} is due on {nextDay}, the new date is {proposed}.",
       "TEAM_MOVE_STARTED": "{division} has a round already, and its schedule counts {team}: a team moves between divisions only before either has a round. Delete the rounds first, or withdraw the team (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} is no other division of the same league season (a team tournament of the season, not a test copy): {team} cannot move there."
+      "TEAM_MOVE_OTHER_SEASON": "{target} is no other division of the same league season (a team tournament of the season, not a test copy): {team} cannot move there.",
+      "ENCOUNTER_SETTINGS_LOCKED": "A round already exists, so the settings for several games per round are fixed.",
+      "KO_RESULT_RECALCULATE": "A match of round {roundNumber} gets another winner. Matches already played depend on it: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "The tournament is reopened and shown as running again, then the next round is paired.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "The team is withdrawn and these matches are written lost by forfeit for it (every board a forfeit win for the opponent), approved by rule.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "The team is reinstated; the changed boards keep their results, the other forfeits are reset.",
       "POSTPONEMENT_LAST_ROUND": "The match moves anyway.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "The match moves to the later date anyway."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "The match moves to the later date anyway.",
+      "KO_RESULT_RECALCULATE": "The results of these matches are deleted and both brackets are recalculated. Later rounds built on them are deleted and paired again afterwards. A backup is made automatically first."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, both sides lose by forfeit",
@@ -5205,11 +5333,11 @@
       "created": "Test copy created. This tournament is unchanged."
     },
     "fill": {
-      "button": "Fill with random results",
-      "title": "Round {roundNumber}: random results",
-      "description": "Every game of this round without a result gets a random result through normal result entry. Byes stay as they are. Only a test copy allows this.",
+      "button": "Simulate round",
+      "title": "Simulate round {roundNumber}",
+      "description": "Every game of this round without a result gets a random result through normal result entry. Byes stay as they are.",
       "drawRate": "Draws (%)",
-      "drawRateHint": "The stronger player wins more often (by rating); this share of games is drawn.",
+      "drawRateHint": "Results follow the FIDE table of Elo winning expectancy; with a large rating gap there are fewer draws than this share.",
       "seed": "Seed (optional)",
       "seedPlaceholder": "random",
       "seedHint": "The same seed fills the same round the same way again.",
@@ -5218,7 +5346,8 @@
       "confirm": "Fill round",
       "working": "Filling…",
       "done": "Round {roundNumber}: {filled} games filled (seed {seed}).",
-      "failed": "The round could not be filled."
+      "failed": "The round could not be filled.",
+      "realWarning": "This is a real tournament: the simulated results count in the standings, ratings and player profiles. A backup is made first."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Contact phone",
         "website": "Website"
       },
-      "contactsHidden": "The club's contact details are shown to its creator, administrators and organizers whose season has a team of this club."
+      "contactsHidden": "The club's contact details are shown to its creator, administrators and organizers whose season has a team of this club.",
+      "monthlyLimit": "You can create one club per month. The next one is possible from {date}.",
+      "createHint": "You automatically become a member and the administrator of the club.",
+      "oneClubPerMonth": "You can create one club per month."
     },
     "venues": {
       "title": "Venues",
@@ -6995,7 +7127,7 @@
     "saved": "Season calendar saved.",
     "noticesTitle": "Notices",
     "notice": {
-      "VENUE_CLASH": "{count} home matches at {venue} at the same time.",
+      "VENUE_CLASH": "{count, plural, one {# home match} other {# home matches}} at {venue} at the same time.",
       "TEAM_TWICE_ON_DAY": "A team plays twice on {day}."
     },
     "round": "Round",
@@ -7604,5 +7736,149 @@
     "listPages": "Pages of the list ({total} players)",
     "matchStruck": "Annulled (§ 8 (2))",
     "withdrawalForfeit": "Lost by forfeit on withdrawal (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Games per round",
+    "games": "Games per encounter",
+    "gamesHelp": "1 = one game per round, as usual. With 2 to {max}, the two opponents play several games against each other in every round.",
+    "mode": "Encounter mode",
+    "mode_FIXED_GAMES": "Fixed number: all games are played",
+    "mode_BEST_OF": "Best of N: ends as soon as the encounter is decided",
+    "drawsAllowed": "Draws allowed",
+    "scoring": "Scoring in the table",
+    "scoring_GAMES": "Every single game scores",
+    "scoring_MATCH": "Only the overall result scores",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Overall result; equal points are split by game difference first",
+    "pointsWin": "Points for a win",
+    "pointsDraw": "Points for a draw",
+    "pointsLoss": "Points for a loss",
+    "pointsHelp": "A bye counts {bye} points. The general scoring system and the points for a bye do not apply here.",
+    "lockedHint": "A round already exists, so the settings for several games per round are fixed.",
+    "issue_oddGames": "Without draws, the number of games must be odd.",
+    "issue_pointsOrder": "A win must score more than a loss, and a draw must not lie outside of them.",
+    "issue_fideMode": "Several games per round are not possible in FIDE mode.",
+    "issue_acceleration": "Several games per round cannot be combined with accelerated pairings.",
+    "issue_onlinePlay": "Several games per round cannot be combined with online play.",
+    "entryHint": "All results are given from the view of the player on the left. Colours alternate from game to game.",
+    "game": "Game {game}"
+  },
+  "hall": {
+    "printPairings": "Print pairings",
+    "printStandings": "Print standings",
+    "projector": "Projector view",
+    "sorting": "Sorting",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "printedAt": "Printed: {date}",
+    "fullscreen": "Full screen",
+    "light": "Light design",
+    "dark": "Dark design",
+    "connectionLost": "No connection, display may be out of date"
+  },
+  "clubRating": {
+    "title": "Club rating",
+    "ranking": "Ranking",
+    "allModes": "All time controls",
+    "noMembers": "The club has no members yet.",
+    "winDrawLoss": "Wins / draws / losses",
+    "enterGame": "Enter game",
+    "openGames": "Open games",
+    "memberGames": "Games outside tournaments",
+    "noGames": "No games yet.",
+    "settings": "Rating settings",
+    "history": "Rating history",
+    "startRating": "Starting rating",
+    "kFactor": "K-factor",
+    "myColour": "Your colour",
+    "myResult": "Your result",
+    "outcome": {
+      "won": "Won",
+      "drawn": "Draw",
+      "lost": "Lost"
+    },
+    "mode": "Time control",
+    "rule": {
+      "OPPONENT": "The game counts once the opponent confirms it. If they have no account, an admin confirms.",
+      "IMMEDIATE": "The game counts at once. The opponent can object, then an admin decides.",
+      "ADMIN": "The game counts once an admin confirms it."
+    },
+    "status": {
+      "PENDING": "Awaiting confirmation",
+      "CONFIRMED": "Counts",
+      "DISPUTED": "Disputed, does not count",
+      "REJECTED": "Rejected"
+    },
+    "dispute": "Object",
+    "reason": "Reason (optional)",
+    "deleteGame": "Delete game?",
+    "variant": "Rating type",
+    "variantOption": {
+      "PER_MODE": "Separate: one rating per time control",
+      "COMBINED": "Combined: one rating for everything, weighted per time control (K-factor times weight)"
+    },
+    "weight": "Weight {mode}",
+    "confirmation": "When does a game outside a tournament count?",
+    "recalculated": "Starting rating, K-factor and weights apply retroactively: the ratings are recalculated from all games. The confirmation rule applies to newly entered games only.",
+    "addMember": "Add member",
+    "left": "Left",
+    "account": "Account linked",
+    "noAccount": "No account",
+    "invite": "Invitation link",
+    "inviteHelp": "Give this link to the member. It links their account to this entry, is valid for 14 days and works once.",
+    "remove": "Remove",
+    "removeHelp": "The member disappears from the ranking and loses access. Their games keep counting for the opponents.",
+    "takeBack": "Take back",
+    "tournaments": "Club tournaments",
+    "addTournament": "Add tournament",
+    "addTournamentHelp": "You can choose tournaments you run that belong to no club yet.",
+    "counts": "Counts for the rating",
+    "matched": "{matched} of {total} players are matched to members",
+    "automatic": "Automatic: {name}",
+    "noMember": "Not a member",
+    "join": "Join club",
+    "joinAs": "You are linking your account {email} to the member {member} of the club {club}.",
+    "errors": {
+      "inviteInvalid": "This invitation link is invalid, expired or already used.",
+      "alreadyMember": "Your account already belongs to another member of this club.",
+      "notAPlayer": "Only members with a linked account can enter games.",
+      "opponentInvalid": "The opponent must be another member of this club.",
+      "actionNotAllowed": "This is no longer possible or not allowed for this game.",
+      "gameChanged": "The game has been changed in the meantime. Please look at it again.",
+      "tournamentTaken": "This tournament already belongs to a club.",
+      "tournamentIsTestCopy": "Test copies of tournaments do not count for the rating.",
+      "needsArbiter": "Only an account with the role “Arbiter” can create tournaments. An administrator of the site can grant it."
+    },
+    "manage": "Members and settings",
+    "myClubs": "My clubs",
+    "membersOnly": "Visible to club members only",
+    "seedHelp": "Players are seeded by the club rating."
+  },
+  "count": {
+    "players": "{count, plural, one {# player} other {# players}}",
+    "teams": "{count, plural, one {# team} other {# teams}}",
+    "rounds": "{count, plural, one {# round} other {# rounds}}",
+    "boards": "{count, plural, one {# board} other {# boards}}",
+    "matches": "{count, plural, one {# match} other {# matches}}"
+  },
+  "helpPage": {
+    "noResults": "Nothing found. Try another or a shorter word."
+  },
+  "a11y": {
+    "language": "Language",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "tournamentSections": "Tournament sections",
+    "progress": "Progress"
+  },
+  "upsets": {
+    "title": "Biggest upsets",
+    "none": "No game won by the lower rated player.",
+    "showAll": "Show all ({count})",
+    "showTop": "Only the first {count}",
+    "note": "Only games played over the board count, with the ratings at the start of the tournament. Games without two ratings are left out."
+  },
+  "playerCard": {
+    "title": "Player card",
+    "noGames": "No games yet"
   }
 }

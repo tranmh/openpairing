@@ -368,7 +368,7 @@ function knockout(isTeam: boolean, readOnly: boolean, scenario: KoScenario, vari
       isTeam={isTeam}
       persistedKoTotalRounds={s.persisted}
       activeEntrantCount={s.entrants}
-      koGamesPerMatch={s.gamesPerMatch}
+      koRules={{ koGamesPerMatch: s.gamesPerMatch }}
       readOnly={readOnly}
       // The page passes chess960 to the individual bracket only.
       {...(isTeam ? { ...variantProps, chess960: undefined } : variantProps)}

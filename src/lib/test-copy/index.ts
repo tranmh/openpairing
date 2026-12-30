@@ -10,6 +10,7 @@
  * Pure: the filters and the explained blocks those surfaces answer with.
  */
 import type { BlockInstance } from "@/lib/blocks/response";
+import { isAdminTier } from "@/lib/roles";
 
 /** Prisma `where` fragment that keeps real tournaments only. */
 export const REAL_TOURNAMENT = { isTestCopy: false } as const;
@@ -71,6 +72,20 @@ export function restoreTestCopyOverRealBlock(
     error: { ns: "tournamentApi", key: "restoreTestCopyOverReal" },
     params: { name: target.name },
   };
+}
+
+/**
+ * Whether a tournament's results are only practice: a test copy, and every
+ * tournament of a local test app (a development server started with
+ * ROUND_SIMULATION=on; a production build never reads the switch).
+ */
+export function isPracticeTournament(tournament: { isTestCopy: boolean }): boolean {
+  return tournament.isTestCopy === true || (process.env.NODE_ENV === "development" && process.env.ROUND_SIMULATION === "on");
+}
+
+/** Whether a user with write access may simulate a round: practice tournaments, administrators any. */
+export function canSimulateRounds(tournament: { isTestCopy: boolean }, role: string | null | undefined): boolean {
+  return isPracticeTournament(tournament) || (role != null && isAdminTier(role));
 }
 
 /** Random results asked of a real tournament. */

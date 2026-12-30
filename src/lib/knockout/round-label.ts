@@ -17,14 +17,18 @@ interface KoRoundLabelInput {
  * `koTiebreakStage` and append a suffix from the `tiebreakStageSuffix.*`
  * keys in the `knockout` namespace.
  *
+ * `double`: a double elimination names its rounds by bracket ("Upper R2",
+ * "Lower final"); `loserRounds` 0 = the lower bracket's last round is not known.
+ *
  * `t` must resolve keys under `knockout.*` — typically `useTranslations("knockout")`.
  */
 export function buildKoRoundLabel(
   round: KoRoundLabelInput,
   totalRounds: number,
   t: KoTranslator,
+  double?: DoubleElimLabels | null,
 ): string {
-  const base = baseLabel(round, totalRounds, t);
+  const base = (double && bracketLabel(round, totalRounds, double, t)) ?? baseLabel(round, totalRounds, t);
   if (round.koTiebreakStage) {
     const suffix = t(
       `tiebreakStageSuffix.${round.koTiebreakStage.toLowerCase()}`,
@@ -32,6 +36,29 @@ export function buildKoRoundLabel(
     return `${base} — ${suffix}`;
   }
   return base;
+}
+
+/** What the names of a double elimination's rounds need beside the winner bracket's length. */
+export interface DoubleElimLabels {
+  loserRounds: number;
+}
+
+/** The same from a tournament's columns; null for any other bracket. */
+export function doubleElimLabels(tournament: { koBracketFormat?: string | null }): DoubleElimLabels | null {
+  // The lower bracket's length depends on the field and its byes: the tree counts it, elsewhere its last round stays "Lower R n".
+  return tournament.koBracketFormat === "DOUBLE_ELIMINATION" ? { loserRounds: 0 } : null;
+}
+
+function bracketLabel(round: KoRoundLabelInput, totalRounds: number, { loserRounds }: DoubleElimLabels, t: KoTranslator): string | undefined {
+  const n = (round.koRoundIndex ?? 0) + 1;
+  switch (round.koBracketType ?? "WINNER") {
+    case "WINNER":
+      return n === totalRounds ? t("roundLabel.upperFinal") : t("roundLabel.upperRound", { n });
+    case "LOSER":
+      return n === loserRounds ? t("roundLabel.lowerFinal") : t("roundLabel.loserRound", { n });
+    default:
+      return undefined;
+  }
 }
 
 function baseLabel(

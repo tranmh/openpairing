@@ -27,10 +27,9 @@ describe("individualRoundStatusAfterEntry uses stage-specific gamesPerMatch on t
     expect(source).toContain("gamesForStage(round.koTiebreakStage)");
   });
 
-  test("falls back to tournament.koGamesPerMatch when no tiebreak stage", () => {
+  test("takes the round's own number of games (koRoundGames, else koGamesPerMatch) when no tiebreak stage", () => {
     const source = readFileSync(file, "utf8");
-    // The fallback expression must include the tournament setting.
-    expect(source).toMatch(/tournament\.koGamesPerMatch\s*\?\?\s*1/);
+    expect(source).toContain("koGamesOfRound(tournament");
   });
 
   test("summarizeKoRoundStatus call uses the computed gamesPerMatchForRound", () => {

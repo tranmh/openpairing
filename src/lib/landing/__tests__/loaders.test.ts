@@ -40,6 +40,10 @@ vi.mock("@/lib/kiosk/snapshots", () => ({
   getStandingsSnapshot: (...a: unknown[]) => mockSnapshot(...a),
 }));
 
+// What is live is decided by src/lib/public/live-status.ts (own tests).
+const mockLiveIds = vi.fn(async () => new Set(["t1", "t2"]));
+vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: () => mockLiveIds() }));
+
 vi.mock("@/lib/db", () => ({
   db: {
     tournament: {
@@ -290,14 +294,20 @@ describe("loadLandingHighlights", () => {
 });
 
 describe("loadLiveStandings", () => {
-  it("queries IN_PROGRESS tournaments ordered by player count, take 3", async () => {
+  it("queries the live tournaments ordered by player count, take 3", async () => {
     mockTournamentFindMany.mockResolvedValue([]);
     await loadLiveStandings();
     expect(mockTournamentFindMany).toHaveBeenCalledTimes(1);
     const args = mockTournamentFindMany.mock.calls[0]![0]! as Record<string, unknown>;
-    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false, status: "IN_PROGRESS" });
+    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false, id: { in: ["t1", "t2"] } });
     expect(args.orderBy).toEqual({ players: { _count: "desc" } });
     expect(args.take).toBe(3);
+  });
+
+  it("asks for no standings while nothing is live", async () => {
+    mockLiveIds.mockResolvedValueOnce(new Set());
+    expect(await loadLiveStandings()).toEqual([]);
+    expect(mockTournamentFindMany).not.toHaveBeenCalled();
   });
 
   it("maps an individual snapshot using score and caps top3 at 3", async () => {

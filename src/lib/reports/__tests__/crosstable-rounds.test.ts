@@ -20,7 +20,7 @@ import {
 const findRounds = vi.mocked(db.round.findMany);
 
 const INDIVIDUAL_INCLUDE = {
-  pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true } },
+  pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true } },
 };
 const TEAM_INCLUDE = {
   teamPairings: {

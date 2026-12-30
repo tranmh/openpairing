@@ -179,7 +179,6 @@ function StubHeader({
             marginTop: 6,
             color: "var(--bg-muted)",
             fontSize: 12,
-            fontFamily: "var(--bg-mono)",
           }}
         >
           {t("noindexNote")}

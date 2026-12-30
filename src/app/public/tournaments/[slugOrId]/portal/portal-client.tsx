@@ -75,11 +75,12 @@ interface PortalData {
     firstPortalVisitAt: string | null;
     withdrawnAt: string | null;
   }>;
-  currentRound: { id: string; roundNumber: number; status: string } | null;
+  currentRound: { id: string; roundNumber: number; status: string; encounters?: boolean } | null;
   pairings: Array<{
     id: string;
     boardNumber: number;
     result: string;
+    encounterResults?: unknown;
     whitePlayer: { id: string; name: string };
     blackPlayer: { id: string; name: string } | null;
     resultSubmissions: Array<{
@@ -347,7 +348,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       {/* Registrations (per-email, not per-player) */}
       {registrations.length > 0 && (
         <div className="bg-form-card">
-          <h4
+          <h2
             style={{
               display: "flex",
               alignItems: "center",
@@ -357,7 +358,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           >
             <UserCircle className="h-5 w-5" aria-hidden="true" />
             {tp("myRegistrations")}
-          </h4>
+          </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {registrations.map((reg) => (
               <div
@@ -420,7 +421,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       {/* Check-in */}
       {tournament.checkInEnabled && activePlayer && (
         <div className="bg-form-card">
-          <h4
+          <h2
             style={{
               display: "flex",
               alignItems: "center",
@@ -430,7 +431,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           >
             <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
             {tci("checkIn")}
-          </h4>
+          </h2>
           <PortalCheckIn
             slugOrId={slugOrId}
             players={players.length >= 2 ? [activePlayer] : players}
@@ -443,7 +444,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       {/* Games & Results */}
       {currentRound && filteredPairings.length > 0 && activePlayer && (
         <div className="bg-form-card">
-          <h4
+          <h2
             style={{
               display: "flex",
               alignItems: "center",
@@ -453,13 +454,14 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           >
             <Gamepad2 className="h-5 w-5" aria-hidden="true" />
             {tc("round")} {currentRound.roundNumber} {tp("myGames")}
-          </h4>
+          </h2>
           <PortalGames
             slugOrId={slugOrId}
             pairings={filteredPairings}
             playerIds={players.length >= 2 ? [activePlayer.id] : players.map((p) => p.id)}
             resultEntryMode={tournament.resultEntryMode}
             onlinePlay={tournament.onlinePlay ?? false}
+            encounters={currentRound.encounters ?? false}
             roundStatus={currentRound.status}
             onUpdate={fetchPortal}
           />
@@ -536,7 +538,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           portal so returning players discover the long-term identity. */}
       {!bySlip && activePlayer && (
         <div className="bg-form-card">
-          <h4 style={{ marginBottom: 8 }}>{tp("claimCta.title")}</h4>
+          <h2 style={{ marginBottom: 8 }}>{tp("claimCta.title")}</h2>
           <p
             style={{
               fontSize: 13,

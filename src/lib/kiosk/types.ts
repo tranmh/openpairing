@@ -220,6 +220,8 @@ export type KioskPairingRowIndividual = {
   whitePlayer: { id: string; name: string };
   blackPlayer: { id: string; name: string } | null;
   result: string;
+  /** A Swiss encounter's score so far ("2 : 1"). */
+  encounterScore?: string;
   group: string | null;
   // Chess960 GAME mode: this game's Scharnagl number
   chess960Sp: number | null;
@@ -329,6 +331,8 @@ export type KioskLatestResultEntry =
       whitePlayerName: string;
       blackPlayerName: string | null;
       result: string;
+      /** A Swiss encounter's score ("2 : 1"). */
+      encounterScore?: string;
       updatedAt: string;
     }
   | {

@@ -16,7 +16,6 @@ export default async function PublicArbiterLayout({
           textAlign: "center",
           fontSize: 12,
           color: "var(--bg-muted)",
-          fontFamily: "var(--bg-mono)",
           letterSpacing: ".04em",
         }}
       >

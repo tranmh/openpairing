@@ -2,11 +2,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 /**
  * The two trivial admin surfaces: /admin (a bare redirect to the default tab)
- * and /admin/clubs (renders the clubs admin). Both rely entirely on the shared
- * admin/layout.tsx role gate (admin-layout-role-gate.test.tsx); neither
- * re-derives a role check of its own, which is correct (a second, independent
- * check here could drift from the layout's isAdminTier() and either over- or
- * under-restrict). So neither may consult the session or the role.
+ * and /admin/clubs (renders the clubs admin for the admin tier, through the
+ * same guard as the layout: `lib/page-guards/admin.ts`).
  */
 
 const { auth, getCurrentUserRole } = vi.hoisted(() => ({
@@ -37,11 +34,12 @@ describe("(dashboard)/admin/page.tsx — index redirect", () => {
 });
 
 describe("(dashboard)/admin/clubs/page.tsx — renders the clubs admin surface", () => {
-  it("renders <ClubsAdmin /> without a page-level role check", () => {
-    const el = AdminClubsPage();
+  it("renders <ClubsAdmin /> for the admin tier only", async () => {
+    vi.mocked(getCurrentUserRole).mockResolvedValue("ADMIN");
+    const el = await AdminClubsPage();
     expect(el.type).toBe(ClubsAdmin);
     expect(el.props).toEqual({});
-    expect(auth).not.toHaveBeenCalled();
-    expect(getCurrentUserRole).not.toHaveBeenCalled();
+    vi.mocked(getCurrentUserRole).mockResolvedValue("PLAYER");
+    await expect(AdminClubsPage()).rejects.toThrow("REDIRECT:/tournaments");
   });
 });

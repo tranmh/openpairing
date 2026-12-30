@@ -271,7 +271,7 @@ describe("team result entry — writes, match score and status (all three team t
     expect(logs.SWISS_TEAM).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["koGamesPerMatch","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
         "db.teamPairing.findMany {"include":["awayTeam","boardPairings","homeTeam"],"where":{"roundId":"round-1"}}",
         "db.boardPairing.findMany {"select":["id","result"],"where":{"id":{"in":["bp1","bp2"]}}}",
         "db.$transaction:begin",
@@ -362,7 +362,7 @@ describe("team result entry — writes, match score and status (all three team t
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["koGamesPerMatch","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
         "db.teamPairing.findMany {"include":["awayTeam","boardPairings","homeTeam"],"where":{"roundId":"round-1"}}",
         "db.boardPairing.findMany {"select":["id","result"],"where":{"id":{"in":["cp1","bp1","bp2","bp3","bp4","cp2","cp3","cp4"]}}}",
         "db.$transaction:begin",
@@ -460,7 +460,7 @@ describe("team result entry — validation (400 before any write)", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["koGamesPerMatch","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
         "db.teamPairing.findMany {"include":["awayTeam","boardPairings","homeTeam"],"where":{"roundId":"round-1"}}",
         "db.round.findUnique {"select":["id"],"where":{"id":"round-1"}}",
       ]
@@ -540,7 +540,7 @@ describe("team result entry — entry vs override classification", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["koGamesPerMatch","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
         "db.teamPairing.findMany {"include":["awayTeam","boardPairings","homeTeam"],"where":{"roundId":"round-1"}}",
         "db.boardPairing.findMany {"select":["id","result"],"where":{"id":{"in":["bp1","bp2","bp3","bp4","cp1"]}}}",
         "createAutoBackup ["t1","RESULT_OVERRIDDEN",1]",
@@ -658,7 +658,7 @@ describe("lineup edit (boardPlayerUpdates)", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["koGamesPerMatch","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
         "db.teamPairing.findMany {"include":["awayTeam","boardPairings","homeTeam"],"where":{"roundId":"round-1"}}",
         "db.$transaction:begin",
         "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["round-1"]",

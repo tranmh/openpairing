@@ -14,7 +14,6 @@ export const contentRu: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Публичная страница турнира",
-      "icon": "🌐",
       "items": [
         {
           "title": "Турнирная таблица в реальном времени и рейтинги",
@@ -62,7 +61,6 @@ export const contentRu: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Киоск в игровом зале",
-      "icon": "📺",
       "items": [
         {
           "title": "Что такое киоск?",
@@ -89,7 +87,6 @@ export const contentRu: HelpContent = {
     {
       "id": "online-registration",
       "title": "Онлайн регистрация",
-      "icon": "📝",
       "items": [
         {
           "title": "Саморегистрация",
@@ -111,7 +108,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-portal",
       "title": "Портал игрока и учётная запись",
-      "icon": "🔑",
       "items": [
         {
           "title": "Вход по волшебной ссылке",
@@ -156,7 +152,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-profile",
       "title": "Публичный профиль игрока",
-      "icon": "🪪",
       "items": [
         {
           "title": "Страница профиля /public/players/…",
@@ -183,7 +178,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Яркие моменты, напоминания и отчёты",
-      "icon": "✨",
       "items": [
         {
           "title": "Яркие моменты и карточки для публикации",
@@ -230,7 +224,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Ваши данные и права (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Экспорт данных",
@@ -251,7 +244,6 @@ export const contentRu: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Отметка о прибытии",
-      "icon": "✅",
       "items": [
         {
           "title": "Отметка о прибытии по QR-коду",
@@ -262,7 +254,6 @@ export const contentRu: HelpContent = {
     {
       "id": "result-submission",
       "title": "Отправка результата",
-      "icon": "📊",
       "items": [
         {
           "title": "Отправка результатов",
@@ -294,7 +285,6 @@ export const contentRu: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Турнирная таблица и дополнительные показатели",
-      "icon": "🏆",
       "items": [
         {
           "title": "Как определяются места?",
@@ -339,7 +329,6 @@ export const contentRu: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Как читать кросс-таблицу",
-      "icon": "📋",
       "items": [
         {
           "title": "Что показывает кросс-таблица?",
@@ -350,7 +339,6 @@ export const contentRu: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Многоэтапные турниры",
-      "icon": "🔗",
       "items": [
         {
           "title": "Квалификация и финал в одном турнире",
@@ -384,7 +372,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Рейтинги и статистика игроков",
-      "icon": "🧮",
       "items": [
         {
           "title": "Рейтинги по DWZ и Elo",
@@ -434,7 +421,6 @@ export const contentRu: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Клубы и общая статистика",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Каталог клубов",
@@ -465,7 +451,6 @@ export const contentRu: HelpContent = {
     {
       "id": "more-features",
       "title": "Больше возможностей для игроков",
-      "icon": "✨",
       "items": [
         {
           "title": "Турниры по системе нокаут",
@@ -546,7 +531,6 @@ export const contentRu: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Создание турнира",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Форматы турниров",
@@ -583,7 +567,6 @@ export const contentRu: HelpContent = {
     {
       "id": "events",
       "title": "Мероприятия",
-      "icon": "📅",
       "items": [
         {
           "title": "Что такое мероприятие?",
@@ -617,7 +600,6 @@ export const contentRu: HelpContent = {
     {
       "id": "player-management",
       "title": "Управление игроками",
-      "icon": "👥",
       "items": [
         {
           "title": "Добавление игроков",
@@ -651,7 +633,6 @@ export const contentRu: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Рейтинг-листы",
-      "icon": "📊",
       "items": [
         {
           "title": "Списки FIDE",
@@ -674,7 +655,6 @@ export const contentRu: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Обновление рейтингов во время турнира",
-      "icon": "🪜",
       "items": [
         {
           "title": "Зафиксированный стартовый рейтинг (турнирный DWZ)",
@@ -721,7 +701,6 @@ export const contentRu: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Программы жеребьёвки",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentRu: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Системы дополнительных показателей",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Настройка",
@@ -765,7 +743,6 @@ export const contentRu: HelpContent = {
     {
       "id": "round-management",
       "title": "Управление турами",
-      "icon": "🔄",
       "items": [
         {
           "title": "Создание туров и жеребьёвка",
@@ -806,7 +783,6 @@ export const contentRu: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Режимы ввода результатов",
-      "icon": "📝",
       "items": [
         {
           "title": "Подтверждение арбитром",
@@ -832,7 +808,6 @@ export const contentRu: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Командные турниры",
-      "icon": "🏅",
       "items": [
         {
           "title": "Управление командой",
@@ -855,7 +830,6 @@ export const contentRu: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Категории и призы",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Возрастные категории (молодежь)",
@@ -894,7 +868,6 @@ export const contentRu: HelpContent = {
     {
       "id": "registration-management",
       "title": "Управление регистрацией",
-      "icon": "📋",
       "items": [
         {
           "title": "Управление онлайн-регистрациями",
@@ -914,7 +887,6 @@ export const contentRu: HelpContent = {
     {
       "id": "publishing",
       "title": "Публикация",
-      "icon": "🌐",
       "items": [
         {
           "title": "Публикация турнира",
@@ -937,7 +909,6 @@ export const contentRu: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Отчёты и экспорт",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Кросс-таблица",
@@ -963,7 +934,6 @@ export const contentRu: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Настройка киоска (экран в зале)",
-      "icon": "📺",
       "items": [
         {
           "title": "Страница настройки",
@@ -1001,7 +971,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Экспорт DWZ, TRF и SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Экспорт DWZ (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentRu: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Резервное копирование и инструменты",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Резервная копия турнира",
@@ -1058,7 +1026,6 @@ export const contentRu: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Турниры WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Распределение по группам",
@@ -1086,7 +1053,6 @@ export const contentRu: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Турниры по системе нокаут",
-      "icon": "🥇",
       "items": [
         {
           "title": "Посев и построение сетки",
@@ -1112,7 +1078,6 @@ export const contentRu: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Сотрудники и права доступа",
-      "icon": "🤝",
       "items": [
         {
           "title": "Приглашение сотрудников",
@@ -1140,7 +1105,6 @@ export const contentRu: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Импорт и обновление из файла SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Какой файл?",
@@ -1170,7 +1134,6 @@ export const contentRu: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Создание турнира из TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Импорт FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentRu: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Публичный профиль арбитра",
-      "icon": "🪪",
       "items": [
         {
           "title": "Страница профиля /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentRu: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Опасная зона (сброс и удаление)",
-      "icon": "💣",
       "items": [
         {
           "title": "Кто может что делать",
@@ -1271,7 +1232,6 @@ export const contentRu: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Многоэтапные турниры: построение цепочки этапов",
-      "icon": "🔗",
       "items": [
         {
           "title": "Что такое этап?",
@@ -1328,7 +1288,6 @@ export const contentRu: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Многоэтапные турниры: переходы и итоговое положение",
-      "icon": "🏁",
       "items": [
         {
           "title": "Индикатор этапов",
@@ -1385,7 +1344,6 @@ export const contentRu: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Варианты нокаута: двойное выбывание и тай-брейки",
-      "icon": "🌳",
       "items": [
         {
           "title": "Одинарное и двойное выбывание",
@@ -1416,7 +1374,7 @@ export const contentRu: HelpContent = {
         },
         {
           "title": "Как проходит тай-брейк",
-          "content": "Когда вы генерируете следующий тур, система создает отдельный тур тай-брейка только для ничейных матчей — содержащий только затронутые пары и помеченный его стадией (быстрый плей-офф, блиц-плей-офф, армагеддон). Сыграйте этот тур, затем снова сгенерируйте следующий тур. Для команд рапид и блиц переигрывают все доски, а армагеддон - только доску 1, при этом шансы на ничью переходят к команде гостей."
+          "content": "Когда вы генерируете следующий тур, система создает отдельный тур тай-брейка только для ничейных матчей — содержащий только затронутые пары и помеченный его стадией (быстрый плей-офф, блиц-плей-офф, армагеддон). Сыграйте этот тур, затем снова сгенерируйте следующий тур. Для команд рапид и блиц переигрывают все доски, а армагеддон - только доску 1, при этом шансы на ничью переходят к команде гостей. В личных турнирах этот тур создаётся сам, как только матч заканчивается вничью."
         },
         {
           "title": "Разрешение ничьих матчей вручную",
@@ -1439,7 +1397,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: список, прогноз и файл отчёта",
-      "icon": "🧾",
       "items": [
         {
           "title": "Откуда взялся список DWZ",
@@ -1493,7 +1450,6 @@ export const contentRu: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Мастер и экспертный режим",
-      "icon": "🧭",
       "items": [
         {
           "title": "Пошаговый мастер",
@@ -1518,7 +1474,6 @@ export const contentRu: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Прямая трансляция партий",
-      "icon": "🎥",
       "items": [
         {
           "title": "Три типа источника",
@@ -1564,7 +1519,6 @@ export const contentRu: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Изображения, фотографии и описание турнира",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Баннер и фотогалерея",
@@ -1600,7 +1554,6 @@ export const contentRu: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Журнал действий и споры о результатах",
-      "icon": "📜",
       "items": [
         {
           "title": "История турнира",
@@ -1632,7 +1585,6 @@ export const contentRu: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Резервные копии, восстановление и импорт",
-      "icon": "💾",
       "items": [
         {
           "title": "Автоматические точки восстановления",
@@ -1666,7 +1618,6 @@ export const contentRu: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (шахматы Фишера)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Включение и выбор режима",
@@ -1694,7 +1645,6 @@ export const contentRu: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Дополнительные инструменты для турнирного дня",
-      "icon": "🧰",
       "items": [
         {
           "title": "Просмотр турниров других арбитров",
@@ -1736,7 +1686,6 @@ export const contentRu: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Проверки перед туром 1 и подсказки интерфейса",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Предупреждение о сортировке перед туром 1",
@@ -1771,7 +1720,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Обзор панели администратора",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Доступ через /admin",
@@ -1797,7 +1745,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Имперсонация",
-      "icon": "🎭",
       "items": [
         {
           "title": "Войти от имени другого пользователя",
@@ -1822,7 +1769,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-users",
       "title": "Управление пользователями",
-      "icon": "👤",
       "items": [
         {
           "title": "Список и создание пользователей",
@@ -1848,7 +1794,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Задачи и ручной запуск",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Запуск задач",
@@ -1879,7 +1824,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-system",
       "title": "Статус системы",
-      "icon": "📈",
       "items": [
         {
           "title": "База данных и миграции",
@@ -1905,7 +1849,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Уведомления о сбоях",
-      "icon": "📧",
       "items": [
         {
           "title": "Получатель",
@@ -1945,7 +1888,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Каталоги, рейтинги и журнал аудита",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Дополнительные вкладки администратора",
@@ -1975,7 +1917,6 @@ export const contentRu: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Импорт рейтинг-листа (идемпотентный)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Продолжение после частичного сбоя",
@@ -1999,7 +1940,6 @@ export const contentRu: HelpContent = {
     {
       "id": "mcp",
       "title": "ИИ-ассистенты (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Что предлагает сервер MCP",
@@ -2043,7 +1983,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Структура проекта и соглашения",
-      "icon": "📁",
       "items": [
         {
           "title": "Каталоги",
@@ -2062,7 +2001,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Скрипты NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2023,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "База данных и Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Создать миграцию",
@@ -2108,7 +2045,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Тесты",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest Setup",
@@ -2135,7 +2071,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Точки расширения",
-      "icon": "🧩",
       "items": [
         {
           "title": "Добавление программы жеребьёвки",
@@ -2154,7 +2089,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Интернационализация",
-      "icon": "🌍",
       "items": [
         {
           "title": "Настройка next-intl",
@@ -2169,7 +2103,6 @@ export const contentRu: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Инструментирование и аутентификация",
-      "icon": "🔬",
       "items": [
         {
           "title": "Хуки запуска сервера",

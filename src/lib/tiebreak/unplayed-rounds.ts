@@ -29,7 +29,8 @@
 // the score column (with the arbiter's points adjustment, `pointsAdd`).
 // "Rounds in the tournament" and "the last round" are the folded rounds of
 // the table (`ctx.rounds`): standings after round 5 treat round 5 as the last.
-import { getPlayerScore, isGameNotPlayed, pointsForOutcome } from "./score";
+import { drawPoints, rowPoints } from "./round-points";
+import { isGameNotPlayed } from "./score";
 import { creditsUnplayed } from "./withdrawal";
 import type { GameResult } from "@/generated/prisma/client";
 import type { TournamentContext } from "./types";
@@ -58,8 +59,8 @@ export type RoundEntry =
 interface UnplayedIndex {
   entries: Map<string, RoundEntry[]>;
   adjusted: Map<string, number>;
-  drawValue: number;
-  winValue: number;
+  /** The score of a player who drew every round (the dummy's cap, 16.4). */
+  allDrawn: number;
 }
 
 const cache = new WeakMap<TournamentContext, UnplayedIndex>();
@@ -71,9 +72,7 @@ function lostByForfeit(result: GameResult, isWhite: boolean): boolean {
 }
 
 function buildIndex(ctx: TournamentContext): UnplayedIndex {
-  const scale = ctx.tournament.pairingsAccordingTo;
-  const drawValue = pointsForOutcome("draw", scale);
-  const winValue = pointsForOutcome("win", scale);
+  const drawValues = ctx.rounds.map((round) => drawPoints(ctx.tournament, round));
   const entries = new Map<string, RoundEntry[]>();
 
   for (const playerId of ctx.players.keys()) {
@@ -93,7 +92,7 @@ function buildIndex(ctx: TournamentContext): UnplayedIndex {
         continue;
       }
       const isWhite = pairing.whitePlayerId === playerId;
-      const awarded = getPlayerScore(pairing.result, isWhite || pairing.blackPlayerId === null, scale);
+      const awarded = rowPoints(ctx.tournament, round, pairing, isWhite || pairing.blackPlayerId === null);
       const points = creditsUnplayed(pairing.result, round.roundNumber, cutoff) ? awarded : 0;
 
       if (pairing.blackPlayerId === null) {
@@ -147,13 +146,14 @@ function buildIndex(ctx: TournamentContext): UnplayedIndex {
   const adjusted = new Map<string, number>();
   for (const [playerId, list] of entries) {
     let score = ctx.playerScores.get(playerId) ?? 0;
-    for (const entry of list) {
-      if (entry.kind === "unplayed" && entry.countsAsDraw) score += drawValue - entry.points;
-    }
+    // One entry per round, in `ctx.rounds` order.
+    list.forEach((entry, i) => {
+      if (entry.kind === "unplayed" && entry.countsAsDraw) score += drawValues[i] - entry.points;
+    });
     adjusted.set(playerId, score);
   }
 
-  return { entries, adjusted, drawValue, winValue };
+  return { entries, adjusted, allDrawn: drawValues.reduce((sum, value) => sum + value, 0) };
 }
 
 function indexOf(ctx: TournamentContext): UnplayedIndex {
@@ -189,7 +189,7 @@ export function dummyScore(
   const cap =
     entry.scheduledOpponentId !== null
       ? adjustedScore(ctx, entry.scheduledOpponentId)
-      : indexOf(ctx).drawValue * ctx.rounds.length;
+      : indexOf(ctx).allDrawn;
   return Math.min(own, cap);
 }
 

@@ -24,6 +24,7 @@
  */
 
 import type { BlockInstance } from "@/lib/blocks/response";
+import { hasEncounterGames } from "@/lib/encounter/games";
 
 const BYE_RESULTS: ReadonlySet<string> = new Set(["BYE", "HALF_POINT_BYE", "ZERO_POINT_BYE"]);
 
@@ -74,11 +75,15 @@ export function isLockingOnlineGame(game: OnlineGameRef): boolean {
 }
 
 /**
- * A pairing (or knockout game) that stays as it is: an entered result, or an
- * online game that has started (`isLockingOnlineGame`).
+ * A pairing (or knockout game) that stays as it is: an entered result, a
+ * single game of an encounter that is entered, or an online game that has started (`isLockingOnlineGame`).
  */
-export function isLockedGame(row: { result?: string | null; onlineGame?: OnlineGameRef }): boolean {
-  return isLockedResult(row.result) || isLockingOnlineGame(row.onlineGame);
+export function isLockedGame(row: {
+  result?: string | null;
+  onlineGame?: OnlineGameRef;
+  encounterResults?: unknown;
+}): boolean {
+  return isLockedResult(row.result) || hasEncounterGames(row) || isLockingOnlineGame(row.onlineGame);
 }
 
 /**
@@ -107,6 +112,8 @@ export interface LockableRow {
   result: string;
   /** The pairing's online game (online play); absent when not read. */
   onlineGame?: OnlineGameRef;
+  /** The single games of an encounter; absent when not read. */
+  encounterResults?: unknown;
 }
 
 export interface IndividualEditMutation {

@@ -313,6 +313,8 @@ export function unratedLotteryNotApplicableBlock(): BlockInstance {
 export const GENERATOR_REFUSALS = {
   minOneActivePlayerRequired: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openPlayers"] },
   minTwoActivePlayersRequired: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openPlayers"] },
+  // Double elimination with a split start: too few in one of the brackets.
+  koSplitNeedsTwoPerBracket: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openPlayers", "openSettings"] },
   minThreePlayersForRoundRobin: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openPlayers"] },
   minTwoTeamsRequired: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openTeams"] },
   minThreeTeamsForRoundRobin: { code: "NOT_ENOUGH_PARTICIPANTS", workarounds: ["openTeams"] },

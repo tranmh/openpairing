@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { derivePlayerProfileKey } from "@/lib/profile/key";
 import {
   RATING_COLUMN,
@@ -25,6 +26,7 @@ export async function TalentTable({
 }) {
   const t = await getTranslations("talents");
   const tRankings = await getTranslations("rankings");
+  const format = await getFormat();
   const ratingColumn = RATING_COLUMN[type];
 
   return (
@@ -101,7 +103,7 @@ export async function TalentTable({
                   }}
                 >
                   {row.delta > 0 ? "+" : ""}
-                  {row.delta.toFixed(1)}
+                  {format.number(row.delta, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
                 </td>
               </tr>
             );

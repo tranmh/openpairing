@@ -20,6 +20,7 @@ vi.mock("@/lib/db", () => ({
 }));
 vi.mock("next-intl/server", () => ({
   getTranslations: vi.fn(async () => (key: string) => key),
+  getLocale: vi.fn(async () => "en"),
 }));
 vi.mock("@/components/nav/navbar", () => ({ Navbar: () => null }));
 
@@ -32,17 +33,17 @@ beforeEach(() => {
   mockFindFirst.mockResolvedValue(null);
 });
 
-describe("public archive skips test copies", () => {
+describe("public archive skips test copies and drafts", () => {
   it("/archive: the list and the earliest-year lookup", async () => {
     await ArchivePage();
-    expect(mockFindMany.mock.calls[0][0].where).toMatchObject({ isTestCopy: false });
-    expect(mockFindFirst.mock.calls[0][0].where).toMatchObject({ isTestCopy: false });
+    expect(mockFindMany.mock.calls[0][0].where).toMatchObject({ isTestCopy: false, visibility: "PUBLISHED" });
+    expect(mockFindFirst.mock.calls[0][0].where).toMatchObject({ isTestCopy: false, visibility: "PUBLISHED" });
   });
 
   it("/archive/[year]: the list and the earliest-year lookup", async () => {
     const year = new Date().getFullYear() - 1;
     await ArchiveYearPage({ params: Promise.resolve({ year: String(year) }) });
-    expect(mockFindMany.mock.calls[0][0].where).toMatchObject({ isTestCopy: false });
-    expect(mockFindFirst.mock.calls[0][0].where).toMatchObject({ isTestCopy: false });
+    expect(mockFindMany.mock.calls[0][0].where).toMatchObject({ isTestCopy: false, visibility: "PUBLISHED" });
+    expect(mockFindFirst.mock.calls[0][0].where).toMatchObject({ isTestCopy: false, visibility: "PUBLISHED" });
   });
 });

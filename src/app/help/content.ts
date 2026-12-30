@@ -24,7 +24,6 @@ export function resolveHelpCode(code: string, origin: string): string {
 export interface HelpSection {
   id: string;
   title: string;
-  icon: string;
   items: HelpItem[];
 }
 
@@ -47,7 +46,7 @@ export interface HelpContent {
 export const contentDe: HelpContent = {
   pageTitle: "Hilfe",
   pageSubtitle:
-    "Willkommen bei OpenPairing — dem Schachturnier-Verwaltungssystem. Hier findest du eine Übersicht aller Funktionen.",
+    "Willkommen bei OpenPairing — dem Schachturnier-Verwaltungssystem. Hier finden Sie alle Funktionen, nach Zielgruppe geordnet.",
   tocTitle: "Inhalt",
   playerSectionTitle: "Für Spieler, Eltern & Trainer",
   arbiterSectionTitle: "Für Schiedsrichter & Turnierleiter",
@@ -57,17 +56,16 @@ export const contentDe: HelpContent = {
     {
       id: "oeffentliche-turnierseite",
       title: "Öffentliche Turnierseite",
-      icon: "🌐",
       items: [
         {
           title: "Live-Tabelle & Rangliste",
           content:
-            "Jedes veröffentlichte Turnier hat eine eigene öffentliche Seite. Dort siehst du jederzeit die aktuelle Tabelle mit Punkten und Feinwertungen, ohne dich anmelden zu müssen.",
+            "Jedes veröffentlichte Turnier hat eine eigene öffentliche Seite. Dort sehen Sie jederzeit die aktuelle Tabelle mit Punkten und Feinwertungen, ohne sich anmelden zu müssen.",
         },
         {
           title: "Paarungen",
           content:
-            "Auf der Paarungsseite siehst du die aktuellen und vergangenen Runden — wer gegen wen spielt, die Brettnummern und die Ergebnisse.",
+            "Auf der Paarungsseite sehen Sie die aktuellen und vergangenen Runden — wer gegen wen spielt, die Brettnummern und die Ergebnisse.",
         },
         {
           title: "Kreuztabelle",
@@ -80,21 +78,21 @@ export const contentDe: HelpContent = {
             "Eine vollständige Liste aller gemeldeten Spieler mit ihren Wertungszahlen (Elo, DWZ) und Vereinszugehörigkeit.",
         },
         {
-          title: "Veranstaltungen mit Schwester-Turnieren",
+          title: "Veranstaltungen mit mehreren Turnieren",
           content:
-            "Mehrere Turniere können zu einer Veranstaltung gruppiert sein (z. B. Open + U18 + Senioren beim selben Wochenende). Über /public/events/[slug] siehst du den gemeinsamen Hub, von dem aus du in jedes Sub-Turnier springen kannst. Auf jeder Turnierseite zeigt eine Pill-Leiste oben die Schwester-Turniere — ein Klick wechselt zwischen ihnen, ohne den Hub neu zu öffnen.",
-          badges: ["Events", "Hub", "Schwester-Switcher"],
+            "Mehrere Turniere können zu einer Veranstaltung gruppiert sein (z. B. Open + U18 + Senioren beim selben Wochenende). Eine gemeinsame Seite führt zu jedem dieser Turniere. Auf jeder Turnierseite steht oben eine Leiste mit den anderen Turnieren der Veranstaltung; ein Klick wechselt dorthin.",
+          badges: ["Veranstaltungen"],
         },
         {
           title: "Benachrichtigung bei neuer Runde",
           content:
-            "Tippe auf der öffentlichen Turnierseite auf 'Benachrichtigen', erlaube Benachrichtigungen, suche deinen Namen (oder deine Startnummer) und speichere — ohne Konto, ohne E-Mail. Du kannst bis zu 20 Spieler pro Turnier auswählen (z. B. als Elternteil oder Trainer), bei Mannschaftsturnieren auch Mannschaften, oder 'Ganzes Turnier'. Direkt nach dem Speichern kommt eine Bestätigung; kommt sie nicht, blockiert dein Gerät die Benachrichtigungen. Sobald der Schiedsrichter eine Runde paart, bekommst du pro Spieler eine Nachricht mit Brett, Farbe und Gegner (oder 'spielfrei'), bei Mannschaften die Begegnung und — sobald die Aufstellung steht — Brett und Farbe. Ändert der Schiedsrichter die Paarung, ersetzt eine 'geändert'-Nachricht die alte, aber nur für die betroffenen Spieler; wird die Runde gelöscht, heißt es 'zurückgezogen'. Bei Rundenturnieren kommt die erste Runde sofort, jede weitere, sobald die vorherige Runde fertig gespielt ist. Ergebnisse und Tabellenstände werden nicht gemeldet; eine Nachricht, die älter als 2 Stunden ist, wird verworfen.",
+            "Tippen Sie auf der öffentlichen Turnierseite auf 'Benachrichtigen', erlauben Sie Benachrichtigungen, suchen Sie Ihren Namen (oder Ihre Startnummer) und speichern Sie — ohne Konto, ohne E-Mail. Sie können bis zu 20 Spieler pro Turnier auswählen (z. B. als Elternteil oder Trainer), bei Mannschaftsturnieren auch Mannschaften, oder 'Ganzes Turnier'. Direkt nach dem Speichern kommt eine Bestätigung; kommt sie nicht, blockiert Ihr Gerät die Benachrichtigungen. Sobald der Schiedsrichter eine Runde paart, bekommen Sie pro Spieler eine Nachricht mit Brett, Farbe und Gegner (oder 'spielfrei'), bei Mannschaften die Begegnung und — sobald die Aufstellung steht — Brett und Farbe. Ändert der Schiedsrichter die Paarung, ersetzt eine 'geändert'-Nachricht die alte, aber nur für die betroffenen Spieler; wird die Runde gelöscht, heißt es 'zurückgezogen'. Bei Rundenturnieren kommt die erste Runde sofort, jede weitere, sobald die vorherige Runde fertig gespielt ist. Ergebnisse und Tabellenstände werden nicht gemeldet; eine Nachricht, die älter als 2 Stunden ist, wird verworfen.",
           badges: ["Push", "Ohne Konto"],
         },
         {
           title: "Benachrichtigungen: iPhone, beenden, pro Gerät",
           content:
-            "Auf iPhone und iPad (ab iOS 16.4) kommen Benachrichtigungen nur für Seiten auf dem Home-Bildschirm: In Safari auf 'Teilen' tippen, 'Zum Home-Bildschirm' wählen, das neue Symbol öffnen und dort auf 'Benachrichtigen' tippen. Zum Beenden öffnest du 'Benachrichtigen' erneut und entfernst Namen oder wählst 'Alle Benachrichtigungen beenden'; du kannst Benachrichtigungen auch im Browser blockieren. 14 Tage nach Turnierende endet alles von selbst. Die Auswahl gilt nur für das Gerät, auf dem du sie gespeichert hast — auf einem zweiten Handy richtest du sie dort ein. Stellt der Schiedsrichter eine Sicherung des Turniers wieder her, gehen die Auswahlen verloren und du musst sie neu speichern.",
+            "Auf iPhone und iPad (ab iOS 16.4) kommen Benachrichtigungen nur für Seiten auf dem Home-Bildschirm: In Safari auf 'Teilen' tippen, 'Zum Home-Bildschirm' wählen, das neue Symbol öffnen und dort auf 'Benachrichtigen' tippen. Zum Beenden öffnen Sie 'Benachrichtigen' erneut und entfernen Namen oder wählen 'Alle Benachrichtigungen beenden'; Sie können Benachrichtigungen auch im Browser blockieren. 14 Tage nach Turnierende endet alles von selbst. Die Auswahl gilt nur für das Gerät, auf dem Sie sie gespeichert haben — auf einem zweiten Handy richten Sie sie dort ein. Stellt der Schiedsrichter eine Sicherung des Turniers wieder her, gehen die Auswahlen verloren und Sie müssen sie neu speichern.",
           badges: ["iPhone", "Pro Gerät"],
         },
       ],
@@ -102,18 +100,17 @@ export const contentDe: HelpContent = {
     {
       id: "kiosk-anzeige",
       title: "Kiosk-Anzeige im Spielsaal",
-      icon: "📺",
       items: [
         {
           title: "Was ist der Kiosk?",
           content:
-            "Der Kiosk ist eine chromefreie Vollbild-Ansicht für TVs oder Beamer im Spielsaal. Sie rotiert automatisch durch Paarungen, Tabelle, letzte Ergebnisse, Kreuztabelle, KO-Baum und Mannschaftstabelle — ohne Navigationsleiste, ohne Druck-Banner. Öffne /public/kiosk/<slug> oder lass den Schiedsrichter die Setup-Seite nutzen.",
+            "Der Kiosk ist eine Vollbild-Ansicht für Fernseher oder Beamer im Spielsaal. Sie wechselt automatisch zwischen Paarungen, Tabelle, letzten Ergebnissen, Kreuztabelle, K.-o.-Baum und Mannschaftstabelle, ohne Navigationsleiste. Öffnen Sie /public/kiosk/<slug> oder lassen Sie den Schiedsrichter die Setup-Seite nutzen.",
           badges: ["Vollbild", "Auto-Rotation"],
         },
         {
           title: "Ergebnis am Kiosk melden",
           content:
-            "Wenn der Schiedsrichter die Ergebnis-Eingabe aktiviert (submit=1 in der Kiosk-URL), kannst du nach deinem Namen tippen, deine Paarung sehen und das Ergebnis (Weiß/Remis/Schwarz) melden. Die Meldung erscheint als 'Ausstehend' im Schiedsrichter-Dashboard und wird dort freigegeben.",
+            "Wenn der Schiedsrichter die Ergebnis-Eingabe aktiviert (submit=1 in der Kiosk-URL), können Sie nach Ihrem Namen tippen, Ihre Paarung sehen und das Ergebnis (Weiß/Remis/Schwarz) melden. Die Meldung erscheint als 'Ausstehend' im Schiedsrichter-Dashboard und wird dort freigegeben.",
           badges: ["Tap-to-Search", "Mannschaft: nein"],
         },
         {
@@ -126,51 +123,49 @@ export const contentDe: HelpContent = {
     {
       id: "online-anmeldung",
       title: "Online-Anmeldung",
-      icon: "📝",
       items: [
         {
           title: "Selbstanmeldung",
           content:
-            "Wenn der Turnierleiter die Online-Anmeldung aktiviert hat, kannst du dich direkt über die öffentliche Turnierseite anmelden. Gib deinen Namen, Verein und ggf. deine FIDE-ID oder DWZ-Kennnummer ein.",
+            "Wenn der Turnierleiter die Online-Anmeldung aktiviert hat, können Sie sich direkt über die öffentliche Turnierseite anmelden. Geben Sie Ihren Namen, Verein und ggf. Ihre FIDE-ID oder DWZ-Kennnummer ein.",
         },
         {
           title: "DSB-Spielersuche",
           content:
-            "Bei der Anmeldung kannst du nach deinem Namen in der DSB-Datenbank suchen. Deine DWZ und Vereinsdaten werden dann automatisch übernommen.",
+            "Bei der Anmeldung können Sie nach Ihrem Namen in der DSB-Datenbank suchen. Ihre DWZ und Vereinsdaten werden dann automatisch übernommen.",
           badges: ["DSB"],
         },
         {
           title: "Status der Anmeldung",
           content:
-            "Deine Anmeldung wird je nach Einstellung vom Turnierleiter geprüft und genehmigt, oder direkt angenommen.",
+            "Ihre Anmeldung wird je nach Einstellung vom Turnierleiter geprüft und genehmigt, oder direkt angenommen.",
         },
       ],
     },
     {
       id: "spieler-portal",
       title: "Spieler-Portal & Konto",
-      icon: "🔑",
       items: [
         {
-          title: "Magic-Link-Zugang",
+          title: "Zugang per Anmeldelink",
           content:
-            "Über das Spieler-Portal kannst du deine persönlichen Turnierdaten einsehen. Der Zugang erfolgt über einen Magic Link, den du per E-Mail erhältst — kein Passwort nötig.",
+            "Über das Spieler-Portal können Sie Ihre persönlichen Turnierdaten einsehen. Sie erhalten dafür einen Anmeldelink per E-Mail und brauchen kein Passwort.",
         },
         {
           title: "Persönliche Übersicht",
           content:
-            "Im Portal siehst du deine Paarungen, Ergebnisse und die aktuelle Platzierung. So bist du immer auf dem neuesten Stand.",
+            "Im Portal sehen Sie Ihre Paarungen, Ergebnisse und die aktuelle Platzierung. So sind Sie immer auf dem neuesten Stand.",
         },
         {
-          title: "Spieler-Konto (PLAYER)",
+          title: "Spielerkonto",
           content:
-            "Bei der Anmeldung wird automatisch ein passwortloses PLAYER-Konto angelegt. Login auf /login per Magic Link an deine E-Mail — kein Passwort nötig, keine Registrierung in einem zweiten Schritt.",
+            "Bei der Anmeldung wird automatisch ein Spielerkonto ohne Passwort angelegt. Zum Anmelden geben Sie unter /login Ihre E-Mail-Adresse ein und erhalten einen Anmeldelink.",
           badges: ["Passwortlos"],
         },
         {
-          title: "/me — Dein Dashboard",
+          title: "Meine Turniere (/me)",
           content:
-            "Auf /me siehst du alle Turniere, in denen du gemeldet bist, mit Live-Stand und nächster Paarung. Eltern und Trainer mit mehreren angemeldeten Spielern bekommen ein Multi-Spieler-Layout, das pro Schützling eine eigene Karte zeigt.",
+            "Auf /me sehen Sie alle Turniere, in denen Sie gemeldet sind, mit Live-Stand und nächster Paarung. Eltern und Trainer mit mehreren angemeldeten Spielern sehen dort für jeden Spieler eine eigene Karte.",
           badges: ["Single", "Multi"],
         },
         {
@@ -190,7 +185,6 @@ export const contentDe: HelpContent = {
     {
       id: "spieler-profil",
       title: "Öffentliches Spielerprofil",
-      icon: "🪪",
       items: [
         {
           title: "Profilseite /public/players/…",
@@ -198,9 +192,9 @@ export const contentDe: HelpContent = {
             "Jeder Spieler hat eine öffentliche Profilseite mit Karriere-DWZ-Diagramm, Lebenszeit-Statistik (Trefferquote pro Wertungsband, Farbverteilung, häufigste Gegner) und allen Turnieren, an denen er bisher teilgenommen hat.",
         },
         {
-          title: "Profil beanspruchen (Claim)",
+          title: "Profil beanspruchen",
           content:
-            "Ein nicht beanspruchtes Profil ist eine schlanke Lese-Seite mit 'Beanspruchen'-Button. Du kannst es per E-Mail-Link beanspruchen oder direkt am Spielort über einen vom Schiedsrichter ausgegebenen Walk-In-Code.",
+            "Ein Profil, das noch niemand übernommen hat, zeigt nur die Grunddaten und die Schaltfläche 'Beanspruchen'. Sie können es über einen Link in einer E-Mail übernehmen oder am Spielort mit einem Code, den der Schiedsrichter ausgibt.",
           badges: ["Email-Claim", "Walk-In"],
         },
         {
@@ -211,28 +205,27 @@ export const contentDe: HelpContent = {
         {
           title: "Wiedererkennung beim Anmelden",
           content:
-            "Trägst du dich mit einer schon bekannten E-Mail-Adresse ein, erkennt das System dich als wiederkehrenden Spieler und schlägt die bestehenden Daten samt 'Profil beanspruchen'-Hinweis vor.",
+            "Tragen Sie sich mit einer schon bekannten E-Mail-Adresse ein, erkennt das System Sie als wiederkehrenden Spieler und schlägt die bestehenden Daten samt 'Profil beanspruchen'-Hinweis vor.",
         },
       ],
     },
     {
       id: "spieler-highlights",
-      title: "Höhepunkte, Erinnerungen & Reports",
-      icon: "✨",
+      title: "Höhepunkte, Erinnerungen & Berichte",
       items: [
         {
-          title: "Highlights & Share-Cards",
+          title: "Höhepunkte & Bilder zum Teilen",
           content:
             "Nach Bestätigung bemerkenswerter Ergebnisse erstellt das System automatisch Highlights (Riesentöter, Siegesserie, Vereinsderby, Brettheld) inklusive teilbarer OG-Karten in 1200×630 (Feed) und 1080×1920 (Story).",
           badges: ["Giant-Slayer", "Streak", "Club-Derby", "Board-Hero"],
         },
         {
-          title: "Rundenstart-Mails",
+          title: "E-Mail zum Rundenbeginn",
           content:
-            "Sobald eine Runde veröffentlicht ist, bekommst du eine Mail mit deiner Paarung — Brettnummer, Farbe und Gegnerinfo direkt im Posteingang.",
+            "Sobald eine Runde veröffentlicht ist, bekommen Sie eine Mail mit Ihrer Paarung — Brettnummer, Farbe und Gegnerinfo direkt im Posteingang.",
         },
         {
-          title: "Erinnerungen T-7 / T-1",
+          title: "Erinnerungen 7 Tage und 1 Tag vorher",
           content:
             "Eine Woche und einen Tag vor dem Turnier verschickt ein Cron Erinnerungen an alle gemeldeten Spieler, damit niemand das Turnier verpasst.",
           badges: ["Cron"],
@@ -240,37 +233,36 @@ export const contentDe: HelpContent = {
         {
           title: "Turnier-Abschlussbericht",
           content:
-            "Nach Turnierende erhältst du einen persönlichen Bericht mit deinen Ergebnissen, der DWZ-Vorschau, der Endplatzierung und allen erspielten Highlights.",
+            "Nach Turnierende erhalten Sie einen persönlichen Bericht mit Ihren Ergebnissen, der DWZ-Vorschau, der Endplatzierung und allen erspielten Highlights.",
         },
         {
           title: "Abmeldung & Spielfrei beantragen",
           content:
-            "Im Portal kannst du dich abmelden oder ein Spielfrei (Bye) beantragen. Anträge gehen direkt an die Turnierleitung.",
+            "Im Portal können Sie sich abmelden oder ein Spielfrei (Bye) beantragen. Anträge gehen direkt an die Turnierleitung.",
           badges: ["Withdrawal", "Bye Request"],
         },
         {
           title: "Ergebnis-Streit",
           content:
-            "Stimmt ein Ergebnis nach Bestätigung nicht, kannst du es im Portal anfechten. Der Schiedsrichter sieht den Streitfall in seinem Dashboard und entscheidet.",
+            "Stimmt ein Ergebnis nach Bestätigung nicht, können Sie es im Portal anfechten. Der Schiedsrichter sieht den Streitfall in seinem Dashboard und entscheidet.",
           badges: ["Dispute"],
         },
       ],
     },
     {
       id: "spieler-datenschutz",
-      title: "Deine Daten & Rechte (DSGVO)",
-      icon: "🔒",
+      title: "Ihre Daten & Rechte (DSGVO)",
       items: [
         {
           title: "Datenexport",
           content:
-            "Im Portal kannst du eine signierte JSON-Datei mit all deinen gespeicherten Daten herunterladen — Datenportabilität nach Art. 20 DSGVO.",
+            "Im Portal können Sie eine signierte JSON-Datei mit all Ihren gespeicherten Daten herunterladen — Datenportabilität nach Art. 20 DSGVO.",
           badges: ["Art. 20"],
         },
         {
           title: "Löschung mit 7-Tage-Frist",
           content:
-            "Du kannst die Löschung deiner Daten beantragen. Nach einer 7-tägigen Karenzzeit werden die Daten anonymisiert und alle abhängigen Datensätze (Anmeldungen, Ergebnisse) korrekt mitgeführt — bestehende Turnierergebnisse bleiben dabei statistisch erhalten.",
+            "Sie können die Löschung Ihrer Daten beantragen. Nach einer 7-tägigen Karenzzeit werden die Daten anonymisiert und alle abhängigen Datensätze (Anmeldungen, Ergebnisse) korrekt mitgeführt — bestehende Turnierergebnisse bleiben dabei statistisch erhalten.",
           badges: ["Anonymisierung"],
         },
       ],
@@ -278,29 +270,27 @@ export const contentDe: HelpContent = {
     {
       id: "check-in",
       title: "Check-In",
-      icon: "✅",
       items: [
         {
           title: "QR-Code-Check-In",
           content:
-            "Falls der Turnierleiter den Check-In aktiviert hat, kannst du dich am Spielort per QR-Code einchecken. So weiß die Turnierleitung, wer anwesend ist.",
+            "Falls der Turnierleiter den Check-In aktiviert hat, können Sie sich am Spielort per QR-Code einchecken. So weiß die Turnierleitung, wer anwesend ist.",
         },
       ],
     },
     {
       id: "ergebnis-meldung",
       title: "Ergebnismeldung",
-      icon: "📊",
       items: [
         {
           title: "Ergebnis einreichen",
           content:
-            "Je nach Einstellung kannst du dein Ergebnis nach der Partie selbst melden. Es gibt drei Modi:",
+            "Je nach Einstellung können Sie Ihr Ergebnis nach der Partie selbst melden. Es gibt drei Modi:",
         },
         {
           title: "Modus: Schiedsrichter bestätigt",
           content:
-            "Du reichst das Ergebnis ein und der Schiedsrichter bestätigt es. Solange nicht bestätigt, bleibt es als Vorschlag gespeichert.",
+            "Sie reichen das Ergebnis ein und der Schiedsrichter bestätigt es. Solange nicht bestätigt, bleibt es als Vorschlag gespeichert.",
           badges: ["Arbiter Approve"],
         },
         {
@@ -320,7 +310,6 @@ export const contentDe: HelpContent = {
     {
       id: "tabelle-feinwertungen",
       title: "Tabelle & Feinwertungen",
-      icon: "🏆",
       items: [
         {
           title: "Wie funktioniert die Rangliste?",
@@ -330,13 +319,13 @@ export const contentDe: HelpContent = {
         {
           title: "Buchholz",
           content:
-            "Die Buchholz-Wertung ist die Summe der Punkte aller deiner Gegner. Je stärker deine Gegner, desto höher dein Buchholz. Buchholz Cut 1 lässt den schwächsten Gegner weg.",
+            "Die Buchholz-Wertung ist die Summe der Punkte aller Ihrer Gegner. Je stärker Ihre Gegner, desto höher Ihr Buchholz. Buchholz Cut 1 lässt den schwächsten Gegner weg.",
           badges: ["Swiss"],
         },
         {
           title: "Sonneborn-Berger (SB)",
           content:
-            "Bei der Sonneborn-Berger-Wertung zählen die Punkte der Gegner, gegen die du gewonnen hast, voll, bei Remis zur Hälfte. Besonders verbreitet bei Rundenturnieren.",
+            "Bei der Sonneborn-Berger-Wertung zählen die Punkte der Gegner, gegen die Sie gewonnen haben, voll, bei Remis zur Hälfte. Besonders verbreitet bei Rundenturnieren.",
           badges: ["Rundenturniere"],
         },
         {
@@ -347,7 +336,7 @@ export const contentDe: HelpContent = {
         {
           title: "DWZ-Vorschau (inoffiziell)",
           content:
-            "Die Spalte 'DWZ-Vorschau' zeigt nach jeder Runde die geschätzte neue DWZ jedes Spielers basierend auf den bisher gespielten Partien. Berechnet wird sie nach der DSB-Wertungsordnung (Anhang 1.2: Entwicklungskoeffizient mit Beschleunigung für Jugendliche unter 20 und Bremsung für Spieler unter DWZ 1300 mit negativem Ergebnis). Kampflose Partien und Freilose werden nicht gewertet. Die offizielle DWZ wird ausschließlich durch die DSB-Auswertung festgelegt — diese Vorschau ist nicht verbindlich. Klicke einen Spielernamen in der Rangliste an, um den Rundenverlauf als Diagramm zu sehen.",
+            "Die Spalte 'DWZ-Vorschau' zeigt nach jeder Runde die geschätzte neue DWZ jedes Spielers basierend auf den bisher gespielten Partien. Berechnet wird sie nach der DSB-Wertungsordnung (Anhang 1.2: Entwicklungskoeffizient mit Beschleunigung für Jugendliche unter 20 und Bremsung für Spieler unter DWZ 1300 mit negativem Ergebnis). Kampflose Partien und Freilose werden nicht gewertet. Die offizielle DWZ wird ausschließlich durch die DSB-Auswertung festgelegt — diese Vorschau ist nicht verbindlich. Klicken Sie einen Spielernamen in der Rangliste an, um den Rundenverlauf als Diagramm zu sehen.",
           badges: ["DSB", "Vorschau"],
         },
         {
@@ -361,7 +350,6 @@ export const contentDe: HelpContent = {
     {
       id: "kreuztabelle-lesen",
       title: "Kreuztabelle lesen",
-      icon: "📋",
       items: [
         {
           title: "Was zeigt die Kreuztabelle?",
@@ -373,18 +361,17 @@ export const contentDe: HelpContent = {
     {
       id: "mehrstufige-turniere",
       title: "Mehrstufige Turniere",
-      icon: "🔗",
       items: [
         {
           title: "Vorrunde und Endrunde in einem Turnier",
           content:
-            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — du musst also nicht zwischen zwei Turnierseiten wechseln.",
+            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — Sie müssen also nicht zwischen zwei Turnierseiten wechseln.",
           badges: ["1 Turnier", "mehrere Stufen"],
         },
         {
           title: "Stufen-Reiter",
           content:
-            "Über Tabelle, Paarungen und Kreuztabelle erscheint eine Reiterleiste mit allen Stufen. Jede Stufe hat ihre eigene Tabelle; die Runden sind über das ganze Turnier hinweg durchnummeriert. Ein Klick auf eine andere Stufe behält deine Ansicht und den Kategorie-Filter bei und setzt nur die Rundenauswahl zurück. Für eine K.-o.-Stufe gibt es keine Kreuztabelle — dort siehst du stattdessen den Wettkampfbaum.",
+            "Über Tabelle, Paarungen und Kreuztabelle erscheint eine Reiterleiste mit allen Stufen. Jede Stufe hat ihre eigene Tabelle; die Runden sind über das ganze Turnier hinweg durchnummeriert. Ein Klick auf eine andere Stufe behält Ihre Ansicht und den Kategorie-Filter bei und setzt nur die Rundenauswahl zurück. Für eine K.-o.-Stufe gibt es keine Kreuztabelle — dort sehen Sie stattdessen den Wettkampfbaum.",
         },
         {
           title: "Endstand über alle Stufen",
@@ -403,7 +390,6 @@ export const contentDe: HelpContent = {
     {
       id: "ranglisten-statistik",
       title: "Ranglisten & Spielerstatistik",
-      icon: "🧮",
       items: [
         {
           title: "Ranglisten aus DWZ und Elo",
@@ -449,12 +435,11 @@ export const contentDe: HelpContent = {
     {
       id: "vereine-gesamtstatistik",
       title: "Vereine & Gesamtstatistik",
-      icon: "🏛️",
       items: [
         {
           title: "Vereinsverzeichnis",
           content:
-            "Unter /public/clubs kannst du Vereine nach Name, PLZ oder Ort durchsuchen und nach Mitgliederzahl, Ø DWZ, Ø Elo oder Name sortieren. Jede Vereinsseite zeigt Mitgliederzahl, DWZ-/Elo-Durchschnitt und -Spitze, einen Standort-Kartenausschnitt und die Mitgliederliste.",
+            "Unter /public/clubs können Sie Vereine nach Name, PLZ oder Ort durchsuchen und nach Mitgliederzahl, Ø DWZ, Ø Elo oder Name sortieren. Jede Vereinsseite zeigt Mitgliederzahl, DWZ-/Elo-Durchschnitt und -Spitze, einen Standort-Kartenausschnitt und die Mitgliederliste.",
         },
         {
           title: "Nachwuchsschmiede-Index",
@@ -478,7 +463,6 @@ export const contentDe: HelpContent = {
     {
       id: "weitere-funktionen",
       title: "Weitere Funktionen für Spieler",
-      icon: "✨",
       items: [
         {
           title: "K.-o.-Turniere (Knockout)",
@@ -495,19 +479,19 @@ export const contentDe: HelpContent = {
         {
           title: "Anmeldung nur mit Einladung",
           content:
-            "Manche Turniere sind als 'nur mit Einladung' markiert. Die Anmeldung funktioniert dann nur über einen Einladungslink, den der Veranstalter persönlich verschickt. Ohne gültiges Token siehst du das Turnier zwar, kannst dich aber nicht eintragen.",
-          badges: ["Invite-Only"],
+            "Manche Turniere sind als 'nur mit Einladung' markiert. Die Anmeldung funktioniert dann nur über einen Einladungslink, den der Veranstalter persönlich verschickt. Ohne gültigen Link sehen Sie das Turnier zwar, können sich aber nicht eintragen.",
+          badges: ["Nur mit Einladung"],
         },
         {
           title: "App installieren & Offline-Zugriff",
           content:
-            "OpenPairing ist eine PWA: Du kannst die Seite in deinem Browser als App installieren (Symbol in der Adressleiste auf Desktop, 'Zum Startbildschirm' auf Handy). Öffentliche Turnierseiten — Tabelle, Paarungen, Kreuztabelle, Spielerliste — bleiben offline lesbar, sobald du sie einmal geladen hast.",
-          badges: ["PWA", "Offline"],
+            "Sie können die Seite in Ihrem Browser als App installieren (am Computer über das Symbol in der Adressleiste, auf dem Handy über 'Zum Startbildschirm'). Öffentliche Turnierseiten — Tabelle, Paarungen, Kreuztabelle, Spielerliste — bleiben offline lesbar, sobald Sie sie einmal geladen haben.",
+          badges: ["App", "Offline"],
         },
         {
-          title: "Magic-Link abgelaufen",
+          title: "Anmeldelink abgelaufen",
           content:
-            "Magic Links für das Spieler-Portal haben eine begrenzte Gültigkeit. Wenn dein Link nicht mehr funktioniert, fordere im Portal einfach einen neuen an — er wird sofort per E-Mail verschickt.",
+            "Anmeldelinks für das Spieler-Portal haben eine begrenzte Gültigkeit. Wenn Ihr Link nicht mehr funktioniert, fordern Sie im Portal einfach einen neuen an — er wird sofort per E-Mail verschickt.",
         },
         {
           title: "Mobil & druckfreundlich",
@@ -517,30 +501,30 @@ export const contentDe: HelpContent = {
         {
           title: "Lieber teilen statt drucken",
           content:
-            "Vor jedem Druck erscheint ein 'Save-Paper'-Dialog mit Live-URL, Kopier-Button und QR-Code. Mitspieler scannen den Code und sehen Tabelle, Paarungen und Kreuztabelle live — kein Papier nötig. Wer trotzdem drucken will, kann das mit einem Klick. Auf jedem gedruckten Bogen steht zusätzlich ein dezenter 'Live: …'-Banner mit der URL.",
+            "Vor jedem Druck erscheint ein Dialog mit der Adresse der Seite, einer Schaltfläche zum Kopieren und einem QR-Code. Mitspieler scannen den Code und sehen Tabelle, Paarungen und Kreuztabelle live — kein Papier nötig. Wer trotzdem drucken will, kann das mit einem Klick. Auf jedem gedruckten Bogen steht zusätzlich die Adresse der Live-Seite.",
           badges: ["Papier sparen", "Bestätigungsdialog"],
         },
         {
           title: "Startseite mit Suche & Filtern",
           content:
-            "Die öffentliche Startseite zeigt ein Live-Highlight, vier Stat-Kacheln, eine debounced Suche und Filter (Format, Status, Sortierung) mit URL-synchronisiertem Stand. Aktivitätsfeed, Cross-Tournament-Bestenlisten und ein Subscribe-Widget für iCal/RSS sind in der Sidebar verfügbar.",
+            "Die Startseite zeigt ein laufendes oder das nächste Turnier, vier Kennzahlen und die Turnierliste mit Suche und Filtern (Format, Status, Sortierung). Suche und Filter stehen in der Adresse der Seite, Sie können sie also als Lesezeichen speichern oder teilen. Daneben stehen die letzten Aktivitäten und die Kalender- und Nachrichten-Abos (iCal, RSS).",
           badges: ["Suche", "Filter", "iCal", "RSS"],
         },
         {
           title: "Turniere merken",
           content:
-            "Über das ⭐-Symbol kannst du Turniere ohne Anmeldung in einem Cookie (op2_saved, max. 50 IDs) merken. Eine 'Gemerkte Turniere'-Reihe auf der Startseite zeigt sie wieder.",
+            "Über das Stern-Symbol können Sie Turniere ohne Anmeldung merken (höchstens 50, gespeichert in einem Cookie auf diesem Gerät). Die Startseite zeigt sie unter 'Gemerkte Turniere'.",
         },
         {
-          title: "Modus-Umschalter (öffentlich ↔ Bearbeiten)",
+          title: "Zwischen öffentlicher Seite und Bearbeiten wechseln",
           content:
-            "Wenn du angemeldet bist, ist immer ein Auge/Schraubenschlüssel-Symbol sichtbar — damit wechselst du zwischen der öffentlichen Sicht und der Bearbeitungsseite des aktuellen Turniers. Auf öffentlichen Turnierseiten zeigen Eigentümer und Admins zusätzlich einen 'Bearbeiten'-Pill.",
+            "Wenn Sie angemeldet sind, ist immer ein Auge/Schraubenschlüssel-Symbol sichtbar — damit wechseln Sie zwischen der öffentlichen Sicht und der Bearbeitungsseite des aktuellen Turniers. Auf öffentlichen Turnierseiten zeigen Eigentümer und Admins zusätzlich die Schaltfläche 'Bearbeiten'.",
           badges: ["Eye", "Wrench"],
         },
         {
           title: "Impressum & Datenschutz",
           content:
-            "Rechtliche Hinweise findest du unter /impressum und /datenschutz. Beide Seiten sind ohne Anmeldung erreichbar.",
+            "Rechtliche Hinweise finden Sie unter /impressum und /datenschutz. Beide Seiten sind ohne Anmeldung erreichbar.",
         },
       ],
     },
@@ -549,7 +533,6 @@ export const contentDe: HelpContent = {
     {
       id: "turnier-erstellen",
       title: "Turnier erstellen",
-      icon: "🏗️",
       items: [
         {
           title: "Turnierformate",
@@ -560,25 +543,24 @@ export const contentDe: HelpContent = {
         {
           title: "Bedenkzeiten",
           content:
-            "Wähle zwischen Standard, Rapid und Blitz. Die Zeitkontrolle beeinflusst, welche Wertungslisten und Elo-Berechnungen gelten.",
+            "Wählen Sie zwischen Standard, Rapid und Blitz. Die Zeitkontrolle beeinflusst, welche Wertungslisten und Elo-Berechnungen gelten.",
           badges: ["Standard", "Rapid", "Blitz"],
         },
         {
           title: "Grundeinstellungen",
           content:
-            "Lege die Anzahl der Runden, den Turnierort, Datum, Veranstalter, Hauptschiedsrichter und Turnierleiter fest. Du kannst auch festlegen, ob das Turnier FIDE- und/oder national gewertet wird.",
+            "Legen Sie die Anzahl der Runden, den Turnierort, Datum, Veranstalter, Hauptschiedsrichter und Turnierleiter fest. Sie können auch festlegen, ob das Turnier FIDE- und/oder national gewertet wird.",
         },
         {
           title: "Öffentlicher Slug",
           content:
-            "Vergib einen benutzerfreundlichen Slug (z. B. 'vereinsmeisterschaft-2026') für die öffentliche Turnier-URL.",
+            "Vergeben Sie einen benutzerfreundlichen Slug (z. B. 'vereinsmeisterschaft-2026') für die öffentliche Turnier-URL.",
         },
       ],
     },
     {
       id: "veranstaltungen",
       title: "Veranstaltungen (Events)",
-      icon: "📅",
       items: [
         {
           title: "Was ist eine Veranstaltung?",
@@ -587,20 +569,20 @@ export const contentDe: HelpContent = {
           badges: ["0..1:N", "Opt-in"],
         },
         {
-          title: "Öffentlicher Event-Hub",
+          title: "Öffentliche Seite der Veranstaltung",
           content:
-            "Jede Veranstaltung hat eine eigene öffentliche Seite unter /public/events/[slug] mit Übersicht, Eckdaten und einer Liste aller Sub-Turniere. Spieler und Zuschauer landen so an einem Ort und finden von dort aus in das passende Sub-Turnier.",
+            "Jede Veranstaltung hat eine eigene öffentliche Seite unter /public/events/[slug] mit den Eckdaten und einer Liste aller Turniere der Veranstaltung. Spieler und Zuschauer finden von dort das passende Turnier.",
         },
         {
-          title: "Breadcrumb & Schwester-Pill-Leiste",
+          title: "Navigation zwischen den Turnieren einer Veranstaltung",
           content:
-            "Gehört ein Turnier zu einer Veranstaltung, erscheint oberhalb der Tab-Navigation eine Breadcrumb-Zeile mit dem Event-Namen und eine Pill-Leiste mit den Schwester-Turnieren. So lässt sich blitzschnell zwischen den Sub-Turnieren wechseln, ohne den Hub neu zu laden.",
-          badges: ["Breadcrumb", "Pill-Switcher"],
+            "Gehört ein Turnier zu einer Veranstaltung, stehen über den Reitern der Name der Veranstaltung und eine Leiste mit ihren anderen Turnieren. Ein Klick wechselt dorthin.",
+          badges: ["Navigation"],
         },
         {
-          title: "Cross-Owner-Schutz",
+          title: "Schutz fremder Veranstaltungen",
           content:
-            "Beim Erstellen oder Anhängen eines Turniers an eine Veranstaltung prüft das System, dass du auch Eigentümer der Veranstaltung bist. Ein einziger getesteter Helper (assertEventAttachable) deckt alle Wege ab — POST/PUT auf /api/tournaments und der gezielte PUT /api/tournaments/[id]/event — sodass kein Schiedsrichter aus Versehen oder absichtlich Turniere in fremde Events einklinken kann.",
+            "Beim Erstellen oder Anhängen eines Turniers an eine Veranstaltung prüft das System, dass Sie auch Eigentümer der Veranstaltung sind. Ein einziger getesteter Helper (assertEventAttachable) deckt alle Wege ab — POST/PUT auf /api/tournaments und der gezielte PUT /api/tournaments/[id]/event — sodass kein Schiedsrichter aus Versehen oder absichtlich Turniere in fremde Events einklinken kann.",
           badges: ["Owner-Check"],
         },
       ],
@@ -608,12 +590,11 @@ export const contentDe: HelpContent = {
     {
       id: "spieler-verwaltung",
       title: "Spielerverwaltung",
-      icon: "👥",
       items: [
         {
           title: "Spieler hinzufügen",
           content:
-            "Füge Spieler einzeln hinzu mit Name, Wertungszahl, Verein, FIDE-ID und weiteren Feldern. Oder nutze den Massenimport, um viele Spieler auf einmal einzutragen.",
+            "Fügen Sie Spieler einzeln hinzu mit Name, Wertungszahl, Verein, FIDE-ID und weiteren Feldern. Oder nutzen Sie den Massenimport, um viele Spieler auf einmal einzutragen.",
         },
         {
           title: "Spielersuche",
@@ -630,7 +611,7 @@ export const contentDe: HelpContent = {
         {
           title: "Massenimport",
           content:
-            "Importiere Spielerlisten aus CSV- oder Textdateien. Die Zuordnung zu Spalten erfolgt flexibel.",
+            "Importieren Sie Spielerlisten aus CSV- oder Textdateien. Die Zuordnung zu Spalten erfolgt flexibel.",
           badges: ["Bulk Import"],
         },
       ],
@@ -638,18 +619,17 @@ export const contentDe: HelpContent = {
     {
       id: "wertungslisten",
       title: "Wertungslisten",
-      icon: "📊",
       items: [
         {
           title: "FIDE-Listen",
           content:
-            "Importiere die offiziellen FIDE-Wertungslisten für Standard, Rapid und Blitz. Die Listen werden im System gespeichert und bei der Spielersuche und Elo-Zuordnung verwendet.",
+            "Importieren Sie die offiziellen FIDE-Wertungslisten für Standard, Rapid und Blitz. Die Listen werden im System gespeichert und bei der Spielersuche und Elo-Zuordnung verwendet.",
           badges: ["FIDE Standard", "FIDE Rapid", "FIDE Blitz"],
         },
         {
           title: "Nationale Listen",
           content:
-            "Importiere nationale Wertungslisten (z. B. DWZ). Diese werden ebenfalls für die Spielersuche und Wertungszuordnung genutzt.",
+            "Importieren Sie nationale Wertungslisten (z. B. DWZ). Diese werden ebenfalls für die Spielersuche und Wertungszuordnung genutzt.",
           badges: ["National"],
         },
       ],
@@ -657,7 +637,6 @@ export const contentDe: HelpContent = {
     {
       id: "wertungs-pflege",
       title: "Wertungs-Pflege im laufenden Turnier",
-      icon: "🪜",
       items: [
         {
           title: "Eingefrorene Start-Wertung (Tournament-DWZ)",
@@ -668,7 +647,7 @@ export const contentDe: HelpContent = {
         {
           title: "Wertungsliste mitten im Turnier nachladen",
           content:
-            "Halbjährige Vereinsmeisterschaften erhielten früher eine 409-Sperre, sobald Runde 1 lief. Diese Sperre ist aufgehoben: Du kannst die DWZ-/Elo-Liste auch mitten im Turnier nachladen. Nur die Live-Wertung wird aktualisiert; die atStart-Werte bleiben unangetastet, jede Änderung landet als TournamentAuditEvent (RATING_UPDATED_VIA_LIST) im Audit-Log.",
+            "Halbjährige Vereinsmeisterschaften erhielten früher eine 409-Sperre, sobald Runde 1 lief. Diese Sperre ist aufgehoben: Sie können die DWZ-/Elo-Liste auch mitten im Turnier nachladen. Nur die Live-Wertung wird aktualisiert; die atStart-Werte bleiben unangetastet, jede Änderung landet als TournamentAuditEvent (RATING_UPDATED_VIA_LIST) im Audit-Log.",
           badges: ["DWZ-Sync", "Audit"],
         },
         {
@@ -680,7 +659,7 @@ export const contentDe: HelpContent = {
         {
           title: "Doppelspalten & Sortier-Warnchip",
           content:
-            "Die Spielertabelle zeigt zwei Spalten — Start und aktuell — mit Delta-Indikator. Sortierst du nach aktueller Wertung, erscheint ein bernsteinfarbener Chip mit dem Hinweis, dass diese Sortierung nicht FIDE-konform ist. In der Rangliste steht die aktuelle Wertung inline neben der eingefrorenen, sobald sie auseinanderlaufen.",
+            "Die Spielertabelle zeigt zwei Spalten — Start und aktuell — mit Delta-Indikator. Sortieren Sie nach aktueller Wertung, erscheint ein bernsteinfarbener Chip mit dem Hinweis, dass diese Sortierung nicht FIDE-konform ist. In der Rangliste steht die aktuelle Wertung inline neben der eingefrorenen, sobald sie auseinanderlaufen.",
           badges: ["Dual-Display", "Warnchip"],
         },
         {
@@ -694,7 +673,6 @@ export const contentDe: HelpContent = {
     {
       id: "auslosungsmodule",
       title: "Auslosungsmodule (Pairing Engines)",
-      icon: "🔀",
       items: [
         {
           title: "bbpPairings",
@@ -713,12 +691,11 @@ export const contentDe: HelpContent = {
     {
       id: "feinwertungen-system",
       title: "Feinwertungssystem",
-      icon: "⚖️",
       items: [
         {
           title: "Konfiguration",
           content:
-            "Unter 'Tiebreaks' im Turnier-Setup kannst du die Feinwertungen in der gewünschten Reihenfolge festlegen. Die Reihenfolge bestimmt die Priorität bei Gleichstand.",
+            "Unter 'Tiebreaks' im Turnier-Setup können Sie die Feinwertungen in der gewünschten Reihenfolge festlegen. Die Reihenfolge bestimmt die Priorität bei Gleichstand.",
         },
         {
           title: "Individuelle Feinwertungen (25+)",
@@ -736,22 +713,21 @@ export const contentDe: HelpContent = {
     {
       id: "runden-verwaltung",
       title: "Rundenverwaltung",
-      icon: "🔄",
       items: [
         {
           title: "Runden anlegen & Auslosen",
           content:
-            "Erstelle neue Runden und lass die Paarungen automatisch vom Auslosungsmodul generieren. Die Auslosung berücksichtigt Punkte, Farbverteilung und Regelvorgaben.",
+            "Erstellen Sie neue Runden und lassen Sie die Paarungen automatisch vom Auslosungsmodul generieren. Die Auslosung berücksichtigt Punkte, Farbverteilung und Regelvorgaben.",
         },
         {
           title: "Ergebnisse eintragen",
           content:
-            "Trage Ergebnisse direkt auf der Paarungsseite ein: Weiß gewinnt, Schwarz gewinnt, Remis, kampflos (Forfeit), Bye (1, ½ oder 0 Punkte), Doppelkampflos oder Nicht gespielt.",
+            "Tragen Sie Ergebnisse direkt auf der Paarungsseite ein: Weiß gewinnt, Schwarz gewinnt, Remis, kampflos (Forfeit), Bye (1, ½ oder 0 Punkte), Doppelkampflos oder Nicht gespielt.",
         },
         {
           title: "Runde abschließen & wieder öffnen",
           content:
-            "Schließe eine Runde ab, um die nächste auslosen zu können. Falls nötig, kannst du eine abgeschlossene Runde wieder öffnen, um Ergebnisse zu korrigieren.",
+            "Schließen Sie eine Runde ab, um die nächste auslosen zu können. Falls nötig, können Sie eine abgeschlossene Runde wieder öffnen, um Ergebnisse zu korrigieren.",
         },
         {
           title: "Paarungen neu generieren",
@@ -761,7 +737,7 @@ export const contentDe: HelpContent = {
         {
           title: "Rest automatisch paaren",
           content:
-            "Schweizer System: Paare im Paarungseditor zunächst einige Bretter von Hand (z. B. in einer mit 'Manuell auslosen' erstellten Runde) und klicke dann auf 'Rest automatisch paaren'. Alle vollständigen Bretter bleiben unverändert; das Auslosungsprogramm paart alle übrigen Spieler nach den üblichen Regeln (verbotene Paarungen, Vereinsschutz, Beschleunigung). Beantragte spielfreie Runden werden berücksichtigt, bei ungerader Anzahl vergibt das Programm das Freilos. Ungespeicherte Änderungen werden vorher gespeichert.",
+            "Schweizer System: Paaren Sie im Paarungseditor zunächst einige Bretter von Hand (z. B. in einer mit 'Manuell auslosen' erstellten Runde) und klicken Sie dann auf 'Rest automatisch paaren'. Alle vollständigen Bretter bleiben unverändert; das Auslosungsprogramm paart alle übrigen Spieler nach den üblichen Regeln (verbotene Paarungen, Vereinsschutz, Beschleunigung). Beantragte spielfreie Runden werden berücksichtigt, bei ungerader Anzahl vergibt das Programm das Freilos. Ungespeicherte Änderungen werden vorher gespeichert.",
         },
         {
           title: "Rundenausschlüsse",
@@ -780,7 +756,6 @@ export const contentDe: HelpContent = {
     {
       id: "ergebnis-eingabe-modi",
       title: "Ergebnis-Eingabemodi",
-      icon: "📝",
       items: [
         {
           title: "Schiedsrichter bestätigt (Arbiter Approve)",
@@ -801,19 +776,18 @@ export const contentDe: HelpContent = {
         {
           title: "Ergebniseinreichungen verwalten",
           content:
-            "Unter 'Result Submissions' siehst du alle eingereichten Ergebnisse, Bestätigungen und Streitfälle. Streitfälle können vom Schiedsrichter direkt entschieden werden.",
+            "Unter 'Result Submissions' sehen Sie alle eingereichten Ergebnisse, Bestätigungen und Streitfälle. Streitfälle können vom Schiedsrichter direkt entschieden werden.",
         },
       ],
     },
     {
       id: "mannschaftsturniere",
       title: "Mannschaftsturniere",
-      icon: "🏅",
       items: [
         {
           title: "Mannschaftsverwaltung",
           content:
-            "Erstelle Mannschaften und ordne Spieler zu. Die Brettrangfolge (Board Order) bestimmt, welcher Spieler an welchem Brett spielt.",
+            "Erstellen Sie Mannschaften und ordnen Sie Spieler zu. Die Brettrangfolge (Board Order) bestimmt, welcher Spieler an welchem Brett spielt.",
           badges: ["Swiss Team", "RR Team"],
         },
         {
@@ -831,18 +805,17 @@ export const contentDe: HelpContent = {
     {
       id: "kategorien-preise",
       title: "Kategorien & Preise",
-      icon: "🎖️",
       items: [
         {
           title: "Alterskategorien (Jugend)",
           content:
-            "Erstelle Alterskategorien für Jugendwertungen (z. B. U8, U10, U12). Spieler werden anhand ihres Geburtsjahrs automatisch zugeordnet.",
+            "Erstellen Sie Alterskategorien für Jugendwertungen (z. B. U8, U10, U12). Spieler werden anhand ihres Geburtsjahrs automatisch zugeordnet.",
           badges: ["AGE"],
         },
         {
           title: "Alterskategorien (Senioren)",
           content:
-            "Für Seniorenwertungen (z. B. Ü50, Ü65) kannst du Mindestalter-Kategorien einrichten.",
+            "Für Seniorenwertungen (z. B. Ü50, Ü65) können Sie Mindestalter-Kategorien einrichten.",
           badges: ["AGE_MIN"],
         },
         {
@@ -854,48 +827,46 @@ export const contentDe: HelpContent = {
         {
           title: "Klassenstufen-Kategorien",
           content:
-            "Für Schulschachturniere gruppierst du Spieler nach Klassenstufe (z. B. Klassen 1–4 oder 5–7): Eine Klassenstufen-Kategorie umfasst einen Bereich von der niedrigsten bis zur höchsten Klassenstufe (bis 13). Spieler werden anhand der bei ihnen eingetragenen Klassenstufe zugeordnet (z. B. 5, 5a, Kl. 5 oder ein Bereich wie 3/4); wer keine erkennbare Klassenstufe hat, gehört zu keiner Klassenstufen-Kategorie.",
+            "Für Schulschachturniere gruppieren Sie Spieler nach Klassenstufe (z. B. Klassen 1–4 oder 5–7): Eine Klassenstufen-Kategorie umfasst einen Bereich von der niedrigsten bis zur höchsten Klassenstufe (bis 13). Spieler werden anhand der bei ihnen eingetragenen Klassenstufe zugeordnet (z. B. 5, 5a, Kl. 5 oder ein Bereich wie 3/4); wer keine erkennbare Klassenstufe hat, gehört zu keiner Klassenstufen-Kategorie.",
           badges: ["GRADE"],
         },
         {
           title: "Preiskonfiguration",
           content:
-            "Definiere Preise pro Platz der Gesamtwertung — den Betrag und wie sich gleichplatzierte Spieler ihn teilen; die Preisliste vergibt sie (ein K.-o.-Turnier nach seinem Turnierbaum, ein mehrstufiges Turnier nach seiner Endwertung). Kategoriepreise: Unter 'Kategoriepreise' bekommt jede Kategorie (Reiter Kategorien) ihren 1., 2., … Preis; er geht an die Besten der Kategorie in derselben Rangliste und wird nicht geteilt (die Wertung entscheidet). 'Keine Doppelpreise' (Standard): Ein Spieler erhält nur einen Preis, den höheren, bei gleichem Betrag den Platzpreis; der andere Preis geht an den Nächsten. 'Rundung auf ganze Einheiten' rundet geteilte Preise ab und gibt die übrigen Euro einzeln an die besser Platzierten. In Mannschaftsturnieren gibt es keine Kategoriepreise.",
+            "Definieren Sie Preise pro Platz der Gesamtwertung — den Betrag und wie sich gleichplatzierte Spieler ihn teilen; die Preisliste vergibt sie (ein K.-o.-Turnier nach seinem Turnierbaum, ein mehrstufiges Turnier nach seiner Endwertung). Kategoriepreise: Unter 'Kategoriepreise' bekommt jede Kategorie (Reiter Kategorien) ihren 1., 2., … Preis; er geht an die Besten der Kategorie in derselben Rangliste und wird nicht geteilt (die Wertung entscheidet). 'Keine Doppelpreise' (Standard): Ein Spieler erhält nur einen Preis, den höheren, bei gleichem Betrag den Platzpreis; der andere Preis geht an den Nächsten. 'Rundung auf ganze Einheiten' rundet geteilte Preise ab und gibt die übrigen Euro einzeln an die besser Platzierten. In Mannschaftsturnieren gibt es keine Kategoriepreise.",
         },
       ],
     },
     {
       id: "anmeldungs-verwaltung",
       title: "Anmeldungsverwaltung",
-      icon: "📋",
       items: [
         {
           title: "Online-Anmeldungen verwalten",
           content:
-            "Unter 'Registrations' siehst du alle eingegangenen Online-Anmeldungen. Du kannst sie einzeln oder per Sammelaktion genehmigen oder ablehnen.",
+            "Unter 'Registrations' sehen Sie alle eingegangenen Online-Anmeldungen. Sie können sie einzeln oder per Sammelaktion genehmigen oder ablehnen.",
           badges: ["Approve", "Reject", "Bulk"],
         },
         {
           title: "Anmeldung aktivieren/deaktivieren",
           content:
-            "Im Turnier-Setup kannst du die Online-Anmeldung ein- und ausschalten. Sobald aktiviert, erscheint der Registrierungslink auf der öffentlichen Turnierseite.",
+            "Im Turnier-Setup können Sie die Online-Anmeldung ein- und ausschalten. Sobald aktiviert, erscheint der Registrierungslink auf der öffentlichen Turnierseite.",
         },
       ],
     },
     {
       id: "veroeffentlichung",
       title: "Veröffentlichung",
-      icon: "🌐",
       items: [
         {
           title: "Turnier veröffentlichen",
           content:
-            "Mit dem Publish-Toggle machst du dein Turnier öffentlich sichtbar. Solange ein Turnier nicht veröffentlicht ist, ist es nur für eingeloggte Benutzer mit Zugriff sichtbar.",
+            "Mit dem Schalter 'Veröffentlicht' machen Sie Ihr Turnier öffentlich sichtbar. Solange ein Turnier nicht veröffentlicht ist, ist es nur für eingeloggte Benutzer mit Zugriff sichtbar.",
         },
         {
           title: "Öffentlicher Slug",
           content:
-            "Vergib einen lesbaren Slug für eine schöne URL (z. B. /public/tournaments/vereinsmeisterschaft-2026). Ohne Slug wird die interne ID verwendet.",
+            "Vergeben Sie einen lesbaren Slug für eine schöne URL (z. B. /public/tournaments/vereinsmeisterschaft-2026). Ohne Slug wird die interne ID verwendet.",
         },
         {
           title: "Was wird öffentlich?",
@@ -905,19 +876,18 @@ export const contentDe: HelpContent = {
         {
           title: "Push-Benachrichtigungen für Spieler",
           content:
-            "Spieler, Eltern und Trainer können sich auf der öffentlichen Turnierseite über 'Benachrichtigen' melden lassen, wenn eine Runde gepaart ist. Du musst nichts tun: Es gibt keinen Veröffentlichungsschritt, die Nachrichten gehen Sekunden nach dem Speichern der Runde raus. Die Paarungsvorschau sendet nichts; nicht veröffentlichte Turniere und Testkopien senden nie etwas. Änderst du Paarungen, bekommen nur die betroffenen Spieler eine 'geändert'-Nachricht; löschst du eine Runde, erhalten ihre Spieler 'zurückgezogen'. Wer folgt, siehst du nicht — die Anmeldungen sind anonym. Nach dem Wiederherstellen einer Sicherung müssen sich alle neu anmelden. Der Button erscheint nur, wenn der Betreiber Push eingerichtet hat.",
+            "Spieler, Eltern und Trainer können sich auf der öffentlichen Turnierseite über 'Benachrichtigen' melden lassen, wenn eine Runde gepaart ist. Sie müssen nichts tun: Es gibt keinen Veröffentlichungsschritt, die Nachrichten gehen Sekunden nach dem Speichern der Runde raus. Die Paarungsvorschau sendet nichts; nicht veröffentlichte Turniere und Testkopien senden nie etwas. Ändern Sie Paarungen, bekommen nur die betroffenen Spieler eine 'geändert'-Nachricht; löschen Sie eine Runde, erhalten ihre Spieler 'zurückgezogen'. Wer folgt, sehen Sie nicht — die Anmeldungen sind anonym. Nach dem Wiederherstellen einer Sicherung müssen sich alle neu anmelden. Der Button erscheint nur, wenn der Betreiber Push eingerichtet hat.",
         },
       ],
     },
     {
       id: "berichte-exporte",
       title: "Berichte & Exporte",
-      icon: "🖨️",
       items: [
         {
           title: "Kreuztabelle",
           content:
-            "Generiere druckfertige Kreuztabellen mit allen Ergebnissen. Ideal für Aushänge am Spielort und für Vereinswebseiten.",
+            "Erstellen Sie druckfertige Kreuztabellen mit allen Ergebnissen. Ideal für Aushänge am Spielort und für Vereinswebseiten.",
         },
         {
           title: "Statistiken",
@@ -927,20 +897,19 @@ export const contentDe: HelpContent = {
         {
           title: "Eigene Berichtslayouts",
           content:
-            "Erstelle und speichere eigene Spaltenlayouts für Berichte. Wähle, welche Spalten (Name, Verein, Wertung, Punkte, Feinwertungen etc.) in welcher Reihenfolge angezeigt werden.",
+            "Erstellen Sie und speichern Sie eigene Spaltenlayouts für Berichte. Wählen Sie, welche Spalten (Name, Verein, Wertung, Punkte, Feinwertungen etc.) in welcher Reihenfolge angezeigt werden.",
           badges: ["Custom Layouts"],
         },
         {
           title: "Excel-Export",
           content:
-            "Exportiere Spielerlisten, Tabellen und Ergebnisse als Excel-Datei.",
+            "Exportieren Sie Spielerlisten, Tabellen und Ergebnisse als Excel-Datei.",
         },
       ],
     },
     {
       id: "kiosk-einrichten",
       title: "Kiosk einrichten (Spielsaal-Anzeige)",
-      icon: "📺",
       items: [
         {
           title: "Setup-Seite",
@@ -951,19 +920,19 @@ export const contentDe: HelpContent = {
         {
           title: "URL-Parameter",
           content:
-            "Die Konfiguration steckt komplett in Query-Parametern, kein DB-Eintrag nötig. Beispiel: /public/kiosk/<slug>?views=pairings,standings,latest&rotate=1&interval=30&submit=1. Du kannst eine URL pro TV speichern (z. B. Halle A: Paarungen + Tabelle, Halle B: KO-Baum + Sponsoren-iFrame).",
+            "Die Konfiguration steckt komplett in Query-Parametern, kein DB-Eintrag nötig. Beispiel: /public/kiosk/<slug>?views=pairings,standings,latest&rotate=1&interval=30&submit=1. Sie können eine URL pro TV speichern (z. B. Halle A: Paarungen + Tabelle, Halle B: KO-Baum + Sponsoren-iFrame).",
           badges: ["Query-Params"],
         },
         {
           title: "Spieler-Ergebniseingabe (submit=1)",
           content:
-            "Bei Einzelturnieren kannst du mit submit=1 die Tap-to-Search-Eingabe aktivieren. Spieler tippen ihren Namen, sehen ihre Paarung und melden das Ergebnis. Die Meldung erscheint im /tournaments/<id>/results-Inbox mit einem 'Kiosk'-Badge und wartet auf deine Freigabe. Mannschaftsturniere bleiben am Kiosk lesend.",
+            "Bei Einzelturnieren können Sie mit submit=1 die Tap-to-Search-Eingabe aktivieren. Spieler tippen ihren Namen, sehen ihre Paarung und melden das Ergebnis. Die Meldung erscheint im /tournaments/<id>/results-Inbox mit einem 'Kiosk'-Badge und wartet auf Ihre Freigabe. Mannschaftsturniere bleiben am Kiosk lesend.",
           badges: ["Tap-to-Submit", "Pending"],
         },
         {
           title: "Externe Webseiten einblenden",
           content:
-            "Du kannst beliebige Webseiten zwischen den Turnier-Ansichten rotieren lassen (Sponsorenseiten, Zeitpläne, Föderationen). Die Seite wird als iFrame eingebettet — manche Seiten blockieren das per X-Frame-Options/CSP, das fällt dann sichtbar auf.",
+            "Sie können beliebige Webseiten zwischen den Turnier-Ansichten rotieren lassen (Sponsorenseiten, Zeitpläne, Föderationen). Die Seite wird als iFrame eingebettet — manche Seiten blockieren das per X-Frame-Options/CSP, das fällt dann sichtbar auf.",
         },
         {
           title: "Aktualisierung",
@@ -975,24 +944,23 @@ export const contentDe: HelpContent = {
     {
       id: "dwz-trf-export",
       title: "DWZ-, TRF- & SWT-Export",
-      icon: "📤",
       items: [
         {
           title: "DWZ-Export (Wertungsportal-XML)",
           content:
-            "Exportiere das Turnier als DWZ-Turnierdatei (Schema DSB_DWZ_TournamentReport 2.5) für die Meldung an das Wertungsportal des Deutschen Schachbundes. Die Datei enthält alle Spielerdaten und Partien im offiziellen Format und steht für alle Turnierarten zur Verfügung.",
+            "Exportieren Sie das Turnier als DWZ-Turnierdatei (Schema DSB_DWZ_TournamentReport 2.5) für die Meldung an das Wertungsportal des Deutschen Schachbundes. Die Datei enthält alle Spielerdaten und Partien im offiziellen Format und steht für alle Turnierarten zur Verfügung.",
           badges: ["DSB", "Wertungsportal"],
         },
         {
           title: "TRF-Export",
           content:
-            "Exportiere im TRF-Format (Tournament Report File) für die FIDE-Wertungsberechnung. Standardformat für internationale Turniere.",
+            "Exportieren Sie im TRF-Format (Tournament Report File) für die FIDE-Wertungsberechnung. Standardformat für internationale Turniere.",
           badges: ["FIDE", "TRF"],
         },
         {
           title: "SWT-Export (SwissChess, experimentell)",
           content:
-            "Exportiere das Turnier als SwissChess-.SWT-Datei, um es in SwissChess fortzuführen oder von dort einzureichen: Einzel- und Mannschaftsturniere im Schweizer System und Rundenturniere; ein WAM wird als ZIP mit einer .SWT-Datei je Gruppe heruntergeladen, eine Stufen-Pipeline bietet eine Datei je Schweizer- oder Rundenturnier-Stufe. K.-o.-Turniere werden nicht exportiert. Der Export ist experimentell: Er ist bisher nur durch erneuten Import geprüft, noch nicht in SwissChess selbst. Vor dem Download zeigt ein Dialog, was gekürzt oder weggelassen wurde — öffne die Datei in SwissChess und prüfe Listen, Kreuztabelle und Ergebnisse, bevor du dich darauf verlässt.",
+            "Exportieren Sie das Turnier als SwissChess-.SWT-Datei, um es in SwissChess fortzuführen oder von dort einzureichen: Einzel- und Mannschaftsturniere im Schweizer System und Rundenturniere; ein WAM wird als ZIP mit einer .SWT-Datei je Gruppe heruntergeladen, eine Stufen-Pipeline bietet eine Datei je Schweizer- oder Rundenturnier-Stufe. K.-o.-Turniere werden nicht exportiert. Der Export ist experimentell: Er ist bisher nur durch erneuten Import geprüft, noch nicht in SwissChess selbst. Vor dem Download zeigt ein Dialog, was gekürzt oder weggelassen wurde — öffnen Sie die Datei in SwissChess und prüfen Sie Listen, Kreuztabelle und Ergebnisse, bevor Sie sich darauf verlassen.",
           badges: ["SwissChess", "SWT"],
         },
       ],
@@ -1000,27 +968,26 @@ export const contentDe: HelpContent = {
     {
       id: "backup-werkzeuge",
       title: "Backup & Werkzeuge",
-      icon: "🛠️",
       items: [
         {
           title: "Turnier-Backup",
           content:
-            "Erstelle ein vollständiges Backup deines Turniers als Datei. Enthält alle Spieler, Runden, Paarungen und Ergebnisse.",
+            "Erstellen Sie ein vollständiges Backup Ihres Turniers als Datei. Enthält alle Spieler, Runden, Paarungen und Ergebnisse.",
         },
         {
           title: "Turnier duplizieren",
           content:
-            "Erstelle eine Kopie eines bestehenden Turniers mit allen Einstellungen und Spielern, aber ohne Runden. Ideal für wiederkehrende Turniere. Eine Testkopie kann auch die Runden und Ergebnisse übernehmen — zum Ausprobieren, ohne das Original anzufassen.",
+            "Erstellen Sie eine Kopie eines bestehenden Turniers mit allen Einstellungen und Spielern, aber ohne Runden. Ideal für wiederkehrende Turniere. Eine Testkopie kann auch die Runden und Ergebnisse übernehmen — zum Ausprobieren, ohne das Original anzufassen.",
         },
         {
           title: "Turnierformat umwandeln",
           content:
-            "Wandle ein Turnier in ein anderes Format seiner Familie um — Einzel oder Mannschaft (z. B. Swiss → Round Robin). Vor Runde 1 wird das ganze Turnier umgewandelt. Nach gespielten Runden bleiben diese erhalten und die nächste Runde wird mit dem neuen System gepaart; ein K.-o.-System wird nach einem Cut als neue Stufe angehängt. Nicht mögliche Umwandlungen (z. B. aus einem K.-o.-Turnier heraus oder in WAM) werden mit Erklärung und Ausweg abgelehnt.",
+            "Wandeln Sie ein Turnier in ein anderes Format seiner Familie um — Einzel oder Mannschaft (z. B. Swiss → Round Robin). Vor Runde 1 wird das ganze Turnier umgewandelt. Nach gespielten Runden bleiben diese erhalten und die nächste Runde wird mit dem neuen System gepaart; ein K.-o.-System wird nach einem Cut als neue Stufe angehängt. Nicht mögliche Umwandlungen (z. B. aus einem K.-o.-Turnier heraus oder in WAM) werden mit Erklärung und Ausweg abgelehnt.",
         },
         {
           title: "Turnier aufteilen",
           content:
-            "Teile ein Turnier in mehrere Turniere auf — z. B. nach Kategorien oder Gruppen. Nützlich bei Turnieren mit separaten Wertungsklassen.",
+            "Teilen Sie ein Turnier in mehrere Turniere auf — z. B. nach Kategorien oder Gruppen. Nützlich bei Turnieren mit separaten Wertungsklassen.",
           badges: ["Split"],
         },
       ],
@@ -1028,12 +995,11 @@ export const contentDe: HelpContent = {
     {
       id: "wam-turniere",
       title: "WAM-Turniere",
-      icon: "🎯",
       items: [
         {
           title: "Gruppen zuweisen",
           content:
-            "Im WAM-Modus teilst du die Spielerschar zunächst in Gruppen auf. Im 'Gruppen zuweisen'-Dialog stehen Schlangen-Verteilung (Serpentine), sequentielle Zuweisung und Zufallsverteilung zur Wahl. Die Gruppengrößen werden automatisch ausgeglichen.",
+            "Im WAM-Modus teilen Sie die Spielerschar zunächst in Gruppen auf. Im 'Gruppen zuweisen'-Dialog stehen Schlangen-Verteilung (Serpentine), sequentielle Zuweisung und Zufallsverteilung zur Wahl. Die Gruppengrößen werden automatisch ausgeglichen.",
           badges: ["Serpentine", "Sequenziell", "Zufällig"],
         },
         {
@@ -1049,19 +1015,18 @@ export const contentDe: HelpContent = {
         {
           title: "K.-o.-Phase im WAM",
           content:
-            "Sind die Gruppenrunden gespielt, wandle das WAM in der Übersicht in ein K.-o.-Turnier um; noch nicht gespielte Gruppenrunden werden nach deiner Bestätigung gelöscht. Aus jeder Gruppe kommen gleich viele Spieler weiter (höchstens so viele, wie die kleinste Gruppe aktive Spieler hat), die Gruppensieger zuerst und über die Gruppen hinweg gesetzt: Bei zwei Gruppen spielt A1 gegen B2 und B1 gegen A2. Bei einer geraden Gruppenzahl treffen in der ersten K.-o.-Runde nie zwei Spieler derselben Gruppe aufeinander, bei einer ungeraden kann das vorkommen. Das Bracket wird wie jedes K.-o.-Turnier gepaart (einfaches oder doppeltes K.-o.); die übrigen Spieler stehen in der Endrangliste nach ihrem Gruppenplatz.",
+            "Sind die Gruppenrunden gespielt, wandeln Sie das WAM in der Übersicht in ein K.-o.-Turnier um; noch nicht gespielte Gruppenrunden werden nach Ihrer Bestätigung gelöscht. Aus jeder Gruppe kommen gleich viele Spieler weiter (höchstens so viele, wie die kleinste Gruppe aktive Spieler hat), die Gruppensieger zuerst und über die Gruppen hinweg gesetzt: Bei zwei Gruppen spielt A1 gegen B2 und B1 gegen A2. Bei einer geraden Gruppenzahl treffen in der ersten K.-o.-Runde nie zwei Spieler derselben Gruppe aufeinander, bei einer ungeraden kann das vorkommen. Das Bracket wird wie jedes K.-o.-Turnier gepaart (einfaches oder doppeltes K.-o.); die übrigen Spieler stehen in der Endrangliste nach ihrem Gruppenplatz.",
         },
       ],
     },
     {
       id: "knockout-turniere",
       title: "K.-o.-Turniere",
-      icon: "🥇",
       items: [
         {
           title: "Setzung & Bracket-Erzeugung",
           content:
-            "Beim Knockout legst du die Setzungs-Methode fest (nach Wertung, zufällig oder manuell). Daraus wird der Bracket-Baum erzeugt — bei nicht-runden Teilnehmerzahlen werden Freilose in Runde 1 gesetzt. Auch Mannschafts-K.-o. (KNOCKOUT_TEAM) wird unterstützt.",
+            "Beim Knockout legen Sie die Setzungs-Methode fest (nach Wertung, zufällig oder manuell). Daraus wird der Bracket-Baum erzeugt — bei nicht-runden Teilnehmerzahlen werden Freilose in Runde 1 gesetzt. Auch Mannschafts-K.-o. (KNOCKOUT_TEAM) wird unterstützt.",
           badges: ["Knockout", "Knockout Team"],
         },
         {
@@ -1080,18 +1045,17 @@ export const contentDe: HelpContent = {
     {
       id: "mitarbeiter-berechtigungen",
       title: "Mitarbeiter & Berechtigungen",
-      icon: "🤝",
       items: [
         {
           title: "Mitarbeiter einladen",
           content:
-            "Du kannst andere Schiedsrichter als Mitarbeiter zu deinem Turnier einladen. Im Turnier-Setup siehst du eine Liste der Mitarbeiter mit Rollen-Badges. Die Suche unterstützt Pagination, damit auch in großen Verbänden alle Schiedsrichter gefunden werden.",
+            "Sie können andere Schiedsrichter als Mitarbeiter zu Ihrem Turnier einladen. Im Turnier-Setup sehen Sie eine Liste der Mitarbeiter mit Rollen-Badges. Die Suche unterstützt Pagination, damit auch in großen Verbänden alle Schiedsrichter gefunden werden.",
           badges: ["Collaborators"],
         },
         {
           title: "Berechtigung FULL",
           content:
-            "Mit der Berechtigung FULL kann der Mitarbeiter alles tun, was du selbst kannst: Turnier-Einstellungen ändern, Feinwertungen konfigurieren, weitere Mitarbeiter einladen.",
+            "Mit der Berechtigung FULL kann der Mitarbeiter alles tun, was Sie selbst können: Turnier-Einstellungen ändern, Feinwertungen konfigurieren, weitere Mitarbeiter einladen.",
           badges: ["FULL"],
         },
         {
@@ -1105,7 +1069,6 @@ export const contentDe: HelpContent = {
     {
       id: "swt-import-aktualisieren",
       title: "SwissChess-Datei importieren und aktualisieren",
-      icon: "🔄",
       items: [
         {
           title: "Welche Datei?",
@@ -1122,7 +1085,7 @@ export const contentDe: HelpContent = {
         {
           title: "Wann die Aktualisierung ablehnt oder nachfragt",
           content:
-            "Abgelehnt (nichts wird geändert, die Meldung nennt die Zeilen): zwei gleichnamige Spieler ohne FIDE-ID, PKZ oder Geburtsdatum, dieselbe ID zweimal, zwei gleichnamige Mannschaften, eine Datei anderer Art (Einzel statt Mannschaft, andere Brettzahl), ein K.-o.-, WAM- oder mehrstufiges Turnier. Nachgefragt (einmal bestätigen): die erste Aktualisierung eines nicht aus der Datei angelegten Turniers, ein beendetes Turnier, eine Datei, in der nur wenige Spieler wiedererkannt werden, eine Datei, die älter ist als der Stand hier, und das Entfernen von Spielern mit Konto, Anmeldung oder Check-in. Tipp: Gib den Spielern in SwissChess eine FIDE-ID, PKZ oder ein Geburtsdatum — dann werden sie bei jedem Hochladen sicher wiedererkannt.",
+            "Abgelehnt (nichts wird geändert, die Meldung nennt die Zeilen): zwei gleichnamige Spieler ohne FIDE-ID, PKZ oder Geburtsdatum, dieselbe ID zweimal, zwei gleichnamige Mannschaften, eine Datei anderer Art (Einzel statt Mannschaft, andere Brettzahl), ein K.-o.-, WAM- oder mehrstufiges Turnier. Nachgefragt (einmal bestätigen): die erste Aktualisierung eines nicht aus der Datei angelegten Turniers, ein beendetes Turnier, eine Datei, in der nur wenige Spieler wiedererkannt werden, eine Datei, die älter ist als der Stand hier, und das Entfernen von Spielern mit Konto, Anmeldung oder Check-in. Tipp: Geben Sie den Spielern in SwissChess eine FIDE-ID, PKZ oder ein Geburtsdatum — dann werden sie bei jedem Hochladen sicher wiedererkannt.",
           badges: ["Erklärt"],
         },
       ],
@@ -1130,12 +1093,11 @@ export const contentDe: HelpContent = {
     {
       id: "trf-import-turnier",
       title: "Turnier aus TRF-Datei importieren",
-      icon: "📥",
       items: [
         {
           title: "FIDE-TRF-Import",
           content:
-            "Über den TRF-Import-Dialog kannst du ein komplettes Turnier aus einer FIDE-TRF-Datei (Tournament Report File) anlegen — inklusive Spieler, Runden, Paarungen und Ergebnissen. Praktisch, um ein in einer anderen Software begonnenes Turnier weiterzuführen oder ein Archiv-Turnier zu Auswertungszwecken zu importieren. SwissChess-.SWT-Dateien lassen sich auch direkt mit 'SWT importieren' auf der Turnierliste importieren: Einzel- und Mannschaftsturniere im Schweizer System und Rundenturniere (eine WAM-Gruppendatei wird als Rundenturnier importiert), keine K.-o.-Turniere; die Feinwertungen werden nicht aus der Datei übernommen, die Mannschaftswertung wird aus der Datei gelesen, sofern dort angegeben, sonst gelten Mannschaftspunkte 2-1-0.",
+            "Über den TRF-Import-Dialog können Sie ein komplettes Turnier aus einer FIDE-TRF-Datei (Tournament Report File) anlegen — inklusive Spieler, Runden, Paarungen und Ergebnissen. Praktisch, um ein in einer anderen Software begonnenes Turnier weiterzuführen oder ein Archiv-Turnier zu Auswertungszwecken zu importieren. SwissChess-.SWT-Dateien lassen sich auch direkt mit 'SWT importieren' auf der Turnierliste importieren: Einzel- und Mannschaftsturniere im Schweizer System und Rundenturniere (eine WAM-Gruppendatei wird als Rundenturnier importiert), keine K.-o.-Turniere; die Feinwertungen werden nicht aus der Datei übernommen, die Mannschaftswertung wird aus der Datei gelesen, sofern dort angegeben, sonst gelten Mannschaftspunkte 2-1-0.",
           badges: ["FIDE", "TRF", "Import"],
         },
         {
@@ -1155,18 +1117,17 @@ export const contentDe: HelpContent = {
     {
       id: "schiedsrichter-profil",
       title: "Öffentliches Schiedsrichter-Profil",
-      icon: "🪪",
       items: [
         {
           title: "Profilseite /public/arbiters/…",
           content:
-            "Optional kannst du dir eine öffentliche Schiedsrichter-Profilseite einrichten: Übersicht über deine geleiteten Turniere (filterbar, paginiert), Statistiken, Branding und Social-Links. Sichtbarkeit ist standardmäßig privat — du aktivierst sie bewusst in /account/profile.",
+            "Optional können Sie sich eine öffentliche Schiedsrichter-Profilseite einrichten: Übersicht über Ihre geleiteten Turniere (filterbar, paginiert), Statistiken, Branding und Social-Links. Sichtbarkeit ist standardmäßig privat — Sie aktivieren sie bewusst in /account/profile.",
           badges: ["Opt-In"],
         },
         {
           title: "TRF-Aliase beanspruchen",
           content:
-            "Aus TRF-Importen werden Hauptschiedsrichter-Namen als ArbiterAlias-Einträge gesammelt — in jeder Schreibweise. Du kannst diese Aliase in deinem Profil beanspruchen; alle Turniere mit passendem Alias werden dann zusammengeführt und zeigen dich als Leiter an.",
+            "Aus TRF-Importen werden Hauptschiedsrichter-Namen als ArbiterAlias-Einträge gesammelt — in jeder Schreibweise. Sie können diese Aliase in Ihrem Profil beanspruchen; alle Turniere mit passendem Alias werden dann zusammengeführt und zeigen Sie als Leiter an.",
           badges: ["Hybrid Identity"],
         },
         {
@@ -1177,7 +1138,7 @@ export const contentDe: HelpContent = {
         {
           title: "Profil-Einstellungen (/account/profile)",
           content:
-            "In /account/profile pflegst du Sichtbarkeit, Slug, Identität, Branding (Logo, Akzentfarbe), Social-Links und die Liste deiner ArbiterAliase. Slugs sind eindeutig — Konflikte werden mit 409 'slugTaken' gemeldet.",
+            "In /account/profile pflegen Sie Sichtbarkeit, Slug, Identität, Branding (Logo, Akzentfarbe), Social-Links und die Liste Ihrer ArbiterAliase. Slugs sind eindeutig — Konflikte werden mit 409 'slugTaken' gemeldet.",
         },
         {
           title: "Öffentliche APIs & Feeds",
@@ -1190,12 +1151,11 @@ export const contentDe: HelpContent = {
     {
       id: "gefahrenzone",
       title: "Gefahrenzone (Reset & Löschen)",
-      icon: "💣",
       items: [
         {
           title: "Wer darf was?",
           content:
-            "Reset und Löschen stehen am Ende der /edit-Seite und sind nur für den Eigentümer (OWNER) sichtbar — Mitarbeiter mit FULL können sie nicht auslösen. Beide Aktionen erfordern, dass du den Slug exakt eintippst; der Server prüft den Slug erneut, bevor er handelt.",
+            "Reset und Löschen stehen am Ende der /edit-Seite und sind nur für den Eigentümer (OWNER) sichtbar — Mitarbeiter mit FULL können sie nicht auslösen. Beide Aktionen erfordern, dass Sie den Slug exakt eintippen; der Server prüft den Slug erneut, bevor er handelt.",
           badges: ["OWNER-only", "Slug-Confirm"],
         },
         {
@@ -1207,20 +1167,19 @@ export const contentDe: HelpContent = {
         {
           title: "Löschen: alles weg",
           content:
-            "Löschen entfernt das Turnier komplett. Bevor du den Lösch-Button bestätigen kannst, lädst du ein Backup als JSON herunter — TournamentBackup hängt am Turnier und wäre sonst mitkaskadiert. Im Dialog steht eine konkrete Auswirkungs-Übersicht ('7 Runden, 224 Partien, 64 Spieler werden gelöscht').",
+            "Löschen entfernt das Turnier komplett. Bevor Sie den Lösch-Button bestätigen können, laden Sie ein Backup als JSON herunter — TournamentBackup hängt am Turnier und wäre sonst mitkaskadiert. Im Dialog steht eine konkrete Auswirkungs-Übersicht ('7 Runden, 224 Partien, 64 Spieler werden gelöscht').",
           badges: ["Delete"],
         },
         {
           title: "Warnung bei deaktiviertem Auto-Backup",
           content:
-            "Ist das Auto-Backup ausgeschaltet, weist der Reset-Dialog explizit darauf hin — du kannst trotzdem fortfahren, hast die Entscheidung dann aber bewusst getroffen.",
+            "Ist das Auto-Backup ausgeschaltet, weist der Reset-Dialog explizit darauf hin — Sie können trotzdem fortfahren, haben die Entscheidung dann aber bewusst getroffen.",
         },
       ],
     },
     {
       id: "stufen-pipeline",
       title: "Mehrstufige Turniere: Pipeline bauen",
-      icon: "🔗",
       items: [
         {
           title: "Was ist eine Stufe?",
@@ -1243,12 +1202,12 @@ export const contentDe: HelpContent = {
         {
           title: "Vorschlagsassistent",
           content:
-            "Trägst du die erwartete Teilnehmer- oder Mannschaftszahl ein — optional zusätzlich die verfügbaren Runden als Budget —, schlägt der Assistent passende Aufteilungen vor, z. B. 'x Runden Schweizer System, dann K.o. mit den Top n'. 'Übernehmen' baut daraus die Stufen, 'Ausblenden' verwirft den Vorschlag.",
+            "Tragen Sie die erwartete Teilnehmer- oder Mannschaftszahl ein — optional zusätzlich die verfügbaren Runden als Budget —, schlägt der Assistent passende Aufteilungen vor, z. B. 'x Runden Schweizer System, dann K.o. mit den Top n'. 'Übernehmen' baut daraus die Stufen, 'Ausblenden' verwirft den Vorschlag.",
         },
         {
           title: "Systeme pro Stufe",
           content:
-            "Je Stufe wählbar: Schweizer System, Rundenturnier (optional in 2 bis 26 Gruppen, optional als Doppelrunde), K.-o.-System, Platzierungsbracket sowie die Mannschaftsvarianten Schweizer System, Rundenturnier und K.o. für Mannschaften. Regeln: Mannschafts- und Einzelstufen dürfen nicht direkt aufeinander folgen, ein Platzierungsbracket kann nicht die erste Stufe sein und ist derzeit nur für Einzelturniere möglich. WAM ist hier nicht wählbar: Ein WAM-Turnier bekommt seine K.-o.-Stufe, indem du es nach den Gruppenrunden in ein K.-o.-Turnier umwandelst (siehe WAM-Turniere).",
+            "Je Stufe wählbar: Schweizer System, Rundenturnier (optional in 2 bis 26 Gruppen, optional als Doppelrunde), K.-o.-System, Platzierungsbracket sowie die Mannschaftsvarianten Schweizer System, Rundenturnier und K.o. für Mannschaften. Regeln: Mannschafts- und Einzelstufen dürfen nicht direkt aufeinander folgen, ein Platzierungsbracket kann nicht die erste Stufe sein und ist derzeit nur für Einzelturniere möglich. WAM ist hier nicht wählbar: Ein WAM-Turnier bekommt seine K.-o.-Stufe, indem Sie es nach den Gruppenrunden in ein K.-o.-Turnier umwandeln (siehe WAM-Turniere).",
           badges: ["Einzel", "Mannschaft"],
         },
         {
@@ -1268,7 +1227,6 @@ export const contentDe: HelpContent = {
     {
       id: "stufen-uebergang",
       title: "Mehrstufige Turniere: Stufenwechsel & Endstand",
-      icon: "🏁",
       items: [
         {
           title: "Stufen-Stepper",
@@ -1284,7 +1242,7 @@ export const contentDe: HelpContent = {
         {
           title: "Gleichstand an der Schnittkante",
           content:
-            "Drei konfigurierbare Regeln: 'Feinwertung entscheidet' (Voreinstellung — sind auch alle Feinwertungen gleich, wählst du die Aufsteiger selbst aus), 'Stichkampf' (eine Stichkampf-Stufe wird eingeschoben) und 'Alle Gleichstehenden steigen auf' (das Bracket wird mit Freilosen auf die nächste Zweierpotenz erweitert). Zurückgezogene Teilnehmer steigen nie auf; die nächsten aktiven rücken nach, und der Dialog weist darauf hin.",
+            "Drei konfigurierbare Regeln: 'Feinwertung entscheidet' (Voreinstellung — sind auch alle Feinwertungen gleich, wählen Sie die Aufsteiger selbst aus), 'Stichkampf' (eine Stichkampf-Stufe wird eingeschoben) und 'Alle Gleichstehenden steigen auf' (das Bracket wird mit Freilosen auf die nächste Zweierpotenz erweitert). Zurückgezogene Teilnehmer steigen nie auf; die nächsten aktiven rücken nach, und der Dialog weist darauf hin.",
           badges: ["Feinwertung", "Stichkampf", "Alle auf"],
         },
         {
@@ -1296,13 +1254,13 @@ export const contentDe: HelpContent = {
         {
           title: "Manuell festlegen, wiedereröffnen, protokollieren",
           content:
-            "Im Dialog kannst du die Aufsteiger manuell festlegen; weicht die Auswahl von der berechneten Reihenfolge ab, wird das bestätigt und mit deinem Namen protokolliert. 'Stufe wiedereröffnen' nimmt einen Abschluss zurück — die bestätigten Aufsteiger werden verworfen und die nächste Stufe verliert ihren Teilnehmerkreis. Das geht nur, solange die nächste Stufe (bzw. ein eingeschobener Stichkampf) noch keine Runden hat. Beides erscheint im Aktivitätsprotokoll als 'Stufe abgeschlossen' / 'Stufe wieder geöffnet'.",
+            "Im Dialog können Sie die Aufsteiger manuell festlegen; weicht die Auswahl von der berechneten Reihenfolge ab, wird das bestätigt und mit Ihrem Namen protokolliert. 'Stufe wiedereröffnen' nimmt einen Abschluss zurück — die bestätigten Aufsteiger werden verworfen und die nächste Stufe verliert ihren Teilnehmerkreis. Das geht nur, solange die nächste Stufe (bzw. ein eingeschobener Stichkampf) noch keine Runden hat. Beides erscheint im Aktivitätsprotokoll als 'Stufe abgeschlossen' / 'Stufe wieder geöffnet'.",
           badges: ["Audit", "Reopen"],
         },
         {
           title: "Platzierungsrunde",
           content:
-            "Ein Platzierungsbracket spielt jeden Platz aus statt nur den Sieger: Verlierer spielen um die unteren Plätze weiter, die Runden heißen 'Platzierungsrunde n' und die Begegnungen tragen Bezeichnungen wie 'Spiel um Platz 5'. Es braucht eine Teilnehmerzahl als Zweierpotenz — im Builder wählst du zwischen 'Mit Freilosen auffüllen' und 'Abbrechen und melden'. Freilose gehen an die oberen Setzplätze.",
+            "Ein Platzierungsbracket spielt jeden Platz aus statt nur den Sieger: Verlierer spielen um die unteren Plätze weiter, die Runden heißen 'Platzierungsrunde n' und die Begegnungen tragen Bezeichnungen wie 'Spiel um Platz 5'. Es braucht eine Teilnehmerzahl als Zweierpotenz — im Builder wählen Sie zwischen 'Mit Freilosen auffüllen' und 'Abbrechen und melden'. Freilose gehen an die oberen Setzplätze.",
         },
         {
           title: "Stufen-Ansichten, Endstand & Exporte",
@@ -1315,53 +1273,51 @@ export const contentDe: HelpContent = {
     {
       id: "knockout-varianten",
       title: "K.-o.-Varianten: Doppel-K.o. & Stechkampf",
-      icon: "🌳",
       items: [
         {
           title: "Einfaches und doppeltes K.-o.-System",
           content:
-            "Unter 'K.O.-Einstellungen' wählst du das Turnierformat: 'Einfache K.O.-Runde' oder 'Doppelte K.O.-Runde'. Im Doppel-K.o. rutscht ein Verlierer aus der Gewinnerklammer in die Verliererklammer und scheidet erst mit der zweiten Niederlage aus; die Verlierer einer Gewinner-Runde treffen dabei auf die Sieger der passenden Verlierer-Runde, damit es keine sofortige Revanche gibt. Für Mannschafts-K.-o. ist Doppel-K.o. noch nicht verfügbar — die Einstellung lässt sich zwar speichern, das Erzeugen von Runde 1 wird dann aber abgelehnt.",
+            "Unter 'K.O.-Einstellungen' wählen Sie das Turnierformat: 'Einfache K.O.-Runde' oder 'Doppelte K.O.-Runde'. Im Doppel-K.o. wechselt ein Verlierer aus dem Upper Bracket in das Lower Bracket und scheidet erst mit der nächsten Niederlage aus; beide Brackets werden gleichzeitig gespielt, und Verlierer werden so verteilt, dass Wiederholungen möglichst spät vorkommen. Ist 'Alle starten im Upper Bracket' ausgeschaltet, startet die schlechter gesetzte Hälfte direkt im Lower Bracket; die Aufteilung ändern Sie vor Runde 1 auf der Paarungsseite. Für Mannschafts-K.-o. ist Doppel-K.o. noch nicht verfügbar — die Einstellung lässt sich zwar speichern, das Erzeugen von Runde 1 wird dann aber abgelehnt.",
           badges: ["Single", "Double", "Team: nur Single"],
         },
         {
-          title: "Variante des Großen Finales",
+          title: "Rückspiel im Grand Final",
           content:
-            "Nur beim Doppel-K.o.: Bei 'Einzelnes Finale (kein Reset)' gewinnt der Sieger des Großen Finales das Turnier, auch wenn er aus der Verliererklammer kommt. Bei 'Bracket-Reset (faires Doppelfinale)' wird ein einziges Reset-Spiel angesetzt, falls der Spieler aus der Verliererklammer das erste Finale gewinnt — dann hat jeder genau eine Niederlage. Endet ein Finale remis, muss der Sieger manuell bestimmt werden.",
-          badges: ["Einzelfinale", "Bracket-Reset"],
+            "Nur beim Doppel-K.o.: Ausgeschaltet entscheidet ein Match, auch wenn der Sieger aus dem Lower Bracket kommt. Eingeschaltet folgt ein zweites, entscheidendes Match, falls der Spieler aus dem Lower Bracket das erste gewinnt. Endet ein Finale remis, muss der Sieger manuell bestimmt werden.",
+          badges: ["Ein Match", "Rückspiel"],
         },
         {
           title: "Stechkampf bei Remis",
           content:
-            "Vier Modi: 'Manuell' (der Schiedsrichter wählt den Sieger), 'Nur Armageddon', 'Blitz-Stechen → Armageddon' und die 'FIDE-Kette: Schnell → Blitz → Armageddon'. Schnell- und Blitz-Stufen umfassen je zwei Partien, Armageddon eine. Armageddon ist asymmetrisch: Weiß muss gewinnen, ein Remis zählt als Sieg für Schwarz — deshalb endet die Kette dort immer. Bedenkzeiten für Schnell, Blitz und Armageddon (Weiß/Schwarz) stellst du daneben ein.",
+            "Vier Modi: 'Manuell' (der Schiedsrichter wählt den Sieger), 'Nur Armageddon', 'Blitz-Stechen → Armageddon' und die 'FIDE-Kette: Schnell → Blitz → Armageddon'. Schnell- und Blitz-Stufen umfassen je zwei Partien, Armageddon eine. Armageddon ist asymmetrisch: Weiß muss gewinnen, ein Remis zählt als Sieg für Schwarz — deshalb endet die Kette dort immer. Bedenkzeiten für Schnell, Blitz und Armageddon (Weiß/Schwarz) stellen Sie daneben ein.",
           badges: ["MANUAL", "ARMAGEDDON", "BLITZ", "FIDE"],
         },
         {
           title: "Ablauf einer Stechkampf-Runde",
           content:
-            "Beim Erzeugen der nächsten Runde legt das System für die unentschiedenen Begegnungen eine eigene Stechkampf-Runde an — nur mit den betroffenen Paarungen und mit der Bezeichnung der Stufe (Schnellschach-Stechkampf, Blitz-Stechkampf, Armageddon). Diese Runde wird gespielt, dann erzeugst du die nächste Runde erneut. Bei Mannschaften werden im Schnell- und Blitz-Stechen alle Bretter wiederholt, im Armageddon nur Brett 1; den Remis-Vorteil hat die Gastmannschaft.",
+            "Beim Erzeugen der nächsten Runde legt das System für die unentschiedenen Begegnungen eine eigene Stechkampf-Runde an — nur mit den betroffenen Paarungen und mit der Bezeichnung der Stufe (Schnellschach-Stechkampf, Blitz-Stechkampf, Armageddon). Diese Runde wird gespielt, dann erzeugen Sie die nächste Runde erneut. Bei Mannschaften werden im Schnell- und Blitz-Stechen alle Bretter wiederholt, im Armageddon nur Brett 1; den Remis-Vorteil hat die Gastmannschaft. Bei Einzelturnieren entsteht sie von selbst, sobald ein Match nach seinen Partien ausgeglichen ist; Weiß im Armageddon legen Sie im Match-Fenster fest.",
         },
         {
           title: "Unentschiedene Begegnungen manuell auflösen",
           content:
-            "Im Modus 'Manuell' — oder wenn die Kette erschöpft ist — meldet das System, dass mindestens ein Match unentschieden endete. Im Dialog 'Unentschiedene K.-o.-Matches auflösen' wählst du je Begegnung den Sieger und erzeugst damit die nächste Runde. Die Entscheidung wird protokolliert und lässt sich durch eine erneute Auswahl überschreiben.",
+            "Im Modus 'Manuell' — oder wenn die Kette erschöpft ist — meldet das System, dass mindestens ein Match unentschieden endete. Im Dialog 'Unentschiedene K.-o.-Matches auflösen' wählen Sie je Begegnung den Sieger und erzeugen damit die nächste Runde. Die Entscheidung wird protokolliert und lässt sich durch eine erneute Auswahl überschreiben.",
         },
         {
           title: "Was nach Runde 1 gesperrt ist",
           content:
-            "Sobald die erste Runde ausgelost ist, sind Turnierformat, Partien pro Begegnung und Setzmethode gesperrt (HTTP 409); Stechkampf-Modus und Bedenkzeiten bleiben änderbar. Die manuelle Setzliste per Drag-and-drop steht nur bei Einzel-K.-o. mit Setzmethode 'Manuell' und vor der ersten Runde zur Verfügung. In einer mehrstufigen Pipeline setzt eine K.-o.-Stufe die Aufsteiger nach ihrer Übergangs-Setzung — die Setzmethode des Turniers spielt dort keine Rolle.",
+            "Sobald die erste Runde ausgelost ist, sind Turnierformat, Partien pro Begegnung, Setzmethode und beim Doppel-K.o. der Start im Upper Bracket und das Rückspiel im Grand Final gesperrt (HTTP 409); Stechkampf-Modus und Bedenkzeiten bleiben änderbar. Die manuelle Setzliste per Drag-and-drop steht nur bei Einzel-K.-o. mit Setzmethode 'Manuell' und vor der ersten Runde zur Verfügung. In einer mehrstufigen Pipeline setzt eine K.-o.-Stufe die Aufsteiger nach ihrer Übergangs-Setzung — die Setzmethode des Turniers spielt dort keine Rolle.",
           badges: ["Lock", "409"],
         },
         {
           title: "Ansichten & Rundenbezeichnungen",
           content:
-            "Auf der Paarungsseite kannst du zwischen 'Turnierbaum' und 'Rundenliste' umschalten; im Doppel-K.o. erscheinen Gewinnerklammer, Verliererklammer und Großes Finale getrennt. Öffentlich gibt es den Turnierbaum unter /public/tournaments/<slug>/bracket. Rundenbezeichnungen werden abgeleitet: Finale, Halbfinale, Viertelfinale, sonst 'Runde der 16/32/…', dazu 'Verlierer R n', 'Großes Finale', 'Großes Finale (Reset)' und 'Spiel um Platz 3'.",
+            "Auf der Paarungsseite können Sie zwischen 'Turnierbaum' und 'Rundenliste' umschalten; im Doppel-K.o. steht das Upper Bracket über dem Lower Bracket und das Grand Final ganz rechts; gleichzeitig gespielte Runden beider Brackets teilen sich einen Reiter. Öffentlich gibt es den Turnierbaum unter /public/tournaments/<slug>/bracket. Rundenbezeichnungen werden abgeleitet: Finale, Halbfinale, Viertelfinale, sonst 'Runde der 16/32/…', im Doppel-K.o. 'Upper R n', 'Upper-Finale', 'Lower R n', 'Lower-Finale' und 'Grand Final', dazu 'Spiel um Platz 3'.",
         },
       ],
     },
     {
       id: "dwz-auswertung",
       title: "DWZ: Liste, Vorschau & Auswertung",
-      icon: "🧾",
       items: [
         {
           title: "Woher die DWZ-Liste kommt",
@@ -1408,23 +1364,22 @@ export const contentDe: HelpContent = {
     {
       id: "turnier-assistent",
       title: "Assistent & Expertenmodus",
-      icon: "🧭",
       items: [
         {
           title: "Geführter Assistent",
           content:
-            "Neue Turniere legst du unter /tournaments/new in fünf Schritten an: Typ, Grunddaten, Format & Runden, Wertung & Rating, Prüfen & erstellen. Wählst du auf dem Typ-Schritt die Karte 'Mehrstufig', kommt der Schritt 'Stufen-Pipeline' dazu. Der Prüfen-Schritt zeigt genau das, was gespeichert wird.",
+            "Neue Turniere legen Sie unter /tournaments/new in fünf Schritten an: Typ, Grunddaten, Format & Runden, Wertung & Rating, Prüfen & erstellen. Wählen Sie auf dem Typ-Schritt die Karte 'Mehrstufig', kommt der Schritt 'Stufen-Pipeline' dazu. Der Prüfen-Schritt zeigt genau das, was gespeichert wird.",
           badges: ["5 Schritte"],
         },
         {
           title: "Rundenvorschlag",
           content:
-            "Trägst du die erwartete Teilnehmerzahl ein, schlägt der Assistent eine Rundenzahl vor (z. B. 5 Runden bis 8 Teilnehmer, 7 bis 32, 9 bis 64). Die Zahl dient nur dem Vorschlag und wird nicht gespeichert. Bei Rundenturnieren und K.-o.-Turnieren wird die Rundenzahl ohnehin aus der Teilnehmerliste berechnet.",
+            "Tragen Sie die erwartete Teilnehmerzahl ein, schlägt der Assistent eine Rundenzahl vor (z. B. 5 Runden bis 8 Teilnehmer, 7 bis 32, 9 bis 64). Die Zahl dient nur dem Vorschlag und wird nicht gespeichert. Bei Rundenturnieren und K.-o.-Turnieren wird die Rundenzahl ohnehin aus der Teilnehmerliste berechnet.",
         },
         {
           title: "Expertenmodus",
           content:
-            "Über 'Zum Expertenmodus wechseln' bekommst du unter /tournaments/new/expert dasselbe Formular wie in den Turnier-Einstellungen — alle Reiter auf einer Seite, ohne Schritt-für-Schritt-Führung. Gespeichert wird über denselben Weg, es gibt also keine Unterschiede im Ergebnis.",
+            "Über 'Zum Expertenmodus wechseln' bekommen Sie unter /tournaments/new/expert dasselbe Formular wie in den Turnier-Einstellungen — alle Reiter auf einer Seite, ohne Schritt-für-Schritt-Führung. Gespeichert wird über denselben Weg, es gibt also keine Unterschiede im Ergebnis.",
           badges: ["Alle Reiter"],
         },
       ],
@@ -1432,30 +1387,29 @@ export const contentDe: HelpContent = {
     {
       id: "live-uebertragung",
       title: "Live-Übertragung der Partien",
-      icon: "🎥",
       items: [
         {
           title: "Drei Quellen",
           content:
-            "Im Reiter 'Übertragung' richtest du eine Live-Quelle ein: 'PGN-URL' (eine laufend aktualisierte PGN-Datei, wie sie DGT LiveChess, LiveChess Cloud oder Lichess-Übertragungen bereitstellen), 'PGN-Upload' (Datei bis 2 MB, erneutes Hochladen ersetzt die vorherigen Partien) oder 'DGT LiveChess' (direkte Verbindung zum LiveChess-Server im Saalnetz, mit 'Verbindung testen'). Das Abfrageintervall ist einstellbar.",
+            "Im Reiter 'Übertragung' richten Sie eine Live-Quelle ein: 'PGN-URL' (eine laufend aktualisierte PGN-Datei, wie sie DGT LiveChess, LiveChess Cloud oder Lichess-Übertragungen bereitstellen), 'PGN-Upload' (Datei bis 2 MB, erneutes Hochladen ersetzt die vorherigen Partien) oder 'DGT LiveChess' (direkte Verbindung zum LiveChess-Server im Saalnetz, mit 'Verbindung testen'). Das Abfrageintervall ist einstellbar.",
           badges: ["PGN-URL", "PGN-Upload", "DGT"],
         },
         {
           title: "Relay für Cloud-Installationen",
           content:
-            "Läuft OpenPairing in der Cloud, kommt der Server nicht ins Saal-Netzwerk. Dann startest du auf dem Turnier-Laptop das mitgelieferte Relay-Skript (scripts/broadcast-relay.ts) mit LiveChess-Adresse, Ingest-URL und dem beim Anlegen der Quelle angezeigten Token; es schiebt die Partien nach außen.",
+            "Läuft OpenPairing in der Cloud, kommt der Server nicht ins Saal-Netzwerk. Dann starten Sie auf dem Turnier-Laptop das mitgelieferte Relay-Skript (scripts/broadcast-relay.ts) mit LiveChess-Adresse, Ingest-URL und dem beim Anlegen der Quelle angezeigten Token; es schiebt die Partien nach außen.",
           badges: ["Relay", "Token"],
         },
         {
           title: "Zuordnung zu Paarungen",
           content:
-            "Partien werden den Paarungen in dieser Reihenfolge zugeordnet: manuelle Zuordnung, danach die Brettnummer aus der PGN (mit einstellbarem Brettnummern-Versatz), zuletzt der Namensabgleich. Bleibt es mehrdeutig, wird die Partie als 'Nicht zugeordnet' markiert und nie geraten — du ordnest sie im Dialog selbst zu.",
+            "Partien werden den Paarungen in dieser Reihenfolge zugeordnet: manuelle Zuordnung, danach die Brettnummer aus der PGN (mit einstellbarem Brettnummern-Versatz), zuletzt der Namensabgleich. Bleibt es mehrdeutig, wird die Partie als 'Nicht zugeordnet' markiert und nie geraten — Sie ordnen sie im Dialog selbst zu.",
           badges: ["Versatz", "Manuell"],
         },
         {
           title: "Ergebnisse aus der Übertragung",
           content:
-            "Optional schlägt die Übertragung Ergebnisse vor ('Ergebnisse aus der Übertragung vorschlagen'). Die Vorschläge landen in derselben Warteschlange wie Spielermeldungen und werden nie automatisch übernommen — die Freigabe bleibt bei dir.",
+            "Optional schlägt die Übertragung Ergebnisse vor ('Ergebnisse aus der Übertragung vorschlagen'). Die Vorschläge landen in derselben Warteschlange wie Spielermeldungen und werden nie automatisch übernommen — die Freigabe bleibt bei Ihnen.",
           badges: ["Opt-in"],
         },
         {
@@ -1469,18 +1423,17 @@ export const contentDe: HelpContent = {
     {
       id: "medien-beschreibung",
       title: "Bilder, Fotos & Turniertext",
-      icon: "🖼️",
       items: [
         {
           title: "Banner & Fotogalerie",
           content:
-            "Im Reiter 'Medien' lädst du ein Banner für den Kopf der öffentlichen Turnierseite und bis zu 20 Galerie-Fotos hoch (je max. 5 MB, JPEG/PNG/WebP; sie werden serverseitig verkleinert und als WebP gespeichert). Die Reihenfolge änderst du per Ziehen, Bildunterschriften sind optional.",
+            "Im Reiter 'Medien' laden Sie ein Banner für den Kopf der öffentlichen Turnierseite und bis zu 20 Galerie-Fotos hoch (je max. 5 MB, JPEG/PNG/WebP; sie werden serverseitig verkleinert und als WebP gespeichert). Die Reihenfolge ändern Sie per Ziehen, Bildunterschriften sind optional.",
           badges: ["max. 20 Fotos", "5 MB"],
         },
         {
           title: "Fotos von Spielern freigeben",
           content:
-            "Spieler können über das Portal eigene Fotos beisteuern. Sie erscheinen erst nach deiner Freigabe unter 'Warten auf Freigabe'; öffentlich sichtbar sind ausschließlich freigegebene Galerie-Bilder. Bildunterschriften werden serverseitig von HTML befreit.",
+            "Spieler können über das Portal eigene Fotos beisteuern. Sie erscheinen erst nach Ihrer Freigabe unter 'Warten auf Freigabe'; öffentlich sichtbar sind ausschließlich freigegebene Galerie-Bilder. Bildunterschriften werden serverseitig von HTML befreit.",
           badges: ["Moderation"],
         },
         {
@@ -1491,7 +1444,7 @@ export const contentDe: HelpContent = {
         {
           title: "Ausschreibung importieren",
           content:
-            "Statt abzutippen kannst du eine bestehende Ausschreibung als .docx, .odt, .pdf oder .rtf hochladen (max. 10 MB). Der Text wird umgewandelt und bleibt danach im Editor bearbeitbar; Bilder werden dabei nicht übernommen. Vor dem Speichern prüfen — der Import ersetzt den bisherigen Text.",
+            "Statt abzutippen können Sie eine bestehende Ausschreibung als .docx, .odt, .pdf oder .rtf hochladen (max. 10 MB). Der Text wird umgewandelt und bleibt danach im Editor bearbeitbar; Bilder werden dabei nicht übernommen. Vor dem Speichern prüfen — der Import ersetzt den bisherigen Text.",
           badges: ["docx", "odt", "pdf", "rtf"],
         },
       ],
@@ -1499,12 +1452,11 @@ export const contentDe: HelpContent = {
     {
       id: "protokoll-streitfaelle",
       title: "Aktivitätsprotokoll & Streitfälle",
-      icon: "📜",
       items: [
         {
           title: "Verlauf des Turniers",
           content:
-            "Der Reiter 'Verlauf' protokolliert jede Änderung am Turnier — von der Auslosung über Ergebniskorrekturen bis zum Stufenabschluss. Filtern kannst du nach Schweregrad (Info, Hinweis, Kritisch), Urheber (Schiedsrichter, System, Spieler im Portal), Bezug und Zeitraum; zu jedem Eintrag lässt sich der Vorher/Nachher-Vergleich aufklappen. Der Eigentümer kann das Protokoll als CSV exportieren.",
+            "Der Reiter 'Verlauf' protokolliert jede Änderung am Turnier — von der Auslosung über Ergebniskorrekturen bis zum Stufenabschluss. Filtern können Sie nach Schweregrad (Info, Hinweis, Kritisch), Urheber (Schiedsrichter, System, Spieler im Portal), Bezug und Zeitraum; zu jedem Eintrag lässt sich der Vorher/Nachher-Vergleich aufklappen. Der Eigentümer kann das Protokoll als CSV exportieren.",
           badges: ["Filter", "Diff", "CSV"],
         },
         {
@@ -1516,7 +1468,7 @@ export const contentDe: HelpContent = {
         {
           title: "Ergebnis-Streitfälle",
           content:
-            "Ficht ein Spieler ein bestätigtes Ergebnis an, entsteht ein Streitfall. Unter /tournaments/<id>/disputes siehst du alle Fälle mit Runde, Beteiligten, beanspruchtem Ergebnis, Begründung und Status (offen, gelöst, abgelehnt). Die Seite ist derzeit nicht in der Reiterleiste verlinkt und wird direkt über die Adresse aufgerufen. Beim Auflösen kann ein korrigiertes Ergebnis mitgegeben werden — es wird in Paarung, Brettergebnis und Rundenstand zurückgeschrieben und protokolliert.",
+            "Ficht ein Spieler ein bestätigtes Ergebnis an, entsteht ein Streitfall. Unter /tournaments/<id>/disputes sehen Sie alle Fälle mit Runde, Beteiligten, beanspruchtem Ergebnis, Begründung und Status (offen, gelöst, abgelehnt). Die Seite ist derzeit nicht in der Reiterleiste verlinkt und wird direkt über die Adresse aufgerufen. Beim Auflösen kann ein korrigiertes Ergebnis mitgegeben werden — es wird in Paarung, Brettergebnis und Rundenstand zurückgeschrieben und protokolliert.",
           badges: ["offen", "gelöst", "abgelehnt"],
         },
       ],
@@ -1524,7 +1476,6 @@ export const contentDe: HelpContent = {
     {
       id: "sicherungen-wiederherstellen",
       title: "Sicherungen, Wiederherstellung & Import",
-      icon: "💾",
       items: [
         {
           title: "Automatische Sicherungspunkte",
@@ -1535,7 +1486,7 @@ export const contentDe: HelpContent = {
         {
           title: "Wiederherstellen & herunterladen",
           content:
-            "Im Reiter 'Sicherungen' kannst du jeden Punkt herunterladen, löschen oder wiederherstellen. Beim Wiederherstellen werden alle aktuellen Turnierdaten durch die der Sicherung ersetzt — der Dialog weist darauf hin, dass das nicht rückgängig zu machen ist; vorher wird automatisch ein Punkt 'Vor Wiederherstellung' angelegt.",
+            "Im Reiter 'Sicherungen' können Sie jeden Punkt herunterladen, löschen oder wiederherstellen. Beim Wiederherstellen werden alle aktuellen Turnierdaten durch die der Sicherung ersetzt — der Dialog weist darauf hin, dass das nicht rückgängig zu machen ist; vorher wird automatisch ein Punkt 'Vor Wiederherstellung' angelegt.",
         },
         {
           title: "Turnier aus einer Sicherungsdatei anlegen",
@@ -1554,7 +1505,6 @@ export const contentDe: HelpContent = {
     {
       id: "chess960-turniere",
       title: "Chess960 (Fischer-Random)",
-      icon: "♟️",
       items: [
         {
           title: "Aktivieren & Modus wählen",
@@ -1565,12 +1515,12 @@ export const contentDe: HelpContent = {
         {
           title: "Stellungsnummern",
           content:
-            "Stellungen werden als Scharnagl-Nummer 0 bis 959 geführt; Nummer 518 ist die klassische Grundstellung. Für den Modus 'eine Stellung für das ganze Turnier' kannst du eine feste Nummer vorgeben; bleibt das Feld leer, wird zu Runde 1 zufällig ausgelost.",
+            "Stellungen werden als Scharnagl-Nummer 0 bis 959 geführt; Nummer 518 ist die klassische Grundstellung. Für den Modus 'eine Stellung für das ganze Turnier' können Sie eine feste Nummer vorgeben; bleibt das Feld leer, wird zu Runde 1 zufällig ausgelost.",
         },
         {
           title: "Ändern & neu auslosen",
           content:
-            "Über 'Stellung ändern' kannst du eine Runde oder eine einzelne Partie auf eine andere Nummer setzen, eine gültige Chess960-FEN eingeben, neu auslosen oder alle Partien einer Runde neu auslosen; die FEN lässt sich für Bretter und Anzeigen kopieren. Der Chess960-Schalter selbst ist nach dem Auslosen der ersten Runde gesperrt — Stellungen pro Runde bleiben trotzdem änderbar.",
+            "Über 'Stellung ändern' können Sie eine Runde oder eine einzelne Partie auf eine andere Nummer setzen, eine gültige Chess960-FEN eingeben, neu auslosen oder alle Partien einer Runde neu auslosen; die FEN lässt sich für Bretter und Anzeigen kopieren. Der Chess960-Schalter selbst ist nach dem Auslosen der ersten Runde gesperrt — Stellungen pro Runde bleiben trotzdem änderbar.",
           badges: ["FEN", "Neu auslosen"],
         },
       ],
@@ -1578,18 +1528,17 @@ export const contentDe: HelpContent = {
     {
       id: "arbiter-werkzeuge",
       title: "Weitere Werkzeuge im Turnieralltag",
-      icon: "🧰",
       items: [
         {
           title: "Fremde Turniere lesen",
           content:
-            "Als Schiedsrichter siehst du alle Turniere der Plattform lesend — Übersicht, Spieler, Mannschaften, Paarungen, Tabelle, Berichte und die Einstellungen als reine Ansicht, dazu die Datenexporte TRF, DWZ und Excel. Nicht sichtbar sind Bereiche mit personenbezogenen oder heiklen Daten: Verlauf, Mitarbeiterliste, Sicherungen, Anmeldungen, Check-Ins, Medien und Streitfälle. Ändern darfst du nichts — dafür braucht es Eigentum oder eine Mitarbeit.",
+            "Als Schiedsrichter sehen Sie alle Turniere der Plattform lesend — Übersicht, Spieler, Mannschaften, Paarungen, Tabelle, Berichte und die Einstellungen als reine Ansicht, dazu die Datenexporte TRF, DWZ und Excel. Nicht sichtbar sind Bereiche mit personenbezogenen oder heiklen Daten: Verlauf, Mitarbeiterliste, Sicherungen, Anmeldungen, Check-Ins, Medien und Streitfälle. Ändern dürfen Sie nichts — dafür braucht es Eigentum oder eine Mitarbeit.",
           badges: ["Nur lesen"],
         },
         {
           title: "Check-In-Dashboard & QR",
           content:
-            "Ist der Check-In aktiviert, zählt das Dashboard eingecheckte, ausstehende und gesamte Spieler und zeigt die Methode je Eintrag. Mit 'QR-Code scannen' checkst du Spieler über die Kamera ein (die Codes sind signiert und werden serverseitig geprüft). 'Abwesende inaktiv setzen' markiert alle nicht eingecheckten Spieler auf einen Schlag als inaktiv, sodass sie nicht gepaart werden.",
+            "Ist der Check-In aktiviert, zählt das Dashboard eingecheckte, ausstehende und gesamte Spieler und zeigt die Methode je Eintrag. Mit 'QR-Code scannen' checken Sie Spieler über die Kamera ein (die Codes sind signiert und werden serverseitig geprüft). 'Abwesende inaktiv setzen' markiert alle nicht eingecheckten Spieler auf einen Schlag als inaktiv, sodass sie nicht gepaart werden.",
           badges: ["QR", "Abwesende"],
         },
         {
@@ -1601,12 +1550,12 @@ export const contentDe: HelpContent = {
         {
           title: "Zeitplan automatisch füllen",
           content:
-            "Im Reiter 'Zeitplan' füllst du mit 'Automatisch ausfüllen' alle Rundentermine aus Startdatum, Startzeit und Intervall (täglich, alle 2 Tage, wöchentlich oder frei in Stunden). Einzelne Termine lassen sich danach überschreiben; 'Leeren' setzt alles zurück.",
+            "Im Reiter 'Zeitplan' füllen Sie mit 'Automatisch ausfüllen' alle Rundentermine aus Startdatum, Startzeit und Intervall (täglich, alle 2 Tage, wöchentlich oder frei in Stunden). Einzelne Termine lassen sich danach überschreiben; 'Leeren' setzt alles zurück.",
         },
         {
           title: "Spieler in ein Schwester-Turnier verschieben",
           content:
-            "Hat sich jemand in der falschen Gruppe angemeldet, verschiebst du ihn mit 'Verschieben' in ein anderes Turnier derselben Veranstaltung. Das geht nur, solange in beiden Turnieren noch keine Runde läuft; Startnummer, Brettzuordnung und die eingefrorene Start-Wertung werden im Zielturnier neu gesetzt, der Vorgang wird protokolliert.",
+            "Hat sich jemand in der falschen Gruppe angemeldet, verschieben Sie ihn mit 'Verschieben' in ein anderes Turnier derselben Veranstaltung. Das geht nur, solange in beiden Turnieren noch keine Runde läuft; Startnummer, Brettzuordnung und die eingefrorene Start-Wertung werden im Zielturnier neu gesetzt, der Vorgang wird protokolliert.",
           badges: ["nur vor Runde 1", "gleiches Event"],
         },
       ],
@@ -1614,18 +1563,17 @@ export const contentDe: HelpContent = {
     {
       id: "vor-runde-1-und-ux",
       title: "Vor Runde 1 & weitere UX-Hilfen",
-      icon: "⚠️",
       items: [
         {
           title: "Sortierwarnung vor Runde 1",
           content:
-            "Bevor Runde 1 ausgelost wird, prüft das System, ob die Teilnehmer nach Wertung sortiert sind (bei Mannschaften zusätzlich die Brettrangfolge). Sind die Reihen falsch, erscheint eine Warnung mit der konkreten Liste der betroffenen Spieler/Bretter — zusätzlich ploppt ein hörbarer Toast auf, damit das Signal nicht untergeht, falls der Dialog übersehen wird. Du kannst die Auslosung trotzdem starten oder zuerst korrekt sortieren.",
+            "Bevor Runde 1 ausgelost wird, prüft das System, ob die Teilnehmer nach Wertung sortiert sind (bei Mannschaften zusätzlich die Brettrangfolge). Sind die Reihen falsch, erscheint eine Warnung mit der konkreten Liste der betroffenen Spieler/Bretter — zusätzlich ploppt ein hörbarer Toast auf, damit das Signal nicht untergeht, falls der Dialog übersehen wird. Sie können die Auslosung trotzdem starten oder zuerst korrekt sortieren.",
           badges: ["Pre-R1", "Toast"],
         },
         {
           title: "Erklärungen in den Turnier-Einstellungen",
           content:
-            "Die Konfigurationsmasken für Feinwertungen, Kategorien und Preise enthalten direkt im Formular kurze Erklärtexte zu jedem Begriff. So musst du für selten verwendete Optionen nicht extra das Handbuch öffnen.",
+            "Die Konfigurationsmasken für Feinwertungen, Kategorien und Preise enthalten direkt im Formular kurze Erklärtexte zu jedem Begriff. So müssen Sie für selten verwendete Optionen nicht extra das Handbuch öffnen.",
           badges: ["Tooltips"],
         },
         {
@@ -1636,8 +1584,8 @@ export const contentDe: HelpContent = {
         {
           title: "Anmeldung nur mit Einladung",
           content:
-            "Im Turnier-Setup kannst du 'Nur mit Einladung' aktivieren. Das System erzeugt einen geheimen Anmelde-Token; die Anmeldeseite ist nur über die URL mit Token erreichbar. So bleibt das Turnier öffentlich sichtbar, aber die Teilnahme kontrolliert.",
-          badges: ["Invite-Only"],
+            "Im Turnier-Setup können Sie 'Nur mit Einladung' aktivieren. Das System erzeugt einen geheimen Anmelde-Token; die Anmeldeseite ist nur über die URL mit Token erreichbar. So bleibt das Turnier öffentlich sichtbar, aber die Teilnahme kontrolliert.",
+          badges: ["Nur mit Einladung"],
         },
       ],
     },
@@ -1646,7 +1594,6 @@ export const contentDe: HelpContent = {
     {
       id: "admin-uebersicht",
       title: "Admin-Bereich Übersicht",
-      icon: "🛡️",
       items: [
         {
           title: "Zugriff über /admin",
@@ -1665,12 +1612,11 @@ export const contentDe: HelpContent = {
     {
       id: "admin-impersonation",
       title: "Stellvertretung (Impersonation)",
-      icon: "🎭",
       items: [
         {
           title: "Als Benutzer einloggen",
           content:
-            "Im Benutzer-Tab kannst du als ADMIN gezielt einen anderen Benutzer impersonieren — nützlich für Support und Reproduktion gemeldeter Probleme. Der Original-Admin bleibt im Hintergrund verknüpft.",
+            "Im Benutzer-Tab können Sie als ADMIN gezielt einen anderen Benutzer impersonieren — nützlich für Support und Reproduktion gemeldeter Probleme. Der Original-Admin bleibt im Hintergrund verknüpft.",
           badges: ["Support"],
         },
         {
@@ -1689,17 +1635,16 @@ export const contentDe: HelpContent = {
     {
       id: "admin-benutzer",
       title: "Benutzerverwaltung",
-      icon: "👤",
       items: [
         {
           title: "Benutzer auflisten & anlegen",
           content:
-            "Der Tab 'Benutzer' zeigt alle Konten mit E-Mail, Rolle und Erstelldatum. Über 'Neu anlegen' kannst du einen Benutzer mit temporärem Passwort erstellen — das Passwort wird einmalig angezeigt.",
+            "Der Tab 'Benutzer' zeigt alle Konten mit E-Mail, Rolle und Erstelldatum. Über 'Neu anlegen' können Sie einen Benutzer mit temporärem Passwort erstellen — das Passwort wird einmalig angezeigt.",
         },
         {
           title: "Rolle ändern",
           content:
-            "Per Klick änderst du die Rolle eines Benutzers. Der initiale System-Admin (Bootstrap-Konto) ist gegen versehentliche Herabstufung geschützt — er kann nicht zu ARBITER oder PLAYER degradiert werden.",
+            "Per Klick ändern Sie die Rolle eines Benutzers. Der initiale System-Admin (Bootstrap-Konto) ist gegen versehentliche Herabstufung geschützt — er kann nicht zu ARBITER oder PLAYER degradiert werden.",
           badges: ["Bootstrap-Schutz"],
         },
         {
@@ -1710,30 +1655,29 @@ export const contentDe: HelpContent = {
         {
           title: "Benutzer löschen",
           content:
-            "Beim Löschen werden auch alle vom Benutzer angelegten Turniere unbrauchbar (Datenbank-Cascade gemäß Schema). Verwende die Funktion mit Bedacht.",
+            "Beim Löschen werden auch alle vom Benutzer angelegten Turniere unbrauchbar (Datenbank-Cascade gemäß Schema). Verwenden Sie die Funktion mit Bedacht.",
         },
       ],
     },
     {
       id: "admin-jobs",
       title: "Jobs & manuelle Trigger",
-      icon: "⚙️",
       items: [
         {
           title: "Jobs ausführen",
           content:
-            "Im Tab 'Jobs' kannst du drei Hintergrundjobs manuell starten: DWZ-Sync (Wertungsliste neu laden), DB-Backup (PostgreSQL-Dump) und Backup-Purge (alte Backups gemäß Aufbewahrungsregel löschen). Jeder Start erzeugt einen JobRun-Eintrag.",
+            "Im Tab 'Jobs' können Sie drei Hintergrundjobs manuell starten: DWZ-Sync (Wertungsliste neu laden), DB-Backup (PostgreSQL-Dump) und Backup-Purge (alte Backups gemäß Aufbewahrungsregel löschen). Jeder Start erzeugt einen JobRun-Eintrag.",
           badges: ["DWZ", "DB-Backup", "Purge"],
         },
         {
           title: "Live-Ausgabe (SSE)",
           content:
-            "Während ein Job läuft, wird die Ausgabe per Server-Sent-Events live in den Browser gestreamt. Du siehst Fortschritt, Fehler und Endstatus, ohne die Seite neu laden zu müssen.",
+            "Während ein Job läuft, wird die Ausgabe per Server-Sent-Events live in den Browser gestreamt. Sie sehen Fortschritt, Fehler und Endstatus, ohne die Seite neu laden zu müssen.",
         },
         {
           title: "Job-Verlauf",
           content:
-            "Alle JobRuns bleiben mit Start-/End-Zeitpunkt, Dauer, Exit-Status und Output-Snippet in der Datenbank. So kannst du im Nachhinein prüfen, ob z. B. der nächtliche Backup-Cron erfolgreich war.",
+            "Alle JobRuns bleiben mit Start-/End-Zeitpunkt, Dauer, Exit-Status und Output-Snippet in der Datenbank. So können Sie im Nachhinein prüfen, ob z. B. der nächtliche Backup-Cron erfolgreich war.",
         },
         {
           title: "DWZ-Force-Resync",
@@ -1746,7 +1690,6 @@ export const contentDe: HelpContent = {
     {
       id: "admin-system",
       title: "System-Status",
-      icon: "📈",
       items: [
         {
           title: "Datenbank & Migrationen",
@@ -1761,7 +1704,7 @@ export const contentDe: HelpContent = {
         {
           title: "Umgebungsvariablen",
           content:
-            "Die wichtigen Env-Variablen (DATABASE_URL, NEXTAUTH_URL, SMTP_*, ADMIN_NOTIFICATION_EMAIL etc.) werden mit ihrem Anwesenheitsstatus aufgelistet — Werte werden NICHT angezeigt, nur 'gesetzt' / 'fehlt'. So kannst du Konfigurationsfehler erkennen, ohne Geheimnisse offenzulegen.",
+            "Die wichtigen Env-Variablen (DATABASE_URL, NEXTAUTH_URL, SMTP_*, ADMIN_NOTIFICATION_EMAIL etc.) werden mit ihrem Anwesenheitsstatus aufgelistet — Werte werden NICHT angezeigt, nur 'gesetzt' / 'fehlt'. So können Sie Konfigurationsfehler erkennen, ohne Geheimnisse offenzulegen.",
           badges: ["Maskiert"],
         },
         {
@@ -1774,12 +1717,11 @@ export const contentDe: HelpContent = {
     {
       id: "admin-benachrichtigungen",
       title: "Fehler-Benachrichtigungen",
-      icon: "📧",
       items: [
         {
           title: "Wer wird benachrichtigt?",
           content:
-            "Die E-Mail-Adresse aus ADMIN_NOTIFICATION_EMAIL erhält automatisch Benachrichtigungen zu kritischen Vorfällen. Konfiguriere sie in der Server-Umgebung, sonst gehen Alerts verloren.",
+            "Die E-Mail-Adresse aus ADMIN_NOTIFICATION_EMAIL erhält automatisch Benachrichtigungen zu kritischen Vorfällen. Konfigurieren Sie sie in der Server-Umgebung, sonst gehen Alerts verloren.",
         },
         {
           title: "Welche Ereignisse?",
@@ -1795,13 +1737,13 @@ export const contentDe: HelpContent = {
         {
           title: "OOM-Watcher (Sidecar)",
           content:
-            "Ein separater Docker-Container überwacht das App-Container-Logs auf OOM-/Abort-Muster und schickt eine Mail, falls der App-Prozess selbst nicht mehr funktionsfähig ist. So bleibst du auch bei harten Crashes informiert.",
+            "Ein separater Docker-Container überwacht das App-Container-Logs auf OOM-/Abort-Muster und schickt eine Mail, falls der App-Prozess selbst nicht mehr funktionsfähig ist. So bleiben Sie auch bei harten Crashes informiert.",
           badges: ["Docker", "Sidecar"],
         },
         {
           title: "Tageszusammenfassung",
           content:
-            "Optional sendet ein Cron eine Tagesübersicht aller in den letzten 24 h aufgetretenen Alerts — auch der dedupliziert unterdrückten. So siehst du, was im Hintergrund 'unter dem Radar' passierte.",
+            "Optional sendet ein Cron eine Tagesübersicht aller in den letzten 24 h aufgetretenen Alerts — auch der dedupliziert unterdrückten. So sehen Sie, was im Hintergrund 'unter dem Radar' passierte.",
           badges: ["Daily Summary"],
         },
       ],
@@ -1809,7 +1751,6 @@ export const contentDe: HelpContent = {
     {
       id: "admin-verzeichnisse",
       title: "Verzeichnisse, Ranglisten & Audit-Log",
-      icon: "🗂️",
       items: [
         {
           title: "Weitere Reiter im Admin-Bereich",
@@ -1834,7 +1775,6 @@ export const contentDe: HelpContent = {
     {
       id: "admin-rating-listen",
       title: "Wertungslisten-Import (idempotent)",
-      icon: "🔁",
       items: [
         {
           title: "Resume nach Teilfehler",
@@ -1850,7 +1790,7 @@ export const contentDe: HelpContent = {
         {
           title: "Schutz vor partiellen Daten",
           content:
-            "Ein noch nicht abgeschlossener Import wird in der öffentlichen Suche nicht angezeigt. So vermeidest du, dass Spieler kurzzeitig eine 'halbe' Liste durchsuchen.",
+            "Ein noch nicht abgeschlossener Import wird in der öffentlichen Suche nicht angezeigt. So vermeiden Sie, dass Spieler kurzzeitig eine 'halbe' Liste durchsuchen.",
         },
       ],
     },
@@ -1859,7 +1799,6 @@ export const contentDe: HelpContent = {
     {
       id: "mcp",
       title: "KI-Assistenten (MCP)",
-      icon: "🔌",
       items: [
         {
           title: "Was der MCP-Server bietet",
@@ -1871,14 +1810,14 @@ export const contentDe: HelpContent = {
         {
           title: "Konfigurationsdatei für HTTP-Clients",
           content:
-            "Clients, die entfernte MCP-Server in einer mcpServers-JSON-Konfiguration akzeptieren (z. B. Cursor), brauchen nur diesen Eintrag — ganz ohne Konto. In Claude Desktop oder auf claude.ai trägst du die Adresse oben stattdessen als benutzerdefinierten Connector ein (Settings → Connectors).",
+            "Clients, die entfernte MCP-Server in einer mcpServers-JSON-Konfiguration akzeptieren (z. B. Cursor), brauchen nur diesen Eintrag — ganz ohne Konto. In Claude Desktop oder auf claude.ai tragen Sie die Adresse oben stattdessen als benutzerdefinierten Connector ein (Settings → Connectors).",
           badges: ["JSON"],
           code: MCP_SNIPPETS.httpConfig,
         },
         {
           title: "Claude Code (Kommandozeile)",
           content:
-            "Führe diesen Befehl in deinem Projekt aus, um den Server in Claude Code einzutragen; mit --scope user steht er in allen Projekten zur Verfügung. In Claude Code zeigt /mcp, ob die Verbindung steht.",
+            "Führen Sie diesen Befehl in Ihrem Projekt aus, um den Server in Claude Code einzutragen; mit --scope user steht er in allen Projekten zur Verfügung. In Claude Code zeigt /mcp, ob die Verbindung steht.",
           badges: ["Claude Code"],
           code: MCP_SNIPPETS.claudeCode,
         },
@@ -1892,7 +1831,7 @@ export const contentDe: HelpContent = {
         {
           title: "Schiedsrichter & Admins: persönlicher API-Token",
           content:
-            "Mit einem persönlichen API-Token, der als Authorization-Header mitgeschickt wird, bekommen Schiedsrichter und Admins den vollen Katalog: Turnier-Setup, Spieler, Runden, Ergebnisse, Exporte und Administration. Der Token darf, was deine Rolle darf — nur lesend oder lesend und schreibend; unumkehrbare Aktionen wie Löschen oder Zurücksetzen brauchen zusätzlich die Option 'Destruktive Aktionen erlauben'. Mit ?profile=lean (90 Werkzeuge), core (154, Standard) oder full (187) an der URL wählst du den Werkzeugumfang.",
+            "Mit einem persönlichen API-Token, der als Authorization-Header mitgeschickt wird, bekommen Schiedsrichter und Admins den vollen Katalog: Turnier-Setup, Spieler, Runden, Ergebnisse, Exporte und Administration. Der Token darf, was Ihre Rolle darf — nur lesend oder lesend und schreibend; unumkehrbare Aktionen wie Löschen oder Zurücksetzen brauchen zusätzlich die Option 'Destruktive Aktionen erlauben'. Mit ?profile=lean (90 Werkzeuge), core (154, Standard) oder full (187) an der URL wählen Sie den Werkzeugumfang.",
           badges: ["Bearer"],
           code: MCP_SNIPPETS.httpConfigToken,
           href: { label: "API-Token erstellen", url: API_TOKENS_URL },
@@ -1900,7 +1839,7 @@ export const contentDe: HelpContent = {
         {
           title: "Token in Claude Code und stdio-Clients",
           content:
-            "In Claude Code gibst du den Token wie gezeigt mit --header mit. Bei mcp-remote ergänzt du in args \"--header\", \"Authorization:${OPENPAIRING_AUTH}\" und setzt unter env OPENPAIRING_AUTH auf \"Bearer opk_…\" — so taucht der Token nicht in Prozesslisten auf.",
+            "In Claude Code geben Sie den Token wie gezeigt mit --header mit. Bei mcp-remote ergänzen Sie in args \"--header\", \"Authorization:${OPENPAIRING_AUTH}\" und setzen unter env OPENPAIRING_AUTH auf \"Bearer opk_…\" — so taucht der Token nicht in Prozesslisten auf.",
           badges: ["Claude Code", "mcp-remote"],
           code: MCP_SNIPPETS.claudeCodeToken,
         },
@@ -1909,7 +1848,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-projektstruktur",
       title: "Projektstruktur & Konventionen",
-      icon: "📁",
       items: [
         {
           title: "Verzeichnisse im Überblick",
@@ -1931,7 +1869,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-skripte",
       title: "NPM-Skripte",
-      icon: "📦",
       items: [
         {
           title: "Dev, Build, Lint",
@@ -1958,7 +1895,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-prisma",
       title: "Datenbank & Prisma",
-      icon: "🗄️",
       items: [
         {
           title: "Migration anlegen",
@@ -1985,7 +1921,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-tests",
       title: "Tests",
-      icon: "🧪",
       items: [
         {
           title: "Vitest-Setup",
@@ -2013,7 +1948,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-erweitern",
       title: "Erweiterungspunkte",
-      icon: "🧩",
       items: [
         {
           title: "Pairing-Engine hinzufügen",
@@ -2035,7 +1969,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-i18n",
       title: "Internationalisierung",
-      icon: "🌍",
       items: [
         {
           title: "next-intl-Setup",
@@ -2052,7 +1985,6 @@ export const contentDe: HelpContent = {
     {
       id: "dev-instrumentation",
       title: "Instrumentation & Auth",
-      icon: "🔬",
       items: [
         {
           title: "Server-Start-Hooks",
@@ -2089,7 +2021,6 @@ export const contentEn: HelpContent = {
     {
       id: "public-tournament-view",
       title: "Public Tournament View",
-      icon: "🌐",
       items: [
         {
           title: "Live Standings & Rankings",
@@ -2134,7 +2065,6 @@ export const contentEn: HelpContent = {
     {
       id: "kiosk-display",
       title: "Kiosk display in the playing hall",
-      icon: "📺",
       items: [
         {
           title: "What is the kiosk?",
@@ -2158,7 +2088,6 @@ export const contentEn: HelpContent = {
     {
       id: "online-registration",
       title: "Online Registration",
-      icon: "📝",
       items: [
         {
           title: "Self-Registration",
@@ -2181,7 +2110,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-portal",
       title: "Player Portal & Account",
-      icon: "🔑",
       items: [
         {
           title: "Magic Link Access",
@@ -2222,7 +2150,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-profile",
       title: "Public Player Profile",
-      icon: "🪪",
       items: [
         {
           title: "Profile page /public/players/…",
@@ -2250,7 +2177,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-highlights",
       title: "Highlights, Reminders & Reports",
-      icon: "✨",
       items: [
         {
           title: "Highlights & Share Cards",
@@ -2291,7 +2217,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-data-rights",
       title: "Your Data & Rights (GDPR)",
-      icon: "🔒",
       items: [
         {
           title: "Data Export",
@@ -2310,7 +2235,6 @@ export const contentEn: HelpContent = {
     {
       id: "check-in-en",
       title: "Check-In",
-      icon: "✅",
       items: [
         {
           title: "QR Code Check-In",
@@ -2322,7 +2246,6 @@ export const contentEn: HelpContent = {
     {
       id: "result-submission",
       title: "Result Submission",
-      icon: "📊",
       items: [
         {
           title: "Submitting Results",
@@ -2352,7 +2275,6 @@ export const contentEn: HelpContent = {
     {
       id: "standings-tiebreaks",
       title: "Standings & Tiebreaks",
-      icon: "🏆",
       items: [
         {
           title: "How Do Rankings Work?",
@@ -2393,7 +2315,6 @@ export const contentEn: HelpContent = {
     {
       id: "reading-crosstable",
       title: "Reading the Crosstable",
-      icon: "📋",
       items: [
         {
           title: "What Does the Crosstable Show?",
@@ -2405,7 +2326,6 @@ export const contentEn: HelpContent = {
     {
       id: "multi-stage-tournaments",
       title: "Multi-Stage Tournaments",
-      icon: "🔗",
       items: [
         {
           title: "Qualifier and final in one tournament",
@@ -2435,7 +2355,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-rankings",
       title: "Rankings & Player Statistics",
-      icon: "🧮",
       items: [
         {
           title: "Rankings from DWZ and Elo",
@@ -2481,7 +2400,6 @@ export const contentEn: HelpContent = {
     {
       id: "clubs-and-overall-stats",
       title: "Clubs & Overall Statistics",
-      icon: "🏛️",
       items: [
         {
           title: "Club directory",
@@ -2510,7 +2428,6 @@ export const contentEn: HelpContent = {
     {
       id: "more-features",
       title: "More Features for Players",
-      icon: "✨",
       items: [
         {
           title: "Knockout Tournaments",
@@ -2555,7 +2472,7 @@ export const contentEn: HelpContent = {
         {
           title: "Landing With Search & Filters",
           content:
-            "The public landing page features a live highlight, four stat tiles, debounced search, and filters (format, status, sort) with URL-synced state. The sidebar carries an activity feed, cross-tournament leaderboards, and an iCal/RSS subscribe widget.",
+            "The public landing page features a live highlight, four key figures, search, and filters (format, status, sort) that are kept in the page address. Beside the list: the latest activity and the iCal / RSS subscriptions.",
           badges: ["Search", "Filter", "iCal", "RSS"],
         },
         {
@@ -2581,7 +2498,6 @@ export const contentEn: HelpContent = {
     {
       id: "tournament-creation",
       title: "Tournament Creation",
-      icon: "🏗️",
       items: [
         {
           title: "Tournament Formats",
@@ -2610,7 +2526,6 @@ export const contentEn: HelpContent = {
     {
       id: "events",
       title: "Events",
-      icon: "📅",
       items: [
         {
           title: "What Is an Event?",
@@ -2640,7 +2555,6 @@ export const contentEn: HelpContent = {
     {
       id: "player-management",
       title: "Player Management",
-      icon: "👥",
       items: [
         {
           title: "Adding Players",
@@ -2670,7 +2584,6 @@ export const contentEn: HelpContent = {
     {
       id: "rating-lists",
       title: "Rating Lists",
-      icon: "📊",
       items: [
         {
           title: "FIDE Lists",
@@ -2689,7 +2602,6 @@ export const contentEn: HelpContent = {
     {
       id: "mid-tournament-ratings",
       title: "Rating Maintenance During the Tournament",
-      icon: "🪜",
       items: [
         {
           title: "Frozen Start Rating (Tournament-DWZ)",
@@ -2726,7 +2638,6 @@ export const contentEn: HelpContent = {
     {
       id: "pairing-engines",
       title: "Pairing Engines",
-      icon: "🔀",
       items: [
         {
           title: "bbpPairings",
@@ -2745,7 +2656,6 @@ export const contentEn: HelpContent = {
     {
       id: "tiebreak-systems",
       title: "Tiebreak Systems",
-      icon: "⚖️",
       items: [
         {
           title: "Configuration",
@@ -2768,7 +2678,6 @@ export const contentEn: HelpContent = {
     {
       id: "round-management",
       title: "Round Management",
-      icon: "🔄",
       items: [
         {
           title: "Creating Rounds & Generating Pairings",
@@ -2812,7 +2721,6 @@ export const contentEn: HelpContent = {
     {
       id: "result-entry-modes",
       title: "Result Entry Modes",
-      icon: "📝",
       items: [
         {
           title: "Arbiter Approve",
@@ -2840,7 +2748,6 @@ export const contentEn: HelpContent = {
     {
       id: "team-tournaments",
       title: "Team Tournaments",
-      icon: "🏅",
       items: [
         {
           title: "Team Management",
@@ -2863,7 +2770,6 @@ export const contentEn: HelpContent = {
     {
       id: "categories-prizes",
       title: "Categories & Prizes",
-      icon: "🎖️",
       items: [
         {
           title: "Age Categories (Youth)",
@@ -2899,7 +2805,6 @@ export const contentEn: HelpContent = {
     {
       id: "registration-management",
       title: "Registration Management",
-      icon: "📋",
       items: [
         {
           title: "Managing Online Registrations",
@@ -2917,7 +2822,6 @@ export const contentEn: HelpContent = {
     {
       id: "publishing",
       title: "Publishing",
-      icon: "🌐",
       items: [
         {
           title: "Publishing a Tournament",
@@ -2944,7 +2848,6 @@ export const contentEn: HelpContent = {
     {
       id: "reports-exports",
       title: "Reports & Exports",
-      icon: "🖨️",
       items: [
         {
           title: "Crosstable",
@@ -2972,7 +2875,6 @@ export const contentEn: HelpContent = {
     {
       id: "kiosk-setup",
       title: "Kiosk setup (hall display)",
-      icon: "📺",
       items: [
         {
           title: "Setup page",
@@ -3007,7 +2909,6 @@ export const contentEn: HelpContent = {
     {
       id: "dwz-trf-export",
       title: "DWZ, TRF & SWT Export",
-      icon: "📤",
       items: [
         {
           title: "DWZ Export (Wertungsportal XML)",
@@ -3032,7 +2933,6 @@ export const contentEn: HelpContent = {
     {
       id: "backup-utilities",
       title: "Backup & Utilities",
-      icon: "🛠️",
       items: [
         {
           title: "Tournament Backup",
@@ -3060,7 +2960,6 @@ export const contentEn: HelpContent = {
     {
       id: "wam-tournaments",
       title: "WAM Tournaments",
-      icon: "🎯",
       items: [
         {
           title: "Group Assignment",
@@ -3088,7 +2987,6 @@ export const contentEn: HelpContent = {
     {
       id: "knockout-tournaments",
       title: "Knockout Tournaments",
-      icon: "🥇",
       items: [
         {
           title: "Seeding & Bracket Generation",
@@ -3112,7 +3010,6 @@ export const contentEn: HelpContent = {
     {
       id: "collaborator-permissions",
       title: "Collaborators & Permissions",
-      icon: "🤝",
       items: [
         {
           title: "Inviting Collaborators",
@@ -3137,7 +3034,6 @@ export const contentEn: HelpContent = {
     {
       id: "swt-import-update",
       title: "Import and update from a SwissChess file",
-      icon: "🔄",
       items: [
         {
           title: "Which file?",
@@ -3162,7 +3058,6 @@ export const contentEn: HelpContent = {
     {
       id: "trf-import-tournament",
       title: "Create Tournament from TRF",
-      icon: "📥",
       items: [
         {
           title: "FIDE TRF Import",
@@ -3187,7 +3082,6 @@ export const contentEn: HelpContent = {
     {
       id: "arbiter-profile",
       title: "Public Arbiter Profile",
-      icon: "🪪",
       items: [
         {
           title: "Profile Page /public/arbiters/…",
@@ -3222,7 +3116,6 @@ export const contentEn: HelpContent = {
     {
       id: "danger-zone",
       title: "Danger Zone (Reset & Delete)",
-      icon: "💣",
       items: [
         {
           title: "Who Can Do What",
@@ -3252,7 +3145,6 @@ export const contentEn: HelpContent = {
     {
       id: "stage-pipeline",
       title: "Multi-Stage Tournaments: Building the Pipeline",
-      icon: "🔗",
       items: [
         {
           title: "What is a stage?",
@@ -3300,7 +3192,6 @@ export const contentEn: HelpContent = {
     {
       id: "stage-transitions",
       title: "Multi-Stage Tournaments: Transitions & Final Ranking",
-      icon: "🏁",
       items: [
         {
           title: "Stage stepper",
@@ -3347,18 +3238,17 @@ export const contentEn: HelpContent = {
     {
       id: "knockout-variants",
       title: "Knockout Variants: Double Elimination & Tiebreaks",
-      icon: "🌳",
       items: [
         {
           title: "Single and double elimination",
           content:
-            "Under 'Knockout Settings' you choose the bracket format: single or double elimination. In double elimination a loser from the winners bracket drops into the losers bracket and is only out after a second defeat; losers of a winners round meet the winners of the matching losers round so there is no immediate rematch. Double elimination is not yet available for team knockouts — the setting can be saved, but generating round 1 is then rejected.",
+            "Under 'Knockout Settings' you choose the bracket format: single or double elimination. In double elimination a loser moves from the upper to the lower bracket and is out after the next defeat; both brackets are played at the same time, and losers are spread so that rematches come as late as possible. With 'Everyone starts in the upper bracket' off, the lower seeded half starts directly in the lower bracket; you change the split on the pairings page before round 1. Double elimination is not yet available for team knockouts — the setting can be saved, but generating round 1 is then rejected.",
           badges: ["Single", "Double", "Team: single only"],
         },
         {
-          title: "Grand-final mode",
+          title: "Grand final rematch",
           content:
-            "Double elimination only: with 'single final (no reset)' the winner of the grand final wins the tournament even when coming from the losers bracket. With 'bracket reset (fair double final)' a single reset game is scheduled if the losers-bracket player wins the first grand final — then both have exactly one defeat. A drawn grand final always has to be decided manually.",
+            "Double elimination only: off, one match decides, even when its winner comes from the lower bracket. On, a second, deciding match follows if the player from the lower bracket wins the first one. A drawn grand final always has to be decided manually.",
           badges: ["Single final", "Bracket reset"],
         },
         {
@@ -3370,7 +3260,7 @@ export const contentEn: HelpContent = {
         {
           title: "How a tiebreak round runs",
           content:
-            "When you generate the next round, the system creates a separate tiebreak round for the drawn matches only — containing just the affected pairings and labelled with its stage (rapid playoff, blitz playoff, armageddon). Play that round, then generate the next round again. For teams, rapid and blitz replay all boards while armageddon is board 1 only, with draw odds going to the away team.",
+            "When you generate the next round, the system creates a separate tiebreak round for the drawn matches only — containing just the affected pairings and labelled with its stage (rapid playoff, blitz playoff, armageddon). Play that round, then generate the next round again. For teams, rapid and blitz replay all boards while armageddon is board 1 only, with draw odds going to the away team. In individual tournaments it appears by itself as soon as a match is level after its games; you choose White of the Armageddon in the match dialog.",
         },
         {
           title: "Resolving drawn matches by hand",
@@ -3380,20 +3270,19 @@ export const contentEn: HelpContent = {
         {
           title: "What locks after round 1",
           content:
-            "As soon as round 1 is paired, bracket format, games per match and seeding method are locked (HTTP 409); the tiebreak policy and its time controls stay editable. The drag-and-drop manual seeding editor is only available for individual knockouts with seeding method 'manual' and before the first round. Inside a multi-stage pipeline a knockout stage seeds its qualifiers from the transition, so the tournament's seeding method does not apply there.",
+            "As soon as round 1 is paired, bracket format, games per match, seeding method and, in double elimination, the start in the upper bracket and the grand final rematch are locked (HTTP 409); the tiebreak policy and its time controls stay editable. The drag-and-drop manual seeding editor is only available for individual knockouts with seeding method 'manual' and before the first round. Inside a multi-stage pipeline a knockout stage seeds its qualifiers from the transition, so the tournament's seeding method does not apply there.",
           badges: ["Lock", "409"],
         },
         {
           title: "Views and round labels",
           content:
-            "On the pairings page you can switch between bracket tree and round list; in double elimination the winners bracket, losers bracket and grand final are rendered separately. The public bracket lives at /public/tournaments/<slug>/bracket. Round labels are derived: final, semi-final, quarter-final, otherwise 'round of 16/32/…', plus 'losers R n', 'grand final', 'grand final (reset)' and 'match for 3rd place'.",
+            "On the pairings page you can switch between bracket tree and round list; in double elimination the upper bracket stands above the lower one with the grand final on the far right, and rounds of both brackets played at the same time share a tab. The public bracket lives at /public/tournaments/<slug>/bracket. Round labels are derived: final, semi-final, quarter-final, otherwise 'round of 16/32/…', in double elimination 'upper R n', 'upper final', 'lower R n', 'lower final' and 'grand final', plus 'match for 3rd place'.",
         },
       ],
     },
     {
       id: "dwz-reports",
       title: "DWZ: List, Preview & Report File",
-      icon: "🧾",
       items: [
         {
           title: "Where the DWZ list comes from",
@@ -3440,7 +3329,6 @@ export const contentEn: HelpContent = {
     {
       id: "wizard-and-expert",
       title: "Wizard & Expert Mode",
-      icon: "🧭",
       items: [
         {
           title: "Guided wizard",
@@ -3464,7 +3352,6 @@ export const contentEn: HelpContent = {
     {
       id: "live-broadcast",
       title: "Live Game Broadcast",
-      icon: "🎥",
       items: [
         {
           title: "Three source kinds",
@@ -3501,7 +3388,6 @@ export const contentEn: HelpContent = {
     {
       id: "media-and-description",
       title: "Images, Photos & Tournament Text",
-      icon: "🖼️",
       items: [
         {
           title: "Banner & photo gallery",
@@ -3531,7 +3417,6 @@ export const contentEn: HelpContent = {
     {
       id: "activity-and-disputes",
       title: "Activity Log & Result Disputes",
-      icon: "📜",
       items: [
         {
           title: "Tournament history",
@@ -3556,7 +3441,6 @@ export const contentEn: HelpContent = {
     {
       id: "backups-and-restore",
       title: "Backups, Restore & Import",
-      icon: "💾",
       items: [
         {
           title: "Automatic restore points",
@@ -3586,7 +3470,6 @@ export const contentEn: HelpContent = {
     {
       id: "chess960",
       title: "Chess960 (Fischer Random)",
-      icon: "♟️",
       items: [
         {
           title: "Enabling it and choosing the mode",
@@ -3610,7 +3493,6 @@ export const contentEn: HelpContent = {
     {
       id: "arbiter-tools",
       title: "More Tools for Tournament Day",
-      icon: "🧰",
       items: [
         {
           title: "Reading other arbiters' tournaments",
@@ -3646,7 +3528,6 @@ export const contentEn: HelpContent = {
     {
       id: "pre-round-one-and-ux",
       title: "Pre-Round-1 Checks & UX Helpers",
-      icon: "⚠️",
       items: [
         {
           title: "Sort Warning Before Round 1",
@@ -3678,7 +3559,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-overview",
       title: "Admin Panel Overview",
-      icon: "🛡️",
       items: [
         {
           title: "Access via /admin",
@@ -3697,7 +3577,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-impersonation",
       title: "Impersonation",
-      icon: "🎭",
       items: [
         {
           title: "Sign In As Another User",
@@ -3721,7 +3600,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-users",
       title: "User Management",
-      icon: "👤",
       items: [
         {
           title: "List & Create Users",
@@ -3749,7 +3627,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-jobs",
       title: "Jobs & Manual Triggers",
-      icon: "⚙️",
       items: [
         {
           title: "Run Jobs",
@@ -3778,7 +3655,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-system",
       title: "System Status",
-      icon: "📈",
       items: [
         {
           title: "Database & Migrations",
@@ -3806,7 +3682,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-notifications",
       title: "Failure Notifications",
-      icon: "📧",
       items: [
         {
           title: "Recipient",
@@ -3841,7 +3716,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-directories",
       title: "Directories, Rankings & Audit Log",
-      icon: "🗂️",
       items: [
         {
           title: "Further admin tabs",
@@ -3866,7 +3740,6 @@ export const contentEn: HelpContent = {
     {
       id: "admin-rating-lists",
       title: "Rating-List Import (Idempotent)",
-      icon: "🔁",
       items: [
         {
           title: "Resume on Partial Failure",
@@ -3891,7 +3764,6 @@ export const contentEn: HelpContent = {
     {
       id: "mcp",
       title: "AI assistants (MCP)",
-      icon: "🔌",
       items: [
         {
           title: "What the MCP server offers",
@@ -3941,7 +3813,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-project-layout",
       title: "Project Layout & Conventions",
-      icon: "📁",
       items: [
         {
           title: "Directories",
@@ -3963,7 +3834,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-scripts",
       title: "NPM Scripts",
-      icon: "📦",
       items: [
         {
           title: "Dev, Build, Lint",
@@ -3990,7 +3860,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-prisma",
       title: "Database & Prisma",
-      icon: "🗄️",
       items: [
         {
           title: "Create a Migration",
@@ -4017,7 +3886,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-tests",
       title: "Tests",
-      icon: "🧪",
       items: [
         {
           title: "Vitest Setup",
@@ -4045,7 +3913,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-extending",
       title: "Extension Points",
-      icon: "🧩",
       items: [
         {
           title: "Adding a Pairing Engine",
@@ -4067,7 +3934,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-i18n",
       title: "Internationalisation",
-      icon: "🌍",
       items: [
         {
           title: "next-intl Setup",
@@ -4084,7 +3950,6 @@ export const contentEn: HelpContent = {
     {
       id: "dev-instrumentation",
       title: "Instrumentation & Auth",
-      icon: "🔬",
       items: [
         {
           title: "Server Startup Hooks",

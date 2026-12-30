@@ -302,7 +302,7 @@ function KioskResultSubmitDialogContent({
                 </span>
                 {state.pairing.blackPlayer.name}
               </div>
-              <div className="mono" style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: 10 }}>
+              <div style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: 10 }}>
                 {t("youAre")}{" "}
                 {state.playerId === state.pairing.whitePlayer.id
                   ? t("white")

@@ -1,11 +1,13 @@
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { ReactNode } from "react";
+import type { LocaleFormat } from "@/lib/locale-format";
 import { ReportHeader } from "./report-header";
-import { formatScore, formatTiebreak } from "@/lib/reports/format";
 import { getVisibleColumns } from "@/lib/reports/layout";
 import { isRightAligned, type LayoutColumn } from "@/lib/reports/column-defaults";
 import type { StandingsResult, StandingsRow } from "@/lib/tiebreak/types";
 import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import type { ZoneMark } from "@/lib/league/zones";
 import { rowHasDeduction, type LeagueTableNote } from "@/lib/league/table-notes";
 import { ZoneLegend, ZoneMarker, zoneLabelsFrom, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
@@ -34,7 +36,7 @@ interface StandingsReportProps {
   teamNotes?: readonly LeagueTableNote[];
 }
 
-function resolveValue(key: string, row: StandingsRow): ReactNode {
+function resolveValue(key: string, row: StandingsRow, format: LocaleFormat): ReactNode {
   switch (key) {
     case "rank":
       return row.rank;
@@ -43,7 +45,7 @@ function resolveValue(key: string, row: StandingsRow): ReactNode {
     case "rating":
       return row.rating;
     case "score":
-      return formatScore(row.score);
+      return format.score(row.score);
     default:
       return "";
   }
@@ -62,6 +64,7 @@ export function StandingsReport({
   const t = useTranslations("reports");
   const tStandings = useTranslations("standings");
   const tl = useTranslations("league");
+  const format = useFormat();
   const visible = getVisibleColumns(columns ?? null, "standings");
   const zoneLabels: ZoneLabels = zoneLabelsFrom(tl);
   const zoneMarks = zones ?? new Map<string, ZoneMark>();
@@ -82,18 +85,17 @@ export function StandingsReport({
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted/50">
-                <th className="px-3 py-2 text-left font-medium w-12">Rank</th>
-                <th className="px-3 py-2 text-left font-medium">Team</th>
-                <th className="px-3 py-2 text-right font-medium w-16">Avg Rtg</th>
-                <th className="px-3 py-2 text-right font-medium w-12">MP</th>
-                <th className="px-3 py-2 text-right font-medium w-12">GP</th>
+                <th className="px-3 py-2 text-left font-medium w-12">{tStandings("rank")}</th>
+                <th className="px-3 py-2 text-left font-medium">{t("progressColTeam")}</th>
+                <th className="px-3 py-2 text-right font-medium w-16">{tStandings("avgRtg")}</th>
+                <th className="px-3 py-2 text-right font-medium w-12">{tStandings("mp")}</th>
+                <th className="px-3 py-2 text-right font-medium w-12">{tStandings("gp")}</th>
                 {teamStandings.tiebreakColumns.map((col) => (
                   <th
                     key={col.type}
                     className="px-3 py-2 text-right font-medium"
-                    title={col.type}
                   >
-                    {col.abbreviation}
+                    <TiebreakLabel column={col} />
                   </th>
                 ))}
               </tr>
@@ -113,14 +115,14 @@ export function StandingsReport({
                     {row.averageRating}
                   </td>
                   <td className="px-3 py-2 text-right font-semibold tabular-nums">
-                    {formatScore(row.matchPoints)}
+                    {format.score(row.matchPoints)}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">
-                    {formatScore(row.gamePoints)}
+                    {format.score(row.gamePoints)}
                   </td>
                   {row.tiebreaks.map((tb, i) => (
                     <td key={i} className="px-3 py-2 text-right tabular-nums">
-                      {formatTiebreak(tb.value)}
+                      {format.tiebreak(tb.value)}
                     </td>
                   ))}
                 </tr>
@@ -156,9 +158,8 @@ export function StandingsReport({
                   <th
                     key={col.type}
                     className="px-3 py-2 text-right font-medium"
-                    title={col.type}
                   >
-                    {col.abbreviation}
+                    <TiebreakLabel column={col} />
                   </th>
                 ))}
               </tr>
@@ -171,12 +172,12 @@ export function StandingsReport({
                       key={col.key}
                       className={`px-3 py-2 ${isRightAligned(col.key) ? "text-right tabular-nums" : ""} ${col.key === "name" ? "font-medium" : ""} ${col.key === "score" ? "font-semibold tabular-nums" : ""}`}
                     >
-                      {resolveValue(col.key, row)}
+                      {resolveValue(col.key, row, format)}
                     </td>
                   ))}
                   {row.tiebreaks.map((tb, i) => (
                     <td key={i} className="px-3 py-2 text-right tabular-nums">
-                      {formatTiebreak(tb.value)}
+                      {format.tiebreak(tb.value)}
                     </td>
                   ))}
                 </tr>

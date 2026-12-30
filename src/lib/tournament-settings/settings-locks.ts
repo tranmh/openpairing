@@ -7,7 +7,8 @@
  *   (docs/plans/arbiter-flexibility.md, Phase 6);
  * - no type change (convertType does that, with its type-pair-specific reset);
  * - `rounds` never below a round that exists;
- * - the knockout bracket shape and the Chess960 settings are frozen once a
+ * - the knockout bracket shape, the Chess960 settings and the encounter
+ *   settings (several games per Swiss round) are frozen once a
  *   round exists that is not a PENDING placeholder (round-facts.ts);
  * - online play and its time control are frozen while an online game is
  *   running or paused (docs/plans/online-play.md).
@@ -20,10 +21,12 @@
  * `is…Locked` predicates are what the settings form greys out on, so form and
  * server decide alike. Type-only imports: client components import this module.
  */
+import { readRoundGames } from "@/lib/knockout/round-games";
 import type { Tournament } from "@/generated/prisma/client";
 import type { BlockInstance } from "@/lib/blocks/response";
 import type { TournamentFormValues } from "@/lib/validations/tournament";
 import { testCopyNotPublicBlock } from "@/lib/test-copy";
+import { ENCOUNTER_DEFAULTS, ENCOUNTER_FIELDS, type EncounterColumns } from "@/lib/encounter/config";
 import { isKnockoutSystem } from "@/lib/tournament-types";
 
 /**
@@ -36,6 +39,7 @@ export const SETTINGS_LOCK_MESSAGE_KEYS = [
   "knockoutConfigLockedAfterRound1",
   "chess960ConfigLockedAfterRound1",
   "onlinePlayLockedWhileGamesRun",
+  "encounterSettingsLockedAfterRound1",
 ] as const;
 
 // ── Predicates shared with the settings form ──
@@ -59,14 +63,30 @@ export function isKoBracketShapeLocked(hasRounds: boolean, hasBracketRounds = ha
 
 /** Whether the request changes the bracket shape (a field it does not name is no change). */
 export function changesKoBracketShape(
-  current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod">,
-  next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod">,
+  current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod"> & {
+    koRoundGames?: unknown;
+    koAllStartUpper?: boolean;
+    koGrandFinalMode?: string | null;
+  },
+  next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod" | "koRoundGames"> &
+    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koGrandFinalMode">>,
 ): boolean {
   return (
     (next.koGamesPerMatch !== undefined && next.koGamesPerMatch !== current.koGamesPerMatch) ||
     (next.koBracketFormat !== undefined && next.koBracketFormat !== current.koBracketFormat) ||
-    (next.koSeedingMethod !== undefined && next.koSeedingMethod !== current.koSeedingMethod)
+    (next.koSeedingMethod !== undefined && next.koSeedingMethod !== current.koSeedingMethod) ||
+    // Double elimination: who starts where and whether the grand final may be played twice.
+    (next.koAllStartUpper !== undefined && next.koAllStartUpper !== (current.koAllStartUpper ?? true)) ||
+    (current.koBracketFormat === "DOUBLE_ELIMINATION" &&
+      next.koGrandFinalMode !== undefined &&
+      (next.koGrandFinalMode ?? "SINGLE_FINAL") !== (current.koGrandFinalMode ?? "SINGLE_FINAL")) ||
+    // Once paired, a round's own number changes on its own route (knockout-games), which adds and drops the games.
+    (next.koRoundGames !== undefined && roundGamesText(next.koRoundGames) !== roundGamesText(current.koRoundGames))
   );
+}
+
+function roundGamesText(value: unknown): string {
+  return JSON.stringify(Object.entries(readRoundGames(value)).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 /**
@@ -75,6 +95,26 @@ export function changesKoBracketShape(
  */
 export function isChess960SettingsLocked(hasRounds: boolean): boolean {
   return hasRounds;
+}
+
+/**
+ * The encounter settings (several games per Swiss round,
+ * docs/plans/swiss-encounters.md) are locked (ENCOUNTER_SETTINGS_LOCKED) once
+ * a round exists: the rounds were paired on the points they give, and the
+ * single games entered belong to that number of games.
+ */
+export function isEncounterSettingsLocked(hasRounds: boolean): boolean {
+  return hasRounds;
+}
+
+/** Whether the request changes an encounter setting (a field it does not name is no change). */
+export function changesEncounterSettings(
+  current: Partial<EncounterColumns>,
+  next: Partial<EncounterColumns>,
+): boolean {
+  return ENCOUNTER_FIELDS.some(
+    (field) => next[field] !== undefined && next[field] !== (current[field] ?? ENCOUNTER_DEFAULTS[field]),
+  );
 }
 
 /**
@@ -126,7 +166,8 @@ export type SettingsLockCurrent = Pick<
   | "onlinePlay"
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
->;
+> &
+  Partial<EncounterColumns>;
 
 /** The validated request (the stored row with the body's fields over it). */
 export type SettingsLockNext = Pick<
@@ -142,7 +183,8 @@ export type SettingsLockNext = Pick<
   | "onlinePlay"
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
->;
+> &
+  Partial<EncounterColumns>;
 
 /** What the rounds of the tournament say, read once by the route. */
 export interface SettingsRoundFacts {
@@ -228,7 +270,7 @@ export function checkSettingsStructure(
 /**
  * The locks after the FIDE-mode rules, in order: the knockout bracket shape
  * (a knockout type, or a round of an appended bracket stage), then Chess960,
- * then online play (running games). A field the request does not name
+ * then the encounter settings, then online play (running games). A field the request does not name
  * never counts as a change.
  */
 export function checkSettingsLocks(
@@ -268,6 +310,15 @@ export function checkSettingsLocks(
     // Explained (final review): reset, a copy, or a round's position
     // overridden on the pairings page.
     return { code: "CHESS960_LOCKED", error: { ns: "tournamentApi", key: "chess960ConfigLockedAfterRound1" } };
+  }
+
+  // Encounters: the rounds paired so far depend on their points, and the
+  // single games on their number. Explained: reset or a copy.
+  if (changesEncounterSettings(current, next) && isEncounterSettingsLocked(hasRounds)) {
+    return {
+      code: "ENCOUNTER_SETTINGS_LOCKED",
+      error: { ns: "tournamentApi", key: "encounterSettingsLockedAfterRound1" },
+    };
   }
 
   // Online play and its time control while a game runs (or is paused): its

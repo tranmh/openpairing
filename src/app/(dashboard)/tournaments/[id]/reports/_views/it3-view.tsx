@@ -55,6 +55,7 @@ export async function IT3View({
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },

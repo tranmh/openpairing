@@ -17,6 +17,7 @@ vi.mock("react", async (importOriginal) =>
 
 // Key-echo translator that also shows the params (counts, file names).
 vi.mock("next-intl", () => ({
+  useLocale: () => "en",
   useTranslations: (namespace: string) => (key: string, params?: Record<string, unknown>) =>
     `${namespace}.${key}${params ? `(${Object.entries(params).map(([k, v]) => `${k}=${v}`).join(",")})` : ""}`,
 }));

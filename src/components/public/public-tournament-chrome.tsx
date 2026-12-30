@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { Tag } from "@/components/board-grid/tag";
 import { isLeagueDivisionType, isTeamTournament } from "@/lib/tournament-types";
 import { fideFlavor } from "@/lib/public/fide-flavor";
@@ -24,6 +25,8 @@ interface ChromeProps {
     name: string;
     type: TournamentType;
     status: string;
+    /** Played right now (`src/lib/public/live-status.ts`; set by `loadChromeData`). */
+    live?: boolean;
     location: string | null;
     dateFrom: Date | null;
     dateTo: Date | null;
@@ -43,7 +46,7 @@ interface ChromeProps {
     /** The offline binary: a checked-out division's season fact (team leagues, Phase 6 review m1). */
     remoteLeagueSeason?: boolean | null;
   };
-  /** Current round number (1-indexed) — derived from completed rounds.  */
+  /** The paired round being played (1-indexed), else the last completed one. */
   currentRound?: number;
   /** Count of rounds with final results — shown as the "rounds played" meta
    *  field so it never collides with the active round on the pairings tab. */
@@ -85,6 +88,7 @@ export async function PublicTournamentChrome({
   basePath,
   activeTab,
   tournament,
+  currentRound,
   roundsPlayed,
   event,
   editHref,
@@ -96,8 +100,12 @@ export async function PublicTournamentChrome({
   const tType = await getTranslations("tournamentType");
   const tNav = await getTranslations("nav");
   const tc = await getTranslations("common");
+  const tCount = await getTranslations("count");
+  const tTimeControl = await getTranslations("timeControlType");
   const tT = await getTranslations("tournament");
+  const tLanding = await getTranslations("landing");
   const t960 = await getTranslations("chess960");
+  const format = await getFormat();
 
   const isTeam = isTeamTournament(tournament.type);
 
@@ -125,18 +133,14 @@ export async function PublicTournamentChrome({
       : "muted";
   const statusLabel =
     tournament.status === "IN_PROGRESS"
-      ? tStatus("statusInProgress")
+      ? tournament.live
+        ? tLanding("liveNow")
+        : tStatus("statusInProgress")
       : tournament.status === "SETUP"
       ? tStatus("statusSetup")
       : tStatus("statusCompleted");
 
-  const dateFrom = tournament.dateFrom
-    ? new Date(tournament.dateFrom).toLocaleDateString()
-    : null;
-  const dateTo = tournament.dateTo
-    ? new Date(tournament.dateTo).toLocaleDateString()
-    : null;
-  const dateRange = [dateFrom, dateTo].filter(Boolean).join(" — ");
+  const dateRange = format.dayRange(tournament.dateFrom, tournament.dateTo);
 
   const systemLabel = tType(tournament.type as TournamentType);
 
@@ -189,9 +193,10 @@ export async function PublicTournamentChrome({
     paths: publicSiblingPaths(sib, siblingFlags?.get(sib.id), event?.leagueSeason === true && isLeagueDivisionType(sib.type)),
   }));
 
-  const fieldLine = isTeam
-    ? `${playerCount ?? "?"} ${tc("players").toLowerCase()} · ${tournament.rounds} ${tc("rounds").toLowerCase()}`
-    : `${playerCount ?? "?"} ${tc("players").toLowerCase()} · ${tournament.rounds} ${tc("rounds").toLowerCase()}`;
+  const fieldLine = [
+    ...(playerCount == null ? [] : [tCount("players", { count: playerCount })]),
+    tCount("rounds", { count: tournament.rounds }),
+  ].join(" · ");
 
   return (
     <>
@@ -241,12 +246,12 @@ export async function PublicTournamentChrome({
                   aria-label={`${statusLabel} — ${tStatus("statusInProgressHint")}`}
                   style={{ display: "inline-flex", cursor: "help" }}
                 >
-                  <Tag variant={statusKey} dot={statusKey === "live"}>
+                  <Tag variant={statusKey} dot={tournament.live === true}>
                     {statusLabel}
                   </Tag>
                 </span>
               ) : (
-                <Tag variant={statusKey} dot={statusKey === "live"}>
+                <Tag variant={statusKey}>
                   {statusLabel}
                 </Tag>
               )}
@@ -297,7 +302,7 @@ export async function PublicTournamentChrome({
               {tournament.timeControl && (
                 <div>
                   <span className="l">{tStatus("timeControl")}</span>
-                  {tournament.timeControl} · {tournament.timeControlType}
+                  {tournament.timeControl} · {tTimeControl(tournament.timeControlType)}
                 </div>
               )}
               {tournament.federation && (
@@ -306,11 +311,17 @@ export async function PublicTournamentChrome({
                   {tournament.federation}
                 </div>
               )}
+              {tournament.status === "IN_PROGRESS" && currentRound != null && currentRound > (roundsPlayed ?? 0) && (
+                <div>
+                  <span className="l">{tStatus("pairedRoundLabel")}</span>
+                  {currentRound}
+                </div>
+              )}
               {roundsPlayed !== undefined && roundsPlayed > 0 && (
                 <div>
                   <span className="l">{tStatus("roundsPlayedLabel")}</span>
                   {tStatus("roundsPlayedValue", {
-                    played: roundsPlayed,
+                    played: Math.min(roundsPlayed, tournament.rounds),
                     total: tournament.rounds,
                   })}
                 </div>

@@ -1,3 +1,4 @@
+import { KO_GAMES_SELECT, koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
@@ -151,7 +152,7 @@ export const PATCH = route<Params>(
         allBoardsSameColor: true,
         pointsForBye: true,
         matchPointsForBye: true,
-        koGamesPerMatch: true,
+        ...KO_GAMES_SELECT,
         fideMode: true,
         chess960: true,
         chess960Mode: true,
@@ -369,7 +370,7 @@ export const PATCH = route<Params>(
         lockedRows,
         lockedMatches,
         knockout,
-        tournament,
+        tournament: { ...tournament, koGamesPerMatch: koGamesOfRound(tournament, round) },
         teamById,
         tiebreak,
         fielded,

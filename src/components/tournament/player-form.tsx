@@ -22,7 +22,7 @@ import {
   playerDefaults,
   PLAYER_REMARK_MAX_LENGTH,
 } from "@/lib/validations/player";
-import { isSystem } from "@/lib/tournament-types";
+import { isSystem, isTeamSystem } from "@/lib/tournament-types";
 import { PlayerSearchModal } from "./player-search-modal";
 import {
   FideModeBreakGlassDialog,
@@ -58,6 +58,7 @@ interface Player {
   group: string | null | undefined;
   type: string | null | undefined;
   pointsAdd: number | null | undefined;
+  boardNumberPair?: number | null;
   publicRemark?: string | null;
   staffRemark?: string | null;
   ratingNationalAtStart?: number | null;
@@ -174,6 +175,8 @@ export function PlayerForm({
         group: editingPlayer.group ?? undefined,
         type: editingPlayer.type ?? undefined,
         pointsAdd: editingPlayer.pointsAdd ?? undefined,
+        // null, not undefined: an emptied field has to clear the stored board.
+        boardNumberPair: editingPlayer.boardNumberPair ?? null,
         publicRemark: editingPlayer.publicRemark ?? undefined,
         staffRemark: editingPlayer.staffRemark ?? undefined,
       });
@@ -520,6 +523,25 @@ export function PlayerForm({
                 </div>
               )}
             </div>
+            {tournamentType !== undefined && !isTeamSystem(tournamentType) && (
+              <div className="space-y-1">
+                <Label htmlFor="boardNumberPair">{t("fixedBoard")}</Label>
+                <Input
+                  id="boardNumberPair"
+                  type="number"
+                  min={1}
+                  max={9999}
+                  inputMode="numeric"
+                  className="w-28"
+                  aria-describedby="boardNumberPair-hint"
+                  {...register("boardNumberPair", {
+                    setValueAs: (v: string | number | null) => (v === "" || v === null || v === undefined ? null : Number(v)),
+                  })}
+                />
+                <p id="boardNumberPair-hint" className="text-xs text-muted-foreground">{t("fixedBoardHint")}</p>
+                {errors.boardNumberPair && <p className="text-xs text-red-500">{errors.boardNumberPair.message}</p>}
+              </div>
+            )}
             {isSchoolTournament && (
               <div className="space-y-1">
                 <Label htmlFor="klassenstufe">{t("klassenstufe")}</Label>

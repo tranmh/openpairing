@@ -107,7 +107,7 @@ export function EventForm({ initialData, mode, seasonLinked = false }: EventForm
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="bg-form-card">
-        <h4>{t("title")}</h4>
+        <h2>{t("title")}</h2>
 
         <div className="bg-field" style={{ marginBottom: 12 }}>
           <label htmlFor="name" className="bg-label">

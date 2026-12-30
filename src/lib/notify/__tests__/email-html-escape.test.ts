@@ -37,6 +37,7 @@ vi.mock("@/lib/email/locale", () => ({
   ),
   normalizeLocale: (s: string) => (s === "en" ? "en" : "de"),
 }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true }));
 vi.mock("@/lib/magic-link", () => ({
   createUserAuthToken: vi.fn(async () => ({ token: "tok" })),
 }));

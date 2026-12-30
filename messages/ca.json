@@ -250,7 +250,9 @@
     "slipTooManyAttempts": "Massa intents des d'aquest dispositiu. Espereu uns minuts i torneu-ho a provar, o pregunteu a l'àrbitre.",
     "slipTournamentFinished": "El torneig ha acabat: no hi ha tiquets d'accés nous.",
     "seasonKindLocked": "Aquesta temporada està enllaçada amb la temporada anterior o posterior: continua sent una temporada de lliga.",
-    "seasonKindHasLeagueData": "Aquesta temporada conté dades de lliga ({squads} entrades de plantilla, {officials} responsables d'equip, {reports} actes de partit): continua sent una temporada de lliga."
+    "seasonKindHasLeagueData": "Aquesta temporada conté dades de lliga ({squads} entrades de plantilla, {officials} responsables d'equip, {reports} actes de partit): continua sent una temporada de lliga.",
+    "encounterPlayerResults": "Amb diverses partides per ronda, els resultats els introdueix l’àrbitre.",
+    "encounterExportUnsupported": "Aquest format no pot contenir diverses partides per ronda. Useu l’exportació Excel o DWZ."
   },
   "errorPage": {
     "title": "Alguna cosa ha anat malament",
@@ -560,23 +562,23 @@
     "printExport": "Imprimeix i exporta",
     "reviewSignups": "Revisa les inscripcions",
     "attendanceTracking": "Seguiment de l'assistència",
-    "organizer": "Organitzador:",
-    "chiefArbiterLabel": "Àrbitre principal:",
-    "directorLabel": "Director:",
-    "federationLabel": "Federació:",
-    "dateLabel": "Data:",
-    "ratedFideLabel": "Valorat FIDE:",
-    "ratedNationalLabel": "Valorat nacional:",
-    "createdByLabel": "Creat per:",
+    "organizer": "Organitzador",
+    "chiefArbiterLabel": "Àrbitre principal",
+    "directorLabel": "Director",
+    "federationLabel": "Federació",
+    "dateLabel": "Data",
+    "ratedFideLabel": "Valorat FIDE",
+    "ratedNationalLabel": "Valorat nacional",
+    "createdByLabel": "Creat per",
     "getStartedTitle": "Primers passos",
     "getStartedBody": "El teu torneig és buit. Escull una de les accions de sota per començar.",
     "addPlayersManually": "Afegeix jugadors manualment",
     "importTrfFile": "Importa un fitxer TRF",
     "openSelfRegistration": "Obre l'autoinscripció",
     "getStartedHint": "Un cop afegits els jugadors, podeu aparellar la ronda 1.",
-    "locationLabel": "Ubicació:",
-    "timeControlLabel": "Ritme de joc:",
-    "roundsInfoLabel": "Rondes:",
+    "locationLabel": "Ubicació",
+    "timeControlLabel": "Ritme de joc",
+    "roundsInfoLabel": "Rondes",
     "duplicate": "Duplica",
     "duplicating": "S'està duplicant...",
     "duplicateFailed": "Ha fallat en duplicar el torneig",
@@ -779,7 +781,19 @@
       "someFailed": "{sent} correu(s) enviat(s), {failed} fallit(s); torneu a enviar per tornar-ho a provar.",
       "error": "No s'han pogut enviar els informes.",
       "notPublishedReason": "Només després de publicar-lo: abans, el portal dels jugadors i els informes no són públics."
-    }
+    },
+    "pairedRoundLabel": "Ronda aparellada",
+    "overdueBadge": "Data de fi superada",
+    "overdueHint": "La data de fi ({date}) ha passat, però el torneig encara està en curs. Introduïu els resultats que falten i finalitzeu el torneig, o canvieu la data de fi.",
+    "koRoundGamesHint": "El nombre propi d’una ronda es fixa a la pàgina d’aparellaments, a «Partides per ronda».",
+    "koPlayAllGames": "Jugar totes les partides",
+    "koPlayAllGamesHelp": "Desactivat: l’enfrontament acaba quan està decidit. Activat: es juguen totes les partides regulars igualment.",
+    "koArmageddonBidding": "Subhasta per les negres a l’armageddon",
+    "koArmageddonBiddingHelp": "Els jugadors ofereixen des del seu compte o davant l’àrbitre. L’oferta més baixa té negres i en té prou amb taules.",
+    "koArmageddonMaxTime": "Temps màxim a l’armageddon",
+    "koArmageddonMaxTimeHelp": "En minuts i segons, p. ex. 5:00. És el temps de les blanques i l’oferta més alta.",
+    "koAllStartUpper": "Tothom comença al quadre superior",
+    "koAllStartUpperHelp": "Desactivat: la meitat més ben classificada comença al quadre superior i l'altra directament a l'inferior, on la primera derrota elimina. La divisió es pot canviar a la pàgina d'aparellaments abans de la ronda 1."
   },
   "tournamentType": {
     "SWISS": "Sistema suís",
@@ -1045,7 +1059,9 @@
     "autoAssignGroupsFailed": "No s'han pogut assignar els grups.",
     "moveGroupKept": "{name} es manté al grup {group}: el calendari ja l'aparella a la ronda o rondes {rounds}, per això no s'ha aplicat el grup {requested}.",
     "moveGroupKeptByes": "{name} es manté al grup {group}: els descansos d'incorporació tardana a la ronda o rondes {rounds} compten com a aparellaments del calendari, per això no s'ha aplicat el grup {requested}.",
-    "accessSlipsLink": "Tiquets d'accés per als telèfons dels jugadors"
+    "accessSlipsLink": "Tiquets d'accés per als telèfons dels jugadors",
+    "fixedBoard": "Tauler fix",
+    "fixedBoardHint": "Es manté a cada ronda. La resta d’aparellaments van als taulers lliures."
   },
   "playerImport": {
     "title": "Importa jugadors des de CSV",
@@ -1381,7 +1397,21 @@
     "officialScoreNote": "El resultat del matx compta el resultat oficial",
     "officialScoreBoard": "oficial: {result}",
     "lineupsNotPublic": "Les alineacions encara no s'han publicat.",
-    "matchStruck": "Anul·lat: un equip es va retirar, aquest partit no es comptabilitza per a ningú (SVW WTO § 8 (2))."
+    "matchStruck": "Anul·lat: un equip es va retirar, aquest partit no es comptabilitza per a ningú (SVW WTO § 8 (2)).",
+    "quickEntry": {
+      "hint": "Tecles: 1 = guanya l’esquerra, 0 = guanya la dreta, 2 o 5 = taules. Després la selecció passa a la partida següent.",
+      "order": "Ordre d'entrada",
+      "byMatch": "Matx per matx",
+      "byGame": "Primer la partida 1 de tots els matxs, després la 2"
+    },
+    "board": {
+      "changeLabel": "Canvia el tauler {board}",
+      "failed": "No s’ha pogut canviar el tauler.",
+      "swapped": "Taulers {a} i {b} intercanviats.",
+      "conflict": "{a} té el tauler fix {boardA} i {b} el tauler fix {boardB}. Es juga al tauler {board}. Decidiu, si us plau.",
+      "elsewhere": "{name} té el tauler fix {fixed}, però seu al tauler {board}.",
+      "use": "Passa al tauler {board}"
+    }
   },
   "exclusion": {
     "manageExclusions": "Gestiona les exclusions",
@@ -1487,8 +1517,8 @@
     "progressTeamLegend": "Casella: posició del rival en aquesta taula i punts de tauler obtinguts; a sota, els punts de matx acumulats després de la ronda. + = descans.",
     "progressEmpty": "Encara no hi ha cap ronda acabada.",
     "progressColPlace": "Lloc",
-    "progressKoWinnerRound": "Guanyadors R{n}",
-    "progressKoLoserRound": "Perdedors R{n}",
+    "progressKoWinnerRound": "Upper R{n}",
+    "progressKoLoserRound": "Lower R{n}",
     "progressKoWon": "guanyat",
     "progressKoLost": "perdut",
     "progressKoOpen": "obert",
@@ -1609,7 +1639,9 @@
     "leagueSeasonWithdrawn": "retirat",
     "leagueSeasonClub": "Club: {club}",
     "leagueSeasonNoFixtures": "Encara no hi ha matxs programats.",
-    "leagueSeasonNoTeams": "No hi ha equips."
+    "leagueSeasonNoTeams": "No hi ha equips.",
+    "noRows": "No hi ha dades.",
+    "upsets": "Sorpreses més grans"
   },
   "layoutConfig": {
     "title": "Configuració de la disposició",
@@ -1688,7 +1720,10 @@
       "TEAM_BUCHHOLZ": "Buchholz (equips)",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger (equip)",
       "TEAM_DIRECT_ENCOUNTER": "Enfrontament directe (equip)",
-      "TEAM_BERLIN": "Recompte de Berlín (equip)"
+      "TEAM_BERLIN": "Recompte de Berlín (equip)",
+      "ENCOUNTER_GAME_DIFFERENCE": "Diferència de partides",
+      "SUM_BUCHHOLZ_VARIABLE": "Suma de Buchholz",
+      "AVG_RECURSIVE_PERFORMANCE": "Rendiment mitjà dels rivals"
     },
     "abbreviations": {
       "POINTS": "Pts",
@@ -1709,7 +1744,10 @@
       "TEAM_BUCHHOLZ": "BucT",
       "TEAM_SONNEBORN_BERGER": "SBT",
       "TEAM_DIRECT_ENCOUNTER": "DET",
-      "TEAM_BERLIN": "BCT"
+      "TEAM_BERLIN": "BCT",
+      "ENCOUNTER_GAME_DIFFERENCE": "GDiff",
+      "SUM_BUCHHOLZ_VARIABLE": "BucS",
+      "AVG_RECURSIVE_PERFORMANCE": "AOP"
     },
     "descriptions": {
       "POINTS": "Punts obtinguts al torneig",
@@ -1732,7 +1770,8 @@
       "TEAM_BUCHHOLZ": "Buchholz calculat a nivell de l'equip",
       "TEAM_SONNEBORN_BERGER": "Sonneborn-Berger calculat a nivell d'equip",
       "TEAM_DIRECT_ENCOUNTER": "Ordena els equips empatats segons els matxs entre ells (FIDE C.07 art. 6 i 13.3); el valor és el nombre d'equips empatats classificats darrere.",
-      "TEAM_BERLIN": "Recompte de Berlín dels enfrontaments directes dels equips empatats (SVW WTO § 15 (2)), opcionalment durant tots els partits: un tauler guanyat val (taulers − tauler + 1) punts, la meitat d'empat."
+      "TEAM_BERLIN": "Recompte de Berlín dels enfrontaments directes dels equips empatats (SVW WTO § 15 (2)), opcionalment durant tots els partits: un tauler guanyat val (taulers − tauler + 1) punts, la meitat d'empat.",
+      "ENCOUNTER_GAME_DIFFERENCE": "Partides guanyades menys partides perdudes en tots els enfrontaments."
     },
     "berlinAllMatches": "En tots els partits (no només els enfrontaments directes)",
     "berlinAllMatchesHelp": "Sense marcar, només compta el recompte de Berlín dels partits que els equips empatats van jugar entre ells (SVW WTO § 15 (2)); marcada, la suma de cada partit d'equip.",
@@ -1832,7 +1871,7 @@
     "rejected": "REJECTED",
     "noRegistrations": "No s'ha trobat cap registre",
     "selectAllPending": "Selecciona totes les inscripcions pendents",
-    "processed": "{count} inscripcions: {action}",
+    "processed": "{count} inscripcions: {action, select, approved {aprovades} other {rebutjades}}",
     "registrationClosed": "Registre tancat",
     "registrationNotOpen": "La inscripció no està oberta actualment per a aquest torneig.",
     "deadlinePassed": "Ha vençut el termini d'inscripció",
@@ -1947,7 +1986,8 @@
     "games": "Partides",
     "photos": "Fotos",
     "division": "Divisió",
-    "statistics": "Estadístiques"
+    "statistics": "Estadístiques",
+    "upsets": "Sorpreses"
   },
   "publicRegistration": {
     "playerDetails": "Detalls del jugador",
@@ -2107,7 +2147,8 @@
     "failedConfirm": "No s'ha pogut confirmar el resultat",
     "resultDisputed": "El resultat s'ha disputat. L'àrbitre revisarà.",
     "failedDispute": "No s'ha pogut disputar el resultat",
-    "onlineResultNote": "Aquesta partida es juga en línia. El resultat s'introdueix automàticament quan acaba la partida."
+    "onlineResultNote": "Aquesta partida es juga en línia. El resultat s'introdueix automàticament quan acaba la partida.",
+    "encounterResultNote": "L’àrbitre introdueix els resultats de les partides."
   },
   "portalCheckIn": {
     "checkedIn": "Arribada registrada",
@@ -2249,7 +2290,8 @@
       "greeting": "Hi {name},",
       "intro": "El vostre compte de gestor de cues ha estat preparat per a vós. Cliqueu a sota per a signar a l'UID no es requereix cap contrasenya.",
       "cta": "Inicia la sessió ara"
-    }
+    },
+    "registrationNoticeSubject": "Nova inscripció: {name} – {tournament}"
   },
   "validation": {
     "tournamentNameRequired": "Es requereix el nom de l'urnarament",
@@ -2449,7 +2491,6 @@
     "noArchivedTournaments": "No s'han trobat tornejos expirades.",
     "backToHome": "Torna als tornejos actuals",
     "liveNow": "Ara en directe",
-    "roundOf": "Ronda {current} de {total}",
     "liveTickerTitle": "En directe",
     "liveRoundOf": "Ronda {round}",
     "viewTournament": "Mostra el torneig",
@@ -2497,7 +2538,6 @@
     "activityRegistrationOpened": "S'ha obert el registre",
     "activityEmpty": "Encara no hi ha activitat recent",
     "highlightsTitle": "Moments destacats",
-    "highlightsEmpty": "Encara no hi ha moments destacats",
     "highlightDescGeneric": "Actuació destacada",
     "highlightDescGiantSlayer": "Ha guanyat a un {opponentRating} (amb {playerRating})",
     "highlightDescUpsetGiantSlayer": "Victòria sorpresa contra un {opponentRating} (amb {playerRating})",
@@ -2515,10 +2555,6 @@
     "highlightLabelClubDerby": "Derbi de club",
     "highlightLabelPerfectHalf": "Meitat perfecta",
     "highlightLabelBoardHero": "Heroi del tauler",
-    "leaderboardsTitle": "Millors jugadors",
-    "leaderboardsEmpty": "Encara no hi ha dades de líder",
-    "leaderboardsPoints": "{points} punts",
-    "leaderboardsEvents": "{count} esdeveniments",
     "subscribeTitle": "Subscriu",
     "subscribeIcalLabel": "Afegeix al calendari (.ics)",
     "subscribeRssLabel": "canal RSS",
@@ -2553,7 +2589,12 @@
     "newTournamentTitle": "Nou torneig",
     "newTournamentBlurb": "Suís · Lliga · Eliminatòria.<br/>Individual o per equips.",
     "createTournamentCta": "+ Crea un torneig",
-    "explorerPage": "Pàgina {current} de {total} · {count} resultats"
+    "explorerPage": "Pàgina {current} de {total} · {count} resultats",
+    "heroUpcoming": "Pròxim torneig",
+    "heroFinished": "Últim finalitzat",
+    "roundPaired": "Ronda {round} aparellada",
+    "roundsCompleted": "{done} de {total} rondes completades",
+    "intro": "Programari gratuït per a tornejos d’escacs: aparellar, introduir resultats, publicar classificacions."
   },
   "qrScanner": {
     "cameraError": "No s'ha pogut iniciar la càmera. Si us plau, assegureu-vos que els permisos de la càmera són concedits.",
@@ -2690,7 +2731,7 @@
       "disputeHeading": "Resolució de litigis en línia",
       "disputeContent": "La Comissió Europea proporciona una plataforma per a resoldre conflictes en línia (ODR): <a>https://ec.europa.eu/consumers/odr/</a>. No estem disposats ni obligats a participar en els procediments de resolució de conflictes abans d'un tauler d'acoblament de consum.",
       "licenseHeading": "Llicència del programari",
-      "licenseContent": "OpenPairing és programari lliure, publicat sota la GNU Affero General Public License, versió 3 (AGPL-3.0). El codi font i el text complet de la llicència estan disponibles a <a>github.com/tranmh/openpairing</a>. No hi ha cap obligació de proporcionar, operar, mantenir ni continuar desenvolupant el programari.",
+      "licenseContent": "OpenPairing és programari lliure, publicat sota la GNU Affero General Public License, versió 3 (AGPL-3.0). El codi font i el text complet de la llicència estan disponibles a <a>{source}</a>. No hi ha cap obligació de proporcionar, operar, mantenir ni continuar desenvolupant el programari.",
       "softwareLiabilityHeading": "Exclusió de garantia i responsabilitat del programari",
       "softwareLiabilityContent": "El programari es proporciona \"tal com és\", sense cap garantia. No es dóna cap garantia sobre l'absència d'errors, la disponibilitat contínua, la idoneïtat per a un propòsit determinat o la correcció dels resultats produïts (p. ex. aparellaments, taules i avaluacions). L'ús es fa sota el propi risc; els usuaris són responsables de fer còpies de seguretat de les seves dades i de verificar els resultats. Queda exclosa, en la mesura permesa per la llei, qualsevol responsabilitat pels danys derivats de l'ús o de la impossibilitat d'usar el programari, en particular la pèrdua de dades, el lucre cessant o els danys indirectes. La responsabilitat es limita al dol i a la negligència greu. La responsabilitat per danys a la vida, el cos i la salut i segons la legislació sobre responsabilitat pel producte no es veu afectada."
     },
@@ -3512,7 +3553,28 @@
     "cannotDeletePlayerInLineup": "No es pot eliminar un jugador que figura en una alineació",
     "cannotDeletePlayersInLineups": "No es poden eliminar jugadors que figuren en alineacions",
     "roundForceCompleteMissingLineups": "La ronda {roundNumber} té encontres sense les dues alineacions: {matches}",
-    "boardEditUseLineups": "En una divisió amb alineacions els taulers segueixen les dues alineacions: canvieu l'alineació al diàleg d'alineació de l'encontre."
+    "boardEditUseLineups": "En una divisió amb alineacions els taulers segueixen les dues alineacions: canvieu l'alineació al diàleg d'alineació de l'encontre.",
+    "encounterGameOutOfRange": "La partida {game} no existeix: l’enfrontament té {games} partides.",
+    "encounterDrawNotAllowed": "No es permeten taules: cada partida ha de tenir un guanyador.",
+    "encounterGameNotNeeded": "La partida {game} no cal: l’enfrontament ja està decidit.",
+    "encounterPreviousGameOpen": "Introduïu primer la partida {game}.",
+    "encounterClearLaterGames": "Amb aquest resultat l’enfrontament acabaria abans. Esborreu primer la partida {game}.",
+    "encounterGameRequired": "Aquest enfrontament s’introdueix partida per partida. Trieu la partida.",
+    "encounterNotPlayedHere": "Aquest aparellament només té una partida.",
+    "encounterSettingsLockedAfterRound1": "Ja hi ha una ronda, de manera que la configuració de diverses partides per ronda és fixa.",
+    "swapColorsArmageddonPlayed": "Els colors de l’Armageddon només es poden fixar abans de la partida. Primer esborreu el resultat.",
+    "boardUsedTwice": "El tauler {board} s’utilitza dues vegades en aquesta ronda.",
+    "fixedBoardTaken": "El tauler {board} ja és el tauler fix de {name}.",
+    "armageddonBidNotOpen": "En aquesta partida no es pot subhastar.",
+    "armageddonBidClosed": "La subhasta d’aquesta partida s’ha acabat.",
+    "armageddonBidRange": "L’oferta ha de ser entre 0:01 i {max}.",
+    "koGamesTeamRoundPaired": "La ronda per equips ja està aparellada. El nombre de partides no es pot canviar.",
+    "koGamesLaterRound": "La ronda següent ja està aparellada. El nombre de partides no es pot canviar.",
+    "koGamesConfirm": "En aquesta ronda ja hi ha resultats. Canviar el nombre pot canviar guanyadors. Els resultats es conserven. Vols continuar?",
+    "koGamesTiebreakPlayed": "Ja s’ha jugat un desempat. El nombre de partides no es pot canviar.",
+    "koGamesPlayed": "Una partida posterior a la {games} ja té resultat. Primer esborreu-lo.",
+    "koSplitNeedsTwoPerBracket": "Cada quadre necessita almenys dos jugadors per començar. Canvieu la divisió o feu que tothom comenci al quadre superior.",
+    "bracketStartsLocked": "La divisió és fixa des que es va aparellar la ronda 1."
   },
   "stagesApi": {
     "arbiterMustResolve": "Els participants al límit de classificació estan igualats en punts i en tots els desempats. Trieu els classificats manualment.",
@@ -3885,7 +3947,6 @@
     "ACCESS_SLIP_REVOKED": "Tiquets d'accés revocats"
   },
   "knockout": {
-    "noBracketData": "Encara no hi ha dades del quadre.",
     "matchLabel": "M{match}·G{game}/{total}",
     "roundLabel": {
       "final": "Final",
@@ -3894,9 +3955,12 @@
       "roundOf": "Ronda de {n}",
       "grandFinal": "Gran final",
       "grandFinalReset": "Gran final (desempat)",
-      "loserRound": "Perdedors R{n}",
+      "loserRound": "Lower R{n}",
       "thirdPlace": "Matx pel tercer lloc",
-      "placementRound": "Ronda de classificació {n}"
+      "placementRound": "Ronda de classificació {n}",
+      "upperRound": "Upper R{n}",
+      "upperFinal": "Upper – Final",
+      "lowerFinal": "Lower – Final"
     },
     "tiebreakStageSuffix": {
       "rapid": "Desempat ràpid",
@@ -3904,8 +3968,8 @@
       "armageddon": "Armageddon"
     },
     "bracketLabel": {
-      "winners": "Quadre de guanyadors",
-      "losers": "Quadre de perdedors",
+      "winners": "Upper Bracket",
+      "losers": "Lower Bracket",
       "grandFinal": "Gran final"
     },
     "seeding": {
@@ -3946,6 +4010,67 @@
       "placeMatch": "Matx pel lloc {place}",
       "placeSingle": "Lloc {place}",
       "placeRange": "Llocs {from}–{to}"
+    },
+    "table": {
+      "rapid": "Ràpida {n}",
+      "blitz": "Blitz {n}",
+      "forfeitMark": "np"
+    },
+    "entry": {
+      "correct": "Canvia el resultat",
+      "correctHint": "Si el matx següent ja té resultat, el guanyador només es pot canviar a mà.",
+      "level": "Empat. L’àrbitre decideix el guanyador.",
+      "armageddonWhite": "Blanques a l’Armageddon",
+      "armageddonHint": "Les taules valen ½ per a les blanques i 1 per a les negres: passen les negres.",
+      "clearLaterGames": "Amb aquesta correcció sobren partides posteriors del matx. Se n'esborraran els resultats introduïts. Voleu continuar?"
+    },
+    "next": {
+      "title": "Tots els matxs d’aquesta ronda estan decidits. Ronda següent:",
+      "confirm": "Confirma la ronda següent"
+    },
+    "tree": {
+      "rounds": "Mostra les rondes",
+      "hide": "Amaga {round}",
+      "show": "Mostra {round}",
+      "swap": "Intercanvia els costats",
+      "winnerOf": "Guanyador {round}",
+      "loserOf": "Perdedor {round}",
+      "matchNo": "{round}, matx {n}",
+      "ifNeeded": "si cal"
+    },
+    "places": {
+      "title": "Classificació final"
+    },
+    "saveFailed": "No s’ha pogut desar",
+    "bid": {
+      "title": "Subhasta per les negres",
+      "rule": "Tots dos jugadors ofereixen un temps per jugar amb negres, com a màxim {max}. L’oferta més baixa juga amb negres amb aquest temps i en té prou amb taules. Les blanques juguen amb el temps complet. En cas d’empat decideix el sorteig.",
+      "label": "La teva oferta (min:s)",
+      "send": "Oferir",
+      "change": "Canvia l’oferta",
+      "range": "Un temps entre 0:01 i {max}",
+      "mine": "La teva oferta: {time}.",
+      "waiting": "Encara falta l’oferta del rival.",
+      "opponentReady": "El rival ja ha ofert.",
+      "youBlack": "Jugues amb negres i tens {time}. En tens prou amb taules.",
+      "youWhite": "Jugues amb blanques i tens {time}. Les negres tenen {black} i en tenen prou amb taules.",
+      "lot": "Ofertes iguals: ha decidit el sorteig.",
+      "times": "Blanques {white} · Negres {black}",
+      "count": "Ofertes: {count} de 2",
+      "open": "Ofertes",
+      "placed": "oferta feta",
+      "again": "Torna a subhastar"
+    },
+    "games": {
+      "title": "Partides per ronda",
+      "hint": "Cada ronda pot tenir el seu nombre de partides. Si ja hi ha resultats, primer es demana confirmació."
+    },
+    "starts": {
+      "title": "Divisió en els quadres",
+      "hint": "Per defecte segueix els caps de sèrie: la millor meitat comença a dalt. Podeu moure jugadors fins que s'aparelli la ronda 1. Cada quadre en necessita almenys dos.",
+      "toUpper": "Al quadre superior",
+      "toLower": "Al quadre inferior",
+      "reset": "Divideix per caps de sèrie"
     }
   },
   "kiosk": {
@@ -5037,7 +5162,9 @@
       "POSTPONEMENT_LAST_ROUND": "Un partit de l'última ronda (ronda {round}) no es pot ajornar (SVW WTO § 14 (6)).",
       "POSTPONEMENT_PAST_NEXT_ROUND": "Un partit ajornat es juga abans de la següent ronda (SVW WTO § 14 (6)): la ronda {next} s'ha de fer el {nextDay}, la nova data és {proposed}.",
       "TEAM_MOVE_STARTED": "{division} ja té una ronda, i el seu calendari compta {team}: un equip es mou entre divisions només abans que qualsevol tingui una ronda. Suprimeix primer les rondes o retira l'equip (SVW WTO § 8 (2)).",
-      "TEAM_MOVE_OTHER_SEASON": "{target} no és cap altra divisió de la mateixa temporada de lliga (un torneig per equips de la temporada, no una còpia de prova): {team} no es pot moure allà."
+      "TEAM_MOVE_OTHER_SEASON": "{target} no és cap altra divisió de la mateixa temporada de lliga (un torneig per equips de la temporada, no una còpia de prova): {team} no es pot moure allà.",
+      "ENCOUNTER_SETTINGS_LOCKED": "Ja hi ha una ronda, de manera que la configuració de diverses partides per ronda és fixa.",
+      "KO_RESULT_RECALCULATE": "Un matx de la ronda {roundNumber} té un altre guanyador. En depenen matxs ja jugats: {matches}"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "El torneig es reobre i torna a aparèixer com a en curs; després s'aparella la ronda següent.",
@@ -5101,7 +5228,8 @@
       "TEAM_WITHDRAWAL_FORFEIT_REST": "L'equip és retirat i aquests partits s'escriuen perduts per forfait per a ell (cada tauler és una victòria forfeit per al rival), aprovat per regla.",
       "TEAM_REINSTATE_RESULTS_CHANGED": "L'equip es reincorpora; els taulers canviats mantenen els seus resultats, els altres forfaits es reinicien.",
       "POSTPONEMENT_LAST_ROUND": "El partit es mou igualment.",
-      "POSTPONEMENT_PAST_NEXT_ROUND": "El partit es trasllada a una data posterior de totes maneres."
+      "POSTPONEMENT_PAST_NEXT_ROUND": "El partit es trasllada a una data posterior de totes maneres.",
+      "KO_RESULT_RECALCULATE": "S'esborren els resultats d'aquests matxs i es recalculen els dos quadres. Les rondes posteriors que hi depenen s'esborren i després es tornen a aparellar. Abans es fa una còpia de seguretat automàtica."
     },
     "result": {
       "DOUBLE_FORFEIT": "0–0, tots dos perden per incompareixença",
@@ -5205,11 +5333,11 @@
       "created": "Còpia de prova creada. Aquest torneig no ha canviat."
     },
     "fill": {
-      "button": "Omplir amb resultats aleatoris",
-      "title": "Ronda {roundNumber}: resultats aleatoris",
-      "description": "Cada partida d'aquesta ronda sense resultat rep un resultat aleatori a través de l'entrada habitual de resultats. Els descansos es queden com estan. Només ho permet una còpia de prova.",
+      "button": "Simula la ronda",
+      "title": "Simula la ronda {roundNumber}",
+      "description": "Cada partida d'aquesta ronda sense resultat rep un resultat aleatori a través de l'entrada habitual de resultats. Els descansos es queden com estan.",
       "drawRate": "Taules (%)",
-      "drawRateHint": "El jugador més fort guanya més sovint (segons la puntuació); aquesta proporció de partides acaba en taules.",
+      "drawRateHint": "Els resultats segueixen la taula d'expectativa Elo de la FIDE; amb una gran diferència de puntuació hi ha menys taules que aquesta proporció.",
       "seed": "Llavor aleatòria (opcional)",
       "seedPlaceholder": "aleatòria",
       "seedHint": "La mateixa llavor aleatòria torna a omplir la mateixa ronda de la mateixa manera.",
@@ -5218,7 +5346,8 @@
       "confirm": "Omplir la ronda",
       "working": "S'està omplint…",
       "done": "Ronda {roundNumber}: {filled} partides omplertes (llavor aleatòria {seed}).",
-      "failed": "No s'ha pogut omplir la ronda."
+      "failed": "No s'ha pogut omplir la ronda.",
+      "realWarning": "Aquest és un torneig real: els resultats simulats compten a la classificació, les puntuacions i els perfils dels jugadors. Abans es crea una còpia de seguretat."
     }
   },
   "swtExplain": {
@@ -6528,7 +6657,10 @@
         "contactPhone": "Telèfon de contacte",
         "website": "Lloc web"
       },
-      "contactsHidden": "Les dades de contacte del club les veuen el seu creador, els administradors i els organitzadors la temporada dels quals té un equip d'aquest club."
+      "contactsHidden": "Les dades de contacte del club les veuen el seu creador, els administradors i els organitzadors la temporada dels quals té un equip d'aquest club.",
+      "monthlyLimit": "Podeu crear un club al mes. El següent és possible a partir del {date}.",
+      "createHint": "Sereu automàticament membre i administrador del club.",
+      "oneClubPerMonth": "Podeu crear un club al mes."
     },
     "venues": {
       "title": "Locals de joc",
@@ -7604,5 +7736,149 @@
     "listPages": "Pàgines de la llista ({total} jugadors)",
     "matchStruck": "Anul·lat (§ 8 (2))",
     "withdrawalForfeit": "Perdut per pèrdua en la retirada (§ 8 (2))"
+  },
+  "encounter": {
+    "title": "Partides per ronda",
+    "games": "Partides per enfrontament",
+    "gamesHelp": "1 = una partida per ronda, com sempre. De 2 a {max}, els dos adversaris juguen diverses partides a cada ronda.",
+    "mode": "Mode de l’enfrontament",
+    "mode_FIXED_GAMES": "Nombre fix: es juguen totes les partides",
+    "mode_BEST_OF": "Al millor de N: acaba quan l’enfrontament està decidit",
+    "drawsAllowed": "Taules permeses",
+    "scoring": "Puntuació a la classificació",
+    "scoring_GAMES": "Cada partida dona punts",
+    "scoring_MATCH": "Només el resultat global dona punts",
+    "scoring_MATCH_THEN_GAME_DIFFERENCE": "Resultat global; en cas d’empat, primer la diferència de partides",
+    "pointsWin": "Punts per victòria",
+    "pointsDraw": "Punts per taules",
+    "pointsLoss": "Punts per derrota",
+    "pointsHelp": "Un descans val {bye} punts. El sistema de puntuació general i els punts per descans no s’apliquen aquí.",
+    "lockedHint": "Ja hi ha una ronda, de manera que la configuració de diverses partides per ronda és fixa.",
+    "issue_oddGames": "Sense taules, el nombre de partides ha de ser senar.",
+    "issue_pointsOrder": "Una victòria ha de valer més que una derrota i les taules no poden quedar fora d’aquests valors.",
+    "issue_fideMode": "En mode FIDE no són possibles diverses partides per ronda.",
+    "issue_acceleration": "Diverses partides per ronda no es poden combinar amb aparellaments accelerats.",
+    "issue_onlinePlay": "Diverses partides per ronda no es poden combinar amb el joc en línia.",
+    "entryHint": "Tots els resultats són des del punt de vista del jugador de l’esquerra. Els colors s’alternen de partida en partida.",
+    "game": "Partida {game}"
+  },
+  "hall": {
+    "printPairings": "Imprimeix els aparellaments",
+    "printStandings": "Imprimeix la classificació",
+    "projector": "Vista de projector",
+    "sorting": "Ordenació",
+    "portrait": "Vertical",
+    "landscape": "Horitzontal",
+    "printedAt": "Imprès: {date}",
+    "fullscreen": "Pantalla completa",
+    "light": "Disseny clar",
+    "dark": "Disseny fosc",
+    "connectionLost": "Sense connexió, les dades poden estar desactualitzades"
+  },
+  "clubRating": {
+    "title": "Elo del club",
+    "ranking": "Rànquing",
+    "allModes": "Tots els ritmes",
+    "noMembers": "El club encara no té membres.",
+    "winDrawLoss": "Victòries / taules / derrotes",
+    "enterGame": "Introdueix una partida",
+    "openGames": "Partides pendents",
+    "memberGames": "Partides fora de tornejos",
+    "noGames": "Encara no hi ha partides.",
+    "settings": "Configuració de l'Elo",
+    "history": "Evolució de l'Elo",
+    "startRating": "Valor inicial",
+    "kFactor": "Factor K",
+    "myColour": "El teu color",
+    "myResult": "El teu resultat",
+    "outcome": {
+      "won": "Guanyada",
+      "drawn": "Taules",
+      "lost": "Perduda"
+    },
+    "mode": "Ritme de joc",
+    "rule": {
+      "OPPONENT": "La partida compta quan el rival la confirma. Si no té compte, la confirma un administrador.",
+      "IMMEDIATE": "La partida compta de seguida. El rival pot objectar i llavors decideix un administrador.",
+      "ADMIN": "La partida compta quan un administrador la confirma."
+    },
+    "status": {
+      "PENDING": "Pendent de confirmació",
+      "CONFIRMED": "Compta",
+      "DISPUTED": "Objectada, no compta",
+      "REJECTED": "Rebutjada"
+    },
+    "dispute": "Objecta",
+    "reason": "Motiu (opcional)",
+    "deleteGame": "Vols eliminar la partida?",
+    "variant": "Tipus d'Elo",
+    "variantOption": {
+      "PER_MODE": "Separat: un Elo per a cada ritme de joc",
+      "COMBINED": "Comú: un sol Elo, ponderat per ritme (factor K per ponderació)"
+    },
+    "weight": "Ponderació {mode}",
+    "confirmation": "Quan compta una partida fora d'un torneig?",
+    "recalculated": "El valor inicial, el factor K i les ponderacions tenen efecte retroactiu: l'Elo es recalcula amb totes les partides. La regla de confirmació només val per a partides noves.",
+    "addMember": "Afegeix un membre",
+    "left": "Baixa",
+    "account": "Compte vinculat",
+    "noAccount": "Sense compte",
+    "invite": "Enllaç d'invitació",
+    "inviteHelp": "Dona aquest enllaç al membre. Vincula el seu compte amb aquesta fitxa, val 14 dies i un sol ús.",
+    "remove": "Treu",
+    "removeHelp": "El membre desapareix del rànquing i perd l'accés. Les seves partides continuen comptant per als rivals.",
+    "takeBack": "Readmet",
+    "tournaments": "Tornejos del club",
+    "addTournament": "Afegeix un torneig",
+    "addTournamentHelp": "Pots triar tornejos que dirigeixes i que encara no pertanyen a cap club.",
+    "counts": "Compta per a l'Elo",
+    "matched": "{matched} de {total} jugadors estan assignats a membres",
+    "automatic": "Automàtic: {name}",
+    "noMember": "No és membre",
+    "join": "Uneix-te al club",
+    "joinAs": "Vincules el teu compte {email} amb el membre {member} del club {club}.",
+    "errors": {
+      "inviteInvalid": "Aquest enllaç d'invitació no és vàlid, ha caducat o ja s'ha fet servir.",
+      "alreadyMember": "El teu compte ja pertany a un altre membre d'aquest club.",
+      "notAPlayer": "Només els membres amb compte vinculat poden introduir partides.",
+      "opponentInvalid": "El rival ha de ser un altre membre d'aquest club.",
+      "actionNotAllowed": "Això ja no és possible o no està permès per a aquesta partida.",
+      "gameChanged": "La partida ha canviat mentrestant. Torna-la a mirar.",
+      "tournamentTaken": "Aquest torneig ja pertany a un club.",
+      "tournamentIsTestCopy": "Les còpies de prova no compten per a l'Elo.",
+      "needsArbiter": "Només un compte amb el rol «Àrbitre» pot crear tornejos. Un administrador del lloc el pot concedir."
+    },
+    "manage": "Membres i configuració",
+    "myClubs": "Els meus clubs",
+    "membersOnly": "Visible només per als membres del club",
+    "seedHelp": "Els jugadors s'ordenen segons l'Elo del club."
+  },
+  "count": {
+    "players": "{count, plural, one {# jugador} other {# jugadors}}",
+    "teams": "{count, plural, one {# equip} other {# equips}}",
+    "rounds": "{count, plural, one {# ronda} other {# rondes}}",
+    "boards": "{count, plural, one {# tauler} other {# taulers}}",
+    "matches": "{count, plural, one {# matx} many {# matxs} other {# matxs}}"
+  },
+  "helpPage": {
+    "noResults": "No s’ha trobat res. Proveu una altra paraula o una de més curta."
+  },
+  "a11y": {
+    "language": "Idioma",
+    "mainNav": "Navegació principal",
+    "footerNav": "Peu de pàgina",
+    "tournamentSections": "Seccions del torneig",
+    "progress": "Progrés"
+  },
+  "upsets": {
+    "title": "Sorpreses més grans",
+    "none": "No hi ha cap partida guanyada pel jugador de menys Elo.",
+    "showAll": "Mostra-les totes ({count})",
+    "showTop": "Només les {count} primeres",
+    "note": "Només compten partides jugades al tauler, amb l’Elo de l’inici del torneig. Hi falten les partides sense Elo."
+  },
+  "playerCard": {
+    "title": "Fitxa del jugador",
+    "noGames": "Encara no hi ha partides"
   }
 }

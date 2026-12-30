@@ -8,6 +8,7 @@ export interface FillRandomRequest {
   seed?: number;
   drawRate?: number;
   overwrite?: boolean;
+  realTournament?: boolean;
 }
 
 /** The button shows only on a test copy, for a paired round with games open, never read-only. */
@@ -30,6 +31,8 @@ export function fillRandomRequest(form: {
   drawPercent: string;
   seed: string;
   overwrite: boolean;
+  /** Simulated in a real tournament (administrators). */
+  real?: boolean;
 }): FillRandomRequest | null {
   const draw = Number(form.drawPercent);
   if (form.drawPercent.trim() === "" || !Number.isFinite(draw) || draw < 0 || draw > 100) return null;
@@ -41,5 +44,6 @@ export function fillRandomRequest(form: {
     body.seed = seed;
   }
   if (form.overwrite) body.overwrite = true;
+  if (form.real) body.realTournament = true;
   return body;
 }

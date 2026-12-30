@@ -2,13 +2,14 @@
 
 /**
  * "Fill with random results" (docs/plans/arbiter-flexibility.md, Phase 6):
- * the rehearsal button of a TEST COPY, in all three pairing views. Opens a
+ * the simulation button of a TEST COPY — for administrators of any tournament,
+ * with a warning (`SimulationScope`) —, in all three pairing views. Opens a
  * small dialog (draw rate, optional seed, replace entered results) and sends
  * `POST …/rounds/[n]/fill-random`; the server refuses every real tournament
  * (FILL_RANDOM_NOT_TEST_COPY), so the button is only rendered on test copies.
  * A refusal opens the explained-block dialog like every other block.
  */
-import { useId, useState } from "react";
+import { createContext, useContext, useId, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Dices } from "lucide-react";
@@ -27,14 +28,23 @@ import { blockOf } from "@/components/blocks/blocks-logic";
 import { fillRoundRandom, type FillRandomAnswer } from "./fill-random-api";
 import { DEFAULT_DRAW_PERCENT, fillRandomRequest } from "./fill-random-logic";
 
+const RealTournament = createContext(false);
+
+/** Around the pairing views: `real` = simulated results would count in a real tournament. */
+export function SimulationScope({ real, children }: { real: boolean; children: ReactNode }) {
+  return <RealTournament.Provider value={real}>{children}</RealTournament.Provider>;
+}
+
 interface FillRandomButtonProps {
   tournamentId: string;
   roundNumber: number;
+  /** Rounds played at the same time, filled with it (the match for third place with the final). */
+  alongside?: readonly number[];
   /** Called after the round was filled (the view reloads the round and its status). */
   onFilled: (answer: FillRandomAnswer) => void;
 }
 
-export function FillRandomButton({ tournamentId, roundNumber, onFilled }: FillRandomButtonProps) {
+export function FillRandomButton({ tournamentId, roundNumber, alongside = [], onFilled }: FillRandomButtonProps) {
   const t = useTranslations("testCopy");
   const tc = useTranslations("common");
   const ids = useId();
@@ -44,7 +54,8 @@ export function FillRandomButton({ tournamentId, roundNumber, onFilled }: FillRa
   const [overwrite, setOverwrite] = useState(false);
   const [working, setWorking] = useState(false);
   const blocked = useBlockedAction();
-  const body = fillRandomRequest({ drawPercent, seed, overwrite });
+  const real = useContext(RealTournament);
+  const body = fillRandomRequest({ drawPercent, seed, overwrite, real });
 
   async function handleFill() {
     if (!body) return;
@@ -60,6 +71,10 @@ export function FillRandomButton({ tournamentId, roundNumber, onFilled }: FillRa
         }
         toast.error(res.error || t("fill.failed"));
         return;
+      }
+      for (const other of alongside) {
+        const more = await fillRoundRandom(tournamentId, other, body);
+        if (!more.ok) toast.error(more.error || t("fill.failed"));
       }
       setOpen(false);
       toast.success(t("fill.done", { roundNumber, filled: res.data.filled, seed: res.data.seed }));
@@ -89,6 +104,11 @@ export function FillRandomButton({ tournamentId, roundNumber, onFilled }: FillRa
             <DialogDescription>{t("fill.description")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3" style={{ fontSize: 13 }}>
+            {real && (
+              <p role="alert" className="bg-alert warn" data-testid="fill-random-real">
+                {t("fill.realWarning")}
+              </p>
+            )}
             <div>
               <label htmlFor={`${ids}-draw`} style={{ display: "block", fontWeight: 600, marginBottom: 4 }}>
                 {t("fill.drawRate")}

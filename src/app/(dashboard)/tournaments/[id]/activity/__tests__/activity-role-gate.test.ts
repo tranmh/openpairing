@@ -42,10 +42,10 @@ describe("/tournaments/[id]/activity page — access gate", () => {
     expect(await runPage(() => TournamentActivityPage({ params }))).toEqual({ redirect: "/login" });
   });
 
-  it("redirects no-access and READ_ONLY visitors to the overview, as getTournamentAccess() decides", async () => {
+  it("redirects no-access visitors to the public view and READ_ONLY ones to the overview, as getTournamentAccess() decides", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
     expect(await runPage(() => TournamentActivityPage({ params }))).toEqual({
-      redirect: "/tournaments/t1",
+      redirect: "/public/tournaments/t1",
     });
     vi.mocked(getTournamentAccess).mockResolvedValue(READ_ONLY_ACCESS);
     expect(await runPage(() => TournamentActivityPage({ params }))).toEqual({
@@ -58,7 +58,7 @@ describe("/tournaments/[id]/activity page — access gate", () => {
     vi.mocked(auth).mockResolvedValue({ user: { id: "u1", role: "ADMIN" } } as never);
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
     expect(await runPage(() => TournamentActivityPage({ params }))).toEqual({
-      redirect: "/tournaments/t1",
+      redirect: "/public/tournaments/t1",
     });
   });
 

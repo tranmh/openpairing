@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { effectiveRating, resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { getPlayerRating } from "@/lib/pairing/converter";
+import { ENCOUNTER_SELECT, encounterConfigOf, isSwissRound } from "@/lib/encounter/config";
 import { buildContext } from "./context";
 import { resolveCreditCutoffs, SCHEDULED_ROUND_INCLUDE, toCreditRound } from "./withdrawal-cutoffs";
 import { tiebreakRegistry } from "./registry";
@@ -80,6 +81,7 @@ export async function calculateStandings(
       dateFrom: true,
       unratedHandling: true,
       unratedDefaultRating: true,
+      ...ENCOUNTER_SELECT,
     },
   });
   if (!tournament) throw new Error("Tournament not found");
@@ -131,6 +133,7 @@ export async function calculateStandings(
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },
@@ -141,6 +144,9 @@ export async function calculateStandings(
     where: { tournamentId },
     orderBy: { priority: "asc" },
   });
+
+  // Several games per Swiss round (docs/plans/swiss-encounters.md); null = one.
+  const encounter = encounterConfigOf(tournament);
 
   // 5. Build context
   const players: PlayerData[] = dbPlayers.map((p) => ({
@@ -168,10 +174,12 @@ export async function calculateStandings(
     // A round of a schedule (round robin, WAM group phase): pre-determined
     // pairings for the unplayed-round rules (FIDE C.07 art. 15.2, unplayed-rounds.ts).
     scheduled: toCreditRound(r, tournament).scheduled,
+    ...(encounter && isSwissRound(r, tournament.type) ? { encounter: true } : {}),
     pairings: r.pairings.map((p) => ({
       whitePlayerId: p.whitePlayerId,
       blackPlayerId: p.blackPlayerId,
       result: p.result,
+      ...(encounter ? { encounterResults: p.encounterResults } : {}),
     })),
   }));
 
@@ -195,6 +203,7 @@ export async function calculateStandings(
       pointsForBye: tournament.pointsForBye,
       unratedHandling: tournament.unratedHandling,
       unratedDefaultRating: tournament.unratedDefaultRating,
+      ...(encounter ? { encounter } : {}),
     },
     creditCutoffs,
   );
@@ -231,7 +240,17 @@ export async function calculateStandings(
 
   const tiebreakColumns: { type: TiebreakType; abbreviation: string }[] = [];
 
-  for (const config of tiebreakConfigs) {
+  // "Outcome, then game difference": the difference decides before the
+  // configured chain (a `POINTS` entry of the chain is the score itself).
+  const chain: Pick<(typeof tiebreakConfigs)[number], "tiebreakType" | "parameters">[] =
+    encounter?.scoring === "MATCH_THEN_GAME_DIFFERENCE" && rounds.some((r) => r.encounter)
+      ? [
+          { tiebreakType: "ENCOUNTER_GAME_DIFFERENCE", parameters: null },
+          ...tiebreakConfigs.filter((c) => c.tiebreakType !== "ENCOUNTER_GAME_DIFFERENCE"),
+        ]
+      : tiebreakConfigs;
+
+  for (const config of chain) {
     const fn = tiebreakRegistry[config.tiebreakType];
     if (!fn) continue;
 
@@ -298,7 +317,9 @@ export async function calculateStandings(
     const opponents = (ctx.playerOpponents.get(row.playerId) ?? []).filter(
       (o) => !koTiebreakRounds.has(o.roundNumber),
     );
-    const games: OpponentGame[] = opponents.map((o) => {
+    // An encounter counts with each of its games.
+    const ratedGames = opponents.flatMap((o) => (o.games ? o.games.map((g) => ({ ...o, ...g })) : [o]));
+    const games: OpponentGame[] = ratedGames.map((o) => {
       const opp = ctx.players.get(o.opponentId);
       return {
         // Use opponent's tournament-start DWZ when available so the preview
@@ -326,7 +347,7 @@ export async function calculateStandings(
     });
 
     // FIDE Elo-change preview — same games, but international ratings.
-    const eloGames: EloGame[] = opponents.map((o) => {
+    const eloGames: EloGame[] = ratedGames.map((o) => {
       const opp = ctx.players.get(o.opponentId);
       return {
         opponentRating: resolveStartRating(

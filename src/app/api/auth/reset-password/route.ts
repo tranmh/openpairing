@@ -1,3 +1,4 @@
+import { addressMayTry } from "@/lib/address-limit";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { getTranslations } from "next-intl/server";
@@ -10,6 +11,9 @@ export const POST = route(
   "POST /api/auth/reset-password",
   { ns: "apiError" },
   async (request) => {
+    if (!(await addressMayTry(request, "password-reset"))) {
+      return NextResponse.json({ error: (await getTranslations("apiError"))("tooManyRequests") }, { status: 429 });
+    }
     const ta = await getTranslations("auth");
     const te = await getTranslations("apiError");
 

@@ -35,14 +35,14 @@ export const OFFLINE_GUIDE_TRANSLATED = ["de", "en"] as const;
 const de: OfflineGuide = {
   title: "Die Offline-Version",
   intro:
-    "OpenPairing gibt es als einzelne Programmdatei für Windows und Linux. Sie läuft auf deinem Laptop ohne Internet: Turniere, Paarungen, Ergebnisse, Tabellen, Ausdrucke — alles lokal. Mit openpairing.org tauschst du Turniere aus, wenn du wieder online bist.",
+    "OpenPairing gibt es als einzelne Programmdatei für Windows und Linux. Sie läuft auf Ihrem Laptop ohne Internet: Turniere, Paarungen, Ergebnisse, Tabellen, Ausdrucke — alles lokal. Mit openpairing.org tauschen Sie Turniere aus, wenn Sie wieder online sind.",
   sections: [
     {
       id: "download",
       title: "Herunterladen",
       paragraphs: [
         "Auf openpairing.org/download die Datei für Windows (.exe) oder Linux laden. Die Seite nennt die Version, die Größe und die SHA-256-Prüfsumme; wer will, vergleicht sie mit der heruntergeladenen Datei.",
-        "Es ist keine Installation nötig: Die Datei kann überall liegen (Desktop, Downloads, ein USB-Stick). Die Daten liegen getrennt davon im Benutzerordner (Windows: %LOCALAPPDATA%\\OpenPairing\\data, Linux: ~/.local/share/openpairing/data) — oder mit --data-dir <Ordner> an einem Ort deiner Wahl.",
+        "Es ist keine Installation nötig: Die Datei kann überall liegen (Desktop, Downloads, ein USB-Stick). Die Daten liegen getrennt davon im Benutzerordner (Windows: %LOCALAPPDATA%\\OpenPairing\\data, Linux: ~/.local/share/openpairing/data) — oder mit --data-dir <Ordner> an einem Ort Ihrer Wahl.",
       ],
     },
     {
@@ -51,7 +51,7 @@ const de: OfflineGuide = {
       paragraphs: [
         "Windows: Doppelklick auf die .exe. Die Datei trägt keine Signatur eines Herausgebers, den Windows kennt (höchstens OpenPairings eigene, selbst signierte), deshalb zeigt Windows „Der Computer wurde durch Windows geschützt“. Auf „Weitere Informationen“ klicken, dann „Trotzdem ausführen“. Das ist nur beim ersten Start einer neuen Datei nötig.",
         "Linux: die Datei ausführbar machen (chmod +x openpairing-…-linux-x64) und starten.",
-        "Beim ersten Start einer Version entpackt das Programm sich einmalig (mit Fortschrittsanzeige; unter Windows prüft der Virenschutz dabei mit, das dauert etwas länger). Danach öffnet sich der Browser und du bist als Eigentümer dieses Computers angemeldet. Das Konsolenfenster bleibt offen: Es zeigt die Adresse und schließt OpenPairing, wenn du es schließt. Enter im Fenster erzeugt einen neuen Anmeldelink.",
+        "Beim ersten Start einer Version entpackt das Programm sich einmalig (mit Fortschrittsanzeige; unter Windows prüft der Virenschutz dabei mit, das dauert etwas länger). Danach öffnet sich der Browser und Sie sind als Eigentümer dieses Computers angemeldet. Das Konsolenfenster bleibt offen: Es zeigt die Adresse und schließt OpenPairing, wenn Sie es schließen. Enter im Fenster erzeugt einen neuen Anmeldelink.",
         "Ein zweiter Start, während OpenPairing schon läuft, startet keinen zweiten Server, sondern öffnet den laufenden im Browser.",
       ],
     },
@@ -66,7 +66,7 @@ const de: OfflineGuide = {
       id: "verbinden",
       title: "Mit openpairing.org verbinden, Turniere offline nehmen, hochladen",
       paragraphs: [
-        "Unter Offline & Sync: Adresse des Servers und einen persönlichen API-Token eintragen (auf openpairing.org unter Konto → API-Tokens erstellen, Recht „Lesen und Schreiben“). Der Token muss zu einem Schiedsrichterkonto gehören. Danach listet die Seite deine Turniere und Veranstaltungen auf dem Server.",
+        "Unter Offline & Sync: Adresse des Servers und einen persönlichen API-Token eintragen (auf openpairing.org unter Konto → API-Tokens erstellen, Recht „Lesen und Schreiben“). Der Token muss zu einem Schiedsrichterkonto gehören. Danach listet die Seite Ihre Turniere und Veranstaltungen auf dem Server.",
         "„Offline nehmen“ holt ein Turnier (oder eine ganze Veranstaltung) auf den Laptop und sperrt es auf dem Server für Änderungen — so kann nichts doppelt bearbeitet werden. Auf dem Laptop wird gespielt; „Hochladen“ schickt den Stand zum Server (das Turnier bleibt offline), „Einchecken“ schickt ihn und gibt das Turnier auf dem Server wieder frei. Solange eine Verbindung besteht, lädt der Laptop Änderungen auch von selbst hoch.",
         "Ein Turnier, das offline angelegt wurde, lädt „Als neues Turnier hochladen“ auf den Server.",
       ],
@@ -86,7 +86,7 @@ const de: OfflineGuide = {
         "Offline & Sync → „Andere Geräte in diesem Netzwerk zulassen“, dann OpenPairing neu starten. Die Konsole nennt die Adresse (und zeigt einen QR-Code), unter der Handys und Tablets im selben WLAN Tabelle, Paarungen und den Kiosk sehen.",
         "Windows fragt beim ersten Start mit dieser Einstellung „Möchten Sie öffentlichen und privaten Netzwerken den Zugriff auf diese App gestatten?“ (App „OpenPairing“). „Zulassen“ wählen — Haken bei privaten UND öffentlichen Netzwerken, denn das WLAN eines Spiellokals ist oft als öffentlich eingestuft. Wurde die Frage weggeklickt, blockiert Windows still; die Konsole zeigt die zwei Befehle, die das als Administrator beheben.",
         "Zugangszettel: Im Turnier unter Spieler → Zugangszettel drucken. Jeder Zettel hat einen Code und einen QR-Code; damit meldet ein Spieler sich am Handy an und trägt sein Ergebnis ein oder spielt online. Neu ausgeben oder widerrufen beendet den alten Zettel sofort — auch eine bereits laufende Anmeldung und eine offene Online-Partie.",
-        "Ein zweiter Schiedsrichter meldet sich von seinem Gerät aus an, wenn du „Anmeldung von Schiedsrichtern aus dem Netzwerk“ erlaubst. Konten mit Administratorrechten können sich nie über das Netzwerk anmelden.",
+        "Ein zweiter Schiedsrichter meldet sich von seinem Gerät aus an, wenn Sie „Anmeldung von Schiedsrichtern aus dem Netzwerk“ erlauben. Konten mit Administratorrechten können sich nie über das Netzwerk anmelden.",
       ],
     },
     {
@@ -111,7 +111,7 @@ const de: OfflineGuide = {
       id: "statistik",
       title: "Zählung und Update-Hinweis",
       paragraphs: [
-        "Einmal am Tag schickt das Programm, wenn Internet da ist, eine anonyme Kennung, die Version und das Betriebssystem an openpairing.org — damit wir wissen, wie viele Installationen es gibt, und du von neuen Versionen erfährst. Keine Turnier- oder Personendaten. Abschalten: Offline & Sync → „Zählung und Update-Hinweis“, oder für einen Start mit --no-hello.",
+        "Einmal am Tag schickt das Programm, wenn Internet da ist, eine anonyme Kennung, die Version und das Betriebssystem an openpairing.org — damit wir wissen, wie viele Installationen es gibt, und Sie von neuen Versionen erfahren. Keine Turnier- oder Personendaten. Abschalten: Offline & Sync → „Zählung und Update-Hinweis“, oder für einen Start mit --no-hello.",
       ],
     },
     {

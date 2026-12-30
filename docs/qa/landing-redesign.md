@@ -27,8 +27,8 @@ For each (role × page) cell, verify at viewports **375 px**, **768 px**, **1280
 - [ ] **Filter bar — reset**: appears only when filters are dirty. Clicking returns to default state and `/` URL.
 - [ ] **Grid pagination**: prev/next disabled at boundaries. URL `?page=` updates. Card layout collapses to 1 col on 375 px.
 - [ ] **Saved row**: starring a card adds its ID to cookie `op2_saved`; reload preserves the row. Star toggles between filled and outline. Cap of 50 IDs.
-- [ ] **Activity feed**: shows newest-first. Each row links to the tournament. Empty-state message when no activity.
-- [ ] **Leaderboards**: shows top 10 players sorted by points. Empty-state message when no games.
+- [ ] **Activity feed**: newest first, gathered per tournament, at most 8 entries. Each tournament name links to the tournament. Empty-state message when no activity.
+- [ ] **Highlights**: the whole block is missing when there are none.
 - [ ] **Subscribe — iCal**: clicking downloads a `.ics` file. File parses cleanly in Google Calendar / Apple Calendar.
 - [ ] **Subscribe — RSS**: link returns valid XML (W3C feed validator passes).
 - [ ] **Subscribe — copy URL**: clipboard contains the absolute URL.

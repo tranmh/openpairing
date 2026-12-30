@@ -132,8 +132,8 @@ function HistoryTooltip({
             <span
               className={
                 p.delta > 0
-                  ? "ml-1 text-emerald-600 dark:text-emerald-400"
-                  : "ml-1 text-rose-600 dark:text-rose-400"
+                  ? "ml-1 text-emerald-800 dark:text-emerald-400"
+                  : "ml-1 text-rose-800 dark:text-rose-400"
               }
             >
               ({p.delta > 0 ? "+" : ""}

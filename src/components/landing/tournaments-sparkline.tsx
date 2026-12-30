@@ -3,7 +3,6 @@
 import { Area, AreaChart } from "recharts";
 import { useTranslations } from "next-intl";
 import { MeasuredChart } from "@/components/charts/measured-chart";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { TournamentTimeseriesPoint } from "@/lib/landing/types";
 
 const SPARKLINE_HEIGHT = 64;
@@ -11,7 +10,8 @@ const SPARKLINE_HEIGHT = 64;
 /**
  * Compact full-width sparkline of tournaments created per month over the
  * trailing 12 months. No axes, grid, or tooltip — it's a glanceable trend
- * band under the stat strip. Animation is suppressed under reduced-motion.
+ * band under the stat strip. Not animated: the
+ * curve is there at once and whole, also in a screenshot.
  */
 export function TournamentsSparkline({
   points,
@@ -19,14 +19,12 @@ export function TournamentsSparkline({
   points: TournamentTimeseriesPoint[];
 }) {
   const t = useTranslations("landing");
-  const reduced = useReducedMotion();
 
   return (
     <div role="img" aria-label={t("tournamentsPerMonth")} style={{ width: "100%" }}>
       <div
         aria-hidden="true"
         style={{
-          fontFamily: "var(--bg-mono)",
           fontSize: 10,
           letterSpacing: ".18em",
           textTransform: "uppercase",
@@ -50,7 +48,7 @@ export function TournamentsSparkline({
               stroke="var(--bg-accent)"
               fill="var(--bg-accent-lo)"
               strokeWidth={2}
-              isAnimationActive={!reduced}
+              isAnimationActive={false}
             />
           </AreaChart>
         )}

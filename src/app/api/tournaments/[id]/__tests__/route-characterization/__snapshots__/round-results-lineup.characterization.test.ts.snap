@@ -26,6 +26,7 @@ exports[`individual result entry (SWISS) > a first entry: no auto-backup, RESULT
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "g1",
         "isManual": false,
         "koBracketSlot": null,
@@ -56,6 +57,7 @@ exports[`individual result entry (SWISS) > a first entry: no auto-backup, RESULT
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "g2",
         "isManual": false,
         "koBracketSlot": null,
@@ -80,6 +82,7 @@ exports[`individual result entry (SWISS) > a first entry: no auto-backup, RESULT
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "bye",
         "isManual": false,
         "koBracketSlot": null,
@@ -145,6 +148,7 @@ exports[`individual result entry (SWISS) > an override: RESULT_OVERRIDDEN backup
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "g1",
         "isManual": false,
         "koBracketSlot": null,
@@ -175,6 +179,7 @@ exports[`individual result entry (SWISS) > an override: RESULT_OVERRIDDEN backup
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "g2",
         "isManual": false,
         "koBracketSlot": null,
@@ -199,6 +204,7 @@ exports[`individual result entry (SWISS) > an override: RESULT_OVERRIDDEN backup
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "bye",
         "isManual": false,
         "koBracketSlot": null,
@@ -240,7 +246,7 @@ exports[`individual result entry (SWISS) > an override: RESULT_OVERRIDDEN backup
 }
 `;
 
-exports[`knockout later-round block (KO_RESULT_LATER_ROUND) > KNOCKOUT: an override giving a match another winner after round 2 was paired → 409, rolled back 1`] = `
+exports[`knockout later-round block (KO_RESULT_LATER_ROUND) > KNOCKOUT: an override giving a match another winner after round 2 was played → 409, rolled back 1`] = `
 {
   "body": {
     "block": {
@@ -279,6 +285,8 @@ exports[`knockout later-round block (KO_RESULT_LATER_ROUND) > KNOCKOUT: an overr
     "tx.round.findMany {"orderBy":{"roundNumber":"asc"},"select":["id","koBracketType","koManualResolutions","koParentRoundNumber","koRoundIndex","koTiebreakStage","pairingSystem","pairings","roundNumber","stageId","teamPairings","tournamentId","wamPhase"],"where":{"tournamentId":"t1"}}",
     "tx.pairing.update {"data":{"result":"BLACK_WIN"},"where":{"id":"a1"}}",
     "tx.round.findMany {"orderBy":{"roundNumber":"asc"},"select":["id","koBracketType","koManualResolutions","koParentRoundNumber","koRoundIndex","koTiebreakStage","pairingSystem","pairings","roundNumber","stageId","teamPairings","tournamentId","wamPhase"],"where":{"id":{"in":["r1"]}}}",
+    "tx.$queryRaw SELECT "id" FROM "Round" WHERE "id" = ANY(?) ORDER BY "roundNumber", "id" FOR NO KEY UPDATE [["r2"]]",
+    "tx.pairing.findMany {"select":["_count","blackPlayerId","broadcastGame","id","onlineGame","result","whitePlayerId"],"where":{"OR":[{"whitePlayerId":{"in":["p1","p4"]}},{"blackPlayerId":{"in":["p1","p4"]}}],"roundId":{"in":["r2"]}}}",
     "db.$transaction:rollback",
   ],
   "status": 409,
@@ -311,6 +319,7 @@ exports[`knockout later-round block (KO_RESULT_LATER_ROUND) > KNOCKOUT: an overr
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "a1",
         "isManual": false,
         "koBracketSlot": 1,
@@ -341,6 +350,7 @@ exports[`knockout later-round block (KO_RESULT_LATER_ROUND) > KNOCKOUT: an overr
         "broadcastGame": null,
         "chess960Sp": null,
         "createdAt": "<Date>",
+        "encounterResults": null,
         "id": "b1",
         "isManual": false,
         "koBracketSlot": 2,

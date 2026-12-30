@@ -35,7 +35,7 @@ export function HelpHint({ text, label, className, side = "top" }: HelpHintProps
           aria-label={label ?? text}
           title={text}
           className={cn(
-            "inline-flex items-center justify-center align-middle text-[var(--bg-muted)] hover:text-[var(--bg-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bg-accent)] rounded-full transition-colors cursor-help",
+            "-mx-1 -my-[5px] inline-flex size-6 shrink-0 items-center justify-center align-middle text-[var(--bg-muted)] hover:text-[var(--bg-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bg-accent)] rounded-full transition-colors cursor-help",
             className,
           )}
           data-testid="help-hint"

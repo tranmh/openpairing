@@ -31,7 +31,6 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
               fontSize: 10,
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
@@ -70,7 +69,6 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
               fontSize: 10,
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
@@ -118,7 +116,6 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
           <p
             style={{
               marginTop: 6,
-              fontFamily: "var(--bg-mono)",
               fontSize: 11,
               color: "var(--bg-muted)",
             }}
@@ -135,7 +132,6 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
               fontSize: 10,
               color: "var(--bg-muted)",
               letterSpacing: ".14em",

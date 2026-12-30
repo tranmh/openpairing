@@ -6,6 +6,7 @@ import { previewNationalFile } from "@/lib/rating-lists/national-parser";
 import { parseBsb281, type Bsb281ParseResult } from "@/lib/parsers/bsb281";
 import type { MappableField } from "@/lib/rating-lists/constants";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 interface NationalImportProps {
@@ -39,6 +40,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
   const t = useTranslations("ratingList");
   const tc = useTranslations("common");
   const tcsv = useTranslations("csvParser");
+  const local = useFormat();
 
   const FIELD_LABELS: Record<MappableField, string> = {
     name: tcsv("name"),
@@ -278,7 +280,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
     const sample = bsb281Result.entries.slice(0, 10);
     return (
       <div className="bg-form-card">
-        <h4>{t("bsb281PreviewTitle", { fileName })}</h4>
+        <h2>{t("bsb281PreviewTitle", { fileName })}</h2>
 
         {bsb281Result.recordsSkipped > 0 && (
           <p style={{ color: "var(--bg-warn)", fontSize: 12, marginBottom: 10 }}>
@@ -333,7 +335,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
             disabled={bsb281Result.entries.length === 0}
             onClick={handleImport}
           >
-            {t("importEntries", { count: bsb281Result.entries.length.toLocaleString() })}
+            {t("importEntries", { count: local.number(bsb281Result.entries.length) })}
           </button>
         </div>
       </div>
@@ -342,7 +344,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
 
   return (
     <div className="bg-form-card">
-      <h4>{t("mapColumns", { fileName })}</h4>
+      <h2>{t("mapColumns", { fileName })}</h2>
 
       <div style={{ display: "grid", gap: 10, marginBottom: 14 }}>
         {headers.map((header) => (
@@ -433,7 +435,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
           disabled={!isValid}
           onClick={handleImport}
         >
-          {t("importEntries", { count: entryCount.toLocaleString() })}
+          {t("importEntries", { count: local.number(entryCount) })}
         </button>
       </div>
     </div>

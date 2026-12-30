@@ -12,7 +12,7 @@ import { parseSwt } from "@/lib/parsers/swt";
 import { SWT_MAX_FILE_BYTES } from "@/lib/validations/swt-import";
 import { blockPayload } from "@/lib/blocks/response";
 import { overwriteConfirmationBlock, overwriteRefusalBlock, swtParseRefusalResponse } from "@/lib/api/swt";
-import { authed, blocked, blockTranslator, pass, route } from "@/lib/api/route";
+import { authed, blocked, blockTranslator, pass, route, readForm } from "@/lib/api/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -54,7 +54,7 @@ export const POST = route<Params>(
     pass(await requireConfigPermission(permission));
     const tApi = await getTranslations("apiError");
 
-    const formData = await request.formData();
+    const formData = await readForm(request);
     const file = formData.get("file");
     if (!(file instanceof File)) {
       return NextResponse.json({ error: tApi("missingFile") }, { status: 400 });

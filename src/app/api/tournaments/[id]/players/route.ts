@@ -11,6 +11,8 @@ import { createAutoBackup } from "@/lib/backup";
 import { ackSearchParams, parseAcknowledgements } from "@/lib/blocks/acks";
 import { revokeFideMode } from "@/lib/fide-mode";
 import { insertLateEntryByes, lockMissedRounds } from "@/lib/late-entry/apply";
+import { getTranslations } from "next-intl/server";
+import { fixedBoardOwner } from "@/lib/player-fixed-board";
 import { nextStartingRank } from "@/lib/starting-rank";
 import { decideLateEntry } from "@/lib/late-entry/check";
 import { loadLateEntryContext } from "@/lib/late-entry/context";
@@ -119,6 +121,15 @@ export const POST = route<Params>(
       breakGlass: _breakGlass,
       ...validated
     } = body;
+
+    const boardOwner = await fixedBoardOwner(db, id, validated.boardNumberPair);
+    if (boardOwner !== null) {
+      const tApi = await getTranslations("tournamentApi");
+      return NextResponse.json(
+        { error: tApi("fixedBoardTaken", { board: validated.boardNumberPair!, name: boardOwner }) },
+        { status: 400 },
+      );
+    }
 
     // Late entry: if R1 has already been generated, snapshot the player's
     // rating at insert so the seed in finished rounds stays stable. Pre-R1

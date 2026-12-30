@@ -8,10 +8,8 @@ import { getTranslations } from "next-intl/server";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 
 export async function generateMetadata({
   params,
@@ -49,6 +47,7 @@ import { playerListExtrasFor, playerListOptionalColumns } from "@/lib/reports/pl
 import { viewerIsSuperAdmin as loadViewerIsSuperAdmin } from "@/lib/reports/viewer";
 import { parseOfficialDwzAlgorithm } from "@/lib/dwz/official/evaluate-tournament";
 import { inLeagueSeason } from "@/lib/league/season-fact";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export default async function ReportsPage({
   params,
@@ -67,6 +66,7 @@ export default async function ReportsPage({
   if (!session) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
   const {
     type: typeParam,
     round: roundParam,
