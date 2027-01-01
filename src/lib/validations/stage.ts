@@ -1,3 +1,4 @@
+import { SWISS_GROUP_MODES } from "@/lib/swiss-groups/assign";
 import { z } from "zod";
 import { isSystem, isTeamSystem } from "@/lib/tournament-types";
 
@@ -43,6 +44,8 @@ const swissStageConfigSchema = z
     pairingAlgorithm: z.enum(["DUTCH", "BURSTEIN"]).optional(),
     accelerationType: z.enum(["NONE", "BAKU", "STANDARD"]).optional(),
     initialColor: z.enum(["AUTO", "WHITE", "BLACK"]).optional(),
+    groupCount: z.number().int().min(2).max(26).optional(),
+    groupMode: z.enum(SWISS_GROUP_MODES).optional(),
   })
   .strict();
 
@@ -59,9 +62,8 @@ const swissTeamStageConfigSchema = z
 // `groupCount` is the AUTHORED number of round-robin groups; the matching
 // `StageGroup` rows are materialized from it by the stage CRUD routes (see
 // src/lib/stages/groups.ts) and are what `validatePipeline` /
-// `TOP_K_PER_GROUP` count. Only the two round-robin systems accept it — groups
-// are a round-robin concept, and a "grouped Swiss" would be a different pairing
-// system, not a config flag.
+// `TOP_K_PER_GROUP` count. The two round-robin systems and the individual
+// Swiss accept it (src/lib/swiss-groups/: every group paired on its own).
 //
 // Bounds: >= 2 because one group is a plain round-robin, not a grouped stage
 // (a single `StageGroup` row would make the "is this stage grouped" test and
@@ -234,7 +236,7 @@ export const stageCreateSchema = z
     // Planned round count; 0 = derived (KO / placement brackets compute it
     // from the entry size once qualifiers are known — see Stage.rounds
     // comment in prisma/schema.prisma).
-    rounds: z.number().int().min(0).max(99).default(0),
+    rounds: z.number().int().min(0).max(9999).default(0),
     config: stageConfigSchema,
     transitionRule: transitionRuleSchema.nullable(),
   })
@@ -245,7 +247,7 @@ export type StageCreateInput = z.infer<typeof stageCreateSchema>;
 export const stageUpdateSchema = z
   .object({
     name: z.string().trim().min(1).max(200).optional(),
-    rounds: z.number().int().min(0).max(99).optional(),
+    rounds: z.number().int().min(0).max(9999).optional(),
     // A full replacement, same as create — no partial merge of individual
     // config fields, so PATCH never leaves an inconsistent half-updated
     // config for a different `pairingSystem` than the stage was created with.
@@ -290,7 +292,7 @@ export const stageDraftSchema = z
   .object({
     key: z.string().min(1),
     name: z.string().trim().min(1).max(200),
-    rounds: z.number().int().min(0).max(99),
+    rounds: z.number().int().min(0).max(9999),
     config: stageConfigSchema,
     transitionRule: transitionRuleSchema.nullable(),
   })

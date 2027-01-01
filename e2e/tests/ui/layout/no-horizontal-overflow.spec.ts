@@ -39,10 +39,8 @@ import {
 } from "../../../helpers/db-admin";
 import { uniqueEmail, uniqueId, uniqueSlug } from "../../../helpers/unique-id";
 import { locales } from "../../../../src/i18n/config";
-import {
-  inlineNavMinWidth,
-  type InlineNavTier,
-} from "../../../../src/components/nav/inline-nav";
+import { inlineNavMinWidth } from "../../../../src/components/nav/inline-nav";
+import { accountLinks } from "../../../../src/components/nav/nav-links";
 
 const BASE = process.env.BASE_URL || "http://localhost:3000";
 const PASSWORD = "Test123!";
@@ -53,10 +51,8 @@ const PAGE_LOCALES = ["de", "en"] as const;
 const HEADER_WIDTHS = [375, 641, 700, 768, 1024, 1280, 1366, 1440, 1536, 1920] as const;
 /**
  * DE + EN (hand-authored) plus the locales with the widest single-line
- * header once the secondary links sit under "More" (measured, see
- * src/components/nav/inline-nav.ts: hy and el for the public, ARBITER and
- * ADMIN rows, ja and el for the PLAYER and signed-in public rows), the RTL
- * locale and tr (MT stutter once made "Help" ~2000 px wide).
+ * header (measured, see src/components/nav/inline-nav.ts: hy, el, tr, ja) and
+ * the RTL locale (MT stutter once made "Help" ~2000 px wide in tr).
  */
 const HEADER_LOCALES = ["de", "en", "hy", "el", "ja", "ar", "tr"] as const;
 const HEADER_ROLES = ["anonymous", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"] as const;
@@ -64,19 +60,8 @@ const HEADER_ROLES = ["anonymous", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"] 
 const INLINE_FROM_DEFAULT = 1280;
 /** Tablet and narrower: always the hamburger. */
 const HAMBURGER_UP_TO = 1024;
-/**
- * The one measured outlier: the Armenian manager / admin dashboard row
- * (long "Events" / "Rating lists" labels) has its own thresholds
- * (INLINE_NAV_LOCALE_MIN_WIDTH): admin keeps the hamburger at 1280 px;
- * manager is inline at 1280 px only without a classic scrollbar. Either
- * way both are inline from 1366 px, which is what the fixed widths assert;
- * the exact switch is checked by assertHeaderAtThreshold.
- */
-const INLINE_FROM: Record<string, number> = {
-  "ARBITER /tournaments [hy]": 1366,
-  "ADMIN /tournaments [hy]": 1366,
-  "SUPER_ADMIN /tournaments [hy]": 1366,
-};
+/** The one measured outlier (long Armenian labels): inline from 1366 px. */
+const INLINE_FROM: Record<string, number> = { hy: 1366 };
 /** 30 characters: the trigger truncates the name at 10rem, so this is the widest case. */
 const LONG_NAME = "Maximilian Alexander Schneider";
 /** A single-line header measures 53-56 px; a wrapped one is >= 64 px. */
@@ -234,14 +219,6 @@ async function headerState(page: Page): Promise<HeaderState> {
 /** Horizontal padding of `header.bg-top` (2 x 32 px) above the 640 px breakpoint. */
 const HEADER_PADDING_X = 64;
 
-/** The header tier a matrix cell renders (mirrors inlineNavTier in inline-nav.ts). */
-function headerTier(role: (typeof HEADER_ROLES)[number], path: string): InlineNavTier {
-  if (path !== "/tournaments") return role === "anonymous" ? "public" : "publicSignedIn";
-  if (role === "PLAYER") return "dashboardPlayer";
-  if (role === "ARBITER") return "dashboardManager";
-  return "dashboardAdmin";
-}
-
 /** Width of a classic vertical scrollbar on this page (0 with overlay scrollbars). */
 async function scrollbarWidth(page: Page): Promise<number> {
   return page.evaluate(() => window.innerWidth - document.documentElement.clientWidth);
@@ -256,15 +233,14 @@ async function resize(page: Page, width: number): Promise<void> {
 }
 
 /**
- * The tightest inline widths: the row is narrowest right at the tier's
+ * The tightest inline widths: the row is narrowest right at the locale's
  * threshold (content box = threshold, viewport = threshold + 64 px padding
  * + a classic scrollbar if any). Exactly there the inline row must fit on
  * one line; one pixel below, the hamburger takes over. The fixed matrix
- * jumps from 1024 to 1280 and never visits these widths (e.g. 1144 for the
- * 1080 tiers, 1234 for admin).
+ * jumps from 1024 to 1280 and never visits these widths.
  */
-async function assertHeaderAtThreshold(page: Page, label: string, tier: InlineNavTier, locale: string): Promise<void> {
-  const threshold = inlineNavMinWidth(tier, locale);
+async function assertHeaderAtThreshold(page: Page, label: string, locale: string): Promise<void> {
+  const threshold = inlineNavMinWidth(locale);
   const sb = await scrollbarWidth(page);
   const at = threshold + HEADER_PADDING_X + sb;
   for (const [width, inline] of [
@@ -272,7 +248,7 @@ async function assertHeaderAtThreshold(page: Page, label: string, tier: InlineNa
     [at - 1, false],
   ] as const) {
     await resize(page, width);
-    const cell = `${label} @ ${width}px (${tier} threshold ${threshold}${inline ? "" : " - 1"}, scrollbar ${sb})`;
+    const cell = `${label} @ ${width}px (threshold ${threshold}${inline ? "" : " - 1"}, scrollbar ${sb})`;
     const h = await headerState(page);
     expect.soft(h.navVisible, `${cell}: inline nav ${inline ? "visible" : "hidden"}`).toBe(inline);
     expect.soft(h.burgerVisible, `${cell}: hamburger ${inline ? "hidden" : "visible"}`).toBe(!inline);
@@ -423,8 +399,7 @@ test.describe("site header stays on one line", () => {
       page,
     }) => {
       test.setTimeout(240_000);
-      // Signed-in users see two headers: the dashboard one (role-dependent
-      // links) and the public one (public links + mode toggle + user menu).
+      // One bar everywhere: a dashboard page and a public page.
       const paths = role === "anonymous" ? ["/help"] : ["/tournaments", "/help"];
       if (role !== "anonymous") await signInAs(page, role);
       for (const locale of HEADER_LOCALES) {
@@ -433,8 +408,8 @@ test.describe("site header stays on one line", () => {
           await page.setViewportSize({ width: 1280, height: 900 });
           await open(page, path);
           const label = `${role} ${path} [${locale}]`;
-          await assertHeaderOneLine(page, label, INLINE_FROM[label] ?? INLINE_FROM_DEFAULT);
-          await assertHeaderAtThreshold(page, label, headerTier(role, path), locale);
+          await assertHeaderOneLine(page, label, INLINE_FROM[locale] ?? INLINE_FROM_DEFAULT);
+          await assertHeaderAtThreshold(page, label, locale);
         }
       }
     });
@@ -443,7 +418,7 @@ test.describe("site header stays on one line", () => {
 
 test.describe("in-page anchors clear the sticky header", () => {
   for (const role of ["anonymous", "SUPER_ADMIN"] as const) {
-    test(`${role}: /help#mcp lands below the header`, async ({ page }) => {
+    test(`${role}: /help/dev#mcp lands below the header`, async ({ page }) => {
       if (role !== "anonymous") await signInAs(page, role);
       await setLocale(page, "de");
       for (const width of [375, 1280, 1366, 1440]) {
@@ -451,7 +426,7 @@ test.describe("in-page anchors clear the sticky header", () => {
         // Load without the fragment, then follow it in the loaded page: a
         // native fragment navigation, independent of when hydration and the
         // initial-load hash scroll happen.
-        await open(page, "/help");
+        await open(page, "/help/dev");
         await page.evaluate(() => {
           location.hash = "mcp";
         });
@@ -459,7 +434,7 @@ test.describe("in-page anchors clear the sticky header", () => {
         // Wait until the browser has scrolled the target to the top area.
         await expect
           .poll(() => target.evaluate((el) => el.getBoundingClientRect().top), {
-            message: `/help#mcp @ ${width}px: the anchor must scroll into view`,
+            message: `/help/dev#mcp @ ${width}px: the anchor must scroll into view`,
           })
           .toBeLessThan(200);
         const { top, headerBottom } = await target.evaluate((el) => ({
@@ -467,7 +442,7 @@ test.describe("in-page anchors clear the sticky header", () => {
           headerBottom: document.querySelector("header.bg-top")!.getBoundingClientRect().bottom,
         }));
         expect
-          .soft(top, `/help#mcp @ ${width}px [${role}]: target top ${Math.round(top)} is hidden under the header (bottom ${Math.round(headerBottom)})`)
+          .soft(top, `/help/dev#mcp @ ${width}px [${role}]: target top ${Math.round(top)} is hidden under the header (bottom ${Math.round(headerBottom)})`)
           .toBeGreaterThanOrEqual(headerBottom - 1);
       }
     });
@@ -510,7 +485,7 @@ const MORE_NAME = /^(Mehr|More|المزيد)$/;
 test.describe("hamburger reaches everything the inline row shows", () => {
   // Wide screens show the work links inline and the rest under "More";
   // tablets and phones only have the hamburger, so its sheet must carry
-  // exactly the union of both.
+  // exactly the union of both, plus the pages of the account.
   for (const role of HEADER_ROLES) {
     test(`${role}: the 1024 px hamburger sheet equals the 1920 px inline row + "More" menu`, async ({
       page,
@@ -538,7 +513,7 @@ test.describe("hamburger reaches everything the inline row shows", () => {
         const header = page.locator("header.bg-top");
         await expect(header.locator(":scope > nav"), `${cell}: inline nav hidden`).toBeHidden();
         // Reachable without the sheet: language select and user menu.
-        await expect(header.getByRole("combobox", { name: "Language" }), `${cell}: language select`).toBeVisible();
+        await expect(header.getByRole("combobox", { name: /^(Language|Sprache)$/ }), `${cell}: language select`).toBeVisible();
         if (role !== "anonymous") {
           await expect(
             header.getByRole("button", { name: new RegExp(LONG_NAME) }),
@@ -554,12 +529,16 @@ test.describe("hamburger reaches everything the inline row shows", () => {
         }).toPass({ timeout: 30_000 });
         const inSheet = await navEntries(page, '[data-slot="sheet-content"] nav a[href]');
         const key = (e: NavEntry) => `${e.href} ${e.label}`;
-        // Besides the nav links the sheet only carries the login link.
-        const sheetLinks = inSheet.filter((e) => e.href !== "/login");
+        // Besides the bar's links the sheet carries the login link or the account's pages.
+        const account = accountLinks({ role, clubs: !OFFLINE_PROFILE }).map((l) => l.href);
+        if (role !== "anonymous") {
+          expect(inSheet.map((e) => e.href), `${cell}: the account's pages`).toEqual(expect.arrayContaining(account));
+        }
+        const sheetLinks = inSheet.filter((e) => e.href !== "/login" && !account.includes(e.href));
         expect(sheetLinks.map(key).sort(), `${cell}: sheet links = inline + "More" links`).toEqual(
           wide.map(key).sort(),
         );
-        await expect(sheet.getByRole("combobox", { name: "Language" }), `${cell}: language select in the sheet`).toBeVisible();
+        await expect(sheet.getByRole("combobox", { name: /^(Language|Sprache)$/ }), `${cell}: language select in the sheet`).toBeVisible();
 
         // Navigable: every link answers for this session without bouncing
         // to the login page.
@@ -570,7 +549,7 @@ test.describe("hamburger reaches everything the inline row shows", () => {
         }
 
         // And the sheet itself navigates: follow its last link.
-        const last = wide[wide.length - 1];
+        const last = more[more.length - 1];
         await sheet.locator(`nav a[href="${last.href}"]`).click();
         await expect(page, `${cell}: sheet link ${last.href} navigates`).toHaveURL(
           new RegExp(`${last.href.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(\\?|#|$)`),
@@ -588,18 +567,8 @@ const ANALYTICS = [
   "/public/players/perf-gap",
   "/public/players/milestones",
 ];
-/** Dashboard header: directory, analytics and help under "More". */
-const DASHBOARD_MORE = ["/public/players", "/public/players/rankings", ...ANALYTICS, "/help"];
 const OFFLINE_PROFILE = process.env.E2E_PROFILE === "offline";
-/**
- * Dashboard header of a manager (ARBITER and up): the team-league club
- * directory first (`leagueClubs`, managerOnly + hostedOnly in nav-links.ts;
- * the offline profile's header leaves it out).
- */
-const MANAGER_DASHBOARD_MORE = OFFLINE_PROFILE ? DASHBOARD_MORE : ["/league/clubs", ...DASHBOARD_MORE];
-/** The admin tier: in the offline profile also "Offline & Sync" last (`withOfflineNavLink`). */
-const ADMIN_DASHBOARD_MORE = OFFLINE_PROFILE ? [...DASHBOARD_MORE, "/sync"] : MANAGER_DASHBOARD_MORE;
-/** Public header: analytics and site stats under "More". */
+/** Analytics and site stats are under "More", on every page and for everyone. */
 const PUBLIC_MORE = [...ANALYTICS, "/public/stats"];
 
 /** Zero WCAG 2 A/AA violations in the header and, when open, the menu popup. */
@@ -614,17 +583,6 @@ async function expectAxeClean(page: Page, label: string): Promise<void> {
 }
 
 test.describe('"More" menu in the site header', () => {
-  const CELLS: Record<(typeof HEADER_ROLES)[number], Array<{ path: string; more: string[] }>> = {
-    anonymous: [{ path: "/help", more: PUBLIC_MORE }],
-    PLAYER: [
-      { path: "/tournaments", more: DASHBOARD_MORE },
-      { path: "/help", more: PUBLIC_MORE },
-    ],
-    ARBITER: [{ path: "/tournaments", more: MANAGER_DASHBOARD_MORE }],
-    ADMIN: [{ path: "/tournaments", more: ADMIN_DASHBOARD_MORE }],
-    SUPER_ADMIN: [{ path: "/tournaments", more: ADMIN_DASHBOARD_MORE }],
-  };
-
   for (const role of HEADER_ROLES) {
     test(`${role}: opens by click and keyboard, lists exactly the secondary links, navigates, axe clean`, async ({
       page,
@@ -634,7 +592,8 @@ test.describe('"More" menu in the site header', () => {
       await setLocale(page, "de");
       await page.setViewportSize({ width: 1280, height: 900 });
 
-      for (const { path, more } of CELLS[role]) {
+      const more = PUBLIC_MORE;
+      for (const path of role === "anonymous" ? ["/help"] : ["/tournaments", "/help"]) {
         const cell = `${role} ${path} @ 1280px`;
         await open(page, path);
         const trigger = page.locator("header.bg-top > nav").getByRole("button", { name: "Mehr" });
@@ -643,7 +602,7 @@ test.describe('"More" menu in the site header', () => {
         await expect(trigger).toHaveAttribute("aria-haspopup", "menu");
         await expectAxeClean(page, `${cell} (menu closed)`);
 
-        // Click: opens; items are real links, exactly the role's "more" set.
+        // Click: opens; items are real links, exactly the "more" set.
         await openMoreMenu(page, /^Mehr$/);
         const menu = page.getByRole("menu");
         await expect(trigger).toHaveAttribute("aria-expanded", "true");

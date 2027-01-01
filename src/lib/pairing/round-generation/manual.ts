@@ -17,6 +17,7 @@ import {
   type PlanResult,
 } from "./plan";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
+import { loadSwissRoundGroups, writeSwissRoundGroups, type SwissRoundGroups } from "@/lib/swiss-groups/round";
 
 /**
  * The hand-made round (`POST /api/tournaments/[id]/rounds?manual=1`) for all
@@ -43,6 +44,9 @@ import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
  *   the side the arbiter picks, `?bracket=WINNER|LOSER`). The editor's order
  *   numbers its slots, so the normal advancement reads its winners.
  *
+ * - WAM whose groups play a knockout: none. A match belongs to its group by
+ *   its slot, which the editor would number anew.
+ *
  * A PENDING placeholder for the round number (backup restore, a bye request)
  * is reused, locked first, so its exclusions survive.
  */
@@ -55,6 +59,7 @@ export async function generateManualRound(ctx: RoundGenerationContext): Promise<
 /** The hand-made round's plan: the round row's columns and, for Swiss, its bye rows. Reads only. */
 export async function planManualRound(ctx: RoundGenerationContext): Promise<PlanResult> {
   const { stageSystem } = ctx;
+  if (ctx.groupKnockout) return refused(NextResponse.json({ error: ctx.t.tApi("manualRoundNotSupported") }, { status: 400 }));
   if (isSystem(stageSystem, "SWISS")) return planManualSwissRound(ctx);
   if (isSystem(stageSystem, "KNOCKOUT", "KNOCKOUT_TEAM")) return planManualKnockoutRound(ctx);
   if (isSystem(stageSystem, "ROUND_ROBIN", "WAM", "SWISS_TEAM", "RR_TEAM")) {
@@ -87,6 +92,7 @@ export async function persistManualRound(ctx: RoundGenerationContext, plan: Gene
       id: typeof placeholderId === "string" ? placeholderId : null,
       clear: "pairingsAndTeamPairings",
     },
+    beforeRounds: plan.data.groupWrite ? (tx) => writeSwissRoundGroups(tx, plan.data.groupWrite as unknown as SwissRoundGroups["write"]) : undefined,
     // The first knockout bracket round fixes the bracket's length.
     tournamentStep: { kind: "start", ...(typeof koTotalRounds === "number" ? { alsoSet: { koTotalRounds } } : {}) },
     // Swiss: a player withdrawn after the plan seeded their bye row (Phase 4
@@ -207,6 +213,10 @@ async function planManualSwissRound(ctx: RoundGenerationContext): Promise<PlanRe
     (p) => p.active && !excludedPlayerIds.has(p.id) && (rosterIds.size === 0 || rosterIds.has(p.id)),
   );
   if (players.length < 1) return refused(refusalAnswer(ctx, "minOneActivePlayerRequired"));
+  const inGroups = await loadSwissRoundGroups(tournament, ctx.activeStage, ctx.t);
+  if (!inGroups.ok) return inGroups;
+  const { groupOf, write: groupWrite } = inGroups.groups;
+  if (groupOf.size > 0) players.sort((a, b) => (groupOf.get(a.id) ?? 0) - (groupOf.get(b.id) ?? 0));
 
   const requestedByeResult = getByeResult(tournament.pointsForRequestedBye);
 
@@ -241,6 +251,7 @@ async function planManualSwissRound(ctx: RoundGenerationContext): Promise<PlanRe
     placeholderRoundId: placeholder?.id ?? null,
     team: false,
     audit: { mode: MODE_BY_SYSTEM.SWISS },
+    ...(groupWrite ? { groupWrite } : {}),
   });
 }
 

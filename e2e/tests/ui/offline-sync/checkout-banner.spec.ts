@@ -190,14 +190,13 @@ test("the banner on every dashboard page; axe, viewports, de / en / ar; a blocke
   const r2 = await driver.rawRequest("GET", `/api/tournaments/${t.id}/rounds/2`);
   expect(r2.status).toBe(404);
 
-  // ── 3. a foreign (READ_ONLY) arbiter: banner, no Release ──
+  // ── 3. another account: the tournament is closed ──
   const foreignEmail = uniqueEmail("sync-ui-foreign");
   await createUserDirectly({ email: foreignEmail, name: "Foreign Fiona", password: "Test123!", role: "ARBITER" });
   const foreign = await loginInNewContext(browser, foreignEmail);
-  await openPage(foreign, `/tournaments/${t.id}`, () => foreign.getByTestId("checkout-banner"));
-  await expect(foreign.getByTestId("checkout-banner")).toContainText(DEVICE);
-  await expect(foreign.getByTestId("checkout-release")).toHaveCount(0);
-  await expectNoAxeViolations(foreign, '[data-testid="checkout-banner"]');
+  await foreign.goto(`/tournaments/${t.id}`, { timeout: FIRST_LOAD_TIMEOUT });
+  await expect(foreign).toHaveURL(/\/public\/tournaments\//);
+  await expect(foreign.getByTestId("checkout-banner")).toHaveCount(0);
   await foreign.context().close();
 
   // ── 4. public pages: registration works; the portal's result answers "run on site" ──

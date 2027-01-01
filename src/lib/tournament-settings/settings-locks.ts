@@ -7,7 +7,8 @@
  *   (docs/plans/arbiter-flexibility.md, Phase 6);
  * - no type change (convertType does that, with its type-pair-specific reset);
  * - `rounds` never below a round that exists;
- * - the knockout bracket shape and the Chess960 settings are frozen once a
+ * - the knockout bracket shape, the Chess960 settings and the encounter
+ *   settings (several games per Swiss round) are frozen once a
  *   round exists that is not a PENDING placeholder (round-facts.ts);
  * - online play and its time control are frozen while an online game is
  *   running or paused (docs/plans/online-play.md).
@@ -20,11 +21,16 @@
  * `is…Locked` predicates are what the settings form greys out on, so form and
  * server decide alike. Type-only imports: client components import this module.
  */
+import { roundPhasesText } from "@/lib/round-phases/phases";
+import { readRoundSections, readSections } from "@/lib/match-format/sections";
+import { readRoundGames } from "@/lib/knockout/round-games";
 import type { Tournament } from "@/generated/prisma/client";
 import type { BlockInstance } from "@/lib/blocks/response";
 import type { TournamentFormValues } from "@/lib/validations/tournament";
 import { testCopyNotPublicBlock } from "@/lib/test-copy";
+import { ENCOUNTER_DEFAULTS, ENCOUNTER_FIELDS, type EncounterColumns } from "@/lib/encounter/config";
 import { isKnockoutSystem } from "@/lib/tournament-types";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 
 /**
  * Every `tournamentApi` key this module hands to the route: the bare 400 key
@@ -36,6 +42,8 @@ export const SETTINGS_LOCK_MESSAGE_KEYS = [
   "knockoutConfigLockedAfterRound1",
   "chess960ConfigLockedAfterRound1",
   "onlinePlayLockedWhileGamesRun",
+  "encounterSettingsLockedAfterRound1",
+  "roundPhasesLockedAfterRound1",
 ] as const;
 
 // ── Predicates shared with the settings form ──
@@ -59,14 +67,51 @@ export function isKoBracketShapeLocked(hasRounds: boolean, hasBracketRounds = ha
 
 /** Whether the request changes the bracket shape (a field it does not name is no change). */
 export function changesKoBracketShape(
-  current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod">,
-  next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod">,
+  current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod"> & {
+    koRoundGames?: unknown;
+    isMatch?: boolean;
+    matchFirstWhite?: string;
+    matchSections?: unknown;
+    koRoundSections?: unknown;
+    koAllStartUpper?: boolean;
+    koUpperStartCount?: number | null;
+    koLowerStartCount?: number | null;
+    koGrandFinalMode?: string | null;
+  },
+  next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod" | "koRoundGames"> &
+    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koUpperStartCount" | "koLowerStartCount" | "koGrandFinalMode" | "isMatch" | "matchFirstWhite" | "matchSections" | "koRoundSections">>,
 ): boolean {
   return (
     (next.koGamesPerMatch !== undefined && next.koGamesPerMatch !== current.koGamesPerMatch) ||
     (next.koBracketFormat !== undefined && next.koBracketFormat !== current.koBracketFormat) ||
-    (next.koSeedingMethod !== undefined && next.koSeedingMethod !== current.koSeedingMethod)
+    (next.koSeedingMethod !== undefined && next.koSeedingMethod !== current.koSeedingMethod) ||
+    // Double elimination: who starts where and whether the grand final may be played twice.
+    (next.koAllStartUpper !== undefined && next.koAllStartUpper !== (current.koAllStartUpper ?? true)) ||
+    (next.koUpperStartCount !== undefined && next.koUpperStartCount !== (current.koUpperStartCount ?? null)) ||
+    (next.koLowerStartCount !== undefined && next.koLowerStartCount !== (current.koLowerStartCount ?? null)) ||
+    (current.koBracketFormat === "DOUBLE_ELIMINATION" &&
+      next.koGrandFinalMode !== undefined &&
+      (next.koGrandFinalMode ?? "SINGLE_FINAL") !== (current.koGrandFinalMode ?? "SINGLE_FINAL")) ||
+    (next.isMatch !== undefined && next.isMatch !== (current.isMatch ?? false)) ||
+    (next.matchFirstWhite !== undefined && next.matchFirstWhite !== (current.matchFirstWhite ?? "FIRST")) ||
+    // The sections of a paired round change on the same route as its number of games.
+    (next.matchSections !== undefined && sectionsText(next.matchSections) !== sectionsText(current.matchSections)) ||
+    (next.koRoundSections !== undefined && roundSectionsText(next.koRoundSections) !== roundSectionsText(current.koRoundSections)) ||
+    // Once paired, a round's own number changes on its own route (knockout-games), which adds and drops the games.
+    (next.koRoundGames !== undefined && roundGamesText(next.koRoundGames) !== roundGamesText(current.koRoundGames))
   );
+}
+
+function sectionsText(value: unknown): string {
+  return JSON.stringify(readSections(value));
+}
+
+function roundSectionsText(value: unknown): string {
+  return JSON.stringify(Object.entries(readRoundSections(value)).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function roundGamesText(value: unknown): string {
+  return JSON.stringify(Object.entries(readRoundGames(value)).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 /**
@@ -75,6 +120,28 @@ export function changesKoBracketShape(
  */
 export function isChess960SettingsLocked(hasRounds: boolean): boolean {
   return hasRounds;
+}
+
+/**
+ * The encounter settings (several games per Swiss round,
+ * docs/plans/swiss-encounters.md) are locked (ENCOUNTER_SETTINGS_LOCKED) once
+ * a round exists: the rounds were paired on the points they give, and the
+ * single games entered belong to that number of games.
+ */
+export function isEncounterSettingsLocked(hasRounds: boolean): boolean {
+  return hasRounds;
+}
+
+/** Whether the request changes an encounter setting (a field it does not name is no change). */
+export function changesEncounterSettings(
+  current: Partial<EncounterColumns>,
+  next: Partial<EncounterColumns>,
+): boolean {
+  return (
+    ENCOUNTER_FIELDS.some((field) => next[field] !== undefined && next[field] !== (current[field] ?? ENCOUNTER_DEFAULTS[field])) ||
+    // Once paired, the formats and weights change on the route of the games (knockout-games), after a warning.
+    (next.encounterSections !== undefined && sectionsText(next.encounterSections) !== sectionsText(current.encounterSections))
+  );
 }
 
 /**
@@ -119,6 +186,7 @@ export type SettingsLockCurrent = Pick<
   | "eventId"
   | "koGamesPerMatch"
   | "koBracketFormat"
+  | "wamGameForm"
   | "koSeedingMethod"
   | "chess960"
   | "chess960Mode"
@@ -126,7 +194,8 @@ export type SettingsLockCurrent = Pick<
   | "onlinePlay"
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
->;
+> &
+  Partial<EncounterColumns> & { roundPhases?: unknown };
 
 /** The validated request (the stored row with the body's fields over it). */
 export type SettingsLockNext = Pick<
@@ -135,6 +204,7 @@ export type SettingsLockNext = Pick<
   | "rounds"
   | "koGamesPerMatch"
   | "koBracketFormat"
+  | "wamGameForm"
   | "koSeedingMethod"
   | "chess960"
   | "chess960Mode"
@@ -142,7 +212,8 @@ export type SettingsLockNext = Pick<
   | "onlinePlay"
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
->;
+> &
+  Partial<EncounterColumns> & { roundPhases?: unknown };
 
 /** What the rounds of the tournament say, read once by the route. */
 export interface SettingsRoundFacts {
@@ -228,7 +299,7 @@ export function checkSettingsStructure(
 /**
  * The locks after the FIDE-mode rules, in order: the knockout bracket shape
  * (a knockout type, or a round of an appended bracket stage), then Chess960,
- * then online play (running games). A field the request does not name
+ * then the encounter settings, then online play (running games). A field the request does not name
  * never counts as a change.
  */
 export function checkSettingsLocks(
@@ -247,8 +318,10 @@ export function checkSettingsLocks(
   // generated yet, so editing them carries no historical-data risk.
   // A knockout type: any round. Every other type: a round of an appended
   // bracket stage (review finding 5), by the round's stage system.
-  const hasBracketRounds = isKnockoutSystem(next.type) ? hasRounds : (facts.bracketRoundCount ?? 0) > 0;
-  if (changesKoBracketShape(current, next) && isKoBracketShapeLocked(hasRounds, hasBracketRounds)) {
+  const hasBracketRounds = isKnockoutSystem(next.type) || isGroupKnockout({ type: next.type, wamGameForm: next.wamGameForm ?? current.wamGameForm }) ? hasRounds : (facts.bracketRoundCount ?? 0) > 0;
+  // How the groups of a WAM play: the rounds were paired for it.
+  const changesGameForm = next.wamGameForm !== undefined && next.wamGameForm !== (current.wamGameForm ?? "ROUND_ROBIN");
+  if ((changesKoBracketShape(current, next) && isKoBracketShapeLocked(hasRounds, hasBracketRounds)) || (changesGameForm && hasRounds)) {
     // Explained (final review): reset (every round goes) or a copy.
     return { code: "KO_BRACKET_LOCKED", error: { ns: "tournamentApi", key: "knockoutConfigLockedAfterRound1" } };
   }
@@ -268,6 +341,21 @@ export function checkSettingsLocks(
     // Explained (final review): reset, a copy, or a round's position
     // overridden on the pairings page.
     return { code: "CHESS960_LOCKED", error: { ns: "tournamentApi", key: "chess960ConfigLockedAfterRound1" } };
+  }
+
+  // Encounters: the rounds paired so far depend on their points, and the
+  // single games on their number. Explained: reset or a copy.
+  if (changesEncounterSettings(current, next) && isEncounterSettingsLocked(hasRounds)) {
+    return {
+      code: "ENCOUNTER_SETTINGS_LOCKED",
+      error: { ns: "tournamentApi", key: "encounterSettingsLockedAfterRound1" },
+    };
+  }
+
+  // The sections of rounds: the rounds played were stamped with their format
+  // and paired on their weight.
+  if (hasRounds && next.roundPhases !== undefined && roundPhasesText(next.roundPhases) !== roundPhasesText(current.roundPhases)) {
+    return { code: "ROUND_PHASES_LOCKED", error: { ns: "tournamentApi", key: "roundPhasesLockedAfterRound1" } };
   }
 
   // Online play and its time control while a game runs (or is paused): its

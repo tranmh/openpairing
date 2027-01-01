@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -35,6 +36,8 @@ export default async function PublicPlayersPage({
   const { slugOrId } = await params;
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
+  // One list of entrants for all stages.
+  if (chrome.firstStagePath) redirect(`${chrome.firstStagePath}/players`);
 
   const tp = await getTranslations("player");
   const tc = await getTranslations("common");
@@ -148,7 +151,7 @@ export default async function PublicPlayersPage({
                       {p.title ? (
                         <span
                           className="bg-tag muted"
-                          style={{ padding: "2px 7px", fontSize: 9 }}
+                          style={{ padding: "2px 7px", fontSize: "0.5625rem" }}
                         >
                           {p.title}
                         </span>
@@ -166,7 +169,7 @@ export default async function PublicPlayersPage({
                       {!p.active && (
                         <span
                           className="bg-tag muted"
-                          style={{ padding: "2px 7px", fontSize: 9, marginLeft: 8 }}
+                          style={{ padding: "2px 7px", fontSize: "0.5625rem", marginLeft: 8 }}
                         >
                           {tp("inactive")}
                         </span>

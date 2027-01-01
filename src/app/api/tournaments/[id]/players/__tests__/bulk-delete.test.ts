@@ -1,6 +1,7 @@
 /// <reference types="vitest/globals" />
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
+vi.mock("@/lib/score-sheets/store", () => ({ deleteSheetsOf: vi.fn() }));
 vi.mock("next/server", () => ({
   NextResponse: {
     json: vi.fn((body: unknown, init?: { status?: number }) => ({

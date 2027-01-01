@@ -20,6 +20,10 @@ vi.mock("@/lib/notify/notify-admin", () => ({
 }));
 
 const mockResolve = vi.fn();
+// Signed out; no limits here (src/lib/registration/__tests__/self-registration.pglite.test.ts has both).
+vi.mock("@/lib/auth", () => ({ auth: async () => null }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true, mailboxMayTry: async () => true }));
+vi.mock("@/lib/rounds/lock", () => ({ lockTournamentRow: async () => null }));
 vi.mock("@/lib/public/resolve-public-tournament", () => ({
   resolvePublicTournamentForApi: (...a: unknown[]) => mockResolve(...a),
 }));
@@ -52,6 +56,9 @@ const mockTeamRegFindMany = vi.fn();
 const mockTransaction = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     teamRegistration: { findMany: (...a: unknown[]) => mockTeamRegFindMany(...a) },
     $transaction: (...a: unknown[]) => mockTransaction(...a),
   },
@@ -72,6 +79,7 @@ beforeEach(() => {
   mockResolve.mockResolvedValue({
     id: "t1",
     type: "SWISS_TEAM",
+    status: "SETUP",
     registrationOpen: true,
     allowTeamRegistration: true,
     registrationDeadline: null,
@@ -84,7 +92,7 @@ beforeEach(() => {
 describe("POST /register error contract", () => {
   it("an unexpected failure → 500 common.internalServerError with an admin alert", async () => {
     mockFindOrCreate.mockRejectedValue(new Error("db down"));
-    const res = (await registerPOST(request({}), params)) as unknown as Res;
+    const res = (await registerPOST(request({ name: "Anna", acceptedPrivacyVersion: "v1" }), params)) as unknown as Res;
     expect(res.status).toBe(500);
     expect(res.body).toEqual({ error: "common.internalServerError" });
     expect(vi.mocked(notifyAdmin).mock.calls[0][0]).toMatchObject({

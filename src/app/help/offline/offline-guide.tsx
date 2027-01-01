@@ -56,7 +56,7 @@ export function OfflineGuideView({ guide, lang, translated }: { guide: OfflineGu
         </h2>
         <p style={muted}>{guide.exitCodesIntro}</p>
         <div style={{ overflowX: "auto" }}>
-          <table data-testid="offline-guide-exit-codes" style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
+          <table data-testid="offline-guide-exit-codes" style={{ borderCollapse: "collapse", width: "100%", fontSize: "0.875rem" }}>
             <thead>
               <tr>
                 <th scope="col" style={cell}>{guide.exitCodeColumns.code}</th>

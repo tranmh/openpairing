@@ -91,7 +91,8 @@ test.describe("Arbiter setup — create + access for all tournament types", () =
       expect(created.id).toBeTruthy();
       expect(created.type).toBe(spec.type);
       expect(created.status).toBe("SETUP");
-      expect(created.rounds).toBe(config.rounds);
+      // The rounds of a WAM follow from its groups (four players: three rounds).
+      expect(created.rounds).toBe(spec.type === "WAM" ? 3 : config.rounds);
 
       // Round-trip via GET — confirms the row was persisted, not just echoed.
       const fetched = await driver.getTournament(created.id);
@@ -109,7 +110,7 @@ test.describe("Arbiter setup — create + access for all tournament types", () =
       expect(updated.name).toContain("— edited");
     });
 
-    test(`${spec.type} is read-only for a different arbiter (GET 200, PUT 403)`, async ({
+    test(`${spec.type} is closed to a different account (GET 403, PUT 403)`, async ({
       driver,
       arbiterFactory,
     }) => {
@@ -117,18 +118,12 @@ test.describe("Arbiter setup — create + access for all tournament types", () =
 
       const second = await arbiterFactory();
 
-      // GET — since the arbiter read-only feature, every arbiter may VIEW
-      // every tournament (requireTournamentReadAccess), with secrets
-      // stripped from the payload.
       const getRes = await second.driver.rawRequest(
         "GET",
         `/api/tournaments/${created.id}`,
       );
-      expect(getRes.status).toBe(200);
-      const body = getRes.body as { registrationToken?: unknown };
-      expect(body.registrationToken).toBeUndefined();
+      expect(getRes.status).toBe(403);
 
-      // PUT — mutations stay blocked (requireTournamentAccess unchanged).
       const putRes = await second.driver.rawRequest(
         "PUT",
         `/api/tournaments/${created.id}`,

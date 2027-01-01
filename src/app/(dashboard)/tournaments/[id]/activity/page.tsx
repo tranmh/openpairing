@@ -9,10 +9,9 @@ import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -37,6 +36,7 @@ export default async function TournamentActivityPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
@@ -90,7 +90,7 @@ export default async function TournamentActivityPage({
         <h2 className="bg-h2" style={{ marginBottom: 6 }}>
           {t("title")}
         </h2>
-        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginBottom: 18 }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginBottom: 18 }}>
           {t("subtitle")}
         </p>
         <AuditTable tournamentId={id} canExportCsv={access.access === "OWNER"} />

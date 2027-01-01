@@ -274,7 +274,7 @@ describe("call_api", () => {
     expect(JSON.parse(Buffer.from(blob, "base64").toString("utf8"))).toEqual({ version: 1 });
   });
 
-  it("lets a PLAYER token reach /api/me routes but not tournament routes", async () => {
+  it("lets a token below the read tier reach /api/me routes but not tournament routes", async () => {
     const ctx = makeCtx({ auth: "player", responses: { "GET /api/me/profile": json({ id: "u_player" }) } });
     expect((await run(callApi, { method: "GET", path: "/api/me/profile" }, ctx)).isError).toBeFalsy();
     const denied = await run(callApi, { method: "GET", path: "/api/tournaments/t1" }, ctx);

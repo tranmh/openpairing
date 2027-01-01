@@ -286,9 +286,9 @@ describe("buildRatingReportData", () => {
 // ─── Registry ───────────────────────────────────────────────────────────────
 
 describe("EXCEL_REPORTS / getExcelReport", () => {
-  const WITHOUT_BUILDER = ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz"];
+  const WITHOUT_BUILDER = ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz", "upsets"];
 
-  it("has a builder for every report type except the five print-only ones", () => {
+  it("has a builder for every report type except the six print-only ones", () => {
     expect(
       Object.entries(EXCEL_REPORTS)
         .filter(([, entry]) => entry !== null)
@@ -332,7 +332,7 @@ describe("EXCEL_REPORTS is self-describing", () => {
     }
     expect(
       REPORT_TYPES.map((r) => r.key).filter((key) => registry[key] === null).sort(),
-    ).toEqual(["game-protocols", "match-protocols", "name-cards", "official-dwz", "prize-list"]);
+    ).toEqual(["game-protocols", "match-protocols", "name-cards", "official-dwz", "prize-list", "upsets"]);
   });
 
   it("flags the whole-tournament tables (stage workbook on pipelines, KO gate, bulk skip)", () => {

@@ -113,16 +113,6 @@ exports[`PUT { action: setStatus } > the status it already has: 200, nothing wri
 }
 `;
 
-exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > a PLAYER: 403; anonymous: 401 1`] = `
-{
-  "body": {
-    "error": "apiError.unauthorized",
-  },
-  "log": [],
-  "status": 401,
-}
-`;
-
 exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > a foreign arbiter (read-only access): 403 1`] = `
 {
   "body": {
@@ -140,6 +130,16 @@ exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > an O
   },
   "log": [],
   "status": 403,
+}
+`;
+
+exports[`PUT guards (requireTournamentAccess → requireConfigPermission) > an unknown role: 403; anonymous: 401 1`] = `
+{
+  "body": {
+    "error": "apiError.unauthorized",
+  },
+  "log": [],
+  "status": 401,
 }
 `;
 

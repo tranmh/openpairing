@@ -348,11 +348,11 @@ describe("KNOCKOUT: a result changed after the next round was paired from it", (
     koMatch(w, r1, 2, "C", "D", 1);
     return { w, r1 };
   }
-  async function withFinal(seq1: string, seq2: string, finalists: [string, string]) {
+  async function withFinal(seq1: string, seq2: string, finalists: [string, string], finalResult: GameResult = "DRAW") {
     const { w, r1 } = semis();
     await enter(w, r1, [...seqResults(1, seq1), ...seqResults(2, seq2)]);
     const r2 = addRound(w, 2, { koBracketType: "WINNER", koRoundIndex: 1 });
-    addGame(w, r2, "final", finalists[0], finalists[1], { koBracketSlot: 1, koMatchNumber: 1 });
+    addGame(w, r2, "final", finalists[0], finalists[1], { koBracketSlot: 1, koMatchNumber: 1, result: finalResult });
     await reopenRoundTx(fakeTx(w), r1.id);
     return { w, r1 };
   }
@@ -376,6 +376,17 @@ describe("KNOCKOUT: a result changed after the next round was paired from it", (
     } else {
       expect(out).toMatchObject({ ok: true, overrideCount: 1 });
     }
+  });
+
+  it("the final not played yet: the new winner takes the seat (decision 2026-12-30)", async () => {
+    const { w, r1 } = await withFinal("1", "1", ["A", "C"], "NOT_PLAYED");
+    expect(await enter(w, r1, [["s1g1", "BLACK_WIN"]], { overridesBefore: 1 })).toMatchObject({ ok: true, overrideCount: 1 });
+    expect(w.games.find((g) => g.id === "final")).toMatchObject({ whitePlayerId: "B", blackPlayerId: "C" });
+  });
+
+  it("the final not played yet, the result only cleared: refused (nobody to seat)", async () => {
+    const { w, r1 } = await withFinal("1", "1", ["A", "C"], "NOT_PLAYED");
+    expect(await enter(w, r1, [["s1g1", "NOT_PLAYED"]], { overridesBefore: 1 })).toMatchObject({ ok: false, code: "BLOCKED" });
   });
 
   it("the last round of the bracket (no later round) can be changed freely", async () => {

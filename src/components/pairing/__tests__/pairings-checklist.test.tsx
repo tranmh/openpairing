@@ -5,7 +5,7 @@ import type { ChecklistEntry } from "@/lib/checklist/build-checklist";
 // PairingsChecklist has zero direct coverage. Its only hook is
 // useTranslations (globally mocked in src/test/setup-intl.ts as
 // `(key) => "namespace.key"`), so it can be called directly as a plain
-// function — same direct-call technique as bracket-tree.test.tsx — without
+// function — without
 // rendering via ReactDOM (this project has no jsdom).
 
 import { PairingsChecklist } from "../pairings-checklist";

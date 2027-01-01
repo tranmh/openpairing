@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Check, X, ChevronDown, ChevronRight } from "lucide-react";
@@ -58,6 +59,7 @@ export function TeamRegistrationTable({
   const t = useTranslations("registration");
   const tc = useTranslations("common");
   const tp = useTranslations("player");
+  const format = useFormat();
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
 
@@ -138,7 +140,7 @@ export function TeamRegistrationTable({
                         <span
                           style={{
                             display: "block",
-                            fontSize: 11,
+                            fontSize: "0.6875rem",
                             fontWeight: 400,
                             color: "var(--bg-muted)",
                           }}
@@ -163,7 +165,7 @@ export function TeamRegistrationTable({
                     className="hidden md:table-cell print:table-cell"
                     style={{ color: "var(--bg-muted)" }}
                   >
-                    {new Date(reg.createdAt).toLocaleDateString()}
+                    {format.date(reg.createdAt)}
                   </td>
                   <td className="right print:hidden">
                     {reg.status === "PENDING" && (
@@ -194,7 +196,7 @@ export function TeamRegistrationTable({
                   <tr key={`${reg.id}-roster`}>
                     <td className="print:hidden"></td>
                     <td colSpan={6} style={{ padding: "8px 14px" }}>
-                      <table className="bg-table" style={{ fontSize: 12 }}>
+                      <table className="bg-table" style={{ fontSize: "0.75rem" }}>
                         <thead>
                           <tr>
                             <th style={{ width: 60 }}>{t("board")}</th>
@@ -221,7 +223,7 @@ export function TeamRegistrationTable({
                         </tbody>
                       </table>
                       {reg.status === "REJECTED" && reg.rejectionNote && (
-                        <p style={{ margin: "8px 0 0", fontSize: 12, color: "var(--bg-err)" }}>
+                        <p style={{ margin: "8px 0 0", fontSize: "0.75rem", color: "var(--bg-err)" }}>
                           {reg.rejectionNote}
                         </p>
                       )}

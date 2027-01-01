@@ -1,4 +1,4 @@
-import { formatScore } from "@/lib/reports/format";
+import { useFormat } from "@/i18n/use-format";
 
 /**
  * Keep only the entries for rounds `<= roundNumber`. A result (or a bye
@@ -37,6 +37,7 @@ export function ScoreBefore({
   score: number | undefined;
   label: string;
 }) {
+  const format = useFormat();
   if (score === undefined) return null;
   return (
     <span
@@ -53,7 +54,7 @@ export function ScoreBefore({
     >
       <span aria-hidden="true">· </span>
       <span className="sr-only">{label}: </span>
-      {formatScore(score)}
+      {format.score(score)}
     </span>
   );
 }

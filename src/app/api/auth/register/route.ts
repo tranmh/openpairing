@@ -5,19 +5,19 @@ import { db } from "@/lib/db";
 import { z } from "zod";
 import { notifyUserRegistered } from "@/lib/notify/notify-user-registered";
 import { consumeRateLimit } from "@/lib/rate-limit";
+import { emailEquals, normalizeEmail } from "@/lib/email/address";
+import { ACCOUNT_ROLE } from "@/lib/roles";
 import { isUniqueViolation, parseBody, route } from "@/lib/api/route";
 
-// Self-registration may select PLAYER (default) or ARBITER.
-// ADMIN is intentionally excluded — promotion to ADMIN must go through
-// another ADMIN via the admin user-table, never via anonymous signup.
+// One kind of account (docs/plans/one-account.md). A `role` in the body is
+// ignored: promotion to ADMIN goes through another admin, never through signup.
 const registerSchema = z.object({
   name: z.string().min(1, "Name is required").max(100),
-  email: z.string().email("Invalid email"),
+  email: z.string().trim().email("Invalid email").transform(normalizeEmail),
   password: z
     .string()
     .min(8, "Password must be at least 8 characters")
     .max(128),
-  role: z.enum(["PLAYER", "ARBITER"]).default("PLAYER"),
 });
 
 // Persisted rate limit: max 5 registration attempts per IP per 15 minutes.
@@ -43,14 +43,14 @@ export const POST = route(
       );
     }
 
-    const { name, email, password, role } = await parseBody(
+    const { name, email, password } = await parseBody(
       request,
       registerSchema,
       { ns: "apiError", key: "validationFailed" },
       { ns: "apiError", key: "invalidRequestBody" },
     );
 
-    const existing = await db.user.findUnique({ where: { email } });
+    const existing = await db.user.findFirst({ where: { email: emailEquals(email) }, select: { id: true } });
     if (existing) {
       return NextResponse.json(
         { error: ta("emailAlreadyRegistered") },
@@ -61,10 +61,7 @@ export const POST = route(
     const passwordHash = await bcrypt.hash(password, 12);
     try {
       await db.user.create({
-        // `role` is constrained by the Zod schema to PLAYER | ARBITER (default
-        // PLAYER); ADMIN is rejected with 400. Schema-level User.role default
-        // (ARBITER) is irrelevant here because we always pass it explicitly.
-        data: { name, email, passwordHash, role },
+        data: { name, email, passwordHash, role: ACCOUNT_ROLE },
       });
     } catch (err) {
       // Two concurrent signups for the same email both pass the findUnique
@@ -80,7 +77,7 @@ export const POST = route(
     }
 
     const totalUsers = await db.user.count();
-    void notifyUserRegistered({ name, email, role, totalUsers });
+    void notifyUserRegistered({ name, email, totalUsers });
 
     return NextResponse.json({ success: true }, { status: 201 });
   },

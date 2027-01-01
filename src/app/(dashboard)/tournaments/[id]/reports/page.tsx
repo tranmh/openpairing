@@ -8,10 +8,8 @@ import { getTranslations } from "next-intl/server";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 
 export async function generateMetadata({
   params,
@@ -30,7 +28,11 @@ export async function generateMetadata({
   };
 }
 import { isTeamTournament as _isTeamTournament } from "@/lib/tournament-types";
-import { isTeamTournament } from "@/lib/tournament-types";
+import { isSystem, isTeamTournament } from "@/lib/tournament-types";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { GroupTrees } from "@/components/wam/group-trees";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { wamGroupView } from "@/lib/wam/group-view";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { parseLayoutColumns } from "@/lib/reports/layout";
 import { isCustomizable } from "@/lib/reports/column-defaults";
@@ -49,6 +51,7 @@ import { playerListExtrasFor, playerListOptionalColumns } from "@/lib/reports/pl
 import { viewerIsSuperAdmin as loadViewerIsSuperAdmin } from "@/lib/reports/viewer";
 import { parseOfficialDwzAlgorithm } from "@/lib/dwz/official/evaluate-tournament";
 import { inLeagueSeason } from "@/lib/league/season-fact";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export default async function ReportsPage({
   params,
@@ -61,18 +64,21 @@ export default async function ReportsPage({
     bulk?: string;
     reports?: string;
     algorithm?: string;
+    group?: string;
   }>;
 }) {
   const session = await auth();
   if (!session) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
   const {
     type: typeParam,
     round: roundParam,
     bulk: bulkParam,
     reports: reportsParam,
     algorithm: algorithmParam,
+    group: groupParam,
   } = await searchParams;
 
   // The SUPER_ADMIN-only report (the DWZ engine test), by the database role.
@@ -159,6 +165,9 @@ export default async function ReportsPage({
   const isTeamReport = _isTeamTournament(tournament.type);
   const completedCount = completedRounds.length;
 
+  // WAM: the crosstable of one group (`?group=`), as in the pairings and the standings.
+  const wamView = isSystem(tournament.type, "WAM") && reportType === "crosstable" && bulkParam !== "true" ? wamGroupView(tournament.players, groupParam) : null;
+
   const ctx: ReportViewContext = {
     id,
     tournament,
@@ -169,6 +178,7 @@ export default async function ReportsPage({
     allPlayersForStats,
     viewerIsSuperAdmin,
     officialDwzAlgorithm: parseOfficialDwzAlgorithm(algorithmParam),
+    wamGroup: wamView?.selected ?? null,
   };
 
   return (
@@ -206,8 +216,11 @@ export default async function ReportsPage({
         leagueSeason={inLeagueSeason(tournament) || undefined}
       />
 
+      {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
       {bulkParam === "true" && reportsParam ? (
         <BulkPrintContent reportsParam={reportsParam} ctx={ctx} />
+      ) : wamView && isGroupKnockout(tournament) ? (
+        <GroupTrees tournamentId={id} group={wamView.selected} />
       ) : (
         <>
           {getReportView(reportType)?.render(ctx, {

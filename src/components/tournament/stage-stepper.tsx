@@ -85,7 +85,7 @@ export function StageStepperItem({
         border: `1px solid ${item.current ? "var(--bg-accent)" : "var(--bg-rule)"}`,
         background: item.current ? "var(--bg-accent-lo)" : "transparent",
         color: item.status === "PENDING" ? "var(--bg-muted)" : "inherit",
-        fontSize: 12,
+        fontSize: "0.75rem",
         whiteSpace: "nowrap",
       }}
     >
@@ -94,7 +94,7 @@ export function StageStepperItem({
       {item.isPlayoff && (
         <span
           style={{
-            fontSize: 10,
+            fontSize: "0.625rem",
             textTransform: "uppercase",
             letterSpacing: 0.5,
             color: "var(--bg-muted)",
@@ -103,7 +103,7 @@ export function StageStepperItem({
           {t("stepper.playoffBadge")}
         </span>
       )}
-      <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+      <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
         {t(`stepper.status.${item.status}`)}
         {item.roundCount > 0
           ? ` · ${t("stepper.roundsPlayed", { count: item.roundCount })}`
@@ -163,7 +163,7 @@ export function StageReopenButton({
         aria-label={`${t("stepper.reopen")} — ${stage.name}`}
         title={t("stepper.reopen")}
         onClick={() => setOpen(true)}
-        style={{ padding: "0 6px", height: 20, fontSize: 11 }}
+        style={{ padding: "0 6px", height: 20, fontSize: "0.6875rem" }}
       >
         <Undo2 size={12} aria-hidden />
       </button>

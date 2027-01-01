@@ -32,7 +32,7 @@ export default async function DownloadRoute() {
   const locale = await getLocale();
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <DownloadPage view={view} locale={locale} />
     </div>
   );

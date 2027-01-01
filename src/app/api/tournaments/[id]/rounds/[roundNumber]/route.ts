@@ -1,6 +1,8 @@
+import { KO_GAMES_SELECT } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireTournamentAccess, requireTournamentReadAccess } from "@/lib/auth-helpers";
+import { ENCOUNTER_SELECT } from "@/lib/encounter/config";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { getTranslations } from "next-intl/server";
 import { authed, parseRoundNumber, route } from "@/lib/api/route";
@@ -10,6 +12,7 @@ import { reopenRound } from "./_actions/reopen";
 import { forceCompleteRound } from "./_actions/force-complete";
 import { editLineup } from "./_actions/edit-lineup";
 import { enterIndividualResults, enterTeamResults } from "./_actions/enter-results";
+import { ackSearchParams } from "@/lib/blocks/acks";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { deleteRound } from "./_actions/delete-round";
 
@@ -82,7 +85,7 @@ export const PATCH = route<Params>(
     // Determine tournament type for routing
     const tournament = await db.tournament.findUnique({
       where: { id },
-      select: { type: true, koGamesPerMatch: true, leagueLineups: true },
+      select: { type: true, ...KO_GAMES_SELECT, leagueLineups: true, ...ENCOUNTER_SELECT },
     });
 
     if (tournament?.type && isTeamTournament(tournament.type)) {
@@ -97,7 +100,7 @@ export const PATCH = route<Params>(
       return enterTeamResults(ctx, body, { lineupDivision });
     }
 
-    return enterIndividualResults(ctx, tournament, body);
+    return enterIndividualResults(ctx, tournament, body, ackSearchParams(request));
   },
 );
 

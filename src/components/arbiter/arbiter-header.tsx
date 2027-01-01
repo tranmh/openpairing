@@ -79,7 +79,7 @@ function CanonicalHeader({
             style={{
               width: 88,
               height: 88,
-              fontSize: 30,
+              fontSize: "1.875rem",
               border: "4px solid var(--bg-bg)",
             }}
             aria-hidden="true"
@@ -91,7 +91,7 @@ function CanonicalHeader({
           <h1
             style={{
               margin: 0,
-              fontSize: 30,
+              fontSize: "1.875rem",
               letterSpacing: "-.02em",
               fontWeight: 600,
               lineHeight: 1.1,
@@ -105,7 +105,7 @@ function CanonicalHeader({
               gap: 10,
               alignItems: "center",
               marginTop: 6,
-              fontSize: 13,
+              fontSize: "0.8125rem",
               color: "var(--bg-ink2)",
               flexWrap: "wrap",
             }}
@@ -128,7 +128,7 @@ function CanonicalHeader({
                 marginTop: 10,
                 maxWidth: 640,
                 color: "var(--bg-ink2)",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 lineHeight: 1.55,
               }}
             >
@@ -164,22 +164,21 @@ function StubHeader({
         <h1
           style={{
             margin: 0,
-            fontSize: 26,
+            fontSize: "1.625rem",
             letterSpacing: "-.02em",
             fontWeight: 600,
           }}
         >
           {display}
         </h1>
-        <p style={{ marginTop: 8, color: "var(--bg-muted)", fontSize: 13 }}>
+        <p style={{ marginTop: 8, color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
           {t("title")}
         </p>
         <p
           style={{
             marginTop: 6,
             color: "var(--bg-muted)",
-            fontSize: 12,
-            fontFamily: "var(--bg-mono)",
+            fontSize: "0.75rem",
           }}
         >
           {t("noindexNote")}

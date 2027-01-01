@@ -14,7 +14,6 @@ export const contentTr: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Herkese Açık Turnuva Sayfası",
-      "icon": "🌐",
       "items": [
         {
           "title": "Canlı Puan Durumu ve Sıralamalar",
@@ -62,7 +61,6 @@ export const contentTr: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Oyun salonunda kiosk ekranı",
-      "icon": "📺",
       "items": [
         {
           "title": "Kiosk nedir?",
@@ -89,7 +87,6 @@ export const contentTr: HelpContent = {
     {
       "id": "online-registration",
       "title": "Online Kayıt",
-      "icon": "📝",
       "items": [
         {
           "title": "Kendi Kendine Kayıt",
@@ -111,7 +108,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-portal",
       "title": "Oyuncu Portalı ve Hesap",
-      "icon": "🔑",
       "items": [
         {
           "title": "Sihirli Bağlantı ile Erişim",
@@ -122,7 +118,7 @@ export const contentTr: HelpContent = {
           "content": "Portalda, eşlendirmelerinizi, sonuçlarınızı ve güncel puan tablosunu görebilirsiniz. Turnuva boyunca tarihe kadar kal."
         },
         {
-          "title": "Oyuncu Hesabı (PLAYER)",
+          "title": "Oyuncu Hesabı",
           "content": "Bir turnuva için kayıt otomatik olarak sizin için şifresiz bir PLAYER hesabı oluşturur. E-postanıza sihirli bir bağlantı ile /login'de oturum açın – şifre yok ve ayrı bir işaret adım atmıyor.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-profile",
       "title": "Herkese Açık Oyuncu Profili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profil sayfası /public/players/…",
@@ -183,7 +178,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Öne Çıkanlar, Hatırlatıcılar ve Raporlar",
-      "icon": "✨",
       "items": [
         {
           "title": "Öne Çıkanlar ve Paylaşım Kartları",
@@ -230,7 +224,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Verileriniz ve Haklarınız (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Veri dışa aktarımı",
@@ -251,7 +244,6 @@ export const contentTr: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Check-in",
-      "icon": "✅",
       "items": [
         {
           "title": "QR Kod ile Check-in",
@@ -262,7 +254,6 @@ export const contentTr: HelpContent = {
     {
       "id": "result-submission",
       "title": "Sonuç Bildirimi",
-      "icon": "📊",
       "items": [
         {
           "title": "Sonuç Bildirme",
@@ -294,7 +285,6 @@ export const contentTr: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Puan Tablosu ve Eşitlik Bozma",
-      "icon": "🏆",
       "items": [
         {
           "title": "Sıralamalar Nasıl Çalışıyor?",
@@ -339,7 +329,6 @@ export const contentTr: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Çapraz Tabloyu Okuma",
-      "icon": "📋",
       "items": [
         {
           "title": "Çapraz Tablo Neyi Gösterir?",
@@ -350,7 +339,6 @@ export const contentTr: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Çok Aşamalı Turnuvalar",
-      "icon": "🔗",
       "items": [
         {
           "title": "Tek turnuvada ön eleme ve final",
@@ -384,7 +372,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Sıralamalar & Oyuncu İstatistikleri",
-      "icon": "🧮",
       "items": [
         {
           "title": "DWZ ve Elo sıralamaları",
@@ -434,7 +421,6 @@ export const contentTr: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Kulüpler & Genel İstatistikler",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Kulüp dizini",
@@ -465,7 +451,6 @@ export const contentTr: HelpContent = {
     {
       "id": "more-features",
       "title": "Oyuncular için Diğer Özellikler",
-      "icon": "✨",
       "items": [
         {
           "title": "Eleme Turnuvaları",
@@ -546,7 +531,6 @@ export const contentTr: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Turnuva Oluşturma",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turnuva Formatları",
@@ -583,7 +567,6 @@ export const contentTr: HelpContent = {
     {
       "id": "events",
       "title": "Etkinlikler",
-      "icon": "📅",
       "items": [
         {
           "title": "Etkinlik Nedir?",
@@ -617,7 +600,6 @@ export const contentTr: HelpContent = {
     {
       "id": "player-management",
       "title": "Oyuncu Yönetimi",
-      "icon": "👥",
       "items": [
         {
           "title": "Oyuncu Ekleme",
@@ -651,7 +633,6 @@ export const contentTr: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Kuvvet Puanı Listeleri",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE Listeleri",
@@ -674,7 +655,6 @@ export const contentTr: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Turnuva Sırasında Kuvvet Puanı Bakımı",
-      "icon": "🪜",
       "items": [
         {
           "title": "Dondurulmuş Başlangıç Kuvvet Puanı (Turnuva DWZ'si)",
@@ -721,7 +701,6 @@ export const contentTr: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Eşlendirme Motorları",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentTr: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Eşitlik Bozma Sistemleri",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Yapılandırma",
@@ -765,7 +743,6 @@ export const contentTr: HelpContent = {
     {
       "id": "round-management",
       "title": "Tur Yönetimi",
-      "icon": "🔄",
       "items": [
         {
           "title": "Tur Oluşturma ve Eşlendirme",
@@ -806,7 +783,6 @@ export const contentTr: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Sonuç Giriş Modları",
-      "icon": "📝",
       "items": [
         {
           "title": "Hakem onayı",
@@ -832,7 +808,6 @@ export const contentTr: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Takım Turnuvaları",
-      "icon": "🏅",
       "items": [
         {
           "title": "Takım Yönetimi",
@@ -855,7 +830,6 @@ export const contentTr: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategoriler & Ödüller",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Yaş Kategorileri (Gençler)",
@@ -894,7 +868,6 @@ export const contentTr: HelpContent = {
     {
       "id": "registration-management",
       "title": "Kayıt Yönetimi",
-      "icon": "📋",
       "items": [
         {
           "title": "Çevrimiçi Kayıtları Yönetme",
@@ -914,7 +887,6 @@ export const contentTr: HelpContent = {
     {
       "id": "publishing",
       "title": "Yayınlama",
-      "icon": "🌐",
       "items": [
         {
           "title": "Turnuvayı Yayınlama",
@@ -937,7 +909,6 @@ export const contentTr: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Raporlar ve Dışa Aktarmalar",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Çapraz Tablo",
@@ -963,7 +934,6 @@ export const contentTr: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kiosk kurulumu (salon ekranı)",
-      "icon": "📺",
       "items": [
         {
           "title": "Kurulum sayfası",
@@ -1001,7 +971,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF & SWT Dışa Aktarma",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ Dışa Aktarma (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentTr: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Yedekleme ve Araçlar",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Turnuva Yedeği",
@@ -1058,7 +1026,6 @@ export const contentTr: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM Turnuvaları",
-      "icon": "🎯",
       "items": [
         {
           "title": "Grup Ataması",
@@ -1086,7 +1053,6 @@ export const contentTr: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Eleme Turnuvaları",
-      "icon": "🥇",
       "items": [
         {
           "title": "Seri Başı Belirleme ve Eleme Tablosu Oluşturma",
@@ -1112,7 +1078,6 @@ export const contentTr: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Ortak Çalışanlar ve İzinler",
-      "icon": "🤝",
       "items": [
         {
           "title": "Ortak Çalışanları Davet Etme",
@@ -1140,7 +1105,6 @@ export const contentTr: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "SwissChess dosyasından içe aktar ve güncelle",
-      "icon": "🔄",
       "items": [
         {
           "title": "Hangi dosya?",
@@ -1170,7 +1134,6 @@ export const contentTr: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "TRF'den Turnuva Oluşturma",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF İçe Aktarma",
@@ -1200,7 +1163,6 @@ export const contentTr: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Herkese Açık Hakem Profili",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profil Sayfası /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentTr: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Tehlike Bölgesi (Sıfırlama ve Silme)",
-      "icon": "💣",
       "items": [
         {
           "title": "Kim Neyi Yapabilir?",
@@ -1271,7 +1232,6 @@ export const contentTr: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Çok Aşamalı Turnuvalar: Aşama Dizisini Kurma",
-      "icon": "🔗",
       "items": [
         {
           "title": "Aşama nedir?",
@@ -1285,8 +1245,7 @@ export const contentTr: HelpContent = {
           "title": "Sihirbazda aşama dizisini oluşturma",
           "content": "Sihirbazın yazma adımı 'Çok aşamalı' bir kart sunar. Daha sonra aşama oluşturucu belirir: her aşama için ad, sistem, tur sayısı ve sürükleyip bırakarak yeniden düzenlenebilen daraltılabilir bir yapılandırma bloğu içeren bir kart. Sonuncusu dışındaki her kart bir geçiş şeridi taşır; sonuncusu son sıralama olarak rozetlidir.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentTr: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Çok Aşamalı Turnuvalar: Geçişler & Son Sıralama",
-      "icon": "🏁",
       "items": [
         {
           "title": "Aşama adımları",
@@ -1385,7 +1343,6 @@ export const contentTr: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Eleme Çeşitleri: Çift Eleme ve Baraj",
-      "icon": "🌳",
       "items": [
         {
           "title": "Tek ve çift eleme",
@@ -1416,7 +1373,7 @@ export const contentTr: HelpContent = {
         },
         {
           "title": "Baraj turu nasıl oynanır?",
-          "content": "Bir sonraki turu oluşturduğunuzda, sistem yalnızca berabere kalan maçlar için ayrı bir eşitlik bozma turu oluşturur; yalnızca etkilenen eşleşmeleri içerir ve kendi aşamasıyla (hızlı playoff, yıldırım playoff, kıyamet) etiketlenir. O turu oynayın, ardından bir sonraki turu tekrar oluşturun. Takımlar için, kıyamet sadece 1. masadayken tüm masalar hızlı ve yıldırımla tekrar oynanır ve beraberlik oranları konuk takıma gider."
+          "content": "Bir sonraki turu oluşturduğunuzda, sistem yalnızca berabere kalan maçlar için ayrı bir eşitlik bozma turu oluşturur; yalnızca etkilenen eşleşmeleri içerir ve kendi aşamasıyla (hızlı playoff, yıldırım playoff, kıyamet) etiketlenir. O turu oynayın, ardından bir sonraki turu tekrar oluşturun. Takımlar için, kıyamet sadece 1. masadayken tüm masalar hızlı ve yıldırımla tekrar oynanır ve beraberlik oranları konuk takıma gider. Bireysel turnuvalarda bu tur, maç berabere bittiğinde kendiliğinden oluşur."
         },
         {
           "title": "Berabere biten maçların elle sonuçlandırılması",
@@ -1439,7 +1396,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: Liste, Önizleme ve Rapor Dosyası",
-      "icon": "🧾",
       "items": [
         {
           "title": "DWZ listesinin nereden geldiği",
@@ -1493,7 +1449,6 @@ export const contentTr: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Sihirbaz & Uzman Modu",
-      "icon": "🧭",
       "items": [
         {
           "title": "Rehberli sihirbaz",
@@ -1518,7 +1473,6 @@ export const contentTr: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Canlı Oyun Yayını",
-      "icon": "🎥",
       "items": [
         {
           "title": "Üç kaynak türü",
@@ -1564,7 +1518,6 @@ export const contentTr: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Görseller, Fotoğraflar & Turnuva Metni",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner ve fotoğraf galerisi",
@@ -1600,7 +1553,6 @@ export const contentTr: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Etkinlik Günlüğü ve Sonuç İtirazları",
-      "icon": "📜",
       "items": [
         {
           "title": "Turnuva geçmişi",
@@ -1632,7 +1584,6 @@ export const contentTr: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Yedekler, Geri Yükleme ve İçe Aktarma",
-      "icon": "💾",
       "items": [
         {
           "title": "Otomatik geri yükleme noktaları",
@@ -1666,7 +1617,6 @@ export const contentTr: HelpContent = {
     {
       "id": "chess960",
       "title": "Satranç960 (Fischer Rastgele)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Etkinleştirme ve modu seçme",
@@ -1694,15 +1644,7 @@ export const contentTr: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Turnuva Günü için Daha Fazla Araç",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Diğer hakemlerin turnuvalarını okumak",
-          "content": "Bir hakem olarak platformdaki her turnuvayı okuyabilirsiniz - genel bakış, oyuncular, takımlar, eşleşmeler, sıralamalar, raporlar ve ayarların yanı sıra TRF, DWZ ve Excel veri aktarımlarını salt görüntülenebilir bir yüzey olarak okuyabilirsiniz. Kişisel veya hassas verilerin bulunduğu alanlar gizli kalır: etkinlik günlüğü, ortak çalışan listesi, yedeklemeler, kayıtlar, check-in'ler, medya ve anlaşmazlıklar. Sahiplik veya işbirliği gerektiren hiçbir şeyi değiştiremezsiniz.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Check-in paneli ve QR",
           "content": "Giriş etkinleştirildiğinde, kontrol paneli giriş yapmış, bekleyen ve toplam oyuncuları sayar ve giriş başına yöntemi gösterir. 'QR kodunu tara', oyuncuları kamera aracılığıyla kontrol eder (kodlar sunucu tarafında imzalanır ve doğrulanır). 'Devamsızları aktif değil olarak işaretle' seçeneği, check-in yapmayan her oyuncuyu tek seferde pasif olarak işaretler, böylece eşleştirilmezler.",
@@ -1736,7 +1678,6 @@ export const contentTr: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "1. Tur Öncesi Kontroller ve UX Yardımcıları",
-      "icon": "⚠️",
       "items": [
         {
           "title": "1. Turdan Önce Sıralama Uyarısı",
@@ -1771,7 +1712,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Yönetim Paneline Genel Bakış",
-      "icon": "🛡️",
       "items": [
         {
           "title": "/admin üzerinden erişim",
@@ -1785,9 +1725,6 @@ export const contentTr: HelpContent = {
           "title": "Roller ve İzinler",
           "content": "En düşükten en yükseğe beş rol: VIEWER (ileride hakemlerin verebileceği salt okunur bir rol için ayrılmıştır; bu sürümde atanamaz). PLAYER (kendi oyuncu verileri + okuma erişimi; çocuklar veya öğrenciler adına birden fazla bağlantılı oyuncu kaydı tutabilir). ARBITER (kendi turnuvaları + kabul edilmiş ortak çalışmalar). ADMIN (tüm turnuvalar/etkinlikler/reyting listeleri, yönetici kademesi dışındaki roller için kullanıcı yönetimi). SUPER_ADMIN (yukarıdakilerin tümü, ayrıca başkalarını yönetici kademesine yükseltme, /api/admin/system erişimi ve backup-purge gibi yıkıcı işler). ADMIN veya SUPER_ADMIN rolünü yalnızca mevcut bir SUPER_ADMIN verebilir.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Kimliğe Bürünme",
-      "icon": "🎭",
       "items": [
         {
           "title": "Başka Bir Kullanıcı Olarak Giriş",
@@ -1822,7 +1758,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-users",
       "title": "Kullanıcı Yönetimi",
-      "icon": "👤",
       "items": [
         {
           "title": "Kullanıcıları Listeleme ve Oluşturma",
@@ -1848,7 +1783,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "İşler ve Elle Tetikleme",
-      "icon": "⚙️",
       "items": [
         {
           "title": "İşleri Çalıştırma",
@@ -1879,7 +1813,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-system",
       "title": "Sistem Durumu",
-      "icon": "📈",
       "items": [
         {
           "title": "Veritabanı ve Migrasyonlar",
@@ -1905,7 +1838,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Hata Bildirimleri",
-      "icon": "📧",
       "items": [
         {
           "title": "Alıcı",
@@ -1945,7 +1877,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Dizinler, Sıralamalar & Denetim Günlüğü",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Diğer yönetici sekmeleri",
@@ -1975,7 +1906,6 @@ export const contentTr: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Kuvvet Puanı Listesi İçe Aktarma (İdempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Kısmi Hatada Kaldığı Yerden Devam",
@@ -1999,7 +1929,6 @@ export const contentTr: HelpContent = {
     {
       "id": "mcp",
       "title": "Yapay zekâ asistanları (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "MCP sunucusunun sundukları",
@@ -2043,7 +1972,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Proje Yapısı ve Kurallar",
-      "icon": "📁",
       "items": [
         {
           "title": "Dizinler",
@@ -2062,7 +1990,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM Betikleri",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Veritabanı ve Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Migrasyon Oluşturma",
@@ -2108,7 +2034,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testler",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest Kurulumu",
@@ -2135,7 +2060,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Genişletme Noktaları",
-      "icon": "🧩",
       "items": [
         {
           "title": "Eşlendirme Motoru Ekleme",
@@ -2154,7 +2078,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Uluslararasılaşma",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl Kurulumu",
@@ -2169,7 +2092,6 @@ export const contentTr: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Enstrümantasyon ve Kimlik Doğrulama",
-      "icon": "🔬",
       "items": [
         {
           "title": "Sunucu Başlatma Kancaları",

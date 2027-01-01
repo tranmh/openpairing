@@ -70,7 +70,7 @@ export function AddPlayerPanel({
         </button>
       </div>
       {loadingPlayers ? (
-        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: 8 }}>{tc("loading")}</p>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginTop: 8 }}>{tc("loading")}</p>
       ) : (
         <div style={{ maxHeight: 192, overflowY: "auto", marginTop: 8 }}>
           {filterAvailablePlayers(availablePlayers, localPairings, addPlayerSearch).map((player) => (
@@ -83,7 +83,7 @@ export function AddPlayerPanel({
                 alignItems: "center",
                 justifyContent: "space-between",
                 padding: "6px 8px",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 background: "transparent",
                 border: 0,
                 cursor: "pointer",

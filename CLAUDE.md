@@ -34,6 +34,7 @@ Skills under `.claude/skills/` cover repeatable flows (`add-tiebreak`, `add-api-
 
 ```bash
 npm run dev                # localhost:3000
+npm run dev:local          # the same on an embedded database with test accounts and the account switcher
 npm run build
 npm run lint
 npm test                   # vitest run
@@ -57,11 +58,11 @@ docker compose up -d       # PostgreSQL
 
 Next.js 16 (App Router) + TypeScript · Prisma 7 / PostgreSQL 16 (client → `src/generated/prisma`) · NextAuth v5 (JWT + Credentials, bcryptjs) · Zod v4 + React Hook Form · Tailwind v4 + shadcn/ui (Base UI preset) + Lucide · TanStack Table · @dnd-kit · next-intl (31 locales, DE default; cookie `NEXT_LOCALE`, no URL prefix; full list + RTL set in `src/i18n/config.ts`) · Vitest (globals, `@` → `src/`) · Playwright · bbpPairings v6 binary.
 
-## Roles (lowest → highest)
+## Accounts and rights
 
-VIEWER (reserved, no flow yet) · PLAYER (own data, multi-profile) · ARBITER (own tournaments + collaborations; views ALL tournaments read-only, except league-mode divisions — `readAccessFromPermission`) · ADMIN (all tournaments/events/rating-lists, manage non-admin users) · SUPER_ADMIN (only role that promotes admins, touches `/api/admin/system`, or runs destructive jobs).
+One kind of account (`ACCOUNT_ROLE` in `src/lib/roles.ts`, stored as `ARBITER`; `PLAYER` / `VIEWER` are former values treated the same): plays and runs its own tournaments. Rights come from the tournament: its creator, its collaborators, nobody else (no read-only view of others' tournaments). ADMIN (all tournaments/events/rating-lists, manage non-admin users) · SUPER_ADMIN (only role that promotes admins, touches `/api/admin/system`, or runs destructive jobs). See `docs/plans/one-account.md`.
 
-Use `canManageTournaments(role)` from `src/lib/auth-helpers.ts` in pages and API guards — never compare role strings inline. Full matrix: `docs/plans/role-separation.md`. Read vs write: `requireTournamentAccess` is the MUTATION guard (never grants READ_ONLY); GET routes that foreign arbiters may view use `requireTournamentReadAccess` — see `docs/plans/arbiter-read-only-access.md`.
+Use `canManageTournaments(role)` from `src/lib/auth-helpers.ts` in pages and API guards — never compare role strings inline. Read vs write: `requireTournamentAccess` guards mutations, `requireTournamentReadAccess` GET routes; both admit the same people.
 
 ## Cross-cutting conventions
 

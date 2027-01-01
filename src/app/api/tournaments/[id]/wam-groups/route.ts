@@ -2,17 +2,31 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isSystem } from "@/lib/tournament-types";
 import { requireTournamentAccess } from "@/lib/auth-helpers";
-import { assignPlayersToGroups, detectClubConflicts } from "@/lib/wam/group-assignment";
-import type { WamPlayer } from "@/lib/wam/group-assignment";
+import { detectClubConflicts, drawGroups } from "@/lib/wam/group-assignment";
+import { wamRounds } from "@/lib/planned-rounds";
+import { WAM_MIN_PLAYERS, wamGroupSize } from "@/lib/wam/group-size-solver";
+import { loadWamDrawPlayers } from "@/lib/wam/load-draw";
+import { logAudit, userActor } from "@/lib/audit";
 import { getTranslations } from "next-intl/server";
 import { wamGroupsCreateSchema } from "@/lib/validations/wam";
 import { errorResponse } from "@/lib/api-error";
-import { authed, blocked, parseBody, route } from "@/lib/api/route";
-import { lockTournamentPlayers } from "@/lib/rounds/lock";
+import { authed, blocked, exit, parseBody, route } from "@/lib/api/route";
+import { lockTournamentPlayers, lockTournamentRow } from "@/lib/rounds/lock";
 import { ROUND_WRITE_TX } from "@/lib/tx-policy";
 import { findWamGroupsClearBlock } from "@/lib/wam/group-change";
 
 type Params = { id: string };
+
+/** The players the draw works with, for the draw dialog: ratings, boosts, clubs and today's groups. */
+export const GET = route<Params>("GET /api/tournaments/[id]/wam-groups", { ns: "common" }, async (_request, { id }) => {
+  const tApi = await getTranslations("tournamentApi");
+  authed(await requireTournamentAccess(id, { readsOnlyThisTournament: true }));
+  const tournament = await db.tournament.findUnique({ where: { id }, select: { type: true, boardCount: true, sortingDisplay: true } });
+  if (!tournament || !isSystem(tournament.type, "WAM")) {
+    return NextResponse.json({ error: tApi("notWamTournament") }, { status: 400 });
+  }
+  return NextResponse.json({ groupSize: wamGroupSize(tournament.boardCount), players: await loadWamDrawPlayers(id, tournament.sortingDisplay) });
+});
 
 const POST_LABEL = "POST /api/tournaments/[id]/wam-groups";
 
@@ -30,11 +44,11 @@ export const POST = route<Params>(
   async (request, { id }) => {
     const tApi = await getTranslations("tournamentApi");
 
-    authed(await requireTournamentAccess(id));
+    const { session } = authed(await requireTournamentAccess(id));
 
     const tournament = await db.tournament.findUnique({
       where: { id },
-      select: { type: true, status: true, boardCount: true },
+      select: { type: true, status: true, boardCount: true, sortingDisplay: true, wamGameForm: true },
     });
 
     if (!tournament || !isSystem(tournament.type, "WAM")) {
@@ -44,33 +58,27 @@ export const POST = route<Params>(
       return NextResponse.json({ error: tApi("mustBeInSetup") }, { status: 400 });
     }
 
-    const { method } = await parseBody(request, wamGroupsCreateSchema, {
+    const body = await parseBody(request, wamGroupsCreateSchema, {
       ns: "tournamentApi",
       key: "invalidMethod",
     });
 
-    const players = await db.player.findMany({
-      where: { tournamentId: id, active: true },
-      select: { id: true, name: true, ratingNational: true, club: true, pointsAdd: true },
-      orderBy: { startingRank: "asc" },
-    });
-
-    if (players.length < 3) {
+    const players = (await loadWamDrawPlayers(id, tournament.sortingDisplay)).map((p) => ({ ...p, boost: body.boosts?.[p.id] ?? p.boost }));
+    if (players.length < WAM_MIN_PLAYERS) {
       return NextResponse.json({ error: tApi("wamRequiresMinPlayers") }, { status: 400 });
     }
 
-    const wamPlayers: WamPlayer[] = players.map((p) => ({
-      id: p.id,
-      name: p.name,
-      rating: p.ratingNational,
-      club: p.club ?? "",
-      jokerPoints: p.pointsAdd ?? 0,
-    }));
+    const groupSize = body.groupSize ?? wamGroupSize(tournament.boardCount);
+    const { groups, moves } = body.groups ? { groups: body.groups, moves: [] } : drawGroups(players, groupSize, body.method);
+    const conflicts = detectClubConflicts(groups, players);
 
-    // boardCount defaults to 1 in schema; fall back to 4 for WAM
-    const groupSize = (tournament.boardCount === 4 || tournament.boardCount === 6) ? tournament.boardCount : 4;
-    const groups = assignPlayersToGroups(wamPlayers, groupSize, method);
-    const conflicts = detectClubConflicts(groups, wamPlayers);
+    // Groups arranged by hand hold every active player exactly once.
+    const seated = groups.flatMap((g) => g.playerIds);
+    const active = new Set(players.map((p) => p.id));
+    const complete = seated.length === active.size && new Set(seated).size === active.size && seated.every((p) => active.has(p));
+    if (!complete || new Set(groups.map((g) => g.groupName)).size !== groups.length) {
+      return NextResponse.json({ error: tApi("participantsChangedDuringGeneration") }, { status: 409 });
+    }
 
     // Every player first, in one statement (global lock order,
     // src/lib/rounds/lock.ts): the per-player writes below must not hold
@@ -79,18 +87,37 @@ export const POST = route<Params>(
     // read above is skipped (not a P2025 500).
     await db.$transaction(async (tx) => {
       const locked = new Set(await lockTournamentPlayers(tx, id));
+      await lockTournamentRow(tx, id);
+      // A schedule made meanwhile was paired from the groups as they were.
+      const paired = await tx.round.count({ where: { tournamentId: id, status: { not: "PENDING" } } });
+      if (paired > 0) exit(NextResponse.json({ error: tApi("mustBeInSetup") }, { status: 409 }));
       for (const g of groups) {
-        for (const playerId of g.playerIds) {
-          if (!locked.has(playerId)) continue;
-          await tx.player.update({
-            where: { id: playerId },
-            data: { group: g.groupName },
-          });
-        }
+        await tx.player.updateMany({ where: { tournamentId: id, id: { in: g.playerIds.filter((p) => locked.has(p)) } }, data: { group: g.groupName } });
       }
+      const boosted = Object.entries(body.boosts ?? {}).filter(([playerId]) => locked.has(playerId));
+      for (const [playerId, wamRatingBoost] of boosted) {
+        await tx.player.update({ where: { id: playerId }, data: { wamRatingBoost } });
+      }
+      await tx.tournament.update({
+        where: { id },
+        data: {
+          rounds: wamRounds(tournament, Math.max(...groups.map((g) => g.playerIds.length))),
+          ...(body.groupSize === undefined ? {} : { boardCount: body.groupSize }),
+        },
+      });
+      await logAudit(
+        {
+          tournamentId: id,
+          actor: userActor(session),
+          type: "TOURNAMENT_SETTINGS_UPDATED",
+          entity: { type: "tournament", id },
+          meta: { action: "wamGroups", method: body.groups ? "MANUAL" : body.method, sizes: groups.map((g) => g.playerIds.length) },
+        },
+        tx,
+      );
     }, ROUND_WRITE_TX);
 
-    return NextResponse.json({ groups, conflicts });
+    return NextResponse.json({ groups, moves, conflicts });
   },
 );
 

@@ -209,6 +209,6 @@ export async function afterInviteAccepted(input: {
   if (inviter) void sendInviteAcceptedMail({ to: inviter.email, locale: await getLocale(), acceptedBy: user.name, targetLabel: label, role });
   if (input.created) {
     const totalUsers = await db.user.count();
-    void notifyUserRegistered({ name: user.name, email: user.email, role: "PLAYER", totalUsers });
+    void notifyUserRegistered({ name: user.name, email: user.email, totalUsers });
   }
 }

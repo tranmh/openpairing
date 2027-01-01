@@ -26,7 +26,7 @@ export function loadRegenerateHistory(tournamentId: string, roundNumber: number)
     where: { tournamentId, status: { not: "PENDING" }, roundNumber: { lt: roundNumber } },
     orderBy: { roundNumber: "asc" },
     include: {
-      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true } },
+      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true } },
     },
   });
 }

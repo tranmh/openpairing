@@ -14,8 +14,8 @@
  *   an arbiter's checkout → push → check-in are three ok rows with the
  *   tournament and the installation; a second arbiter's checkout of the same
  *   tournament a refused row with ALREADY_CHECKED_OUT; status polls raise the
- *   account's day counter and write no row; a PLAYER gets 403
- *   ARBITER_ACCOUNT_REQUIRED on both rating-list routes (recorded); with the
+ *   account's day counter and write no row; every account may
+ *   read the rating lists (recorded); with the
  *   statistics off nothing is stored; deleting the account removes its rows;
  *   the CSV of the log (GET /api/offline/stats/activity.csv) is SUPER_ADMIN
  *   only (ADMIN / ARBITER 403, anonymous 401) and bounded to 366 days.
@@ -291,25 +291,16 @@ test.describe("offline activity log — hosted (docs/plans/offline-arbiter-activ
     expect(await offlineActivityRowsDirect(arbiter.id)).toHaveLength(3);
   });
 
-  test("rating lists need an arbiter account: a PLAYER gets 403 on both routes, recorded", async () => {
+  test("rating lists are open to every account, also one stored with a former role; recorded", async () => {
     const get = (who: Account, path: string) => who.driver.rawRequest("GET", path, undefined, app);
     const list = await get(player, "/api/offline/rating-lists");
-    expect(list.status).toBe(403);
-    expect((list.body as { code: string }).code).toBe("ARBITER_ACCOUNT_REQUIRED");
+    expect(list.status).toBe(200);
     const download = await get(player, "/api/offline/rating-lists/anyid/download");
-    expect(download.status).toBe(403);
-    expect((download.body as { code: string }).code).toBe("ARBITER_ACCOUNT_REQUIRED");
+    expect(download.status).toBe(404);
     expect(await offlineActivityRowsDirect(player.id)).toEqual([
-      expect.objectContaining({ kind: "ratingListList", outcome: "refused", status: 403, code: "ARBITER_ACCOUNT_REQUIRED" }),
-      expect.objectContaining({ kind: "ratingListDownload", outcome: "refused", status: 403, code: "ARBITER_ACCOUNT_REQUIRED", targetType: "ratingList", targetId: "anyid" }),
+      expect.objectContaining({ kind: "ratingListList", outcome: "ok", status: 200 }),
+      expect.objectContaining({ kind: "ratingListDownload", outcome: "refused", status: 404, targetType: "ratingList", targetId: "anyid" }),
     ]);
-
-    const before = (await offlineActivityRowsDirect(arbiter.id)).length;
-    expect((await get(arbiter, "/api/offline/rating-lists")).status).toBe(200);
-    // Asked again within the hour (the binary's card polls during a download): still one row.
-    expect((await get(arbiter, "/api/offline/rating-lists")).status).toBe(200);
-    const after = await offlineActivityRowsDirect(arbiter.id);
-    expect(after.slice(before)).toEqual([expect.objectContaining({ kind: "ratingListList", outcome: "ok" })]);
   });
 
   test("activity.csv: SUPER_ADMIN gets the arbiter's rows; ADMIN and ARBITER 403; anonymous 401", async ({ playwright }) => {
@@ -346,7 +337,7 @@ test.describe("offline activity log — hosted (docs/plans/offline-arbiter-activ
     try {
       const rows = (await offlineActivityRowsDirect(player.id)).length;
       const polls = await offlineUserStatCountDirect(arbiter.id, "status");
-      expect((await player.driver.rawRequest("GET", "/api/offline/rating-lists", undefined, app)).status).toBe(403);
+      expect((await player.driver.rawRequest("GET", "/api/offline/rating-lists", undefined, app)).status).toBe(200);
       const t = await arbiter.driver.createTournament(new TournamentBuilder().swiss().withRounds(3).build());
       expect((await arbiter.driver.rawRequest("GET", `/api/tournaments/${t.id}/offline/status`, undefined, app)).status).toBe(200);
       expect(await offlineActivityRowsDirect(player.id)).toHaveLength(rows);

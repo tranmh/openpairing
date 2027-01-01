@@ -51,6 +51,7 @@ vi.mock("@/lib/starting-rank", async () => {
 vi.mock("@/lib/db", () => ({
   db: {
     registration: {
+      count: async () => 0,
       findUnique: (...a: unknown[]) => mockRegistrationFindUnique(...a),
       update: (...a: unknown[]) => mockRegistrationUpdate(...a),
     },
@@ -231,7 +232,7 @@ describe("success responses + audit", () => {
     // The row stores the full note; the audit meta stores the 200-char slice.
     expect(mockRegistrationUpdate).toHaveBeenCalledWith({
       where: { id: "reg-1" },
-      data: { status: "REJECTED", rejectionNote: longNote },
+      data: { status: "REJECTED", rejectionNote: longNote, waitlistPosition: null },
     });
     const audit = vi.mocked(logAudit).mock.calls[0]![0] as unknown as {
       type: string;

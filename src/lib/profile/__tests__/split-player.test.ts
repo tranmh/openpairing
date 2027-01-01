@@ -202,18 +202,6 @@ describe("splitPlayer — rejection paths", () => {
     expect(out).toMatchObject({ ok: false, error: "profile_claimed_by_other" });
   });
 
-  it("rejects when the new email belongs to an ARBITER", async () => {
-    dbMock.player.findMany.mockResolvedValue([{ id: "p1", tournamentId: "t1", preferredLocale: "de" }]);
-    dbMock.playerProfile.findUnique.mockResolvedValue(null);
-    dbMock.user.findUnique.mockResolvedValue({
-      id: "arb-user",
-      email: "anna@x.com",
-      role: "ARBITER",
-    });
-    const out = await splitPlayer(baseInput);
-    expect(out).toMatchObject({ ok: false, error: "target_email_is_staff" });
-  });
-
   it("rejects when the new email belongs to an ADMIN", async () => {
     dbMock.player.findMany.mockResolvedValue([{ id: "p1", tournamentId: "t1", preferredLocale: "de" }]);
     dbMock.playerProfile.findUnique.mockResolvedValue(null);

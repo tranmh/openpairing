@@ -2,9 +2,10 @@ import type {
   TournamentType, TournamentStatus, TimeControlType, SortingDisplay,
   ColorForHome, PairingsAccordingTo, PairingAlgorithm, Chess960Mode,
   RatingListType, PairingEngineType, FeeStatus, ResultEntryMode,
-  WamKoSeedingMethod, WamKoBracketMode, KoTiebreakPolicy, UnratedHandling,
-  TournamentVisibility,
+  WamGameForm, WamKoSeedingMethod, WamKoBracketMode, KoTiebreakPolicy, UnratedHandling,
+  TournamentVisibility, EncounterMode, EncounterScoring, Prisma,
 } from "@/generated/prisma/client";
+import { ENCOUNTER_DEFAULTS } from "@/lib/encounter/config";
 import { backupSquadSnapshot } from "@/lib/league/lineup-entries";
 import { db } from "@/lib/db";
 import {
@@ -84,7 +85,7 @@ export const TOURNAMENT_CHILD_MODELS = [
   // and what it does not, model by model: BACKUP_MODELS (src/lib/backup-fields.ts).
 ] as const;
 
-export function buildTournamentData(t: BackupRecord) {
+export function buildTournamentData(t: BackupRecord, rounds: unknown = []) {
   // Hand-written (unlike the export, which spreads cloneTournamentFields)
   // because every field needs a legacy-backup default: older backup files
   // simply don't carry the newer columns. The drift test in
@@ -165,6 +166,14 @@ export function buildTournamentData(t: BackupRecord) {
     onlineBaseMinutes: (t.onlineBaseMinutes ?? ONLINE_SETTINGS_DEFAULTS.onlineBaseMinutes) as number,
     onlineIncrementSeconds: (t.onlineIncrementSeconds ?? ONLINE_SETTINGS_DEFAULTS.onlineIncrementSeconds) as number,
     onlineChatEnabled: (t.onlineChatEnabled ?? ONLINE_SETTINGS_DEFAULTS.onlineChatEnabled) as boolean,
+    // Backups from before encounters: one game per round.
+    encounterGames: (t.encounterGames ?? ENCOUNTER_DEFAULTS.encounterGames) as number,
+    encounterMode: (t.encounterMode ?? ENCOUNTER_DEFAULTS.encounterMode) as EncounterMode,
+    encounterDrawsAllowed: (t.encounterDrawsAllowed ?? ENCOUNTER_DEFAULTS.encounterDrawsAllowed) as boolean,
+    encounterPointsWin: (t.encounterPointsWin ?? ENCOUNTER_DEFAULTS.encounterPointsWin) as number,
+    encounterPointsDraw: (t.encounterPointsDraw ?? ENCOUNTER_DEFAULTS.encounterPointsDraw) as number,
+    encounterPointsLoss: (t.encounterPointsLoss ?? ENCOUNTER_DEFAULTS.encounterPointsLoss) as number,
+    encounterScoring: (t.encounterScoring ?? ENCOUNTER_DEFAULTS.encounterScoring) as EncounterScoring,
     wamKoEnabled: (t.wamKoEnabled ?? false) as boolean,
     wamKoGamesPerMatch: (t.wamKoGamesPerMatch ?? 1) as number,
     wamKoQualifyCount: (t.wamKoQualifyCount ?? null) as number | null,
@@ -176,11 +185,34 @@ export function buildTournamentData(t: BackupRecord) {
     koSeedingMethod: t.koSeedingMethod ?? null,
     koThirdPlaceMatch: (t.koThirdPlaceMatch ?? false) as boolean,
     koTotalRounds: (t.koTotalRounds ?? null) as number | null,
+    // Not in an older backup: a bracket begun then goes on as it began.
+    koDropTogether: (t.koDropTogether ?? !(Array.isArray(rounds) && rounds.some((r: BackupRecord) => r?.koBracketType))) as boolean,
+    wamGameForm: (t.wamGameForm ?? "ROUND_ROBIN") as WamGameForm,
+    registrationRequiredFields: (t.registrationRequiredFields ?? []) as string[],
+    registrationMaxPlayers: (t.registrationMaxPlayers ?? null) as number | null,
+    entryFeeTiers: (t.entryFeeTiers ?? null) as string | null,
+    organizerAddress: (t.organizerAddress ?? null) as string | null,
+    postalCode: (t.postalCode ?? null) as string | null,
+    accommodations: (t.accommodations ?? null) as string | null,
     koTiebreakPolicy: (t.koTiebreakPolicy ?? "MANUAL") as KoTiebreakPolicy,
     koTiebreakRapidTime: (t.koTiebreakRapidTime ?? "15+10") as string,
     koTiebreakBlitzTime: (t.koTiebreakBlitzTime ?? "5+3") as string,
     koTiebreakArmageddonWhiteTime: (t.koTiebreakArmageddonWhiteTime ?? "5+0") as string,
     koTiebreakArmageddonBlackTime: (t.koTiebreakArmageddonBlackTime ?? "4+0") as string,
+    ...(t.koRoundGames ? { koRoundGames: t.koRoundGames as Prisma.InputJsonValue } : {}),
+    koPlayAllGames: (t.koPlayAllGames ?? false) as boolean,
+    isMatch: (t.isMatch ?? false) as boolean,
+    matchFirstWhite: (t.matchFirstWhite ?? "FIRST") as string,
+    matchSections: (t.matchSections ?? null) as string | null,
+    koRoundSections: (t.koRoundSections ?? null) as string | null,
+    encounterSections: (t.encounterSections ?? null) as string | null,
+    encounterInSchedule: (t.encounterInSchedule ?? false) as boolean,
+    roundPhases: (t.roundPhases ?? null) as string | null,
+    koAllStartUpper: (t.koAllStartUpper ?? true) as boolean,
+    koUpperStartCount: (t.koUpperStartCount ?? null) as number | null,
+    koLowerStartCount: (t.koLowerStartCount ?? null) as number | null,
+    koArmageddonBidding: (t.koArmageddonBidding ?? false) as boolean,
+    koArmageddonMaxSeconds: (t.koArmageddonMaxSeconds ?? 300) as number,
     unratedHandling: (t.unratedHandling ?? "ESTIMATE_REQUIRED") as UnratedHandling,
     unratedDefaultRating: (t.unratedDefaultRating ?? null) as number | null,
     visibility: (t.visibility ?? "PUBLISHED") as TournamentVisibility,
@@ -353,7 +385,8 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
     where: { id: tournamentId },
     include: {
       subgroups: { orderBy: [{ createdAt: "asc" }, { name: "asc" }] },
-      players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }, { id: "asc" }] },
+      // The WAM boost is left out of whole-row reads (src/lib/db.ts); a backup carries it.
+      players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }, { id: "asc" }], omit: { wamRatingBoost: false } },
       teams: {
         orderBy: { startingRank: "asc" },
         // The squad snapshot is left out of whole-row Team reads (the global
@@ -369,7 +402,7 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
         orderBy: { roundNumber: "asc" },
         include: {
           // Online play: each game's stored game (docs/plans/online-play.md, "Saved games").
-          pairings: { orderBy: { boardNumber: "asc" }, include: { onlineGame: true } },
+          pairings: { orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }], include: { onlineGame: true } },
           teamPairings: {
             orderBy: TEAM_MATCH_ORDER,
             include: {
@@ -443,6 +476,7 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
       name: tournament.name,
       status: tournament.status,
       koTotalRounds: tournament.koTotalRounds,
+      koDropTogether: tournament.koDropTogether,
       chess960Sp: tournament.chess960Sp,
       // A test copy's backup imports as a test copy again (Phase 6); the
       // link to the original does not travel.
@@ -632,10 +666,11 @@ export async function createRestoreSafetyBackup(
   tournamentId: string,
   /**
    * `BEFORE_SWT_OVERWRITE`: the snapshot before an `.SWT` overwrite;
-   * `BEFORE_SYNC_PUSH`: before an offline push (src/lib/offline/push-apply.ts).
+   * `BEFORE_SYNC_PUSH`: before an offline push (src/lib/offline/push-apply.ts);
+   * `RESULT_OVERRIDDEN`: before an administrator simulates a round of a real tournament.
    * Same guarantees.
    */
-  trigger: "BEFORE_RESTORE" | "BEFORE_SWT_OVERWRITE" | "BEFORE_SYNC_PUSH" = "BEFORE_RESTORE",
+  trigger: "BEFORE_RESTORE" | "BEFORE_SWT_OVERWRITE" | "BEFORE_SYNC_PUSH" | "RESULT_OVERRIDDEN" = "BEFORE_RESTORE",
 ): Promise<string> {
   const id = await writeSnapshot(tournamentId, trigger);
   if (!id) throw new Error(`[Backup] No snapshot before the restore: tournament ${tournamentId} not found`);

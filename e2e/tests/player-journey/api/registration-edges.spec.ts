@@ -84,19 +84,19 @@ test.describe("Registration — gating", () => {
     expect(res.status).toBe(403);
   });
 
-  test("no portal cookie returns 401", async ({ driver, portalDriver }) => {
+  test("neither an account nor an address: 400", async ({ driver, playwright, baseURL }) => {
     const slug = uniqueSlug("reg-noauth");
     await driver.createTournament(
       new TournamentBuilder().swiss().withRounds(3).withPublicSlug(slug).withRegistration(true).build(),
     );
 
-    // Skip authenticateAsPlayer — no cookie set.
-    const res = await portalDriver.rawRequest(
-      "POST",
-      `/api/public/tournaments/${slug}/register`,
-      { name: "No Auth", ratingNational: 1500, acceptedPrivacyVersion: "1.0" },
-    );
-    expect(res.status).toBe(401);
+    // Skip authenticateAsPlayer — no cookie set, no address typed in.
+    // A visitor of their own: the drivers share the arbiter's session.
+    const visitor = await playwright.request.newContext({ baseURL });
+    const res = await visitor.post(`/api/public/tournaments/${slug}/register`, { data: { name: "No Auth", ratingNational: 1500, acceptedPrivacyVersion: "1.0" } });
+    expect(res.status()).toBe(400);
+    expect(await res.json()).toMatchObject({ code: "EMAIL_REQUIRED" });
+    await visitor.dispose();
   });
 
   test("non-existent tournament returns 404", async ({ portalDriver }) => {

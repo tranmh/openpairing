@@ -14,7 +14,6 @@ export const contentPt: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Página pública do torneio",
-      "icon": "🌐",
       "items": [
         {
           "title": "Classificação ao vivo e rankings",
@@ -62,7 +61,6 @@ export const contentPt: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Quiosque na sala de jogos",
-      "icon": "📺",
       "items": [
         {
           "title": "O que é o quiosque?",
@@ -89,7 +87,6 @@ export const contentPt: HelpContent = {
     {
       "id": "online-registration",
       "title": "Inscrição online",
-      "icon": "📝",
       "items": [
         {
           "title": "Autoinscrição",
@@ -111,7 +108,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-portal",
       "title": "Portal do jogador e conta",
-      "icon": "🔑",
       "items": [
         {
           "title": "Acesso por link mágico",
@@ -122,7 +118,7 @@ export const contentPt: HelpContent = {
           "content": "No portal, você pode ver seus pares, resultados e posição atual. Mantenha-se atualizado durante todo o torneio."
         },
         {
-          "title": "Conta de Jogador (PLAYER)",
+          "title": "Conta de Jogador",
           "content": "A inscrição em um torneio cria automaticamente uma conta PLAYER sem senha para você. Entre no /login com um link mágico para o seu e-mail — sem senha e sem passo de inscrição separado.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-profile",
       "title": "Perfil público do jogador",
-      "icon": "🪪",
       "items": [
         {
           "title": "Página de perfil /public/players/…",
@@ -183,7 +178,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Destaques, lembretes e relatórios",
-      "icon": "✨",
       "items": [
         {
           "title": "Destaques e cartões para compartilhar",
@@ -230,7 +224,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Seus dados e direitos (RGPD)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Exportação de Dados",
@@ -251,7 +244,6 @@ export const contentPt: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Check-in",
-      "icon": "✅",
       "items": [
         {
           "title": "Check-in por código QR",
@@ -262,7 +254,6 @@ export const contentPt: HelpContent = {
     {
       "id": "result-submission",
       "title": "Envio de resultados",
-      "icon": "📊",
       "items": [
         {
           "title": "Enviar Resultados",
@@ -294,7 +285,6 @@ export const contentPt: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Classificação e desempates",
-      "icon": "🏆",
       "items": [
         {
           "title": "Como funciona o Ranking?",
@@ -339,7 +329,6 @@ export const contentPt: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Ler a Tabela Cruzada",
-      "icon": "📋",
       "items": [
         {
           "title": "O que mostra a tabela cruzada?",
@@ -350,7 +339,6 @@ export const contentPt: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Torneios em várias fases",
-      "icon": "🔗",
       "items": [
         {
           "title": "Qualificatória e final em um torneio",
@@ -384,7 +372,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Rankings e estatísticas de jogadores",
-      "icon": "🧮",
       "items": [
         {
           "title": "Rankings de DWZ e Elo",
@@ -434,7 +421,6 @@ export const contentPt: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Clubes e estatísticas gerais",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Diretório de clubes",
@@ -465,7 +451,6 @@ export const contentPt: HelpContent = {
     {
       "id": "more-features",
       "title": "Mais recursos para os jogadores",
-      "icon": "✨",
       "items": [
         {
           "title": "Torneios eliminatórios",
@@ -546,7 +531,6 @@ export const contentPt: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Criação do Torneio",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Formatos do Torneio",
@@ -583,7 +567,6 @@ export const contentPt: HelpContent = {
     {
       "id": "events",
       "title": "Eventos",
-      "icon": "📅",
       "items": [
         {
           "title": "O que é um evento?",
@@ -617,7 +600,6 @@ export const contentPt: HelpContent = {
     {
       "id": "player-management",
       "title": "Gerenciamento de Jogadores",
-      "icon": "👥",
       "items": [
         {
           "title": "Adicionando Jogadores",
@@ -651,7 +633,6 @@ export const contentPt: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Listas de rating",
-      "icon": "📊",
       "items": [
         {
           "title": "Listas FIDE",
@@ -674,7 +655,6 @@ export const contentPt: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Manutenção de ratings durante o torneio",
-      "icon": "🪜",
       "items": [
         {
           "title": "Rating inicial congelado (DWZ do torneio)",
@@ -721,7 +701,6 @@ export const contentPt: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Motores de emparelhamento",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentPt: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Sistemas de desempate",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Configuração",
@@ -765,7 +743,6 @@ export const contentPt: HelpContent = {
     {
       "id": "round-management",
       "title": "Gestão de rodadas",
-      "icon": "🔄",
       "items": [
         {
           "title": "Criar rodadas e gerar emparelhamentos",
@@ -806,7 +783,6 @@ export const contentPt: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Modos de entrada de resultados",
-      "icon": "📝",
       "items": [
         {
           "title": "Aprovação do árbitro",
@@ -832,7 +808,6 @@ export const contentPt: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Torneios de Equipe",
-      "icon": "🏅",
       "items": [
         {
           "title": "Gestão de equipes",
@@ -855,7 +830,6 @@ export const contentPt: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Categorias e prémios",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Categorias de idade (Juventude)",
@@ -894,7 +868,6 @@ export const contentPt: HelpContent = {
     {
       "id": "registration-management",
       "title": "Gestão de inscrições",
-      "icon": "📋",
       "items": [
         {
           "title": "Gerenciar inscrições online",
@@ -914,7 +887,6 @@ export const contentPt: HelpContent = {
     {
       "id": "publishing",
       "title": "Publicação",
-      "icon": "🌐",
       "items": [
         {
           "title": "Publicar um Torneio",
@@ -937,7 +909,6 @@ export const contentPt: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Relatórios e exportações",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Tabela cruzada",
@@ -963,7 +934,6 @@ export const contentPt: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Configuração do quiosque (tela da sala)",
-      "icon": "📺",
       "items": [
         {
           "title": "Página de configuração",
@@ -1001,7 +971,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Exportação DWZ, TRF e SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Exportação de DWZ (XML Wertungsportal)",
@@ -1032,7 +1001,6 @@ export const contentPt: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Backup e utilitários",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Backup do Torneio",
@@ -1058,7 +1026,6 @@ export const contentPt: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Torneios WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Atribuição de Grupo",
@@ -1086,7 +1053,6 @@ export const contentPt: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Torneios eliminatórios",
-      "icon": "🥇",
       "items": [
         {
           "title": "Cabeças de chave e geração da chave",
@@ -1112,7 +1078,6 @@ export const contentPt: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Colaboradores e permissões",
-      "icon": "🤝",
       "items": [
         {
           "title": "Convidar Colaboradores",
@@ -1140,7 +1105,6 @@ export const contentPt: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importar e atualizar a partir de um arquivo SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Qual arquivo?",
@@ -1170,7 +1134,6 @@ export const contentPt: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Criar Torneio a partir de TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Importação de FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentPt: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Perfil público do árbitro",
-      "icon": "🪪",
       "items": [
         {
           "title": "Página de perfil /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentPt: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Zona de Perigo (Repor e Apagar)",
-      "icon": "💣",
       "items": [
         {
           "title": "Quem pode fazer o quê?",
@@ -1271,7 +1232,6 @@ export const contentPt: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Torneios em várias fases: montar a sequência de fases",
-      "icon": "🔗",
       "items": [
         {
           "title": "O que é uma fase?",
@@ -1285,8 +1245,7 @@ export const contentPt: HelpContent = {
           "title": "Criar a sequência de fases no assistente",
           "content": "A etapa de tipo do assistente oferece um cartão de 'várias fases'. O construtor de fases então aparece: um cartão por fase com nome, sistema, número de rodadas e um bloco de configuração dobrável, reordenável arrastando e soltando. Cada carta, exceto a última, carrega uma faixa de transição; o último é considerado a classificação final.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentPt: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Torneios em várias fases: transições e classificação final",
-      "icon": "🏁",
       "items": [
         {
           "title": "Indicador de fases",
@@ -1385,7 +1343,6 @@ export const contentPt: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Variantes do eliminatório: dupla eliminação e desempates",
-      "icon": "🌳",
       "items": [
         {
           "title": "Eliminação simples e dupla",
@@ -1416,7 +1373,7 @@ export const contentPt: HelpContent = {
         },
         {
           "title": "Como funciona uma rodada de desempate",
-          "content": "Quando você gera a próxima rodada, o sistema cria uma rodada de desempate separada apenas para as partidas empatadas — contendo apenas os pares afetados e rotulados com a sua etapa (desempate rápido, desempate blitz, armageddon). Jogue essa rodada e gere a próxima rodada novamente. Para equipes, o rápido e o blitz repetem todos os tabuleiros, enquanto o armageddon é apenas o tabuleiro 1, com chances de empate indo para o time visitante."
+          "content": "Quando você gera a próxima rodada, o sistema cria uma rodada de desempate separada apenas para as partidas empatadas — contendo apenas os pares afetados e rotulados com a sua etapa (desempate rápido, desempate blitz, armageddon). Jogue essa rodada e gere a próxima rodada novamente. Para equipes, o rápido e o blitz repetem todos os tabuleiros, enquanto o armageddon é apenas o tabuleiro 1, com chances de empate indo para o time visitante. Nos torneios individuais, esta ronda é criada automaticamente assim que o match fica empatado."
         },
         {
           "title": "Resolver confrontos empatados manualmente",
@@ -1439,7 +1396,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: lista, pré-visualização e arquivo de relatório",
-      "icon": "🧾",
       "items": [
         {
           "title": "De onde vem a lista DWZ",
@@ -1493,7 +1449,6 @@ export const contentPt: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Assistente e modo especialista",
-      "icon": "🧭",
       "items": [
         {
           "title": "Assistente guiado",
@@ -1518,7 +1473,6 @@ export const contentPt: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Transmissão de partidas ao vivo",
-      "icon": "🎥",
       "items": [
         {
           "title": "Três tipos de fontes",
@@ -1564,7 +1518,6 @@ export const contentPt: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Imagens, fotos e texto do torneio",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner e galeria de fotos",
@@ -1600,7 +1553,6 @@ export const contentPt: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Registro de atividades e contestações de resultados",
-      "icon": "📜",
       "items": [
         {
           "title": "História do torneio",
@@ -1632,7 +1584,6 @@ export const contentPt: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Backups, restauração e importação",
-      "icon": "💾",
       "items": [
         {
           "title": "Pontos de restauração automática",
@@ -1666,7 +1617,6 @@ export const contentPt: HelpContent = {
     {
       "id": "chess960",
       "title": "Xadrez960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Ativando e escolhendo o modo",
@@ -1694,15 +1644,7 @@ export const contentPt: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Mais ferramentas para o dia do torneio",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Lendo torneios de outros árbitros",
-          "content": "Como árbitro, você pode ler todos os torneios na plataforma – visão geral, jogadores, equipes, pares, classificações, relatórios e configurações em uma superfície somente visualização, além das exportações de dados TRF, DWZ e Excel. Áreas com dados pessoais ou sensíveis ficam ocultas: registro de atividades, lista de colaboradores, backups, cadastros, check-ins, mídias e disputas. Você não pode mudar nada – isso requer propriedade ou colaboração.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Painel de check-in e QR",
           "content": "Quando o check-in está ativado, o painel conta os jogadores com check-in, pendentes e o total de jogadores e mostra o método por entrada. 'Scan QR code' verifica os jogadores através da câmera (os códigos são assinados e verificados no servidor). 'Marcar ausentes como inativos' sinaliza todos os jogadores que não fizeram check-in como inativos de uma só vez, portanto, eles não estão emparelhados.",
@@ -1736,7 +1678,6 @@ export const contentPt: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Verificações antes da rodada 1 e ajudas de interface",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Aviso de ordenação antes da rodada 1",
@@ -1771,7 +1712,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Visão Geral do Painel de Administração",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Acesso via /admin",
@@ -1785,9 +1725,6 @@ export const contentPt: HelpContent = {
           "title": "Funções e permissões",
           "content": "Cinco papéis, de menor acesso ao mais alto: VERMELHO (reservado para um futuro papel de arbitragem apenas para leitura; não pode ser atribuído nesta versão). JOGADOR (dados próprios do jogador + acesso de leitura; pode manter várias linhas de jogadores ligados em nome de crianças ou estagiários). ARBITER ( torneios próprios + colaborações aceites). ADMIN (todos os torneios/eventos/listas de classificação, gestão de usuários para funções não-admin-tier). SUPER ADMIN (tudo acima, além de promover outros no nível de administração, acesso ao /api/admin/system e trabalhos destrutivos como backup-purge). Apenas um SUPER ADMIN existente pode conceder ADMIN ou SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Personificação",
-      "icon": "🎭",
       "items": [
         {
           "title": "Entrar como outro usuário",
@@ -1822,7 +1758,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-users",
       "title": "Gestão de usuários",
-      "icon": "👤",
       "items": [
         {
           "title": "Listar e criar usuários",
@@ -1848,7 +1783,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Tarefas e acionamentos manuais",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Executar tarefas",
@@ -1879,7 +1813,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-system",
       "title": "Estado do sistema",
-      "icon": "📈",
       "items": [
         {
           "title": "Banco de dados e migrações",
@@ -1905,7 +1838,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Notificações de Falha",
-      "icon": "📧",
       "items": [
         {
           "title": "Destinatário",
@@ -1945,7 +1877,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Diretórios, rankings e registro de auditoria",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Outras guias de administração",
@@ -1975,7 +1906,6 @@ export const contentPt: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Importação de listas de rating (idempotente)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Retomar sobre Falha Parcial",
@@ -1999,7 +1929,6 @@ export const contentPt: HelpContent = {
     {
       "id": "mcp",
       "title": "Assistentes de IA (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "O que o servidor MCP oferece",
@@ -2043,7 +1972,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Estrutura do projeto e convenções",
-      "icon": "📁",
       "items": [
         {
           "title": "Directórios",
@@ -2062,7 +1990,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Programas NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Banco de dados e Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Criar uma Migração",
@@ -2108,7 +2034,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testes",
-      "icon": "🧪",
       "items": [
         {
           "title": "Configuração do Vitest",
@@ -2135,7 +2060,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Pontos de Extensão",
-      "icon": "🧩",
       "items": [
         {
           "title": "Adicionar um motor de emparelhamento",
@@ -2154,7 +2078,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internacionalização",
-      "icon": "🌍",
       "items": [
         {
           "title": "Configuração do next-intl",
@@ -2169,7 +2092,6 @@ export const contentPt: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentação e autenticação",
-      "icon": "🔬",
       "items": [
         {
           "title": "Ganchos de Inicialização do Servidor",

@@ -45,6 +45,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  * Players p1–p4 (p4 withdrawn), teams t1–t3 (t3 withdrawn).
  */
 
+vi.mock("@/components/survey/survey-card", () => ({ SurveyCard: () => null }));
 vi.mock("@/lib/db", async () => ({ db: (await import("@/test/server-page")).createDbStub() }));
 vi.mock("next/navigation", async () => (await import("@/test/server-page")).nextNavigationMock());
 vi.mock("@/lib/tiebreak/calculator", async () => ({
@@ -702,7 +703,7 @@ describe("stage scope, the same fixture on every surface", () => {
     // PIN (difference to verify: none listed — a no-rounds stage). The engine
     // and `loadStageStandings` still rank (`round` undefined, scoped to the
     // stage, so no round is folded: everybody on 0); the kiosk and the public
-    // pages show their empty state; the reports skip a stage without a
+    // standings show their empty state, the public crosstable its empty fields; the reports skip a stage without a
     // completed round.
     const ranked = [call(undefined, { stageId: "s1", entrantIds: ["p1", "p2"] }, ["p1", "p2"], [])];
     expect(await surfaces(CASES["stage with no rounds yet"])).toEqual(pinned({
@@ -711,7 +712,7 @@ describe("stage scope, the same fixture on every surface", () => {
       kiosk: [],
       kioskCross: [],
       publicPage: [],
-      publicCross: [],
+      publicCross: [call(0, { stageId: "s1", entrantIds: ["p1", "p2"] }, ["p1", "p2"], [])],
       reports: [],
     }));
   });

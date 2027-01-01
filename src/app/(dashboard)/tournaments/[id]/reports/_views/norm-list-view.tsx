@@ -40,6 +40,7 @@ export async function NormListView({
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },

@@ -5,8 +5,8 @@
 
 export const errMsg = (msg?: string | undefined) =>
   msg ? (
-    <p style={{ fontSize: 12, color: "var(--bg-err)" }}>{msg}</p>
+    <p style={{ fontSize: "0.75rem", color: "var(--bg-err)" }}>{msg}</p>
   ) : null;
 export const help = (text: string) => (
-  <small style={{ color: "var(--bg-muted)", fontSize: 11, marginTop: 4 }}>{text}</small>
+  <small style={{ color: "var(--bg-muted)", fontSize: "0.6875rem", marginTop: 4 }}>{text}</small>
 );

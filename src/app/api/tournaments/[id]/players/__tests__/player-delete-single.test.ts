@@ -8,6 +8,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  * tournament-scoped where (IDOR), the audit snapshot, and the P2025 → 404.
  */
 
+vi.mock("@/lib/score-sheets/store", () => ({ deleteSheetsOf: vi.fn() }));
 vi.mock("next/server", () => ({
   NextResponse: {
     json: vi.fn((body: unknown, init?: { status?: number }) => ({

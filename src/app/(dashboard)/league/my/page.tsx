@@ -1,15 +1,19 @@
+import { loadClubsWithJoinRequests } from "@/lib/clubs/join-requests";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { ClubKindBadge } from "@/components/clubs/club-kind-badge";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { loadMyLeagueRoles } from "@/lib/league/officials";
+import { loadMyClubs } from "@/lib/club-rating/load";
 import { buildPageTitle } from "@/lib/metadata/page-title";
+import { requireCurrentLeagueSession } from "@/lib/page-guards/league";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("captain");
-  return { title: buildPageTitle({ page: t("myTitle") }) };
+  const tr = await getTranslations("clubRating");
+  return { title: buildPageTitle({ page: tr("myClubs") }) };
 }
 
 /**
@@ -19,14 +23,37 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function MyLeaguePage() {
   const session = await auth();
-  if (!session?.user?.id) redirect("/login?callbackUrl=/league/my");
+  if (!session?.user?.id) redirect("/login?next=/league/my");
+  await requireCurrentLeagueSession();
   const t = await getTranslations("captain");
-  const mine = await loadMyLeagueRoles(session.user.id);
+  const tr = await getTranslations("clubRating");
+  const tl = await getTranslations("league");
+  const [mine, clubs, waiting] = await Promise.all([loadMyLeagueRoles(session.user.id), loadMyClubs(session.user.id), loadClubsWithJoinRequests(session.user.id)]);
+  const tj = await getTranslations("clubJoin");
   return (
     <ContentWrapper>
-      <h1 className="mb-6 text-2xl font-bold">{t("myTitle")}</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{tr("myClubs")}</h1>
+        <Link href="/league/clubs/new" className="bg-btn acc" data-testid="my-club-new">
+          {tl("clubs.create")}
+        </Link>
+      </div>
+      {waiting.length > 0 && (
+        <section className="bg-form-card mb-6" aria-labelledby="my-join-requests">
+          <h2 id="my-join-requests">{tj("title")}</h2>
+          <ul className="space-y-1 text-sm" data-testid="my-join-requests">
+            {waiting.map((c) => (
+              <li key={c.id}>
+                <Link href={`/league/my/clubs/${c.id}/rating/settings`} className="font-medium hover:underline">
+                  {c.name}: {tj("open", { count: c.open })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="bg-form-card" aria-labelledby="my-teams">
-        <h4 id="my-teams">{t("myTeams")}</h4>
+        <h2 id="my-teams">{t("myTeams")}</h2>
         {mine.teams.length === 0 ? (
           <p className="text-sm text-muted-foreground" data-testid="my-teams-empty">
             {t("myTeamsEmpty")}
@@ -48,15 +75,31 @@ export default async function MyLeaguePage() {
           </ul>
         )}
       </section>
+      {clubs.length > 0 && (
+        <section className="bg-form-card mt-6" aria-labelledby="my-club-areas">
+          <h2 id="my-club-areas">{tr("myClubs")}</h2>
+          <ul className="space-y-1 text-sm" data-testid="my-club-areas">
+            {clubs.map((c) => (
+              <li key={c.id}>
+                <Link href={`/league/my/clubs/${c.id}/tournaments`} className="font-medium hover:underline">
+                  {c.name}
+                </Link>{" "}
+                <ClubKindBadge kind="group" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {mine.clubs.length > 0 && (
         <section className="bg-form-card mt-6" aria-labelledby="my-clubs">
-          <h4 id="my-clubs">{t("myClubs")}</h4>
+          <h2 id="my-clubs">{t("myClubs")}</h2>
           <ul className="space-y-1 text-sm" data-testid="my-clubs">
             {mine.clubs.map((c) => (
               <li key={c.id}>
                 <Link href={`/league/my/clubs/${c.id}`} className="font-medium hover:underline">
                   {c.name}
-                </Link>
+                </Link>{" "}
+                <ClubKindBadge kind="group" />
               </li>
             ))}
           </ul>

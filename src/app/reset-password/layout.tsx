@@ -15,7 +15,7 @@ export default function ResetPasswordLayout({
 }) {
   return (
     <>
-      <Navbar variant="public" />
+      <Navbar />
       {children}
     </>
   );

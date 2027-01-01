@@ -30,6 +30,7 @@ import {
   LEAGUE_INVITES_PER_INVITER_HOUR,
   newLeagueInviteToken,
 } from "@/lib/invite-token";
+import { ACCOUNT_ROLE } from "@/lib/roles";
 import { isTeamSystem } from "@/lib/tournament-types";
 
 type Tx = Prisma.TransactionClient;
@@ -277,7 +278,7 @@ export async function acceptLeagueInviteWithAccount(
     else {
       const user = await tx.user.create({
         // Final review M2: created through the mailed link — the address is the owner's.
-        data: { name: input.account.name, email: normalizeEmail(invite.email), passwordHash: input.account.passwordHash, role: "PLAYER", addressConfirmedAt: now },
+        data: { name: input.account.name, email: normalizeEmail(invite.email), passwordHash: input.account.passwordHash, role: ACCOUNT_ROLE, addressConfirmedAt: now },
         select: { id: true },
       });
       userId = user.id;

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -157,6 +158,7 @@ function SideForm({
   onSaved: (next: MatchLineupsJson) => void;
 }) {
   const t = useTranslations("lineups");
+  const format = useFormat();
   const ids = useId();
   const blocked = useBlockedAction();
   const { control, handleSubmit, formState } = useForm<FormValues>({
@@ -259,7 +261,7 @@ function SideForm({
       {cross.length > 0 && <ViolationList title={t("violationsCross")} violations={cross} testId="lineup-cross-violations" />}
       {data.lineup && (
         <p className="text-xs text-muted-foreground">
-          {t("submittedAt", { at: new Date(data.lineup.submittedAt).toLocaleString() })}
+          {t("submittedAt", { at: format.dateTime(data.lineup.submittedAt) })}
           {data.lineup.acceptedRules.length > 0 && ` · ${t("accepted", { rules: data.lineup.acceptedRules.map((r) => t(`rule.${r}`)).join(", ") })}`}
         </p>
       )}

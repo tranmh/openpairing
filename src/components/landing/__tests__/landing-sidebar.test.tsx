@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import Link from "next/link";
 import { LandingSidebar } from "../landing-sidebar";
-import type { ActivityItem, LeaderboardEntry } from "@/lib/landing/types";
+import type { ActivityItem } from "@/lib/landing/types";
 
 /**
  * LandingSidebar had zero coverage. Its own top level and most of its
- * sub-sections (ActivitySection/ActivityRow/LeaderboardSection/
+ * sub-sections (ActivitySection/ActivityGroupRow/
  * NewTournamentCta) are hook-free besides useTranslations; only the
  * module-local (unexported) SubscribeSection uses real hooks
  * (useState/useEffect for window.location + clipboard). It's identified by
@@ -57,12 +57,9 @@ const activity = (over: Partial<ActivityItem> = {}): ActivityItem =>
     ...over,
   }) as ActivityItem;
 
-const leaderboardEntry = (over: Partial<LeaderboardEntry> = {}): LeaderboardEntry =>
-  ({ playerId: "p1", name: "Alice", points: 12.5, ...over }) as LeaderboardEntry;
-
 describe("LandingSidebar — activity feed", () => {
   it("shows the empty-state message when there is no activity", () => {
-    const out = LandingSidebar({ activity: [], leaderboards: [], highlights: [] });
+    const out = LandingSidebar({ activity: [], highlights: [] });
     expect(textOf(out)).toContain("landing.activityEmpty");
   });
 
@@ -74,7 +71,6 @@ describe("LandingSidebar — activity feed", () => {
         activity({ type: "ROUND_COMPLETED", roundNumber: 3 } as never),
         activity({ type: "REGISTRATION_OPENED" }),
       ],
-      leaderboards: [],
       highlights: [],
     });
     const text = textOf(out);
@@ -84,44 +80,42 @@ describe("LandingSidebar — activity feed", () => {
   });
 });
 
-describe("LandingSidebar — leaderboard", () => {
-  it("shows the empty-state message when there are no leaderboard entries", () => {
-    const out = LandingSidebar({ activity: [], leaderboards: [], highlights: [] });
-    expect(textOf(out)).toContain("landing.leaderboardsEmpty");
-  });
-
-  it("renders each player's rank (1-indexed) and points to one decimal place", () => {
+describe("LandingSidebar — activity per tournament", () => {
+  it("names a tournament once and links to it", () => {
     const out = LandingSidebar({
-      activity: [],
-      leaderboards: [leaderboardEntry({ name: "Alice", points: 12.5 }), leaderboardEntry({ name: "Bob", points: 9 })],
+      activity: [
+        activity({ type: "ROUND_COMPLETED", roundNumber: 2 }),
+        activity({ type: "ROUND_COMPLETED", roundNumber: 1 }),
+        activity({ tournamentId: "t2", tournamentName: "Autumn Open", publicSlug: "autumn-open" }),
+      ],
       highlights: [],
     });
-    const text = textOf(out);
-    expect(text).toContain("Alice");
-    expect(text).toContain("12.5");
-    expect(text).toContain("Bob");
-    expect(text).toContain("9.0");
+    expect(textOf(out).split("Spring Open")).toHaveLength(2);
+    expect(hrefsOf(out).filter((h) => h.startsWith("/public/"))).toEqual([
+      "/public/tournaments/spring-open",
+      "/public/tournaments/autumn-open",
+    ]);
   });
 });
 
 describe("LandingSidebar — composition", () => {
-  it("renders highlights via HighlightsSection (delegates, doesn't duplicate the empty-state copy)", () => {
-    const out = LandingSidebar({ activity: [], leaderboards: [], highlights: [] });
-    expect(textOf(out)).toContain("landing.highlightsEmpty");
+  it("leaves the highlights out when there are none", () => {
+    const out = LandingSidebar({ activity: [], highlights: [] });
+    expect(textOf(out)).not.toContain("landing.highlightsTitle");
   });
 
   it("always includes the new-tournament CTA linking straight to /tournaments/new", () => {
     // Not /login: a signed-in arbiter must land on the form, not the login
     // page (arbiter report). Signed-out users are bounced to
     // /login?next=/tournaments/new by the page itself.
-    const out = LandingSidebar({ activity: [], leaderboards: [], highlights: [] });
+    const out = LandingSidebar({ activity: [], highlights: [] });
     expect(textOf(out)).toContain("landing.createTournamentCta");
     expect(hrefsOf(out)).toContain("/tournaments/new");
     expect(hrefsOf(out)).not.toContain("/login");
   });
 
   it("the SubscribeSection island is present in the tree (opaque — has its own hook-based coverage gap noted, not invoked here)", () => {
-    const out = LandingSidebar({ activity: [], leaderboards: [], highlights: [] }) as ReactEl<{
+    const out = LandingSidebar({ activity: [], highlights: [] }) as ReactEl<{
       children: unknown[];
     }>;
     const hasSubscribe = out.props.children.some((c) => isOpaque((c as ReactEl).type));

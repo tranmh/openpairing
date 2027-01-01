@@ -63,7 +63,7 @@ export function NotifyCompletedButton({ tournamentId, status, published }: Notif
         {t("button")}
       </Button>
       {reason !== null && (
-        <p id={reasonId} style={{ fontSize: 11, color: "var(--bg-muted)", margin: 0 }}>
+        <p id={reasonId} style={{ fontSize: "0.6875rem", color: "var(--bg-muted)", margin: 0 }}>
           {reason}
         </p>
       )}

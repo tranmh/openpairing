@@ -36,6 +36,7 @@ export function WizardNavigation({
   loading,
   goBack,
   goNext,
+  saveDraft,
   now = () => performance.now(),
 }: {
   stepIndex: number;
@@ -43,6 +44,8 @@ export function WizardNavigation({
   loading: boolean;
   goBack: () => void;
   goNext: () => void;
+  /** Create it now, not public, and go on later. */
+  saveDraft: () => void;
   /** The clock of the repeat-click guard (injected by the unit tests). */
   now?: () => number;
 }) {
@@ -53,6 +56,7 @@ export function WizardNavigation({
       <button
         type="button"
         className="bg-btn ghost"
+        style={{ alignSelf: "flex-start" }}
         onClick={goBack}
         disabled={stepIndex === 0 || loading}
       >
@@ -79,6 +83,10 @@ export function WizardNavigation({
         and keyboard activation (Enter/Space dispatch a click with detail 0)
         always submit.
       */}
+      <span style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "flex-end" }}>
+      <button type="button" className="bg-btn ghost" onClick={saveDraft} disabled={loading} data-testid="wizard-save-draft">
+        {tw("saveDraft")}
+      </button>
       {isLast ? (
         <button
           key="create"
@@ -113,6 +121,7 @@ export function WizardNavigation({
           {tw("next")}
         </button>
       )}
+      </span>
     </div>
   );
 }

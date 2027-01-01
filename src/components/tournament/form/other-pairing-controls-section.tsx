@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { isSwissSystem, isSystem } from "@/lib/tournament-types";
@@ -35,6 +36,7 @@ export function OtherPairingControlsSection({
   const t = useTranslations("tournament");
   const tFm = useTranslations("fideMode");
   const tApi = useTranslations("tournamentApi");
+  const format = useFormat();
   // The server's FIDE-mode rule on the form's current values (decision
   // 2026-12-13): the box is disabled with the reason instead of a save
   // that fails.
@@ -98,7 +100,7 @@ export function OtherPairingControlsSection({
                   <Badge variant="destructive">
                     {tFm("revokedBadge", {
                       date: fideModeRevokedAt
-                        ? new Date(fideModeRevokedAt).toLocaleDateString()
+                        ? format.date(fideModeRevokedAt)
                         : "—",
                     })}
                   </Badge>
@@ -106,7 +108,7 @@ export function OtherPairingControlsSection({
               </div>
               {help(tFm("help"))}
               {fideReason && (
-                <small id="fideMode-reason" style={{ display: "block", color: "var(--bg-muted)", fontSize: 11, marginTop: 4 }}>
+                <small id="fideMode-reason" style={{ display: "block", color: "var(--bg-muted)", fontSize: "0.6875rem", marginTop: 4 }}>
                   {fideReason}
                 </small>
               )}

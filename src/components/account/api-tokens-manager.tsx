@@ -138,7 +138,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
   return (
     <>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="bg-form-card" data-testid="api-token-form">
-        <h4>{t("createTitle")}</h4>
+        <h2>{t("createTitle")}</h2>
 
         <div className="bg-field" style={{ marginBottom: 14 }}>
           <label htmlFor="api-token-name" className="bg-label">
@@ -184,7 +184,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
               display: "flex",
               alignItems: "flex-start",
               gap: 8,
-              fontSize: 13,
+              fontSize: "0.8125rem",
               cursor: canBeDestructive ? "pointer" : "not-allowed",
               opacity: canBeDestructive ? 1 : 0.7,
             }}
@@ -242,14 +242,14 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
           >
             {isSubmitting ? t("creating") : t("createButton")}
           </button>
-          <small style={{ color: atLimit ? "var(--bg-err)" : "var(--bg-muted)", fontSize: 12 }}>
+          <small style={{ color: atLimit ? "var(--bg-err)" : "var(--bg-muted)", fontSize: "0.75rem" }}>
             {t("limitHint", { max: maxActive })}
           </small>
         </div>
       </form>
 
       <section className="bg-form-card" aria-labelledby="api-tokens-table-title">
-        <h4 id="api-tokens-table-title">{t("tableTitle")}</h4>
+        <h2 id="api-tokens-table-title">{t("tableTitle")}</h2>
         <ApiTokensTable
           tokens={tokens}
           emptyText={t("empty")}
@@ -280,7 +280,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
               borderInlineStart: "3px solid var(--bg-warn)",
               background: "var(--bg-bg2)",
               color: "var(--bg-ink)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
             }}
           >
             {t("plaintextDialogWarning")}
@@ -333,10 +333,10 @@ function ScopeOption({
         {...inputProps}
       />
       <div>
-        <label htmlFor={id} style={{ fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+        <label htmlFor={id} style={{ fontSize: "0.8125rem", fontWeight: 500, cursor: "pointer" }}>
           {label}
         </label>
-        <div id={`${id}-help`} style={{ color: "var(--bg-muted)", fontSize: 12 }}>
+        <div id={`${id}-help`} style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>
           {help}
         </div>
       </div>

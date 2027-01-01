@@ -5,6 +5,7 @@ import { renderStageRoundLabel } from "@/lib/stages/round-label";
 import { Tag } from "@/components/board-grid/tag";
 import type { KioskKoBracketSnapshot } from "@/lib/kiosk/snapshots";
 import { Chess960SpChip } from "@/components/chess960/position-block";
+import { MatchScore } from "@/components/match-format/match-score";
 import { formatKioskResult } from "./result-format";
 
 function isWhiteWin(result: string): boolean {
@@ -24,7 +25,7 @@ const ROW: React.CSSProperties = {
   display: "flex",
   justifyContent: "space-between",
   alignItems: "baseline",
-  fontSize: 15,
+  fontSize: "0.9375rem",
   gap: 10,
 };
 
@@ -38,15 +39,16 @@ export function KioskKoBracketView({
   const tRoot = useTranslations();
 
   if (snapshot.rounds.length === 0) {
-    return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noPairingsYet")}</p>;
+    return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noPairingsYet")}</p>;
   }
+
+  if (snapshot.match?.view) return <MatchScore match={snapshot.match.view} levelIsDraw={snapshot.match.levelIsDraw} />;
 
   return (
     <div data-testid="kiosk-ko-bracket" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {snapshot.bracketFormat && (
         <p
-          className="mono"
-          style={{ fontSize: 13, letterSpacing: ".08em", color: "var(--bg-muted)", margin: 0 }}
+          style={{ fontSize: "0.8125rem", letterSpacing: ".08em", color: "var(--bg-muted)", margin: 0 }}
         >
           {t("bracketFormat")}: {snapshot.bracketFormat}
           {snapshot.grandFinalMode ? ` · ${snapshot.grandFinalMode}` : ""}
@@ -77,7 +79,7 @@ export function KioskKoBracketView({
               )}
             </h3>
             {r.matches.length === 0 ? (
-              <p style={{ color: "var(--bg-muted)", fontSize: 14 }}>{t("noMatches")}</p>
+              <p style={{ color: "var(--bg-muted)", fontSize: "0.875rem" }}>{t("noMatches")}</p>
             ) : (
               <div
                 style={{
@@ -155,7 +157,7 @@ export function KioskKoBracketView({
                       </div>
                       {/* Team leagues, Phase 5 review M1 / m19 (a team knockout in league mode). */}
                       {(m.report || m.official) && (
-                        <div style={{ marginTop: 6, fontSize: 12, color: "var(--bg-muted)" }} data-testid="kiosk-ko-report-mark">
+                        <div style={{ marginTop: 6, fontSize: "0.75rem", color: "var(--bg-muted)" }} data-testid="kiosk-ko-report-mark">
                           {m.report === "held" && t("resultAwaitingApproval")}
                           {m.report === "unconfirmed" && t("resultUnconfirmed")}
                           {m.report && m.official && " · "}

@@ -10,7 +10,9 @@ import type { StatusKind } from "@/components/board-grid";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { getTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -35,6 +37,7 @@ export default async function MediaPage({
   if (!session?.user) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },

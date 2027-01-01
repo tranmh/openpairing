@@ -45,6 +45,8 @@ export interface CandidatePairing {
   whiteName: string;
   /** null for byes — bye candidates are never matched. */
   blackName: string | null;
+  /** Has a result: of several games on one board (a knockout match) an open one is tried first. */
+  decided?: boolean;
   /** Expected Chess960 start (resolved from tournament/round/pairing), if any. */
   chess960Sp?: number | null;
 }

@@ -88,6 +88,8 @@ export const COOKIE_ONLY_ROUTES: readonly RouteRule[] = [
   // Team leagues, Phase 5: accepting an invitation creates or links an
   // account (an account bootstrap, as the registration) — the browser only.
   { methods: ["POST"], pattern: "/api/league/invites/accept" },
+  // Club rating: links the signed-in account to a club member — the browser only.
+  { methods: ["POST"], pattern: "/api/league/clubs/join" },
 ];
 
 /**
@@ -129,6 +131,12 @@ export const DESTRUCTIVE_ROUTES: readonly RouteRule[] = [
   { methods: ["POST"], pattern: "/api/league/clubs/:id/officials" },
   { methods: ["DELETE"], pattern: "/api/league/clubs/:id/officials/:officialId" },
   { methods: ["DELETE"], pattern: "/api/league/clubs/:id/officials/invites/:inviteId" },
+  // Club rating: an invitation link grants an account access to the club; the
+  // others drop rows a rating is computed from.
+  { methods: ["POST"], pattern: "/api/league/clubs/:id/members/:memberId/invite" },
+  { methods: ["DELETE"], pattern: "/api/league/clubs/:id/members/:memberId" },
+  { methods: ["DELETE"], pattern: "/api/league/clubs/:id/rating-tournaments/:tournamentId" },
+  { methods: ["DELETE"], pattern: "/api/league/clubs/:id/games/:gameId" },
   { methods: ["DELETE"], pattern: "/api/rating-lists/:id" },
   // The offline binary's demo data: removes its tournaments, edited ones included.
   { methods: ["DELETE"], pattern: "/api/offline/demo-data" },

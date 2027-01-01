@@ -2,14 +2,9 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 /**
- * GET /api/tournaments/[id] secret stripping for READ_ONLY (foreign-arbiter)
- * callers — behavioral version of the contract in
- * docs/plans/arbiter-read-only-access.md:
- *
- *   "Secret stripping: the root GET removes registrationToken and
- *    createdBy.email from the payload when access === READ_ONLY."
- *   "Registrant and collaborator emails stay protected."
- *   Accepted trade-off exposes only "names, birth years, ratings".
+ * GET /api/tournaments/[id]: who gets the payload with its secrets. Since
+ * docs/plans/one-account.md an account without a grant on the tournament gets
+ * nothing at all (403); the owner, collaborators and admins get everything.
  *
  * The route includes `players: true`, and Player rows carry three fields the
  * plan protects or never traded off:
@@ -19,7 +14,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  *   - claimCode    (6-char profile-claim credential component; paired with
  *                   the on-file email it is the full by-code claim input)
  *
- * BUG-009: these were returned verbatim to READ_ONLY callers.
+ * An account without a grant must never see them.
  */
 
 vi.mock("next/server", () => ({
@@ -121,61 +116,17 @@ beforeEach(() => {
 const idParams = Promise.resolve({ id: "t1" });
 const request = { url: "http://localhost/api/tournaments/t1" } as Request;
 
-async function getAsForeignArbiter(): Promise<Record<string, unknown>> {
-  loginAs("ARBITER", "stranger-id");
+async function getAs(id: string): Promise<MockResponse> {
+  loginAs("ARBITER", id);
   const { GET } = await import("../route");
-  const res = (await GET(request, { params: idParams })) as MockResponse;
-  expect(res.status).toBe(200);
-  return res.body as Record<string, unknown>;
+  return (await GET(request, { params: idParams })) as MockResponse;
 }
 
-describe("GET / — READ_ONLY (foreign arbiter) secret stripping", () => {
-  test("strips registrationToken and the owner's email (shipped contract)", async () => {
-    const body = await getAsForeignArbiter();
-    expect(body.registrationToken).toBeUndefined();
-    expect((body.createdBy as Record<string, unknown>).email).toBeUndefined();
-    expect((body.createdBy as Record<string, unknown>).name).toBe("Owner");
-  });
-
-  test("strips player contact email (not part of the accepted read-only trade-off)", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player.email).toBeUndefined();
-  });
-
-  test("strips registeredBy (registrant PII — the plan keeps registrations strict for exactly this)", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player.registeredBy).toBeUndefined();
-  });
-
-  test("strips claimCode (profile-claim credential component)", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player.claimCode).toBeUndefined();
-  });
-
-  test("strips staffRemark (tournament staff only)", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player).not.toHaveProperty("staffRemark");
-    expect(JSON.stringify(body)).not.toContain("pays on site");
-  });
-
-  test("keeps the public remark", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player.publicRemark).toBe("Late arrival round 1");
-  });
-
-  test("keeps the traded-off player fields (name, ratings, birth date, rank)", async () => {
-    const body = await getAsForeignArbiter();
-    const player = (body.players as Array<Record<string, unknown>>)[0];
-    expect(player.name).toBe("Anna Schmidt");
-    expect(player.ratingNational).toBe(1900);
-    expect(player.ratingInternational).toBe(1950);
-    expect(player.birthDate).toEqual(new Date("2010-04-01"));
-    expect(player.startingRank).toBe(1);
+describe("GET / — an account without a grant on the tournament", () => {
+  test("403, no word of the payload", async () => {
+    const res = await getAs("stranger-id");
+    expect(res.status).toBe(403);
+    expect(JSON.stringify(res.body)).not.toMatch(/Schmidt|secret-registration-token|ABC123|Open 2026/);
   });
 });
 
@@ -202,7 +153,7 @@ describe("GET / — owner keeps the full payload", () => {
 
 describe("GET / — defined order of the included lists (finding 102)", () => {
   test("players and teams come in starting-list order, id breaking a tie", async () => {
-    await getAsForeignArbiter();
+    await getAs("owner-id");
     // The guard reads the tournament first; the route's own read is the one with `include`.
     const args = mockTournamentFindUnique.mock.calls.map(([a]) => a as { include?: Record<string, unknown> }).find((a) => a.include)!;
     expect(args).toBeDefined();

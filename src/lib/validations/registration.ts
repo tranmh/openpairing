@@ -75,6 +75,12 @@ export const bulkRegistrationSchema = z.object({
 
 export type BulkRegistrationValues = z.infer<typeof bulkRegistrationSchema>;
 
+/** A registration changed or withdrawn by whoever made it; `token` from the personal link, absent for an account. */
+export const registrationManageSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("withdraw"), token: z.string().max(200).optional() }),
+  z.object({ action: z.literal("update"), token: z.string().max(200).optional(), player: registrationFormSchema }),
+]);
+
 export const magicLinkRequestSchema = z.object({
   // An internationalized domain is accepted (src/lib/validations/email.ts).
   email: contactEmail("Please enter a valid email address"),

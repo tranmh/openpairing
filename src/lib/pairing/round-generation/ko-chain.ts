@@ -20,6 +20,7 @@ export type ChainRoundDb = {
     result: string;
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
   }>;
 };
 
@@ -33,6 +34,7 @@ export type TeamChainRoundDb = Omit<ChainRoundDb, "pairings"> & {
     awayScore: number;
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
   }>;
 };
 
@@ -131,6 +133,7 @@ export async function loadPrevDoubleElimRound(
           result: p.result,
           koBracketSlot: p.koBracketSlot,
           koMatchNumber: p.koMatchNumber,
+          gameWeight: p.gameWeight,
         })),
       })),
     ),

@@ -58,9 +58,9 @@ describe("InviteAccept", () => {
   });
 
   it("an account exists: the sign-in link, no form", () => {
-    renderDom(<InviteAccept token={TOKEN} maskedEmail="ol***@example.org" mode="signInFirst" loginHref="/login?callbackUrl=%2Fleague%2Finvite%2Ftok" />);
+    renderDom(<InviteAccept token={TOKEN} maskedEmail="ol***@example.org" mode="signInFirst" loginHref="/login?next=%2Fleague%2Finvite%2Ftok" />);
     const note = screen.getByTestId("invite-sign-in-first");
-    expect(note.querySelector("a")?.getAttribute("href")).toBe("/login?callbackUrl=%2Fleague%2Finvite%2Ftok");
+    expect(note.querySelector("a")?.getAttribute("href")).toBe("/login?next=%2Fleague%2Finvite%2Ftok");
     expect(screen.queryByTestId("invite-create-form")).toBeNull();
   });
 

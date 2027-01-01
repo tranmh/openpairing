@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { patchResult } from "./round-api";
+import { parseCellId } from "./result-entry";
 import { blockOf } from "@/components/blocks/blocks-logic";
 import type { RoundDataState } from "./use-round-data";
 import type { BlockedAction } from "@/components/blocks/use-blocked-action";
@@ -28,8 +29,10 @@ export function useResultChange({
   const t = useTranslations("pairing");
   const { roundData, invalidateScoresAfter, enterResult } = round;
 
-  async function handleResultChange(pairingId: string, result: string) {
+  /** `cellId`: the pairing, or one single game of an encounter (`encounterCellId`). */
+  async function handleResultChange(cellId: string, result: string) {
     if (!roundData) return;
+    const { pairingId, game } = parseCellId(cellId);
     const roundNumber = roundData.roundNumber;
 
     try {
@@ -38,10 +41,13 @@ export function useResultChange({
       // overlapping entries end on the server state (result-entry.ts).
       const res = await enterResult({
         roundNumber,
-        cellId: pairingId,
+        cellId,
         result,
         view: roundData,
-        request: () => patchResult(tournamentId, roundNumber, pairingId, result),
+        request: () =>
+          game === undefined
+            ? patchResult(tournamentId, roundNumber, pairingId, result)
+            : patchResult(tournamentId, roundNumber, pairingId, result, { game }),
       });
 
       if (!res.ok) {

@@ -34,7 +34,7 @@ export default async function DatenschutzPage() {
 
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <article
         style={{
           maxWidth: 780,
@@ -43,14 +43,14 @@ export default async function DatenschutzPage() {
         }}
       >
         <header style={{ marginBottom: 24 }}>
-          <h1 className="bg-h1" style={{ fontSize: 32 }}>
+          <h1 className="bg-h1" style={{ fontSize: "2rem" }}>
             {t("title")}
           </h1>
           <p
             style={{
               color: "var(--bg-muted)",
               marginTop: 8,
-              fontSize: 14,
+              fontSize: "0.875rem",
               lineHeight: 1.6,
             }}
           >
@@ -60,20 +60,20 @@ export default async function DatenschutzPage() {
 
         {SECTIONS.map((s) => (
           <section key={s} style={{ marginTop: 22 }}>
-            <h3
+            <h2
               style={{
-                fontSize: 15,
+                fontSize: "0.9375rem",
                 margin: "0 0 6px",
                 fontWeight: 600,
                 letterSpacing: "-.01em",
               }}
             >
               {t(`${s}Heading`)}
-            </h3>
+            </h2>
             <p
               style={{
                 color: "var(--bg-ink2)",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 lineHeight: 1.6,
                 margin: 0,
               }}
@@ -86,8 +86,7 @@ export default async function DatenschutzPage() {
         <p
           style={{
             marginTop: 32,
-            fontFamily: "var(--bg-mono)",
-            fontSize: 11,
+            fontSize: "0.6875rem",
             color: "var(--bg-muted)",
           }}
         >

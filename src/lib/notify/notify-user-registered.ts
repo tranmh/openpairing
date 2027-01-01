@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { sendEmail } from "@/lib/email";
-import { newUserEmail, type NewUserRole } from "./templates";
+import { newUserEmail } from "./templates";
 import { resolveAdminRecipients } from "./admin-recipients";
 import { isAdminNotifyEnabled } from "@/lib/app-settings";
 import { defaultLocale } from "@/i18n/config";
@@ -8,7 +8,6 @@ import { defaultLocale } from "@/i18n/config";
 export interface NotifyUserRegisteredInput {
   name: string;
   email: string;
-  role: NewUserRole;
   totalUsers: number;
   registeredAt?: Date;
 }
@@ -24,13 +23,10 @@ export async function notifyUserRegistered(
     // the request scope may be gone by the time this awaits, so pin the
     // locale instead of going through requestLocale → headers().
     const t = await getTranslations({ locale: defaultLocale, namespace: "notifications" });
-    const subjectKey =
-      input.role === "ARBITER" ? "newArbiterSubject" : "newPlayerSubject";
-    const subject = `[OpenPairing] ${t(subjectKey, { name: input.name })}`;
+    const subject = `[OpenPairing] ${t("newUserSubject", { name: input.name })}`;
     const html = await newUserEmail({
       name: input.name,
       email: input.email,
-      role: input.role,
       totalUsers: input.totalUsers,
       registeredAt: input.registeredAt ?? new Date(),
     });

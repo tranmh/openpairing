@@ -5,6 +5,14 @@
 </h2>
 </div>
 <div style="display:flex;flex-direction:column;gap:24px">
+<div class="flex flex-wrap items-center gap-2 print:hidden" style="margin-bottom:14px" data-testid="wam-group-bar">
+<label class="flex items-center gap-2 text-sm font-medium">player.group<select class="bg-select" data-testid="wam-group-select">
+<option value="" selected="">player.allGroups</option>
+<option value="A">player.group<!-- --> <!-- -->A</option>
+<option value="B">player.group<!-- --> <!-- -->B</option>
+</select>
+</label>
+</div>
 <div>
 <h3 class="bg-h3" style="margin-bottom:10px">common.group<!-- --> <!-- -->A<!-- --> (<!-- -->standings.groupRoundsHeader{&quot;completed&quot;:2,&quot;total&quot;:3}<!-- -->)</h3>
 <div style="border:1px solid var(--bg-rule);overflow:auto" data-testid="standings-table">
@@ -15,8 +23,12 @@
 <th>common.name</th>
 <th class="right">tournament.ratingHeaderFide{&quot;fideType&quot;:&quot;FIDE_STANDARD&quot;}</th>
 <th class="right">common.score</th>
-<th class="right" title="BUCHHOLZ">BH</th>
-<th class="right" title="SONNEBORN_BERGER">SB</th>
+<th class="right">
+<abbr title="tiebreak.labels.BUCHHOLZ" style="text-decoration:none">tiebreak.abbreviations.BUCHHOLZ</abbr>
+</th>
+<th class="right">
+<abbr title="tiebreak.labels.SONNEBORN_BERGER" style="text-decoration:none">tiebreak.abbreviations.SONNEBORN_BERGER</abbr>
+</th>
 </tr>
 </thead>
 <tbody>
@@ -70,8 +82,12 @@
 <th>common.name</th>
 <th class="right">tournament.ratingHeaderFide{&quot;fideType&quot;:&quot;FIDE_STANDARD&quot;}</th>
 <th class="right">common.score</th>
-<th class="right" title="BUCHHOLZ">BH</th>
-<th class="right" title="SONNEBORN_BERGER">SB</th>
+<th class="right">
+<abbr title="tiebreak.labels.BUCHHOLZ" style="text-decoration:none">tiebreak.abbreviations.BUCHHOLZ</abbr>
+</th>
+<th class="right">
+<abbr title="tiebreak.labels.SONNEBORN_BERGER" style="text-decoration:none">tiebreak.abbreviations.SONNEBORN_BERGER</abbr>
+</th>
 </tr>
 </thead>
 <tbody>
@@ -105,7 +121,7 @@
 </td>
 <td style="font-weight:500;white-space:nowrap">
 <a href="/public/tournaments/char-open/players/p6" style="color:inherit">Zeta, Zoe</a>
-<span style="margin-left:8px;font-size:11px;color:var(--bg-muted)">(<!-- -->standings.withdrawn<!-- -->)</span>
+<span style="margin-left:8px;font-size:0.6875rem;color:var(--bg-muted)">(<!-- -->standings.withdrawn<!-- -->)</span>
 </td>
 <td class="num right" style="color:var(--bg-muted)">1600</td>
 <td class="num right" style="font-weight:700">1</td>
@@ -119,7 +135,7 @@
 </div>
 <div style="margin-top:24px">
 <div style="background:var(--bg-surface);border:1px solid var(--bg-rule);padding:14px 18px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:6px 24px;font-family:var(--bg-mono);font-size:12px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:6px 24px;font-size:0.75rem">
 <div>
 <span style="color:var(--bg-muted)">tournament.organizer<!-- -->:</span> <!-- -->Characterization Club</div>
 <div>
@@ -129,7 +145,7 @@
 <div>
 <span style="color:var(--bg-muted)">tournament.locationLabel<!-- -->:</span> <!-- -->Stuttgart</div>
 <div>
-<span style="color:var(--bg-muted)">tournament.timeControlLabel<!-- -->:</span> <!-- -->90/40+30<!-- --> (<!-- -->CLASSICAL<!-- -->)</div>
+<span style="color:var(--bg-muted)">tournament.timeControlLabel<!-- -->:</span> <!-- -->90/40+30<!-- --> (<!-- -->timeControlType.CLASSICAL<!-- -->)</div>
 <div>
 <span style="color:var(--bg-muted)">tournament.roundsInfoLabel<!-- -->:</span> <!-- -->5</div>
 <div>

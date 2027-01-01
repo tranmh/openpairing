@@ -86,6 +86,24 @@ export const OFFLINE_UNAVAILABLE_ROUTES: readonly UnavailableRoute[] = [
   { method: "DELETE", route: "/api/league/clubs/[id]/officials/[officialId]", feature: "captainAccounts" },
   { method: "DELETE", route: "/api/league/clubs/[id]/officials/invites/[inviteId]", feature: "captainAccounts" },
   { method: "POST", route: "/api/league/invites/accept", feature: "captainAccounts" },
+  // A club's own rating and its members' games: accounts and clubs live on the
+  // hosted server (docs/plans/club-rating.md).
+  { method: "GET", route: "/api/league/clubs/[id]/rating", feature: "captainAccounts" },
+  { method: "PUT", route: "/api/league/clubs/[id]/rating", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/members", feature: "captainAccounts" },
+  { method: "PUT", route: "/api/league/clubs/[id]/members/[memberId]", feature: "captainAccounts" },
+  { method: "DELETE", route: "/api/league/clubs/[id]/members/[memberId]", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/members/[memberId]/invite", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/tournaments", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/rating-tournaments", feature: "captainAccounts" },
+  { method: "PATCH", route: "/api/league/clubs/[id]/rating-tournaments/[tournamentId]", feature: "captainAccounts" },
+  { method: "DELETE", route: "/api/league/clubs/[id]/rating-tournaments/[tournamentId]", feature: "captainAccounts" },
+  { method: "PUT", route: "/api/league/clubs/[id]/rating-tournaments/[tournamentId]/players", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/games", feature: "captainAccounts" },
+  { method: "PUT", route: "/api/league/clubs/[id]/games/[gameId]", feature: "captainAccounts" },
+  { method: "DELETE", route: "/api/league/clubs/[id]/games/[gameId]", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/[id]/games/[gameId]/decision", feature: "captainAccounts" },
+  { method: "POST", route: "/api/league/clubs/join", feature: "captainAccounts" },
   // Team leagues, Phase 6: the season-wide public league data (every division
   // of a season, the club directory) is online only; a division's own public
   // JSON (division, statistics, team, match card) answers from the carried division.

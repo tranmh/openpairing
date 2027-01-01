@@ -13,6 +13,8 @@
 // passes `{ publicView: false }` and sees every entered result.
 import { ageFromBirthDate } from "./age";
 import { db } from "@/lib/db";
+import { expandEncounter } from "@/lib/encounter/single-games";
+import { isQuickGame } from "@/lib/match-format/sections";
 import { resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { computeDwzHistory } from "./calculator";
 import {
@@ -154,6 +156,8 @@ export async function loadPlayerDwzHistory(
     },
     select: {
       result: true,
+      encounterResults: true,
+      gameFormat: true,
       whitePlayerId: true,
       blackPlayerId: true,
       round: { select: { roundNumber: true } },
@@ -161,7 +165,8 @@ export async function loadPlayerDwzHistory(
       blackPlayer: { select: { name: true, ratingNational: true, ratingNationalAtStart: true, ratingInternational: true, ratingInternationalAtStart: true } },
     },
   });
-  for (const p of pairings) {
+  for (const p of pairings.flatMap(expandEncounter)) {
+    if (isQuickGame(p)) continue;
     const isWhite = p.whitePlayerId === playerId;
     const opponent = isWhite ? p.blackPlayer : p.whitePlayer;
     rawGames.push({
@@ -191,7 +196,7 @@ export async function loadPlayerDwzHistory(
       whitePlayerId: true,
       blackPlayerId: true,
       teamPairing: {
-        select: { reportStatus: true, round: { select: { roundNumber: true } } },
+        select: { reportStatus: true, gameFormat: true, round: { select: { roundNumber: true } } },
       },
       whitePlayer: { select: { name: true, ratingNational: true, ratingNationalAtStart: true, ratingInternational: true, ratingInternationalAtStart: true } },
       blackPlayer: { select: { name: true, ratingNational: true, ratingNationalAtStart: true, ratingInternational: true, ratingInternationalAtStart: true } },
@@ -202,6 +207,7 @@ export async function loadPlayerDwzHistory(
   const boardPairings =
     options.publicView === false ? boardRows : await publicBoardsOf(tournamentId, boardRows, (bp) => bp.teamPairing.reportStatus);
   for (const bp of boardPairings) {
+    if (isQuickGame(bp.teamPairing)) continue;
     const isWhite = bp.whitePlayerId === playerId;
     const opponent = isWhite ? bp.blackPlayer : bp.whitePlayer;
     rawGames.push({

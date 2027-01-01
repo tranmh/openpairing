@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -25,6 +26,7 @@ type Target = { kind: "team"; teamId: string; teamName?: string } | { kind: "clu
  */
 export function OfficialsPanel({ target }: { target: Target }) {
   const t = useTranslations("captain");
+  const format = useFormat();
   const base = officialsBase(target);
   const [json, setJson] = useState<OfficialsJson | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -84,7 +86,7 @@ export function OfficialsPanel({ target }: { target: Target }) {
         <ul className="space-y-1" data-testid="invites-list">
           {json.invites.map((i) => (
             <li key={i.id} className="flex flex-wrap items-center gap-2 text-muted-foreground">
-              {t("invitePending", { email: i.email, role: i.role ? t(`role.${i.role}`) : "", until: new Date(i.expiresAt).toLocaleDateString() })}
+              {t("invitePending", { email: i.email, role: i.role ? t(`role.${i.role}`) : "", until: format.date(i.expiresAt) })}
               {canManage && (
                 <Button type="button" size="sm" variant="ghost" onClick={() => void revoke(i.id)} data-testid="invite-revoke">
                   {t("revoke")}

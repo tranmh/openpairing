@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { encounterConfigOf } from "@/lib/encounter/config";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
 import { DEFAULT_KIOSK_CONFIG, parseKioskConfig, type KioskConfig } from "@/lib/kiosk/parse-config";
 import { loadIsLeagueDivision } from "@/lib/league/played-matches-load";
@@ -24,12 +25,21 @@ export const dynamic = "force-dynamic";
  */
 async function withoutUnsupportedViews(
   config: KioskConfig,
-  tournament: { type: string; eventId: string | null; remoteLeagueSeason?: boolean | null },
+  tournament: { type: string; isMatch: boolean; eventId: string | null; remoteLeagueSeason?: boolean | null },
 ): Promise<KioskConfig> {
+  if (tournament.isMatch) return matchViews(config);
   if (!config.views.some((v) => v.kind === "builtin" && v.token === "matchday")) return config;
   if (await loadIsLeagueDivision(tournament)) return config;
   const views = config.views.filter((v) => !(v.kind === "builtin" && v.token === "matchday"));
   return { ...config, views: views.length > 0 ? views : DEFAULT_KIOSK_CONFIG.views };
+}
+
+/** A 1-against-1 match has no table: the match itself is shown in place of one (docs/plans/match-formats.md). */
+function matchViews(config: KioskConfig): KioskConfig {
+  const isTable = (v: KioskConfig["views"][number]) => v.kind === "builtin" && ["standings", "team-standings", "crosstable", "ko-bracket", "matchday"].includes(v.token);
+  const first = config.views.findIndex(isTable);
+  const views = config.views.filter((v, i) => !isTable(v) || i === first);
+  return { ...config, views: views.map((v) => (isTable(v) ? { ...v, kind: "builtin" as const, token: "ko-bracket" as const } : v)) };
 }
 
 export default async function KioskPage({
@@ -110,6 +120,7 @@ export default async function KioskPage({
         currentRoundNumber: fallbackRound,
         chess960: tournament.chess960,
         onlinePlay: tournament.onlinePlay,
+        encounters: encounterConfigOf(tournament) !== null,
       }}
       config={config}
       initialSnapshots={initial}

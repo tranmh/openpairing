@@ -166,8 +166,6 @@ describe("pairings page — readOnly beyond the three views", () => {
     expect(findElements(await render("KNOCKOUT", { extra }), SeedingEditor).map((el) => el.props.readOnly)).toEqual([false]);
     vi.mocked(getTournamentAccess).mockResolvedValue(READ_ONLY_ACCESS);
     expect(findElements(await render("KNOCKOUT", { extra }), SeedingEditor).map((el) => el.props.readOnly)).toEqual([true]);
-    vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect(findElements(await render("KNOCKOUT", { extra }), SeedingEditor).map((el) => el.props.readOnly)).toEqual([true]);
   });
 
   it("the stage stepper of a pipeline gets readOnly from the access", async () => {

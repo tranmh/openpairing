@@ -9,8 +9,10 @@ import { BroadcastTab, type MatchTarget } from "@/components/tournament/broadcas
 import { isTeamTournament } from "@/lib/tournament-types";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { getTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -35,6 +37,7 @@ export default async function BroadcastPage({
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -105,7 +108,7 @@ export default async function BroadcastPage({
   } else {
     const pairings = await db.pairing.findMany({
       where: { round: { tournamentId: id } },
-      orderBy: { boardNumber: "asc" },
+      orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
       select: {
         id: true,
         roundId: true,

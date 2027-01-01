@@ -156,6 +156,8 @@ export function parseSwiXml(xml: string, opts: SwiParseOptions = {}): SwiImportR
   const declaredRounds = rounds.length > 0 ? Math.max(...rounds.map((r) => r.roundNumber)) : 1;
   const tournament: TournamentFormValues = {
     ...tournamentDefaults,
+    // An imported tournament has its field.
+    registrationOpen: false,
     name: tourAttrs.name?.trim() || opts.fallbackName?.trim() || "Imported Tournament",
     type: opts.typeOverride ?? "SWISS",
     rounds: declaredRounds,

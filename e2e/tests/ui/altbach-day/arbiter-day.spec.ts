@@ -412,32 +412,30 @@ test.describe.serial("Altbach day in the browser: SSGT grades 3-7", () => {
 
   test("1 · the wizard creates the tournament; settings put it into the event as a school tournament", async () => {
     test.setTimeout(360_000);
-    const stepTitle = (title: string) => page.locator(".bg-form-card h4", { hasText: new RegExp(`^${title}$`) });
+    const stepTitle = (title: string) => page.locator(".bg-form-card :is(h2, h3, h4)", { hasText: new RegExp(`^${title}$`) });
     const next = () => page.getByRole("button", { name: "Next", exact: true }).click();
 
-    await test.step("open the wizard, pick Swiss system", async () => {
-      await visit("/tournaments/new", () => stepTitle("Tournament type"), "wizard");
-      await audit("wizard: type step", { overflow: true });
-      await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
-      await next();
-    });
-    await test.step("basics: name, date, location", async () => {
-      await expect(stepTitle("Basics")).toBeVisible();
+    await test.step("open the wizard; basics: name, date, location", async () => {
+      await visit("/tournaments/new", () => stepTitle("Basics"), "wizard");
       await page.locator("#name").fill(tournamentName);
       await page.locator("#dateFrom").fill(FIXTURE.date);
       await page.locator("#dateTo").fill(FIXTURE.date);
       await page.locator("#location").fill("Altbach");
       await next();
     });
-    await test.step("format: 7 rounds", async () => {
-      await expect(stepTitle("Format & rounds")).toBeVisible();
+    await test.step("mode: Swiss system, 7 rounds", async () => {
+      await expect(stepTitle("Mode and stages")).toBeVisible();
+      await audit("wizard: mode step", { overflow: true });
+      await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
       await page.locator("#rounds").fill(String(FIXTURE.roundCount));
       await next();
-      await expect(stepTitle("Scoring & rating")).toBeVisible();
+      await expect(stepTitle("Formats and weights")).toBeVisible();
+      await next();
+      await expect(stepTitle("Registration")).toBeVisible();
       await next();
     });
     await test.step("review and create", async () => {
-      await expect(stepTitle("Review & create")).toBeVisible();
+      await expect(stepTitle("Summary")).toBeVisible();
       await expect(page.locator(".bg-form-card")).toContainText(tournamentName);
       await expectNoRawI18nKeys(page, "wizard review");
       await page.getByRole("button", { name: "Create tournament", exact: true }).click();

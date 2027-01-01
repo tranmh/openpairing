@@ -1,3 +1,5 @@
+import { roundPhasesText } from "@/lib/round-phases/phases";
+import { Prisma } from "@/generated/prisma/client";
 import type { TournamentFormValues } from "./tournament";
 import { generateSlug } from "@/lib/slug";
 import { sanitize } from "@/lib/description/sanitize";
@@ -25,14 +27,30 @@ export function toTournamentDbData(
     // An update that leaves the slug out keeps the public URL (altbach-day
     // FINDING-08: a settings PUT without it once gave a running tournament a
     // new slug, breaking every public link, QR code and kiosk URL).
+    // A match is one round of two players: registration is full after them.
+    rounds: validated.isMatch ? 1 : validated.rounds,
+    registrationMaxPlayers: validated.isMatch ? 2 : validated.registrationMaxPlayers,
     publicSlug: validated.publicSlug || current?.publicSlug || generateSlug(validated.name),
     eventId: validated.eventId || null,
     // Team leagues: "" (the form's "none") is no division above.
     parentDivisionId: validated.parentDivisionId || null,
     playoffDivisionId: validated.playoffDivisionId || null,
+    // A JSON column is emptied with Prisma's own null; no round named = empty.
+    koRoundGames:
+      validated.koRoundGames === undefined ? undefined : validated.koRoundGames && Object.keys(validated.koRoundGames).length > 0 ? validated.koRoundGames : Prisma.DbNull,
+    // Stored as JSON text; no section = one format.
+    matchSections: sectionsText(validated.matchSections),
+    koRoundSections: sectionsText(validated.koRoundSections),
+    encounterSections: sectionsText(validated.encounterSections),
+    roundPhases: validated.roundPhases === undefined ? undefined : roundPhasesText(validated.roundPhases),
     descriptionDe: validated.descriptionDe ? sanitize(validated.descriptionDe) : null,
     descriptionEn: validated.descriptionEn ? sanitize(validated.descriptionEn) : null,
   };
+}
+
+function sectionsText(value: object | null | undefined): string | null | undefined {
+  if (value === undefined) return undefined;
+  return value && Object.keys(value).length > 0 ? JSON.stringify(value) : null;
 }
 
 /**

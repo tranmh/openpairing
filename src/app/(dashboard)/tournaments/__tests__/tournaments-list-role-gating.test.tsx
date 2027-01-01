@@ -2,20 +2,23 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 /**
- * Role gating, scope tabs, pagination and the read-only badge of the
+ * Role gating, scope tabs and pagination of the
  * /tournaments list page, rendered for real (Server Component called as a
  * function, markup rendered statically).
  *
- * The page shows the same shell to every role; the manage affordances (the
- * five import dialogs, "New tournament", the empty-state "Create your first")
- * are gated on canManageTournaments(role), so PLAYER / VIEWER never see them
- * while ARBITER and the admin tier do. The list itself, the scope and the
- * counts come from loadTournamentsPage (mocked here).
+ * Every account sees the manage affordances (the five import dialogs, "New
+ * tournament", the empty-state "Create your first"); an unknown role does
+ * not. The list itself, the scope and the counts come from
+ * loadTournamentsPage (mocked here).
  */
 
 const authMock = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => authMock() }));
-vi.mock("@/lib/db", () => ({ db: {} }));
+vi.mock("@/lib/db", () => ({ db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+   } }));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn((to: string) => {
     throw new Error(`REDIRECT:${to}`);
@@ -76,7 +79,10 @@ function row(over: Partial<Row> = {}) {
     createdById: "other",
     createdBy: { name: "Other" },
     collaborators: [],
+    players: [] as { id: string; name: string }[],
+    publicSlug: "open",
     _count: { players: 0 },
+    openStage: { id: over.id ?? "t1" },
     ...over,
   };
 }
@@ -88,6 +94,7 @@ function loaderResult(over: Record<string, unknown> = {}) {
     scope: "mine",
     canSeeAll: false,
     mineCount: 0,
+    playingCount: 0,
     allCount: 0,
     ...over,
   };
@@ -128,7 +135,7 @@ describe("/tournaments list page — role gating", () => {
     expect(loadMock).not.toHaveBeenCalled();
   });
 
-  it.each(["ARBITER", "ADMIN", "SUPER_ADMIN"])(
+  it.each(["ARBITER", "PLAYER", "ADMIN", "SUPER_ADMIN"])(
     "%s sees every import dialog and the New tournament link",
     async (role) => {
       const html = await render(role);
@@ -138,7 +145,7 @@ describe("/tournaments list page — role gating", () => {
     },
   );
 
-  it.each(["PLAYER", "VIEWER", undefined])(
+  it.each(["UNKNOWN", undefined])(
     "%s sees no import dialog and no New tournament link",
     async (role) => {
       const html = await render(role);
@@ -150,13 +157,13 @@ describe("/tournaments list page — role gating", () => {
     },
   );
 
-  it("the empty-state Create-your-first button is shown to ARBITER only, not to PLAYER", async () => {
+  it("the empty-state Create-your-first button is shown to an account, not to an unknown role", async () => {
     loadMock.mockResolvedValue(loaderResult({ items: [], total: 0 }));
     const arbiter = await render("ARBITER");
     expect(arbiter).toContain("tournament.noTournaments");
     expect(arbiter).toContain("tournament.createFirst");
 
-    const player = await render("PLAYER");
+    const player = await render("UNKNOWN");
     expect(player).toContain("tournament.noTournaments");
     expect(player).not.toContain("tournament.createFirst");
     expect(hrefs(player)).not.toContain("/tournaments/new");
@@ -167,6 +174,7 @@ describe("/tournaments list page — scope tabs", () => {
   it.each([
     [{ scope: "all" }, "all"],
     [{ scope: "mine" }, "mine"],
+    [{ scope: "playing" }, "playing"],
     [{ scope: "other" }, undefined],
     [{ scope: ["all", "mine"] }, undefined],
     [{}, undefined],
@@ -175,22 +183,31 @@ describe("/tournaments list page — scope tabs", () => {
     expect(loadMock).toHaveBeenCalledWith({ role: "ADMIN", userId: "me", page: 1, scope });
   });
 
-  it("renders no tab control when the loader says canSeeAll is false", async () => {
-    const html = await render("PLAYER");
-    expect(html).not.toContain("tournament.tabMyTournaments");
-    expect(html).not.toContain("tournament.tabAllTournaments");
-    expect(hrefs(html)).not.toContain("/tournaments?scope=all");
+  it("shows \"I play\" and \"I run\" with their counts, no \"all\" tab without canSeeAll", async () => {
+    loadMock.mockResolvedValue(loaderResult({ playingCount: 2, mineCount: 3 }));
+    const tabs = anchors(await render("ARBITER"));
+    expect(tabs.filter((a) => a.href?.startsWith("/tournaments?scope="))).toEqual([
+      { href: "/tournaments?scope=playing", current: null, text: "tournament.tabPlaying (2)" },
+      { href: "/tournaments?scope=mine", current: "page", text: "tournament.tabLeading (3)" },
+    ]);
   });
 
-  it("renders both tabs with their counts and aria-current on the active one", async () => {
+  it("a tournament the account plays in opens its public page and names the player", async () => {
+    const played = { ...row(), players: [{ id: "p1", name: "Anna" }] };
+    loadMock.mockResolvedValue(loaderResult({ scope: "playing", playingCount: 1, items: [played] }));
+    const card = anchors(await render("ARBITER")).find((a) => a.href === "/public/tournaments/open");
+    expect(card?.text).toContain("Anna");
+  });
+
+  it("adds the 'all' tab for administrators, with their counts and aria-current on the active one", async () => {
     loadMock.mockResolvedValue(
       loaderResult({ canSeeAll: true, scope: "all", mineCount: 3, allCount: 42 }),
     );
-    const tabs = anchors(await render("ARBITER", { scope: "all" }));
+    const tabs = anchors(await render("ADMIN", { scope: "all" }));
     expect(tabs.find((a) => a.href === "/tournaments?scope=mine")).toEqual({
       href: "/tournaments?scope=mine",
       current: null,
-      text: "tournament.tabMyTournaments (3)",
+      text: "tournament.tabLeading (3)",
     });
     expect(tabs.find((a) => a.href === "/tournaments?scope=all")).toEqual({
       href: "/tournaments?scope=all",
@@ -201,7 +218,7 @@ describe("/tournaments list page — scope tabs", () => {
     loadMock.mockResolvedValue(
       loaderResult({ canSeeAll: true, scope: "mine", mineCount: 3, allCount: 42 }),
     );
-    const mine = anchors(await render("ARBITER"));
+    const mine = anchors(await render("ADMIN"));
     expect(mine.find((a) => a.href === "/tournaments?scope=mine")?.current).toBe("page");
     expect(mine.find((a) => a.href === "/tournaments?scope=all")?.current).toBeNull();
   });
@@ -209,7 +226,7 @@ describe("/tournaments list page — scope tabs", () => {
 
 describe("/tournaments list page — pagination", () => {
   // TOURNAMENTS_PAGE_SIZE is mocked to 2: 6 rows are 3 pages, page 2 has both links.
-  it("prev / next keep the active scope when tabs are available", async () => {
+  it("prev / next keep the active scope", async () => {
     loadMock.mockResolvedValue(loaderResult({ total: 6, canSeeAll: true, scope: "all" }));
     const links = hrefs(await render("ADMIN", { scope: "all", page: "2" }));
     expect(links).toContain("/tournaments?scope=all&page=1");
@@ -218,29 +235,4 @@ describe("/tournaments list page — pagination", () => {
     expect(loadMock).toHaveBeenCalledWith(expect.objectContaining({ page: 2, scope: "all" }));
   });
 
-  it("prev / next are plain ?page= links when there are no tabs", async () => {
-    loadMock.mockResolvedValue(loaderResult({ total: 6 }));
-    const links = hrefs(await render("PLAYER", { page: "2" }));
-    expect(links).toContain("/tournaments?page=1");
-    expect(links).toContain("/tournaments?page=3");
-  });
-});
-
-describe("/tournaments list page — read-only badge", () => {
-  const BADGE = "tournament.readOnlyBadge";
-
-  it("marks a foreign arbiter's card in the all scope", async () => {
-    loadMock.mockResolvedValue(loaderResult({ scope: "all", canSeeAll: true }));
-    expect(await render("ARBITER", { scope: "all" })).toContain(BADGE);
-  });
-
-  it.each([
-    ["the mine scope", "ARBITER", "mine", row()],
-    ["an admin viewer", "ADMIN", "all", row()],
-    ["the creator", "ARBITER", "all", row({ createdById: "me" })],
-    ["a collaborator", "ARBITER", "all", row({ collaborators: [{ permission: "FULL" }] })],
-  ])("no badge for %s", async (_label, role, scope, item) => {
-    loadMock.mockResolvedValue(loaderResult({ scope, canSeeAll: true, items: [item] }));
-    expect(await render(role, { scope })).not.toContain(BADGE);
-  });
 });

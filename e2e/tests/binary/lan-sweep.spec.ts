@@ -11,7 +11,7 @@
  * - 87b: online play over the LAN address: two slip sessions, the SSE stream,
  *   a move of one arrives at the other, chat, the result settles.
  * - 87d: page-level refusals for a LAN peer (dashboard → sign-in, owner pages
- *   403, a foreign read-only arbiter's access-slip page 404).
+ *   403, another account's tournament pages closed).
  * - 88: the route sweep — every loopback-only route (GET + POST + its own
  *   methods) and every admin-only route from the LAN, with no session, the
  *   replayed owner session and an ARBITER session: never answered; a sample
@@ -215,7 +215,7 @@ test("87a: arbiter sign-in on — an ARBITER from the LAN reaches its tournament
   measurements[`${TAG}.lanSweep.ownerFromLan`] = "password refused, cookie dropped, owner routes 403";
 });
 
-test("87d: pages for a LAN peer — dashboard to the sign-in, owner pages 403, a foreign read-only arbiter's slip page 404", async () => {
+test("87d: pages for a LAN peer — dashboard to the sign-in, owner pages 403, another account's tournament pages closed", async () => {
   const html = { Accept: "text/html" };
   for (const p of ["/tournaments", `/tournaments/${tournament.id}`, `/tournaments/${tournament.id}/players/access-slips`, "/rating-lists", "/tournaments/new"]) {
     const r = await lan(p, { headers: html });
@@ -226,11 +226,9 @@ test("87d: pages for a LAN peer — dashboard to the sign-in, owner pages 403, a
     const r = await lan(p, { headers: html, cookie: arbiter.cookie });
     expect(r.status, p).toBe(403);
   }
-  // A foreign arbiter (read-only view of every tournament): the overview opens, the slips (credentials) do not.
-  expect((await lan(`/tournaments/${tournament.id}`, { headers: html, cookie: foreign.cookie })).status).toBe(200);
-  // notFound() after the layout started streaming: Next answers 200 with its 404 marker and no page content.
+  // Another account: neither the tournament's data nor its slips (credentials).
+  expect((await lan(`/api/tournaments/${tournament.id}`, { cookie: foreign.cookie })).status).toBe(403);
   const slipsPage = await lan(`/tournaments/${tournament.id}/players/access-slips`, { headers: html, cookie: foreign.cookie });
-  expect(slipsPage.status === 404 || slipsPage.text.includes("NEXT_HTTP_ERROR_FALLBACK;404"), `status ${slipsPage.status}`).toBe(true);
   expect(slipsPage.text).not.toContain("slip-count");
   expect((await lan(`/api/tournaments/${tournament.id}/walkin-slips`, { cookie: foreign.cookie })).status).toBe(403);
   // The collaborator's slip page opens.

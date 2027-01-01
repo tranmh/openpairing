@@ -3,6 +3,7 @@
 
 import { useState, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -47,6 +48,7 @@ export function PlayerImportDialog({
 }: PlayerImportDialogProps) {
   const t = useTranslations("playerImport");
   const tc = useTranslations("common");
+  const format = useFormat();
   const [step, setStep] = useState<Step>("upload");
   const [error, setError] = useState<string | null>(null);
   const [fileContent, setFileContent] = useState<string>("");
@@ -282,7 +284,7 @@ export function PlayerImportDialog({
           <div className="flex items-center gap-2 py-8 justify-center">
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             <span className="text-sm text-muted-foreground">
-              {t("importingCount", { count: entryCount.toLocaleString() })}
+              {t("importingCount", { count: format.number(entryCount) })}
             </span>
           </div>
         )}
@@ -296,7 +298,7 @@ export function PlayerImportDialog({
               {tc("cancel")}
             </Button>
             <Button disabled={!hasName} onClick={handleImport}>
-              {t("importCount", { count: entryCount.toLocaleString() })}
+              {t("importCount", { count: format.number(entryCount) })}
             </Button>
           </DialogFooter>
         )}

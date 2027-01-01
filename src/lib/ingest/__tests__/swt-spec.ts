@@ -359,6 +359,7 @@ const PLAYER_COLUMN_DEFAULTS: Record<string, unknown> = {
   profileConsent: "NONE",
   entryFeeStatus: "UNPAID",
   photoConsent: false,
+  wamRatingBoost: 0,
 };
 
 /**

@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { isSeededByClubRating } from "@/lib/club-rating/seeding";
 import { isSortedByRating } from "@/lib/player-sorting";
 import {
   isTeamListSortedByAvgRating,
@@ -28,7 +29,8 @@ export type PairingOrderViolations = {
  * `koSeedingMethod`, an RR with `rrSortOrder = "rating"` re-sorts itself.
  *
  * - Individual tournaments: checks `Player.startingRank` matches the
- *   rating → FIDE title → name order per `sortingDisplay`.
+ *   rating → FIDE title → name order per `sortingDisplay` (not for a field
+ *   without ratings that a club seeded by its own rating).
  * - Team tournaments: checks team-list order AND board order within each team
  *   (DSB rule: wrong board order = game forfeit).
  */
@@ -55,7 +57,7 @@ export async function checkPairingOrder(
         ratingInternational: true,
       },
     });
-    if (!isSortedByRating(players, sortingDisplay)) {
+    if (!isSortedByRating(players, sortingDisplay) && !(await isSeededByClubRating(tournamentId, players))) {
       return { players: true };
     }
     return null;

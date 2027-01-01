@@ -19,6 +19,9 @@ vi.mock("@/lib/kiosk/snapshots", () => ({
   getStandingsSnapshot: (...a: unknown[]) => mockSnapshot(...a),
 }));
 
+// What is live has its own tests (src/lib/public/__tests__/load-live.pglite.test.ts).
+vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: async () => new Set(["live"]) }));
+
 import { GET } from "../live-standings/route";
 
 beforeEach(() => {

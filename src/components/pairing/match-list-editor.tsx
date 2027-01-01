@@ -74,20 +74,20 @@ export function MatchListEditor({
         {kind === "team" ? t("teamEditor.title") : t("teamEditor.titlePlayers")}
       </h3>
       {knockout && (
-        <p style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 8 }}>{t("teamEditor.bracketOrderHint")}</p>
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 8 }}>{t("teamEditor.bracketOrderHint")}</p>
       )}
       {notice && (
-        <p role="note" data-testid="match-editor-notice" style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 8 }}>
+        <p role="note" data-testid="match-editor-notice" style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 8 }}>
           {notice}
         </p>
       )}
       {matches.some((m) => m.locked) && (
-        <p style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 8 }} data-testid="match-editor-locked-hint">
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 8 }} data-testid="match-editor-locked-hint">
           {t("editLockedHint")}
         </p>
       )}
       {matches.length === 0 && (
-        <p style={{ fontSize: 13, color: "var(--bg-muted)" }} data-testid="match-editor-empty">
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="match-editor-empty">
           {t("teamEditor.empty")}
         </p>
       )}
@@ -98,13 +98,13 @@ export function MatchListEditor({
             data-testid={`match-editor-row-${index}`}
             style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}
           >
-            <span className="mono" style={{ minWidth: 70, fontSize: 12, color: "var(--bg-muted)" }}>
+            <span style={{ minWidth: 70, fontSize: "0.75rem", color: "var(--bg-muted)" }}>
               {t("teamEditor.matchLabel", { index: index + 1 })}
             </span>
             {(["home", "away"] as const).map((side) => {
               const value = side === "home" ? m.home : m.away;
               return (
-                <label key={side} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13 }}>
+                <label key={side} style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.8125rem" }}>
                   <span className="sr-only">
                     {sideLabel(side)} — {t("teamEditor.matchLabel", { index: index + 1 })}
                   </span>
@@ -168,7 +168,7 @@ export function MatchListEditor({
             </span>
             {m.locked && (
               <span
-                style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--bg-muted)" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.75rem", color: "var(--bg-muted)" }}
                 data-testid={`match-editor-locked-${index}`}
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,7 +179,7 @@ export function MatchListEditor({
         ))}
       </ol>
       {problem && matches.length > 0 && (
-        <p role="status" style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 8 }}>
+        <p role="status" style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 8 }}>
           {problem === "incompleteMatch" ? t("teamEditor.incompleteMatch") : t("teamEditor.duplicateEntry")}
         </p>
       )}

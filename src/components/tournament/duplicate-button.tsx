@@ -82,7 +82,7 @@ export function DuplicateButton({ tournamentId, hasRounds = false, initialMode =
             <DialogTitle>{tt("copy.title")}</DialogTitle>
             <DialogDescription>{tt("copy.description")}</DialogDescription>
           </DialogHeader>
-          <fieldset className="space-y-3" style={{ border: 0, padding: 0, margin: 0, fontSize: 13 }}>
+          <fieldset className="space-y-3" style={{ border: 0, padding: 0, margin: 0, fontSize: "0.8125rem" }}>
             <legend className="sr-only">{tt("copy.kind")}</legend>
             <label htmlFor={`${ids}-copy`} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
               <input

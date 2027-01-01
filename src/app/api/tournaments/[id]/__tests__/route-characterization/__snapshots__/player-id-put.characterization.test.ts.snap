@@ -16,6 +16,7 @@ exports[`players/[playerId] PUT — FIDE mode > breakGlass: the player row first
   "body": {
     "active": true,
     "birthDate": null,
+    "boardNumberPair": null,
     "club": null,
     "clubNumber": null,
     "dwzIndex": null,
@@ -42,10 +43,10 @@ exports[`players/[playerId] PUT — FIDE mode > breakGlass: the player row first
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1550,"ratingNationalAtStart":1550},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1550,"ratingNationalAtStart":1550},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
     "tx.tournament.update {"data":{"fideMode":"REVOKED","fideModeRevokedAt":"<Date>"},"where":{"id":"ta"}}",
     "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"fideMode":"REVOKED","fideModeRevokedAt":"2026-03-01T10:00:00.000Z"},"before":{"fideMode":"ACTIVE"},"entity":{"id":"ta","type":"tournament"},"meta":{"action":"RATING_TITLE_EDIT","breakGlass":true},"tournamentId":"ta","type":"FIDE_MODE_REVOKED"}]",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1550,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1550,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "logAudit (tx) [{"actorUserId":"u1","payload":{"fields":{"ratingNational":{"new":1550,"old":1510}},"playerId":"p1"},"tournamentId":"ta","type":"RATING_UPDATED_MANUALLY"}]",
     "db.$transaction:commit",
   ],
@@ -117,6 +118,7 @@ exports[`players/[playerId] PUT — WAM groups > an unpaired player's group chan
   "body": {
     "active": true,
     "birthDate": null,
+    "boardNumberPair": null,
     "club": null,
     "clubNumber": null,
     "dwzIndex": null,
@@ -145,8 +147,8 @@ exports[`players/[playerId] PUT — WAM groups > an unpaired player's group chan
     "db.$transaction:begin",
     "tx.tournament.findUnique {"select":["type"],"where":{"id":"ta"}}",
     "tx.pairing.findMany {"select":["round"],"where":{"OR":[{"whitePlayerId":"p1"},{"blackPlayerId":"p1"}],"round":{"tournamentId":"ta"}}}",
-    "tx.player.update {"data":{"birthDate":null,"group":"B","name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":"B","id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":"A","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "tx.player.update {"data":{"birthDate":null,"group":"B","name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":"B","id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":"A","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "db.$transaction:commit",
   ],
   "status": 200,
@@ -212,7 +214,7 @@ exports[`players/[playerId] PUT — not found and invalid > the row gone before 
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
     "db.$transaction:rollback",
   ],
   "status": 404,
@@ -224,6 +226,7 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > a 
   "body": {
     "active": true,
     "birthDate": null,
+    "boardNumberPair": null,
     "club": null,
     "clubNumber": null,
     "dwzIndex": null,
@@ -250,8 +253,8 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > a 
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingNational":1550},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1550,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1600,"ratingNational":1510,"ratingNationalAtStart":1500,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingNational":1550},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1550,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1600,"ratingNational":1510,"ratingNationalAtStart":1500,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "logAudit (tx) [{"actorUserId":"u1","payload":{"fields":{"ratingNational":{"new":1550,"old":1510}},"playerId":"p1"},"tournamentId":"ta","type":"RATING_UPDATED_MANUALLY"}]",
     "db.$transaction:commit",
   ],
@@ -264,6 +267,7 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > be
   "body": {
     "active": true,
     "birthDate": null,
+    "boardNumberPair": null,
     "club": "SC Neu",
     "clubNumber": null,
     "dwzIndex": null,
@@ -290,8 +294,8 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > be
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":null,"club":"SC Neu","name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1700,"ratingNationalAtStart":1700},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"club":"SC Neu","clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1700,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "tx.player.update {"data":{"birthDate":null,"club":"SC Neu","name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1700,"ratingNationalAtStart":1700},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"boardNumberPair":null,"club":"SC Neu","clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1700,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "db.$transaction:commit",
   ],
   "status": 200,
@@ -303,6 +307,7 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > em
   "body": {
     "active": true,
     "birthDate": "<Date>",
+    "boardNumberPair": null,
     "club": null,
     "clubNumber": null,
     "dwzIndex": null,
@@ -329,8 +334,8 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > em
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":"<Date>","name":"Player p1","publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510,"staffRemark":"keep"},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":"<Date>","club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":"keep","startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":"old","ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":"old","title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "tx.player.update {"data":{"birthDate":"<Date>","name":"Player p1","publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510,"staffRemark":"keep"},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":"<Date>","boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":"keep","startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":"old","ratingInternational":1610,"ratingInternationalAtStart":0,"ratingNational":1510,"ratingNationalAtStart":null,"sex":null,"staffRemark":"old","title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "db.$transaction:commit",
   ],
   "status": 200,
@@ -342,6 +347,7 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > re
   "body": {
     "active": true,
     "birthDate": null,
+    "boardNumberPair": null,
     "club": null,
     "clubNumber": null,
     "dwzIndex": null,
@@ -368,8 +374,8 @@ exports[`players/[playerId] PUT — plain edits and the start-rating freeze > re
   },
   "log": [
     "db.$transaction:begin",
-    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
-    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1400,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
+    "tx.player.update {"data":{"birthDate":null,"name":"Player p1","ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1510},"select":["active","birthDate","boardNumberPair","club","clubNumber","dwzIndex","email","federation","fideId","group","id","kFactor","klassenstufe","name","nationalId","pkz","pointsAdd","publicRemark","ratingInternational","ratingNational","sex","staffRemark","startingRank","title","tournamentId","type"],"where":{"id":"p1","tournamentId":"ta"}}",
+    "logAudit (tx) [{"actor":{"kind":"USER","userId":"u1"},"after":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"id":"p1","kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingNational":1510,"sex":null,"staffRemark":null,"startingRank":1,"title":"FM","tournamentId":"ta","type":null},"before":{"active":true,"birthDate":null,"boardNumberPair":null,"club":null,"clubNumber":null,"dwzIndex":null,"email":null,"federation":null,"fideId":null,"group":null,"kFactor":null,"klassenstufe":null,"name":"Player p1","nationalId":null,"pkz":null,"pointsAdd":null,"publicRemark":null,"ratingInternational":1610,"ratingInternationalAtStart":1610,"ratingNational":1510,"ratingNationalAtStart":1400,"sex":null,"staffRemark":null,"title":"FM","type":null},"entity":{"id":"p1","type":"player"},"tournamentId":"ta","type":"PLAYER_UPDATED"}]",
     "logAudit (tx) [{"actorUserId":"u1","payload":{"atStart":{"ratingNationalAtStart":{"new":1510,"old":1400}},"fields":{},"playerId":"p1","refreezeAtStart":true},"tournamentId":"ta","type":"RATING_UPDATED_MANUALLY"}]",
     "db.$transaction:commit",
   ],

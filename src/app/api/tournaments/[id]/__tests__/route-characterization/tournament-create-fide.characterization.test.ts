@@ -107,7 +107,7 @@ describe("POST /api/tournaments — the guarded writes", () => {
     expect(res).toMatchSnapshot();
   });
 
-  test("a PLAYER may not create: 403", async () => {
+  test("an unknown role may not create: 403", async () => {
     session.userId = "u3";
     const res = await create({});
     expect(res.status).toBe(403);

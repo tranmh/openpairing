@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Download } from "lucide-react";
+import { SOURCE_CODE_URL } from "@/lib/source-url";
 import { CopyableCode } from "@/components/ui/copyable-code";
 import {
   countedDownloadHref,
@@ -11,8 +12,6 @@ import {
 } from "@/lib/offline/downloads/manifest";
 import type { DownloadView } from "@/lib/offline/downloads/view";
 
-/** The program's public source (AGPL), as the binary's licence notes name it. */
-export const SOURCE_URL = "https://github.com/tranmh/openpairing";
 export const BBPPAIRINGS_URL = "https://github.com/BieremaBoyzProgramming/bbpPairings";
 /** The user settled the credit: exactly "JaVaFo — rrweb.org/javafo", linked. */
 export const JAVAFO_URL = "https://www.rrweb.org/javafo/JaVaFo.htm";
@@ -49,10 +48,10 @@ export function DownloadPage({ view, locale }: { view: DownloadView; locale: str
   const t = useTranslations("offlineDownload");
   return (
     <article style={{ maxWidth: 860, margin: "0 auto", padding: "40px 32px 64px", overflowWrap: "anywhere" }}>
-      <h1 className="bg-h1" style={{ fontSize: 32 }}>
+      <h1 className="bg-h1" style={{ fontSize: "2rem" }}>
         {t("title")}
       </h1>
-      <p style={{ fontSize: 17, marginTop: 12, lineHeight: 1.5 }}>{t("lead")}</p>
+      <p style={{ fontSize: "1.0625rem", marginTop: 12, lineHeight: 1.5 }}>{t("lead")}</p>
       <p style={muted}>{t("whatItIs")}</p>
       <p style={muted}>{t("syncComing")}</p>
 
@@ -85,7 +84,7 @@ function RunningVersion({ version }: { version: string | null }) {
         {t("offlineTitle")}
       </h2>
       <p style={{ ...muted, margin: 0 }}>{t("offlineText")}</p>
-      <p style={{ margin: "8px 0 0", fontFamily: "var(--bg-mono)", fontSize: 13 }}>
+      <p style={{ margin: "8px 0 0", fontFamily: "var(--bg-mono)", fontSize: "0.8125rem" }}>
         {version ? t("offlineVersion", { version }) : t("offlineVersionUnknown")}
       </p>
     </section>
@@ -122,7 +121,7 @@ function Downloads({ view, locale }: { view: Extract<DownloadView, { mode: "avai
           <DownloadCard key={file.target} file={file} version={view.manifest.version} builtAt={view.manifest.builtAt} locale={locale} />
         ))}
       </div>
-      <p style={{ ...muted, fontSize: 13, marginTop: 14 }}>
+      <p style={{ ...muted, fontSize: "0.8125rem", marginTop: 14 }}>
         {t("verifyHint", { windowsCommand: ltr("certutil -hashfile <file> SHA256"), linuxCommand: ltr("sha256sum <file>") })}{" "}
         <a href={downloadHref(view.manifest.checksums)} style={link} data-testid="download-checksums">
           {t("checksumsFile")}
@@ -142,12 +141,12 @@ function LinuxSignature({ file, signature, certificate }: { file: string; signat
   const t = useTranslations("offlineDownload");
   return (
     <div style={{ marginTop: 18 }} data-testid="download-signatures">
-      <h3 style={{ fontSize: 16, fontWeight: 600, margin: "0 0 6px" }}>{t("signatureHeading")}</h3>
-      <p style={{ ...muted, fontSize: 13, margin: 0 }}>{t("signatureLinux")}</p>
+      <h3 style={{ fontSize: "1rem", fontWeight: 600, margin: "0 0 6px" }}>{t("signatureHeading")}</h3>
+      <p style={{ ...muted, fontSize: "0.8125rem", margin: 0 }}>{t("signatureLinux")}</p>
       <div style={{ marginTop: 6 }}>
         <CopyableCode value={linuxVerifyCommand(file, signature, certificate)} snippetTitle={t("signatureHeading")} testId="download-verify-command" stacked />
       </div>
-      <p style={{ ...muted, fontSize: 13, marginTop: 8 }}>
+      <p style={{ ...muted, fontSize: "0.8125rem", marginTop: 8 }}>
         <a href={downloadHref(signature)} style={link} data-testid="download-signature-file">
           {t("signatureFileLink")}
         </a>
@@ -166,12 +165,12 @@ function DownloadCard({ file, version, builtAt, locale }: { file: DownloadFile; 
   return (
     <div className="bg-panel" style={{ minWidth: 0 }} data-testid={`download-${file.target}`}>
       <div className="bg-panel-pad">
-        <h3 style={{ margin: "0 0 12px", fontSize: 17, fontWeight: 600 }}>{platform}</h3>
+        <h3 style={{ margin: "0 0 12px", fontSize: "1.0625rem", fontWeight: 600 }}>{platform}</h3>
         <a className="bg-btn" href={countedDownloadHref(file.name)} download data-testid={`download-link-${file.target}`}>
           <Download className="size-4" aria-hidden="true" />
           {t("downloadAction", { platform })}
         </a>
-        <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 14px", margin: "16px 0 0", fontSize: 13 }}>
+        <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 14px", margin: "16px 0 0", fontSize: "0.8125rem" }}>
           <dt style={{ color: "var(--bg-muted)" }}>{t("version")}</dt>
           <dd style={{ margin: 0, fontFamily: "var(--bg-mono)" }} dir="ltr">
             {version}
@@ -197,7 +196,7 @@ function StartInstructions({ smartScreenHint, windowsSelfSigned, linuxFile }: { 
       <h2 id="download-start" className="bg-h2" style={{ marginBottom: 12 }}>
         {t("startHeading")}
       </h2>
-      <h3 style={{ fontSize: 16, fontWeight: 600, margin: "16px 0 6px" }}>{t("targetWindows")}</h3>
+      <h3 style={{ fontSize: "1rem", fontWeight: 600, margin: "16px 0 6px" }}>{t("targetWindows")}</h3>
       <ol style={{ ...muted, paddingInlineStart: 22, margin: 0 }}>
         <li>{t("windowsStep1")}</li>
         {smartScreenHint ? (
@@ -207,7 +206,7 @@ function StartInstructions({ smartScreenHint, windowsSelfSigned, linuxFile }: { 
       </ol>
       {linuxFile ? (
         <>
-          <h3 style={{ fontSize: 16, fontWeight: 600, margin: "20px 0 6px" }}>{t("targetLinux")}</h3>
+          <h3 style={{ fontSize: "1rem", fontWeight: 600, margin: "20px 0 6px" }}>{t("targetLinux")}</h3>
           <ol style={{ ...muted, paddingInlineStart: 22, margin: 0 }}>
             <li>
               {t("linuxStep1")}
@@ -254,7 +253,7 @@ function Licences() {
       <p style={muted}>
         {t.rich("licencesText", {
           source: (chunks) => (
-            <a href={SOURCE_URL} style={link} target="_blank" rel="noopener noreferrer">
+            <a href={SOURCE_CODE_URL} style={link} target="_blank" rel="noopener noreferrer">
               {chunks}
             </a>
           ),

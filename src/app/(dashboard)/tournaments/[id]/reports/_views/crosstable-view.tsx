@@ -6,7 +6,8 @@ import {
 } from "@/lib/reports/crosstable-rounds";
 import { loadScoreStandings } from "@/lib/standings/score-standings";
 import { rankStandingsByBracket } from "@/lib/standings/bracket-ranks";
-import { isBracketSystem } from "@/lib/tournament-types";
+import { isBracketSystem, isSystem } from "@/lib/tournament-types";
+import { loadWamGroupScopes } from "@/lib/wam/group-scopes";
 import { CrosstableReport } from "@/components/reports/crosstable-report";
 import type { ReportTournamentInfo } from "@/lib/reports/types";
 import {
@@ -37,6 +38,7 @@ export async function CrosstableView({
   isTeam,
   rounds,
   league,
+  group = null,
 }: {
   tournament: ReportTournamentInfo;
   tournamentId: string;
@@ -45,16 +47,26 @@ export async function CrosstableView({
   rounds: readonly ReportStageRound[];
   /** Team leagues: the division's zone slots (the tournament row; `reportTableZones`). */
   league?: ZoneSlots;
+  /** Only this group of a WAM (its label). */
+  group?: string | null;
 }) {
+  // Before round 1 (no stage yet): a WAM's groups, a table each with empty fields.
+  if (isSystem(tournament.type, "WAM") && rounds.every((round) => !round.stageId)) {
+    const groups = await loadWamGroupScopes(tournamentId, null);
+    if (groups) {
+      const stage: ReportScoreStage = { id: "", index: 0, name: "", pairingSystem: "WAM", lastRound: Math.max(0, ...rounds.map((r) => r.roundNumber)), scope: undefined, groups: group ? groups.filter((g) => g.label === group) : groups, implicit: true };
+      return <PipelineCrosstables tournament={tournament} tournamentId={tournamentId} isTeam={false} stages={[stage]} />;
+    }
+  }
   if (needsStageScopes(tournament.type, rounds)) {
-    const stages = await loadReportScoreStages(tournamentId, rounds, tournament.type);
+    const stages = await loadReportScoreStages(tournamentId, rounds, tournament.type, { unplayed: true });
     if (stages) {
       return (
         <PipelineCrosstables
           tournament={tournament}
           tournamentId={tournamentId}
           isTeam={isTeam}
-          stages={stages}
+          stages={group ? stages.map((s) => ({ ...s, groups: s.groups?.filter((g) => g.label === group) ?? null })) : stages}
         />
       );
     }

@@ -47,6 +47,16 @@ async function dispatch(
   return { status: 201, rounds };
 }
 
+/** Every round there is, in order. */
+async function loadRounds(driver: TournamentDriver, tid: string): Promise<RoundMeta[]> {
+  const rounds: RoundMeta[] = [];
+  for (;;) {
+    const res = await driver.rawRequest("GET", `/api/tournaments/${tid}/rounds/${rounds.length + 1}`);
+    if (res.status !== 200) return rounds;
+    rounds.push(res.body as RoundMeta);
+  }
+}
+
 function realPairings(round: RoundData): PairingShape[] {
   return ((round.pairings ?? []) as unknown as PairingShape[]).filter(
     (p) => p.blackPlayerId,
@@ -98,13 +108,10 @@ test.describe("DOUBLE_ELIMINATION — FIDE_FULL tiebreak cascade", () => {
     expect(r1Real).toHaveLength(4);
     await driver.submitResults(tournament.id, 1, tiedResults(r1Real));
 
-    // ── Dispatch 1: should create a RAPID tiebreak round for W-R1, AND
-    // (since L-R1 will be empty until W-R1 produces decisions) NO L-bracket
-    // round. We expect the tiebreak round to carry koTiebreakStage=RAPID.
-    let res = await dispatch(driver, tournament.id);
-    expect(res.status).toBe(201);
-    expect(res.rounds.length).toBeGreaterThanOrEqual(1);
-    const rapid = res.rounds.find((r) => r.koTiebreakStage === "RAPID");
+    // ── The level matches got their RAPID games without a click, and no
+    // loser-bracket round exists before the upper round is decided.
+    const tiebreak = async (stage: string) => (await loadRounds(driver, tournament.id)).find((r) => r.koTiebreakStage === stage);
+    const rapid = await tiebreak("RAPID");
     expect(rapid).toBeDefined();
     expect(rapid!.koParentRoundNumber).toBe(1);
     // Rapid round should still cover both tied matches (2 slots × 2 games).
@@ -117,10 +124,8 @@ test.describe("DOUBLE_ELIMINATION — FIDE_FULL tiebreak cascade", () => {
       tiedResults(realPairings(rapid!)),
     );
 
-    // ── Dispatch 2: BLITZ stage.
-    res = await dispatch(driver, tournament.id);
-    expect(res.status).toBe(201);
-    const blitz = res.rounds.find((r) => r.koTiebreakStage === "BLITZ");
+    // ── BLITZ follows.
+    const blitz = await tiebreak("BLITZ");
     expect(blitz).toBeDefined();
     expect(blitz!.koParentRoundNumber).toBe(rapid!.roundNumber);
     expect(realPairings(blitz!)).toHaveLength(4);
@@ -131,12 +136,10 @@ test.describe("DOUBLE_ELIMINATION — FIDE_FULL tiebreak cascade", () => {
       tiedResults(realPairings(blitz!)),
     );
 
-    // ── Dispatch 3: ARMAGEDDON stage. Single game per match, draw-odds
+    // ── ARMAGEDDON follows. Single game per match, draw-odds
     // mean a draw counts as a black win — but to keep this test purely
     // about chain structure, give a decisive WHITE_WIN.
-    res = await dispatch(driver, tournament.id);
-    expect(res.status).toBe(201);
-    const armageddon = res.rounds.find((r) => r.koTiebreakStage === "ARMAGEDDON");
+    const armageddon = await tiebreak("ARMAGEDDON");
     expect(armageddon).toBeDefined();
     expect(armageddon!.koParentRoundNumber).toBe(blitz!.roundNumber);
     const armageddonReal = realPairings(armageddon!);
@@ -147,9 +150,9 @@ test.describe("DOUBLE_ELIMINATION — FIDE_FULL tiebreak cascade", () => {
       armageddonReal.map((p) => ({ pairingId: p.id, result: "WHITE_WIN" })),
     );
 
-    // ── Dispatch 4: chain must converge — caller now sees W-R2 + L-R1
+    // ── Next round: chain must converge — caller now sees W-R2 + L-R1
     // (the classical advancement, sourced from the resolved chain).
-    res = await dispatch(driver, tournament.id);
+    const res = await dispatch(driver, tournament.id);
     expect(res.status).toBe(201);
     const wR2 = res.rounds.find(
       (r) => r.koBracketType === "WINNER" && r.koTiebreakStage == null,

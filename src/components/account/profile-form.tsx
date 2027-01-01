@@ -88,13 +88,13 @@ export function ProfileForm({ initial }: ProfileFormProps) {
   return (
     <div>
       <div className="bg-form-card">
-        <h4>{t("visibilityHeading")}</h4>
+        <h2>{t("visibilityHeading")}</h2>
         <label
           style={{
             display: "flex",
             gap: 10,
             alignItems: "center",
-            fontSize: 13,
+            fontSize: "0.8125rem",
           }}
         >
           <input
@@ -111,7 +111,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("slugHeading")}</h4>
+        <h2>{t("slugHeading")}</h2>
         <div className="bg-field">
           <label htmlFor="slug" className="bg-label">
             {t("slugLabel")}
@@ -142,7 +142,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("identityHeading")}</h4>
+        <h2>{t("identityHeading")}</h2>
         <div className="bg-field" style={{ marginBottom: 12 }}>
           <label htmlFor="title" className="bg-label">
             {t("titleLabel")}
@@ -185,7 +185,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("brandingHeading")}</h4>
+        <h2>{t("brandingHeading")}</h2>
         <div className="bg-grid-2">
           <div className="bg-field">
             <label htmlFor="avatar" className="bg-label">
@@ -240,7 +240,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("socialHeading")}</h4>
+        <h2>{t("socialHeading")}</h2>
         <div className="bg-grid-2">
           <div className="bg-field">
             <label htmlFor="website" className="bg-label">

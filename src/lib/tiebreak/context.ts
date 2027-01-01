@@ -1,3 +1,5 @@
+import { expandEncounter } from "@/lib/encounter/single-games";
+import { rowPoints } from "./round-points";
 import { getPlayerScore, isGameNotPlayed } from "./score";
 import { creditsUnplayed, unplayedCreditCutoffs } from "./withdrawal";
 import type {
@@ -45,13 +47,12 @@ export function buildContext(
   const credits = (playerId: string, result: RoundData["pairings"][number]["result"], roundNumber: number) =>
     playerMap.get(playerId)?.active !== false ||
     creditsUnplayed(result, roundNumber, cutoffs.get(playerId));
-  const { pairingsAccordingTo } = tournament;
 
   for (const round of rounds) {
     for (const pairing of round.pairings) {
       const { whitePlayerId, blackPlayerId, result } = pairing;
 
-      const whiteScore = getPlayerScore(result, true, pairingsAccordingTo);
+      const whiteScore = rowPoints(tournament, round, pairing, true);
       if (credits(whitePlayerId, result, round.roundNumber)) {
         playerScores.set(
           whitePlayerId,
@@ -60,7 +61,7 @@ export function buildContext(
       }
 
       if (blackPlayerId) {
-        const blackScore = getPlayerScore(result, false, pairingsAccordingTo);
+        const blackScore = rowPoints(tournament, round, pairing, false);
         if (credits(blackPlayerId, result, round.roundNumber)) {
           playerScores.set(
             blackPlayerId,
@@ -74,12 +75,22 @@ export function buildContext(
         // so the points system never leaks into Elo/DWZ formulas.
         const whiteGameScore = getPlayerScore(result, true);
         const blackGameScore = getPlayerScore(result, false);
+        // An encounter is rated game by game.
+        const games = round.encounter && pairing.encounterResults != null ? expandEncounter(pairing) : null;
+        const gamesOf = (id: string) =>
+          games && {
+            games: games.map((g) => ({
+              gameScore: getPlayerScore(g.result, g.whitePlayerId === id),
+              isForfeit: isGameNotPlayed(g.result),
+            })),
+          };
         playerOpponents.get(whitePlayerId)?.push({
           opponentId: blackPlayerId,
           score: whiteScore,
           gameScore: whiteGameScore,
           roundNumber: round.roundNumber,
           isForfeit: forfeit,
+          ...gamesOf(whitePlayerId),
         });
         playerOpponents.get(blackPlayerId)?.push({
           opponentId: whitePlayerId,
@@ -87,6 +98,7 @@ export function buildContext(
           gameScore: blackGameScore,
           roundNumber: round.roundNumber,
           isForfeit: forfeit,
+          ...gamesOf(blackPlayerId),
         });
       }
     }

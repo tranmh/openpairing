@@ -4,8 +4,7 @@
  *
  *   - owner: both remarks on the players GET and the root GET; an emptied
  *     remark is stored as null; more than 500 characters → 400
- *   - foreign (READ_ONLY) arbiter: the public remark, never the staff
- *     remark (nor email), on the players GET and the root GET
+ *   - another account: 403 on the players GET and the root GET
  *   - anonymous: the public remark on the public players page and
  *     players.json; the staff remark text appears on neither
  *   - age classes: ageGroups + cutoffDate round-trip through the settings
@@ -25,7 +24,7 @@ const STAFF_NOTE = "Owes the entry fee XYZZY";
 type Row = { id: string; name: string; publicRemark?: unknown; staffRemark?: unknown; email?: unknown };
 
 test.describe("player remarks — visibility (API)", () => {
-  test("owner sees both, a read-only arbiter and the public only the public remark", async ({
+  test("owner sees both, another account nothing, the public only the public remark", async ({
     roleFactory,
     playwright,
   }) => {
@@ -59,17 +58,12 @@ test.describe("player remarks — visibility (API)", () => {
       expect(ownRita.publicRemark).toBe(PUBLIC_NOTE);
       expect(ownRita.staffRemark).toBe(STAFF_NOTE);
 
-      // ── foreign arbiter (READ_ONLY): players GET and root GET
-      const roRes = await foreign.driver.rawRequest("GET", `/api/tournaments/${id}/players`);
-      expect(roRes.status).toBe(200);
-      const roRita = (roRes.body as Row[]).find((p) => p.id === rita.id)!;
-      expect(roRita.publicRemark).toBe(PUBLIC_NOTE);
-      expect(roRita).not.toHaveProperty("staffRemark");
-      expect(roRita).not.toHaveProperty("email");
-      const roRoot = await foreign.driver.rawRequest("GET", `/api/tournaments/${id}`);
-      expect(roRoot.status).toBe(200);
-      expect(JSON.stringify(roRoot.body)).not.toContain(STAFF_NOTE);
-      expect(JSON.stringify(roRoot.body)).toContain(PUBLIC_NOTE);
+      // ── another account: closed
+      for (const path of [`/api/tournaments/${id}/players`, `/api/tournaments/${id}`]) {
+        const res = await foreign.driver.rawRequest("GET", path);
+        expect(res.status, path).toBe(403);
+        expect(JSON.stringify(res.body)).not.toContain(STAFF_NOTE);
+      }
 
       // ── anonymous: public players page + players.json
       const page = await anonymous.get(`/public/tournaments/${slug}/players`);

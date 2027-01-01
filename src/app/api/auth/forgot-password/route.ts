@@ -1,3 +1,4 @@
+import { addressMayTry } from "@/lib/address-limit";
 import { NextResponse } from "next/server";
 import { createPasswordResetToken } from "@/lib/password-reset";
 import { sendEmail } from "@/lib/email";
@@ -10,6 +11,9 @@ export const POST = route(
   "POST /api/auth/forgot-password",
   { ns: "common" },
   async (request) => {
+    if (!(await addressMayTry(request, "password-forgot"))) {
+      return NextResponse.json({ error: (await getTranslations("apiError"))("tooManyRequests") }, { status: 429 });
+    }
     // Schema-less on purpose: anything without a usable email gets the same
     // success answer as a known one (no info leak). A malformed body is
     // rejected before any email is looked at.

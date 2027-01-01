@@ -90,8 +90,8 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
 
   return (
     <div className="bg-form-card">
-      <h4>{t("aliasesHeading")}</h4>
-      <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 12px" }}>
+      <h2>{t("aliasesHeading")}</h2>
+      <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 12px" }}>
         {t("aliasesHint")}
       </p>
 
@@ -105,7 +105,7 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
         data-testid="claimed-aliases"
       >
         {claimed.length === 0 && (
-          <p style={{ color: "var(--bg-muted)", fontSize: 12, margin: 0 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.75rem", margin: 0 }}>
             {t("aliasesHint")}
           </p>
         )}
@@ -121,7 +121,7 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
                 border: 0,
                 color: "inherit",
                 cursor: "pointer",
-                fontSize: 12,
+                fontSize: "0.75rem",
                 lineHeight: 1,
                 padding: 0,
               }}
@@ -158,14 +158,14 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
       </div>
 
       <div>
-        <h4
+        <h3
           className="bg-h3"
           style={{ margin: "0 0 10px" }}
         >
           {t("suggestionsHeading")}
-        </h4>
+        </h3>
         {suggestions.length === 0 ? (
-          <p style={{ color: "var(--bg-muted)", fontSize: 12, margin: 0 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.75rem", margin: 0 }}>
             {t("noSuggestions")}
           </p>
         ) : (
@@ -177,7 +177,7 @@ export function AliasesManager({ initialClaimed }: AliasesManagerProps) {
               <li
                 key={a.id}
                 className="bg-stat-row"
-                style={{ fontSize: 13 }}
+                style={{ fontSize: "0.8125rem" }}
               >
                 <span>{a.rawNames[0] ?? a.normalizedName}</span>
                 <button

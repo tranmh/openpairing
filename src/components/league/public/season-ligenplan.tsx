@@ -27,7 +27,7 @@ function Node({ node, t, format }: { node: LigenplanNode<HubDivisionSummary>; t:
         <Link href={divisionHref(d.key)} className="font-semibold hover:underline">
           {d.name}
         </Link>
-        {d.leagueLevel !== null && <span className="text-muted-foreground" style={{ marginLeft: 6, fontSize: 12 }}>{t("level", { level: d.leagueLevel })}</span>}
+        {d.leagueLevel !== null && <span className="text-muted-foreground" style={{ marginLeft: 6, fontSize: "0.75rem" }}>{t("level", { level: d.leagueLevel })}</span>}
         <div className="text-sm text-muted-foreground" style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
           {d.tableWhere === "groups" || d.tableWhere === "stages" ? (
             <span data-testid="ligenplan-leader">

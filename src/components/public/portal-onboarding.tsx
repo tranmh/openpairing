@@ -46,7 +46,7 @@ export function PortalOnboarding({ tournamentId, showWalkthrough, onComplete }: 
         <DialogHeader>
           <DialogTitle>{current.title}</DialogTitle>
         </DialogHeader>
-        <p style={{ fontSize: 13, color: "var(--bg-ink2)", lineHeight: 1.55 }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)", lineHeight: 1.55 }}>
           {current.body}
         </p>
         <DialogFooter>

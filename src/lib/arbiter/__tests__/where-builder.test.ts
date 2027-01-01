@@ -2,6 +2,9 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     arbiterAlias: {
       findMany: vi.fn(),
       findUnique: vi.fn(),
@@ -24,7 +27,7 @@ describe("getArbiterTournamentWhere — canonical scope", () => {
       kind: "canonical",
       userId: "u1",
     });
-    expect(where).toEqual({ createdById: "u1", isTestCopy: false });
+    expect(where).toEqual({ createdById: "u1", isTestCopy: false, followUpOf: { is: null } });
   });
 
   test("returns OR(createdById, chiefArbiter IN aliasRawNames) with claimed aliases", async () => {
@@ -49,6 +52,7 @@ describe("getArbiterTournamentWhere — canonical scope", () => {
         },
       ],
       isTestCopy: false,
+      followUpOf: { is: null },
     });
   });
 });
@@ -66,6 +70,7 @@ describe("getArbiterTournamentWhere — stub scope", () => {
     expect(where).toEqual({
       chiefArbiter: { in: ["Hans Richter", "HANS RICHTER"] },
       isTestCopy: false,
+      followUpOf: { is: null },
     });
   });
 

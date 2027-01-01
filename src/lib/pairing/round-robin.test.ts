@@ -142,7 +142,7 @@ describe("getRoundRobinRoundCount with cycles", () => {
   it("rejects invalid cycles values", () => {
     expect(() => getRoundRobinRoundCount(4, 0)).toThrow();
     expect(() => getRoundRobinRoundCount(4, -1)).toThrow();
-    expect(() => getRoundRobinRoundCount(4, 5)).toThrow();
+    expect(() => getRoundRobinRoundCount(4, 1.5)).toThrow();
   });
 
   it("returns quadruple count for 4 cycles", () => {
@@ -215,10 +215,17 @@ describe("generateRoundRobinSchedule with cycles", () => {
     }
   });
 
+  it("ten cycles: every pair ten times, colours swapped with each cycle", () => {
+    const rounds = generateRoundRobinSchedule(4, 10);
+    expect(rounds).toHaveLength(30);
+    const games = rounds.flatMap((r) => r.pairings).filter((p) => [p.home, p.away].sort().join() === "1,2");
+    expect(games).toHaveLength(10);
+    games.forEach((g, i) => expect(g.home).toBe(i % 2 === 0 ? games[0].home : games[0].away));
+  });
+
   it("rejects invalid cycles values", () => {
     expect(() => generateRoundRobinSchedule(4, 0)).toThrow();
     expect(() => generateRoundRobinSchedule(4, -1)).toThrow();
-    expect(() => generateRoundRobinSchedule(4, 5)).toThrow();
     expect(() => generateRoundRobinSchedule(4, 1.5)).toThrow();
   });
 
@@ -300,7 +307,7 @@ describe("getScheveningenRoundCount", () => {
   it("rejects invalid inputs", () => {
     expect(() => getScheveningenRoundCount(0, 3)).toThrow();
     expect(() => getScheveningenRoundCount(3, 0)).toThrow();
-    expect(() => getScheveningenRoundCount(3, 3, 5)).toThrow();
+    expect(() => getScheveningenRoundCount(3, 3, 1.5)).toThrow();
     expect(() => getScheveningenRoundCount(3, 3, 0)).toThrow();
   });
 });
@@ -465,7 +472,7 @@ describe("generateScheveningenSchedule", () => {
   it("rejects invalid inputs", () => {
     expect(() => generateScheveningenSchedule(0, 3)).toThrow();
     expect(() => generateScheveningenSchedule(3, 0)).toThrow();
-    expect(() => generateScheveningenSchedule(3, 3, 5)).toThrow();
+    expect(() => generateScheveningenSchedule(3, 3, 1.5)).toThrow();
   });
 });
 
@@ -482,7 +489,7 @@ describe("getSimulRoundCount", () => {
 
   it("rejects invalid cycles", () => {
     expect(() => getSimulRoundCount(0)).toThrow();
-    expect(() => getSimulRoundCount(5)).toThrow();
+    expect(() => getSimulRoundCount(1.5)).toThrow();
   });
 });
 
@@ -527,7 +534,7 @@ describe("generateSimulSchedule", () => {
 
   it("rejects invalid inputs", () => {
     expect(() => generateSimulSchedule(0)).toThrow();
-    expect(() => generateSimulSchedule(3, 5)).toThrow();
+    expect(() => generateSimulSchedule(3, 1.5)).toThrow();
   });
 });
 

@@ -14,7 +14,6 @@ export const contentUk: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Публічна сторінка турніру",
-      "icon": "🌐",
       "items": [
         {
           "title": "Турнірна таблиця в реальному часі та рейтинги",
@@ -62,7 +61,6 @@ export const contentUk: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Кіоск-дисплей в ігровому залі",
-      "icon": "📺",
       "items": [
         {
           "title": "Що таке кіоск?",
@@ -89,7 +87,6 @@ export const contentUk: HelpContent = {
     {
       "id": "online-registration",
       "title": "Онлайн-реєстрація",
-      "icon": "📝",
       "items": [
         {
           "title": "Самореєстрація",
@@ -111,7 +108,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-portal",
       "title": "Портал гравця та обліковий запис",
-      "icon": "🔑",
       "items": [
         {
           "title": "Доступ за чарівним посиланням",
@@ -122,7 +118,7 @@ export const contentUk: HelpContent = {
           "content": "У порталі ви можете побачити свої пари, результати та поточний стан. Проживання до дати протягом усього турніру."
         },
         {
-          "title": "Обліковий запис гравця (PLAYER)",
+          "title": "Обліковий запис гравця",
           "content": "Реєстрація на турнір автоматично створює обліковий запис без пароля. Зареєструйтеся в /login з магічним посиланням на електронну пошту — без пароля та відсутності окремого кроку реєстрації.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-profile",
       "title": "Публічний профіль гравця",
-      "icon": "🪪",
       "items": [
         {
           "title": "Сторінка профілю /public/players/…",
@@ -183,7 +178,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Яскраві моменти, нагадування та звіти",
-      "icon": "✨",
       "items": [
         {
           "title": "Яскраві моменти та картки для поширення",
@@ -230,7 +224,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Ваші дані та права (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Експорт даних",
@@ -251,7 +244,6 @@ export const contentUk: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Відмітка про прибуття",
-      "icon": "✅",
       "items": [
         {
           "title": "Відмітка про прибуття за QR-кодом",
@@ -262,7 +254,6 @@ export const contentUk: HelpContent = {
     {
       "id": "result-submission",
       "title": "Подання результатів",
-      "icon": "📊",
       "items": [
         {
           "title": "Подання результатів",
@@ -294,7 +285,6 @@ export const contentUk: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Турнірна таблиця та додаткові показники",
-      "icon": "🏆",
       "items": [
         {
           "title": "Як працює рейтинг?",
@@ -339,7 +329,6 @@ export const contentUk: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Як читати крос-таблицю",
-      "icon": "📋",
       "items": [
         {
           "title": "Що показує крос-таблиця?",
@@ -350,7 +339,6 @@ export const contentUk: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Багатоетапні турніри",
-      "icon": "🔗",
       "items": [
         {
           "title": "Відбір і фінал в одному турнірі",
@@ -384,7 +372,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Рейтинги та статистика гравців",
-      "icon": "🧮",
       "items": [
         {
           "title": "Рейтинги за DWZ та Elo",
@@ -434,7 +421,6 @@ export const contentUk: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Клуби та загальна статистика",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Каталог клубів",
@@ -465,7 +451,6 @@ export const contentUk: HelpContent = {
     {
       "id": "more-features",
       "title": "Більше можливостей для гравців",
-      "icon": "✨",
       "items": [
         {
           "title": "Турніри на вибування (нокаут)",
@@ -546,7 +531,6 @@ export const contentUk: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Створення турніру",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Формати турніру",
@@ -583,7 +567,6 @@ export const contentUk: HelpContent = {
     {
       "id": "events",
       "title": "Заходи",
-      "icon": "📅",
       "items": [
         {
           "title": "Що таке захід?",
@@ -617,7 +600,6 @@ export const contentUk: HelpContent = {
     {
       "id": "player-management",
       "title": "Управління гравцями",
-      "icon": "👥",
       "items": [
         {
           "title": "Додавання гравців",
@@ -651,7 +633,6 @@ export const contentUk: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Рейтингові списки",
-      "icon": "📊",
       "items": [
         {
           "title": "Списки FIDE",
@@ -674,7 +655,6 @@ export const contentUk: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Підтримка рейтингів під час турніру",
-      "icon": "🪜",
       "items": [
         {
           "title": "Зафіксований стартовий рейтинг (турнірний DWZ)",
@@ -721,7 +701,6 @@ export const contentUk: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Програми жеребкування",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentUk: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Системи додаткових показників",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Налаштування",
@@ -765,7 +743,6 @@ export const contentUk: HelpContent = {
     {
       "id": "round-management",
       "title": "Керування турами",
-      "icon": "🔄",
       "items": [
         {
           "title": "Створення турів і жеребкування",
@@ -806,7 +783,6 @@ export const contentUk: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Режими введення результатів",
-      "icon": "📝",
       "items": [
         {
           "title": "Затвердження арбітром",
@@ -832,7 +808,6 @@ export const contentUk: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Командні турніри",
-      "icon": "🏅",
       "items": [
         {
           "title": "Управління командою",
@@ -855,7 +830,6 @@ export const contentUk: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Категорії та призи",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Вікові категорії (юнаки)",
@@ -894,7 +868,6 @@ export const contentUk: HelpContent = {
     {
       "id": "registration-management",
       "title": "Керування реєстрацією",
-      "icon": "📋",
       "items": [
         {
           "title": "Керування онлайн-реєстраціями",
@@ -914,7 +887,6 @@ export const contentUk: HelpContent = {
     {
       "id": "publishing",
       "title": "Публікація",
-      "icon": "🌐",
       "items": [
         {
           "title": "Публікація турніру",
@@ -937,7 +909,6 @@ export const contentUk: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Звіти та експорт",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Крос-таблиця",
@@ -963,7 +934,6 @@ export const contentUk: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Налаштування кіоску (дисплей у залі)",
-      "icon": "📺",
       "items": [
         {
           "title": "Сторінка налаштування",
@@ -1001,7 +971,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Експорт DWZ, TRF та SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Експорт DWZ (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentUk: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Резервні копії та утиліти",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Резервна копія турніру",
@@ -1058,7 +1026,6 @@ export const contentUk: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Турніри WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Розподіл за групами",
@@ -1086,7 +1053,6 @@ export const contentUk: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Турніри на вибування (нокаут)",
-      "icon": "🥇",
       "items": [
         {
           "title": "Посів і створення сітки",
@@ -1112,7 +1078,6 @@ export const contentUk: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Співробітники та права доступу",
-      "icon": "🤝",
       "items": [
         {
           "title": "Запрошення співробітників",
@@ -1140,7 +1105,6 @@ export const contentUk: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Імпорт і оновлення з файлу SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Який файл?",
@@ -1170,7 +1134,6 @@ export const contentUk: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Створення турніру з TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Імпорт FIDE TRF",
@@ -1200,7 +1163,6 @@ export const contentUk: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Публічний профіль арбітра",
-      "icon": "🪪",
       "items": [
         {
           "title": "Сторінка профілю /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentUk: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Небезпечна зона (скидання та видалення)",
-      "icon": "💣",
       "items": [
         {
           "title": "Хто що може робити",
@@ -1271,7 +1232,6 @@ export const contentUk: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Багатоетапні турніри: побудова послідовності етапів",
-      "icon": "🔗",
       "items": [
         {
           "title": "Що таке етап?",
@@ -1285,8 +1245,7 @@ export const contentUk: HelpContent = {
           "title": "Створення послідовності етапів у майстрі",
           "content": "На кроці вибору типу майстер пропонує картку «Багатоетапний». Після цього з’являється конструктор етапів: по одній картці на етап із назвою, системою, кількістю турів і блоком налаштувань, що згортається; порядок змінюється перетягуванням. Кожна картка, крім останньої, має смугу переходу; остання позначена як підсумковий рейтинг.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentUk: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Багатоетапні турніри: переходи та підсумковий рейтинг",
-      "icon": "🏁",
       "items": [
         {
           "title": "Покроковий індикатор етапів",
@@ -1385,7 +1343,6 @@ export const contentUk: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Варіанти нокауту: подвійне вибування та тай-брейки",
-      "icon": "🌳",
       "items": [
         {
           "title": "Одинарне та подвійне вибування",
@@ -1416,7 +1373,7 @@ export const contentUk: HelpContent = {
         },
         {
           "title": "Як проходить тур тай-брейку",
-          "content": "Коли ви жеребкуєте наступний тур, система створює окремий тур тай-брейку лише для нічийних матчів — він містить тільки відповідні пари й позначений своєю стадією (тай-брейк у рапід, тай-брейк у бліц, армагедон). Зіграйте цей тур, а потім знову жеребкуйте наступний тур. Для команд у рапіді та бліці переграються всі дошки, а армагедон — лише на 1-й дошці, причому нічия зараховується на користь команди-гостя."
+          "content": "Коли ви жеребкуєте наступний тур, система створює окремий тур тай-брейку лише для нічийних матчів — він містить тільки відповідні пари й позначений своєю стадією (тай-брейк у рапід, тай-брейк у бліц, армагедон). Зіграйте цей тур, а потім знову жеребкуйте наступний тур. Для команд у рапіді та бліці переграються всі дошки, а армагедон — лише на 1-й дошці, причому нічия зараховується на користь команди-гостя. В особистих турнірах цей тур створюється сам, щойно матч завершується внічию."
         },
         {
           "title": "Ручне розв’язання нічийних матчів",
@@ -1439,7 +1396,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: список, попередній перегляд і файл звіту",
-      "icon": "🧾",
       "items": [
         {
           "title": "Звідки береться список DWZ",
@@ -1493,7 +1449,6 @@ export const contentUk: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Майстер і експертний режим",
-      "icon": "🧭",
       "items": [
         {
           "title": "Керований майстер",
@@ -1518,7 +1473,6 @@ export const contentUk: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Пряма трансляція партій",
-      "icon": "🎥",
       "items": [
         {
           "title": "Три види джерел",
@@ -1564,7 +1518,6 @@ export const contentUk: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Зображення, фото та текст турніру",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Банер і фотогалерея",
@@ -1600,7 +1553,6 @@ export const contentUk: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Журнал дій та оскарження результатів",
-      "icon": "📜",
       "items": [
         {
           "title": "Історія турніру",
@@ -1632,7 +1584,6 @@ export const contentUk: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Резервні копії, відновлення та імпорт",
-      "icon": "💾",
       "items": [
         {
           "title": "Точки автоматичного відновлення",
@@ -1666,7 +1617,6 @@ export const contentUk: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Увімкнення та вибір режиму",
@@ -1694,15 +1644,7 @@ export const contentUk: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Більше інструментів для дня турніру",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Перегляд турнірів інших арбітрів",
-          "content": "Як арбітр ви можете читати кожен турнір на платформі — огляд, гравців, команди, пари, турнірну таблицю, звіти та налаштування як поверхню лише для перегляду, а також експорт даних TRF, DWZ і Excel. Області з особистими чи конфіденційними даними залишаються прихованими: журнал активності, список співавторів, резервні копії, реєстрації, реєстрації, медіа та суперечки. Ви не можете нічого змінити — це вимагає власності або співпраці.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Панель відміток про прибуття та QR",
           "content": "Якщо реєстрацію ввімкнено, на інформаційній панелі підраховуються зареєстровані, незавершені та загальна кількість гравців, а також відображається спосіб кожного входу. «Сканувати QR-код» перевіряє гравців через камеру (коди підписуються та перевіряються на сервері). «Позначити відсутніх як неактивні» позначає кожного гравця, який не зареєструвався, як неактивного за один раз, тому вони не утворюють пари.",
@@ -1736,7 +1678,6 @@ export const contentUk: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Перевірки перед 1-м туром і UX-помічники",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Попередження про сортування перед 1-м туром",
@@ -1771,7 +1712,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Огляд панелі адміністратора",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Доступ через /admin",
@@ -1785,9 +1725,6 @@ export const contentUk: HelpContent = {
           "title": "Ролі та права доступу",
           "content": "П'ять ролей, найнижчі до найвищого доступу: VIEWER (збережений на майбутній арбітер-сортований читано-навколо роль; не можна призначати в цьому випуску). PLAYER (власна інформація про гравця + доступ до читання; може утримувати декілька пов'язаних рядків гравця від імені дітей або тренерів). ARBITER (власні турніри + прийняті колаборації). ADMIN (всі турніри / парти/рейтинг-листи, управління користувачем для неадмініструючих ролей). SUPER ADMIN (щодо вище, плюс просування інших в ярус адміністратора, доступ до /api/admin/system, а також руйнівних робочих місць, таких як резервне копіювання. Тільки наявний SUPER ADMIN може надати ADMIN або SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Вхід від імені іншого користувача",
-      "icon": "🎭",
       "items": [
         {
           "title": "Увійти як інший користувач",
@@ -1822,7 +1758,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-users",
       "title": "Керування користувачами",
-      "icon": "👤",
       "items": [
         {
           "title": "Перелік і створення користувачів",
@@ -1848,7 +1783,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Завдання та ручний запуск",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Запуск завдань",
@@ -1879,7 +1813,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-system",
       "title": "Стан системи",
-      "icon": "📈",
       "items": [
         {
           "title": "База даних і міграції",
@@ -1905,7 +1838,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Сповіщення про збої",
-      "icon": "📧",
       "items": [
         {
           "title": "Отримувач",
@@ -1945,7 +1877,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Каталоги, рейтинги та журнал аудиту",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Додаткові вкладки адміністратора",
@@ -1975,7 +1906,6 @@ export const contentUk: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Імпорт рейтинг-листів (ідемпотентний)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Продовження після часткового збою",
@@ -1999,7 +1929,6 @@ export const contentUk: HelpContent = {
     {
       "id": "mcp",
       "title": "ШІ-асистенти (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Що пропонує сервер MCP",
@@ -2043,7 +1972,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Структура проєкту та домовленості",
-      "icon": "📁",
       "items": [
         {
           "title": "Каталоги",
@@ -2062,7 +1990,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Скрипти NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "База даних і Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Створення міграції",
@@ -2108,7 +2034,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Тести",
-      "icon": "🧪",
       "items": [
         {
           "title": "Налаштування Vitest",
@@ -2135,7 +2060,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Точки розширення",
-      "icon": "🧩",
       "items": [
         {
           "title": "Додавання програми жеребкування",
@@ -2154,7 +2078,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Інтернаціоналізація",
-      "icon": "🌍",
       "items": [
         {
           "title": "Налаштування next-intl",
@@ -2169,7 +2092,6 @@ export const contentUk: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Інструментування та автентифікація",
-      "icon": "🔬",
       "items": [
         {
           "title": "Хуки запуску сервера",

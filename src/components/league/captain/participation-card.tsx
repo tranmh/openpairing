@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { confirmTeamParticipation } from "./captain-api";
@@ -21,6 +22,7 @@ export function ParticipationCard({
   participation: { confirmedAt: string | null; deadline: string | null; canConfirm: boolean };
 }) {
   const t = useTranslations("captain");
+  const format = useFormat();
   const router = useRouter();
   const [working, setWorking] = useState(false);
   const confirmed = participation.confirmedAt !== null;
@@ -42,11 +44,11 @@ export function ParticipationCard({
       <div>
         <p data-testid="captain-participation-state">
           {confirmed
-            ? t("participationConfirmed", { at: new Date(participation.confirmedAt!).toLocaleDateString() })
+            ? t("participationConfirmed", { at: format.date(participation.confirmedAt!) })
             : t("participationOpen")}
         </p>
         {participation.deadline && (
-          <p className="text-xs text-muted-foreground">{t("participationDeadline", { date: new Date(participation.deadline).toLocaleDateString() })}</p>
+          <p className="text-xs text-muted-foreground">{t("participationDeadline", { date: format.date(participation.deadline) })}</p>
         )}
       </div>
       {participation.canConfirm && (

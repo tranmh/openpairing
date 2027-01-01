@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAuth, canManageTournaments } from "@/lib/auth-helpers";
+import { requireAuth, isAdminTier } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import type { RatingListType } from "@/generated/prisma/client";
 import { fideImportSchema, columnMappingSchema } from "@/lib/validations/rating-list";
@@ -18,7 +18,7 @@ import {
 } from "@/lib/rating-lists/constants";
 import { getTranslations } from "next-intl/server";
 import { errorResponse } from "@/lib/api-error";
-import { authed, isRouteExit, route } from "@/lib/api/route";
+import { authed, isRouteExit, route, readForm } from "@/lib/api/route";
 
 // The route() 500 is the errorResponse(500, apiError.internalServerError,
 // { route, error }) this handler used to build by hand.
@@ -61,7 +61,8 @@ export const POST = route(
     // fingerprint, which the route() 500 cannot express.
     try {
       const { user } = authed(await requireAuth());
-      if (!canManageTournaments(user.role)) {
+      // Shared by every tournament, and the source of the official clubs: administrators only.
+      if (!isAdminTier(user.role)) {
         return errorResponse(403, tApi("forbidden"), {
           route: "POST /api/rating-lists",
           userId: user.id,
@@ -93,7 +94,7 @@ export const POST = route(
 
       // Multipart form data → File upload
       if (contentType.includes("multipart/form-data")) {
-        const formData = await request.formData();
+        const formData = await readForm(request);
         const file = formData.get("file") as File | null;
         const type = formData.get("type") as string | null;
 

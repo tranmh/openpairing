@@ -466,7 +466,7 @@ test.describe("Altbach day — WJPT U12, two arbiters at the same time", () => {
     expect(ranks, "starting ranks 1..n, each once").toEqual(players.map((_, i) => i + 1));
   });
 
-  test("a foreign arbiter (no collaboration) reads everything and changes nothing", async ({ driver, arbiterFactory }) => {
+  test("another account (no collaboration) reads and changes nothing", async ({ driver, arbiterFactory }) => {
     test.setTimeout(300_000);
     const owner = tracked(driver);
     const o = owner.driver;
@@ -488,7 +488,7 @@ test.describe("Altbach day — WJPT U12, two arbiters at the same time", () => {
     };
     const before = await snapshot();
 
-    await test.step("reads: tournament, players, rounds, standings, readiness, TRF, public JSON", async () => {
+    await test.step("reads are refused with 403; the public JSON is open", async () => {
       for (const path of [
         `/api/tournaments/${tid}`,
         `/api/tournaments/${tid}/players`,
@@ -500,7 +500,7 @@ test.describe("Altbach day — WJPT U12, two arbiters at the same time", () => {
         `/api/public/tournaments/${ctx.publicSlug}/standings.json`,
       ]) {
         const res = await f.rawRequest("GET", path);
-        expect(res.status, `${path}: ${JSON.stringify(res.body).slice(0, 200)}`).toBe(200);
+        expect(res.status, `${path}: ${JSON.stringify(res.body).slice(0, 200)}`).toBe(path.startsWith("/api/public/") ? 200 : 403);
       }
     });
 

@@ -14,7 +14,6 @@ export const contentLt: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Viešas turnyro rodinys",
-      "icon": "🌐",
       "items": [
         {
           "title": "Tiesioginė turnyrinė lentelė ir reitingai",
@@ -62,7 +61,6 @@ export const contentLt: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kiosko ekranas žaidimų salėje",
-      "icon": "📺",
       "items": [
         {
           "title": "Kas yra kioskas?",
@@ -89,7 +87,6 @@ export const contentLt: HelpContent = {
     {
       "id": "online-registration",
       "title": "Registracija internetu",
-      "icon": "📝",
       "items": [
         {
           "title": "Savarankiška registracija",
@@ -111,7 +108,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-portal",
       "title": "Žaidėjo portalas ir paskyra",
-      "icon": "🔑",
       "items": [
         {
           "title": "Prieiga magiška nuoroda",
@@ -122,7 +118,7 @@ export const contentLt: HelpContent = {
           "content": "Portale matote savo poras, rezultatus ir dabartinę vietą turnyrinėje lentelėje. Būkite informuoti viso turnyro metu."
         },
         {
-          "title": "Žaidėjo paskyra (PLAYER)",
+          "title": "Žaidėjo paskyra",
           "content": "Registruojant turnyro automatiškai sukuria bevertį PLAYER sąskaitą jums. Prisijungti / prisijungti su magija nuoroda į savo el. laišką - be slaptažodžio ir be atskiro ženklinimo žingsnis.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-profile",
       "title": "Viešas žaidėjo profilis",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilio puslapis /public/players/…",
@@ -183,7 +178,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Akimirkos, priminimai ir ataskaitos",
-      "icon": "✨",
       "items": [
         {
           "title": "Akimirkos ir kortelės dalijimuisi",
@@ -230,7 +224,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Jūsų duomenys ir teisės (BDAR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Duomenų eksportas",
@@ -251,7 +244,6 @@ export const contentLt: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Atvykimo patvirtinimas",
-      "icon": "✅",
       "items": [
         {
           "title": "Atvykimo patvirtinimas QR kodu",
@@ -262,7 +254,6 @@ export const contentLt: HelpContent = {
     {
       "id": "result-submission",
       "title": "Rezultato pateikimas",
-      "icon": "📊",
       "items": [
         {
           "title": "Pateikiami rezultatai",
@@ -294,7 +285,6 @@ export const contentLt: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Turnyrinė lentelė ir papildomi rodikliai",
-      "icon": "🏆",
       "items": [
         {
           "title": "Kaip reitingai veikia?",
@@ -339,7 +329,6 @@ export const contentLt: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Kaip skaityti kryžminę lentelę",
-      "icon": "📋",
       "items": [
         {
           "title": "Ką rodo kryžminė lentelė?",
@@ -350,7 +339,6 @@ export const contentLt: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Daugiapakopiai turnyrai",
-      "icon": "🔗",
       "items": [
         {
           "title": "Atranka ir finalas viename turnyre",
@@ -384,7 +372,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Reitingai & Žaidėjų statistika",
-      "icon": "🧮",
       "items": [
         {
           "title": "DWZ ir Elo reitingai",
@@ -434,7 +421,6 @@ export const contentLt: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Klubai ir bendroji statistika",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Klubų katalogas",
@@ -465,7 +451,6 @@ export const contentLt: HelpContent = {
     {
       "id": "more-features",
       "title": "Daugiau ypatybių žaidėjams",
-      "icon": "✨",
       "items": [
         {
           "title": "Atkrintamųjų varžybų turnyrai",
@@ -546,7 +531,6 @@ export const contentLt: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Turnyro sukūrimas",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turnyro formatai",
@@ -583,7 +567,6 @@ export const contentLt: HelpContent = {
     {
       "id": "events",
       "title": "Renginiai",
-      "icon": "📅",
       "items": [
         {
           "title": "Kas yra renginys?",
@@ -617,7 +600,6 @@ export const contentLt: HelpContent = {
     {
       "id": "player-management",
       "title": "Žaidėjų valdymas",
-      "icon": "👥",
       "items": [
         {
           "title": "Žaidėjų pridėjimas",
@@ -651,7 +633,6 @@ export const contentLt: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Reitingų sąrašai",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE sąrašai",
@@ -674,7 +655,6 @@ export const contentLt: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Reitingų palaikymas turnyro metu",
-      "icon": "🪜",
       "items": [
         {
           "title": "Užfiksuotas pradinis reitingas (turnyro DWZ)",
@@ -721,7 +701,6 @@ export const contentLt: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Porų sudarymo programos",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentLt: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Papildomų rodiklių sistemos",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Konfigūracija",
@@ -765,7 +743,6 @@ export const contentLt: HelpContent = {
     {
       "id": "round-management",
       "title": "Turų valdymas",
-      "icon": "🔄",
       "items": [
         {
           "title": "Turų kūrimas ir porų generavimas",
@@ -806,7 +783,6 @@ export const contentLt: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Rezultato įvedimo būdai",
-      "icon": "📝",
       "items": [
         {
           "title": "Tvirtina teisėjas",
@@ -832,7 +808,6 @@ export const contentLt: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Komandiniai turnyrai",
-      "icon": "🏅",
       "items": [
         {
           "title": "Komandos valdymas",
@@ -855,7 +830,6 @@ export const contentLt: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategorijos ir prizai",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Amžiaus kategorijos (jaunimas)",
@@ -894,7 +868,6 @@ export const contentLt: HelpContent = {
     {
       "id": "registration-management",
       "title": "Registravimo valdymas",
-      "icon": "📋",
       "items": [
         {
           "title": "Internetinių registracijų valdymas",
@@ -914,7 +887,6 @@ export const contentLt: HelpContent = {
     {
       "id": "publishing",
       "title": "Skelbimas",
-      "icon": "🌐",
       "items": [
         {
           "title": "Turnyro skelbimas",
@@ -937,7 +909,6 @@ export const contentLt: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Ataskaitos ir eksportas",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Kryžminė lentelė",
@@ -963,7 +934,6 @@ export const contentLt: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kiosko nustatymas (salės ekranas)",
-      "icon": "📺",
       "items": [
         {
           "title": "Nustatymų puslapis",
@@ -1001,7 +971,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ, TRF ir SWT eksportas",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ eksportas (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentLt: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Atsarginės kopijos ir įrankiai",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Turnyro atsarginė kopija",
@@ -1058,7 +1026,6 @@ export const contentLt: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM turnyrai",
-      "icon": "🎯",
       "items": [
         {
           "title": "Paskirstymas į grupes",
@@ -1086,7 +1053,6 @@ export const contentLt: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Atkrintamųjų varžybų turnyrai",
-      "icon": "🥇",
       "items": [
         {
           "title": "Išdėstymas ir atkrintamųjų lentelės sudarymas",
@@ -1112,7 +1078,6 @@ export const contentLt: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Bendradarbiai ir leidimai",
-      "icon": "🤝",
       "items": [
         {
           "title": "Bendradarbių kvietimas",
@@ -1140,7 +1105,6 @@ export const contentLt: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importas ir atnaujinimas iš SwissChess failo",
-      "icon": "🔄",
       "items": [
         {
           "title": "Kuris failas?",
@@ -1170,7 +1134,6 @@ export const contentLt: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Sukurti turnyrą iš TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF importavimas",
@@ -1200,7 +1163,6 @@ export const contentLt: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Viešas teisėjo profilis",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilio puslapis /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentLt: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Pavojaus zona (atstatymas ir ištrynimas)",
-      "icon": "💣",
       "items": [
         {
           "title": "Kas ką gali daryti",
@@ -1271,7 +1232,6 @@ export const contentLt: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Kelių etapų turnyrai: etapų sekos kūrimas",
-      "icon": "🔗",
       "items": [
         {
           "title": "Kas yra etapas?",
@@ -1285,8 +1245,7 @@ export const contentLt: HelpContent = {
           "title": "Etapų sekos kūrimas vedlyje",
           "content": "Vedlio tipo žingsnis siūlo „daugiapakopę“ kortelę. Tada pasirodo scenos kūrėjas: viena kortelė kiekviename etape su pavadinimu, sistema, raundų skaičiumi ir sulankstomu konfigūracijos bloku, kurį galima pertvarkyti vilkdami ir numesdami. Kiekviena kortelė, išskyrus paskutinę, turi pereinamąją juostelę; paskutinis pažymėtas kaip galutinis reitingas.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentLt: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Kelių etapų turnyrai: perėjimai ir galutinė įskaita",
-      "icon": "🏁",
       "items": [
         {
           "title": "Etapų juosta",
@@ -1385,7 +1343,6 @@ export const contentLt: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Atkrintamųjų varžybų variantai: dviguba eliminacija ir lygiųjų išsprendimas",
-      "icon": "🌳",
       "items": [
         {
           "title": "Vienguba ir dviguba eliminacija",
@@ -1416,7 +1373,7 @@ export const contentLt: HelpContent = {
         },
         {
           "title": "Kaip vyksta pratęsimo turas",
-          "content": "Kai sugeneruosite kitą etapą, sistema sukuria atskirą tiebreak raundą tik ištrauktoms rungtynėms – apima tik paveiktas poras ir pažymėtą etapu (greitas atkrintamosios varžybos, žaibiškos atkrintamosios varžybos, armagedonas). Žaiskite tą raundą, tada vėl generuokite kitą raundą. Komandoms greitai ir žaibiškai pakartokite visas lentas, o armagedonas yra tik 1 lenta, o lygiosios atiteks svečių komandai."
+          "content": "Kai sugeneruosite kitą etapą, sistema sukuria atskirą tiebreak raundą tik ištrauktoms rungtynėms – apima tik paveiktas poras ir pažymėtą etapu (greitas atkrintamosios varžybos, žaibiškos atkrintamosios varžybos, armagedonas). Žaiskite tą raundą, tada vėl generuokite kitą raundą. Komandoms greitai ir žaibiškai pakartokite visas lentas, o armagedonas yra tik 1 lenta, o lygiosios atiteks svečių komandai. Asmeniniuose turnyruose šis ratas sukuriamas savaime, kai tik mačas baigiasi lygiomis."
         },
         {
           "title": "Lygiosiomis pasibaigusių mačų sprendimas rankiniu būdu",
@@ -1439,7 +1396,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: sąrašas, peržiūra ir ataskaitos failas",
-      "icon": "🧾",
       "items": [
         {
           "title": "Iš kur kilęs DWZ sąrašas",
@@ -1493,7 +1449,6 @@ export const contentLt: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Vedlys & eksperto režimas",
-      "icon": "🧭",
       "items": [
         {
           "title": "Vadovaujamas vedlys",
@@ -1518,7 +1473,6 @@ export const contentLt: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Tiesioginė partijų transliacija",
-      "icon": "🎥",
       "items": [
         {
           "title": "Trys šaltinių tipai",
@@ -1564,7 +1518,6 @@ export const contentLt: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Vaizdai, nuotraukos & turnyro tekstas",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Reklaminė juosta ir nuotraukų galerija",
@@ -1600,7 +1553,6 @@ export const contentLt: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Veiklos žurnalas & Rezultatų ginčai",
-      "icon": "📜",
       "items": [
         {
           "title": "Turnyro istorija",
@@ -1632,7 +1584,6 @@ export const contentLt: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Atsarginės kopijos, atkurti & importą",
-      "icon": "💾",
       "items": [
         {
           "title": "Automatiniai atkūrimo taškai",
@@ -1666,7 +1617,6 @@ export const contentLt: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fišerio atsitiktiniai šachmatai)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Įjunkite jį ir pasirinkite režimą",
@@ -1694,15 +1644,7 @@ export const contentLt: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Daugiau įrankių turnyro dienai",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Kitų teisėjų turnyrų peržiūra",
-          "content": "Kaip arbitras galite skaityti kiekvieną platformoje esantį turnyrą – apžvalgą, žaidėjus, komandas, poras, turnyrines lenteles, ataskaitas ir nustatymus kaip tik peržiūros paviršių, taip pat TRF, DWZ ir Excel duomenų eksportavimą. Sritys su asmeniniais arba neskelbtinais duomenimis lieka paslėptos: veiklos žurnalas, bendradarbių sąrašas, atsarginės kopijos, registracija, registracija, žiniasklaida ir ginčai. Nieko pakeisti negalite – tam reikia nuosavybės ar bendradarbiavimo.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Atvykimo patvirtinimo skydelis ir QR",
           "content": "Kai registracija įjungta, prietaisų skydelyje skaičiuojami užsiregistravę, laukiantys žaidėjai ir bendras žaidėjų skaičius bei rodomas kiekvieno įrašo metodas. „Nuskaityti QR kodą“ tikrina žaidėjus per kamerą (kodai pasirašomi ir patvirtinami serverio pusėje). „Pažymėti neatvykusius neaktyvius“ pažymi kiekvieną žaidėją, kuris neužsiregistravo, kaip neaktyvų iš karto, todėl jie nėra suporuoti.",
@@ -1736,7 +1678,6 @@ export const contentLt: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Patikros prieš 1 turą ir naudotojo sąsajos pagalba",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Rikiuoti įspėjimą prieš pirmąjį raundą",
@@ -1771,7 +1712,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Admin pulto apžvalga",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Prieiga per / admin",
@@ -1785,9 +1725,6 @@ export const contentLt: HelpContent = {
           "title": "Vaidmenys ir leidimai",
           "content": "Penki vaidmenys, žemiausias iki aukščiausio: VIEWER (rezervuota būsimam vienašališkam vaidmeniui; negali būti paskirtas šiame leidime). PLAYER (nuosavi žaidėjo duomenys + skaityti prieigą; gali turėti keletą susijusių žaidėjo eilutes vaikų ar stažuotojų vardu). ARBITER (nuosavi turnyrai + pripažintas bendradarbiavimas). ADMIN (visi turnyrai / renginiai / reitingai, vartotojų valdymas ne-adminedier vaidmenis). SUPER _ ADMIN (viskas aukščiau, plius skatinti kitus į admin pakopos, prieiga / api / admin / sistema, ir destruktyvus darbas, pavyzdžiui, backup-purge). Tik esamas SUPER _ ADMIN gali suteikti ADMIN arba SUPER _ ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Apsimetimas kitu naudotoju",
-      "icon": "🎭",
       "items": [
         {
           "title": "Prisijungti kaip kitam naudotojui",
@@ -1822,7 +1758,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-users",
       "title": "Naudotojo valdymas",
-      "icon": "👤",
       "items": [
         {
           "title": "Naudotojų sąrašas ir kūrimas",
@@ -1848,7 +1783,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Užduotys ir rankinis paleidimas",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Vykdyti užduotis",
@@ -1879,7 +1813,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-system",
       "title": "Sistemos būsena",
-      "icon": "📈",
       "items": [
         {
           "title": "Duomenų bazės & migracijos",
@@ -1905,7 +1838,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Pranešimai apie gedimus",
-      "icon": "📧",
       "items": [
         {
           "title": "Gavėjas",
@@ -1945,7 +1877,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Katalogai, reitingai & audito žurnalas",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Kiti administratoriaus skirtukai",
@@ -1975,7 +1906,6 @@ export const contentLt: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Reitingų sąrašo importas (idempotentinis)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Tęsti iš dalies nepavyko",
@@ -1999,7 +1929,6 @@ export const contentLt: HelpContent = {
     {
       "id": "mcp",
       "title": "DI asistentai (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Ką siūlo MCP serveris",
@@ -2043,7 +1972,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Projekto struktūra ir konvencijos",
-      "icon": "📁",
       "items": [
         {
           "title": "Aplankai",
@@ -2062,7 +1990,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM scenarijai",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Duomenų bazė & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Sukurti migraciją",
@@ -2108,7 +2034,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Testai",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest sąranka",
@@ -2135,7 +2060,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Išplėtimo taškai",
-      "icon": "🧩",
       "items": [
         {
           "title": "Porų sudarymo programos pridėjimas",
@@ -2154,7 +2078,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internacionalizavimas",
-      "icon": "🌍",
       "items": [
         {
           "title": "next- intl sąranka",
@@ -2169,7 +2092,6 @@ export const contentLt: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentation & Auth",
-      "icon": "🔬",
       "items": [
         {
           "title": "Serverio paleidimo kabliukai (hooks)",

@@ -6,9 +6,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockTournamentFindFirst = vi.fn();
 const mockEventFindFirst = vi.fn();
+const mockTournamentFindUnique = vi.fn();
+const mockAccess = vi.fn();
+vi.mock("@/lib/tournament-access", () => ({ getTournamentAccess: (id: string) => mockAccess(id) }));
 vi.mock("@/lib/db", () => ({
   db: {
-    tournament: { findFirst: (...a: unknown[]) => mockTournamentFindFirst(...a) },
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+    tournament: {
+      findFirst: (...a: unknown[]) => mockTournamentFindFirst(...a),
+      findUnique: (...a: unknown[]) => mockTournamentFindUnique(...a),
+    },
     event: { findFirst: (...a: unknown[]) => mockEventFindFirst(...a) },
   },
 }));
@@ -21,7 +30,8 @@ vi.mock("react", async (importOriginal) => {
   return { ...actual, cache: <T,>(fn: T): T => fn };
 });
 
-import { getTournamentMeta, getPublicTournamentMeta, getEventMeta, tournamentContexts } from "../tournament-meta";
+import { getTournamentMeta } from "../dashboard-meta";
+import { getPublicTournamentMeta, getEventMeta, tournamentContexts } from "../tournament-meta";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -32,7 +42,7 @@ describe("getPublicTournamentMeta (Phase 6)", () => {
     mockTournamentFindFirst.mockResolvedValue(null);
     await getPublicTournamentMeta("spring-open");
     expect(mockTournamentFindFirst.mock.calls[0][0].where).toEqual({
-      OR: [{ id: "spring-open" }, { publicSlug: "spring-open" }],
+      OR: [{ publicSlug: "spring-open" }, { id: "spring-open" }, { followUpOf: { is: { formerSlug: "spring-open" } } }],
       visibility: "PUBLISHED",
       isTestCopy: false,
     });
@@ -40,28 +50,18 @@ describe("getPublicTournamentMeta (Phase 6)", () => {
 });
 
 describe("getTournamentMeta", () => {
-  it("queries by id OR publicSlug and selects only the metadata fields", async () => {
-    mockTournamentFindFirst.mockResolvedValue(null);
-    await getTournamentMeta("spring-open");
-    const args = mockTournamentFindFirst.mock.calls[0][0];
-    expect(args.where).toEqual({ OR: [{ id: "spring-open" }, { publicSlug: "spring-open" }] });
-    expect(args.select).toEqual({
-      id: true,
-      name: true,
-      event: { select: { name: true, publicSlug: true } },
-      categoryConfigs: { select: { id: true, name: true } },
-    });
-  });
-
-  it("returns null when nothing matches", async () => {
-    mockTournamentFindFirst.mockResolvedValue(null);
-    expect(await getTournamentMeta("missing")).toBeNull();
-  });
-
-  it("returns the row (event may be null for a standalone tournament)", async () => {
+  it("names the tournament to a visitor who may open it in the dashboard", async () => {
+    mockAccess.mockResolvedValue({ access: "READ_ONLY" });
     const row = { id: "t1", name: "Spring Open", event: null, categoryConfigs: [] };
-    mockTournamentFindFirst.mockResolvedValue(row);
-    expect(await getTournamentMeta("spring-open")).toEqual(row);
+    mockTournamentFindUnique.mockResolvedValue(row);
+    expect(await getTournamentMeta("t1")).toBe(row);
+    expect(mockTournamentFindUnique.mock.calls[0][0].where).toEqual({ id: "t1" });
+  });
+
+  it("names nothing, and reads nothing, for a visitor without access", async () => {
+    mockAccess.mockResolvedValue(null);
+    expect(await getTournamentMeta("t1")).toBeNull();
+    expect(mockTournamentFindUnique).not.toHaveBeenCalled();
   });
 });
 

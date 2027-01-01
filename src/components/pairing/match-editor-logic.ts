@@ -208,8 +208,8 @@ export interface KoOriginalRow {
 /**
  * The body of PATCH …/pairings for a knockout round edited in the match
  * editor: every existing row is replaced, each match gets `gamesPerMatch`
- * games with alternating colours (a bye one row), boards in the editor's
- * order — the server numbers the bracket slots from it. A locked line (a
+ * games with alternating colours (a bye one row), one board per match in the
+ * editor's order — the server numbers the bracket slots from it. A locked line (a
  * match with a result, a round under way) keeps its rows: they are only
  * renumbered to their place in the order (an update with the same players).
  */
@@ -228,6 +228,7 @@ export function koPairingsBody(
   let board = 0;
   for (const m of local) {
     if (!m.home) continue;
+    board += 1;
     const anchor = m.locked && m.id ? originalRows.find((r) => r.id === m.id) : undefined;
     if (anchor) {
       const rows = originalRows
@@ -239,13 +240,13 @@ export function koPairingsBody(
           pairingId: r.id,
           whitePlayerId: r.whitePlayer?.id ?? m.home,
           blackPlayerId: r.blackPlayer?.id ?? null,
-          boardNumber: ++board,
+          boardNumber: board,
         });
       }
       continue;
     }
     if (m.away === null) {
-      additions.push({ whitePlayerId: m.home, blackPlayerId: null, boardNumber: ++board });
+      additions.push({ whitePlayerId: m.home, blackPlayerId: null, boardNumber: board });
       continue;
     }
     const games = Math.max(1, gamesPerMatch);
@@ -254,7 +255,7 @@ export function koPairingsBody(
       additions.push({
         whitePlayerId: homeWhite ? m.home : m.away,
         blackPlayerId: homeWhite ? m.away : m.home,
-        boardNumber: ++board,
+        boardNumber: board,
       });
     }
   }

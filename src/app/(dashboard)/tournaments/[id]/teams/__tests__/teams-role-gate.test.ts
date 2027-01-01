@@ -54,10 +54,11 @@ describe("/tournaments/[id]/teams page — access gate", () => {
     else expect(outcome).toEqual({ redirect: "/tournaments/t1" });
   });
 
-  it("derives readOnly from getTournamentAccess(), defaulting to true (fail-closed) when access is absent", async () => {
+  it("turns a visitor without access away before the page reads the tournament", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect(await teamTableReadOnly()).toBe(true);
+    expect(await runPage(() => TeamsPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
     expect(getTournamentAccess).toHaveBeenCalledWith("t1");
+    expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 
   it("passes readOnly through to <TeamTable> so mutating controls hide instead of the page redirecting", async () => {

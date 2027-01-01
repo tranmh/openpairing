@@ -1,3 +1,4 @@
+import { PlayerName } from "@/components/pairing/player-card";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -72,7 +73,7 @@ export function buildPlayerColumns(ctx: PlayerColumnsContext): ColumnDef<Player>
             textDecoration: row.original.active ? undefined : "line-through",
           }}
         >
-          {row.original.name}
+          <PlayerName id={row.original.id} name={row.original.name} />
           {!row.original.active && (
             <span className="bg-tag muted" style={{ marginLeft: 8 }}>
               {t("withdrawn")}
@@ -135,7 +136,7 @@ export function buildPlayerColumns(ctx: PlayerColumnsContext): ColumnDef<Player>
                     <span
                       style={{
                         marginLeft: 4,
-                        fontSize: 11,
+                        fontSize: "0.6875rem",
                         color: delta > 0 ? "var(--bg-ok)" : "var(--bg-err)",
                       }}
                     >
@@ -192,7 +193,7 @@ export function buildPlayerColumns(ctx: PlayerColumnsContext): ColumnDef<Player>
                     <span
                       style={{
                         marginLeft: 4,
-                        fontSize: 11,
+                        fontSize: "0.6875rem",
                         color: delta > 0 ? "var(--bg-ok)" : "var(--bg-err)",
                       }}
                     >

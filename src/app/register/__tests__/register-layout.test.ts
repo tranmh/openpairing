@@ -22,16 +22,15 @@ describe("/register layout metadata", () => {
 });
 
 describe("/register layout shell", () => {
-  it("renders the public Navbar before the page content", () => {
+  it("renders the Navbar before the page content", () => {
     const el = RegisterLayout({ children: "PAGE_CONTENT_MARKER" as never });
     const children = (el as { props: { children: unknown[] } }).props.children;
     expect(Array.isArray(children)).toBe(true);
     const [navbar, page] = children as [
-      { type: unknown; props: { variant: string } },
+      { type: unknown },
       unknown,
     ];
     expect(navbar.type).toBe(Navbar);
-    expect(navbar.props.variant).toBe("public");
     expect(page).toBe("PAGE_CONTENT_MARKER");
   });
 });

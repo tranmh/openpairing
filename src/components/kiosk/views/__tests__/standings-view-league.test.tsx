@@ -37,7 +37,7 @@ describe("kiosk team table of a league division", () => {
     const html = renderToStaticMarkup(<KioskStandingsView snapshot={TEAM} />);
     expect(html).toContain('data-testid="kiosk-tiebreak-legend"');
     expect(html).toContain("kiosk.tiebreakLegend");
-    expect(html).toContain("GP = tiebreak.labels.GAME_POINTS · BCT = tiebreak.labels.TEAM_BERLIN");
+    expect(html).toContain("tiebreak.abbreviations.GAME_POINTS = tiebreak.labels.GAME_POINTS · tiebreak.abbreviations.TEAM_BERLIN = tiebreak.labels.TEAM_BERLIN");
     const rowClasses = [...html.matchAll(/<tr class="([^"]*)"/g)].map((m) => m[1].split(" "));
     expect(rowClasses).toHaveLength(2);
     expect(rowClasses[0]).not.toContain("row-withdrawn");

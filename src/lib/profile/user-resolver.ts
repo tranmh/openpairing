@@ -4,10 +4,11 @@
  *
  * Pure-ish: every DB call goes through `db` so tests can mock the client.
  * `passwordHash` is set to `null` for newly-created Users — Phase C
- * (passwordless PLAYER auth) is the only login path for that role.
+ * (passwordless sign-in) is their login path until they set one.
  */
 
 import { db } from "@/lib/db";
+import { ACCOUNT_ROLE } from "@/lib/roles";
 import { isUniqueViolation } from "@/lib/db-errors";
 
 export type RegistrantRelationshipLike = "SELF" | "PARENT" | "COACH" | "OTHER" | null | undefined;
@@ -19,7 +20,7 @@ export interface PlayerUser {
 }
 
 /**
- * Find an existing User by email or create a fresh PLAYER User. Email is
+ * Find an existing User by email or create a fresh passwordless one. Email is
  * case-normalised. Idempotent under concurrent calls with the same email.
  *
  * Concurrency contract:
@@ -30,7 +31,7 @@ export interface PlayerUser {
  *      NOT swallow other errors — only the unique-violation case is the
  *      known race window.
  *
- * Phase C: newly-created PLAYER Users have `passwordHash = null` —
+ * Phase C: newly-created Users have `passwordHash = null` —
  * authentication is exclusively via the USER_AUTH magic-link path
  * (see /api/auth/email-link). The credentials provider rejects null hashes.
  */
@@ -53,7 +54,7 @@ export async function findOrCreatePlayerUser(
       data: {
         email,
         name: name?.trim() || email.split("@")[0] || email,
-        role: "PLAYER",
+        role: ACCOUNT_ROLE,
         passwordHash: null,
       },
     });

@@ -104,10 +104,27 @@ describe("fillRandomResults", () => {
     const c = counts(
       fillRandomResults(games(n, { whiteRating: 2400, blackRating: 2000 }), { seed: 9, drawRate: 0 }),
     );
-    expect(expectedScore(2400, 2000)).toBeCloseTo(0.909, 2);
+    expect(expectedScore(2400, 2000)).toBe(0.92);
     expect(c.WHITE_WIN / n).toBeGreaterThan(0.87);
     // Unrated: even chances.
     expect(expectedScore(0, 2000)).toBe(0.5);
+  });
+
+  test("white's average score is FIDE's expectation, draws included; a lopsided game leaves less room for draws", () => {
+    const n = 20000;
+    for (const [white, black, e, draws] of [[2100, 2000, 0.64, 0.3], [2400, 2000, 0.92, 0.16], [2000, 2400, 0.08, 0.16]]) {
+      const c = counts(fillRandomResults(games(n, { whiteRating: white, blackRating: black }), { seed: 17, drawRate: 0.3 }));
+      expect(Math.abs(((c.WHITE_WIN ?? 0) + (c.DRAW ?? 0) / 2) / n - e)).toBeLessThan(0.01);
+      expect(Math.abs((c.DRAW ?? 0) / n - draws)).toBeLessThan(0.01);
+    }
+  });
+
+  test("stopWhenDecided: a decided best of 4 leaves its last games open, a level one is played out", () => {
+    const match = Array.from({ length: 4 }, (_, i) => ({ ...games(1)[0], id: `g${i}`, match: { key: "m", aIsWhite: i % 2 === 0 } }));
+    const won: RandomGame[] = [{ ...match[0], result: "WHITE_WIN" }, { ...match[1], result: "BLACK_WIN" }, { ...match[2], result: "WHITE_WIN" }, match[3]];
+    expect(fillRandomResults(won, { seed: 1, stopWhenDecided: true })).toEqual([]);
+    expect(fillRandomResults(won, { seed: 1 })).toHaveLength(1);
+    expect(fillRandomResults(match, { seed: 1, drawRate: 1, stopWhenDecided: true })).toHaveLength(4);
   });
 
   test("forfeit rate: about that share of forfeit wins, default none", () => {

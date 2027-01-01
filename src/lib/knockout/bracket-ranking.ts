@@ -1,4 +1,6 @@
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
 import { resolveTiedResults } from "./manual-resolutions";
+import { lowerStarters } from "./split-start";
 import type { KoMatchResult, KoRankingEntry } from "./types";
 
 /**
@@ -44,7 +46,7 @@ export interface BracketGame {
   b: string | null;
   aScore: number;
   bScore: number;
-  /** Units still to play (an open game; the open boards of a team match). */
+  /** Units still to play (an open game; the open boards of a team match), each times the game's weight. */
   open: number;
 }
 
@@ -200,9 +202,11 @@ export function matchOutcomes(rounds: readonly BracketRound[]): MatchOutcome[] {
       if (!c) continue;
       const aFirst = g.a === c.a;
       const t = totals.get(g.slot) ?? { slotNumber: g.slot, playerAId: c.a, playerBId: c.b, playerAScore: 0, playerBScore: 0, open: 0 };
-      t.playerAScore += aFirst ? g.aScore : g.bScore;
-      t.playerBScore += aFirst ? g.bScore : g.aScore;
-      t.open += g.open;
+      t.playerAScore = roundPoints(t.playerAScore + (aFirst ? g.aScore : g.bScore));
+      t.playerBScore = roundPoints(t.playerBScore + (aFirst ? g.bScore : g.aScore));
+      t.open = roundPoints(t.open + g.open);
+      // Teams keep the colours of game 1 in the Armageddon.
+      if (r.koTiebreakStage === "ARMAGEDDON") t.levelGoesTo = aFirst ? c.b : c.a;
       totals.set(g.slot, t);
     }
   }
@@ -212,15 +216,14 @@ export function matchOutcomes(rounds: readonly BracketRound[]): MatchOutcome[] {
   for (let i = rounds.length - 1; i >= 0; i--) {
     resolved = resolveTiedResults(resolved, rounds[i].koManualResolutions);
   }
-  const armageddon = rounds.some((r) => r.koTiebreakStage === "ARMAGEDDON");
-
   return raw.map((m, i) => {
     const r = resolved[i];
     const picked = r.playerAScore !== m.playerAScore || r.playerBScore !== m.playerBScore;
-    const diff = r.playerAScore - r.playerBScore;
+    const diff = roundPoints(r.playerAScore - r.playerBScore);
     let winner: string | null = null;
     if (picked || (diff !== 0 && Math.abs(diff) > m.open)) winner = diff > 0 ? r.playerAId : r.playerBId;
-    else if (diff === 0 && m.open === 0 && armageddon) winner = r.playerBId;
+    // Only a match with an Armageddon of its own: the others of the round may still be level.
+    else if (diff === 0 && m.open === 0 && m.levelGoesTo) winner = m.levelGoesTo;
     return { slot: m.slotNumber, a: m.playerAId, b: m.playerBId, winner };
   });
 }
@@ -359,11 +362,16 @@ function doubleElimination(
   withdrawn: ReadonlySet<string>,
 ): KoRankingEntry[] {
   const losses = new Map<string, number>();
-  /** Winner-bracket round index of a player's first loss (the loser round index that takes them in). */
+  /** The loser round index that takes a player in after the first loss. */
   const droppedFrom = new Map<string, number>();
   const outAt = new Map<string, number>();
   const everyone = new Set<string>();
   const finalists = new Set<string>();
+  // Who started in the loser bracket (a split start) is one loss short from
+  // the first game on, and that bracket is one round ahead.
+  const starters = lowerStarters(chains.map((c) => c.head));
+  for (const id of starters) losses.set(id, 1);
+  const ahead1 = starters.size > 0 ? 1 : 0;
 
   const bracket = (type: string) => chains.filter((c) => (c.head.koBracketType ?? "WINNER") === type);
   for (const chain of chains) {
@@ -377,7 +385,7 @@ function doubleElimination(
     for (const { winner: w, loser } of outcome.decided) {
       const n = (losses.get(loser) ?? 0) + 1;
       losses.set(loser, n);
-      if (type === "WINNER" && n === 1) droppedFrom.set(loser, chain.head.koRoundIndex ?? 0);
+      if (type === "WINNER" && n === 1) droppedFrom.set(loser, (chain.head.koRoundIndex ?? 0) + ahead1);
       const singleFinal = type === "GRAND_FINAL" && (grandFinalMode ?? "SINGLE_FINAL") === "SINGLE_FINAL";
       // Out with the second loss; a grand final under SINGLE_FINAL, a reset,
       // or a grand final the winner-bracket champion won decides the title.
@@ -476,21 +484,24 @@ export function buildBracketRanking(input: BracketRankingInput): KoRankingEntry[
 /** Individual rounds as the ranking reads them (`Pairing` rows). */
 export function individualBracketRounds(
   rounds: readonly (Omit<BracketRound, "games"> & {
-    pairings: readonly { koBracketSlot: number | null; koMatchNumber: number | null; whitePlayerId: string; blackPlayerId: string | null; result: string }[];
+    pairings: readonly { koBracketSlot: number | null; koMatchNumber: number | null; whitePlayerId: string; blackPlayerId: string | null; result: string; gameWeight?: number | null }[];
   })[],
 ): BracketRound[] {
   return rounds.map(({ pairings, ...r }) => ({
     ...r,
     games: pairings.map((p) => {
       const pts = p.blackPlayerId === null ? { white: 0, black: 0, open: 0 } : gamePoints(p.result);
+      // A drawn Armageddon: 1 for Black, ½ for White, as `aggregateAcrossTiebreakChain` scores it.
+      if (r.koTiebreakStage === "ARMAGEDDON" && pts.white === 0.5 && pts.black === 0.5) pts.black = 1;
+      const weight = weightOf(p);
       return {
         slot: p.koBracketSlot,
         matchNumber: p.koMatchNumber,
         a: p.whitePlayerId,
         b: p.blackPlayerId,
-        aScore: pts.white,
-        bScore: pts.black,
-        open: pts.open,
+        aScore: pts.white * weight,
+        bScore: pts.black * weight,
+        open: pts.open * weight,
       };
     }),
   }));
@@ -506,6 +517,7 @@ export function teamBracketRounds(
       awayTeamId: string | null;
       homeScore: number;
       awayScore: number;
+      gameWeight?: number | null;
       boardPairings?: readonly { result: string }[];
     }[];
   })[],
@@ -517,9 +529,9 @@ export function teamBracketRounds(
       matchNumber: tp.koMatchNumber,
       a: tp.homeTeamId,
       b: tp.awayTeamId,
-      aScore: tp.awayTeamId === null ? 0 : tp.homeScore,
-      bScore: tp.awayTeamId === null ? 0 : tp.awayScore,
-      open: tp.awayTeamId === null ? 0 : (tp.boardPairings ?? []).filter((bp) => bp.result === "NOT_PLAYED").length,
+      aScore: tp.awayTeamId === null ? 0 : tp.homeScore * weightOf(tp),
+      bScore: tp.awayTeamId === null ? 0 : tp.awayScore * weightOf(tp),
+      open: tp.awayTeamId === null ? 0 : (tp.boardPairings ?? []).filter((bp) => bp.result === "NOT_PLAYED").length * weightOf(tp),
     })),
   }));
 }

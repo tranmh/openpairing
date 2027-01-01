@@ -3,16 +3,17 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { escapeHtml } from "@/lib/email-templates";
+import { isAdminTier } from "@/lib/roles";
 import { createUserAuthToken } from "@/lib/magic-link";
 import { getServerBaseUrl } from "@/lib/url/server-base-url";
 import { parseBody, route } from "@/lib/api/route";
 
 /**
- * Phase C: passwordless PLAYER auth — request a sign-in link.
+ * Phase C: passwordless sign-in — request a sign-in link.
  *
  * No-info-leak response: returns 200 even when the email is unknown or
- * belongs to ARBITER/ADMIN. The link is only sent when the email belongs to
- * a PLAYER User.
+ * belongs to an administrator (they sign in with their password). The link
+ * goes to every ordinary account.
  */
 const schema = z.object({ email: z.string().email() });
 
@@ -30,7 +31,7 @@ export const POST = route(
     const email = parsed.email.toLowerCase().trim();
 
     const user = await db.user.findUnique({ where: { email }, select: { id: true, role: true, name: true } });
-    if (!user || user.role !== "PLAYER") {
+    if (!user || isAdminTier(user.role)) {
       // Identical response shape so the form cannot enumerate accounts.
       return NextResponse.json({ ok: true });
     }
@@ -39,7 +40,7 @@ export const POST = route(
     if (!("token" in tokenResult)) {
       // Identical response shape to the unknown-email path above so that
       // an attacker spamming requests cannot enumerate which addresses
-      // belong to PLAYER accounts. Drop the rate-limit hint entirely.
+      // belong to accounts. Drop the rate-limit hint entirely.
       return NextResponse.json({ ok: true });
     }
 

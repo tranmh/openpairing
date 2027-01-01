@@ -6,9 +6,11 @@ import { loadChromeData } from "@/lib/public/chrome-data";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { RoundChips } from "@/components/board-grid/round-chips";
 import { Tag } from "@/components/board-grid/tag";
+import { loadPublishedGames } from "@/lib/score-sheets/store";
 import { FenDiagram } from "@/components/chess960/fen-diagram";
 import { GameViewer } from "@/components/public/game-viewer";
 import { BroadcastLiveRefresher } from "@/components/public/broadcast-live-refresher";
+import { replayGame } from "@/lib/broadcast/replay";
 import { formatClock } from "@/lib/broadcast/clock";
 import { extractPgnTag } from "@/lib/broadcast/pgn-tags";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -39,6 +41,8 @@ export async function generateMetadata({
 }
 
 interface GameCard {
+  /** From a score sheet the player confirmed; the official result where it differs. */
+  sheet?: { official: string | null };
   id: string;
   status: "LIVE" | "FINISHED" | "UNMATCHED";
   pgn: string;
@@ -65,6 +69,7 @@ export default async function PublicGamesPage({
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
   const t = await getTranslations("broadcast");
+  const ts = await getTranslations("scoreSheet");
 
   const rounds = await db.round.findMany({
     where: { tournamentId: tournament.id },
@@ -75,7 +80,8 @@ export default async function PublicGamesPage({
       _count: { select: { broadcastGames: true } },
     },
   });
-  const roundsWithGames = rounds.filter((r) => r._count.broadcastGames > 0);
+  const confirmed = await loadPublishedGames(tournament.id);
+  const roundsWithGames = rounds.filter((r) => r._count.broadcastGames > 0 || confirmed.some((g) => g.round === r.roundNumber));
 
   const requested = Number.parseInt(roundParam ?? "", 10);
   const selectedRound =
@@ -152,6 +158,10 @@ export default async function PublicGamesPage({
       extractPgnTag(g.pgn, "Black") ??
       "?",
   }));
+  for (const g of confirmed.filter((g) => g.round === selectedRound.roundNumber)) {
+    const { plies, startFen } = replayGame(g.pgn);
+    games.push({ id: g.id, status: "FINISHED", pgn: g.pgn, currentFen: plies.at(-1)?.fen ?? startFen, moveCount: plies.length, resultTag: g.resultTag, venueBoard: g.board, whiteClockSec: null, blackClockSec: null, whiteName: g.white, blackName: g.black, sheet: { official: g.differs ? g.official : null } });
+  }
   // LIVE first, then by venue board (no silent truncation — all games render).
   games.sort((a, b) => {
     const la = a.status === "LIVE" ? 0 : 1;
@@ -220,7 +230,9 @@ export default async function PublicGamesPage({
                 {selectedGame.whiteName} – {selectedGame.blackName}
               </h3>
               <GameTag status={selectedGame.status} resultTag={selectedGame.resultTag} t={t} />
+              {selectedGame.sheet && <a className="text-sm underline underline-offset-2" href={`/api/public/tournaments/${tournament.publicSlug ?? tournament.id}/games.pgn?sheet=${selectedGame.id}`} data-testid="sheet-pgn">{ts("downloadPgn")}</a>}
             </div>
+            {selectedGame.sheet && <p className="text-sm">{ts("fromSheet")}{selectedGame.sheet.official && <strong> ⚠ {ts("officialIs", { official: selectedGame.sheet.official })}</strong>}</p>}
             <GameViewer
               pgn={selectedGame.pgn}
               whiteName={selectedGame.whiteName}
@@ -252,6 +264,7 @@ export default async function PublicGamesPage({
                     <span className="font-mono text-xs" style={{ color: "var(--bg-muted)" }}>
                       {game.venueBoard !== null ? `${t("colBoard")} ${game.venueBoard}` : "—"}
                     </span>
+                    {game.sheet?.official && <span className="text-xs">⚠ {ts("officialIs", { official: game.sheet.official })}</span>}
                     <GameTag status={game.status} resultTag={game.resultTag} t={t} />
                   </div>
                   <FenDiagram

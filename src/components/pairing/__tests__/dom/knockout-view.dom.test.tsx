@@ -57,23 +57,25 @@ const VARIANTS: [string, Partial<Props>][] = [
 ];
 const mutations = () => api.mutations().map((r) => `${r.method} ${r.url}`);
 const tab = (name: string) => screen.getByRole("tab", { name });
-/** Match 1's row of the list (Anna – Dirk). */
-const match1 = () => screen.getByText(`knockout.matchLabel${JSON.stringify({ match: 1, game: 1, total: 1 })}`).closest("tr")!;
+/** Match 1's block of the list (Anna – Dirk). */
+const match1 = () => screen.getByText("Anna").closest<HTMLElement>(".ko-block")!;
 
 describe("bracket and list tabs", () => {
   it.each(VARIANTS)("%s: the bracket shows first; the list tab shows the games; back to the bracket", async (_v, props) => {
     const { user } = withSemis("PAIRED", props);
     expect(tab("pairing.bracketView").getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByTestId("bracket-section-winner")).toBeTruthy();
-    expect(screen.queryByRole("table")).toBeNull();
+    // A double elimination is one drawing of both brackets, a single one a section each.
+    const tree = () => document.querySelector(props.doubleElimination ? ".ko-tree" : "[data-testid=bracket-section-winner]");
+    expect(tree()).toBeTruthy();
+    expect(document.querySelector(".ko-list")).toBeNull();
     await user.click(tab("pairing.listView"));
     expect(tab("pairing.listView").getAttribute("aria-selected")).toBe("true");
-    expect(screen.queryByTestId("bracket-section-winner")).toBeNull();
+    expect(tree()).toBeNull();
     expect(within(match1()).getByText("Anna")).toBeTruthy();
-    // The query that finds no table in the bracket view finds the list's.
-    expect(screen.getByRole("table")).toBe(match1().closest("table"));
+    // The query that finds no list in the bracket view finds it here.
+    expect(document.querySelector(".ko-list")).toBe(match1().closest(".ko-list"));
     await user.click(tab("pairing.bracketView"));
-    expect(screen.getByTestId("bracket-section-winner")).toBeTruthy();
+    expect(tree()).toBeTruthy();
   });
 
   it("KNOCKOUT_TEAM: the list tab is the embedded team result entry", async () => {
@@ -81,7 +83,7 @@ describe("bracket and list tabs", () => {
     expect(screen.queryByTestId("embedded-team-view")).toBeNull();
     await user.click(tab("pairing.listView"));
     expect(screen.getByTestId("embedded-team-view")).toBeTruthy();
-    expect(screen.queryByRole("table")).toBeNull();
+    expect(document.querySelector(".ko-list")).toBeNull();
   });
 });
 
@@ -91,12 +93,12 @@ describe("result Select in the list", () => {
     const { user, rerender } = withSemis("PAIRED", props);
     await user.click(tab("pairing.listView"));
     const box = within(match1()).getByRole("combobox");
-    const match2Box = () => within(screen.getByText(`knockout.matchLabel${JSON.stringify({ match: 2, game: 1, total: 1 })}`).closest("tr")!).getByRole("combobox");
+    const match2Box = () => within(screen.getByText("Bert").closest<HTMLElement>(".ko-block")!).getByRole("combobox");
     await chooseOption(user, box, "1 - 0");
     await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
     expect(api.mutations()).toEqual([{ method: "PATCH", url: `${T}/rounds/1`, body: { results: [{ pairingId: "g1", result: "WHITE_WIN" }] } }]);
     expect(box.textContent).toContain("1 - 0");
-    expect(match2Box().textContent).toContain("—");
+    expect(match2Box().textContent).toContain("–");
     // The refreshed server render (the KO view reads no PATCH body): match 2
     // was decided meanwhile elsewhere, and only the new props can show it.
     const next = semis("IN_PROGRESS", "WHITE_WIN", "BLACK_WIN");
@@ -112,7 +114,7 @@ describe("result Select in the list", () => {
     const box = within(match1()).getByRole("combobox");
     await chooseOption(user, box, "½ - ½");
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("closed"));
-    await waitFor(() => expect(box.textContent).toContain("—"));
+    await waitFor(() => expect(box.textContent).toContain("–"));
     expect(router.refresh).not.toHaveBeenCalled();
   });
 
@@ -121,7 +123,7 @@ describe("result Select in the list", () => {
     await user.click(tab("pairing.listView"));
     // The row is there, with its result as text, but no Select.
     expect(within(match1()).getByText("Anna")).toBeTruthy();
-    expect(within(match1()).getByText("—")).toBeTruthy();
+    expect(within(match1()).getByText("–")).toBeTruthy();
     expect(within(match1()).queryByRole("combobox")).toBeNull();
   });
 });

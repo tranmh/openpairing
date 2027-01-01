@@ -129,7 +129,11 @@ const EXPECTED_CLASS: Record<string, "i" | "ii"> = {
   CONVERT_KEEP_PAIRING_SYSTEM: "i",
   // Final review, finding 10: the settings PUT / pre-start conversion refusals.
   KO_BRACKET_LOCKED: "ii",
+  // Double elimination: a correction recalculates both brackets once accepted.
+  KO_RESULT_RECALCULATE: "i",
   CHESS960_LOCKED: "ii",
+  ENCOUNTER_SETTINGS_LOCKED: "ii",
+  ROUND_PHASES_LOCKED: "ii",
   // Online play: its settings while a game runs.
   ONLINE_SETTINGS_LOCKED: "ii",
   ROUNDS_BELOW_EXISTING: "ii",

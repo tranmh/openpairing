@@ -95,7 +95,7 @@ describe("postLoginPath / roleHomePath", () => {
     ["ARBITER", "/tournaments"],
     ["ADMIN", "/admin"],
     ["SUPER_ADMIN", "/admin"],
-    ["PLAYER", "/me"],
+    ["PLAYER", "/tournaments"],
     ["VIEWER", "/tournaments"],
     [null, "/tournaments"],
     ["arbiter", "/tournaments"],

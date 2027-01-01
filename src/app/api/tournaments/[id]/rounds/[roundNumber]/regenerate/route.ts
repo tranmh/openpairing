@@ -1,3 +1,4 @@
+import { loadFixedBoards, seatPlanned } from "@/lib/pairing/round-generation/seat-plan";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireTournamentAccess } from "@/lib/auth-helpers";
@@ -182,10 +183,15 @@ export const POST = route<Params>(
       acknowledge: [...acks].sort(),
       regenerate: { roundNumber, keepPaired },
     };
-    const planRegenerate = () =>
-      keepPaired
-        ? planSwissKeepPaired({ tournament, round, stageSwissOverrides, t })
-        : planFullRegenerate({ tournament, round, stageSwissOverrides, t, swiss: !manualRoundRobin });
+    const planRegenerate = async () =>
+      seatPlanned(
+        keepPaired
+          ? await planSwissKeepPaired({ tournament, round, stageSwissOverrides, t })
+          : await planFullRegenerate({ tournament, round, stageSwissOverrides, t, swiss: !manualRoundRobin }),
+        await loadFixedBoards(id),
+        null,
+        id,
+      );
 
     if (preview) {
       return previewRegeneration({

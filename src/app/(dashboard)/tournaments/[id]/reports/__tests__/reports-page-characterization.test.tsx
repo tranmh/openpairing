@@ -31,6 +31,7 @@ vi.mock("@/lib/db", async () => ({
 }));
 // The viewer is no SUPER_ADMIN (its DB role; the DWZ engine test stays refused).
 vi.mock("@/lib/reports/viewer", () => ({ viewerIsSuperAdmin: async () => false }));
+vi.mock("@/lib/tournament-access", async () => ({ getTournamentAccess: async () => (await import("@/test/server-page")).dashboardAccess() }));
 vi.mock("@/lib/auth", () => ({
   auth: vi.fn(async () => ({ user: { id: "u1", role: "ARBITER" } })),
 }));

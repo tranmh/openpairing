@@ -1,3 +1,4 @@
+import { addressWhere } from "@/lib/main-tournament/address";
 import { db } from "@/lib/db";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 
@@ -15,7 +16,7 @@ export async function resolvePublicTournamentForApi(slugOrId: string, options?: 
   return db.tournament.findFirst({
     where: {
       ...PUBLISHED_TOURNAMENT_WHERE,
-      OR: [{ publicSlug: slugOrId }, { id: slugOrId }],
+      ...addressWhere(slugOrId),
     },
     ...(options?.checkout ? { omit: { checkedOutAt: false } } : {}),
   });

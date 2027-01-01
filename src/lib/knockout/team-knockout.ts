@@ -1,3 +1,4 @@
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
 import type { KoBracketSlot, SlotWinner } from "./types";
 import {
   generateBracketFromPlayerIds,
@@ -184,6 +185,8 @@ export interface TeamKoGameRow {
   awayTeamId: string | null; // null = bye row
   homeScore: number;
   awayScore: number;
+  /** The factor of the game's section; absent = 1. */
+  gameWeight?: number | null;
 }
 
 /**
@@ -228,19 +231,18 @@ export function aggregateTeamMatchResults(
         slotNumber: slot,
         homeTeamId: game.homeTeamId,
         awayTeamId: game.awayTeamId!,
-        homeScore: game.homeScore,
-        awayScore: game.awayScore,
+        homeScore: game.homeScore * weightOf(game),
+        awayScore: game.awayScore * weightOf(game),
       });
       continue;
     }
     // Reattribute by who was home THIS game (colors alternate per game).
     const anchorHomeIsHomeThisGame = game.homeTeamId === existing.homeTeamId;
-    existing.homeScore += anchorHomeIsHomeThisGame
-      ? game.homeScore
-      : game.awayScore;
-    existing.awayScore += anchorHomeIsHomeThisGame
-      ? game.awayScore
-      : game.homeScore;
+    const [anchorPoints, otherPoints] = anchorHomeIsHomeThisGame
+      ? [game.homeScore, game.awayScore]
+      : [game.awayScore, game.homeScore];
+    existing.homeScore = roundPoints(existing.homeScore + anchorPoints * weightOf(game));
+    existing.awayScore = roundPoints(existing.awayScore + otherPoints * weightOf(game));
   }
 
   // Map insertion happened in ascending slot order, but sort explicitly for

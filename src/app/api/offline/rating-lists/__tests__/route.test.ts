@@ -1,6 +1,6 @@
 /**
  * The rating-list routes of the offline app need an arbiter account
- * (docs/plans/offline-arbiter-activity.md): a PLAYER gets 403
+ * (docs/plans/offline-arbiter-activity.md): an unknown role gets 403
  * ARBITER_ACCOUNT_REQUIRED, recorded for that account; an ARBITER gets the
  * list and the stream, recorded as ok; a resumed download (`?after=`) is the
  * same download and is not recorded; 401 and the 404 of a server that does
@@ -62,7 +62,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe.each(["PLAYER", "VIEWER"])("a signed-in %s", (role) => {
+describe.each(["UNKNOWN"])("a signed-in %s", (role) => {
   beforeEach(() => requireAuth.mockResolvedValue(signedIn(role, "p1")));
 
   it("the list: 403 ARBITER_ACCOUNT_REQUIRED, a refused row for the account", async () => {

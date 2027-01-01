@@ -3,6 +3,10 @@ import { z } from "zod";
 import { normalizeLineupRulesText } from "./lineup-rules";
 import { CategoryType, GameResult, TiebreakType } from "@/generated/prisma/enums";
 import { STAGE_SYSTEMS, TOURNAMENT_TYPES } from "@/lib/tournament-types";
+import { ENCOUNTER_MODES, ENCOUNTER_SCORINGS, MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
+import { storedEncounterSchema } from "@/lib/validations/match-sections";
+import { MATCH_FIRST_WHITE } from "@/lib/match-format/sections";
+import { koRoundGamesSchema } from "@/lib/validations/tournament";
 import { DOUBLE_PRIZES, PRIZE_ROUNDINGS } from "@/lib/prizes/calculator";
 
 /**
@@ -47,11 +51,34 @@ const koTournamentFields = {
   koSeedingMethod: z.enum(["BY_RATING", "RANDOM", "MANUAL"]).nullable().optional(),
   koThirdPlaceMatch: z.boolean().nullable().optional(),
   koTotalRounds: z.number().int().nullable().optional(),
-  koTiebreakPolicy: z.enum(["MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL"]).nullable().optional(),
+  koDropTogether: z.boolean().optional(),
+  wamGameForm: z.enum(["ROUND_ROBIN", "KNOCKOUT"]).optional(),
+  registrationRequiredFields: z.array(z.string().max(40)).max(20).optional(),
+  registrationMaxPlayers: z.number().int().nullable().optional(),
+  entryFeeTiers: z.string().max(8000).nullable().optional(),
+  organizerAddress: z.string().max(500).nullable().optional(),
+  postalCode: z.string().max(10).nullable().optional(),
+  accommodations: z.string().max(20_000).nullable().optional(),
+  koTiebreakPolicy: z.enum(["MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL", "DRAW"]).nullable().optional(),
   koTiebreakRapidTime: z.string().nullable().optional(),
   koTiebreakBlitzTime: z.string().nullable().optional(),
   koTiebreakArmageddonWhiteTime: z.string().nullable().optional(),
   koTiebreakArmageddonBlackTime: z.string().nullable().optional(),
+  koRoundGames: koRoundGamesSchema.nullable().optional(),
+  koPlayAllGames: z.boolean().nullable().optional(),
+  isMatch: z.boolean().optional(),
+  matchFirstWhite: z.enum(MATCH_FIRST_WHITE).optional(),
+  // JSON text as stored; what cannot be read counts as "no sections".
+  matchSections: z.string().max(4000).nullable().optional(),
+  koRoundSections: z.string().max(40_000).nullable().optional(),
+  encounterSections: z.string().max(4000).nullable().optional(),
+  encounterInSchedule: z.boolean().optional(),
+  roundPhases: z.string().max(4000).nullable().optional(),
+  koAllStartUpper: z.boolean().nullable().optional(),
+  koUpperStartCount: z.number().int().nullable().optional(),
+  koLowerStartCount: z.number().int().nullable().optional(),
+  koArmageddonBidding: z.boolean().nullable().optional(),
+  koArmageddonMaxSeconds: z.number().int().nullable().optional(),
 };
 
 // Chess960 fields — all optional; backups predating 960 support lack them.
@@ -59,6 +86,14 @@ const chess960TournamentFields = {
   chess960: z.boolean().nullable().optional(),
   chess960Mode: z.enum(["TOURNAMENT", "ROUND", "GAME"]).nullable().optional(),
   chess960Sp: z.number().int().nullable().optional(),
+  // Several games per Swiss round (absent in older backups: one game).
+  encounterGames: z.number().int().min(1).max(MAX_ENCOUNTER_GAMES).nullable().optional(),
+  encounterMode: z.enum(ENCOUNTER_MODES).nullable().optional(),
+  encounterDrawsAllowed: z.boolean().nullable().optional(),
+  encounterPointsWin: z.number().nullable().optional(),
+  encounterPointsDraw: z.number().nullable().optional(),
+  encounterPointsLoss: z.number().nullable().optional(),
+  encounterScoring: z.enum(ENCOUNTER_SCORINGS).nullable().optional(),
 };
 
 const koRoundFields = {
@@ -78,7 +113,12 @@ const koRoundFields = {
 const koPairingFields = {
   koBracketSlot: z.number().int().nullable().optional(),
   koMatchNumber: z.number().int().nullable().optional(),
+  gameFormat: z.enum(["STANDARD", "RAPID", "BLITZ"]).nullable().optional(),
+  gameTimeControl: z.string().nullable().optional(),
+  gameWeight: z.number().positive().nullable().optional(),
   chess960Sp: z.number().int().nullable().optional(),
+  // The single games of an encounter (docs/plans/swiss-encounters.md); absent in older backups.
+  encounterResults: storedEncounterSchema.nullable().optional(),
 };
 
 // Child-collection item shapes below cover sections that used to be
@@ -115,6 +155,9 @@ const teamPairingSchema = z.object({
   matchNumber: z.number().int().positive().optional(),
   koBracketSlot: z.number().int().nullable().optional(),
   koMatchNumber: z.number().int().nullable().optional(),
+  gameFormat: z.enum(["STANDARD", "RAPID", "BLITZ"]).nullable().optional(),
+  gameTimeControl: z.string().nullable().optional(),
+  gameWeight: z.number().positive().nullable().optional(),
   // Team leagues, Phase 3 (absent in older backups): the match's date, venue
   // (link + snapshot), host club, postponement and remarks.
   scheduledAt: z.union([z.string(), z.date()]).nullable().optional(),
@@ -213,7 +256,7 @@ const prizeConfigSchema = z.object({
   amount: z.number(),
 }).passthrough();
 
-const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED"] as const;
+const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "WAITLISTED"] as const;
 
 const excludedRoundSchema = z.object({
   playerRank: z.number().int().nullable(),
@@ -325,7 +368,7 @@ export const backupSchema = z.object({
     withdrawnAt: z.union([z.string(), z.date()]).nullable().optional(),
     withdrawnReason: z.string().nullable().optional(),
     profileConsent: z.enum(["NONE", "OPT_IN", "OPT_OUT"]).optional(),
-    entryFeeStatus: z.enum(["WAIVED", "PAID", "UNPAID"]).optional(),
+    entryFeeStatus: z.enum(["WAIVED", "PAID", "UNPAID", "REFUNDED"]).optional(),
   }).passthrough()),
   // Swiss subgroups, by name (absent in older backups).
   subgroups: z.array(z.object({ name: z.string() }).passthrough()).optional(),

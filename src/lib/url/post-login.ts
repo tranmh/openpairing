@@ -37,7 +37,6 @@ export function safeRedirectPath(raw: string | null | undefined): string | null 
 /** The role's landing page — mirrors the historical post-login branching. */
 export function roleHomePath(role: string | null | undefined): string {
   if (role === "ADMIN" || role === "SUPER_ADMIN") return "/admin";
-  if (role === "PLAYER") return "/me";
   return "/tournaments";
 }
 

@@ -376,7 +376,8 @@ describe("aggregateAcrossTiebreakChain: a classical match and its playoff blocks
       ]),
       chainRound(4, "ARMAGEDDON", [["A", "B", "DRAW", 1]]),
     ]);
-    expect(totals).toEqual([mr(1, "A", "B", 3, 3)]);
+    // 3 : 3 at the board; the drawn Armageddon counts 1 for Black (decision 2026-12-30).
+    expect(totals).toEqual([mr(1, "A", "B", 3, 3.5)]);
     expect(advancePlayers(totals, { armageddon: true }).winners).toEqual(["B"]);
   });
 });

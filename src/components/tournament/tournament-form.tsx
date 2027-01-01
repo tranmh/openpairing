@@ -28,6 +28,7 @@ import {
   isSystem,
 } from "@/lib/tournament-types";
 import { keepStoredValueErrors, tabOfFirstError, type TournamentFormSectionProps } from "./form/form-context";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 import { GeneralTab } from "./form/general-tab";
 import { OtherTab } from "./form/other-tab";
 import type { FideModeStage } from "@/lib/tournament-settings/fide-mode-rules";
@@ -68,6 +69,10 @@ interface TournamentFormProps {
   fideModeRevokedAt?: string | null;
   /** True once any round exists — FIDE mode can then no longer be enabled. */
   hasGeneratedRounds?: boolean;
+  /** The schedule's pairings have several games (`Tournament.encounterInSchedule`). */
+  encounterInSchedule?: boolean;
+  /** Players (teams) entered: how many rounds the cycles of a round robin make. */
+  entrantCount?: number | null;
   /** The tournament's stages, pipeline order: the FIDE-mode checkbox names a non-Swiss one (final review, finding 4(a)). */
   stages?: readonly FideModeStage[];
   /** The system of an appended knockout stage of a type that is no knockout
@@ -104,7 +109,7 @@ function isTabKey(value: string | undefined): value is TabKey {
   return value !== undefined && (TAB_KEYS as readonly string[]).includes(value);
 }
 
-export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryConfigs, isOwner = true, registrationToken, chess960Locked = false, onlineLocked = false, fideModeStatus = "NONE", fideModeRevokedAt = null, hasGeneratedRounds = false, stages, knockoutStageSystem = null, hasBracketRounds = false, isTestCopy = false, initialTab, readOnly = false }: TournamentFormProps) {
+export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryConfigs, isOwner = true, registrationToken, chess960Locked = false, onlineLocked = false, fideModeStatus = "NONE", fideModeRevokedAt = null, hasGeneratedRounds = false, encounterInSchedule = false, entrantCount = null, stages, knockoutStageSystem = null, hasBracketRounds = false, isTestCopy = false, initialTab, readOnly = false }: TournamentFormProps) {
   const router = useRouter();
   const [tab, setTab] = useState<TabKey>(isTabKey(initialTab) ? initialTab : "general");
   const { loading, breakGlassData, setBreakGlassData, block, dismissBlock, onSubmit } = useTournamentSubmit({
@@ -228,7 +233,9 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
           {...sectionProps}
           // The settings PUT's KO_BRACKET_LOCKED predicate: a knockout type
           // any round, an appended knockout stage a round of its bracket.
-          koBracketLocked={isKoBracketShapeLocked(hasGeneratedRounds, isKnockout ? hasGeneratedRounds : hasBracketRounds)}
+          koBracketLocked={isKoBracketShapeLocked(hasGeneratedRounds, isKnockout || isGroupKnockout(values) ? hasGeneratedRounds : hasBracketRounds)}
+          entrantCount={entrantCount}
+          roundsPaired={hasGeneratedRounds}
           knockoutStageSystem={isKnockout ? null : knockoutStageSystem}
           // The settings PUT's TEST_COPY_NOT_PUBLIC predicate.
           visibilityLocked={isTestCopyVisibilityLocked(isTestCopy)}
@@ -237,7 +244,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
 
       {tab === "description" && (
         <div className="bg-form-card">
-          <h4>{tTabs("description")}</h4>
+          <h2>{tTabs("description")}</h2>
           <DescriptionTab
             tournamentId={initialData?.id}
             valueDe={values.descriptionDe ?? ""}
@@ -256,6 +263,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
           fideModeStatus={fideModeStatus}
           fideModeRevokedAt={fideModeRevokedAt}
           hasGeneratedRounds={hasGeneratedRounds}
+          encounterInSchedule={encounterInSchedule}
           stages={stages}
         />
       )}
@@ -269,7 +277,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
               tournamentType={values.type}
             />
           ) : (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("saveFirstTiebreaks")}
             </p>
           )}
@@ -290,7 +298,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
               schoolTournament={values.isSchoolTournament ?? false}
             />
           ) : (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("saveFirstCategories")}
             </p>
           )}
@@ -305,7 +313,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
               totalRounds={values.rounds}
             />
           ) : (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("saveFirstSchedule")}
             </p>
           )}
@@ -328,7 +336,7 @@ export function TournamentForm({ initialData, mode, tiebreakConfigs, categoryCon
               isTeam={isTeam}
             />
           ) : (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("saveFirstPrizes")}
             </p>
           )}

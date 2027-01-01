@@ -148,6 +148,7 @@ describe("bulk dialog checklist", () => {
     prizeList: "prize-list",
     ratingReport: "rating-report",
     officialDwz: "official-dwz",
+    upsets: "upsets",
     leagueTopScorers: "league-top-scorers",
     leagueTeamSeason: "league-team-season",
   };
@@ -174,7 +175,7 @@ describe("bulk dialog checklist", () => {
 
 describe("toolbar Excel button", () => {
   /** Print-only report types: EXCEL_REPORTS has no builder (null) for them. */
-  const PRINT_ONLY: ReportType[] = ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz"];
+  const PRINT_ONLY: ReportType[] = ["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz", "upsets"];
   const hasExcelButton = (html: string) => />reports\.excel</.test(html);
 
   test.each(REPORT_TYPES.map((r) => r.key))("?type=%s", (type) => {

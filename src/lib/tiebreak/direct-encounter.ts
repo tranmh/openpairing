@@ -1,5 +1,6 @@
 import { directEncounterValues, type Encounter } from "./direct-encounter-rank";
-import { getPlayerScore, isGameNotPlayed, pointsForOutcome } from "./score";
+import { maxRoundPoints, rowPoints } from "./round-points";
+import { isGameNotPlayed } from "./score";
 import { creditsUnplayed } from "./withdrawal";
 import type { TournamentContext } from "./types";
 
@@ -42,7 +43,6 @@ export function calculateDirectEncounter(
 
 function groupValues(ctx: TournamentContext, groupIds: readonly string[]): Map<string, number> {
   const group = new Set(groupIds);
-  const scale = ctx.tournament.pairingsAccordingTo;
   const encounters: Encounter[] = [];
   for (const round of ctx.rounds) {
     for (const p of round.pairings) {
@@ -53,14 +53,14 @@ function groupValues(ctx: TournamentContext, groupIds: readonly string[]): Map<s
       encounters.push({
         a: p.whitePlayerId,
         b: p.blackPlayerId,
-        scoresA: [credited(p.whitePlayerId) ? getPlayerScore(p.result, true, scale) : 0],
-        scoresB: [credited(p.blackPlayerId) ? getPlayerScore(p.result, false, scale) : 0],
+        scoresA: [credited(p.whitePlayerId) ? rowPoints(ctx.tournament, round, p, true) : 0],
+        scoresB: [credited(p.blackPlayerId) ? rowPoints(ctx.tournament, round, p, false) : 0],
       });
     }
   }
   if (encounters.length === 0) return new Map();
   return directEncounterValues(groupIds, encounters, {
-    winValues: [pointsForOutcome("win", scale)],
+    winValues: [Math.max(...ctx.rounds.map((round) => maxRoundPoints(ctx.tournament, round)))],
     swiss: !ctx.rounds.every((r) => r.scheduled),
   });
 }

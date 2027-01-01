@@ -55,6 +55,12 @@ export const swapColorsSchema = z.object({
 
 export type SwapColors = z.infer<typeof swapColorsSchema>;
 
+/** Body of `PATCH …/rounds/[roundNumber]/pairings/board`: put the table of this game on another board. */
+export const moveBoardSchema = z.object({
+  pairingId: z.string().min(1),
+  boardNumber: z.number().int().min(1).max(9999),
+});
+
 /**
  * Body of `POST /api/tournaments/[id]/rounds/[roundNumber]/regenerate`
  * (MCP `regenerate_round`). Empty / absent body = full regenerate (every

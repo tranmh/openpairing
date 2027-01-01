@@ -8,7 +8,7 @@ import { errorResponse } from "@/lib/api-error";
 import { sha256Bytes } from "@/lib/ingest/hash";
 import { swtParseRefusalResponse } from "@/lib/api/swt";
 import { getTranslations } from "next-intl/server";
-import { authed, isRouteExit, route, validate } from "@/lib/api/route";
+import { authed, isRouteExit, route, validate, readForm } from "@/lib/api/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -41,7 +41,7 @@ export const POST = route(
         });
       }
 
-      const formData = await request.formData();
+      const formData = await readForm(request);
       const file = formData.get("file");
       if (!(file instanceof File)) {
         return NextResponse.json({ error: tApi("missingFile") }, { status: 400 });

@@ -6,9 +6,12 @@ import { locales } from "@/i18n/config";
 import { findElements, textOf } from "@/test/server-page";
 import { PublicTournamentChrome } from "../public-tournament-chrome";
 
+// The planned rounds of a tournament in setup: not under test here.
+vi.mock("@/lib/load-planned-rounds", () => ({ loadPlannedRounds: async () => null }));
 vi.mock("@/lib/db", () => ({
   db: {
     tournamentImage: { findFirst: async () => null, count: async () => 0 },
+    hallPlan: { findUnique: async () => null },
     stage: { count: async () => 0 },
   },
 }));

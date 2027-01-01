@@ -9,6 +9,8 @@ import {
 import { allPlannedRoundsComplete, lastCompletedStageRoundNumber } from "./round-counts";
 import { compareWamGroupNames } from "@/lib/wam/group-order";
 import { wamCutGroups } from "@/lib/wam/cut-groups";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { createKnockoutStageEngine } from "./knockout-stage";
 
 /**
  * WAM stage engine (docs/plans/open-issues-after-refactoring.md A9: the WAM
@@ -57,13 +59,17 @@ export function createWamStageEngine(): StageEngine {
     },
 
     isComplete(ctx: StageContext): Promise<boolean> {
+      // Groups playing a knockout: every group's final is decided.
+      if (isGroupKnockout(ctx.tournament, "WAM")) {
+        return createKnockoutStageEngine("KNOCKOUT").isComplete({ ...ctx, tournament: { ...ctx.tournament, koBracketFormat: "SINGLE_ELIMINATION" } });
+      }
       // The WAM generator materializes every group round up front.
       return allPlannedRoundsComplete(ctx);
     },
 
     async rankStage(ctx: StageContext): Promise<StageRanking> {
       const upToRound = await lastCompletedStageRoundNumber(ctx);
-      const { groups, ungrouped = [] } = await calculateWamStandings(ctx.tournament.id, { upToRound });
+      const { groups, ungrouped = [] } = await calculateWamStandings(ctx.tournament.id, ctx.live ? { live: true } : { upToRound });
       const ordered = [...groups].sort((a, b) => compareWamGroupNames(a.groupName, b.groupName));
       // The groups of the cut: the same function the conversion bounds the
       // cut with (src/lib/wam/cut-groups.ts) — labels with an active player.

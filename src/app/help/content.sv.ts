@@ -14,7 +14,6 @@ export const contentSv: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Offentlig turneringsvy",
-      "icon": "🌐",
       "items": [
         {
           "title": "Liveställning och rankning",
@@ -62,7 +61,6 @@ export const contentSv: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kioskvisning i spelsalen",
-      "icon": "📺",
       "items": [
         {
           "title": "Vad är kiosken?",
@@ -89,7 +87,6 @@ export const contentSv: HelpContent = {
     {
       "id": "online-registration",
       "title": "Onlineanmälan",
-      "icon": "📝",
       "items": [
         {
           "title": "Självanmälan",
@@ -111,7 +108,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-portal",
       "title": "Spelarportal och konto",
-      "icon": "🔑",
       "items": [
         {
           "title": "Åtkomst via inloggningslänk",
@@ -122,7 +118,7 @@ export const contentSv: HelpContent = {
           "content": "I portalen kan du se dina lottningar, resultat och nuvarande placering. Håll dig uppdaterad under turneringen."
         },
         {
-          "title": "Spelarkonto (PLAYER)",
+          "title": "Spelarkonto",
           "content": "Registrering för en turnering skapar automatiskt ett lösenordslöst PLAYER-konto för dig. Logga in på /login med en magisk länk till din e-post - inget lösenord och inget separat registreringssteg.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-profile",
       "title": "Offentlig spelarprofil",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilsidan /public/players/…",
@@ -183,7 +178,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Höjdpunkter, påminnelser och rapporter",
-      "icon": "✨",
       "items": [
         {
           "title": "Höjdpunkter och delningskort",
@@ -230,7 +224,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Dina data och rättigheter (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Dataexport",
@@ -251,7 +244,6 @@ export const contentSv: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Incheckning",
-      "icon": "✅",
       "items": [
         {
           "title": "Incheckning med QR-kod",
@@ -262,7 +254,6 @@ export const contentSv: HelpContent = {
     {
       "id": "result-submission",
       "title": "Resultatinlämning",
-      "icon": "📊",
       "items": [
         {
           "title": "Skicka in resultat",
@@ -294,7 +285,6 @@ export const contentSv: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Ställning och särskiljning",
-      "icon": "🏆",
       "items": [
         {
           "title": "Hur fungerar ställningen?",
@@ -339,7 +329,6 @@ export const contentSv: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Läsa korstabellen",
-      "icon": "📋",
       "items": [
         {
           "title": "Vad visar korstabellen?",
@@ -350,7 +339,6 @@ export const contentSv: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Turneringar i flera faser",
-      "icon": "🔗",
       "items": [
         {
           "title": "Kval och final i en turnering",
@@ -384,7 +372,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Ranking och spelarstatistik",
-      "icon": "🧮",
       "items": [
         {
           "title": "Ranking från DWZ och Elo",
@@ -434,7 +421,6 @@ export const contentSv: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Klubbar och övergripande statistik",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Klubbkatalog",
@@ -465,7 +451,6 @@ export const contentSv: HelpContent = {
     {
       "id": "more-features",
       "title": "Fler funktioner för spelare",
-      "icon": "✨",
       "items": [
         {
           "title": "Utslagsturneringar",
@@ -546,7 +531,6 @@ export const contentSv: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Skapa turnering",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turneringsformat",
@@ -583,7 +567,6 @@ export const contentSv: HelpContent = {
     {
       "id": "events",
       "title": "Evenemang",
-      "icon": "📅",
       "items": [
         {
           "title": "Vad är ett evenemang?",
@@ -617,7 +600,6 @@ export const contentSv: HelpContent = {
     {
       "id": "player-management",
       "title": "Spelarhantering",
-      "icon": "👥",
       "items": [
         {
           "title": "Lägga till spelare",
@@ -651,7 +633,6 @@ export const contentSv: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Ratinglistor",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE-listor",
@@ -674,7 +655,6 @@ export const contentSv: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Ratingunderhåll under turneringen",
-      "icon": "🪜",
       "items": [
         {
           "title": "Fryst startrating (turnerings-DWZ)",
@@ -721,7 +701,6 @@ export const contentSv: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Lottningsprogram",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentSv: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Särskiljningssystem",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Konfiguration",
@@ -765,7 +743,6 @@ export const contentSv: HelpContent = {
     {
       "id": "round-management",
       "title": "Rondhantering",
-      "icon": "🔄",
       "items": [
         {
           "title": "Skapa ronder och generera lottning",
@@ -806,7 +783,6 @@ export const contentSv: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Lägen för resultatinmatning",
-      "icon": "📝",
       "items": [
         {
           "title": "Domaren godkänner",
@@ -832,7 +808,6 @@ export const contentSv: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Lagturneringar",
-      "icon": "🏅",
       "items": [
         {
           "title": "Laghantering",
@@ -855,7 +830,6 @@ export const contentSv: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategorier och priser",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Ålderskategorier (ungdom)",
@@ -894,7 +868,6 @@ export const contentSv: HelpContent = {
     {
       "id": "registration-management",
       "title": "Anmälningshantering",
-      "icon": "📋",
       "items": [
         {
           "title": "Hantera onlineanmälningar",
@@ -914,7 +887,6 @@ export const contentSv: HelpContent = {
     {
       "id": "publishing",
       "title": "Publicering",
-      "icon": "🌐",
       "items": [
         {
           "title": "Publicera en turnering",
@@ -937,7 +909,6 @@ export const contentSv: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Rapporter och export",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Korstabell",
@@ -963,7 +934,6 @@ export const contentSv: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kioskinställning (visning i spelsalen)",
-      "icon": "📺",
       "items": [
         {
           "title": "Inställningssida",
@@ -1001,7 +971,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ-, TRF- och SWT-export",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ-export (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentSv: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Säkerhetskopiering och verktyg",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Turneringsbackup",
@@ -1058,7 +1026,6 @@ export const contentSv: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM-turneringar",
-      "icon": "🎯",
       "items": [
         {
           "title": "Gruppindelning",
@@ -1086,7 +1053,6 @@ export const contentSv: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Utslagsturneringar",
-      "icon": "🥇",
       "items": [
         {
           "title": "Seedning och generering av turneringsträd",
@@ -1112,7 +1078,6 @@ export const contentSv: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Samarbetare & behörigheter",
-      "icon": "🤝",
       "items": [
         {
           "title": "Bjuda in medarbetare",
@@ -1140,7 +1105,6 @@ export const contentSv: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importera och uppdatera från en SwissChess-fil",
-      "icon": "🔄",
       "items": [
         {
           "title": "Vilken fil?",
@@ -1170,7 +1134,6 @@ export const contentSv: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Skapa turnering från TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF Import",
@@ -1200,7 +1163,6 @@ export const contentSv: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Offentlig domarprofil",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilsida /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentSv: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Farozon (återställ och radera)",
-      "icon": "💣",
       "items": [
         {
           "title": "Vem kan göra vad",
@@ -1271,7 +1232,6 @@ export const contentSv: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Turneringar i flera faser: bygg upplägget",
-      "icon": "🔗",
       "items": [
         {
           "title": "Vad är en fas?",
@@ -1285,8 +1245,7 @@ export const contentSv: HelpContent = {
           "title": "Skapa upplägget i guiden",
           "content": "Guidens typsteg erbjuder ett \"flerstegs\"-kort. Fasbyggaren dyker sedan upp: ett kort per steg med namn, system, antal ronder och ett hopfällbart konfigurationsblock, som kan omordnas genom att dra och släppa. Varje kort utom det sista har en övergångsremsa; den sista är markerad som den slutliga rankingen.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentSv: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Turneringar i flera faser: övergångar och slutställning",
-      "icon": "🏁",
       "items": [
         {
           "title": "Fasstegning",
@@ -1385,7 +1343,6 @@ export const contentSv: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Utslagsvarianter: dubbel utslagning och särspel",
-      "icon": "🌳",
       "items": [
         {
           "title": "Enkel och dubbel utslagning",
@@ -1416,7 +1373,7 @@ export const contentSv: HelpContent = {
         },
         {
           "title": "Hur en särspelsrond går till",
-          "content": "När du genererar nästa rond, skapar systemet en separat särspelsrond endast för de oavgjorda matcherna – som bara innehåller de berörda paren och märkt med dess stadium (snabbt slutspel, blitz-slutspel, armageddon). Spela den ronden och generera sedan nästa rond igen. För lag spelar snabb och blixt om alla brädor medan armageddon endast är bräda 1, med oavgjort odds till bortalaget."
+          "content": "När du genererar nästa rond, skapar systemet en separat särspelsrond endast för de oavgjorda matcherna – som bara innehåller de berörda paren och märkt med dess stadium (snabbt slutspel, blitz-slutspel, armageddon). Spela den ronden och generera sedan nästa rond igen. För lag spelar snabb och blixt om alla brädor medan armageddon endast är bräda 1, med oavgjort odds till bortalaget. I individuella turneringar skapas den här ronden av sig själv så snart matchen står lika."
         },
         {
           "title": "Avgöra oavgjorda matcher manuellt",
@@ -1439,7 +1396,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: lista, förhandsvisning och rapportfil",
-      "icon": "🧾",
       "items": [
         {
           "title": "Varifrån kommer DWZ-listan",
@@ -1493,7 +1449,6 @@ export const contentSv: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Guide och expertläge",
-      "icon": "🧭",
       "items": [
         {
           "title": "Steg-för-steg-guide",
@@ -1518,7 +1473,6 @@ export const contentSv: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Livesändning av partier",
-      "icon": "🎥",
       "items": [
         {
           "title": "Tre källsorter",
@@ -1564,7 +1518,6 @@ export const contentSv: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Bilder, foton och turneringstext",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner & fotogalleri",
@@ -1600,7 +1553,6 @@ export const contentSv: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Aktivitetslogg och resultattvister",
-      "icon": "📜",
       "items": [
         {
           "title": "Turneringshistorik",
@@ -1632,7 +1584,6 @@ export const contentSv: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Säkerhetskopiering, återställning och import",
-      "icon": "💾",
       "items": [
         {
           "title": "Automatiska återställningspunkter",
@@ -1666,7 +1617,6 @@ export const contentSv: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Aktivera det och välja läge",
@@ -1694,15 +1644,7 @@ export const contentSv: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Fler verktyg för turneringsdagen",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Läsa andra domares turneringar",
-          "content": "Som domare kan du läsa alla turneringar på plattformen — översikt, spelare, lag, lottningar, tabellställningar, rapporter och inställningarna som en yta för visning, plus TRF, DWZ och Excel dataexport. Områden med personlig eller känslig data förblir dolda: aktivitetslogg, samarbetslista, säkerhetskopior, registreringar, incheckningar, media och tvister. Du kan inte ändra någonting - det kräver ägande eller ett samarbete.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Incheckningsöversikt och QR",
           "content": "När incheckning är aktiverad, räknar instrumentpanelen incheckade, väntande och totalt antal spelare och visar metoden per inträde. \"Skanna QR-kod\" checkar in spelare via kameran (koderna är signerade och verifierade på serversidan). \"Markera frånvarande inaktiva\" flaggar alla spelare som inte har checkat in som inaktiva på en gång, så att de inte är parade.",
@@ -1736,7 +1678,6 @@ export const contentSv: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Kontroller före rond 1 och hjälpmedel",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Sorteringsvarning före rond 1",
@@ -1771,7 +1712,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Översikt över adminpanelen",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Tillgång via /admin",
@@ -1785,9 +1725,6 @@ export const contentSv: HelpContent = {
           "title": "Roller & behörigheter",
           "content": "Fem roller, lägst till högsta tillträde: VIEWER (reserverad för en framtida beviljad av domaren roll endast; kan inte tilldelas i denna release). PLAYER (egen spelare data + läsåtkomst; kan hålla flera länkade spelare rader på uppdrag av barn eller praktikanter). ARBITER (egna turneringar + accepterade samarbeten). ADMIN (alla turneringar/evenemang/rating-listor, användarhantering för icke-admin-tier-roller). SUPER ADMIN (allt ovan, plus att främja andra i administratören, tillgång till /api / admin / system och destruktiva jobb som backup-purge). Endast en befintlig SUPER ADMIN kan bevilja ADMIN eller SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Logga in som annan användare",
-      "icon": "🎭",
       "items": [
         {
           "title": "Logga in som en annan användare",
@@ -1822,7 +1758,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-users",
       "title": "Användarhantering",
-      "icon": "👤",
       "items": [
         {
           "title": "Lista & Skapa användare",
@@ -1848,7 +1783,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Jobb och manuella utlösare",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Kör jobb",
@@ -1879,7 +1813,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-system",
       "title": "Systemstatus",
-      "icon": "📈",
       "items": [
         {
           "title": "Databas och migreringar",
@@ -1905,7 +1838,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Felaviseringar",
-      "icon": "📧",
       "items": [
         {
           "title": "Mottagare",
@@ -1945,7 +1877,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Kataloger, rankningar & revisionslogg",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Ytterligare adminflikar",
@@ -1975,7 +1906,6 @@ export const contentSv: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Import av ratinglistor (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Återuppta efter delvis fel",
@@ -1999,7 +1929,6 @@ export const contentSv: HelpContent = {
     {
       "id": "mcp",
       "title": "AI-assistenter (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Vad MCP-servern erbjuder",
@@ -2043,7 +1972,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Projektstruktur och konventioner",
-      "icon": "📁",
       "items": [
         {
           "title": "Kataloger",
@@ -2062,7 +1990,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM-skript",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Databas och Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Skapa en migration",
@@ -2108,7 +2034,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Tester",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest-konfiguration",
@@ -2135,7 +2060,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Utbyggnadspunkter",
-      "icon": "🧩",
       "items": [
         {
           "title": "Lägga till ett lottningsprogram",
@@ -2154,7 +2078,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internationalisering",
-      "icon": "🌍",
       "items": [
         {
           "title": "Konfiguration av next-intl",
@@ -2169,7 +2092,6 @@ export const contentSv: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentering och autentisering",
-      "icon": "🔬",
       "items": [
         {
           "title": "Startkrokar för servern",

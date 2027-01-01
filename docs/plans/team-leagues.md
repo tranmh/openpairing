@@ -592,7 +592,8 @@ by a failing test before the fix.
   postponement `reason` / officials' ids redacted (`redact.ts`, `query.ts` `PUBLIC_HIDDEN_REPORT_TYPES`).
 - **B2** a lineup division grants no foreign-arbiter READ_ONLY tier (`READ_ACCESS_TOURNAMENT_SELECT`); read-only
   surfaces carry only public remarks.
-- **B3** club admins: creating a club appoints nobody (the owner's own appointment answers 403
+- **B3** (changed on 2026-12-30: whoever creates a club is now its first admin and a member, docs/plans/club-rating.md
+  "Club area"; the rest stands) club admins: creating a club appoints nobody (the owner's own appointment answers 403
   `clubAdminsByAdmins`; the admin tier appoints the first admin). A club admin reaches a team, its officials and the
   club's squad list of a season only where the division's director ticked **"club admins may manage this team"**
   (`Team.clubAdminsDelegated`, team club dialog). Changing or clearing a team's club ends the delegation and revokes

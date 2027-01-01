@@ -10,6 +10,14 @@ export interface PairingInput {
   players: PairingPlayer[];
   gameHistory: PastGame[][]; // gameHistory[0] = round 1, gameHistory[1] = round 2, etc.
   controls?: PairingControls;
+  /**
+   * The scores the rounds are paired by, when they are not the 1 / ½ / 0 sum
+   * of `gameHistory` (encounters, src/lib/encounter/points.ts): entry r = the
+   * table points before round r + 1, up to the round to pair. The TRF keeps
+   * the 1 / ½ / 0 results — the engines check the points column against them —
+   * and moves each player to their score group with virtual points (code 250).
+   */
+  scoreHistory?: readonly ReadonlyMap<string, number>[];
 }
 
 export interface PairingControls {

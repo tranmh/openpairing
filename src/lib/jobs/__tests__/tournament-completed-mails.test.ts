@@ -42,6 +42,8 @@ const { dbMock, sendEmailMock, sentRows, cronCallbacks } = vi.hoisted(() => {
 vi.mock("@/lib/db", () => ({ db: dbMock }));
 // The REAL sendEmail runs; only the SMTP transport is a double (sendMail),
 // so a failed send looks as in production: sendEmail resolves { ok: false }.
+// The survey has its own test (src/lib/survey).
+vi.mock("@/lib/survey/mail", () => ({ sendSurveyMails: async () => ({ sent: 0, skipped: 0, failed: 0 }) }));
 vi.mock("nodemailer", () => ({
   default: { createTransport: () => ({ sendMail: sendEmailMock }) },
 }));
@@ -104,12 +106,20 @@ describe("runTournamentCompletedMails — which tournaments", () => {
     expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(1);
     const where = dbMock.tournament.findMany.mock.calls[0][0].where;
     expect(where).toMatchObject({
+      // The whole tournament: no further stage is still open.
       status: "COMPLETED",
+      NOT: { stageLinks: { some: { target: { status: { not: "COMPLETED" } } } } },
       // Only published tournaments: a DRAFT one has no public portal.
       visibility: "PUBLISHED",
       isTestCopy: false,
-      completedAt: { gte: new Date(NOW.getTime() - 7 * DAY), lte: new Date(NOW.getTime() - 2 * HOUR) },
+      followUpOf: { is: null },
+      completedAt: { lte: new Date(NOW.getTime() - 2 * HOUR) },
     });
+    // The last stage to end counts: one of them ended within the week, none in the last two hours.
+    expect(where.AND).toEqual([
+      { OR: [{ completedAt: { gte: new Date(NOW.getTime() - 7 * DAY) } }, { stageLinks: { some: { target: { completedAt: { gte: new Date(NOW.getTime() - 7 * DAY) } } } } }] },
+      { stageLinks: { none: { target: { completedAt: { gt: new Date(NOW.getTime() - 2 * HOUR) } } } } },
+    ]);
     expect(where).not.toHaveProperty("updatedAt");
     expect(where).not.toHaveProperty("OR");
     expect(JSON.stringify(where)).not.toContain("dateTo");
@@ -167,8 +177,8 @@ describe("the daily cron", () => {
     expect(cronCallbacks).toHaveLength(1);
     dbMock.tournament.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
     await cronCallbacks[0]();
-    // Two reminder windows, then the completed-mail selection.
-    expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(3);
+    // Two reminder windows, the completed-mail selection, the surveys.
+    expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(4);
     expect(dbMock.tournament.findMany.mock.calls[2][0].where.status).toBe("COMPLETED");
     expect(sendEmailMock).toHaveBeenCalledTimes(1);
   });

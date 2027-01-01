@@ -1,9 +1,9 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { resolveArbiterScope } from "@/lib/arbiter/scope";
 import { getArbiterTournamentWhere } from "@/lib/arbiter/aggregate";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { route } from "@/lib/api/route";
 import { ARBITER_STATS_PLAYER_SELECT, buildArbiterStats } from "@/lib/arbiter/stats";
 
@@ -20,7 +20,7 @@ export const GET = route<Params>(
     }
 
     const where = {
-      AND: [await getArbiterTournamentWhere(resolved.scope), PUBLISHED_TOURNAMENT_WHERE],
+      AND: [await getArbiterTournamentWhere(resolved.scope), LISTED_TOURNAMENT_WHERE],
     };
 
     const tournaments = await db.tournament.findMany({

@@ -9,11 +9,14 @@ import {
   parseClubFilters,
   parseClubSort,
 } from "@/lib/clubs/directory-query";
+import { listGroups } from "@/lib/clubs/groups-query";
+import { parseClubView } from "@/lib/clubs/kind";
 import { route } from "@/lib/api/route";
 
 /**
- * Public club directory — the schach.in-style searchable list of clubs,
- * materialized in the `Club` table. Filter by name / postcode / city, sort by
+ * Public club directory, two views (`?view=`, src/lib/clubs/kind.ts):
+ * `groups` = the clubs created by users in the app; `official` (default) = the
+ * schach.in-style searchable list of clubs, materialized in the `Club` table. Filter by name / postcode / city, sort by
  * size or average rating, paginate. No auth.
  *
  * This is a public, unauthenticated read endpoint that fans out to the DB on
@@ -64,6 +67,17 @@ export const GET = route(
     const page = clampInt(searchParams.get("page"), 1, 1, 10_000);
     const pageSize = clampInt(searchParams.get("pageSize"), DEFAULT_PAGE_SIZE, 1, MAX_PAGE_SIZE);
 
+    if (parseClubView(searchParams.get("view")) === "groups") {
+      const { groups, total } = await listGroups(filters, sort, page, pageSize);
+      return NextResponse.json({
+        clubs: groups.map((g) => ({ ...g, kind: "group" })),
+        total,
+        page,
+        pageSize,
+        hasMore: page * pageSize < total,
+      });
+    }
+
     const where = buildClubDirectoryWhere(filters);
 
     const [total, clubs] = await Promise.all([
@@ -78,7 +92,7 @@ export const GET = route(
     ]);
 
     return NextResponse.json({
-      clubs,
+      clubs: clubs.map((c) => ({ ...c, kind: "official" })),
       total,
       page,
       pageSize,

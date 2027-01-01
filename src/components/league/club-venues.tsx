@@ -27,7 +27,7 @@ export function ClubVenues({ clubId, venues, canEdit }: { clubId: string; venues
 
   return (
     <section className="bg-form-card" aria-labelledby="club-venues" data-testid="club-venues">
-      <h4 id="club-venues">{t("venues.title")}</h4>
+      <h2 id="club-venues">{t("venues.title")}</h2>
       {venues.length === 0 && editing !== "new" && <p style={{ color: "var(--bg-muted)" }}>{t("venues.empty")}</p>}
       <ul className="space-y-2">
         {venues.map((v) =>

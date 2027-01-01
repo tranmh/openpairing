@@ -78,7 +78,7 @@ function groupSections(html: string) {
       const heading = /<h3[^>]*id="([^"]+)"[^>]*>([^<]*)</.exec(section);
       const labelledBy = /<table[^>]*aria-labelledby="([^"]+)"/.exec(section);
       const names = [...section.matchAll(/<td style="padding:12px 12px;font-weight:\d+">([^<]+)<\/td>/g)].map((m) => m[1]);
-      const columns = [...section.matchAll(/<th style="font-size:12px;text-align:center;width:60px">/g)].length;
+      const columns = [...section.matchAll(/<th style="font-size:0.75rem;text-align:center;width:60px">/g)].length;
       return { heading: heading?.[2], named: Boolean(heading?.[1]) && heading?.[1] === labelledBy?.[1], names, columns };
     });
 }

@@ -57,7 +57,7 @@ export async function loadPushRoundView(roundId: string): Promise<LoadedPushRoun
         },
       },
       pairings: {
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
         select: {
           boardNumber: true,
           whitePlayer: { select: PLAYER_SELECT },

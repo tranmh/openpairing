@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Navbar } from "@/components/nav/navbar";
 import { helpContentForLocale } from "./resolve-content";
-import { buildPageTitle } from "@/lib/metadata/page-title";
+import { BRAND_TITLE_TEMPLATE, buildPageTitle } from "@/lib/metadata/page-title";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const content = helpContentForLocale(locale);
   const t = await getTranslations("pageTitle");
   return {
-    title: buildPageTitle({ page: t("help") }),
+    // An object, not a string: a string would strip " — OpenPairing" from the pages below.
+    title: { default: buildPageTitle({ page: t("help") }), template: BRAND_TITLE_TEMPLATE },
     description: content.pageSubtitle,
+    // "./" is the page's own path, without its query (the search).
+    alternates: { canonical: "./" },
   };
 }
 
@@ -21,7 +24,7 @@ export default function HelpLayout({
 }) {
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <div
         style={{
           maxWidth: 1100,

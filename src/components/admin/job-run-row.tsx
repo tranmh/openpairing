@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 interface RunSummary {
@@ -39,6 +40,7 @@ function statusTagVariant(status: string): string {
 
 export function JobRunRow({ run }: { run: RunSummary }) {
   const t = useTranslations("admin");
+  const format = useFormat();
   const [open, setOpen] = useState(false);
   const [output, setOutput] = useState("");
   const [liveStatus, setLiveStatus] = useState(run.status);
@@ -160,7 +162,7 @@ export function JobRunRow({ run }: { run: RunSummary }) {
           </span>
         </td>
         <td id={startedCellId} className="num" style={{ color: "var(--bg-muted)" }}>
-          {mounted ? new Date(run.startedAt).toLocaleString() : ""}
+          {mounted ? format.dateTime(run.startedAt) : ""}
         </td>
         <td className="num right">
           {mounted ? formatDuration(run.startedAt, run.finishedAt, now) : ""}

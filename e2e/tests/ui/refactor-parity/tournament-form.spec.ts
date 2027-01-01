@@ -64,7 +64,7 @@ test.describe("Refactor parity — tournament edit form", () => {
     expect(saved.pointsForBye).toBe(0.5);
   });
 
-  test("an empty name blocks the save from another tab; the error shows on the general tab", async ({ driver, page }) => {
+  test("an empty name blocks the save from another tab; the form opens the general tab with the error", async ({ driver, page }) => {
     const t = await driver.createTournament(new TournamentBuilder().swiss().withRounds(5).build());
     const mutations = recordMutations(page);
     await openEdit(page, t.id);
@@ -73,18 +73,10 @@ test.describe("Refactor parity — tournament edit form", () => {
     await tab(page, "Other").click();
     await save(page);
 
-    // Nothing is sent, the visible tab does not change.
+    // Nothing is sent; the form opens the tab that holds the error.
+    await expect(tab(page, "General")).toHaveAttribute("aria-selected", "true");
     await page.waitForTimeout(1_000);
     expect(mutations).toEqual([]);
-    await expect(tab(page, "Other")).toHaveAttribute("aria-selected", "true");
-    const focused = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null;
-      return el ? `${el.tagName}#${el.id}:${(el.textContent ?? "").trim().slice(0, 30)}` : "none";
-    });
-    dumpForParity("tournament-form-invalid-focus", focused, {});
-    expect(focused).toBe("BUTTON#:Save Changes");
-
-    await tab(page, "General").click();
     const nameError = page.locator("#name").locator("xpath=following-sibling::p[1]");
     await expect(nameError).toBeVisible();
     await expect(nameError).toHaveText("Tournament name is required");
@@ -94,7 +86,7 @@ test.describe("Refactor parity — tournament edit form", () => {
 
   test("opening registration with an empty slug auto-generates it from the name", async ({ driver, page }) => {
     const t = await driver.createTournament(
-      new TournamentBuilder().swiss().withRounds(5).withName(`Parity Open ${Date.now()}`).build(),
+      new TournamentBuilder().swiss().withRounds(5).withName(`Parity Open ${Date.now()}`).withRegistration(false).build(),
     );
     await openEdit(page, t.id);
 

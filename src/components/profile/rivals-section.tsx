@@ -77,7 +77,7 @@ function RivalList({
             </Link>
             <span
               className="mono"
-              style={{ fontFamily: "var(--bg-mono)", fontSize: 12, display: "flex", gap: 8, alignItems: "center" }}
+              style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem", display: "flex", gap: 8, alignItems: "center" }}
             >
               <span style={{ fontVariantNumeric: "tabular-nums" }}>{rival.rating}</span>
               <span

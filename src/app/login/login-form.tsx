@@ -17,6 +17,7 @@ type Tab = "magic" | "password";
 export function LoginForm({ next }: { next?: string | null } = {}) {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
+  const tEmail = useTranslations("magicLink");
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("magic");
   const [error, setError] = useState("");
@@ -42,8 +43,8 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
     } else {
       // A safe ?next= wins; otherwise redirect by role. Fetch the
       // freshly-minted session so we know which dashboard to land on.
-      // ADMIN → /admin, ARBITER → /tournaments, PLAYER → /me. Falls back to
-      // /tournaments on any session-fetch error (matches the legacy default).
+      // Administrators → /admin, everyone else (and on any session-fetch
+      // error) → /tournaments.
       let role: string | undefined;
       try {
         const sessionRes = await apiFetch<{ user?: { role?: string } } | null>("/api/auth/session", {
@@ -96,13 +97,13 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
 
   return (
     <div className="bg-form-card" style={{ width: "100%", maxWidth: 420 }}>
-      <h2 className="bg-h2" style={{ marginBottom: 6 }}>
+      <h1 className="bg-h2" style={{ marginBottom: 6 }}>
         {t("signIn")}
-      </h2>
+      </h1>
       <div
         style={{
           color: "var(--bg-muted)",
-          fontSize: 13,
+          fontSize: "0.8125rem",
           marginBottom: 18,
         }}
       >
@@ -152,14 +153,14 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             type="email"
             required
             autoComplete="email"
-            placeholder="your@email.com"
+            placeholder={tEmail("emailPlaceholder")}
             className="bg-input"
           />
           <small
             style={{
               display: "block",
               color: "var(--bg-muted)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               marginTop: 6,
               marginBottom: 16,
             }}
@@ -167,12 +168,12 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             {t("magicLinkHint")}
           </small>
           {error && (
-            <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {error}
             </p>
           )}
           {info && (
-            <p style={{ color: "var(--bg-accent-hi)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-accent-hi)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {info}
             </p>
           )}
@@ -215,7 +216,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
               textAlign: "right",
               marginTop: 8,
               marginBottom: 12,
-              fontSize: 12,
+              fontSize: "0.75rem",
             }}
           >
             <a
@@ -226,7 +227,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             </a>
           </div>
           {error && (
-            <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {error}
             </p>
           )}

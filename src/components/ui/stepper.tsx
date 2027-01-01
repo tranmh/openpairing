@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -31,13 +32,14 @@ interface StepperProps {
  * reachable when `onStepClick` is provided.
  */
 export function Stepper({ steps, current, onStepClick, className }: StepperProps) {
+  const t = useTranslations("a11y");
   return (
     <ol
       className={cn(
         "flex flex-wrap items-center gap-x-2 gap-y-2 print:hidden",
         className,
       )}
-      aria-label="Progress"
+      aria-label={t("progress")}
     >
       {steps.map((step, i) => {
         const isComplete = i < current;
@@ -46,7 +48,7 @@ export function Stepper({ steps, current, onStepClick, className }: StepperProps
         const indicator = (
           <span
             className={cn(
-              "flex size-6 shrink-0 items-center justify-center rounded-full border text-[12px] font-semibold transition-colors",
+              "flex size-6 shrink-0 items-center justify-center rounded-full border text-[0.75rem] font-semibold transition-colors",
               isActive
                 ? "border-[var(--bg-accent)] bg-[var(--bg-accent)] text-white"
                 : isComplete
@@ -61,7 +63,7 @@ export function Stepper({ steps, current, onStepClick, className }: StepperProps
         const label = (
           <span
             className={cn(
-              "text-[13px] whitespace-nowrap",
+              "text-[0.8125rem] whitespace-nowrap",
               isActive
                 ? "font-semibold text-[var(--bg-ink)]"
                 : "text-[var(--bg-muted)]",

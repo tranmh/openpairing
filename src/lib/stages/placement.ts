@@ -55,6 +55,7 @@ export interface PlacementRoundRow {
   pairings: Array<{
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: string;
@@ -160,6 +161,7 @@ export function resolvePlacementRoundResults(row: PlacementRoundRow): {
           result: p.result,
           koBracketSlot: p.koBracketSlot,
           koMatchNumber: p.koMatchNumber,
+          gameWeight: p.gameWeight,
         })),
       },
     ]),
@@ -300,6 +302,7 @@ export async function loadPlacementStageState(
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,

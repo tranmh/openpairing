@@ -230,7 +230,7 @@ Path shorthand: `T` = `/api/tournaments/{id}`, `R` = `T/rounds/{roundNumber}`, `
 | `enter_results` | write | lean | `PATCH R` | Individual types (SWISS, ROUND_ROBIN, WAM, KNOCKOUT): set game results by pairingId (KNOCKOUT multi-game matches have several pairings per slot). |
 | `enter_board_results` | write | lean | `PATCH R` | Team types only (SWISS_TEAM, RR_TEAM, KNOCKOUT_TEAM): set board results by boardPairingId (from get_round matches[].boards[]); match scores are recomputed. |
 | `set_board_lineup` | write | lean | `PATCH R` | Team types only (SWISS_TEAM, RR_TEAM, KNOCKOUT_TEAM): change which team members play on which board of a match (white/black player per boardPairingId). |
-| `fill_round_random` | write | lean | `POST R/fill-random` | TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results through normal result entry. |
+| `fill_round_random` | write | lean | `POST R/fill-random` | TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results (all seven types; knockout matches never level unless avoi… |
 | `reopen_round` | write | lean | `PATCH R` | Reopen a COMPLETED round (status → IN_PROGRESS) to correct a result; later rounds are untouched and the round re-locks once all results are in. |
 | `delete_round` | destructive | lean | `DELETE R` | Delete a round (auto-backup first). |
 | `edit_pairings` | write | lean | `PATCH R/pairings` | Manually update, delete and add pairings of a PAIRED or IN_PROGRESS round in one batch (blackPlayerId null = bye); a game with a result stays as it is (409 PAI… |
@@ -276,7 +276,7 @@ Path shorthand: `T` = `/api/tournaments/{id}`, `R` = `T/rounds/{roundNumber}`, `
 | `rename_subgroup` | write | core | `PATCH T/subgroups/{subgroupId}` | Rename a subgroup (individual SWISS). |
 | `delete_subgroup` | destructive | core | `DELETE T/subgroups/{subgroupId}` | Delete a subgroup (individual SWISS); its members become unassigned. |
 | `set_subgroup_members` | write | core | `PUT T/subgroups/{subgroupId}/players` | Replace a subgroup's member set (individual SWISS): listed players are assigned (moved out of any other subgroup), unlisted current members are unassigned. |
-| `create_wam_groups` | write | core | `POST T/wam-groups` | WAM tournaments only, in SETUP: deal the active players into groups (SEQUENTIAL, SERPENTINE or RANDOM) before generate_round; overwrites previous assignments. |
+| `create_wam_groups` | write | core | `POST T/wam-groups` | WAM tournaments only, in SETUP: deal the active players into groups before generate_round: SEQUENTIAL (by strength, clubs kept apart; recommended), SERPENTINE… |
 | `clear_wam_groups` | destructive | core | `DELETE T/wam-groups` | WAM: remove every player's group assignment. |
 
 #### Settings (6)

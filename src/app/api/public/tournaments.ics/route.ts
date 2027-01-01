@@ -1,7 +1,7 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { buildCalendar } from "@/lib/landing/ical";
 import { getBaseUrl } from "@/lib/landing/base-url";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { errorResponse } from "@/lib/api-error";
 import { route } from "@/lib/api/route";
 
@@ -14,7 +14,7 @@ export const GET = route(
     const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
     const tournaments = await db.tournament.findMany({
       where: {
-        ...PUBLISHED_TOURNAMENT_WHERE,
+        ...LISTED_TOURNAMENT_WHERE,
         OR: [
           { status: { in: ["SETUP", "IN_PROGRESS"] } },
           { status: "COMPLETED", updatedAt: { gte: ninetyDaysAgo } },

@@ -57,7 +57,6 @@ describe("notify templates call getTranslations with explicit locale", () => {
     await newUserEmail({
       name: "Alice",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 1,
       registeredAt: new Date("2026-04-25T00:00:00Z"),
     });
@@ -77,7 +76,6 @@ describe("notify templates call getTranslations with explicit locale", () => {
     await notifyUserRegistered({
       name: "Bob",
       email: "bob@example.com",
-      role: "PLAYER",
       totalUsers: 2,
     });
     expect(mockedGetTranslations).toHaveBeenCalled();

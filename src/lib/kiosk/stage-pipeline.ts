@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { isRoundRobinSystem, isSystem, isTeamSystem } from "@/lib/tournament-types";
+import { isKnockoutSystem, canHaveStageGroups, isSystem, isTeamSystem } from "@/lib/tournament-types";
 import { loadWamGroupScopes } from "@/lib/wam/group-scopes";
 import type { StagePairingSystem, StageStatus } from "@/generated/prisma/client";
 import type { StandingsScope } from "@/lib/tiebreak/types";
@@ -159,7 +159,7 @@ export async function loadKioskStages(
       const groups = await loadWamGroupScopes(tournamentId, only.id);
       return groups ? { ...NO_STAGE_CONTEXT, groups } : NO_STAGE_CONTEXT;
     }
-    if (!options.groups || !isRoundRobinSystem(only.pairingSystem)) return NO_STAGE_CONTEXT;
+    if (!options.groups || !canHaveStageGroups(only.pairingSystem)) return NO_STAGE_CONTEXT;
     const stageGroups = await loadStageGroups(only.id);
     if (stageGroups.length === 0) return NO_STAGE_CONTEXT;
     const resolved = await resolveKioskStageScope(only, stageGroups);
@@ -201,7 +201,7 @@ export async function loadKioskStages(
     groups = await loadWamGroupScopes(tournamentId, activeStage.id);
   } else if (activeStage) {
     const stageGroups =
-      options.groups && isRoundRobinSystem(activeStage.pairingSystem)
+      options.groups && canHaveStageGroups(activeStage.pairingSystem)
         ? await loadStageGroups(activeStage.id)
         : [];
     if (stageGroups.length > 0 || activeStage.index > 0) {
@@ -254,4 +254,15 @@ export function stageLabelFor(
     totalRounds: koTotalRounds ?? undefined,
     stageRoundNumbers: resolution.roundNumbers,
   });
+}
+
+/**
+ * The stage whose bracket is on show: the active one when it is a bracket,
+ * else the last bracket stage (a finished knockout stays the interesting
+ * picture while a placement play-off runs). Null for a tournament of one stage.
+ */
+export function bracketStageOf(pipeline: Awaited<ReturnType<typeof loadKioskStages>>) {
+  if (!pipeline.multiStage) return null;
+  if (pipeline.activeStage && isKnockoutSystem(pipeline.activeStage.pairingSystem)) return pipeline.activeStage;
+  return [...pipeline.stages].reverse().find((stage) => isKnockoutSystem(stage.pairingSystem)) ?? null;
 }

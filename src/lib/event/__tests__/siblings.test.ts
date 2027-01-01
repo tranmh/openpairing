@@ -7,6 +7,9 @@ const mockImageGroupBy = vi.fn();
 const mockStageFindMany = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     event: { findUnique: (...a: unknown[]) => mockEventFindUnique(...a) },
     round: { findMany: (...a: unknown[]) => mockRoundFindMany(...a) },
     tournamentImage: { groupBy: (...a: unknown[]) => mockImageGroupBy(...a) },
@@ -70,7 +73,7 @@ describe("loadEventSiblings", () => {
   it("dashboard scope keeps every sibling (no visibility filter)", async () => {
     mockEventFindUnique.mockResolvedValue(row);
     await loadEventSiblings("ev1", "dashboard");
-    expect(mockEventFindUnique.mock.calls[0][0].select.tournaments.where).toBeUndefined();
+    expect(mockEventFindUnique.mock.calls[0][0].select.tournaments.where).toEqual({ followUpOf: { is: null } });
   });
 
   it("public scope keeps only PUBLISHED siblings (a DRAFT one 404s publicly)", async () => {
@@ -79,6 +82,7 @@ describe("loadEventSiblings", () => {
     expect(mockEventFindUnique.mock.calls[0][0].select.tournaments.where).toEqual({
       visibility: "PUBLISHED",
       isTestCopy: false,
+      followUpOf: { is: null },
     });
   });
 

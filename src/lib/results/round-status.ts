@@ -35,7 +35,9 @@
  * other's write and leave a fully resulted round IN_PROGRESS. A new result
  * writer takes the same lock first.
  */
+import { koGamesOfRound, type KoGamesConfig } from "@/lib/knockout/round-games";
 import type { GameResult, KoTiebreakStage, RoundStatus, TournamentType } from "@/generated/prisma/client";
+import { hasEncounterGames } from "@/lib/encounter/games";
 import { gamesForStage, summarizeKoRoundStatus } from "@/lib/knockout";
 import { isBracketRound, type RoundSystemShape } from "./round-system";
 
@@ -60,16 +62,21 @@ export interface IndividualGameRow {
   whitePlayerId: string;
   blackPlayerId: string | null;
   koMatchNumber: number | null;
+  gameWeight?: number | null;
+  /** Encounters: the single games entered so far (an open encounter's `result` is NOT_PLAYED). */
+  encounterResults?: unknown;
 }
 
 /**
  * Whether a game between two players (a black player is seated) has a
  * result. Bye rows and boards without an opponent carry their result from
  * the pairing on, so they are not "a result entered": a round with only those
- * decided has not started.
+ * decided has not started. An encounter counts from its first game on.
  */
-function hasGameResult(rows: readonly { result: GameResult; blackPlayerId: string | null }[]): boolean {
-  return rows.some((r) => r.blackPlayerId !== null && r.result !== "NOT_PLAYED");
+function hasGameResult(
+  rows: readonly { result: GameResult; blackPlayerId: string | null; encounterResults?: unknown }[],
+): boolean {
+  return rows.some((r) => r.blackPlayerId !== null && (r.result !== "NOT_PLAYED" || hasEncounterGames(r)));
 }
 
 /** A team board as the team rules read it. */
@@ -94,22 +101,23 @@ export interface TeamBoardRow {
  */
 export function individualRoundStatusAfterEntry(
   round: { status: RoundStatus; koTiebreakStage: KoTiebreakStage | null } & RoundSystemShape,
-  tournament: { type: TournamentType; koGamesPerMatch: number | null } | null,
+  tournament: ({ type: TournamentType } & KoGamesConfig) | null,
   pairings: readonly IndividualGameRow[],
 ): RoundStatusWrite {
   let isCompleted: boolean;
   if (tournament && isBracketRound(round, tournament.type)) {
     // Tiebreak rounds use a stage-specific games count (RAPID/BLITZ=2,
-    // ARMAGEDDON=1) regardless of the tournament's koGamesPerMatch.
+    // ARMAGEDDON=1) regardless of the tournament's games per match.
     // Without this branch, a 2-game Rapid tiebreak with all results
     // entered would still be treated as "ongoing with 3 games left"
     // and stay IN_PROGRESS forever.
     const gamesPerMatchForRound = round.koTiebreakStage
       ? gamesForStage(round.koTiebreakStage)
-      : (tournament.koGamesPerMatch ?? 1);
+      : koGamesOfRound(tournament, round);
     const summary = summarizeKoRoundStatus(
       pairings,
       gamesPerMatchForRound,
+      { playAll: tournament.koPlayAllGames === true && !round.koTiebreakStage },
     );
     isCompleted = summary.isCompleted;
   } else {
@@ -232,7 +240,7 @@ export function disputeTeamRoundStatus(
  */
 export function disputeIndividualRoundStatus(
   round: { status: RoundStatus; koTiebreakStage: KoTiebreakStage | null } & RoundSystemShape,
-  tournament: { type: TournamentType; koGamesPerMatch: number | null } | null,
+  tournament: ({ type: TournamentType } & KoGamesConfig) | null,
   pairings: readonly IndividualGameRow[],
 ): RoundStatusWrite {
   const after = individualRoundStatusAfterEntry(round, tournament, pairings);

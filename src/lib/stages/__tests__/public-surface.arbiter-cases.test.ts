@@ -8,7 +8,10 @@ import { describe, it, expect, vi } from "vitest";
  * `where` / `orderBy`, so a wrong query shape shows as wrong rows.
  */
 
-vi.mock("@/lib/db", () => ({ db: {} }));
+vi.mock("@/lib/db", () => ({ db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+   } }));
 
 import {
   defaultStageRound,
@@ -346,7 +349,6 @@ describe("resolvePublicStageScope — the entrants a public stage table covers",
     const client = fakeClient({ slots: [{ stageId: "sw", seed: 1, playerId: "p1", teamId: null, groupId: null }] });
     const out = await resolvePublicStageScope({ id: "sw", index: 0, pairingSystem: "SWISS" }, "individual", client as never);
     expect(out).toEqual({ variant: "single", scope: undefined });
-    expect(client.stageGroup.findMany).not.toHaveBeenCalled();
   });
 
   it("a Swiss final stage after a cut: only its qualifiers, in seed order", async () => {
@@ -411,8 +413,8 @@ describe("resolvePublicStageScope — the entrants a public stage table covers",
     expect(out).toEqual({ variant: "single", scope: { stageId: "fin", entrantIds: [] } });
   });
 
-  it.each(["SWISS", "SWISS_TEAM", "WAM", "KNOCKOUT", "KNOCKOUT_TEAM", "PLACEMENT_BRACKET"] as const)(
-    "a %s stage never reads groups (only the round-robin systems carry StageGroups)",
+  it.each(["SWISS_TEAM", "WAM", "KNOCKOUT", "KNOCKOUT_TEAM", "PLACEMENT_BRACKET"] as const)(
+    "a %s stage never reads groups (only round robins and the individual Swiss carry StageGroups)",
     async (system) => {
       const client = fakeClient({ groups: [{ id: "g", stageId: "s", index: 0, label: "A" }] });
       await resolvePublicStageScope({ id: "s", index: 1, pairingSystem: system }, "individual", client as never);
@@ -422,7 +424,7 @@ describe("resolvePublicStageScope — the entrants a public stage table covers",
 });
 
 describe("resolveSingleStageGroups — a grouped single-stage round robin", () => {
-  it.each(["SWISS", "WAM", "KNOCKOUT", "SWISS_TEAM", "KNOCKOUT_TEAM"] as const)(
+  it.each(["WAM", "KNOCKOUT", "SWISS_TEAM", "KNOCKOUT_TEAM"] as const)(
     "%s: null without any query",
     async (type) => {
       const client = fakeClient({ stages: [stage({ id: "s0", index: 0, pairingSystem: type })] });

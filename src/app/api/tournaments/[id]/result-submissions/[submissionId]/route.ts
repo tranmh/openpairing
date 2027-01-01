@@ -14,6 +14,7 @@ import { submissionRoundStatus } from "@/lib/results/round-status";
 import { koOutcomeChangeBlock, snapshotKoOutcome } from "@/lib/results/ko-later-round";
 import { fireNextRoundPaired, roundCompletedBy } from "@/lib/push/next-round";
 import { authed, blocked, exit, parseBody, route } from "@/lib/api/route";
+import { syncKoTiebreaks } from "@/lib/pairing/round-generation/ko-tiebreak-auto";
 
 type Params = { id: string; submissionId: string };
 
@@ -132,6 +133,7 @@ export const PATCH = route<Params>(
       );
       return roundCompletedBy(lockedRound, roundStatus);
     });
+    await syncKoTiebreaks(id, submission.pairing.round.roundNumber);
     if (completed) fireNextRoundPaired(id, submission.pairing.round.roundNumber);
 
     return NextResponse.json({

@@ -170,6 +170,8 @@ export function importTournament(
 
   return {
     ...tournamentDefaults,
+    // An imported tournament has its field.
+    registrationOpen: false,
     name,
     type,
     rounds: file.rounds,

@@ -107,7 +107,7 @@ describe("team result entry (SWISS_TEAM)", () => {
 
 describe("knockout later-round block (KO_RESULT_LATER_ROUND)", () => {
   /** Round 1 reopened (IN_PROGRESS), round 2 paired from its winners p1 and p2. */
-  function knockout() {
+  function knockout(final = "WHITE_WIN") {
     seedTournament("KNOCKOUT", { rounds: 2, koGamesPerMatch: 1 });
     seedPlayers(4);
     seedRound({ id: "r1", roundNumber: 1, status: "IN_PROGRESS", koRoundIndex: 0, koBracketType: "WINNERS" }, [
@@ -115,11 +115,19 @@ describe("knockout later-round block (KO_RESULT_LATER_ROUND)", () => {
       ["b1", "p2", "p3", "WHITE_WIN", { koBracketSlot: 2, koMatchNumber: 1 }],
     ]);
     seedRound({ id: "r2", roundNumber: 2, status: "PAIRED", koRoundIndex: 1, koBracketType: "WINNERS" }, [
-      ["f1", "p1", "p2", "NOT_PLAYED", { koBracketSlot: 1, koMatchNumber: 1 }],
+      ["f1", "p1", "p2", final, { koBracketSlot: 1, koMatchNumber: 1 }],
     ]);
   }
 
-  test("KNOCKOUT: an override giving a match another winner after round 2 was paired → 409, rolled back", async () => {
+  test("KNOCKOUT: the new winner takes the seat in a round 2 game not played yet", async () => {
+    knockout("NOT_PLAYED");
+    const res = await patch({ results: [{ pairingId: "a1", result: "BLACK_WIN" }] });
+    expect(res.status).toBe(200);
+    expect(world.get("pairing", "a1")?.result).toBe("BLACK_WIN");
+    expect([world.get("pairing", "f1")?.whitePlayerId, world.get("pairing", "f1")?.blackPlayerId].sort()).toEqual(["p2", "p4"]);
+  });
+
+  test("KNOCKOUT: an override giving a match another winner after round 2 was played → 409, rolled back", async () => {
     knockout();
     const res = await patch({ results: [{ pairingId: "a1", result: "BLACK_WIN" }] });
     expect(res.status).toBe(409);

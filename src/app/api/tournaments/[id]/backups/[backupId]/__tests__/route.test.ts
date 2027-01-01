@@ -1,6 +1,7 @@
 /// <reference types="vitest/globals" />
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
+vi.mock("@/lib/score-sheets/relink", () => ({ readPlayersToRelink: async () => [], relinkPlayers: async () => undefined }));
 vi.mock("next-intl/server", () => ({
   getTranslations: vi.fn(async () => (key: string) => key),
 }));

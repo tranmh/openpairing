@@ -1,4 +1,4 @@
-import { getPlayerScore } from "./score";
+import { rowPoints } from "./round-points";
 import { creditsUnplayed } from "./withdrawal";
 import type { TournamentContext } from "./types";
 
@@ -29,10 +29,11 @@ export function calculateProgressiveScore(
     // score (`buildContext`), so it is not in their running score either.
     if (pairing && creditsUnplayed(pairing.result, round.roundNumber, ctx.creditCutoffs?.get(playerId))) {
       const isWhite = pairing.whitePlayerId === playerId;
-      cumulative += getPlayerScore(
-        pairing.result,
+      cumulative += rowPoints(
+        ctx.tournament,
+        round,
+        pairing,
         isWhite || pairing.blackPlayerId === null,
-        ctx.tournament.pairingsAccordingTo,
       );
     }
 

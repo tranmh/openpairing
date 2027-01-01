@@ -67,6 +67,8 @@ export const TOURNAMENT_BACKUP_FIELDS: BackupFieldTable = {
   name: carry,
   status: carry,
   koTotalRounds: carry,
+  // A backup from before the column: false when it has bracket rounds.
+  koDropTogether: carry,
   chess960Sp: carry,
   // A test copy's backup imports as a test copy; a restore keeps the target's flag.
   isTestCopy: carry,
@@ -160,6 +162,10 @@ export const PLAYER_BACKUP_FIELDS: BackupFieldTable = {
     why: "unique across the server: the source tournament's row may still hold it",
   },
   entryFeeStatus: carry,
+  feeAmount: carry,
+  feeTier: carryJson,
+  feeMethod: carry,
+  feePaidAt: carry,
   withdrawnAt: carry,
   withdrawnReason: carry,
   acceptedRulesVersion: carry,
@@ -175,6 +181,8 @@ export const PLAYER_BACKUP_FIELDS: BackupFieldTable = {
   // A value, not a link (no foreign key): it travels both ways with the
   // offline sync; on another server it names no entry (nothing counted).
   squadEntryId: carry,
+  // WAM: counts for the group draw only (src/lib/wam/draw-groups.ts).
+  wamRatingBoost: carry,
 };
 
 export const SUBGROUP_BACKUP_FIELDS: BackupFieldTable = {
@@ -302,7 +310,12 @@ export const PAIRING_BACKUP_FIELDS: BackupFieldTable = {
   isManual: carry,
   koBracketSlot: carry,
   koMatchNumber: carry,
+  // Match formats: the game's own format, time control and weight.
+  gameFormat: carry,
+  gameTimeControl: carry,
+  gameWeight: carry,
   chess960Sp: carry,
+  encounterResults: carryJson,
   // Carried (players carry theirs): the TRF export tells a late entrant's
   // credited missed round from the pairing-allocated bye by comparing the
   // two (`trfRequestedByePlayerIds`); a fresh stamp made every entrant look
@@ -323,6 +336,10 @@ export const TEAM_PAIRING_BACKUP_FIELDS: BackupFieldTable = {
   matchNumber: carry,
   koBracketSlot: carry,
   koMatchNumber: carry,
+  // Match formats: the game's own format, time control and weight.
+  gameFormat: carry,
+  gameTimeControl: carry,
+  gameWeight: carry,
   // Team leagues, Phase 3: the match's date, its venue as a snapshot, the
   // postponement and the remarks travel. The venue and host-club links are
   // rows outside the tournament: restored onto the same tournament while the
@@ -461,6 +478,15 @@ export const REGISTRATION_BACKUP_FIELDS: BackupFieldTable = {
   // outside the source tournament, like `Player.userId`.
   playerData: carry,
   rejectionNote: carry,
+  fideCheck: carry,
+  manageTokenHash: { kind: "sameTournament", why: "unique across the server: the source tournament's row may still hold it" },
+  waitlistPosition: carry,
+  promotedAt: carry,
+  promotionMail: carry,
+  promotionTokenHash: { kind: "sameTournament", why: "unique across the server: the source tournament's row may still hold it" },
+  feeAmount: carry,
+  feeTier: carryJson,
+  registeredByUserId: { kind: "sameTournament", why: PROFILE_LINK },
   createdAt: carry,
   updatedAt: fresh,
   tournamentId: parent,
@@ -520,6 +546,8 @@ export const ROUND_SCHEDULE_BACKUP_FIELDS: BackupFieldTable = {
   centralVenueNumber: carry,
   centralVenueName: carry,
   centralVenueAddress: carry,
+  graceMinutes: carry,
+  pausedAt: carry,
   updatedAt: fresh,
   tournamentId: parent,
 };
@@ -588,6 +616,9 @@ export const BACKUP_MODELS: Readonly<Record<string, BackupFieldTable | { notCarr
   ResultDispute: {
     notCarried: "a portal dispute workflow of a game (or a captain's of a league match, Phase 5): the decided result is on the pairing / board",
   },
+  ArmageddonBid: {
+    notCarried: "the players' bids before an Armageddon: who has Black is on the pairing; a restore rewinds to games the bids may not fit",
+  },
   TeamOfficial: {
     // Team leagues, Phase 5, decided: a grant is personal (an account's
     // access, its e-mail), not a tournament record — a backup carries none (an
@@ -618,10 +649,26 @@ export const BACKUP_MODELS: Readonly<Record<string, BackupFieldTable | { notCarr
   TournamentCollaborator: {
     notCarried: "access rights of the target tournament: a restore keeps them, an import is the importer's",
   },
+  ClubTournament: {
+    notCarried: "the club rating a tournament belongs to: the club's record, not the tournament's; a restore keeps it, an import belongs to no club",
+  },
+  ClubTournamentPlayer: {
+    notCarried: "a club admin's assignment of players to club members (by player id): kept by a restore, which gives the rows their ids back",
+  },
   TournamentBackup: { notCarried: "the backups themselves" },
   TournamentAuditEvent: { notCarried: "the audit trail survives every restore and is the target's" },
+  WaitlistEvent: { notCarried: "the history of the target tournament's waiting list; the entries themselves are registrations" },
+  PlayerReport: { notCarried: "a player's word to the arbiter about a running game: what followed is on the game and the player" },
+  ScoreSheet: { notCarried: "the players' own score sheets: a restore of the same tournament keeps them (score-sheets/relink.ts); their photos are private and outside the JSON" },
+  ScoreSheetPhoto: { notCarried: "as ScoreSheet" },
+  Survey: { notCarried: "kept by a restore; the answers must not leave the server one by one" },
+  SurveyParticipant: { notCarried: "who took part is shown to nobody; kept by a restore (score-sheets/relink.ts)" },
+  SurveyAnswer: { notCarried: "anonymous answers, shown only from five on: a backup would show each of them" },
+  HallPlan: { notCarried: "where the tables stand in the hall: kept by a restore; for another tournament there are templates" },
   ReminderSent: { notCarried: "mail bookkeeping of the target tournament" },
   PushFollow: { notCarried: "device subscriptions of the target tournament" },
+  TournamentFollowUp: { notCarried: "the link between two tournaments (a stage and its final): a restore keeps the target's, an import has none" },
+  TournamentFollowUpPlan: { notCarried: "which places go into which final: names other tournaments; a restore keeps the target's" },
 };
 
 /**

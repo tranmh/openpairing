@@ -7,10 +7,13 @@
  * (mulberry32) draws three numbers per filled game, in input order, so the
  * same seed and the same games always give the same results.
  *
- * - Rating-aware: the white player scores the Elo expectation
- *   1 / (1 + 10^((Rb − Ra) / 400)) of the decisive games; unrated (≤ 0) means
- *   even chances. A share `drawRate` of games is drawn, a share `forfeitRate`
+ * - Rating-aware: the white player's expected score, draws included, is FIDE's
+ *   (B.02 table 8.1.2, `fide-tables.ts`); unrated (≤ 0) means even chances. A
+ *   share `drawRate` of games is drawn, less where the expectation leaves no
+ *   room for it (the favourite would win too rarely); a share `forfeitRate`
  *   (default 0) is won by forfeit.
+ * - `stopWhenDecided`: a match's later games stay open once one side cannot be
+ *   caught any more (a best of n between players; team boards are all played).
  * - Only open games are filled (`NOT_PLAYED`); `overwrite` also replaces
  *   entered results. A bye (no black player, or a bye result) is never
  *   touched.
@@ -23,6 +26,7 @@
  *   one point. A match whose games were all played before is left alone.
  */
 import type { GameResult } from "@/generated/prisma/client";
+import { getExpectedScore } from "@/lib/fide/fide-tables";
 
 export const DEFAULT_DRAW_RATE = 0.3;
 export const DEFAULT_FORFEIT_RATE = 0;
@@ -44,6 +48,8 @@ export interface RandomFillOptions {
   forfeitRate?: number;
   /** Knockout: no match may end level (default false here; the route defaults it per type). */
   avoidTies?: boolean;
+  /** Leave the games a decided match no longer needs open (not with `overwrite`). */
+  stopWhenDecided?: boolean;
   /** Replace entered results too (never byes). */
   overwrite?: boolean;
 }
@@ -65,10 +71,10 @@ export function createRng(seed: number): () => number {
   };
 }
 
-/** The Elo expectation of white; even chances when either side is unrated. */
+/** FIDE's expected score of white (table 8.1.2); even chances when either side is unrated. */
 export function expectedScore(whiteRating: number, blackRating: number): number {
   if (!(whiteRating > 0) || !(blackRating > 0)) return 0.5;
-  return 1 / (1 + 10 ** ((blackRating - whiteRating) / 400));
+  return getExpectedScore(whiteRating - blackRating);
 }
 
 const BYE_RESULTS: ReadonlySet<GameResult> = new Set(["BYE", "HALF_POINT_BYE", "ZERO_POINT_BYE"]);
@@ -138,12 +144,22 @@ function drawResult(
   forfeitRate: number,
 ): GameResult {
   const forfeitRoll = rng();
-  const drawRoll = rng();
+  const roll = rng();
   const winRoll = rng();
   const e = expectedScore(game.whiteRating, game.blackRating);
   if (forfeitRoll < forfeitRate) return winRoll < e ? "WHITE_WIN_FORFEIT" : "BLACK_WIN_FORFEIT";
-  if (drawRoll < drawRate) return "DRAW";
-  return winRoll < e ? "WHITE_WIN" : "BLACK_WIN";
+  // Draws lie around the expectation, half of them on each side: white scores e on average.
+  const half = Math.min(drawRate / 2, e, 1 - e);
+  if (roll < e - half) return "WHITE_WIN";
+  return roll < e + half ? "DRAW" : "BLACK_WIN";
+}
+
+/** Whether a side leads its match by more than the games still open. */
+function isDecided(games: readonly RandomGame[], key: string): boolean {
+  const ofMatch = games.filter((g) => g.match?.key === key);
+  const score = matchScores(ofMatch).get(key);
+  const open = ofMatch.filter((g) => g.hasBlack && g.result === "NOT_PLAYED").length;
+  return score !== undefined && Math.abs(score.a - score.b) > open;
 }
 
 /** The results to write, in input order. */
@@ -159,7 +175,9 @@ export function fillRandomResults(
   const filled: number[] = [];
   after.forEach((g, i) => {
     if (!isFillable(g, options.overwrite)) return;
-    g.result = drawResult(rng, g, drawRate, forfeitRate);
+    const result = drawResult(rng, g, drawRate, forfeitRate);
+    if (options.stopWhenDecided && !options.overwrite && g.match && isDecided(after, g.match.key)) return;
+    g.result = result;
     filled.push(i);
   });
 

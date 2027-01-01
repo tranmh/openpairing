@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { ReportHeader } from "./report-header";
 import { LeagueReportNotes } from "./league-report-notes";
-import { formatScore } from "@/lib/reports/format";
 import {
   formatPercentage,
   leagueReportNotes,
@@ -27,6 +27,7 @@ export function LeagueTopScorersReport({
   data: LeagueTopScorersData;
 }) {
   const t = useTranslations("reports");
+  const format = useFormat();
   const { stats } = data;
   const notes = leagueReportNotes({
     minGames: stats,
@@ -87,7 +88,7 @@ export function LeagueTopScorersReport({
                           <td className="px-3 py-2">{e.teamName}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{e.rating || ""}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{e.games}</td>
-                          <td className="px-3 py-2 text-right tabular-nums">{formatScore(e.points)}</td>
+                          <td className="px-3 py-2 text-right tabular-nums">{format.score(e.points)}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{formatPercentage(e.percentage)}</td>
                         </tr>
                       ))}
@@ -108,6 +109,7 @@ export function LeagueTopScorersReport({
 /** Top scorers / best percentage: one line per person. */
 function StatLineTable({ lines }: { lines: readonly StatsLineJson[] }) {
   const t = useTranslations("reports");
+  const format = useFormat();
   if (lines.length === 0) return <p className="text-sm text-muted-foreground">{t("leagueStatsEmpty")}</p>;
   return (
     <div className="overflow-x-auto rounded-md border">
@@ -137,7 +139,7 @@ function StatLineTable({ lines }: { lines: readonly StatsLineJson[] }) {
               <td className="px-3 py-2">{l.teams.map((x) => x.name).join(", ")}</td>
               <td className="px-3 py-2 text-right tabular-nums">{l.rating || ""}</td>
               <td className="px-3 py-2 text-right tabular-nums">{l.games}</td>
-              <td className="px-3 py-2 text-right font-semibold tabular-nums">{formatScore(l.points)}</td>
+              <td className="px-3 py-2 text-right font-semibold tabular-nums">{format.score(l.points)}</td>
               <td className="px-3 py-2 text-right tabular-nums">{formatPercentage(l.percentage)}</td>
               <td className="px-3 py-2 text-right tabular-nums">{l.forfeitWins}</td>
               <td className="px-3 py-2 text-right tabular-nums">{l.forfeitLosses}</td>

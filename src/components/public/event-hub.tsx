@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { StatusBar } from "@/components/board-grid/status-bar";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import type { ResolvedPublicEvent } from "@/lib/public/resolve-event";
 
 type EventTournament = ResolvedPublicEvent["tournaments"][number];
@@ -10,13 +12,6 @@ const PANEL_TONE: Record<EventTournament["status"], "live" | "warn" | "done"> = 
   IN_PROGRESS: "live",
   COMPLETED: "done",
 };
-
-function formatDateRange(from: Date | null, to: Date | null): string {
-  if (!from) return "";
-  const fmt = (d: Date) => d.toLocaleDateString();
-  if (!to || fmt(from) === fmt(to)) return fmt(from);
-  return `${fmt(from)} – ${fmt(to)}`;
-}
 
 export async function EventHub({
   event,
@@ -29,9 +24,13 @@ export async function EventHub({
   const t = await getTranslations("event");
   const tType = await getTranslations("tournamentType");
   const tLanding = await getTranslations("landing");
+  const format = await getFormat();
 
-  const dateRange = formatDateRange(event.dateFrom, event.dateTo);
+  const dateRange = format.dayRange(event.dateFrom, event.dateTo);
   const totalPlayers = participantCount;
+  const liveIds = await loadLiveTournamentIds(
+    event.tournaments.filter((trn) => trn.status === "IN_PROGRESS").map((trn) => trn.id),
+  );
   const sectionCount = event.tournaments.length;
 
   return (
@@ -52,11 +51,10 @@ export async function EventHub({
         {event.organizer && (
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               letterSpacing: ".16em",
               textTransform: "uppercase",
-              color: "#bdb6a3",
+              color: "var(--bg-soft-on-dark)",
             }}
           >
             {event.organizer}
@@ -64,7 +62,7 @@ export async function EventHub({
         )}
         <h1
           style={{
-            fontSize: 42,
+            fontSize: "2.625rem",
             margin: "6px 0 0",
             letterSpacing: "-.025em",
             lineHeight: 1.05,
@@ -147,7 +145,7 @@ export async function EventHub({
             </span>
           </h2>
           {sectionCount === 0 ? (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("public.empty")}
             </p>
           ) : (
@@ -164,9 +162,9 @@ export async function EventHub({
             >
               {event.tournaments.map((trn) => {
                 const slugOrId = trn.publicSlug ?? trn.id;
-                const trnDateRange = formatDateRange(trn.dateFrom, trn.dateTo);
+                const trnDateRange = format.dayRange(trn.dateFrom, trn.dateTo);
                 const tone = PANEL_TONE[trn.status];
-                const typeLabel = tType(trn.type as "SWISS");
+                const typeLabel = tType(trn.isMatch ? "MATCH" : (trn.type as "SWISS"));
                 const roundsLabel =
                   trn.rounds > 0
                     ? tLanding("rounds", { count: trn.rounds })
@@ -200,8 +198,7 @@ export async function EventHub({
                         >
                           <span
                             style={{
-                              fontFamily: "var(--bg-mono)",
-                              fontSize: 10,
+                              fontSize: "0.625rem",
                               letterSpacing: ".14em",
                               textTransform: "uppercase",
                               color: "var(--bg-accent)",
@@ -209,12 +206,12 @@ export async function EventHub({
                           >
                             {kicker}
                           </span>
-                          <StatusBar status={trn.status} />
+                          <StatusBar status={trn.status} live={liveIds.has(trn.id)} />
                         </div>
                         <h3
                           style={{
                             margin: "0 0 4px",
-                            fontSize: 18,
+                            fontSize: "1.125rem",
                             fontWeight: 600,
                             letterSpacing: "-.01em",
                           }}
@@ -224,7 +221,7 @@ export async function EventHub({
                         <div
                           style={{
                             color: "var(--bg-muted)",
-                            fontSize: 13,
+                            fontSize: "0.8125rem",
                             marginBottom: 14,
                           }}
                         >
@@ -232,8 +229,7 @@ export async function EventHub({
                         </div>
                         <div
                           style={{
-                            fontFamily: "var(--bg-mono)",
-                            fontSize: 11,
+                            fontSize: "0.6875rem",
                             color: "var(--bg-ink2)",
                             display: "flex",
                             justifyContent: "space-between",

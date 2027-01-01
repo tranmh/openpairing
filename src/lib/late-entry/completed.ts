@@ -69,6 +69,14 @@ export class EntryClosed extends Error {
   }
 }
 
+/** Thrown inside an entering transaction of a 1-against-1 match that has its two players. */
+export class MatchFull extends Error {
+  constructor(tournamentId: string) {
+    super(`Tournament ${tournamentId} is a match of two players`);
+    this.name = "MatchFull";
+  }
+}
+
 export function isEntryClosedError(err: unknown): err is EntryClosed {
   return err instanceof EntryClosed;
 }

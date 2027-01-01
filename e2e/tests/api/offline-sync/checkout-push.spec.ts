@@ -299,14 +299,13 @@ test.describe("offline sync — server routes", () => {
     expect((await driver.rawRequest("PATCH", `/api/tournaments/${tid}/players/${players[1].id}`, { active: false })).status).toBe(200);
   });
 
-  test("a read-only (foreign) arbiter cannot check out", async ({ driver, arbiterFactory }) => {
+  test("another account can neither check out nor read the status", async ({ driver, arbiterFactory }) => {
     test.skip(OFFLINE_PROFILE, "a binary is never a sync server");
     await setSync(admin.driver, true);
     const { tid } = await playedSwiss(driver);
     const foreign = await arbiterFactory();
     const res = await offline(foreign.driver, "POST", tid, "checkout", { device: "Foreign laptop" });
     expect(res.status).toBe(403);
-    // The status is readable for every arbiter (read access).
-    expect((await offline(foreign.driver, "GET", tid, "status")).body).toMatchObject({ checkedOut: false });
+    expect((await offline(foreign.driver, "GET", tid, "status")).status).toBe(403);
   });
 });

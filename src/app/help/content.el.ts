@@ -14,7 +14,6 @@ export const contentEl: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Προβολή δημόσιου τουρνουά",
-      "icon": "🌐",
       "items": [
         {
           "title": "Ζωντανή κατάταξη",
@@ -62,7 +61,6 @@ export const contentEl: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Οθόνη κιόσκ στην αίθουσα αγώνων",
-      "icon": "📺",
       "items": [
         {
           "title": "Τι είναι το κιόσκ;",
@@ -89,7 +87,6 @@ export const contentEl: HelpContent = {
     {
       "id": "online-registration",
       "title": "Ηλεκτρονική εγγραφή",
-      "icon": "📝",
       "items": [
         {
           "title": "Αυτοεγγραφή",
@@ -111,7 +108,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-portal",
       "title": "Πύλη παίκτη και λογαριασμός",
-      "icon": "🔑",
       "items": [
         {
           "title": "Πρόσβαση με magic link",
@@ -122,7 +118,7 @@ export const contentEl: HelpContent = {
           "content": "Στην πύλη βλέπετε τα ζευγαρώματα, τα αποτελέσματα και τη θέση σας στην κατάταξη. Μένετε ενημερωμένοι σε όλη τη διάρκεια του τουρνουά."
         },
         {
-          "title": "Λογαριασμός παίκτη (PLAYER)",
+          "title": "Λογαριασμός παίκτη",
           "content": "Η εγγραφή σε ένα τουρνουά δημιουργεί αυτόματα για εσάς έναν λογαριασμό PLAYER χωρίς κωδικό πρόσβασης. Συνδεθείτε στο /login με ένα magic link στο email σας — χωρίς κωδικό και χωρίς ξεχωριστό βήμα εγγραφής.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-profile",
       "title": "Δημόσιο προφίλ παίκτη",
-      "icon": "🪪",
       "items": [
         {
           "title": "Σελίδα προφίλ /δημόσιος/παίκτης/...",
@@ -183,7 +178,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Στιγμιότυπα, υπενθυμίσεις και αναφορές",
-      "icon": "✨",
       "items": [
         {
           "title": "Στιγμιότυπα και κάρτες κοινοποίησης",
@@ -230,7 +224,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Τα δεδομένα και τα δικαιώματά σας (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Εξαγωγή δεδομένων",
@@ -251,7 +244,6 @@ export const contentEl: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Check-in",
-      "icon": "✅",
       "items": [
         {
           "title": "Check-in με κωδικό QR",
@@ -262,7 +254,6 @@ export const contentEl: HelpContent = {
     {
       "id": "result-submission",
       "title": "Υποβολή αποτελεσμάτων",
-      "icon": "📊",
       "items": [
         {
           "title": "Υποβολή αποτελεσμάτων",
@@ -294,7 +285,6 @@ export const contentEl: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Κατάταξη και κριτήρια ισοβαθμίας",
-      "icon": "🏆",
       "items": [
         {
           "title": "Πώς λειτουργεί η κατάταξη;",
@@ -339,7 +329,6 @@ export const contentEl: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Ανάγνωση του σταυρωτού πίνακα",
-      "icon": "📋",
       "items": [
         {
           "title": "Τι δείχνει ο σταυρωτός πίνακας;",
@@ -350,7 +339,6 @@ export const contentEl: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Τουρνουά πολλαπλών σταδίων",
-      "icon": "🔗",
       "items": [
         {
           "title": "Προκριματικός και τελικός σε ένα τουρνουά",
@@ -384,7 +372,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Κατάταξη & Στατιστικά παικτών",
-      "icon": "🧮",
       "items": [
         {
           "title": "Κατάταξη από DWZ και Elo",
@@ -434,7 +421,6 @@ export const contentEl: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Σύλλογοι και συνολικά στατιστικά",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Κατάλογος συλλόγων",
@@ -465,7 +451,6 @@ export const contentEl: HelpContent = {
     {
       "id": "more-features",
       "title": "Περισσότερες λειτουργίες για παίκτες",
-      "icon": "✨",
       "items": [
         {
           "title": "Τουρνουά Νοκ-άουτ",
@@ -546,7 +531,6 @@ export const contentEl: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Δημιουργία τουρνουά",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Μορφές τουρνουά",
@@ -583,7 +567,6 @@ export const contentEl: HelpContent = {
     {
       "id": "events",
       "title": "Διοργανώσεις",
-      "icon": "📅",
       "items": [
         {
           "title": "Τι είναι μια διοργάνωση;",
@@ -617,7 +600,6 @@ export const contentEl: HelpContent = {
     {
       "id": "player-management",
       "title": "Διαχείριση παικτών",
-      "icon": "👥",
       "items": [
         {
           "title": "Προσθήκη παικτών",
@@ -651,7 +633,6 @@ export const contentEl: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Λίστες αξιολόγησης",
-      "icon": "📊",
       "items": [
         {
           "title": "Λίστες FIDE",
@@ -674,7 +655,6 @@ export const contentEl: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Συντήρηση αξιολόγησης κατά τη διάρκεια του τουρνουά",
-      "icon": "🪜",
       "items": [
         {
           "title": "Παγωμένη αξιολόγηση έναρξης (DWZ τουρνουά)",
@@ -721,7 +701,6 @@ export const contentEl: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Προγράμματα ζευγαρωμάτων",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentEl: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Κριτήρια ισοβαθμίας",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Ρύθμιση",
@@ -765,7 +743,6 @@ export const contentEl: HelpContent = {
     {
       "id": "round-management",
       "title": "Διαχείριση γύρων",
-      "icon": "🔄",
       "items": [
         {
           "title": "Δημιουργία γύρων και ζευγαρωμάτων",
@@ -806,7 +783,6 @@ export const contentEl: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Τρόποι καταχώρισης αποτελεσμάτων",
-      "icon": "📝",
       "items": [
         {
           "title": "Έγκριση διαιτητή",
@@ -832,7 +808,6 @@ export const contentEl: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Ομαδικά τουρνουά",
-      "icon": "🏅",
       "items": [
         {
           "title": "Διαχείριση ομάδων",
@@ -855,7 +830,6 @@ export const contentEl: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Κατηγορίες και έπαθλα",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Κατηγορίες ηλικίας (Νεολαία)",
@@ -894,7 +868,6 @@ export const contentEl: HelpContent = {
     {
       "id": "registration-management",
       "title": "Διαχείριση εγγραφών",
-      "icon": "📋",
       "items": [
         {
           "title": "Διαχείριση ηλεκτρονικών εγγραφών",
@@ -914,7 +887,6 @@ export const contentEl: HelpContent = {
     {
       "id": "publishing",
       "title": "Δημοσίευση",
-      "icon": "🌐",
       "items": [
         {
           "title": "Δημοσίευση τουρνουά",
@@ -937,7 +909,6 @@ export const contentEl: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Αναφορές και εξαγωγές",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Σταυρωτός πίνακας",
@@ -963,7 +934,6 @@ export const contentEl: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Ρύθμιση κιόσκ (οθόνη αίθουσας)",
-      "icon": "📺",
       "items": [
         {
           "title": "Σελίδα ρυθμίσεων",
@@ -1001,7 +971,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Εξαγωγή DWZ, TRF και SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Εξαγωγή DWZ (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentEl: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Αντίγραφα ασφαλείας και βοηθητικά εργαλεία",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Αντίγραφο ασφαλείας τουρνουά",
@@ -1058,7 +1026,6 @@ export const contentEl: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Τουρνουά WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Κατανομή σε ομίλους",
@@ -1086,7 +1053,6 @@ export const contentEl: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Τουρνουά Νοκ-άουτ",
-      "icon": "🥇",
       "items": [
         {
           "title": "Σπορά και δημιουργία δέντρου",
@@ -1112,7 +1078,6 @@ export const contentEl: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Συνεργάτες και δικαιώματα",
-      "icon": "🤝",
       "items": [
         {
           "title": "Πρόσκληση συνεργατών",
@@ -1140,7 +1105,6 @@ export const contentEl: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Εισαγωγή και ενημέρωση από αρχείο SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Ποιο αρχείο;",
@@ -1170,7 +1134,6 @@ export const contentEl: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Δημιουργία τουρνουά από TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Εισαγωγή TRF FIDE",
@@ -1200,7 +1163,6 @@ export const contentEl: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Δημόσιο προφίλ διαιτητή",
-      "icon": "🪪",
       "items": [
         {
           "title": "Σελίδα προφίλ /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentEl: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Ζώνη κινδύνου (επαναφορά και διαγραφή)",
-      "icon": "💣",
       "items": [
         {
           "title": "Ποιος μπορεί να κάνει τι",
@@ -1271,7 +1232,6 @@ export const contentEl: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Τουρνουά πολλών σταδίων: δημιουργία της ακολουθίας",
-      "icon": "🔗",
       "items": [
         {
           "title": "Τι είναι ένα στάδιο;",
@@ -1285,8 +1245,7 @@ export const contentEl: HelpContent = {
           "title": "Δημιουργία της ακολουθίας στον οδηγό",
           "content": "Το βήμα τύπου του οδηγού προσφέρει μια κάρτα «Πολλές φάσεις». Τότε εμφανίζεται το εργαλείο δημιουργίας σταδίων: μία κάρτα ανά στάδιο με όνομα, σύστημα, αριθμό γύρων και ένα πτυσσόμενο τμήμα ρυθμίσεων, με αναδιάταξη μέσω μεταφοράς και απόθεσης. Κάθε κάρτα εκτός από την τελευταία έχει μια λωρίδα μετάβασης· η τελευταία φέρει την ένδειξη τελικής κατάταξης.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentEl: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Τουρνουά πολλών σταδίων: μεταβάσεις και τελική κατάταξη",
-      "icon": "🏁",
       "items": [
         {
           "title": "Βήματα σταδίων",
@@ -1385,7 +1343,6 @@ export const contentEl: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Παραλλαγές νοκ-άουτ: διπλός αποκλεισμός και τάι-μπρέικ",
-      "icon": "🌳",
       "items": [
         {
           "title": "Απλός και διπλός αποκλεισμός",
@@ -1416,7 +1373,7 @@ export const contentEl: HelpContent = {
         },
         {
           "title": "Πώς διεξάγεται ένας γύρος τάι-μπρέικ",
-          "content": "Όταν δημιουργείτε τον επόμενο γύρο, το σύστημα δημιουργεί έναν ξεχωριστό γύρο τάι-μπρέικ μόνο για τους ισόπαλους αγώνες — με μόνο τα σχετικά ζευγαρώματα και με την ονομασία του σταδίου του (μπαράζ rapid, μπαράζ blitz, armageddon). Παίξτε αυτόν τον γύρο και μετά δημιουργήστε ξανά τον επόμενο γύρο. Στις ομάδες, στο rapid και στο blitz ξαναπαίζονται όλες οι σκακιέρες, ενώ το armageddon παίζεται μόνο στη σκακιέρα 1, με το πλεονέκτημα της ισοπαλίας για τη φιλοξενούμενη ομάδα."
+          "content": "Όταν δημιουργείτε τον επόμενο γύρο, το σύστημα δημιουργεί έναν ξεχωριστό γύρο τάι-μπρέικ μόνο για τους ισόπαλους αγώνες — με μόνο τα σχετικά ζευγαρώματα και με την ονομασία του σταδίου του (μπαράζ rapid, μπαράζ blitz, armageddon). Παίξτε αυτόν τον γύρο και μετά δημιουργήστε ξανά τον επόμενο γύρο. Στις ομάδες, στο rapid και στο blitz ξαναπαίζονται όλες οι σκακιέρες, ενώ το armageddon παίζεται μόνο στη σκακιέρα 1, με το πλεονέκτημα της ισοπαλίας για τη φιλοξενούμενη ομάδα. Στα ατομικά τουρνουά αυτός ο γύρος δημιουργείται μόνος του μόλις το ματς λήξει ισόπαλο."
         },
         {
           "title": "Χειροκίνητη επίλυση ισόπαλων αγώνων",
@@ -1439,7 +1396,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: λίστα, προεπισκόπηση και αρχείο αναφοράς",
-      "icon": "🧾",
       "items": [
         {
           "title": "Από πού προέρχεται η λίστα DWZ",
@@ -1493,7 +1449,6 @@ export const contentEl: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Οδηγός και λειτουργία ειδικού",
-      "icon": "🧭",
       "items": [
         {
           "title": "Καθοδηγούμενος οδηγός",
@@ -1518,7 +1473,6 @@ export const contentEl: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Ζωντανή μετάδοση παρτίδων",
-      "icon": "🎥",
       "items": [
         {
           "title": "Τρία είδη πηγών",
@@ -1564,7 +1518,6 @@ export const contentEl: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Εικόνες, φωτογραφίες και κείμενο τουρνουά",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner και συλλογή φωτογραφιών",
@@ -1600,7 +1553,6 @@ export const contentEl: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Ημερολόγιο δραστηριότητας και αμφισβητήσεις αποτελεσμάτων",
-      "icon": "📜",
       "items": [
         {
           "title": "Ιστορικό τουρνουά",
@@ -1632,7 +1584,6 @@ export const contentEl: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Αντίγραφα ασφαλείας, επαναφορά και εισαγωγή",
-      "icon": "💾",
       "items": [
         {
           "title": "Σημεία αυτόματης επαναφοράς",
@@ -1666,7 +1617,6 @@ export const contentEl: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Τυχαία Fischer)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Ενεργοποίηση και επιλογή λειτουργίας",
@@ -1694,15 +1644,7 @@ export const contentEl: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Περισσότερα εργαλεία για την ημέρα του τουρνουά",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Προβολή τουρνουά άλλων διαιτητών",
-          "content": "Ως διαιτητής μπορείτε να δείτε κάθε τουρνουά της πλατφόρμας — επισκόπηση, παίκτες, ομάδες, ζευγαρώματα, κατάταξη, αναφορές και τις ρυθμίσεις μόνο για προβολή, καθώς και τις εξαγωγές δεδομένων TRF, DWZ και Excel. Οι περιοχές με προσωπικά ή ευαίσθητα δεδομένα παραμένουν κρυφές: ημερολόγιο δραστηριότητας, λίστα συνεργατών, αντίγραφα ασφαλείας, εγγραφές, check-ins, πολυμέσα και αμφισβητήσεις. Δεν μπορείτε να αλλάξετε τίποτα — αυτό απαιτεί ιδιοκτησία ή συνεργασία.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Πίνακας check-in και QR",
           "content": "Όταν το check-in είναι ενεργό, ο πίνακας ελέγχου μετράει όσους έκαναν check-in, όσους εκκρεμούν και το σύνολο των παικτών και δείχνει τη μέθοδο κάθε καταχώρισης. Το «Σάρωση κωδικού QR» κάνει check-in παικτών μέσω της κάμερας (οι κωδικοί είναι υπογεγραμμένοι και επαληθεύονται στον διακομιστή). Το «Σήμανση απόντων ως ανενεργών» σημειώνει με μία κίνηση κάθε παίκτη που δεν έκανε check-in ως ανενεργό, ώστε να μη ζευγαρωθεί.",
@@ -1736,7 +1678,6 @@ export const contentEl: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Έλεγχοι πριν από τον 1ο γύρο και βοηθήματα UX",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Προειδοποίηση ταξινόμησης πριν από τον γύρο 1",
@@ -1771,7 +1712,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Επισκόπηση πίνακα διαχειριστή",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Πρόσβαση μέσω /admin",
@@ -1785,9 +1725,6 @@ export const contentEl: HelpContent = {
           "title": "Ρόλοι και δικαιώματα",
           "content": "Πέντε ρόλοι, από τη χαμηλότερη στην υψηλότερη πρόσβαση: VIEWER (δεσμευμένος για μελλοντικό ρόλο μόνο ανάγνωσης που θα παραχωρεί ο διαιτητής· δεν μπορεί να ανατεθεί σε αυτή την έκδοση). PLAYER (δικά του δεδομένα παίκτη + πρόσβαση ανάγνωσης· μπορεί να έχει πολλές συνδεδεμένες εγγραφές παικτών για παιδιά ή μαθητές). ARBITER (δικά του τουρνουά + αποδεκτές συνεργασίες). ADMIN (όλα τα τουρνουά/διοργανώσεις/λίστες αξιολόγησης, διαχείριση χρηστών για ρόλους κάτω από το επίπεδο διαχειριστή). SUPER_ADMIN (όλα τα παραπάνω, καθώς και προαγωγή άλλων στο επίπεδο διαχειριστή, πρόσβαση στο /api/admin/system και καταστροφικές εργασίες όπως το backup-purge). Μόνο ένας υπάρχων SUPER_ADMIN μπορεί να δώσει ADMIN ή SUPER_ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Σύνδεση ως άλλος χρήστης (impersonation)",
-      "icon": "🎭",
       "items": [
         {
           "title": "Σύνδεση ως άλλος χρήστης",
@@ -1822,7 +1758,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-users",
       "title": "Διαχείριση χρηστών",
-      "icon": "👤",
       "items": [
         {
           "title": "Λίστα και δημιουργία χρηστών",
@@ -1848,7 +1783,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Εργασίες και χειροκίνητη εκτέλεση",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Εκτέλεση εργασιών",
@@ -1879,7 +1813,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-system",
       "title": "Κατάσταση συστήματος",
-      "icon": "📈",
       "items": [
         {
           "title": "Βάση δεδομένων και migrations",
@@ -1905,7 +1838,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Ειδοποιήσεις σφαλμάτων",
-      "icon": "📧",
       "items": [
         {
           "title": "Παραλήπτης",
@@ -1945,7 +1877,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Κατάλογοι, Κατατάξεις & Καταγραφή ελέγχου",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Περαιτέρω καρτέλες διαχειριστή",
@@ -1975,7 +1906,6 @@ export const contentEl: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Εισαγωγή λίστας αξιολόγησης (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Συνέχιση μετά από μερική αποτυχία",
@@ -1999,7 +1929,6 @@ export const contentEl: HelpContent = {
     {
       "id": "mcp",
       "title": "Βοηθοί τεχνητής νοημοσύνης (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Τι προσφέρει ο διακομιστής MCP",
@@ -2043,7 +1972,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Δομή έργου και συμβάσεις",
-      "icon": "📁",
       "items": [
         {
           "title": "Κατάλογοι",
@@ -2062,7 +1990,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Σενάρια NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Βάση δεδομένων & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Δημιουργία migration",
@@ -2108,7 +2034,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Δοκιμές",
-      "icon": "🧪",
       "items": [
         {
           "title": "Ρύθμιση Vitest",
@@ -2135,7 +2060,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Σημεία επέκτασης",
-      "icon": "🧩",
       "items": [
         {
           "title": "Προσθήκη προγράμματος ζευγαρωμάτων",
@@ -2154,7 +2078,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Διεθνοποίηση",
-      "icon": "🌍",
       "items": [
         {
           "title": "Ρύθμιση next-intl",
@@ -2169,7 +2092,6 @@ export const contentEl: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentation και πιστοποίηση",
-      "icon": "🔬",
       "items": [
         {
           "title": "Hooks εκκίνησης διακομιστή",

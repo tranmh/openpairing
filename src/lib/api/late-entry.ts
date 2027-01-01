@@ -9,7 +9,7 @@ import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { blockPayload, type BlockPayload } from "@/lib/blocks/response";
 import { isLateEntryConflict } from "@/lib/late-entry/apply";
-import { entryCompletedBlock, isEntryClosedError } from "@/lib/late-entry/completed";
+import { entryCompletedBlock, isEntryClosedError, MatchFull } from "@/lib/late-entry/completed";
 import type { LateEntryDecision } from "@/lib/late-entry/check";
 import type { LateEntryNotice, LateEntryViolation } from "@/lib/late-entry/missed-rounds";
 import { blockResponse, blockTranslator, blocked, exit } from "./route";
@@ -46,6 +46,9 @@ export async function requireLateEntryOk(
  */
 export async function lateEntryConflictResponse(err: unknown): Promise<Response | undefined> {
   if (isEntryClosedError(err)) return blockResponse(entryCompletedBlock(err.tournament), err.tournament.id);
+  if (err instanceof MatchFull) {
+    return NextResponse.json({ error: (await getTranslations("tournamentApi"))("matchNeedsTwoPlayers"), code: "MATCH_FULL" }, { status: 409 });
+  }
   if (!isLateEntryConflict(err)) return undefined;
   return NextResponse.json(
     await violationBody({ key: err.key, params: err.params }, MISSED_ROUNDS_CONFLICT),

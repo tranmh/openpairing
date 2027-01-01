@@ -311,6 +311,8 @@ function buildTournamentValues(
   const effectiveRounds = actualRoundCount > 0 ? actualRoundCount : trf.rounds > 0 ? trf.rounds : 1;
   return {
     ...tournamentDefaults,
+    // An imported tournament has its field.
+    registrationOpen: false,
     name: trf.name?.trim() || opts.fallbackName?.trim() || "Imported Tournament",
     type: detected,
     rounds: effectiveRounds,

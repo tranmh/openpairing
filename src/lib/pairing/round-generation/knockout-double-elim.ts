@@ -1,7 +1,9 @@
+import { koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
   aggregateAcrossTiebreakChain,
+  latestGamesBySlot,
   gamesForStage,
   generateKoRoundPairings,
   nextTiebreakStage,
@@ -23,6 +25,8 @@ import {
   type ChainRoundDb,
 } from "./ko-chain";
 import type { KoOpponentHistory } from "./knockout-individual";
+import { planMissingLowerStart } from "./knockout-split-start";
+import { startsSplit } from "@/lib/knockout/split-start";
 import { persistGeneratedRound } from "./persist-round";
 import { planBracketDecided } from "./bracket-decided";
 import { koMatchRows } from "./knockout-individual";
@@ -104,6 +108,7 @@ export async function planDoubleElimRound(
             result: p.result,
             koBracketSlot: p.koBracketSlot,
             koMatchNumber: p.koMatchNumber,
+            gameWeight: p.gameWeight,
           })),
         })),
       ),
@@ -154,6 +159,7 @@ export async function planDoubleElimRound(
             result: p.result,
             koBracketSlot: p.koBracketSlot,
             koMatchNumber: p.koMatchNumber,
+            gameWeight: p.gameWeight,
           })),
         })),
       ),
@@ -224,7 +230,7 @@ export async function planDoubleElimRound(
 
       const koRound = generateKoRoundPairings(
         advance.resetRound.slots,
-        tournament.koGamesPerMatch,
+        koGamesOfRound(tournament, { koBracketType: "GRAND_FINAL_RESET" }),
         koOpponentHistory,
       );
       return makePlan("knockout-double-elim", "reset", nextRoundNumber, [
@@ -251,7 +257,12 @@ export async function planDoubleElimRound(
 
   // What the bracket rows alone do not say: who withdrew (not paired again,
   // FINDING-07) and who had a loser-bracket bye already (FINDING-06).
-  const dispatchOptions = await loadDoubleElimDispatchOptions(id);
+  const splitStart = startsSplit(tournament);
+  const dispatchOptions = await loadDoubleElimDispatchOptions(id, splitStart, tournament.koDropTogether);
+
+  // The loser bracket's own first round is gone (deleted alone): it comes back
+  // before anything else, else its starters would be out without a game.
+  if (splitStart && !prevLoserInput) return planMissingLowerStart(ctx);
 
   // Each W-bracket round drops its losers into one L-bracket "intake"
   // round. After all `koTotalRounds` intakes (L-rounds at indices
@@ -264,7 +275,7 @@ export async function planDoubleElimRound(
   const winnerConsumed =
     prevLoserInput !== null &&
     koTotalRounds > 0 &&
-    prevLoserInput.roundIndex >= koTotalRounds - 1;
+    prevLoserInput.roundIndex - (splitStart ? 1 : 0) >= koTotalRounds - 1;
 
   let prevWinnerInput = prevWinnerInputRaw;
   if (winnerConsumed) {
@@ -342,11 +353,9 @@ export async function planDoubleElimRound(
     // generate re-evaluates both brackets from scratch.
     // A double forfeit (no game played, 0–0) is no sporting tie: no
     // tiebreak game, the arbiter decides who goes through (D4 Q4).
-    const winnerTail = winnerLoaded.chain[winnerLoaded.chain.length - 1];
-    const winnerUnplayed = unplayedTiedSlots(winnerTied.map((m) => m.slotNumber), winnerTail.pairings);
-    const loserTail = loserLoaded?.chain[loserLoaded.chain.length - 1];
-    const loserUnplayed = loserTail
-      ? unplayedTiedSlots(loserTied.map((m) => m.slotNumber), loserTail.pairings)
+    const winnerUnplayed = unplayedTiedSlots(winnerTied.map((m) => m.slotNumber), latestGamesBySlot(winnerLoaded.chain));
+    const loserUnplayed = loserLoaded
+      ? unplayedTiedSlots(loserTied.map((m) => m.slotNumber), latestGamesBySlot(loserLoaded.chain))
       : new Set<number>();
     if (winnerTied.length > 0 && (stageWinner === null || winnerUnplayed.size > 0)) {
       return refused(koTiedAnswer(ctx, {
@@ -492,7 +501,7 @@ export async function planDoubleElimRound(
   const rounds = dispatch.rounds.map((planned) => {
     const koRound = generateKoRoundPairings(
       planned.slots,
-      tournament.koGamesPerMatch,
+      koGamesOfRound(tournament, { koBracketType: planned.bracketType, koRoundIndex: planned.roundIndex }),
       koOpponentHistory,
     );
     return plannedRound(
@@ -509,7 +518,7 @@ export async function planDoubleElimRound(
  * game (a dropper with only bye rows there is still waiting), for
  * `planDoubleElimRounds` (`loserBracketHistory`).
  */
-async function loadDoubleElimDispatchOptions(tournamentId: string): Promise<DoubleElimDispatchOptions> {
+async function loadDoubleElimDispatchOptions(tournamentId: string, splitStart: boolean, dropTogether: boolean): Promise<DoubleElimDispatchOptions> {
   const [withdrawnRows, loserRows] = await Promise.all([
     db.player.findMany({ where: { tournamentId, active: false }, select: { id: true } }),
     db.pairing.findMany({
@@ -517,10 +526,12 @@ async function loadDoubleElimDispatchOptions(tournamentId: string): Promise<Doub
       select: { whitePlayerId: true, blackPlayerId: true, round: { select: { roundNumber: true } } },
     }),
   ]);
-  const { loserByeCounts, loserBracketPlayers } = loserBracketHistory(
+  const history = loserBracketHistory(
     loserRows.map((row) => ({ roundNumber: row.round.roundNumber, white: row.whitePlayerId, black: row.blackPlayerId })),
+    splitStart,
+    dropTogether,
   );
-  return { withdrawn: new Set(withdrawnRows.map((p) => p.id)), loserByeCounts, loserBracketPlayers };
+  return { withdrawn: new Set(withdrawnRows.map((p) => p.id)), ...history, splitStart, dropTogether };
 }
 
 /**
@@ -531,6 +542,8 @@ async function loadDoubleElimDispatchOptions(tournamentId: string): Promise<Doub
  * of `w` go into the next one). When it is behind, the loser round `l + 1`
  * is planned on its own from the losers of winner round `l + 1` and the
  * survivors of loser round `l`; the winner bracket waits one generation.
+ * With a split start the loser bracket is one round ahead (loser round
+ * `l + 1` takes in the losers of winner round `l`).
  */
 async function planMissingLoserRound(
   ctx: RoundGenerationContext,
@@ -542,9 +555,11 @@ async function planMissingLoserRound(
   const { id, tournament, nextRoundNumber, byeResult } = ctx;
   const loserIndex = prevLoser?.roundIndex ?? -1;
   const koTotalRounds = tournament.koTotalRounds ?? 0;
-  if (loserIndex >= winnerIndex - 1 || loserIndex + 1 >= koTotalRounds) return null;
+  /** The winner round whose losers the next loser round takes in. */
+  const feederIndex = loserIndex + 1 - (dispatchOptions.splitStart ? 1 : 0);
+  if (feederIndex >= winnerIndex || feederIndex >= koTotalRounds) return null;
 
-  const feeder = await loadPrevDoubleElimRound(id, "WINNER", loserIndex + 1);
+  const feeder = await loadPrevDoubleElimRound(id, "WINNER", feederIndex);
   if (!feeder) return null;
   const dispatch = planDoubleElimRounds(feeder.prev, prevLoser, dispatchOptions);
   // A level match: the normal dispatch below reports it with its round.
@@ -552,7 +567,7 @@ async function planMissingLoserRound(
   const missing = dispatch.rounds.find((r) => r.bracketType === "LOSER");
   if (!missing) return null;
 
-  const koRound = generateKoRoundPairings(missing.slots, tournament.koGamesPerMatch, koOpponentHistory);
+  const koRound = generateKoRoundPairings(missing.slots, koGamesOfRound(tournament, { koBracketType: "LOSER", koRoundIndex: missing.roundIndex }), koOpponentHistory);
   return makePlan("knockout-double-elim", "advance", nextRoundNumber, [
     plannedRound(
       nextRoundNumber,

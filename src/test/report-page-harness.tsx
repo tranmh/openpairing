@@ -659,6 +659,12 @@ function model(name: string, table: Table) {
       const row = table().find((r) => matches(r, args.where));
       return project(row, args);
     },
+    findUniqueOrThrow: async (args: Spec) => {
+      logDb(`${name}.findUniqueOrThrow`, args as Row);
+      const row = table().find((r) => matches(r, args.where));
+      if (!row) throw new Error(`no ${name}`);
+      return project(row, args);
+    },
     findFirst: async (args: Spec = {}) => {
       logDb(`${name}.findFirst`, args as Row);
       const rows = sortRows(table().filter((r) => matches(r, args.where)), args.orderBy);
@@ -682,6 +688,7 @@ export const fakeDb = {
   tournament: model("tournament", () => [f().tournament]),
   player: model("player", () => f().players),
   team: model("team", () => f().teams),
+  registration: model("registration", () => []),
   round: model("round", () => f().rounds),
   pairing: model("pairing", () => f().rounds.flatMap((r) => r.pairings as Row[])),
   teamPairing: model("teamPairing", () => f().rounds.flatMap((r) => r.teamPairings as Row[])),
@@ -695,6 +702,8 @@ export const fakeDb = {
   // Team leagues (Phase 3): the match facts' round days and club venues (none in the fixtures).
   roundSchedule: model("roundSchedule", () => []),
   clubVenue: model("clubVenue", () => []),
+  // Further stages as linked tournaments: none in the fixtures, and no call to record.
+  tournamentFollowUp: { count: async () => 0, findUnique: async () => null, findMany: async () => [], findFirst: async () => null },
 };
 
 // ─── Deterministic calculator stand-ins ─────────────────────────────────────

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import type { ArbiterStatsPayload } from "./types";
 
 interface ArbiterStatsProps {
@@ -12,6 +13,7 @@ interface ArbiterStatsProps {
  */
 export function ArbiterStats({ stats }: ArbiterStatsProps) {
   const t = useTranslations("arbiterProfile.stats");
+  const format = useFormat();
   const tiles: { label: string; value: number }[] = [
     { label: t("tournamentsHosted"), value: stats.tournamentsHosted },
     { label: t("totalPlayers"), value: stats.totalPlayers },
@@ -43,8 +45,7 @@ export function ArbiterStats({ stats }: ArbiterStatsProps) {
         >
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -55,13 +56,13 @@ export function ArbiterStats({ stats }: ArbiterStatsProps) {
           </div>
           <div
             style={{
-              fontSize: 28,
+              fontSize: "1.75rem",
               fontWeight: 600,
               letterSpacing: "-.02em",
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {tile.value.toLocaleString()}
+            {format.number(tile.value)}
           </div>
         </div>
       ))}

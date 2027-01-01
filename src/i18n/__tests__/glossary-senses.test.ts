@@ -44,7 +44,7 @@ const PINNED_KEYS = [
   "tournamentType.ROUND_ROBIN",
   "tournamentType.KNOCKOUT",
   "pairing.teamEditor.bye",
-  "auth.roleArbiter",
+  "online.chat.arbiter",
   "reports.crosstable",
 ] as const;
 type PinnedKey = (typeof PINNED_KEYS)[number];
@@ -67,7 +67,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Rundenturnier"],
     "tournamentType.KNOCKOUT": ["K.O.-System"],
     "pairing.teamEditor.bye": ["Spielfrei"],
-    "auth.roleArbiter": ["Schiedsrichter"],
+    "online.chat.arbiter": ["Schiedsrichter"],
     "reports.crosstable": ["Kreuztabelle"],
   },
   en: {
@@ -84,7 +84,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Round Robin"],
     "tournamentType.KNOCKOUT": ["Knockout"],
     "pairing.teamEditor.bye": ["Bye"],
-    "auth.roleArbiter": ["Arbiter"],
+    "online.chat.arbiter": ["Arbiter"],
     "reports.crosstable": ["Crosstable"],
   },
   fr: {
@@ -101,7 +101,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Toutes rondes", ["Round Robin", "Tournoi à la ronde"]],
     "tournamentType.KNOCKOUT": ["Élimination directe", ["KO", "Knockout"]],
     "pairing.teamEditor.bye": ["Exempt", ["Au revoir"]],
-    "auth.roleArbiter": ["Arbitre", ["Juge"]],
+    "online.chat.arbiter": ["Arbitre", ["Juge"]],
     "reports.crosstable": ["Tableau croisé", ["Table de croisement", "Crosstable"]],
   },
   ro: {
@@ -118,7 +118,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Turneu fiecare-cu-fiecare", ["Round robin", "Rotund"]],
     "tournamentType.KNOCKOUT": ["Eliminare directă", ["Knockout", "Eliminatoriu"]],
     "pairing.teamEditor.bye": ["Liber", ["La revedere", "Bye"]],
-    "auth.roleArbiter": ["Arbitru", ["Arbiter", "Judecător"]],
+    "online.chat.arbiter": ["Arbitru", ["Arbiter", "Judecător"]],
     "reports.crosstable": ["Tabel încrucișat", ["Crosstable", "Tabel de cruce"]],
   },
   ar: {
@@ -135,7 +135,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["نظام الدوري", ["روبن", "المستديرة"]],
     "tournamentType.KNOCKOUT": ["خروج المغلوب", ["الضربة القاضية"]],
     "pairing.teamEditor.bye": ["استراحة", ["وداع", "جولة حرة"]],
-    "auth.roleArbiter": ["حكم", ["محكم", "أربيتر"]],
+    "online.chat.arbiter": ["حكم", ["محكم", "أربيتر"]],
     "reports.crosstable": ["الجدول المتقاطع", ["العبور", "الطاولة المتقاطعة"]],
   },
   hy: {
@@ -152,7 +152,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Շրջանաձև մրցաշար", ["Round Robin", "Կլոր ռոբին"]],
     "tournamentType.KNOCKOUT": ["Նոկաուտ", ["Նոկաուտի հարված"]],
     "pairing.teamEditor.bye": ["Ազատ տուր", ["Ցտեսություն", "Հրաժեշտ"]],
-    "auth.roleArbiter": ["Արբիտր", ["Դատավոր"]],
+    "online.chat.arbiter": ["Արբիտր", ["Դատավոր"]],
     "reports.crosstable": ["Խաչաձև աղյուսակ", ["Խաչասեղան"]],
   },
   az: {
@@ -169,7 +169,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Dairəvi sistem", ["Qalereya", "Round Robin"]],
     "tournamentType.KNOCKOUT": ["Uduzan çıxır", ["Axtarış", "Nokaut"]],
     "pairing.teamEditor.bye": ["Oyunsuz tur", ["Sağol", "Əlvida", "Boş tur"]],
-    "auth.roleArbiter": ["Hakim", ["Arbitraj", "Arbiter"]],
+    "online.chat.arbiter": ["Hakim", ["Arbitraj", "Arbiter"]],
     "reports.crosstable": ["Çarpaz cədvəl", ["Qara", "Crosstable"]],
   },
   bs: {
@@ -186,7 +186,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Kružni sistem", ["Round Robin", "Okrugli"]],
     "tournamentType.KNOCKOUT": ["Nokaut", ["Knockout"]],
     "pairing.teamEditor.bye": ["Slobodan", ["Zbogom", "Ćao", "Pozdrav"]],
-    "auth.roleArbiter": ["Sudija", ["Arbitar", "Arbiter"]],
+    "online.chat.arbiter": ["Sudija", ["Arbitar", "Arbiter"]],
     "reports.crosstable": ["Ukrštena tabela", ["Crosstable", "Unakrsna"]],
   },
   bg: {
@@ -203,7 +203,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Кръгова система", ["Робин", "Кръгла"]],
     "tournamentType.KNOCKOUT": ["Нокаут", ["Елиминация", "Нокдаун"]],
     "pairing.teamEditor.bye": ["Почивка", ["Чао", "Довиждане", "Сбогом"]],
-    "auth.roleArbiter": ["Арбитър", ["Съдия", "Рефер"]],
+    "online.chat.arbiter": ["Арбитър", ["Съдия", "Рефер"]],
     "reports.crosstable": ["Кръстосана таблица", ["Кръстосана маса", "маса"]],
   },
   ca: {
@@ -220,7 +220,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Lliga", ["Round Robin", "Robin"]],
     "tournamentType.KNOCKOUT": ["Eliminatòria", ["Tocout", "Nocaut"]],
     "pairing.teamEditor.bye": ["Descans", ["Adéu"]],
-    "auth.roleArbiter": ["Àrbitre", ["Arbitador", "Arbiter"]],
+    "online.chat.arbiter": ["Àrbitre", ["Arbitador", "Arbiter"]],
     "reports.crosstable": ["Taula creuada", ["Crosstable", "Taula de creus"]],
   },
   zh: {
@@ -237,7 +237,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["循环赛", ["罗宾", "圆形"]],
     "tournamentType.KNOCKOUT": ["淘汰赛", ["击倒"]],
     "pairing.teamEditor.bye": ["轮空", ["再见", "告别"]],
-    "auth.roleArbiter": ["裁判", ["仲裁员", "仲裁"]],
+    "online.chat.arbiter": ["裁判", ["仲裁员", "仲裁"]],
     "reports.crosstable": ["交叉表", ["交叉桌", "十字"]],
   },
   hr: {
@@ -254,7 +254,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Kružni sustav", ["Round Robin", "Okrugli"]],
     "tournamentType.KNOCKOUT": ["Nokaut", ["Knockout"]],
     "pairing.teamEditor.bye": ["Slobodan", ["Zbogom", "Doviđenja", "Pozdrav"]],
-    "auth.roleArbiter": ["Sudac", ["Arbitar", "Arbiter"]],
+    "online.chat.arbiter": ["Sudac", ["Arbitar", "Arbiter"]],
     "reports.crosstable": ["Križna tablica", ["Crosstable", "Unakrsna"]],
   },
   cs: {
@@ -271,7 +271,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Každý s každým", ["Round Robin", "Kulatý"]],
     "tournamentType.KNOCKOUT": ["Vyřazovací systém", ["Knockout", "K.O."]],
     "pairing.teamEditor.bye": ["Volno", ["Ahoj", "Sbohem"]],
-    "auth.roleArbiter": ["Rozhodčí", ["Arbitr", "Soudce"]],
+    "online.chat.arbiter": ["Rozhodčí", ["Arbitr", "Soudce"]],
     "reports.crosstable": ["Křížová tabulka", ["Crosstable", "Kříženec"]],
   },
   da: {
@@ -288,7 +288,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Alle-mod-alle", ["Round Robin"]],
     "tournamentType.KNOCKOUT": ["Knockout"],
     "pairing.teamEditor.bye": ["Oversidder", ["Farvel"]],
-    "auth.roleArbiter": ["Dommer", ["Arbiter", "Mægler"]],
+    "online.chat.arbiter": ["Dommer", ["Arbiter", "Mægler"]],
     "reports.crosstable": ["Krydstabel", ["Crossstable"]],
   },
   fi: {
@@ -305,7 +305,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Kaikki kaikkia vastaan", ["Round Robin", "Pyöreä"]],
     "tournamentType.KNOCKOUT": ["Pudotusturnaus", ["Tyrmäys"]],
     "pairing.teamEditor.bye": ["Vapaakierros", ["Heippa", "Hyvästi"]],
-    "auth.roleArbiter": ["Tuomari", ["Sovittelija", "Välimies"]],
+    "online.chat.arbiter": ["Tuomari", ["Sovittelija", "Välimies"]],
     "reports.crosstable": ["Ristitaulukko", ["Ristikkäistaulukko"]],
   },
   el: {
@@ -322,7 +322,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Κυκλικό σύστημα", ["Γύρος Robin", "Round Robin"]],
     "tournamentType.KNOCKOUT": ["Νοκ-άουτ", ["Knockout", "Νοκ άουτ"]],
     "pairing.teamEditor.bye": ["Ρεπό", ["Αντίο"]],
-    "auth.roleArbiter": ["Διαιτητής", ["Κριτής"]],
+    "online.chat.arbiter": ["Διαιτητής", ["Κριτής"]],
     "reports.crosstable": ["Σταυρωτός πίνακας", ["Crosstable", "Σταυρωτό τραπέζι"]],
   },
   id: {
@@ -339,7 +339,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Round Robin", ["Bulat", "Putaran"]],
     "tournamentType.KNOCKOUT": ["Sistem Gugur", ["Knockout", "KO"]],
     "pairing.teamEditor.bye": ["Bye", ["Selamat tinggal", "Sampai jumpa"]],
-    "auth.roleArbiter": ["Wasit", ["Arbiter", "Penengah", "Hakim"]],
+    "online.chat.arbiter": ["Wasit", ["Arbiter", "Penengah", "Hakim"]],
     "reports.crosstable": ["Tabel Silang", ["Crosstable", "Salib"]],
   },
   it: {
@@ -356,7 +356,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Girone all'italiana", ["Round Robin", "Robin tondo"]],
     "tournamentType.KNOCKOUT": ["Eliminazione diretta", ["Knockout", "Ad eliminazione"]],
     "pairing.teamEditor.bye": ["Turno di riposo", ["Ciao", "Addio"]],
-    "auth.roleArbiter": ["Arbitro", ["Arbiter"]],
+    "online.chat.arbiter": ["Arbitro", ["Arbiter"]],
     "reports.crosstable": ["Tabella incrociata", ["Crosstable", "Tavolo incrociato"]],
   },
   ja: {
@@ -373,7 +373,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["総当たり戦", ["ラウンドロビン"]],
     "tournamentType.KNOCKOUT": ["ノックアウト", ["撃退"]],
     "pairing.teamEditor.bye": ["バイ", ["さようなら", "バイエ"]],
-    "auth.roleArbiter": ["アービター", ["仲裁人", "仲裁"]],
+    "online.chat.arbiter": ["アービター", ["仲裁人", "仲裁"]],
     "reports.crosstable": ["クロステーブル", ["十字テーブル", "交差表"]],
   },
   mk: {
@@ -390,7 +390,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Кружен систем", ["Круг Робин", "Робин"]],
     "tournamentType.KNOCKOUT": ["Нокаут", ["Нокдаун", "Елиминација"]],
     "pairing.teamEditor.bye": ["Слободен", ["Чао", "Збогум"]],
-    "auth.roleArbiter": ["Арбитер", ["Судија", "Арбитар"]],
+    "online.chat.arbiter": ["Арбитер", ["Судија", "Арбитар"]],
     "reports.crosstable": ["Вкрстена табела", ["Вкрстена маса", "маса"]],
   },
   lt: {
@@ -407,7 +407,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Ratų turnyras", ["Round Robin", "Apvalus"]],
     "tournamentType.KNOCKOUT": ["Atkrintamosios varžybos", ["Nokautas", "Knockout"]],
     "pairing.teamEditor.bye": ["Laisvas turas", ["Iki", "Sudie", "Viso gero"]],
-    "auth.roleArbiter": ["Teisėjas", ["Arbiter", "Arbitražas"]],
+    "online.chat.arbiter": ["Teisėjas", ["Arbiter", "Arbitražas"]],
     "reports.crosstable": ["Kryžminė lentelė", ["Kryžminis"]],
   },
   nl: {
@@ -424,7 +424,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Round-robin", ["Ronde Robin"]],
     "tournamentType.KNOCKOUT": ["Knock-out", ["Knockout"]],
     "pairing.teamEditor.bye": ["Bye", ["Tot ziens", "Dag"]],
-    "auth.roleArbiter": ["Arbiter", ["Scheidsrechter"]],
+    "online.chat.arbiter": ["Arbiter", ["Scheidsrechter"]],
     "reports.crosstable": ["Kruistabel", ["Kruisbaar", "Kruistafel"]],
   },
   pl: {
@@ -441,7 +441,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Turniej kołowy", ["Round Robin", "Okrągły"]],
     "tournamentType.KNOCKOUT": ["System pucharowy", ["Nokaut", "Knockout"]],
     "pairing.teamEditor.bye": ["Pauza", ["Cześć", "Do widzenia"]],
-    "auth.roleArbiter": ["Sędzia", ["Arbiter", "Arbitr"]],
+    "online.chat.arbiter": ["Sędzia", ["Arbiter", "Arbitr"]],
     "reports.crosstable": ["Tabela krzyżowa", ["Krzyżówka", "Crosstable"]],
   },
   pt: {
@@ -458,7 +458,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Todos contra todos", ["Round Robin", "Rodízio"]],
     "tournamentType.KNOCKOUT": ["Eliminatório", ["Nocaute", "Knockout"]],
     "pairing.teamEditor.bye": ["Folga", ["Adeus", "Tchau"]],
-    "auth.roleArbiter": ["Árbitro", ["Juiz", "Arbitrador"]],
+    "online.chat.arbiter": ["Árbitro", ["Juiz", "Arbitrador"]],
     "reports.crosstable": ["Tabela cruzada", ["Tabela cruzada de cruz", "Crosstable"]],
   },
   ru: {
@@ -475,7 +475,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Круговая система", ["Круглый Робин", "Робин"]],
     "tournamentType.KNOCKOUT": ["Нокаут", ["Выбивание", "Ликвидация"]],
     "pairing.teamEditor.bye": ["Пропуск тура", ["Пока", "Прощай"]],
-    "auth.roleArbiter": ["Арбитр", ["Арбитор", "Судья"]],
+    "online.chat.arbiter": ["Арбитр", ["Арбитор", "Судья"]],
     "reports.crosstable": ["Кросс-таблица", ["Перекрестный", "Перекрёстная"]],
   },
   sr: {
@@ -492,7 +492,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Кружни систем", ["Роунд Робин"]],
     "tournamentType.KNOCKOUT": ["Нокаут", ["Кноцкоут"]],
     "pairing.teamEditor.bye": ["Слободан", ["Збогом", "Ћао", "Бие"]],
-    "auth.roleArbiter": ["Судија", ["Арбитар", "Арбитер"]],
+    "online.chat.arbiter": ["Судија", ["Арбитар", "Арбитер"]],
     "reports.crosstable": ["Укрштена табела", ["Цросстабле", "Унакрсна"]],
   },
   sk: {
@@ -509,7 +509,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Každý s každým", ["Round Robin", "Okrúhly"]],
     "tournamentType.KNOCKOUT": ["Vyraďovací systém", ["Knockout", "K.O."]],
     "pairing.teamEditor.bye": ["Voľno", ["Zbohom", "Dovidenia"]],
-    "auth.roleArbiter": ["Rozhodca", ["Arbiter", "Sudca"]],
+    "online.chat.arbiter": ["Rozhodca", ["Arbiter", "Sudca"]],
     "reports.crosstable": ["Krížová tabuľka", ["Crosstable", "Kríženec"]],
   },
   sv: {
@@ -526,7 +526,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Alla mot alla", ["Round Robin", "Rundrobin"]],
     "tournamentType.KNOCKOUT": ["Utslagsturnering", ["Knockout"]],
     "pairing.teamEditor.bye": ["Frirond", ["Hejdå", "Köpa"]],
-    "auth.roleArbiter": ["Domare", ["Arbiter", "Skiljedomare"]],
+    "online.chat.arbiter": ["Domare", ["Arbiter", "Skiljedomare"]],
     "reports.crosstable": ["Korstabell", ["Korsbord", "Tvärbord"]],
   },
   tr: {
@@ -543,7 +543,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Lig Usulü", ["Yuvarlak Robin"]],
     "tournamentType.KNOCKOUT": ["Eleme Sistemi", ["Nakavt"]],
     "pairing.teamEditor.bye": ["Bay", ["Hoşça kal", "Güle güle"]],
-    "auth.roleArbiter": ["Hakem", ["Arbiter", "Hakemlik"]],
+    "online.chat.arbiter": ["Hakem", ["Arbiter", "Hakemlik"]],
     "reports.crosstable": ["Çapraz Tablo", ["Haçlı", "Çapraz Masa"]],
   },
   uk: {
@@ -560,7 +560,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Колова система", ["Круглий Робін", "Робін"]],
     "tournamentType.KNOCKOUT": ["Нокаут", ["Кнокаут", "Вибивання"]],
     "pairing.teamEditor.bye": ["Пропуск туру", ["До побачення", "Прощання"]],
-    "auth.roleArbiter": ["Арбітр", ["Арбітор", "Суддя"]],
+    "online.chat.arbiter": ["Арбітр", ["Арбітор", "Суддя"]],
     "reports.crosstable": ["Крос-таблиця", ["Розклад", "Перехресний"]],
   },
   vi: {
@@ -577,7 +577,7 @@ const GLOSSARY: Record<Locale, Record<PinnedKey, Pin>> = {
     "tournamentType.ROUND_ROBIN": ["Vòng tròn", ["Robin"]],
     "tournamentType.KNOCKOUT": ["Loại trực tiếp", ["Nốc ao", "Hạ gục"]],
     "pairing.teamEditor.bye": ["Miễn đấu", ["Tạm biệt", "Chào"]],
-    "auth.roleArbiter": ["Trọng tài", ["Arbiter", "Quan tòa", "Luật sư"]],
+    "online.chat.arbiter": ["Trọng tài", ["Arbiter", "Quan tòa", "Luật sư"]],
     "reports.crosstable": ["Bảng chéo", ["Chữ thập", "Bảng chữ thập"]],
   },
 };

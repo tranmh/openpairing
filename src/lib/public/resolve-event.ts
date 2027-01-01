@@ -1,6 +1,6 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { MOVED_OUT_PLAYER_SELECT, findMovedOutRows, toEventPlayerRow } from "@/lib/event/moved-out";
 
 /**
@@ -17,11 +17,12 @@ export async function resolvePublicEvent(slugOrId: string) {
     where: { OR: [{ publicSlug: slugOrId }, { id: slugOrId }] },
     include: {
       tournaments: {
-        where: PUBLISHED_TOURNAMENT_WHERE,
+        where: LISTED_TOURNAMENT_WHERE,
         select: {
           id: true,
           name: true,
           type: true,
+          isMatch: true,
           status: true,
           publicSlug: true,
           dateFrom: true,

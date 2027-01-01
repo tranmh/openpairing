@@ -119,7 +119,7 @@ async function loadCandidates(
     ? await client.pairing.findMany({
         where: { roundId, ...(only?.pairingId ? { id: only.pairingId } : {}) },
         select: { ...CANDIDATE_SELECT, koMatchNumber: true },
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
       })
     : [];
   const boards = wantBoards

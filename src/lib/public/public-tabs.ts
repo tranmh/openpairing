@@ -16,8 +16,13 @@ export type PublicTabKey =
   | "bracket"
   | "games"
   | "photos"
+  | "hall"
+  | "dwz"
   | "portal"
   | "register"
+  | "upsets"
+  // All stages together: reached from the stage tabs, no tab of its own.
+  | "final-table"
   // Team leagues (Phase 6): a league division's own pages.
   | "division"
   | "statistics";
@@ -33,6 +38,10 @@ export interface PublicTabsInput {
   registrationOpen: boolean;
   hasBroadcastGames: boolean;
   hasPhotos: boolean;
+  /** The arbiter has drawn the hall (docs/plans/tournament-day.md). */
+  hasHallPlan?: boolean;
+  /** The tournament is rated for the DWZ: the calculator. */
+  ratedNational?: boolean;
   /** Description body exists (in the active locale or as fallback). */
   hasDescription?: boolean;
   /**
@@ -42,6 +51,8 @@ export interface PublicTabsInput {
    * `hasKnockoutBracket` (src/lib/stages/public-surface.ts).
    */
   hasKnockoutStage?: boolean;
+  /** A WAM whose groups play a knockout each: their trees instead of the crosstable. */
+  groupKnockout?: boolean;
   /**
    * A division of a league season (a team type of an event of kind
    * LEAGUE_SEASON, docs/plans/team-leagues.md Phase 6): the division page
@@ -52,7 +63,7 @@ export interface PublicTabsInput {
 }
 
 /**
- * Tabs are sequence-stable; KO swaps Crosstable→Bracket (the bracket page
+ * Tabs are sequence-stable; KO has the bracket for standings and crosstable (the bracket page
  * 404s for a tournament without a bracket). A pipeline with a knockout stage
  * keeps the crosstable of its score stage and adds the bracket after it.
  * Activity sits after Players.
@@ -62,8 +73,11 @@ export function getPublicTabs({
   registrationOpen,
   hasBroadcastGames,
   hasPhotos,
+  hasHallPlan = false,
+  ratedNational = false,
   hasDescription = false,
   hasKnockoutStage = false,
+  groupKnockout = false,
   leagueDivision = false,
 }: PublicTabsInput): PublicTab[] {
   const isKnockout = isKnockoutTournament(type);
@@ -72,20 +86,23 @@ export function getPublicTabs({
     // In-page sub-view of the standings landing.
     tabs.push({ key: "description", suffix: "?view=description" });
   }
-  tabs.push({ key: "standings", suffix: "" });
+  // A knockout has no table: its bracket comes first, and the bare address shows it too.
+  tabs.push(isKnockout ? { key: "bracket", suffix: "/bracket" } : { key: "standings", suffix: "" });
   if (leagueDivision) tabs.push({ key: "division", suffix: "/division" });
   tabs.push({ key: "pairings", suffix: "/pairings" });
   if (hasBroadcastGames) tabs.push({ key: "games", suffix: "/games" });
-  if (isKnockout) {
-    tabs.push({ key: "bracket", suffix: "/bracket" });
-  } else {
+  if (!isKnockout) {
     // Crosstable for Swiss/RR/WAM and their team variants — KO has no
     // meaningful pairings matrix and uses the bracket instead.
-    tabs.push({ key: "crosstable", suffix: "/crosstable" });
+    // WAM groups with a knockout each have their trees there.
+    tabs.push(groupKnockout ? { key: "bracket", suffix: "/crosstable" } : { key: "crosstable", suffix: "/crosstable" });
     if (hasKnockoutStage) tabs.push({ key: "bracket", suffix: "/bracket" });
   }
+  if (hasHallPlan) tabs.push({ key: "hall", suffix: "/hall" });
   tabs.push({ key: "players", suffix: "/players" });
-  if (leagueDivision) tabs.push({ key: "statistics", suffix: "/statistics" });
+  // The biggest upsets; a league division has its own statistics.
+  tabs.push(leagueDivision ? { key: "statistics", suffix: "/statistics" } : { key: "upsets", suffix: "/upsets" });
+  if (ratedNational) tabs.push({ key: "dwz", suffix: "/dwz" });
   if (hasPhotos) tabs.push({ key: "photos", suffix: "/photos" });
   tabs.push({ key: "activity", suffix: "/activity" });
   if (registrationOpen) tabs.push({ key: "register", suffix: "/register" });

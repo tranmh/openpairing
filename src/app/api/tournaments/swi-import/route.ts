@@ -6,7 +6,7 @@ import { inferTournamentStatus, type TrfImportInput } from "@/lib/trf/transform"
 import { persistTrfImportInput } from "@/lib/ingest/persist";
 import { errorResponse } from "@/lib/api-error";
 import { getTranslations } from "next-intl/server";
-import { authed, isRouteExit, route, validate } from "@/lib/api/route";
+import { authed, isRouteExit, route, validate, readForm } from "@/lib/api/route";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -39,7 +39,7 @@ export const POST = route(
         });
       }
 
-      const formData = await request.formData();
+      const formData = await readForm(request);
       const file = formData.get("file");
       if (!(file instanceof File)) {
         return NextResponse.json({ error: tApi("missingFile") }, { status: 400 });

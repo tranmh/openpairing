@@ -14,7 +14,6 @@ export const contentVi: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Trang công khai của giải đấu",
-      "icon": "🌐",
       "items": [
         {
           "title": "Bảng xếp hạng trực tiếp",
@@ -62,7 +61,6 @@ export const contentVi: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Màn hình kiosk tại phòng thi đấu",
-      "icon": "📺",
       "items": [
         {
           "title": "Kiosk là gì?",
@@ -89,7 +87,6 @@ export const contentVi: HelpContent = {
     {
       "id": "online-registration",
       "title": "Đăng ký trực tuyến",
-      "icon": "📝",
       "items": [
         {
           "title": "Tự đăng ký",
@@ -111,7 +108,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-portal",
       "title": "Cổng kỳ thủ và tài khoản",
-      "icon": "🔑",
       "items": [
         {
           "title": "Truy cập bằng liên kết đăng nhập (magic link)",
@@ -122,7 +118,7 @@ export const contentVi: HelpContent = {
           "content": "Trong cánh cổng, bạn có thể thấy sự kết hợp, kết quả, và hiện tại. Theo dõi suốt giải đấu."
         },
         {
-          "title": "Tài khoản kỳ thủ (PLAYER)",
+          "title": "Tài khoản kỳ thủ",
           "content": "Đăng ký cho một giải đấu tự động tạo ra một tài khoản không có mật khẩu cho bạn. Ký tên vào /login với liên kết ma thuật đến email của bạn — không mật khẩu và không có bước đăng nhập riêng.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-profile",
       "title": "Hồ sơ kỳ thủ công khai",
-      "icon": "🪪",
       "items": [
         {
           "title": "Trang hồ sơ /public/players/…",
@@ -183,7 +178,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Điểm nổi bật, lời nhắc và báo cáo",
-      "icon": "✨",
       "items": [
         {
           "title": "Điểm nổi bật và thẻ chia sẻ",
@@ -230,7 +224,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Dữ liệu và quyền của bạn (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Xuất dữ liệu",
@@ -251,7 +244,6 @@ export const contentVi: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Điểm danh",
-      "icon": "✅",
       "items": [
         {
           "title": "Điểm danh bằng mã QR",
@@ -262,7 +254,6 @@ export const contentVi: HelpContent = {
     {
       "id": "result-submission",
       "title": "Báo kết quả",
-      "icon": "📊",
       "items": [
         {
           "title": "Báo kết quả",
@@ -294,7 +285,6 @@ export const contentVi: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Bảng xếp hạng và hệ số phụ",
-      "icon": "🏆",
       "items": [
         {
           "title": "Thứ hạng được tính thế nào?",
@@ -339,7 +329,6 @@ export const contentVi: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Đọc bảng chéo",
-      "icon": "📋",
       "items": [
         {
           "title": "Bảng chéo cho thấy gì?",
@@ -350,7 +339,6 @@ export const contentVi: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Giải đấu nhiều giai đoạn",
-      "icon": "🔗",
       "items": [
         {
           "title": "Vòng loại và vòng chung kết trong một giải đấu",
@@ -384,7 +372,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Bảng xếp hạng và thống kê kỳ thủ",
-      "icon": "🧮",
       "items": [
         {
           "title": "Xếp hạng từ DWZ và Elo",
@@ -434,7 +421,6 @@ export const contentVi: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Câu lạc bộ và thống kê tổng thể",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Danh mục câu lạc bộ",
@@ -465,7 +451,6 @@ export const contentVi: HelpContent = {
     {
       "id": "more-features",
       "title": "Thêm tính năng cho kỳ thủ",
-      "icon": "✨",
       "items": [
         {
           "title": "Giải đấu loại trực tiếp",
@@ -546,7 +531,6 @@ export const contentVi: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Tạo giải đấu",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Thể thức giải đấu",
@@ -583,7 +567,6 @@ export const contentVi: HelpContent = {
     {
       "id": "events",
       "title": "Sự kiện",
-      "icon": "📅",
       "items": [
         {
           "title": "Một sự kiện là gì?",
@@ -617,7 +600,6 @@ export const contentVi: HelpContent = {
     {
       "id": "player-management",
       "title": "Quản lý kỳ thủ",
-      "icon": "👥",
       "items": [
         {
           "title": "Thêm kỳ thủ",
@@ -651,7 +633,6 @@ export const contentVi: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Danh sách hệ số",
-      "icon": "📊",
       "items": [
         {
           "title": "Danh sách FIDE",
@@ -674,7 +655,6 @@ export const contentVi: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Cập nhật hệ số trong giải đấu",
-      "icon": "🪜",
       "items": [
         {
           "title": "Hệ số khi bắt đầu được cố định (DWZ của giải)",
@@ -721,7 +701,6 @@ export const contentVi: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Chương trình xếp cặp",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentVi: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Hệ số phụ",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Cấu hình",
@@ -765,7 +743,6 @@ export const contentVi: HelpContent = {
     {
       "id": "round-management",
       "title": "Quản lý vòng đấu",
-      "icon": "🔄",
       "items": [
         {
           "title": "Tạo vòng đấu và xếp cặp",
@@ -806,7 +783,6 @@ export const contentVi: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Chế độ nhập kết quả",
-      "icon": "📝",
       "items": [
         {
           "title": "Trọng tài phê duyệt",
@@ -832,7 +808,6 @@ export const contentVi: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Giải đấu đồng đội",
-      "icon": "🏅",
       "items": [
         {
           "title": "Quản lý đội",
@@ -855,7 +830,6 @@ export const contentVi: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Hạng mục và giải thưởng",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Nhóm tuổi (trẻ)",
@@ -894,7 +868,6 @@ export const contentVi: HelpContent = {
     {
       "id": "registration-management",
       "title": "Quản lý đăng ký",
-      "icon": "📋",
       "items": [
         {
           "title": "Quản lý đăng ký trực tuyến",
@@ -914,7 +887,6 @@ export const contentVi: HelpContent = {
     {
       "id": "publishing",
       "title": "Công bố",
-      "icon": "🌐",
       "items": [
         {
           "title": "Công bố một giải đấu",
@@ -937,7 +909,6 @@ export const contentVi: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Báo cáo và xuất dữ liệu",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Bảng chéo",
@@ -963,7 +934,6 @@ export const contentVi: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Thiết lập kiosk (màn hình phòng thi đấu)",
-      "icon": "📺",
       "items": [
         {
           "title": "Trang thiết lập",
@@ -1001,7 +971,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Xuất DWZ, TRF & SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Xuất DWZ (XML Wertungsportal)",
@@ -1032,7 +1001,6 @@ export const contentVi: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Sao lưu và tiện ích",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Sao lưu giải đấu",
@@ -1058,7 +1026,6 @@ export const contentVi: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Giải đấu WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Phân nhóm",
@@ -1086,7 +1053,6 @@ export const contentVi: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Giải đấu loại trực tiếp",
-      "icon": "🥇",
       "items": [
         {
           "title": "Xếp hạt giống và tạo nhánh đấu",
@@ -1112,7 +1078,6 @@ export const contentVi: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Cộng tác viên và quyền hạn",
-      "icon": "🤝",
       "items": [
         {
           "title": "Mời cộng tác viên",
@@ -1140,7 +1105,6 @@ export const contentVi: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Nhập và cập nhật từ tệp SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "Tệp nào?",
@@ -1170,7 +1134,6 @@ export const contentVi: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Tạo giải đấu từ TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Nhập TRF của FIDE",
@@ -1200,7 +1163,6 @@ export const contentVi: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Hồ sơ trọng tài công khai",
-      "icon": "🪪",
       "items": [
         {
           "title": "Trang hồ sơ /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentVi: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Vùng nguy hiểm (Đặt lại và xóa)",
-      "icon": "💣",
       "items": [
         {
           "title": "Ai có thể làm gì?",
@@ -1271,7 +1232,6 @@ export const contentVi: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Giải đấu nhiều giai đoạn: xây dựng chuỗi giai đoạn",
-      "icon": "🔗",
       "items": [
         {
           "title": "Giai đoạn là gì?",
@@ -1285,8 +1245,7 @@ export const contentVi: HelpContent = {
           "title": "Tạo chuỗi giai đoạn trong trình hướng dẫn",
           "content": "Bước loại của trình hướng dẫn cung cấp thẻ 'Nhiều giai đoạn'. Sau đó, trình tạo giai đoạn sẽ xuất hiện: một thẻ cho mỗi giai đoạn có tên, hệ thống, số vòng và khối cấu hình có thể thu gọn, có thể sắp xếp lại bằng cách kéo và thả. Mọi thẻ ngoại trừ thẻ cuối cùng đều có một dải chuyển tiếp; cái cuối cùng được gắn huy hiệu là thứ hạng cuối cùng.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentVi: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Giải đấu nhiều giai đoạn: chuyển tiếp và xếp hạng chung cuộc",
-      "icon": "🏁",
       "items": [
         {
           "title": "Thanh tiến trình giai đoạn",
@@ -1385,7 +1343,6 @@ export const contentVi: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Các biến thể loại trực tiếp: loại kép và đấu phụ",
-      "icon": "🌳",
       "items": [
         {
           "title": "Loại trực tiếp đơn và loại kép",
@@ -1416,7 +1373,7 @@ export const contentVi: HelpContent = {
         },
         {
           "title": "Một vòng đấu phụ diễn ra thế nào",
-          "content": "Khi bạn tạo vòng tiếp theo, hệ thống sẽ tạo một vòng tiebreak riêng biệt chỉ dành cho các trận đấu hòa - chỉ bao gồm các cặp bị ảnh hưởng và được gắn nhãn theo giai đoạn của nó (vòng playoff nhanh, trận playoff chớp nhoáng, trận armageddon). Chơi vòng đó, sau đó tạo lại vòng tiếp theo. Đối với các đội, chơi lại nhanh và cờ chớp đấu trên tất cả các bàn trong khi armageddon chỉ có bàn 1, với tỷ lệ hòa thuộc về đội khách."
+          "content": "Khi bạn tạo vòng tiếp theo, hệ thống sẽ tạo một vòng tiebreak riêng biệt chỉ dành cho các trận đấu hòa - chỉ bao gồm các cặp bị ảnh hưởng và được gắn nhãn theo giai đoạn của nó (vòng playoff nhanh, trận playoff chớp nhoáng, trận armageddon). Chơi vòng đó, sau đó tạo lại vòng tiếp theo. Đối với các đội, chơi lại nhanh và cờ chớp đấu trên tất cả các bàn trong khi armageddon chỉ có bàn 1, với tỷ lệ hòa thuộc về đội khách. Ở giải cá nhân, vòng này tự động được tạo ngay khi trận đấu hòa."
         },
         {
           "title": "Phân định các trận hòa thủ công",
@@ -1439,7 +1396,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: danh sách, xem trước và tệp báo cáo",
-      "icon": "🧾",
       "items": [
         {
           "title": "Danh sách DWZ đến từ đâu",
@@ -1493,7 +1449,6 @@ export const contentVi: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Trình hướng dẫn và chế độ chuyên gia",
-      "icon": "🧭",
       "items": [
         {
           "title": "Trình hướng dẫn từng bước",
@@ -1518,7 +1473,6 @@ export const contentVi: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Phát sóng trực tiếp ván đấu",
-      "icon": "🎥",
       "items": [
         {
           "title": "Ba loại nguồn",
@@ -1564,7 +1518,6 @@ export const contentVi: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Hình ảnh, ảnh chụp và văn bản giải đấu",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Ảnh bìa và thư viện ảnh",
@@ -1600,7 +1553,6 @@ export const contentVi: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Nhật ký hoạt động và khiếu nại kết quả",
-      "icon": "📜",
       "items": [
         {
           "title": "Lịch sử giải đấu",
@@ -1632,7 +1584,6 @@ export const contentVi: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Sao lưu, khôi phục và nhập",
-      "icon": "💾",
       "items": [
         {
           "title": "Điểm khôi phục tự động",
@@ -1666,7 +1617,6 @@ export const contentVi: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Bật và chọn chế độ",
@@ -1694,15 +1644,7 @@ export const contentVi: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Thêm công cụ cho ngày giải đấu",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Xem giải đấu của trọng tài khác",
-          "content": "Với tư cách là trọng tài, bạn có thể đọc mọi giải đấu trên nền tảng — tổng quan, kỳ thủ, đội, cặp đấu, bảng xếp hạng, báo cáo và cài đặt dưới dạng bề mặt chỉ xem, cùng với xuất dữ liệu TRF, DWZ và Excel. Các khu vực có dữ liệu cá nhân hoặc nhạy cảm được ẩn: nhật ký hoạt động, danh sách cộng tác viên, bản sao lưu, đăng ký, đăng ký, phương tiện và tranh chấp. Bạn không thể thay đổi bất cứ điều gì - điều đó đòi hỏi quyền sở hữu hoặc sự hợp tác.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Bảng điểm danh và QR",
           "content": "Khi tính năng đăng ký được bật, bảng điều khiển sẽ tính số kỳ thủ đã đăng ký, đang chờ xử lý và tổng số kỳ thủ, đồng thời hiển thị phương pháp cho mỗi mục nhập. 'Quét mã QR' kiểm tra kỳ thủ thông qua camera (mã được ký và xác minh phía máy chủ). 'Đánh dấu những người vắng mặt không hoạt động' gắn cờ mọi kỳ thủ chưa đăng ký là không hoạt động trong một lần, vì vậy họ không được ghép nối.",
@@ -1736,7 +1678,6 @@ export const contentVi: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Kiểm tra trước vòng 1 và công cụ hỗ trợ UX",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Cảnh báo sắp xếp trước vòng 1",
@@ -1771,7 +1712,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Tổng quan bảng quản trị",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Truy cập qua /admin",
@@ -1785,9 +1725,6 @@ export const contentVi: HelpContent = {
           "title": "Vai trò và quyền hạn",
           "content": "Năm vai trò, thấp nhất để truy cập cao nhất: lookER (phục vụ cho một vai trò chỉ đọc trong tương lai; không thể được chỉ định trong bản phát hành này). PLAYER (dữ liệu kỳ thủ chủ + đọc; có thể giữ hàng đa liên kết với nhau thay mặt trẻ em hoặc tập sự). ARBITER (trước kia là giải đấu + hợp tác). ADMIN (tất cả các giải đấu/thời gian/thời gian, quản lý người dùng cho các vai trò không phải là tối ưu). SUPS ADMIN (tất cả mọi thứ trên, cộng với việc khuyến khích những người khác vào bộ điều khiển, truy cập vào /api/admin/ System, và những công việc phá hủy như dự phòng). Chỉ có một SORDMIN có sẵn mới có thể cung cấp ADMIN hoặc SUPADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Đăng nhập thay người dùng",
-      "icon": "🎭",
       "items": [
         {
           "title": "Đăng nhập với tư cách người dùng khác",
@@ -1822,7 +1758,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-users",
       "title": "Quản lý người dùng",
-      "icon": "👤",
       "items": [
         {
           "title": "Liệt kê và tạo người dùng",
@@ -1848,7 +1783,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Tác vụ và kích hoạt thủ công",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Chạy tác vụ",
@@ -1879,7 +1813,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-system",
       "title": "Trạng thái hệ thống",
-      "icon": "📈",
       "items": [
         {
           "title": "Cơ sở dữ liệu và migration",
@@ -1905,7 +1838,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Thông báo lỗi",
-      "icon": "📧",
       "items": [
         {
           "title": "Người nhận",
@@ -1945,7 +1877,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Danh mục, bảng xếp hạng và nhật ký kiểm tra",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Các tab quản trị khác",
@@ -1975,7 +1906,6 @@ export const contentVi: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Nhập danh sách hệ số (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Tiếp tục sau khi thất bại một phần",
@@ -1999,7 +1929,6 @@ export const contentVi: HelpContent = {
     {
       "id": "mcp",
       "title": "Trợ lý AI (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Máy chủ MCP cung cấp những gì",
@@ -2043,7 +1972,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Cấu trúc dự án và quy ước",
-      "icon": "📁",
       "items": [
         {
           "title": "Thư mục",
@@ -2062,7 +1990,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Script NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Cơ sở dữ liệu và Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Tạo migration",
@@ -2108,7 +2034,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Kiểm thử",
-      "icon": "🧪",
       "items": [
         {
           "title": "Thiết lập Vitest",
@@ -2135,7 +2060,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Điểm mở rộng",
-      "icon": "🧩",
       "items": [
         {
           "title": "Thêm chương trình xếp cặp",
@@ -2154,7 +2078,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Quốc tế hóa",
-      "icon": "🌍",
       "items": [
         {
           "title": "Thiết lập next-intl",
@@ -2169,7 +2092,6 @@ export const contentVi: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentation và xác thực",
-      "icon": "🔬",
       "items": [
         {
           "title": "Hook khởi động máy chủ",

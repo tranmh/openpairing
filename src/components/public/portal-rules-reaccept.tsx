@@ -39,7 +39,7 @@ export function PortalRulesReaccept({ slugOrId, playerId, rulesText, rulesUrl, r
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
         </DialogHeader>
-        <p style={{ fontSize: 13, lineHeight: 1.55 }}>
+        <p style={{ fontSize: "0.8125rem", lineHeight: 1.55 }}>
           {t("body", { version: rulesVersion })}
         </p>
         {rulesText && (
@@ -50,7 +50,7 @@ export function PortalRulesReaccept({ slugOrId, playerId, rulesText, rulesUrl, r
               border: "1px solid var(--bg-rule)",
               background: "var(--bg-bg2)",
               padding: 12,
-              fontSize: 13,
+              fontSize: "0.8125rem",
               whiteSpace: "pre-wrap",
             }}
           >
@@ -58,7 +58,7 @@ export function PortalRulesReaccept({ slugOrId, playerId, rulesText, rulesUrl, r
           </div>
         )}
         {rulesUrl && (
-          <p style={{ fontSize: 13 }}>
+          <p style={{ fontSize: "0.8125rem" }}>
             <a
               href={rulesUrl}
               target="_blank"

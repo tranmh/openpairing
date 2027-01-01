@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { LandingFilterBar, type FilterState } from "./landing-filter-bar";
 import { LandingGrid } from "./landing-grid";
 import { LandingViewToggle } from "./landing-view-toggle";
@@ -27,6 +29,7 @@ interface LandingExplorerProps {
 
 export function LandingExplorer({ initial }: LandingExplorerProps) {
   const router = useRouter();
+  const tNearby = useTranslations("nearby");
   const searchParams = useSearchParams();
 
   const filter = useMemo(() => parseFilter(searchParams), [searchParams]);
@@ -98,6 +101,9 @@ export function LandingExplorer({ initial }: LandingExplorerProps) {
         facets={data.facets}
         totalFound={data.total}
       />
+      <p style={{ margin: "0 0 12px", fontSize: "0.8125rem" }}>
+        <Link href="/public/tournaments-nearby" data-testid="nearby-link" style={{ textDecoration: "underline" }}>{tNearby("title")}</Link>
+      </p>
       <LandingViewToggle view={view} onChange={setView} />
       {view === "map" ? (
         <LandingMap filter={filter} />

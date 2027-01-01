@@ -1,7 +1,10 @@
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE, mainSqlFragment } from "@/lib/main-tournament/where";
+import { Prisma } from "@/generated/prisma/client";
 import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { getStandingsSnapshot } from "@/lib/kiosk/snapshots";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { movedOutRowSql } from "@/lib/event/moved-out";
 import type {
   ActivityItem,
@@ -41,8 +44,8 @@ async function loadLandingStatsUncached(): Promise<PublicStats> {
     biggestRow,
     organizerRows,
   ] = await Promise.all([
-    db.tournament.count({ where: { ...PUBLISHED_TOURNAMENT_WHERE } }),
-    db.player.count({ where: { tournament: { ...PUBLISHED_TOURNAMENT_WHERE } } }),
+    db.tournament.count({ where: { ...LISTED_TOURNAMENT_WHERE } }),
+    db.player.count({ where: { tournament: { ...LISTED_TOURNAMENT_WHERE } } }),
     db.pairing.count({
       where: {
         result: { not: "NOT_PLAYED" },
@@ -50,7 +53,7 @@ async function loadLandingStatsUncached(): Promise<PublicStats> {
       },
     }),
     db.tournament.findFirst({
-      where: { ...PUBLISHED_TOURNAMENT_WHERE },
+      where: { ...LISTED_TOURNAMENT_WHERE },
       select: {
         id: true,
         name: true,
@@ -61,7 +64,7 @@ async function loadLandingStatsUncached(): Promise<PublicStats> {
     }),
     db.tournament.groupBy({
       by: ["createdById"],
-      where: { ...PUBLISHED_TOURNAMENT_WHERE },
+      where: { ...LISTED_TOURNAMENT_WHERE },
       _count: { _all: true },
       orderBy: { _count: { createdById: "desc" } },
       take: 1,
@@ -97,7 +100,7 @@ async function loadLandingStatsUncached(): Promise<PublicStats> {
 async function loadLandingActivityUncached(): Promise<ActivityItem[]> {
   const [created, completedTournaments, completedRounds] = await Promise.all([
     db.tournament.findMany({
-      where: { ...PUBLISHED_TOURNAMENT_WHERE },
+      where: { ...LISTED_TOURNAMENT_WHERE },
       select: {
         id: true,
         name: true,
@@ -110,7 +113,7 @@ async function loadLandingActivityUncached(): Promise<ActivityItem[]> {
       take: ACTIVITY_SCAN,
     }),
     db.tournament.findMany({
-      where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "COMPLETED" },
+      where: { ...LISTED_TOURNAMENT_WHERE, ...ALL_STAGES_COMPLETED },
       select: { id: true, name: true, publicSlug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
       take: ACTIVITY_SCAN,
@@ -232,7 +235,7 @@ async function loadLandingLeaderboardsUncached(): Promise<LeaderboardEntry[]> {
       GROUP BY "playerId"
     ),
     name_events AS (
-      SELECT pl.name, COUNT(DISTINCT pl."tournamentId")::bigint AS events
+      SELECT pl.name, COUNT(DISTINCT COALESCE((SELECT sl."mainId" FROM "TournamentFollowUp" sl WHERE sl."targetId" = pl."tournamentId"), pl."tournamentId"))::bigint AS events
       FROM "Player" pl
       JOIN "Tournament" t ON t.id = pl."tournamentId"
       WHERE t."visibility" = 'PUBLISHED'
@@ -278,7 +281,7 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
       player: {
         select: {
           name: true,
-          tournament: { select: { name: true, publicSlug: true } },
+          tournament: { select: { id: true, name: true, publicSlug: true } },
         },
       },
     },
@@ -288,6 +291,7 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
     type: r.type,
     payload: (r.payload ?? {}) as Record<string, unknown>,
     playerName: r.player.name,
+    tournamentId: r.player.tournament.id,
     tournamentName: r.player.tournament.name,
     publicSlug: r.player.tournament.publicSlug,
     at: r.createdAt.toISOString(),
@@ -295,8 +299,10 @@ async function loadLandingHighlightsUncached(): Promise<LandingHighlight[]> {
 }
 
 async function loadLiveStandingsUncached(): Promise<LiveStanding[]> {
+  const liveIds = await loadLiveTournamentIds();
+  if (liveIds.size === 0) return [];
   const tournaments = await db.tournament.findMany({
-    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "IN_PROGRESS" },
+    where: { ...PUBLISHED_TOURNAMENT_WHERE, id: { in: [...liveIds] }, status: "IN_PROGRESS" },
     orderBy: { players: { _count: "desc" } },
     take: LIVE_LIMIT,
     select: { id: true, name: true, publicSlug: true },
@@ -349,8 +355,8 @@ async function loadTournamentTimeseriesUncached(): Promise<
     SELECT
       date_trunc('month', "createdAt" AT TIME ZONE 'UTC') AS month,
       COUNT(*)::bigint AS count
-    FROM "Tournament"
-    WHERE "createdAt" >= date_trunc('month', now() AT TIME ZONE 'UTC') - interval '11 months'
+    FROM "Tournament" t
+    WHERE ${Prisma.raw(mainSqlFragment("t"))} AND "createdAt" >= date_trunc('month', now() AT TIME ZONE 'UTC') - interval '11 months'
       AND "visibility" = 'PUBLISHED'
       AND "isTestCopy" = false
     GROUP BY month
@@ -394,13 +400,13 @@ export const loadLandingLeaderboards = unstable_cache(
 
 export const loadLandingHighlights = unstable_cache(
   loadLandingHighlightsUncached,
-  ["landing:highlights:v1"],
+  ["landing:highlights:v2"],
   { tags: [HIGHLIGHTS_TAG], revalidate: 60 },
 );
 
 export const loadLiveStandings = unstable_cache(
   loadLiveStandingsUncached,
-  ["landing:live:v1"],
+  ["landing:live:v2"],
   { tags: [LIVE_STANDINGS_TAG], revalidate: 30 },
 );
 

@@ -41,7 +41,6 @@ describe("help #mcp section", () => {
     for (const [locale, content] of Object.entries(allHelpContent)) {
       const section = mcpSection(content);
       expect(section, locale).toBeDefined();
-      expect(section!.icon, locale).toBe("🔌");
     }
   });
 
@@ -99,7 +98,7 @@ describe("HelpPage renders the #mcp snippets", () => {
     ["de", contentDe],
   ] as const) {
     describe(name, () => {
-      const html = renderToStaticMarkup(<HelpPage content={content} origin={ORIGIN} />);
+      const html = renderToStaticMarkup(<HelpPage content={content} origin={ORIGIN} audience="developer" labels={{ search: "Search", noResults: "Nothing" }} />);
       const blocks = codeBlocks(html);
 
       it("renders the section anchor and one code block per snippet item", () => {
@@ -160,7 +159,7 @@ describe("HelpPage renders the #mcp snippets", () => {
       ...contentEn,
       developerSection: contentEn.developerSection.filter((s) => s.id !== "mcp"),
     };
-    const html = renderToStaticMarkup(<HelpPage content={withoutMcp} origin={ORIGIN} />);
+    const html = renderToStaticMarkup(<HelpPage content={withoutMcp} origin={ORIGIN} audience="developer" labels={{ search: "Search", noResults: "Nothing" }} />);
     expect(codeBlocks(html)).toEqual([]);
     expect(html).not.toContain('href="/account/tokens"');
   });

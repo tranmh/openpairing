@@ -45,7 +45,7 @@ export const POST = route(
       });
 
       const newTournament = await db.$transaction(async (tx) => {
-        const tournamentData = buildTournamentData(data.tournament);
+        const tournamentData = buildTournamentData(data.tournament, data.rounds);
         const tournament = await tx.tournament.create({
           data: {
             ...tournamentData,

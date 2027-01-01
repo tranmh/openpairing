@@ -67,7 +67,7 @@ export function DivisionSquadRulesSection({ values, setValue, errors }: Pick<Tou
 
   return (
     <div data-testid="division-squad-rules" style={{ marginTop: 12 }}>
-      <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+      <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
         {tLeague("division.squad.title")}
       </h6>
       {help(tLeague("division.squad.intro"))}

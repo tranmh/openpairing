@@ -84,6 +84,8 @@ export interface TrfTournamentData {
    */
   fideEventCode?: string | null;
   type?: string;
+  /** The `092` line in words, for a file that is neither a Swiss nor a round robin (format-files.ts). */
+  tournamentType?: string;
   /**
    * FIDE-mode status of the tournament (docs/plans/fide-endorsement.md,
    * Workstream A). Drives the `005` producer line's `FIDE-Mode: YES|NO`
@@ -598,9 +600,10 @@ export function buildTrfExport(
     ).length,
     numberOfTeams: 0,
     tournamentType:
-      isSystem(tournament.type, "ROUND_ROBIN")
+      tournament.tournamentType ??
+      (isSystem(tournament.type, "ROUND_ROBIN")
         ? "Individual: Round-Robin"
-        : "Individual: Swiss-System",
+        : "Individual: Swiss-System"),
     // 132 round-dates line. We have no per-round dates, so we repeat the
     // tournament start date for each round (exact for single-day events, which
     // is the common blitz/rapid case; an approximation for multi-day events).

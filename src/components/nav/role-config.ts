@@ -1,15 +1,7 @@
-export const roleLabelKey: Record<string, string> = {
-  ADMIN: "roleAdmin",
-  ARBITER: "roleArbiter",
-  PLAYER: "rolePlayer",
-  SUPER_ADMIN: "roleSuperAdmin",
-  VIEWER: "roleViewer",
-};
+import { isAdminTier } from "@/lib/roles";
 
-export const roleVariant: Record<string, "default" | "secondary" | "outline"> = {
-  ADMIN: "default",
-  ARBITER: "secondary",
-  PLAYER: "outline",
-  SUPER_ADMIN: "default",
-  VIEWER: "outline",
-};
+/** The label (namespace `nav`) of an account's role: administrators, else a user like everyone. */
+export function roleLabelKey(role: string): "roleSuperAdmin" | "roleAdmin" | "roleUser" {
+  if (role === "SUPER_ADMIN") return "roleSuperAdmin";
+  return isAdminTier(role) ? "roleAdmin" : "roleUser";
+}

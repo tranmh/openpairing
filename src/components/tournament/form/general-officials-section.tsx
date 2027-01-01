@@ -5,7 +5,7 @@ import type { TournamentFormSectionProps } from "./form-context";
 import { errMsg, help } from "./field-helpers";
 
 /** General tab: officials, location / federation, FIDE event code. */
-export function GeneralOfficialsSection({ register, errors }: TournamentFormSectionProps) {
+export function GeneralOfficialsSection({ register, errors, values }: TournamentFormSectionProps) {
   const t = useTranslations("tournament");
 
   return (
@@ -50,6 +50,12 @@ export function GeneralOfficialsSection({ register, errors }: TournamentFormSect
         <div className="bg-field">
           <label htmlFor="location" className="bg-label">{t("location")}</label>
           <input id="location" className="bg-input" {...register("location")} />
+        </div>
+        <div className="bg-field">
+          <label htmlFor="postalCode" className="bg-label">{t("postalCode")}</label>
+          <input id="postalCode" className="bg-input" inputMode="numeric" maxLength={5} style={{ maxWidth: 120 }} {...register("postalCode", { setValueAs: (v) => (typeof v === "string" && v.trim() ? v.trim() : null) })} />
+          {errMsg(errors.postalCode?.message && t("postalCodeInvalid"))}
+          {values.postalCode || /(?<!\d)\d{5}(?!\d)/.test(values.location ?? "") ? help(t("postalCodeHelp")) : <small data-testid="place-missing" style={{ color: "var(--bg-err)", fontSize: "0.6875rem", marginTop: 4 }}>{t("placeMissing")}</small>}
         </div>
       </div>
 

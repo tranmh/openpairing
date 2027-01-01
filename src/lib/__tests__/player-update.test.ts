@@ -23,7 +23,7 @@ describe("PLAYER_AUDIT_FIELDS", () => {
     expect(Object.keys(PLAYER_AUDIT_FIELDS)).toEqual([
       "name", "email", "title", "ratingNational", "ratingInternational", "fideId", "nationalId",
       "federation", "sex", "club", "clubNumber", "klassenstufe", "publicRemark", "staffRemark",
-      "pkz", "dwzIndex", "kFactor", "group", "type", "pointsAdd", "active", "birthDate",
+      "pkz", "dwzIndex", "kFactor", "group", "type", "pointsAdd", "boardNumberPair", "active", "birthDate",
     ]);
   });
 });

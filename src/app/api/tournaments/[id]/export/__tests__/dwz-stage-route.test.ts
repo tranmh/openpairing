@@ -170,9 +170,10 @@ describe("continuous game list across stages", () => {
       koTiebreakStage: null,
     });
     // Deterministic order inside a round, so two exports diff cleanly.
-    expect(select.roundsList.select.pairings.orderBy).toEqual({
-      boardNumber: "asc",
-    });
+    expect(select.roundsList.select.pairings.orderBy).toEqual([
+      { boardNumber: "asc" },
+      { koMatchNumber: "asc" },
+    ]);
     expect(
       select.roundsList.select.teamPairings.select.boardPairings.orderBy,
     ).toEqual({ boardNumber: "asc" });

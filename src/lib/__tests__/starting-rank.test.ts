@@ -29,7 +29,7 @@ describe("nextStartingRank", () => {
     const { tx, calls } = client(7);
     expect(await nextStartingRank(tx as never, "t1")).toBe(8);
     expect(calls).toEqual([
-      'SELECT "status", "name", "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]',
+      'SELECT "status", "name", "type", "isMatch" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE ["t1"]',
       'aggregate {"where":{"tournamentId":"t1"},"_max":{"startingRank":true}}',
     ]);
   });
@@ -55,7 +55,7 @@ describe("nextTeamStartingRank (F-A1)", () => {
       },
     };
     expect(await nextTeamStartingRank(tx as never, "t1")).toBe(5);
-    expect(calls).toEqual(['SELECT "status", "name", "type" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE', "team.aggregate"]);
+    expect(calls).toEqual(['SELECT "status", "name", "type", "isMatch" FROM "Tournament" WHERE "id" = ? FOR NO KEY UPDATE', "team.aggregate"]);
   });
 });
 

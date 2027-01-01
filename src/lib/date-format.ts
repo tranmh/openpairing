@@ -48,17 +48,15 @@ export function formatDateISO(d: Date): string {
 }
 
 /**
- * Format a Date as "DD Mon YYYY" in en-GB (e.g. "15 Mar 2026"). Used by the
- * printed reports (report header, arbiter report, IT1, IT3, player cards).
- *
- * Unlike the helpers above this reads LOCAL time (`toLocaleDateString` without
- * a time zone), exactly as the five report copies it replaces did; making it
- * UTC-safe would be a behaviour change of its own.
+ * Format a Date as "DD Mon YYYY" in en-GB (e.g. "15 Mar 2026"), UTC-safe.
+ * Only for the FIDE forms IT1 and IT3, which are English in every language;
+ * what a reader sees in their own language goes through `locale-format.ts`.
  */
 export function formatDateShortMonth(date: Date): string {
   return date.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    timeZone: "UTC",
   });
 }

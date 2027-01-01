@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Globe } from "lucide-react";
@@ -29,6 +29,7 @@ interface LanguageSwitcherProps {
 // scales cleanly, stays keyboard-accessible, and renders a usable picker on
 // mobile without bespoke menu code.
 export function LanguageSwitcher({ tone = "dark" }: LanguageSwitcherProps) {
+  const t = useTranslations("a11y");
   const locale = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -45,14 +46,14 @@ export function LanguageSwitcher({ tone = "dark" }: LanguageSwitcherProps) {
       <Globe
         aria-hidden
         className={cn("h-4 w-4", tone === "panel" && "text-muted-foreground")}
-        style={tone === "dark" ? { color: "#bdb6a3" } : undefined}
+        style={tone === "dark" ? { color: "var(--bg-soft-on-dark)" } : undefined}
       />
-      <span className="sr-only">Language</span>
+      <span className="sr-only">{t("language")}</span>
       <select
         value={locale}
         disabled={isPending}
         onChange={(e) => switchLocale(e.target.value as Locale)}
-        aria-label="Language"
+        aria-label={t("language")}
         // Inline colors (dark tone only) so the switcher stays readable inside
         // the dark top bar (`.bg-top`). The shadcn foreground tokens render
         // near-black-on-near-black (contrast ~1.08:1, a WCAG 2 AA serious

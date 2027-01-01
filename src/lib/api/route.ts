@@ -255,6 +255,15 @@ export async function readJson(
   }
 }
 
+/** `await request.formData()`; a body that is no form exits with 400. */
+export async function readForm(request: Pick<Request, "formData">): Promise<FormData> {
+  try {
+    return await request.formData();
+  } catch {
+    fail(400, { ns: "tournamentApi", key: "uploadInvalidFormData" });
+  }
+}
+
 /** `schema.safeParse(data)`; failure exits with 400 `{ error: t(msg), details: issues }`. */
 export function validate<S extends ZodType>(schema: S, data: unknown, msg: ValidationMsg): output<S> {
   const parsed = schema.safeParse(data);

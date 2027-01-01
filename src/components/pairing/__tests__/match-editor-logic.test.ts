@@ -117,7 +117,7 @@ describe("teamPairingsDiff", () => {
 });
 
 describe("koPairingsBody", () => {
-  test("replaces every row; games alternate colours; a bye is one row; boards in editor order", () => {
+  test("replaces every row; games alternate colours; a bye is one row; a board per match in editor order", () => {
     const rows = ["old1", "old2"].map((id, i) => ({
       id,
       boardNumber: i + 1,
@@ -132,8 +132,8 @@ describe("koPairingsBody", () => {
       deletions: ["old1", "old2"],
       additions: [
         { whitePlayerId: "p", blackPlayerId: "q", boardNumber: 1 },
-        { whitePlayerId: "q", blackPlayerId: "p", boardNumber: 2 },
-        { whitePlayerId: "r", blackPlayerId: null, boardNumber: 3 },
+        { whitePlayerId: "q", blackPlayerId: "p", boardNumber: 1 },
+        { whitePlayerId: "r", blackPlayerId: null, boardNumber: 2 },
       ],
     });
   });
@@ -230,15 +230,15 @@ describe("locked matches (a round with results)", () => {
     const local = [m(null, "t", "u"), { ...m("k1", "p", "q"), locked: true }, m("k3", "r", "s")];
     expect(koPairingsBody(rows, local, 2)).toEqual({
       updates: [
-        { pairingId: "k1", whitePlayerId: "p", blackPlayerId: "q", boardNumber: 3 },
-        { pairingId: "k2", whitePlayerId: "q", blackPlayerId: "p", boardNumber: 4 },
+        { pairingId: "k1", whitePlayerId: "p", blackPlayerId: "q", boardNumber: 2 },
+        { pairingId: "k2", whitePlayerId: "q", blackPlayerId: "p", boardNumber: 2 },
       ],
       deletions: ["k3", "k4"],
       additions: [
         { whitePlayerId: "t", blackPlayerId: "u", boardNumber: 1 },
-        { whitePlayerId: "u", blackPlayerId: "t", boardNumber: 2 },
-        { whitePlayerId: "r", blackPlayerId: "s", boardNumber: 5 },
-        { whitePlayerId: "s", blackPlayerId: "r", boardNumber: 6 },
+        { whitePlayerId: "u", blackPlayerId: "t", boardNumber: 1 },
+        { whitePlayerId: "r", blackPlayerId: "s", boardNumber: 3 },
+        { whitePlayerId: "s", blackPlayerId: "r", boardNumber: 3 },
       ],
     });
   });

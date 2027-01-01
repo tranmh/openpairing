@@ -88,6 +88,9 @@ exports[`FIDE mode (MANUAL_PAIRING) > ACTIVE with breakGlass: the revoke after t
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -189,6 +192,9 @@ exports[`FIDE mode (MANUAL_PAIRING) > ACTIVE with breakGlass: the revoke after t
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -290,6 +296,9 @@ exports[`FIDE mode (MANUAL_PAIRING) > ACTIVE with breakGlass: the revoke after t
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -441,6 +450,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -542,6 +554,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "B",
@@ -643,6 +658,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -744,6 +762,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "D",
@@ -786,6 +807,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 2,
         "homeTeam": {
           "id": "E",
@@ -828,6 +852,9 @@ exports[`KNOCKOUT_TEAM > an added match is koGamesPerMatch game rows sharing a s
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 2,
         "homeTeam": {
           "id": "F",
@@ -965,6 +992,9 @@ exports[`KNOCKOUT_TEAM > deleting a match removes all of its game rows; the late
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -1066,6 +1096,9 @@ exports[`KNOCKOUT_TEAM > deleting a match removes all of its game rows; the late
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "F",
@@ -1167,6 +1200,9 @@ exports[`KNOCKOUT_TEAM > deleting a match removes all of its game rows; the late
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -1268,6 +1304,9 @@ exports[`KNOCKOUT_TEAM > deleting a match removes all of its game rows; the late
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "D",
@@ -1412,6 +1451,9 @@ exports[`TEAM_WITHDRAWN > acknowledged (?ack=): teams locked, reinstated and aud
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -1513,6 +1555,9 @@ exports[`TEAM_WITHDRAWN > acknowledged (?ack=): teams locked, reinstated and aud
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -1614,6 +1659,9 @@ exports[`TEAM_WITHDRAWN > acknowledged (?ack=): teams locked, reinstated and aud
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -1997,6 +2045,9 @@ exports[`matches with an entered board result are locked (PAIRING_HAS_RESULT) > 
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -2098,6 +2149,9 @@ exports[`matches with an entered board result are locked (PAIRING_HAS_RESULT) > 
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -2297,6 +2351,9 @@ exports[`matches with an entered board result are locked (PAIRING_HAS_RESULT) > 
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -2506,6 +2563,9 @@ exports[`the write sequence > Chess960 GAME mode: the stamp after the match writ
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -2607,6 +2667,9 @@ exports[`the write sequence > Chess960 GAME mode: the stamp after the match writ
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -2708,6 +2771,9 @@ exports[`the write sequence > Chess960 GAME mode: the stamp after the match writ
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -2854,6 +2920,9 @@ exports[`the write sequence > Chess960 ROUND mode: the stamp after the match wri
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -2955,6 +3024,9 @@ exports[`the write sequence > Chess960 ROUND mode: the stamp after the match wri
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -3056,6 +3128,9 @@ exports[`the write sequence > Chess960 ROUND mode: the stamp after the match wri
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -3195,6 +3270,9 @@ exports[`the write sequence > SWISS_TEAM: backup → lock → re-read → drop �
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -3296,6 +3374,9 @@ exports[`the write sequence > SWISS_TEAM: backup → lock → re-read → drop �
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "D",
@@ -3381,6 +3462,9 @@ exports[`the write sequence > SWISS_TEAM: backup → lock → re-read → drop �
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 2,
         "homeTeam": {
           "id": "F",
@@ -3528,6 +3612,9 @@ exports[`the write sequence > a deletion closes the gap: the later match is renu
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -3629,6 +3716,9 @@ exports[`the write sequence > a deletion closes the gap: the later match is renu
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",
@@ -3769,6 +3859,9 @@ exports[`the write sequence > a short roster: the boards it cannot staff are los
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "A",
@@ -3870,6 +3963,9 @@ exports[`the write sequence > a short roster: the boards it cannot staff are los
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "C",
@@ -3965,6 +4061,9 @@ exports[`the write sequence > a short roster: the boards it cannot staff are los
         "createdAt": "<Date>",
         "directorRemark": null,
         "factsChangedAt": null,
+        "gameFormat": null,
+        "gameTimeControl": null,
+        "gameWeight": null,
         "homeScore": 0,
         "homeTeam": {
           "id": "E",

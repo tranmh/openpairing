@@ -27,6 +27,8 @@ export interface KoSlotRow {
   whitePlayerId: string;
   blackPlayerId: string | null;
   koBracketSlot: number | null;
+  /** The games of one match share a board: their stored order (a new game: after them, in the order given). */
+  koMatchNumber?: number | null;
   isManual: boolean;
 }
 
@@ -63,11 +65,23 @@ export function koMatchKey(row: { whitePlayerId: string; blackPlayerId: string |
   return [row.whitePlayerId, row.blackPlayerId].sort().join("|");
 }
 
+/** Board order; the games of one match (one board) in their stored order, new ones last; then the id ("new-2" before "new-10"). */
+export function byBoardAndGame(
+  a: Pick<KoSlotRow, "id" | "boardNumber" | "koMatchNumber">,
+  b: Pick<KoSlotRow, "id" | "boardNumber" | "koMatchNumber">,
+): number {
+  return (
+    a.boardNumber - b.boardNumber ||
+    (a.koMatchNumber ?? 1e6) - (b.koMatchNumber ?? 1e6) ||
+    a.id.localeCompare(b.id, "en", { numeric: true })
+  );
+}
+
 export function assignKoSlots(
   rows: readonly KoSlotRow[],
   opts: { gamesPerMatch?: number } = {},
 ): KoSlotResult {
-  const ordered = [...rows].sort((a, b) => a.boardNumber - b.boardNumber || a.id.localeCompare(b.id));
+  const ordered = [...rows].sort(byBoardAndGame);
 
   // Group the rows into matches, in the order their first game appears.
   const groups = new Map<string, KoSlotRow[]>();

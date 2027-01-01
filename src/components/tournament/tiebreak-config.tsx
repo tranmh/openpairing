@@ -25,7 +25,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { TIEBREAK_LABELS, TIER1_TIEBREAK_TYPES, TEAM_TIEBREAK_TYPES } from "@/lib/tiebreak/types";
+import { tiebreakName as nameOf } from "@/lib/tiebreak/label-key";
+import { TIER1_TIEBREAK_TYPES, TEAM_TIEBREAK_TYPES } from "@/lib/tiebreak/types";
 import type { BuchholzParams } from "@/lib/tiebreak/types";
 import { hasLeagueTableZones, isTeamTournament } from "@/lib/tournament-types";
 import {
@@ -79,7 +80,7 @@ function SortableItem({
     opacity: isDragging ? 0.5 : 1,
   };
 
-  const tiebreakName = TIEBREAK_LABELS[config.type] ?? config.type;
+  const tiebreakName = nameOf({ type: config.type, abbreviation: config.type }, (key) => t(`labels.${key}`));
   const fieldId = useId();
   const isBuchholz =
     config.type === "BUCHHOLZ" || config.type === "BUCHHOLZ_CUT1";
@@ -138,7 +139,7 @@ function SortableItem({
             />
             {t("berlinAllMatches")}
           </label>
-          <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{t("berlinAllMatchesHelp")}</p>
+          <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">{t("berlinAllMatchesHelp")}</p>
         </div>
       )}
 
@@ -159,7 +160,7 @@ function SortableItem({
               }
               className="h-8"
             />
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("cutBestHelp")}
             </p>
           </div>
@@ -178,7 +179,7 @@ function SortableItem({
               }
               className="h-8"
             />
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("cutWorstHelp")}
             </p>
           </div>
@@ -199,7 +200,7 @@ function SortableItem({
               <option value="own_score">{t("ownScore")}</option>
               <option value="fixed">{t("fixedValue")}</option>
             </select>
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("unplayedAsHelp")}
             </p>
           </div>
@@ -362,7 +363,7 @@ export function TiebreakConfig({
             >
               <Plus className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="flex flex-col">
-                <span className="font-medium">{TIEBREAK_LABELS[type] ?? type}</span>
+                <span className="font-medium">{nameOf({ type, abbreviation: type }, (key) => t(`labels.${key}`))}</span>
                 {t.has(`descriptions.${type}`) && (
                   <span className="text-xs leading-snug text-muted-foreground">
                     {t(`descriptions.${type}`)}

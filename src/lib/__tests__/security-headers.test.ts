@@ -40,9 +40,9 @@ describe("securityHeaders", () => {
     );
   });
 
-  it("sets Permissions-Policy that disables camera, microphone, and geolocation", () => {
+  it("sets Permissions-Policy that disables camera and microphone, and keeps the position to our own pages", () => {
     expect(find(securityHeaders, "Permissions-Policy")?.value).toBe(
-      "camera=(), microphone=(), geolocation=()",
+      "camera=(), microphone=(), geolocation=(self)",
     );
   });
 

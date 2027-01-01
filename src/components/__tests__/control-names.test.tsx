@@ -46,10 +46,6 @@ const ROOTS = [join(SRC, "components"), join(SRC, "app")];
  */
 const VALUE_NAMED_DIR = "components/pairing/";
 const VALUE_NAMED: Record<string, number> = {
-  // The result select: individual pairings table, knockout round list.
-  ' className="h-8 w-28 mx-auto"': 2,
-  // A team board's result (home perspective).
-  ' className="h-7 w-28 mx-auto text-xs"': 1,
   // A team board's player, home and away column (board order).
   ' className="h-7 w-full text-xs text-left"': 2,
 };
@@ -104,8 +100,10 @@ describe("F-B3: select triggers have an accessible name", () => {
       renderToStaticMarkup(<SwissConfigFields values={{}} onChange={() => {}} />),
     ].join("");
     const triggers = html.match(/<button\b[^>]*role="combobox"[^>]*>/g) ?? [];
-    // rrMode, sortOrder, cycles · bracket, seeding, grand final · engine, algorithm, acceleration, colour
-    expect(triggers).toHaveLength(10);
+    // rrMode, sortOrder · bracket, seeding, grand final · engine, algorithm, acceleration, colour
+    expect(triggers).toHaveLength(9);
+    // The cycles are a number of any size, not a list.
+    expect(html).toMatch(/<label\b[^>]*for="[^"]+"[\s\S]*?<input\b[^>]*type="number"/);
     for (const trigger of triggers) {
       expect(trigger, trigger.slice(0, 160)).toMatch(/aria-label(?:ledby)?="[^"]+"/);
     }

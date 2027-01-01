@@ -39,7 +39,7 @@ export function ClubMapCanvas({ markers }: { markers: ClubMarker[] }) {
       />
       <MarkerClusterGroup chunkedLoading>
         {markers.map((m) => (
-          <Marker key={m.slug} position={[m.latitude, m.longitude]} icon={icon}>
+          <Marker key={m.slug} title={m.name} position={[m.latitude, m.longitude]} icon={icon}>
             <Popup>
               <strong>{m.name}</strong>
               <br />

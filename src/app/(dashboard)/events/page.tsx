@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { PageHeader } from "@/components/board-grid/page-header";
 import { canManageTournaments } from "@/lib/auth-helpers";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -31,6 +32,7 @@ export default async function EventsListPage({
   const tc = await getTranslations("common");
   const tNav = await getTranslations("nav");
   const tp = await getTranslations("pagination");
+  const format = await getFormat();
 
   const role = (session.user as { role?: string }).role;
   const canManage = canManageTournaments(role ?? "");
@@ -74,11 +76,11 @@ export default async function EventsListPage({
               }}
             >
               {events.map((evt) => {
-                const dateRange = formatDateRange(evt.dateFrom, evt.dateTo);
+                const dateRange = format.dayRange(evt.dateFrom, evt.dateTo);
                 return (
                   <div key={evt.id} className="bg-panel">
                     <div className="bg-panel-pad">
-                      <h3 style={{ margin: "0 0 4px", fontSize: 17 }}>
+                      <h3 style={{ margin: "0 0 4px", fontSize: "1.0625rem" }}>
                         <Link
                           href={`/events/${evt.id}/edit`}
                           style={{ color: "var(--bg-ink)", textDecoration: "none" }}
@@ -89,7 +91,7 @@ export default async function EventsListPage({
                       <div
                         style={{
                           color: "var(--bg-muted)",
-                          fontSize: 13,
+                          fontSize: "0.8125rem",
                           marginBottom: 14,
                         }}
                       >
@@ -101,8 +103,7 @@ export default async function EventsListPage({
                         style={{
                           display: "flex",
                           gap: 10,
-                          fontFamily: "var(--bg-mono)",
-                          fontSize: 11,
+                          fontSize: "0.6875rem",
                         }}
                       >
                         <span className="bg-tag muted">
@@ -139,7 +140,7 @@ export default async function EventsListPage({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <span style={{ color: "var(--bg-muted)" }}>
@@ -170,11 +171,4 @@ export default async function EventsListPage({
       </div>
     </div>
   );
-}
-
-function formatDateRange(from: Date | null, to: Date | null): string {
-  if (!from) return "";
-  const fmt = (d: Date) => d.toLocaleDateString();
-  if (!to || fmt(from) === fmt(to)) return fmt(from);
-  return `${fmt(from)} – ${fmt(to)}`;
 }

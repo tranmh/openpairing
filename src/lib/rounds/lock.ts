@@ -381,8 +381,8 @@ export async function lockTournamentRow(tx: Pick<Tx, "$queryRaw">, tournamentId:
 export async function lockTournamentRowForEntry(
   tx: Pick<Tx, "$queryRaw">,
   tournamentId: string,
-): Promise<{ status?: string; name?: string; type?: string } | null> {
-  const rows = await tx.$queryRaw<{ status: string; name: string; type: string }[]>`SELECT "status", "name", "type" FROM "Tournament" WHERE "id" = ${tournamentId} FOR NO KEY UPDATE`;
+): Promise<{ status?: string; name?: string; type?: string; isMatch?: boolean } | null> {
+  const rows = await tx.$queryRaw<{ status: string; name: string; type: string; isMatch: boolean }[]>`SELECT "status", "name", "type", "isMatch" FROM "Tournament" WHERE "id" = ${tournamentId} FOR NO KEY UPDATE`;
   return rows?.[0] ?? null;
 }
 

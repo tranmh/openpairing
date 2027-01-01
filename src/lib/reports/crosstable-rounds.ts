@@ -47,7 +47,7 @@ export interface CrosstableRoundsOptions {
 /** Round input of `buildCrosstableMatrix`. */
 export interface CrosstableRoundPairings {
   roundNumber: number;
-  pairings: { whitePlayerId: string; blackPlayerId: string | null; result: GameResult }[];
+  pairings: { whitePlayerId: string; blackPlayerId: string | null; result: GameResult; encounterResults?: unknown }[];
 }
 
 /** Round input of `buildTeamCrosstableMatrix`. */
@@ -86,6 +86,7 @@ export async function loadCrosstableRounds(
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
         },
       },
     },
@@ -171,7 +172,7 @@ export async function loadTeamCrosstableRounds(
 export function crosstableRoundsOf(
   rounds: readonly {
     roundNumber: number;
-    pairings: readonly { whitePlayerId: string; blackPlayerId: string | null; result: GameResult }[];
+    pairings: readonly { whitePlayerId: string; blackPlayerId: string | null; result: GameResult; encounterResults?: unknown }[];
   }[],
 ): CrosstableRoundPairings[] {
   return rounds.map((r) => ({
@@ -180,6 +181,7 @@ export function crosstableRoundsOf(
       whitePlayerId: p.whitePlayerId,
       blackPlayerId: p.blackPlayerId,
       result: p.result,
+      ...(p.encounterResults != null ? { encounterResults: p.encounterResults } : {}),
     })),
   }));
 }

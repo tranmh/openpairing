@@ -1,3 +1,4 @@
+import { stampRoundPhase } from "@/lib/match-format/stamp";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import type { Prisma, Round, Tournament } from "@/generated/prisma/client";
@@ -7,6 +8,7 @@ import { stampChess960Positions } from "@/lib/chess960";
 import { lockRound } from "@/lib/rounds/lock";
 import { cumulativeDisplayScores } from "@/lib/pairing/board-order";
 import { getByeResult } from "@/lib/pairing/converter";
+import { allocatedByeResult, pairsByTable, tableScores } from "@/lib/encounter/pairing-input";
 import { loadRegenerateHistory } from "@/lib/pairing/regenerate-history";
 import {
   assembleKeepPairedBoards,
@@ -17,7 +19,8 @@ import type { stageSwissOverridesFromConfig } from "@/lib/stages/stage-pairing-o
 import type { RoundGenerationSession, RoundTranslators } from "./round-generation/context";
 import { fireRoundPublishedEmail } from "./round-generation/notify";
 import { fireRoundChanged, snapshotRoundPush } from "@/lib/push/change";
-import { runSwissEngine, SWISS_ENGINE_PLAYER_SELECT } from "./round-generation/swiss-engine-run";
+import { SWISS_ENGINE_PLAYER_SELECT } from "./round-generation/swiss-engine-run";
+import { loadRegenerateGroups, runSwissEngineInGroups, scoreInGroups, writeSwissRoundGroups, type SwissRoundGroups } from "@/lib/swiss-groups/round";
 import { unratedPreflightAnswer } from "./round-generation/block-answer";
 import {
   makePlan,
@@ -176,7 +179,11 @@ export async function planSwissKeepPaired(args: {
     select: { player1Id: true, player2Id: true },
   });
 
-  const engineRun = await runSwissEngine({
+  const inGroups = await loadRegenerateGroups(tournament, round, args.t);
+  if (!inGroups.ok) return inGroups;
+  const { groupOf, write: groupWrite } = inGroups.groups;
+
+  const engineRun = await runSwissEngineInGroups({
     tournament,
     stageSwissOverrides,
     allPlayers,
@@ -193,7 +200,7 @@ export async function planSwissKeepPaired(args: {
         error,
         { regenerate: true },
       ),
-  });
+  }, groupOf);
   // Engine failure: nothing written yet — the arbiter's boards stay as they are.
   if (!engineRun.ok) return refused(engineRun.response);
   const { output } = engineRun;
@@ -204,10 +211,14 @@ export async function planSwissKeepPaired(args: {
     where: { tournamentId: id, roundNumber: { lt: roundNumber } },
     orderBy: { roundNumber: "asc" },
     select: {
-      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true } },
+      roundNumber: true,
+      // A round's system matters only where the table counts more than games.
+      ...(pairsByTable(tournament) ? { pairingSystem: true } : {}),
+      pairings: { select: { whitePlayerId: true, blackPlayerId: true, result: true, encounterResults: true } },
     },
   });
-  const cumulativeScoreByPlayer = cumulativeDisplayScores(roundsWithResults);
+  const cumulativeScoreByPlayer =
+    tableScores(tournament, roundsWithResults, roundNumber) ?? cumulativeDisplayScores(roundsWithResults);
   const startingRankByPlayer = new Map<string, number>();
   allPlayers.forEach((p, idx) => startingRankByPlayer.set(p.id, idx + 1));
 
@@ -216,12 +227,12 @@ export async function planSwissKeepPaired(args: {
     enginePairings: output.pairings,
     engineByes: output.byes,
     requestedByePlayerIds: selection.requestedByePlayerIds,
-    scoreOf: (pid) => cumulativeScoreByPlayer.get(pid) ?? 0,
+    scoreOf: scoreInGroups((pid) => cumulativeScoreByPlayer.get(pid) ?? 0, groupOf),
     rankOf: (pid) => startingRankByPlayer.get(pid) ?? Number.MAX_SAFE_INTEGER,
   });
 
   const keptById = new Map(selection.keptRows.map((r) => [r.id, r]));
-  const byeResult = getByeResult(tournament.pointsForBye);
+  const byeResult = allocatedByeResult(tournament);
   const requestedByeResult = getByeResult(tournament.pointsForRequestedBye);
 
   // The statements of the rebuild, and the round as it will look afterwards.
@@ -291,6 +302,7 @@ export async function planSwissKeepPaired(args: {
     ops: ops as unknown as GenerationPlan["data"][string],
     kept: selection.keptRows.filter((r) => r.blackPlayerId !== null).length,
     paired: selection.toPairPlayerIds.length,
+    ...(groupWrite ? { groupWrite } : {}),
   });
 }
 
@@ -318,6 +330,7 @@ export async function persistSwissKeepPaired(
 
   /** The rebuild itself — runs inside the transaction, under the round lock. */
   const rebuildKeepPairedRound = async (tx: Prisma.TransactionClient) => {
+    await writeSwissRoundGroups(tx, (plan.data.groupWrite as unknown as SwissRoundGroups["write"]) ?? null);
     const previousPairings = await tx.pairing.findMany({
       where: { roundId: round.id },
       orderBy: { boardNumber: "asc" },
@@ -339,6 +352,8 @@ export async function persistSwissKeepPaired(
         await tx.pairing.create({ data: { ...op.data, roundId: round.id } });
       }
     }
+
+    await stampRoundPhase(tx, tournament, round);
 
     await tx.excludedRound.updateMany({
       where: { roundId: round.id, status: "PENDING" },

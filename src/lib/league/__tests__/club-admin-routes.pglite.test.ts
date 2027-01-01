@@ -272,11 +272,12 @@ describe("another club, a captain, a revoked club admin", () => {
     await db.clubOfficial.create({ data: { userId: users.adminB.id, clubId: clubs.B, role: "CLUB_ADMIN" } });
   });
 
-  test("club data and venues: own club yes, another club no", async () => {
+  test("club data and venues: the own club; another club only as every account reads it", async () => {
     as("adminA");
     expect((await clubRoute.PUT(req("PUT", { name: "Club A renamed" }), { params: Promise.resolve({ id: clubs.A }) })).status).toBe(200);
     expect((await clubRoute.PUT(req("PUT", { name: "Club B hijacked" }), { params: Promise.resolve({ id: clubs.B }) })).status).toBe(403);
-    expect((await clubRoute.GET(req("GET"), { params: Promise.resolve({ id: clubs.B }) })).status).toBe(403);
+    const otherClub = await json(await clubRoute.GET(req("GET"), { params: Promise.resolve({ id: clubs.B }) }));
+    expect(otherClub).toMatchObject({ canEdit: false, contactsHidden: true, contactEmail: null });
     const ownClub = await json(await clubRoute.GET(req("GET"), { params: Promise.resolve({ id: clubs.A }) }));
     expect(ownClub.canEdit).toBe(true);
     expect((await db.leagueClub.findUniqueOrThrow({ where: { id: clubs.B } })).name).toBe("Club B");

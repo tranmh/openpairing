@@ -256,7 +256,7 @@ export const tools: ToolDefinition[] = [
     name: "fill_round_random",
     title: "Fill round with random results",
     description:
-      "TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results through normal result entry. All seven types: team types fill every board; KNOCKOUT / KNOCKOUT_TEAM matches never end level unless avoidTies=false. Byes untouched. Returns the seed. A real tournament: 409 FILL_RANDOM_NOT_TEST_COPY, never overridable.",
+      "TEST COPIES ONLY (copy_tournament test=true): fill the round's open games with seeded random results (all seven types; knockout matches never level unless avoidTies=false). Byes untouched. Returns the seed. Real tournament: 409 FILL_RANDOM_NOT_TEST_COPY, unless an administrator sends realTournament=true (results then count).",
     group: "rounds",
     profile: "lean",
     tier: "write",

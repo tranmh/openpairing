@@ -33,7 +33,7 @@ export function OtherScoringSection({ values, setValue, register, errors, isTeam
           : t("byeEffectivePoints", { points: effectiveByePoints(value, byePa) });
     if (!text) return null;
     return (
-      <small aria-live="polite" style={{ color: "var(--bg-accent)", fontSize: 11, marginTop: 4, fontWeight: 600 }}>
+      <small aria-live="polite" style={{ color: "var(--bg-accent)", fontSize: "0.6875rem", marginTop: 4, fontWeight: 600 }}>
         {text}
       </small>
     );

@@ -116,7 +116,7 @@ export function TransitionPolicyBadge({ policy }: { policy: TieAtCutPolicy }) {
       <span className="bg-tag" data-policy={policy}>
         {t(`transition.tieOption.${policy}`)}
       </span>
-      <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 4 }}>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 4 }}>
         {t(`transition.policyHelp.${policy}`)}
       </p>
     </div>
@@ -229,7 +229,7 @@ function RowGroup({
         <td>
           {nameOf(names, row.entrantId)}
           {row.withdrawn && (
-            <span style={{ fontSize: 11, color: "var(--bg-muted)" }}> ({withdrawnLabel})</span>
+            <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}> ({withdrawnLabel})</span>
           )}
         </td>
         <td className="center">{row.score}</td>
@@ -253,7 +253,7 @@ function RowGroup({
             colSpan={columnCount}
             style={{
               borderTop: "2px solid var(--bg-accent)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               letterSpacing: 0.6,
               textTransform: "uppercase",
               color: "var(--bg-accent)",
@@ -286,7 +286,7 @@ export function SeedingPreview({
       <h4 className="bg-h3" style={{ marginBottom: 6 }}>
         {t("transition.seedingHeading")}
       </h4>
-      <ol style={{ margin: 0, paddingLeft: 0, listStyle: "none", fontSize: 12 }}>
+      <ol style={{ margin: 0, paddingLeft: 0, listStyle: "none", fontSize: "0.75rem" }}>
         {ordered.map((slot) => (
           <li key={slot.seed}>
             {t("transition.seedRow", {
@@ -326,14 +326,14 @@ export function BracketPreview({
         {t("transition.bracketHeading")}
       </h4>
       {enlargedFrom !== undefined && (
-        <p style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 4 }}>
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 4 }}>
           {t("transition.allAdvanceNotice", {
             count: enlargedFrom,
             size: bracketSizeFor(enlargedFrom),
           })}
         </p>
       )}
-      <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", fontSize: 12 }}>
+      <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", fontSize: "0.75rem" }}>
         {pairs.map((pair) => (
           <li key={`${pair.seedA}-${pair.seedB ?? "bye"}`} data-testid="transition-bracket-pair">
             {t("transition.bracketPair", {
@@ -369,13 +369,13 @@ export function PlayoffPlanPanel({
       <h4 className="bg-h3" style={{ marginBottom: 6 }}>
         {t("transition.playoffHeading")}
       </h4>
-      <p style={{ fontSize: 12, fontWeight: 600 }}>{t("transition.playoffNotice")}</p>
-      <p style={{ fontSize: 12, color: "var(--bg-muted)" }}>
+      <p style={{ fontSize: "0.75rem", fontWeight: 600 }}>{t("transition.playoffNotice")}</p>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }}>
         {t("transition.playoffSeats", { count: playoff.disputedSeats })}
         {" · "}
         {t("transition.playoffSystem", { system: tType(playoff.pairingSystem) })}
       </p>
-      <ul style={{ margin: "6px 0 0", paddingLeft: 0, listStyle: "none", fontSize: 12 }}>
+      <ul style={{ margin: "6px 0 0", paddingLeft: 0, listStyle: "none", fontSize: "0.75rem" }}>
         {playoff.tiedEntrantIds.map((id) => (
           <li key={id} data-testid="transition-playoff-entrant">
             {nameOf(names, id)}
@@ -417,7 +417,7 @@ export function StageTransitionBody({
 
   if (state.kind === "loading") {
     return (
-      <p data-testid="transition-loading" style={{ fontSize: 13 }}>
+      <p data-testid="transition-loading" style={{ fontSize: "0.8125rem" }}>
         {t("transition.loading")}
       </p>
     );
@@ -425,7 +425,7 @@ export function StageTransitionBody({
 
   if (state.kind === "error") {
     return (
-      <p role="alert" data-testid="transition-error" style={{ color: "var(--bg-err)", fontSize: 13 }}>
+      <p role="alert" data-testid="transition-error" style={{ color: "var(--bg-err)", fontSize: "0.8125rem" }}>
         {state.message}
       </p>
     );
@@ -441,10 +441,10 @@ export function StageTransitionBody({
     const status = overrideStatus(selected, expected, rows, overrideQuotaOf(state.conflict));
     return (
       <div style={{ display: "grid", gap: 10 }}>
-        <p role="alert" data-testid="transition-override-required" style={{ fontSize: 13 }}>
+        <p role="alert" data-testid="transition-override-required" style={{ fontSize: "0.8125rem" }}>
           {state.conflict.error}
         </p>
-        <p style={{ fontSize: 12, color: "var(--bg-muted)" }}>
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }}>
           {t("transition.overrideRequired", { expected })}
         </p>
         {state.conflict.rule && <TransitionPolicyBadge policy={state.conflict.rule.tieAtCut} />}
@@ -479,12 +479,12 @@ export function StageTransitionBody({
       <TransitionPolicyBadge policy={preview.policy} />
 
       {preview.withdrawnSkipped.length > 0 && (
-        <p data-testid="transition-withdrawn-skipped" style={{ fontSize: 12, color: "var(--bg-muted)" }}>
+        <p data-testid="transition-withdrawn-skipped" style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }}>
           {t("transition.withdrawnSkipped", { count: preview.withdrawnSkipped.length })}
         </p>
       )}
 
-      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 12 }}>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: "0.75rem" }}>
         <span data-testid="transition-qualified-count">
           {t("transition.qualifiedHeading", { count: counts.qualified })}
         </span>
@@ -498,7 +498,7 @@ export function StageTransitionBody({
         </span>
       </div>
 
-      <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }}>
+      <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem" }}>
         <input
           type="checkbox"
           checked={overrideMode}
@@ -543,7 +543,7 @@ function OverrideCounter({ status }: { status: OverrideStatus }) {
       <p
         data-testid="transition-override-count"
         {...(status.ok ? {} : { role: "alert" })}
-        style={{ fontSize: 12, color: status.ok ? "var(--bg-ok)" : "var(--bg-err)" }}
+        style={{ fontSize: "0.75rem", color: status.ok ? "var(--bg-ok)" : "var(--bg-err)" }}
       >
         {t("transition.overrideCount", { selected: status.selected, expected: status.expected })}
         {!countOk && ` — ${t("transition.overrideMismatch", { expected: status.expected })}`}
@@ -553,7 +553,7 @@ function OverrideCounter({ status }: { status: OverrideStatus }) {
       {status.groups.length > 0 && (
         <p
           data-testid="transition-override-group-count"
-          style={{ fontSize: 11, display: "flex", gap: 10, flexWrap: "wrap" }}
+          style={{ fontSize: "0.6875rem", display: "flex", gap: 10, flexWrap: "wrap" }}
         >
           {status.groups.map((group) => (
             <span
@@ -596,7 +596,7 @@ function WithdrawnOverrideWarning({
   return (
     <p
       data-testid="transition-withdrawn-selected"
-      style={{ fontSize: 12, color: "var(--bg-warn)" }}
+      style={{ fontSize: "0.75rem", color: "var(--bg-warn)" }}
     >
       {t("transition.withdrawnSelected", {
         count: withdrawn.length,

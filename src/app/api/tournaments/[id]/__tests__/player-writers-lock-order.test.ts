@@ -10,8 +10,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  * one-statement locker already holds (a deadlock, a 500).
  *
  * - Subgroup members PUT: two `id IN (…)` updates.
- * - WAM group assignment POST: one update per player (was an array
- *   transaction of per-player updates).
+ * - WAM group assignment POST: one write per group, after both locks.
  */
 
 vi.mock("next/server", () => ({
@@ -117,6 +116,7 @@ describe("WAM group assignment POST", () => {
     name: `P${i}`,
     ratingNational: 2000 - i,
     club: `C${i}`,
+    wamRatingBoost: 0,
     pointsAdd: 0,
   }));
 
@@ -131,8 +131,12 @@ describe("WAM group assignment POST", () => {
     expect(res.status).toBe(200);
     const tx = txLog();
     expect(tx[1]).toBe(LOCK_PLAYERS);
-    expect(tx.slice(2)).toHaveLength(4);
-    expect(tx.slice(2).every((e) => e.startsWith("tx.player.update "))).toBe(true);
+    const writes = tx.findIndex((e) => e.startsWith("tx.player.update"));
+    // The tournament row next, then the check that nothing was paired meanwhile.
+    expect(tx[2]).toContain('FROM "Tournament"');
+    expect(tx[3]).toContain("tx.round.count");
+    expect(writes).toBe(4);
+    expect(tx[4]).toContain('["p0","p1","p2","p3"]');
   });
 
   test("a player deleted since the read is skipped (no P2025 500)", async () => {
@@ -144,8 +148,8 @@ describe("WAM group assignment POST", () => {
     const { POST } = await import("../wam-groups/route");
     const res = (await POST(req({ method: "SEQUENTIAL" }), { params: Promise.resolve({ id: "t1" }) })) as unknown as Res;
     expect(res.status).toBe(200);
-    const writes = txLog().filter((e) => e.startsWith("tx.player.update "));
-    expect(writes).toHaveLength(3);
-    expect(writes.some((e) => e.includes('"id":"p0"'))).toBe(false);
+    const writes = txLog().filter((e) => e.startsWith("tx.player.update"));
+    expect(writes).toHaveLength(1);
+    expect(writes[0]).toContain('["p1","p2","p3"]');
   });
 });

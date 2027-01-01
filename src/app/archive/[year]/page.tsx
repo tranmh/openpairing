@@ -1,12 +1,13 @@
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { Navbar } from "@/components/nav/navbar";
 import { PageHeader } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { REAL_TOURNAMENT } from "@/lib/test-copy";
 
 export async function generateMetadata({
   params,
@@ -36,15 +37,16 @@ export default async function ArchiveYearPage({
 
   const t = await getTranslations("landing");
   const tType = await getTranslations("tournamentType");
+  const format = await getFormat();
 
   const startOfYear = new Date(year, 0, 1);
   const endOfYear = new Date(year + 1, 0, 1);
 
   const tournaments = await db.tournament.findMany({
     where: {
-      status: "COMPLETED",
-      // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) is never archived.
-      ...REAL_TOURNAMENT,
+      ...ALL_STAGES_COMPLETED,
+      // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) or a draft is never archived.
+      ...LISTED_TOURNAMENT_WHERE,
       dateFrom: { gte: startOfYear, lt: endOfYear },
     },
     include: { _count: { select: { players: true } } },
@@ -63,7 +65,7 @@ export default async function ArchiveYearPage({
 
   // Find available years for navigation
   const earliest = await db.tournament.findFirst({
-    where: { status: "COMPLETED", ...REAL_TOURNAMENT },
+    where: { ...ALL_STAGES_COMPLETED, ...LISTED_TOURNAMENT_WHERE },
     orderBy: { dateFrom: "asc" },
     select: { dateFrom: true },
   });
@@ -79,7 +81,7 @@ export default async function ArchiveYearPage({
 
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <PageHeader
         title={t("archiveYear", { year })}
         actions={
@@ -134,8 +136,7 @@ export default async function ArchiveYearPage({
                 <div className="bg-panel-pad">
                   <span
                     style={{
-                      fontFamily: "var(--bg-mono)",
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".12em",
                       textTransform: "uppercase",
                       color: "var(--bg-accent)",
@@ -143,12 +144,12 @@ export default async function ArchiveYearPage({
                       marginBottom: 8,
                     }}
                   >
-                    {typeLabels[tournament.type]}
+                    {tournament.isMatch ? tType("MATCH") : typeLabels[tournament.type]}
                   </span>
                   <h3
                     style={{
                       margin: "0 0 12px",
-                      fontSize: 15,
+                      fontSize: "0.9375rem",
                       fontWeight: 600,
                       lineHeight: 1.3,
                     }}
@@ -160,8 +161,7 @@ export default async function ArchiveYearPage({
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr",
                       gap: "8px 14px",
-                      fontFamily: "var(--bg-mono)",
-                      fontSize: 11,
+                      fontSize: "0.6875rem",
                       color: "var(--bg-ink2)",
                     }}
                   >
@@ -169,12 +169,7 @@ export default async function ArchiveYearPage({
                     <div>{t("rounds", { count: tournament.rounds })}</div>
                     {tournament.location && <div>{tournament.location}</div>}
                     {tournament.dateFrom && (
-                      <div>
-                        {new Date(tournament.dateFrom).toLocaleDateString()}
-                        {tournament.dateTo && (
-                          <> – {new Date(tournament.dateTo).toLocaleDateString()}</>
-                        )}
-                      </div>
+                      <div>{format.dayRange(tournament.dateFrom, tournament.dateTo)}</div>
                     )}
                   </div>
                 </div>

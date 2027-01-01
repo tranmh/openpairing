@@ -13,6 +13,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/client/api-fetch";
 
@@ -40,11 +41,6 @@ function tagVariant(type: string): string {
   return "muted";
 }
 
-function formatDateTime(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleString();
-}
-
 export function RatingListTable({
   lists,
   onRefresh,
@@ -52,6 +48,7 @@ export function RatingListTable({
 }: RatingListTableProps) {
   const t = useTranslations("ratingList");
   const tc = useTranslations("common");
+  const format = useFormat();
   const [deleting, setDeleting] = useState<string | null>(null);
   const [resyncing, setResyncing] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -120,7 +117,7 @@ export function RatingListTable({
     <div>
       {deleteError && (
         <p
-          style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 10 }}
+          style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 10 }}
         >
           {deleteError}
         </p>
@@ -147,10 +144,10 @@ export function RatingListTable({
                 </td>
                 <td className="num">{list.validityPeriod ?? "-"}</td>
                 <td className="num right">
-                  {list.playerCount.toLocaleString()}
+                  {format.number(list.playerCount)}
                 </td>
                 <td className="num" style={{ color: "var(--bg-muted)" }}>
-                  {formatDateTime(list.importedAt)}
+                  {format.dateTime(list.importedAt)}
                 </td>
                 <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                   {isAdmin && FIDE_TYPES.has(list.type) && (
@@ -165,31 +162,33 @@ export function RatingListTable({
                       {resyncing === list.type ? "…" : `↻ ${tc("resync")}`}
                     </button>
                   )}
-                  <AlertDialog>
-                    <AlertDialogTrigger
-                      className="bg-btn ghost sm"
-                      style={{ marginLeft: 6, color: "var(--bg-err)" }}
-                    >
-                      {tc("delete")}
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>{t("deleteList")}</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          {t("deleteListConfirm")}
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>{tc("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction
-                          disabled={deleting === list.id}
-                          onClick={() => handleDelete(list.id)}
-                        >
-                          {deleting === list.id ? t("deleting") : tc("delete")}
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  {isAdmin && (
+                    <AlertDialog>
+                      <AlertDialogTrigger
+                        className="bg-btn ghost sm"
+                        style={{ marginLeft: 6, color: "var(--bg-err)" }}
+                      >
+                        {tc("delete")}
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>{t("deleteList")}</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {t("deleteListConfirm")}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>{tc("cancel")}</AlertDialogCancel>
+                          <AlertDialogAction
+                            disabled={deleting === list.id}
+                            onClick={() => handleDelete(list.id)}
+                          >
+                            {deleting === list.id ? t("deleting") : tc("delete")}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
                 </td>
               </tr>
             ))}

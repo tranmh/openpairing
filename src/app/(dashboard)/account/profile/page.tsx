@@ -158,7 +158,7 @@ export default async function AccountProfilePage() {
         }
       />
       <div className="bg-2col">
-        <main className="main">
+        <div className="main">
           <ProfileForm initial={initial} />
           <AliasesManager initialClaimed={aliases} />
           <PlayerProfilesTab
@@ -177,18 +177,18 @@ export default async function AccountProfilePage() {
             })}
           />
           <div className="bg-form-card">
-            <h4>{tPlayerProfile("unclaimedLinkedPlayers")}</h4>
+            <h2>{tPlayerProfile("unclaimedLinkedPlayers")}</h2>
             <p
               style={{
                 color: "var(--bg-muted)",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 margin: "0 0 12px",
               }}
             >
               {tPlayerProfile("unclaimedLinkedPlayersHint")}
             </p>
             {unclaimedLinkedPlayers.length === 0 ? (
-              <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: 0 }}>
+              <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: 0 }}>
                 {tPlayerProfile("unclaimedNone")}
               </p>
             ) : (
@@ -199,8 +199,7 @@ export default async function AccountProfilePage() {
                       <div style={{ fontWeight: 500 }}>{g.name}</div>
                       <div
                         style={{
-                          fontFamily: "var(--bg-mono)",
-                          fontSize: 11,
+                          fontSize: "0.6875rem",
                           color: "var(--bg-muted)",
                           marginTop: 2,
                         }}
@@ -219,7 +218,7 @@ export default async function AccountProfilePage() {
               </ul>
             )}
           </div>
-        </main>
+        </div>
         <aside className="side">
           <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>
             {t("pageTitle")}
@@ -237,7 +236,7 @@ export default async function AccountProfilePage() {
             </div>
             <div className="bg-stat-row">
               <span className="k">{t("slugHeading")}</span>
-              <span className="v" style={{ fontFamily: "var(--bg-mono)", fontSize: 12 }}>
+              <span className="v" style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem" }}>
                 {user.publicSlug ?? "—"}
               </span>
             </div>

@@ -170,7 +170,7 @@ test.describe("Split — error cases", () => {
     expect((res.body as { error: string }).error).toBe("no_matching_players");
   });
 
-  test("target email is staff (ARBITER) returns 409", async ({
+  test("an ordinary account's address is accepted (one account role; only admins are staff)", async ({
     driver,
     portalDriver,
     playwright,
@@ -203,7 +203,7 @@ test.describe("Split — error cases", () => {
       });
       await driver.approveRegistration(tournament.id, reg.id);
 
-      // Target email: an existing ARBITER (the test-fixture driver IS one).
+      // Target email: another existing account (the test-fixture driver's).
       const me = await driver.rawRequest("GET", "/api/me/profile");
       const arbiterEmail = (me.body as { email: string }).email;
 
@@ -212,10 +212,7 @@ test.describe("Split — error cases", () => {
         `/api/account/players/fide-${fideId}/split`,
         { email: arbiterEmail },
       );
-      expect(res.status).toBe(409);
-      expect((res.body as { error: string }).error).toBe(
-        "target_email_is_staff",
-      );
+      expect(res.status).toBe(200);
     } finally {
       await ctx.dispose();
     }

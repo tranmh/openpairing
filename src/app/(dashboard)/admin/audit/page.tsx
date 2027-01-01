@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUserRole } from "@/lib/current-user";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getPaginationState } from "@/lib/pagination/pagination-state";
 import { summarizeAdminAuditPayload } from "@/lib/audit/admin-payload-summary";
@@ -32,6 +33,7 @@ export default async function AdminAuditPage({
   const t = await getTranslations("admin");
   const tEvents = await getTranslations("auditEvents");
   const tPagination = await getTranslations("pagination");
+  const format = await getFormat();
 
   const sp = await searchParams;
   const total = await db.adminAuditEvent.count();
@@ -97,18 +99,18 @@ export default async function AdminAuditPage({
               events.map((ev) => (
                 <tr key={ev.id}>
                   <td className="num" style={{ whiteSpace: "nowrap" }}>
-                    {ev.createdAt.toLocaleString()}
+                    {format.dateTime(ev.createdAt)}
                   </td>
                   <td style={{ fontWeight: 500 }}>{tEvents(ev.type)}</td>
                   <td
                     className="num"
-                    style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                    style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   >
                     {ev.actorEmail}
                   </td>
                   <td
                     className="num"
-                    style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                    style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   >
                     {ev.targetEmail ?? "—"}
                   </td>
@@ -130,7 +132,7 @@ export default async function AdminAuditPage({
             marginTop: 14,
           }}
         >
-          <span style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+          <span style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
             {tPagination("pageOf", { page, totalPages })}
           </span>
           {canPrev ? (

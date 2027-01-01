@@ -26,6 +26,7 @@ import { ArbiterReportView } from "./arbiter-report-view";
 import { PlayerCardsView } from "./player-cards-view";
 import { PrizeListView } from "./prize-list-view";
 import { OfficialDwzView } from "./official-dwz-view";
+import { UpsetsView } from "./upsets-view";
 import { LeagueTeamSeasonView, LeagueTopScorersView } from "./league-reports-view";
 
 export type ReportViewDef = {
@@ -143,8 +144,9 @@ export const REPORT_VIEWS: Record<ReportType, ReportViewDef> = {
 
   crosstable: {
     // A pipeline prints one table per score stage (src/lib/reports/stage-scopes.ts).
-    render: ({ id, tournament, tournamentInfo, isTeam }) => (
+    render: ({ id, tournament, tournamentInfo, isTeam, wamGroup }) => (
       <CrosstableView
+        group={wamGroup}
         tournament={tournamentInfo}
         tournamentId={id}
         isTeam={isTeam}
@@ -287,6 +289,10 @@ export const REPORT_VIEWS: Record<ReportType, ReportViewDef> = {
     render: ({ tournament, tournamentInfo }) => (
       <LeagueTeamSeasonView tournament={tournament} info={tournamentInfo} />
     ),
+  },
+
+  upsets: {
+    render: ({ id, tournamentInfo }) => <UpsetsView tournamentId={id} info={tournamentInfo} />,
   },
 
   "match-protocols": {

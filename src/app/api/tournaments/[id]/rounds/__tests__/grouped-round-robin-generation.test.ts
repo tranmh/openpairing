@@ -76,11 +76,13 @@ const txStageSlotUpdate = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
     stage: {
       findMany: (...a: unknown[]) => stageFindMany(...a),
       update: (...a: unknown[]) => stageUpdate(...a),
     },
-    stageGroup: { findMany: (...a: unknown[]) => stageGroupFindMany(...a) },
+    stageGroup: { findMany: (...a: unknown[]) => stageGroupFindMany(...a), count: async () => 0 },
     stageSlot: {
       count: (...a: unknown[]) => stageSlotCount(...a),
       findMany: (...a: unknown[]) => stageSlotFindMany(...a),

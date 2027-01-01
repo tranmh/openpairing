@@ -4,6 +4,7 @@ import { resolutionLabel } from "@/lib/league/dispute-resolution";
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -29,7 +30,7 @@ export function CaptainMatch({ teamId, view }: { teamId: string; view: CaptainMa
   return (
     <div className="space-y-6" data-testid="captain-match">
       <section className="bg-form-card" aria-labelledby="captain-report">
-        <h4 id="captain-report" className="flex flex-wrap items-center gap-2">
+        <h2 id="captain-report" className="flex flex-wrap items-center gap-2">
           {t("reportTitle")}
           <span className={`rounded border px-2 py-0.5 text-xs ${TONE_CLASS[reportTone(report.status)]}`} data-testid="captain-report-status">
             {t(`status.${report.status}`)}
@@ -39,7 +40,7 @@ export function CaptainMatch({ teamId, view }: { teamId: string; view: CaptainMa
               {t("late")}
             </span>
           )}
-        </h4>
+        </h2>
         <ReportFacts view={view} />
         {view.boards.length === 0 ? (
           <p className="text-sm text-muted-foreground" data-testid="captain-no-boards">
@@ -63,8 +64,9 @@ export function CaptainMatch({ teamId, view }: { teamId: string; view: CaptainMa
 
 function ReportFacts({ view }: { view: CaptainMatchView }) {
   const t = useTranslations("captain");
+  const format = useFormat();
   const { report } = view;
-  const at = (iso: string | null) => (iso ? new Date(iso).toLocaleString() : "");
+  const at = (iso: string | null) => (iso ? format.dateTime(iso) : "");
   return (
     <ul className="mb-3 space-y-0.5 text-sm text-muted-foreground">
       {report.reportedAt && (
@@ -336,6 +338,7 @@ function Disputes({ view }: { view: CaptainMatchView }) {
 /** The trail of the match report: who entered, confirmed, disputed, approved, corrected, set an official score. */
 export function Trail({ view }: { view: Pick<CaptainMatchView, "trail"> }) {
   const t = useTranslations("captain");
+  const format = useFormat();
   if (view.trail.length === 0) return null;
   return (
     <div className="mt-3" data-testid="report-trail">
@@ -343,7 +346,7 @@ export function Trail({ view }: { view: Pick<CaptainMatchView, "trail"> }) {
       <ol className="space-y-0.5 text-xs text-muted-foreground">
         {view.trail.map((e, i) => (
           <li key={i}>
-            {new Date(e.at).toLocaleString()} — {t(`trail.${e.step}`, { name: e.by ?? "—" })}
+            {format.dateTime(e.at)} — {t(`trail.${e.step}`, { name: e.by ?? "—" })}
             {e.side ? ` (${t(`side.${e.side}`)})` : ""}
             {e.late ? ` · ${t("late")}` : ""}
             {e.byRule ? ` · ${t("trailByRule")}` : ""}
@@ -387,7 +390,7 @@ function LineupSection({ teamId, view, canEdit }: { teamId: string; view: Captai
   const openBlocks = own.lineup?.openBlocks ?? [];
   return (
     <section className="bg-form-card" aria-labelledby="captain-lineup">
-      <h4 id="captain-lineup">{t("lineupTitle")}</h4>
+      <h2 id="captain-lineup">{t("lineupTitle")}</h2>
       <p className="text-sm text-muted-foreground" data-testid="captain-boards-state">
         {lineup.boardsBuilt ? tl("boardsBuilt") : tl("boardsPending")}
       </p>
@@ -477,6 +480,7 @@ const postponeSchema = z.object({ proposedAt: z.string().min(1), reason: z.strin
 
 function Postponements({ teamId, view, canAct }: { teamId: string; view: CaptainMatchView; canAct: boolean }) {
   const t = useTranslations("captain");
+  const format = useFormat();
   const router = useRouter();
   const ids = useId();
   const { register, handleSubmit, formState, reset } = useForm<z.infer<typeof postponeSchema>>({
@@ -510,13 +514,13 @@ function Postponements({ teamId, view, canAct }: { teamId: string; view: Captain
   const open = view.postponements.some((p) => p.status === "REQUESTED" || p.status === "CONSENTED" || p.status === "DECLINED");
   return (
     <section className="bg-form-card" aria-labelledby="captain-postpone">
-      <h4 id="captain-postpone">{t("postponementsTitle")}</h4>
+      <h2 id="captain-postpone">{t("postponementsTitle")}</h2>
       {view.postponements.length === 0 && <p className="text-sm text-muted-foreground">{t("noPostponements")}</p>}
       <ul className="space-y-1 text-sm" data-testid="captain-postponements">
         {view.postponements.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center gap-2">
             <span>
-              {t("postponementLine", { at: new Date(p.proposedAt).toLocaleString(), status: t(`postponementStatus.${p.status}`) })}
+              {t("postponementLine", { at: format.dateTime(p.proposedAt), status: t(`postponementStatus.${p.status}`) })}
             </span>
             {canAct && p.status === "REQUESTED" && p.requestedByTeamId !== ownTeam && (
               <>

@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PaginationControls } from "@/components/ui/pagination-controls";
 import { toast } from "sonner";
@@ -13,8 +13,13 @@ import {
   registrationDefaults,
   type RegistrationFormValues,
 } from "@/lib/validations/registration";
+import type { EntrantValues } from "@/lib/registration/manage";
+import { FIELD_OF, missingFields, type RegistrationField } from "@/lib/registration/requirements";
+import { contactEmail } from "@/lib/validations/email";
 import { requireSchoolGrade } from "@/lib/registration/school-grade";
 import type { DwzSearchPlayer } from "@/lib/rating-lists/dwz-search";
+import { FeePreview } from "@/components/fees/fee-text";
+import type { FeeSettings } from "@/lib/fees/tiers";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 export interface TournamentConsentInfo {
@@ -28,7 +33,25 @@ export interface TournamentConsentInfo {
 
 interface RegistrationFormProps {
   slugOrId: string;
-  onRegistered?: () => void;
+  /** The address the registration carries; null: the form asks for one. */
+  contact: { kind: "account" | "portal"; email: string } | null;
+  /** Saved; the address the confirmation went to ("" for a change). */
+  onDone?: (email: string, waitlistPlace: number | null) => void;
+  /** The last place went while the form was filled in. */
+  onFull?: () => void;
+  onCancel?: () => void;
+  /** The form filled in: the account's own details, or the entry being changed. */
+  initial?: Partial<EntrantValues>;
+  /** An account registers somebody else. */
+  forOther?: boolean;
+  /** The tournament is full: this entry goes on the waiting list. */
+  waitlist?: boolean;
+  fees?: FeeSettings;
+  currency?: string;
+  /** An entry already made is changed: no consents, no address. */
+  editing?: { id: string; token?: string };
+  /** What the tournament demands (checked again on the server). */
+  required?: readonly RegistrationField[];
   inviteToken?: string;
   /** Tournament consent metadata; when omitted the form falls back to a default privacyVersion="1.0". */
   tournament?: TournamentConsentInfo;
@@ -36,18 +59,34 @@ interface RegistrationFormProps {
   schoolTournament?: boolean;
 }
 
-/** The form's schema in a school tournament: the grade is required. */
-const schoolRegistrationFormSchema = registrationFormSchema.superRefine(requireSchoolGrade);
+/** The form's own checks beyond the schema: the tournament's required fields, the grade of a school tournament. */
+function formSchema(school: boolean, required: readonly RegistrationField[]) {
+  return registrationFormSchema.superRefine((player, ctx) => {
+    if (school) requireSchoolGrade(player, ctx);
+    for (const field of missingFields(player, required)) ctx.addIssue({ code: "custom", path: [FIELD_OF[field]], message: "missing" });
+  });
+}
 
 const titles = ["", "GM", "IM", "FM", "CM", "WGM", "WIM", "WFM", "WCM"];
 
 export function RegistrationForm({
   slugOrId,
-  onRegistered,
+  contact,
+  onDone,
+  onCancel,
+  onFull,
+  waitlist = false,
+  fees,
+  currency = "EUR",
+  initial,
+  forOther = false,
+  editing,
+  required = [],
   inviteToken,
   tournament,
   schoolTournament = false,
 }: RegistrationFormProps) {
+  const tr = useTranslations("registration");
   const t = useTranslations("publicRegistration");
   const tc = useTranslations("common");
   const tp = useTranslations("player");
@@ -58,6 +97,15 @@ export function RegistrationForm({
   const rulesVersion = tournament?.rulesVersion ?? null;
   const requiresRulesAcceptance = !!rulesVersion;
 
+  // Only the year is demanded: ask for no more than that.
+  const yearOnly = required.includes("BIRTH_YEAR");
+
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState(false);
+  // The trap field, see the route: people never see it.
+  const [website, setWebsite] = useState("");
+  // Why the server refused, beside the button: a toast is gone before it is read.
+  const [refused, setRefused] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [acceptedRules, setAcceptedRules] = useState(false);
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
@@ -68,58 +116,66 @@ export function RegistrationForm({
   const {
     register,
     handleSubmit,
-    reset,
     setValue,
+    control,
     formState: { errors },
   } = useForm<RegistrationFormValues>({
-    resolver: zodResolver(schoolTournament ? schoolRegistrationFormSchema : registrationFormSchema) as never,
-    defaultValues: registrationDefaults,
+    resolver: zodResolver(formSchema(schoolTournament, required)) as never,
+    defaultValues: { ...registrationDefaults, ...initial, ...(yearOnly && initial?.birthDate ? { birthDate: initial.birthDate.slice(0, 4) } : {}) },
   });
 
+  const [birthDate, title] = useWatch({ control, name: ["birthDate", "title"] });
+
+  /** A field's name with its mark, and its message when it is missing. */
+  const mark = (field: RegistrationField) => (required.includes(field) ? " *" : "");
+  const missing = (field: RegistrationField) =>
+    errors[FIELD_OF[field]] && <small style={{ color: "var(--bg-err)" }}>{t("fieldMissing", { field: t(`fields.${field}`) })}</small>;
+
   async function onSubmit(data: RegistrationFormValues) {
-    if (requiresRulesAcceptance && !acceptedRules) {
+    if (!editing && requiresRulesAcceptance && !acceptedRules) {
       toast.error(treg("mustAcceptRules"));
       return;
     }
-    if (!acceptedPrivacy) {
+    if (!editing && !acceptedPrivacy) {
       toast.error(treg("mustAcceptPrivacy"));
       return;
     }
+    const address = contact || editing ? null : contactEmail("").safeParse(email.trim());
+    setEmailError(address?.success === false);
+    if (address?.success === false) return;
     setLoading(true);
+    setRefused(null);
     try {
-      const registerUrl = inviteToken
-        ? `/api/public/tournaments/${slugOrId}/register?invite=${encodeURIComponent(inviteToken)}`
-        : `/api/public/tournaments/${slugOrId}/register`;
-      const res = await apiFetch(
-        registerUrl,
-        {
-          method: "POST",
-          body: {
-            ...data,
-            acceptedRulesVersion: requiresRulesAcceptance ? rulesVersion : undefined,
-            acceptedPrivacyVersion: privacyVersion,
-            photoConsent,
-            profileConsent,
-          },
-          parse: "none",
-          errorBody: "strict",
-        }
-      );
+      const base = `/api/public/tournaments/${slugOrId}`;
+      const res = editing
+        ? await apiFetch<{ waitlistPlace?: number }>(`${base}/registrations/${editing.id}`, { method: "PATCH", body: { action: "update", token: editing.token, player: data }, errorBody: "lenient" })
+        : await apiFetch<{ waitlistPlace?: number }>(`${base}/register${inviteToken ? `?invite=${encodeURIComponent(inviteToken)}` : ""}`, {
+            method: "POST",
+            body: {
+              ...data,
+              ...(address?.success ? { email: address.data } : {}),
+              ...(forOther ? { forOther: true } : {}),
+              website,
+              ...(waitlist ? { joinWaitlist: true } : {}),
+              acceptedRulesVersion: requiresRulesAcceptance ? rulesVersion : undefined,
+              acceptedPrivacyVersion: privacyVersion,
+              photoConsent,
+              profileConsent,
+            },
+            errorBody: "lenient",
+          });
 
       if (!res.ok) {
-        toast.error(res.error || t("failed"));
+        setRefused(res.error || t("failed"));
+        if (res.status === 409 && !waitlist) onFull?.();
         return;
       }
 
-      toast.success(t("submitted"));
-      reset();
-      setAcceptedRules(false);
-      setAcceptedPrivacy(false);
-      setPhotoConsent(false);
-      setProfileConsent(false);
-      onRegistered?.();
+      const place = res.data?.waitlistPlace ?? null;
+      toast.success(editing ? tr("changed") : place ? tr("waitlistPlace", { place }) : t("submitted"));
+      onDone?.(contact?.email ?? (address?.success ? address.data : ""), place);
     } catch {
-      toast.error(t("failed"));
+      setRefused(t("failed"));
     } finally {
       setLoading(false);
     }
@@ -129,13 +185,14 @@ export function RegistrationForm({
     (data: Partial<RegistrationFormValues>) => {
       for (const [key, value] of Object.entries(data)) {
         if (value !== undefined) {
-          setValue(key as keyof RegistrationFormValues, value as never, {
+          const year = yearOnly && key === "birthDate" ? String(value).slice(0, 4) : value;
+          setValue(key as keyof RegistrationFormValues, year as never, {
             shouldValidate: true,
           });
         }
       }
     },
-    [setValue],
+    [setValue, yearOnly],
   );
 
   return (
@@ -144,6 +201,39 @@ export function RegistrationForm({
       className="bg-form-card"
       style={{ padding: 24, display: "flex", flexDirection: "column", gap: 22 }}
     >
+      {editing && <h4 className="bg-h3" style={{ margin: 0 }}>{tr("editTitle", { name: initial?.name ?? "" })}</h4>}
+      {contact && (
+        <p data-testid="registration-contact" style={{ margin: 0, fontSize: "0.8125rem", color: "var(--bg-muted)", overflowWrap: "anywhere" }}>
+          {tr(contact.kind === "account" ? "contactAccount" : "contactPortal", { email: contact.email })}
+          {forOther && <> {tr("forOtherNote")}</>}
+        </p>
+      )}
+      {!contact && !editing && (
+        <div className="bg-field">
+          <label className="bg-label" htmlFor="registration-email">
+            {t("email")} *
+          </label>
+          <input
+            id="registration-email"
+            className="bg-input"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-describedby="registration-email-note"
+            aria-invalid={emailError || undefined}
+          />
+          {emailError && <small style={{ color: "var(--bg-err)" }}>{t("emailInvalid")}</small>}
+          <small id="registration-email-note" style={{ color: "var(--bg-muted)", fontSize: "0.6875rem" }}>
+            {tr("emailNote")}
+          </small>
+        </div>
+      )}
+      <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+        <input tabIndex={-1} autoComplete="off" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+
       {/* DSB Profile Lookup */}
       <DsbProfileSearch onSelect={applySearchData} slugOrId={slugOrId} />
 
@@ -172,7 +262,7 @@ export function RegistrationForm({
             placeholder={t("fullName")}
           />
           {errors.name && (
-            <small style={{ color: "var(--bg-err)" }}>{errors.name.message}</small>
+            <small style={{ color: "var(--bg-err)" }}>{t("nameMissing")}</small>
           )}
         </div>
 
@@ -184,8 +274,7 @@ export function RegistrationForm({
             <select
               id="title"
               className="bg-select"
-              defaultValue=""
-              onChange={(e) => setValue("title", e.target.value || undefined)}
+              {...register("title", { setValueAs: (v) => v || undefined })}
             >
               <option value="">{t("noTitle")}</option>
               {titles
@@ -200,7 +289,7 @@ export function RegistrationForm({
 
           <div className="bg-field">
             <label className="bg-label" htmlFor="federation">
-              {tc("federation")}
+              {tc("federation")}{mark("FEDERATION")}
             </label>
             <input
               id="federation"
@@ -208,6 +297,7 @@ export function RegistrationForm({
               {...register("federation")}
               placeholder={t("fedPlaceholder")}
             />
+            {missing("FEDERATION")}
           </div>
         </div>
 
@@ -239,13 +329,15 @@ export function RegistrationForm({
         <div className="bg-grid-2">
           <div className="bg-field">
             <label className="bg-label" htmlFor="fideId">
-              {t("fideId")}
+              {t("fideId")}{mark("FIDE_ID")}
             </label>
             <input
               id="fideId"
               className="bg-input"
+              inputMode="numeric"
               {...register("fideId")}
             />
+            {missing("FIDE_ID")}
           </div>
           <div className="bg-field">
             <label className="bg-label" htmlFor="nationalId">
@@ -262,14 +354,15 @@ export function RegistrationForm({
         <div className="bg-grid-2">
           <div className="bg-field">
             <label className="bg-label" htmlFor="birthDate">
-              {t("dateOfBirth")}
+              {yearOnly ? `${t("birthYear")} *` : t("dateOfBirth")}
             </label>
             <input
               id="birthDate"
               className="bg-input"
-              type="date"
+              {...(yearOnly ? { inputMode: "numeric" as const, maxLength: 4 } : { type: "date" })}
               {...register("birthDate")}
             />
+            {missing("BIRTH_YEAR")}
           </div>
           <div className="bg-field">
             <label className="bg-label" htmlFor="sex">
@@ -278,8 +371,7 @@ export function RegistrationForm({
             <select
               id="sex"
               className="bg-select"
-              defaultValue=""
-              onChange={(e) => setValue("sex", e.target.value || undefined)}
+              {...register("sex", { setValueAs: (v) => v || undefined })}
             >
               <option value="">{t("notSpecified")}</option>
               <option value="M">{t("male")}</option>
@@ -290,7 +382,7 @@ export function RegistrationForm({
 
         <div className="bg-field">
           <label className="bg-label" htmlFor="club">
-            {schoolTournament ? tp("clubOrSchool") : tc("club")}
+            {schoolTournament ? tp("clubOrSchool") : tc("club")}{mark("CLUB")}
           </label>
           <input
             id="club"
@@ -298,6 +390,7 @@ export function RegistrationForm({
             {...register("club")}
             placeholder={t("clubName")}
           />
+          {missing("CLUB")}
         </div>
 
         {schoolTournament && (
@@ -313,7 +406,7 @@ export function RegistrationForm({
               aria-invalid={errors.klassenstufe ? true : undefined}
               {...register("klassenstufe")}
             />
-            <small id="klassenstufe-help" style={{ color: "var(--bg-muted)", fontSize: 11 }}>
+            <small id="klassenstufe-help" style={{ color: "var(--bg-muted)", fontSize: "0.6875rem" }}>
               {t("gradeHelp")}
             </small>
             {errors.klassenstufe && (
@@ -323,6 +416,7 @@ export function RegistrationForm({
         )}
       </fieldset>
 
+      {!editing && (
       <fieldset
         style={{
           border: "1px solid var(--bg-rule)",
@@ -344,7 +438,7 @@ export function RegistrationForm({
                 display: "flex",
                 alignItems: "flex-start",
                 gap: 8,
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 lineHeight: 1.5,
               }}
             >
@@ -379,7 +473,7 @@ export function RegistrationForm({
                     {rulesPreview ? treg("rulesHide") : treg("rulesView")}
                   </button>
                 ) : null}{" "}
-                <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+                <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
                   (v{rulesVersion})
                 </span>
               </span>
@@ -392,7 +486,7 @@ export function RegistrationForm({
                   border: "1px solid var(--bg-rule)",
                   background: "var(--bg-surface)",
                   padding: 12,
-                  fontSize: 12,
+                  fontSize: "0.75rem",
                   whiteSpace: "pre-wrap",
                 }}
               >
@@ -407,7 +501,7 @@ export function RegistrationForm({
             display: "flex",
             alignItems: "flex-start",
             gap: 8,
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
           }}
         >
@@ -428,7 +522,7 @@ export function RegistrationForm({
             >
               {treg("privacyView")}
             </Link>{" "}
-            <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+            <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
               (v{privacyVersion})
             </span>
           </span>
@@ -439,7 +533,7 @@ export function RegistrationForm({
             display: "flex",
             alignItems: "flex-start",
             gap: 8,
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
           }}
         >
@@ -458,7 +552,7 @@ export function RegistrationForm({
             display: "flex",
             alignItems: "flex-start",
             gap: 8,
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
           }}
         >
@@ -472,15 +566,27 @@ export function RegistrationForm({
           <span>{treg("profileConsent")}</span>
         </label>
       </fieldset>
+      )}
 
+      {fees && !editing && <FeePreview fees={fees} currency={currency} players={[{ birthDate, title }]} />}
+      {refused && (
+        <p role="alert" data-testid="registration-refused" style={{ margin: 0, fontSize: "0.8125rem", color: "var(--bg-err)" }}>
+          {refused}
+        </p>
+      )}
       <button
         type="submit"
         className="bg-btn acc lg"
-        disabled={loading || (requiresRulesAcceptance && !acceptedRules) || !acceptedPrivacy}
+        disabled={loading || (!editing && ((requiresRulesAcceptance && !acceptedRules) || !acceptedPrivacy))}
         style={{ width: "100%" }}
       >
-        {loading ? t("submitting") : ta("register")}
+        {loading ? t("submitting") : editing ? tr("saveChanges") : waitlist ? tr("joinWaitlist") : ta("register")}
       </button>
+      {onCancel && (
+        <button type="button" className="bg-btn ghost" onClick={onCancel}>
+          {tc("cancel")}
+        </button>
+      )}
     </form>
   );
 }
@@ -607,7 +713,7 @@ function DsbProfileSearch({ onSelect }: DsbProfileSearchProps) {
           alignItems: "center",
           gap: 8,
           textAlign: "left",
-          fontSize: 13,
+          fontSize: "0.8125rem",
           fontWeight: 500,
           background: "transparent",
           border: 0,
@@ -628,7 +734,7 @@ function DsbProfileSearch({ onSelect }: DsbProfileSearchProps) {
         <span
           style={{
             marginLeft: "auto",
-            fontSize: 11,
+            fontSize: "0.6875rem",
             color: "var(--bg-muted)",
           }}
         >
@@ -702,7 +808,7 @@ function DsbProfileSearch({ onSelect }: DsbProfileSearchProps) {
           )}
 
           {!loading && searched && results.length === 0 && (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)" }}>
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
               {t("noPlayersFound")}
             </p>
           )}

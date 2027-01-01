@@ -1,3 +1,4 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
@@ -23,8 +24,8 @@ export const GET = route(
       biggestRow,
       organizerRows,
     ] = await Promise.all([
-      db.tournament.count({ where: { ...PUBLISHED_TOURNAMENT_WHERE } }),
-      db.player.count({ where: { tournament: { ...PUBLISHED_TOURNAMENT_WHERE } } }),
+      db.tournament.count({ where: { ...LISTED_TOURNAMENT_WHERE } }),
+      db.player.count({ where: { tournament: { ...LISTED_TOURNAMENT_WHERE } } }),
       // "Played" pairings — anything with a real result.
       db.pairing.count({
         where: {
@@ -33,7 +34,7 @@ export const GET = route(
         },
       }),
       db.tournament.findFirst({
-        where: { ...PUBLISHED_TOURNAMENT_WHERE },
+        where: { ...LISTED_TOURNAMENT_WHERE },
         select: {
           id: true,
           name: true,
@@ -44,7 +45,7 @@ export const GET = route(
       }),
       db.tournament.groupBy({
         by: ["createdById"],
-        where: { ...PUBLISHED_TOURNAMENT_WHERE },
+        where: { ...LISTED_TOURNAMENT_WHERE },
         _count: { _all: true },
         orderBy: { _count: { createdById: "desc" } },
         take: 1,

@@ -17,6 +17,7 @@ import {
   type NormPairing,
   type PlayerNormEligibility,
 } from "@/lib/fide/title-norm";
+import { expandEncounter } from "@/lib/encounter/single-games";
 import { selectReportedPlayers } from "@/lib/player-participation";
 import { getScoreForWhite, getScoreForBlack, isForfeit } from "@/lib/tiebreak/score";
 import type { PlayerCardData } from "./types";
@@ -107,6 +108,8 @@ export interface PlayerCardRound {
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: GameResult | string;
+    /** The single games of a Swiss encounter: one row of the card each. */
+    encounterResults?: unknown;
     whitePlayer: { name: string; ratingInternational: number } | null;
     blackPlayer: { name: string; ratingInternational: number } | null;
   }[];
@@ -147,7 +150,7 @@ export function buildPlayerCards(
     let normScore = 0;
 
     for (const round of rounds) {
-      for (const pairing of round.pairings) {
+      for (const pairing of round.pairings.flatMap(expandEncounter)) {
         const result = pairing.result as GameResult;
 
         if (pairing.whitePlayerId === player.id) {

@@ -51,7 +51,7 @@ export const reportsTournamentInclude = {
     orderBy: { roundNumber: "asc" },
     include: {
       pairings: {
-        orderBy: { boardNumber: "asc" },
+        orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
         include: {
           whitePlayer: {
             select: { id: true, name: true, startingRank: true, title: true, federation: true, ratingInternational: true },
@@ -106,6 +106,8 @@ export type ReportViewContext = {
   viewerIsSuperAdmin: boolean;
   /** `?algorithm=` of the official DWZ evaluation (Botwinnik by default). */
   officialDwzAlgorithm: OfficialDwzAlgorithm;
+  /** The crosstable of this WAM group only (`?group=`). */
+  wamGroup?: string | null;
 };
 
 /**

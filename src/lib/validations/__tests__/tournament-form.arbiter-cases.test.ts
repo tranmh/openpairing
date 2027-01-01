@@ -227,7 +227,8 @@ describe("all seven tournament types with their own settings", () => {
     [1, true],
     [4, true],
     [0, false],
-    [5, false],
+    [10, true],
+    [1.5, false],
   ])("replays = %s → valid %s", (replays, valid) => {
     expect(ok({ type: "ROUND_ROBIN", replays })).toBe(valid);
   });

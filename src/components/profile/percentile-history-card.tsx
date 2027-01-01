@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Legend, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import { MeasuredChart } from "@/components/charts/measured-chart";
 import {
@@ -45,7 +46,7 @@ interface Props {
 
 export function PercentileHistoryCard({ series, birthYear }: Props) {
   const t = useTranslations("playerProfile.percentileHistory");
-  const locale = useLocale();
+  const format = useFormat();
 
   // A single point per series is not a development — nothing to plot yet.
   if (!hasPercentileTrend(series)) return null;
@@ -54,11 +55,10 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
     (type) => series[type].length > 0,
   );
   const merged = mergePercentileSeries(series);
-  const label = (d: Date) =>
-    d.toLocaleDateString(locale, { year: "numeric", month: "short" });
+  const label = (d: Date) => format.month(d);
   const data = merged.map((p) => ({ ...p, label: label(p.observedAt) }));
   const seriesName = (type: PercentileSeriesType) => t(SERIES_LABEL_KEY[type]);
-  const formatPct = (v: number) => `${v.toLocaleString(locale)} %`;
+  const formatPct = (v: number) => `${format.number(v)} %`;
 
   return (
     <div
@@ -68,7 +68,7 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
       <h3 className="bg-h3" style={{ marginBottom: 4 }}>
         {t("title")}
       </h3>
-      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: 12 }}>
+      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: "0.75rem" }}>
         {birthYear !== null ? t("caption", { birthYear }) : t("captionNoYear")}
       </p>
 
@@ -105,12 +105,11 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontFamily: "var(--bg-mono)",
-                fontSize: 11,
+                fontSize: "0.6875rem",
               }}
             />
             <Legend
-              wrapperStyle={{ fontSize: 11 }}
+              wrapperStyle={{ fontSize: "0.6875rem" }}
               formatter={(value) => (
                 <span style={{ color: "var(--bg-ink2)" }}>{String(value)}</span>
               )}
@@ -150,7 +149,7 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
         <tbody>
           {data.map((p, i) => (
             <tr key={`${p.label}-${i}`}>
-              <td style={{ color: "var(--bg-muted)", fontSize: 12 }}>
+              <td style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>
                 {p.label}
               </td>
               {activeTypes.map((type) => (

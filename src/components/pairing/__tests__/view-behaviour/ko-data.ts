@@ -23,7 +23,7 @@ export function game(
 export function koRound(
   n: number,
   status: string,
-  extra: { koBracketType?: string; koRoundIndex?: number; koTiebreakStage?: string | null; chess960Sp?: number | null } = {},
+  extra: { koBracketType?: string; koRoundIndex?: number; koTiebreakStage?: string | null; chess960Sp?: number | null; koParentRoundNumber?: number | null } = {},
 ) {
   return {
     id: `k${n}`,
@@ -33,6 +33,7 @@ export function koRound(
     koRoundIndex: extra.koRoundIndex ?? n - 1,
     koTiebreakStage: extra.koTiebreakStage ?? null,
     chess960Sp: extra.chess960Sp ?? null,
+    koParentRoundNumber: extra.koParentRoundNumber ?? null,
   };
 }
 

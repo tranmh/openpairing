@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { getCurrentUserRole } from "@/lib/current-user";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import { TriggerButtons } from "@/components/admin/trigger-buttons";
 import { JobRunRow } from "@/components/admin/job-run-row";
 import { buildPageTitle } from "@/lib/metadata/page-title";
+import { requireAdminPage } from "@/lib/page-guards/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +19,7 @@ export default async function AdminJobsPage() {
   // The backup-purge trigger hits a requireSuperAdmin() route — hide it
   // from plain ADMIN instead of toasting a bare 403. DB-authoritative role,
   // never the stale JWT claim.
-  const role = await getCurrentUserRole();
+  const role = await requireAdminPage();
 
   const runs = await db.jobRun.findMany({
     orderBy: { startedAt: "desc" },

@@ -232,12 +232,12 @@ describe("koPairingsBody — the body of a knockout round edited in the match ed
     { id: "o3", boardNumber: 3, koBracketSlot: 2, koMatchNumber: 1, whitePlayer: { id: "C" }, blackPlayer: null },
   ];
 
-  it("3 games per match: colours alternate home, away, home", () => {
+  it("3 games per match: one board, colours alternate home, away, home", () => {
     const body = koPairingsBody([], [line(null, "X", "Y")], 3);
     expect(body.additions).toEqual([
       { whitePlayerId: "X", blackPlayerId: "Y", boardNumber: 1 },
-      { whitePlayerId: "Y", blackPlayerId: "X", boardNumber: 2 },
-      { whitePlayerId: "X", blackPlayerId: "Y", boardNumber: 3 },
+      { whitePlayerId: "Y", blackPlayerId: "X", boardNumber: 1 },
+      { whitePlayerId: "X", blackPlayerId: "Y", boardNumber: 1 },
     ]);
   });
 
@@ -255,7 +255,7 @@ describe("koPairingsBody — the body of a knockout round edited in the match ed
     const body = koPairingsBody(orig, [line("o1", "A", "B"), line("o3", "C", null)], 2);
     expect(body.deletions).toEqual(["o1", "o2", "o3"]);
     expect(body.updates).toEqual([]);
-    expect(body.additions.map((a) => a.boardNumber)).toEqual([1, 2, 3]);
+    expect(body.additions.map((a) => a.boardNumber)).toEqual([1, 1, 2]);
   });
 
   it("a locked two-game match moved below a bye keeps both its rows, renumbered after the bye", () => {
@@ -264,7 +264,7 @@ describe("koPairingsBody — the body of a knockout round edited in the match ed
     expect(body.additions).toEqual([{ whitePlayerId: "C", blackPlayerId: null, boardNumber: 1 }]);
     expect(body.updates).toEqual([
       { pairingId: "o1", whitePlayerId: "A", blackPlayerId: "B", boardNumber: 2 },
-      { pairingId: "o2", whitePlayerId: "B", blackPlayerId: "A", boardNumber: 3 },
+      { pairingId: "o2", whitePlayerId: "B", blackPlayerId: "A", boardNumber: 2 },
     ]);
   });
 

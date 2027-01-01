@@ -1,7 +1,9 @@
+import { TimeControlText } from "@/components/match-format/time-control-text";
 import { playedRoundWhere } from "@/lib/tournament-settings/set-status";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
+import { encounterConfigOf } from "@/lib/encounter/config";
 import { Button } from "@/components/ui/button";
 import { InviteLinkPanel } from "@/components/tournament/invite-link-panel";
 import { DuplicateButton } from "@/components/tournament/duplicate-button";
@@ -11,23 +13,28 @@ import { RestoreBackupDialog } from "@/components/tournament/restore-backup-dial
 import { SwtOverwriteDialog } from "@/components/tournament/swt-overwrite-dialog";
 import { overwriteSupportsType } from "@/lib/ingest/overwrite-plan";
 import { WamGroupDialog } from "@/components/tournament/wam-group-dialog";
+import { FormatExportButton } from "@/components/tournament/format-export-button";
 import { DwzExportButton } from "@/components/tournament/dwz-export-button";
 import { TrfExportButton } from "@/components/tournament/trf-export-button";
 import { SwtExportButton } from "@/components/tournament/swt-export-button";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
+import { tournamentPoint } from "@/lib/geo/postal-codes";
 import { SectionHelp } from "@/components/ui/section-help";
 import { TournamentStatusControl } from "@/components/tournament/tournament-status-control";
 import { NotifyCompletedButton } from "@/components/tournament/notify-completed-button";
 import { RoundChips } from "@/components/board-grid";
 import type { StatusKind } from "@/components/board-grid";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { isTeamTournament, isKnockoutTournament, isSystem, isTournamentType } from "@/lib/tournament-types";
 import { implicitStageTypeMismatch } from "@/lib/stages/type-mismatch";
+import { isOverdueTournament } from "@/lib/public/live-status";
 import { getTournamentAccess } from "@/lib/tournament-access";
 import { trfExportableStages } from "@/lib/export/trf-export";
 import { swtExportableStages } from "@/lib/export/swt-export-rows";
 import { loadWamGroupSizes } from "@/lib/wam/group-sizes";
 import { loadWamCutGroups } from "@/lib/wam/cut-groups";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export default async function TournamentDetailPage({
   params,
@@ -37,6 +44,7 @@ export default async function TournamentDetailPage({
   searchParams?: Promise<{ duplicate?: string; convert?: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
   // `?duplicate=test|copy`: a block's workaround link opens the duplicate
   // dialog with that choice (docs/plans/arbiter-flexibility.md, Phase 6).
   // `?convert=repair`: STAGE_TYPE_MISMATCH's workaround opens the convert
@@ -73,10 +81,13 @@ export default async function TournamentDetailPage({
 
   const t = await getTranslations("tournament");
   const tc = await getTranslations("common");
+  const tCount = await getTranslations("count");
+  const tTimeControl = await getTranslations("timeControlType");
   const tPlayer = await getTranslations("player");
   const tTeam = await getTranslations("team");
   const th = await getTranslations("arbiterHelp");
   const tBlocks = await getTranslations("blocks");
+  const format = await getFormat();
 
   const completedRounds = tournament.roundsList.filter(
     (r) => r.status === "COMPLETED"
@@ -107,9 +118,12 @@ export default async function TournamentDetailPage({
     orderBy: { index: "asc" },
     select: { id: true, name: true, pairingSystem: true, isPlayoff: true, config: true },
   });
+  // A round of encounters has no TRF / SWT layout (the routes refuse it too).
+  const encounters = encounterConfigOf(tournament) !== null;
+  const hasExport = (stage: { pairingSystem: string }) => !(encounters && isSystem(stage.pairingSystem, "SWISS"));
   const trfStages = trfExportableStages(stages);
   // .SWT carries team stages too (SWISS_TEAM / RR_TEAM), not just individual ones.
-  const swtStages = swtExportableStages(stages);
+  const swtStages = swtExportableStages(stages).filter(hasExport);
 
   // A started tournament whose type disagrees with the system its single
   // implicit stage pairs by (the "Saturday state", final review): the
@@ -147,6 +161,11 @@ export default async function TournamentDetailPage({
 
       <div className="px-4 py-6 sm:px-6 lg:px-8">
         <SectionHelp text={th("overview.section")} />
+        {!readOnly && tournament.status !== "COMPLETED" && tournamentPoint(tournament) === null && (
+          <p className="bg-panel" data-testid="place-missing" style={{ margin: "0 0 16px", padding: "10px 14px", fontSize: "0.8125rem" }}>
+            {t("placeMissing")} <Link href={`/tournaments/${tournament.id}/edit`} style={{ textDecoration: "underline" }}>{tc("edit")}</Link>
+          </p>
+        )}
         {/* Empty/setup get-started — design's ArbSetupEmpty. Shown when the
             tournament is in SETUP and has no players yet (or teams for team
             types). Players land here straight after creation. */}
@@ -157,7 +176,7 @@ export default async function TournamentDetailPage({
             : tournament._count.players === 0) && (
             <div style={{ display: "flex", justifyContent: "center", padding: "32px 0 40px" }}>
               <div className="bg-form-card" style={{ maxWidth: 560, textAlign: "center" }}>
-                <h3 style={{ fontSize: 22, marginTop: 0 }}>{t("getStartedTitle")}</h3>
+                <h3 style={{ fontSize: "1.375rem", marginTop: 0 }}>{t("getStartedTitle")}</h3>
                 <p style={{ color: "var(--bg-muted)", lineHeight: 1.6 }}>
                   {t("getStartedBody")}
                 </p>
@@ -192,7 +211,7 @@ export default async function TournamentDetailPage({
                   </Link>
                 </div>
                 <hr style={{ margin: "24px 0", border: 0, borderTop: "1px solid var(--bg-rule)" }} />
-                <div style={{ fontFamily: "var(--bg-mono)", fontSize: 11, color: "var(--bg-muted)" }}>
+                <div style={{ fontFamily: "var(--bg-mono)", fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
                   {t("getStartedHint")}
                 </div>
               </div>
@@ -236,16 +255,17 @@ export default async function TournamentDetailPage({
                   hasGroups={tournament.players.length > 0}
                 />
               )}
-              {isSystem(tournament.type, "WAM") && tournament.status === "SETUP" && (
+              {isSystem(tournament.type, "WAM") && (
                 <WamGroupDialog
                   tournamentId={tournament.id}
                   playerCount={tournament._count.players}
-                  defaultGroupSize={tournament.boardCount}
+                  started={tournament.status !== "SETUP"}
                 />
               )}
             </>
           )}
           {stages.length <= 1 &&
+            !(encounters && isSystem(tournament.type, "SWISS")) &&
             isSystem(tournament.type, "SWISS", "ROUND_ROBIN") && (
               <TrfExportButton
                 href={`/api/tournaments/${tournament.id}/export/trf`}
@@ -254,7 +274,7 @@ export default async function TournamentDetailPage({
                 editPlayersHref={readOnly ? undefined : `/tournaments/${tournament.id}/players`}
               />
             )}
-          {trfStages.map((stage) => (
+          {trfStages.filter(hasExport).map((stage) => (
             <TrfExportButton
               key={stage.id}
               href={`/api/tournaments/${tournament.id}/export/trf?stageId=${stage.id}`}
@@ -267,6 +287,7 @@ export default async function TournamentDetailPage({
               individual and team Swiss / round robin, a WAM as a zip of one
               file per group; knockout types have no .SWT layout, so no button. */}
           {stages.length <= 1 &&
+            !(encounters && isSystem(tournament.type, "SWISS")) &&
             isSystem(tournament.type, "SWISS", "ROUND_ROBIN", "SWISS_TEAM", "RR_TEAM", "WAM") && (
               <SwtExportButton
                 tournamentId={tournament.id}
@@ -305,6 +326,12 @@ export default async function TournamentDetailPage({
               editSetupHref={readOnly ? undefined : `/tournaments/${tournament.id}/edit`}
             />
           )}
+          {/* Several formats: one rating file per format, once the games are played. */}
+          {!tournament.isTestCopy &&
+            tournament.status === "COMPLETED" &&
+            Boolean(tournament.matchSections ?? tournament.koRoundSections ?? tournament.encounterSections ?? tournament.roundPhases) && (
+              <FormatExportButton tournamentId={tournament.id} editPlayersHref={readOnly ? undefined : `/tournaments/${tournament.id}/players`} />
+            )}
           {!readOnly && (
             <>
               <a href={`/api/tournaments/${tournament.id}/export/backup`} title={th("overview.exportBackup")}>
@@ -326,6 +353,22 @@ export default async function TournamentDetailPage({
             </>
           )}
         </div>
+
+        {!readOnly && isOverdueTournament(tournament, new Date()) && (
+          <div
+            role="status"
+            data-testid="overdue-hint"
+            style={{
+              marginBottom: 22,
+              padding: "12px 16px",
+              borderLeft: "4px solid var(--bg-warn)",
+              background: "var(--bg-surface)",
+              fontSize: "0.875rem",
+            }}
+          >
+            {t("overdueHint", { date: format.day(tournament.dateTo) })}
+          </div>
+        )}
 
         {!readOnly && (
           <div style={{ marginBottom: 22 }}>
@@ -376,8 +419,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontFamily: "var(--bg-mono)",
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -386,7 +428,7 @@ export default async function TournamentDetailPage({
               >
                 {isTeam ? tTeam("teams") : tPlayer("players")}
               </div>
-              <div style={{ fontSize: 26, fontWeight: 600 }}>
+              <div style={{ fontSize: "1.625rem", fontWeight: 600 }}>
                 {isTeam ? tournament._count.teams : tournament._count.players}
               </div>
             </div>
@@ -395,8 +437,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontFamily: "var(--bg-mono)",
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -405,8 +446,9 @@ export default async function TournamentDetailPage({
               >
                 {tc("rounds")}
               </div>
-              <div style={{ fontSize: 26, fontWeight: 600 }}>
-                {completedRounds} / {tournament.rounds}
+              <div style={{ fontSize: "1.625rem", fontWeight: 600 }}>
+                {/* A bracket's tiebreaks and its match for third place are rounds of their own. */}
+                {Math.min(completedRounds, tournament.rounds)} / {tournament.rounds}
               </div>
               {!readOnly && (
                 <div style={{ marginTop: 10 }}>
@@ -432,17 +474,12 @@ export default async function TournamentDetailPage({
                 <div
                   style={{
                     marginTop: 6,
-                    fontFamily: "var(--bg-mono)",
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted)",
                   }}
                 >
                   R{nextScheduled.roundNumber}:{" "}
-                  {new Date(nextScheduled.dateTime).toLocaleDateString()}{" "}
-                  {new Date(nextScheduled.dateTime).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                  {format.dateTime(nextScheduled.dateTime)}
                 </div>
               )}
             </div>
@@ -451,8 +488,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontFamily: "var(--bg-mono)",
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -461,14 +497,14 @@ export default async function TournamentDetailPage({
               >
                 {t("timeControl")}
               </div>
-              <div style={{ fontSize: 18, fontWeight: 600 }}>
-                {tournament.timeControlType}
+              <div style={{ fontSize: "1.125rem", fontWeight: 600 }}>
+                <TimeControlText tournament={tournament}>{tTimeControl(tournament.timeControlType)}</TimeControlText>
               </div>
-              {tournament.timeControl && (
+              {tournament.timeControl && !tournament.matchSections && !tournament.encounterSections && !tournament.roundPhases && (
                 <div
                   style={{
                     marginTop: 2,
-                    fontSize: 12,
+                    fontSize: "0.75rem",
                     color: "var(--bg-muted)",
                   }}
                 >
@@ -481,8 +517,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontFamily: "var(--bg-mono)",
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -491,7 +526,7 @@ export default async function TournamentDetailPage({
               >
                 {t("location")}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 600 }}>
+              <div style={{ fontSize: "1rem", fontWeight: 600 }}>
                 {tournament.location || "—"}
               </div>
             </div>
@@ -520,7 +555,7 @@ export default async function TournamentDetailPage({
             <NavTile
               href={`/tournaments/${tournament.id}/teams`}
               kicker={tTeam("teams")}
-              description={`${tournament._count.teams} ${tTeam("teams").toLowerCase()}`}
+              description={tCount("teams", { count: tournament._count.teams })}
             />
           )}
           <NavTile
@@ -533,11 +568,13 @@ export default async function TournamentDetailPage({
             kicker={tc("result")}
             description={t("enterResults")}
           />
-          <NavTile
-            href={`/tournaments/${tournament.id}/standings`}
-            kicker={(await getTranslations("standings"))("standings")}
-            description={t("viewRankings")}
-          />
+          {!isKnockoutTournament(tournament.type) && (
+            <NavTile
+              href={`/tournaments/${tournament.id}/standings`}
+              kicker={(await getTranslations("standings"))("standings")}
+              description={t("viewRankings")}
+            />
+          )}
           <NavTile
             href={`/tournaments/${tournament.id}/reports`}
             kicker={(await getTranslations("reports"))("reports")}
@@ -561,7 +598,7 @@ export default async function TournamentDetailPage({
 
         {/* Tournament details */}
         <div className="bg-form-card">
-          <h4>{t("tournamentDetails")}</h4>
+          <h2>{t("tournamentDetails")}</h2>
           <div className="bg-grid-2">
             {tournament.organizer && (
               <StatRow label={t("organizer")} value={tournament.organizer} />
@@ -578,11 +615,7 @@ export default async function TournamentDetailPage({
             {tournament.dateFrom && (
               <StatRow
                 label={t("dateLabel")}
-                value={`${new Date(tournament.dateFrom).toLocaleDateString()}${
-                  tournament.dateTo
-                    ? ` – ${new Date(tournament.dateTo).toLocaleDateString()}`
-                    : ""
-                }`}
+                value={format.dayRange(tournament.dateFrom, tournament.dateTo)}
               />
             )}
             <StatRow
@@ -629,8 +662,7 @@ function NavTile({
     >
       <div
         style={{
-          fontFamily: "var(--bg-mono)",
-          fontSize: 10,
+          fontSize: "0.625rem",
           letterSpacing: ".14em",
           textTransform: "uppercase",
           color: "var(--bg-accent)",
@@ -639,7 +671,7 @@ function NavTile({
       >
         {kicker}
       </div>
-      <div style={{ fontSize: 13, color: "var(--bg-ink2)" }}>{description} →</div>
+      <div style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)" }}>{description} →</div>
     </Link>
   );
 }

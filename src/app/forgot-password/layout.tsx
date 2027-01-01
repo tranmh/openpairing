@@ -15,7 +15,7 @@ export default function ForgotPasswordLayout({
 }) {
   return (
     <>
-      <Navbar variant="public" />
+      <Navbar />
       {children}
     </>
   );

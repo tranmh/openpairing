@@ -26,13 +26,12 @@ test.describe("Collaboration — owner adds FULL collaborator", () => {
     const secondUserId = await getUserIdByEmail(second.email);
     expect(secondUserId).toBeTruthy();
 
-    // Pre-collaboration: second arbiter may READ (arbiter read-only tier)
-    // but cannot mutate — collaboration is what lifts the write lock.
+    // Before: someone else's tournament is closed, reads and writes.
     const beforeGet = await second.driver.rawRequest(
       "GET",
       `/api/tournaments/${t.id}`,
     );
-    expect(beforeGet.status).toBe(200);
+    expect(beforeGet.status).toBe(403);
     const beforePut = await second.driver.rawRequest(
       "PUT",
       `/api/tournaments/${t.id}`,

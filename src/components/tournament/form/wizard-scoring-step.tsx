@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from "react-hook-form";
 import {
@@ -14,7 +15,7 @@ import { fideRatingTypeForTimeControl } from "@/lib/rating-lists/fide-fallback";
 import { errMsg } from "./field-helpers";
 import { TeamByeMatchPointsField } from "./team-bye-match-points-field";
 
-/** Wizard step 4: time control, scoring and rating. */
+/** The wizard's formats step: the time control and rating; scoring and order under "Advanced settings". */
 export function WizardScoringStep({
   register,
   errors,
@@ -22,6 +23,7 @@ export function WizardScoringStep({
   watch,
   isKnockout,
   teamByeScored = false,
+  children,
 }: {
   register: UseFormRegister<TournamentFormValues>;
   errors: FieldErrors<TournamentFormValues>;
@@ -30,6 +32,8 @@ export function WizardScoringStep({
   isKnockout: boolean;
   /** SWISS_TEAM / RR_TEAM: a team bye is scored (`matchPointsForBye`). */
   teamByeScored?: boolean;
+  /** Several formats: between the format and the advanced settings. */
+  children?: ReactNode;
 }) {
   const t = useTranslations("tournament");
   const tc = useTranslations("common");
@@ -37,10 +41,15 @@ export function WizardScoringStep({
   const tSort = useTranslations("sortingDisplay");
   const tPa = useTranslations("pairingsAccordingTo");
   const tRl = useTranslations("ratingList");
+  const tw = useTranslations("wizard");
+  // An error in a closed part would be out of sight.
+  const advancedError = Boolean(errors.pointsForBye || errors.pointsForRequestedBye || errors.matchPointsForBye);
 
   return (
     <>
       <div className="bg-grid-2" style={{ marginBottom: 14 }}>
+        {/* A 1-against-1 match: its sections name the formats. */}
+        {!watch("isMatch") && (
         <div className="bg-field">
           <label className="bg-label">{t("timeControlType")}</label>
           <Select
@@ -66,6 +75,55 @@ export function WizardScoringStep({
             </SelectContent>
           </Select>
         </div>
+        )}
+      </div>
+
+      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start", marginBottom: 18 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <input id="ratedFide" type="checkbox" checked={watch("ratedFide")} onChange={(e) => setValue("ratedFide", e.target.checked)} />
+            <label htmlFor="ratedFide" className="bg-label" style={{ marginBottom: 0 }}>{t("ratedFide")}</label>
+          </div>
+          {watch("ratedFide") && (
+            <div className="bg-field" style={{ marginBottom: 0 }}>
+              <label htmlFor="fideRatingType" className="bg-label">{t("fideRatingType")}</label>
+              <Select
+                value={watch("fideRatingType") ?? "FIDE_STANDARD"}
+                onValueChange={(v) => setValue("fideRatingType", v as "FIDE_STANDARD" | "FIDE_RAPID" | "FIDE_BLITZ")}
+              >
+                <SelectTrigger id="fideRatingType" className="bg-select"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="FIDE_STANDARD">{tRl("standard")}</SelectItem>
+                  <SelectItem value="FIDE_RAPID">{tRl("rapid")}</SelectItem>
+                  <SelectItem value="FIDE_BLITZ">{tRl("blitz")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <input id="ratedNational" type="checkbox" checked={watch("ratedNational")} onChange={(e) => setValue("ratedNational", e.target.checked)} />
+          <label htmlFor="ratedNational" className="bg-label" style={{ marginBottom: 0 }}>{t("ratedNational")}</label>
+        </div>
+        <div className="bg-field" style={{ marginBottom: 0 }}>
+          <label htmlFor="federation" className="bg-label">{t("country")}</label>
+          <input
+            id="federation"
+            className="bg-input"
+            style={{ maxWidth: 120, textTransform: "uppercase" }}
+            maxLength={3}
+            placeholder={t("countryPlaceholder")}
+            {...register("federation")}
+          />
+          {errMsg(errors.federation?.message)}
+        </div>
+      </div>
+
+      {children}
+
+      <details open={advancedError || undefined} style={{ marginTop: 18 }} data-testid="wizard-advanced">
+        <summary style={{ cursor: "pointer", fontWeight: 600, marginBottom: 12 }}>{tw("advanced")}</summary>
+        <div className="bg-grid-2" style={{ marginBottom: 14 }}>
         <div className="bg-field">
           <label className="bg-label">{t("colorForHome")}</label>
           <Select
@@ -80,7 +138,7 @@ export function WizardScoringStep({
             </SelectContent>
           </Select>
         </div>
-      </div>
+        </div>
 
       <div className="bg-field" style={{ marginBottom: 14 }}>
         <label className="bg-label">{t("sortingDisplay")}</label>
@@ -122,7 +180,7 @@ export function WizardScoringStep({
           return (
             <small
               aria-live="polite"
-              style={{ display: "block", color: "var(--bg-accent)", fontSize: 11, marginTop: 4, fontWeight: 600 }}
+              style={{ display: "block", color: "var(--bg-accent)", fontSize: "0.6875rem", marginTop: 4, fontWeight: 600 }}
             >
               {nationalFirst
                 ? t("rapidBlitzSortingHint", {
@@ -181,47 +239,7 @@ export function WizardScoringStep({
           )}
         </div>
       )}
-
-      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <input id="ratedFide" type="checkbox" checked={watch("ratedFide")} onChange={(e) => setValue("ratedFide", e.target.checked)} />
-            <label htmlFor="ratedFide" className="bg-label" style={{ marginBottom: 0 }}>{t("ratedFide")}</label>
-          </div>
-          {watch("ratedFide") && (
-            <div className="bg-field" style={{ marginBottom: 0 }}>
-              <label htmlFor="fideRatingType" className="bg-label">{t("fideRatingType")}</label>
-              <Select
-                value={watch("fideRatingType") ?? "FIDE_STANDARD"}
-                onValueChange={(v) => setValue("fideRatingType", v as "FIDE_STANDARD" | "FIDE_RAPID" | "FIDE_BLITZ")}
-              >
-                <SelectTrigger id="fideRatingType" className="bg-select"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="FIDE_STANDARD">{tRl("standard")}</SelectItem>
-                  <SelectItem value="FIDE_RAPID">{tRl("rapid")}</SelectItem>
-                  <SelectItem value="FIDE_BLITZ">{tRl("blitz")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <input id="ratedNational" type="checkbox" checked={watch("ratedNational")} onChange={(e) => setValue("ratedNational", e.target.checked)} />
-          <label htmlFor="ratedNational" className="bg-label" style={{ marginBottom: 0 }}>{t("ratedNational")}</label>
-        </div>
-        <div className="bg-field" style={{ marginBottom: 0 }}>
-          <label htmlFor="federation" className="bg-label">{t("country")}</label>
-          <input
-            id="federation"
-            className="bg-input"
-            style={{ maxWidth: 120, textTransform: "uppercase" }}
-            maxLength={3}
-            placeholder={t("countryPlaceholder")}
-            {...register("federation")}
-          />
-          {errMsg(errors.federation?.message)}
-        </div>
-      </div>
+      </details>
     </>
   );
 }

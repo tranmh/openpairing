@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { PortalDriver, PortalData, PortalTeamRegistration } from "./portal-driver";
 import type { RegistrationData, ResultSubmissionData } from "./tournament-driver";
+import { fromOwnAddress } from "./own-address";
 
 /**
  * Read AUTH_SECRET (or legacy NEXTAUTH_SECRET) from process.env, falling
@@ -120,7 +121,7 @@ export class ApiPortalDriver implements PortalDriver {
     };
     const res = await this.api.post(
       `${this.baseUrl}/api/public/tournaments/${slugOrId}/register`,
-      { data: enriched, headers: this.headers() }
+      { data: enriched, headers: fromOwnAddress(this.headers()) }
     );
     return this.json(res);
   }
@@ -143,7 +144,7 @@ export class ApiPortalDriver implements PortalDriver {
     };
     const res = await this.api.post(
       `${this.baseUrl}/api/public/tournaments/${slugOrId}/register-team`,
-      { data: enriched, headers: this.headers() }
+      { data: enriched, headers: fromOwnAddress(this.headers()) }
     );
     return this.json(res);
   }

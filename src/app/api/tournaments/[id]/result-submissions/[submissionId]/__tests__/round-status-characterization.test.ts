@@ -156,6 +156,7 @@ describe("result-submission decision — round-status rule", () => {
         "tx.round.update {"data":{"status":"IN_PROGRESS"},"where":{"id":"round-1"}}",
         "logAudit RESULT_SUBMISSION_DECIDED (tx)",
         "db.$transaction:commit",
+        "db.tournament.findUnique {"where":{"id":"t1"}}",
       ]
     `);
   });
@@ -256,6 +257,7 @@ describe("result-submission decision — audit type and final result per action"
         "tx.round.update {"data":{"status":"IN_PROGRESS"},"where":{"id":"round-1"}}",
         "logAudit RESULT_OVERRIDDEN (tx)",
         "db.$transaction:commit",
+        "db.tournament.findUnique {"where":{"id":"t1"}}",
       ]
     `);
   });

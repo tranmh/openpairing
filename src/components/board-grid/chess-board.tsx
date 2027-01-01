@@ -28,7 +28,7 @@ export function ChessBoard({ moveLine }: { moveLine?: string }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 38,
+            fontSize: "2.375rem",
             color: "var(--bg-ink)",
           }}
         >
@@ -73,7 +73,7 @@ export function ChessBoard({ moveLine }: { moveLine?: string }) {
             top: 18,
             right: 22,
             fontFamily: "var(--bg-mono)",
-            fontSize: 11,
+            fontSize: "0.6875rem",
             color: "var(--bg-ink2)",
             letterSpacing: ".08em",
             background: "rgba(245,241,230,.85)",

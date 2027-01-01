@@ -16,10 +16,9 @@ import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { lastDecidedRoundByTeam } from "@/lib/league/withdrawal-round";
 import { loadWithdrawalBadges } from "@/lib/league/struck-matches";
 import { inLeagueSeason } from "@/lib/league/season-fact";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -44,6 +43,7 @@ export default async function TeamsPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },

@@ -10,6 +10,7 @@ export type CandidateLinkKind = "pairing" | "boardPairing";
 export interface IndividualPairingRow {
   id: string;
   boardNumber: number;
+  result?: string;
   chess960Sp: number | null;
   whitePlayer: { name: string };
   blackPlayer: { name: string } | null;
@@ -37,6 +38,7 @@ export function candidatesFromIndividualRound(
     whiteName: p.whitePlayer.name,
     blackName: p.blackPlayer?.name ?? null,
     chess960Sp: resolveChess960Sp({ tournament, round, game: p }),
+    ...(p.result !== undefined && p.result !== "NOT_PLAYED" ? { decided: true } : {}),
   }));
 }
 

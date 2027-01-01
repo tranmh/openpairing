@@ -67,7 +67,7 @@ export const LAN_ROUTE_RULES: readonly LanRouteRule[] = [
 
   // ── Sign-in, registration, password ──
   { pattern: "/api/auth/{...nextauth}", class: { kind: "public", why: "Auth.js: csrf, session, credentials sign-in (refuses an admin-tier account from the LAN, and anyone while arbiter sign-in is off), sign-out" } },
-  { pattern: "/api/auth/register", class: { kind: "public", why: "creates a PLAYER account; it holds a LAN session only while arbiter sign-in is on" } },
+  { pattern: "/api/auth/register", class: { kind: "public", why: "creates an ordinary account; it holds a LAN session only while arbiter sign-in is on" } },
   { pattern: "/api/auth/forgot-password", class: { kind: "public", why: "mail is off in the profile: the explained 409 (unavailable-routes.ts)" } },
   { pattern: "/api/auth/reset-password", class: { kind: "public", why: "needs a reset token, which only the owner's admin reset hands out (on the laptop)" } },
   { pattern: "/api/auth/end-impersonation", class: { kind: "session", lanRoles: [], why: "ends an admin's impersonation: an admin-tier session, never from the LAN" } },
@@ -78,11 +78,16 @@ export const LAN_ROUTE_RULES: readonly LanRouteRule[] = [
 
   // ── Public site, kiosk, portal, online play ──
   { pattern: "/", class: PUBLIC_SITE },
+  { pattern: "/projector/**", class: { kind: "public", why: "the hall's projector view: a published tournament's pairings; any other only for who may open it in the dashboard (the page checks)" } },
+  { pattern: "/print/**", class: ARBITER },
   { pattern: "/public/**", class: { kind: "public", why: "public tournament / player / club pages, kiosk, the portal and its slip sign-in, the online-play page (seat by the portal or slip cookie)" } },
   { pattern: "/api/public/**", class: { kind: "public", why: "public reads, kiosk submit, the portal routes (portal / slip / walk-in identity), online play's player routes; mutating ones same-origin only (request-guard.ts)" } },
   { pattern: "/api/health", class: { kind: "public", why: "liveness, no data" } },
   { pattern: "/api/og/**", class: { kind: "public", why: "share images of public data" } },
   { pattern: "/help", class: PUBLIC_SITE },
+  { pattern: "/help/arbiter", class: PUBLIC_SITE },
+  { pattern: "/help/admin", class: PUBLIC_SITE },
+  { pattern: "/help/dev", class: PUBLIC_SITE },
   { pattern: "/help/offline", class: PUBLIC_SITE },
   { pattern: "/help/leagues", class: PUBLIC_SITE },
   { pattern: "/impressum", class: PUBLIC_SITE },
@@ -104,6 +109,8 @@ export const LAN_ROUTE_RULES: readonly LanRouteRule[] = [
   { pattern: "/tournaments/**", class: ARBITER },
   { pattern: "/api/tournaments", class: ARBITER },
   { pattern: "/api/tournaments/**", class: ARBITER },
+  { pattern: "/api/hall-templates", class: ARBITER },
+  { pattern: "/api/hall-templates/**", class: ARBITER },
   { pattern: "/events", class: ARBITER },
   { pattern: "/events/**", class: ARBITER },
   { pattern: "/api/events", class: ARBITER },

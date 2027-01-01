@@ -1,6 +1,7 @@
 import type { LeagueTableNote } from "@/lib/league/table-notes";
 import type { MatchCard } from "@/lib/league/match-card";
-import type { StageStatus, TournamentType } from "@/generated/prisma/client";
+import type { PublicMatch } from "@/lib/knockout/load-public-bracket";
+import type { StageStatus, TimeControlType, TournamentType } from "@/generated/prisma/client";
 import type { buildCrosstableMatrix, buildTeamCrosstableMatrix } from "@/lib/reports/crosstable";
 import type { StageRoundLabelData } from "@/lib/stages/round-label";
 
@@ -220,6 +221,13 @@ export type KioskPairingRowIndividual = {
   whitePlayer: { id: string; name: string };
   blackPlayer: { id: string; name: string } | null;
   result: string;
+  /** A Swiss encounter's score so far ("2 : 1"). */
+  encounterScore?: string;
+  /** A knockout match of several games: the same for all of them. */
+  match?: string;
+  /** The section the game belongs to, where the match has several formats. */
+  format?: TimeControlType;
+  weight?: number;
   group: string | null;
   // Chess960 GAME mode: this game's Scharnagl number
   chess960Sp: number | null;
@@ -253,6 +261,10 @@ export type KioskMatchFacts = {
 
 export type KioskPairingRowTeam = {
   id: string;
+  /** As `KioskPairingRowIndividual`. */
+  match?: string;
+  format?: TimeControlType;
+  weight?: number;
   homeTeam: { id: string; name: string };
   awayTeam: { id: string; name: string } | null;
   homeScore: number;
@@ -329,6 +341,8 @@ export type KioskLatestResultEntry =
       whitePlayerName: string;
       blackPlayerName: string | null;
       result: string;
+      /** A Swiss encounter's score ("2 : 1"). */
+      encounterScore?: string;
       updatedAt: string;
     }
   | {
@@ -440,6 +454,8 @@ export type KioskKoBracketSnapshot = KioskStageContext & {
     stageRoundLabel?: StageRoundLabelData | null;
     matches: KioskKoMatchSnapshot[];
   }[];
+  /** A 1-against-1 match: its score and games, shown in place of the bracket. */
+  match?: PublicMatch;
   updatedAt: string;
 };
 

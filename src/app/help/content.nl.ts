@@ -14,7 +14,6 @@ export const contentNl: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Openbare toernooiweergave",
-      "icon": "🌐",
       "items": [
         {
           "title": "Live stand & ranglijsten",
@@ -62,7 +61,6 @@ export const contentNl: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kiosk-display in de speelhal",
-      "icon": "📺",
       "items": [
         {
           "title": "Wat is de kiosk?",
@@ -89,7 +87,6 @@ export const contentNl: HelpContent = {
     {
       "id": "online-registration",
       "title": "Online registratie",
-      "icon": "📝",
       "items": [
         {
           "title": "Zelfregistratie",
@@ -111,7 +108,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-portal",
       "title": "Spelersportaal & account",
-      "icon": "🔑",
       "items": [
         {
           "title": "Toegang via inloglink",
@@ -122,7 +118,7 @@ export const contentNl: HelpContent = {
           "content": "In het portaal ziet u uw paringen, uitslagen en huidige plaats in de stand. Zo blijft u het hele toernooi op de hoogte."
         },
         {
-          "title": "Speleraccount (PLAYER)",
+          "title": "Speleraccount",
           "content": "Wie zich voor een toernooi inschrijft, krijgt automatisch een PLAYER-account zonder wachtwoord. Meld u aan op /login met een inloglink naar uw e-mailadres — geen wachtwoord en geen aparte registratiestap.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-profile",
       "title": "Publiek spelersprofiel",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profielpagina /public/players/...",
@@ -183,7 +178,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Hoogtepunten, herinneringen & rapporten",
-      "icon": "✨",
       "items": [
         {
           "title": "Hoogtepunten & deelkaarten",
@@ -230,7 +224,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Uw gegevens & rechten (AVG)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Gegevensexport",
@@ -251,7 +244,6 @@ export const contentNl: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Inchecken",
-      "icon": "✅",
       "items": [
         {
           "title": "Inchecken met QR-code",
@@ -262,7 +254,6 @@ export const contentNl: HelpContent = {
     {
       "id": "result-submission",
       "title": "Uitslagen doorgeven",
-      "icon": "📊",
       "items": [
         {
           "title": "Uitslagen doorgeven",
@@ -294,7 +285,6 @@ export const contentNl: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Stand & tiebreaks",
-      "icon": "🏆",
       "items": [
         {
           "title": "Hoe werkt de stand?",
@@ -339,7 +329,6 @@ export const contentNl: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "De kruistabel lezen",
-      "icon": "📋",
       "items": [
         {
           "title": "Wat toont de kruistabel?",
@@ -350,7 +339,6 @@ export const contentNl: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Toernooien met meerdere fasen",
-      "icon": "🔗",
       "items": [
         {
           "title": "Kwalificatie en finale in één toernooi",
@@ -384,7 +372,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Ranglijsten & spelersstatistieken",
-      "icon": "🧮",
       "items": [
         {
           "title": "Ranglijsten op basis van DWZ en Elo",
@@ -434,7 +421,6 @@ export const contentNl: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Clubs & algemene statistieken",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Clubgids",
@@ -465,7 +451,6 @@ export const contentNl: HelpContent = {
     {
       "id": "more-features",
       "title": "Meer functies voor spelers",
-      "icon": "✨",
       "items": [
         {
           "title": "Knock-outtoernooien",
@@ -546,7 +531,6 @@ export const contentNl: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Toernooi aanmaken",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Toernooiformaten",
@@ -583,7 +567,6 @@ export const contentNl: HelpContent = {
     {
       "id": "events",
       "title": "Evenementen",
-      "icon": "📅",
       "items": [
         {
           "title": "Wat is een evenement?",
@@ -617,7 +600,6 @@ export const contentNl: HelpContent = {
     {
       "id": "player-management",
       "title": "Spelersbeheer",
-      "icon": "👥",
       "items": [
         {
           "title": "Spelers toevoegen",
@@ -651,7 +633,6 @@ export const contentNl: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Ratinglijsten",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE-lijsten",
@@ -674,7 +655,6 @@ export const contentNl: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Ratingbeheer tijdens het toernooi",
-      "icon": "🪜",
       "items": [
         {
           "title": "Bevroren startrating (toernooi-DWZ)",
@@ -721,7 +701,6 @@ export const contentNl: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Indelingsengines",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentNl: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Tiebreak-systemen",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Instellingen",
@@ -765,7 +743,6 @@ export const contentNl: HelpContent = {
     {
       "id": "round-management",
       "title": "Rondebeheer",
-      "icon": "🔄",
       "items": [
         {
           "title": "Ronden aanmaken & paringen genereren",
@@ -806,7 +783,6 @@ export const contentNl: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Modi voor uitslaginvoer",
-      "icon": "📝",
       "items": [
         {
           "title": "Goedkeuring door arbiter",
@@ -832,7 +808,6 @@ export const contentNl: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Teamtoernooien",
-      "icon": "🏅",
       "items": [
         {
           "title": "Teambeheer",
@@ -855,7 +830,6 @@ export const contentNl: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Categorieën en prijzen",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Leeftijdscategorieën (jeugd)",
@@ -894,7 +868,6 @@ export const contentNl: HelpContent = {
     {
       "id": "registration-management",
       "title": "Registratiebeheer",
-      "icon": "📋",
       "items": [
         {
           "title": "Online registraties beheren",
@@ -914,7 +887,6 @@ export const contentNl: HelpContent = {
     {
       "id": "publishing",
       "title": "Publicatie",
-      "icon": "🌐",
       "items": [
         {
           "title": "Een toernooi publiceren",
@@ -937,7 +909,6 @@ export const contentNl: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Rapporten & exports",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Kruistabel",
@@ -963,7 +934,6 @@ export const contentNl: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kiosk instellen (zaalscherm)",
-      "icon": "📺",
       "items": [
         {
           "title": "Instellingenpagina",
@@ -1001,7 +971,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ-, TRF- & SWT-export",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ-export (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentNl: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Back-up & hulpmiddelen",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Toernooiback-up",
@@ -1058,7 +1026,6 @@ export const contentNl: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM-toernooien",
-      "icon": "🎯",
       "items": [
         {
           "title": "Groepstoewijzing",
@@ -1086,7 +1053,6 @@ export const contentNl: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Knock-outtoernooien",
-      "icon": "🥇",
       "items": [
         {
           "title": "Plaatsing & schema genereren",
@@ -1112,7 +1078,6 @@ export const contentNl: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Medewerkers & rechten",
-      "icon": "🤝",
       "items": [
         {
           "title": "Medewerkers uitnodigen",
@@ -1140,7 +1105,6 @@ export const contentNl: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importeren en bijwerken vanuit een SwissChess-bestand",
-      "icon": "🔄",
       "items": [
         {
           "title": "Welk bestand?",
@@ -1170,7 +1134,6 @@ export const contentNl: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Toernooi van TRF aanmaken",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE-TRF-import",
@@ -1200,7 +1163,6 @@ export const contentNl: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Openbaar arbiterprofiel",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profielpagina /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentNl: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Gevarenzone (resetten & verwijderen)",
-      "icon": "💣",
       "items": [
         {
           "title": "Wie mag wat?",
@@ -1271,7 +1232,6 @@ export const contentNl: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Toernooien met meerdere fasen: de fasen opbouwen",
-      "icon": "🔗",
       "items": [
         {
           "title": "Wat is een fase?",
@@ -1285,8 +1245,7 @@ export const contentNl: HelpContent = {
           "title": "De fasen opzetten in de wizard",
           "content": "De typestap van de wizard biedt een kaart 'Meerdere fasen'. Daarna verschijnt de fasenopbouw: één kaart per fase met naam, systeem, aantal ronden en een inklapbaar configuratieblok, te herschikken met slepen en neerzetten. Elke kaart behalve de laatste heeft een strook met de overgangsregel; de laatste is gemarkeerd als eindstand.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentNl: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Toernooien met meerdere fasen: overgangen & eindstand",
-      "icon": "🏁",
       "items": [
         {
           "title": "Fasebalk",
@@ -1385,7 +1343,6 @@ export const contentNl: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Knock-outvarianten: dubbele eliminatie & tiebreaks",
-      "icon": "🌳",
       "items": [
         {
           "title": "Enkele en dubbele eliminatie",
@@ -1416,7 +1373,7 @@ export const contentNl: HelpContent = {
         },
         {
           "title": "Hoe een tiebreakronde verloopt",
-          "content": "Wanneer u de volgende ronde genereert, maakt het systeem eerst een aparte tiebreakronde voor alleen de matches die gelijk eindigden — met alleen de betrokken paringen en benoemd naar de fase (rapidbarrage, blitzbarrage, armageddon). Speel die ronde en genereer daarna opnieuw de volgende ronde. Bij teams worden bij rapid en blitz alle borden opnieuw gespeeld, terwijl armageddon alleen op bord 1 wordt gespeeld, waarbij remise in het voordeel van het uitspelende team telt."
+          "content": "Wanneer u de volgende ronde genereert, maakt het systeem eerst een aparte tiebreakronde voor alleen de matches die gelijk eindigden — met alleen de betrokken paringen en benoemd naar de fase (rapidbarrage, blitzbarrage, armageddon). Speel die ronde en genereer daarna opnieuw de volgende ronde. Bij teams worden bij rapid en blitz alle borden opnieuw gespeeld, terwijl armageddon alleen op bord 1 wordt gespeeld, waarbij remise in het voordeel van het uitspelende team telt. In individuele toernooien ontstaat deze ronde vanzelf zodra de match gelijk staat."
         },
         {
           "title": "Gelijk geëindigde matches met de hand beslissen",
@@ -1439,7 +1396,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: lijst, voorbeeld & rapportbestand",
-      "icon": "🧾",
       "items": [
         {
           "title": "Waar de DWZ-lijst vandaan komt",
@@ -1493,7 +1449,6 @@ export const contentNl: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Wizard & Expertmodus",
-      "icon": "🧭",
       "items": [
         {
           "title": "Begeleide wizard",
@@ -1518,7 +1473,6 @@ export const contentNl: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Live uitzending van partijen",
-      "icon": "🎥",
       "items": [
         {
           "title": "Drie soorten bronnen",
@@ -1564,7 +1518,6 @@ export const contentNl: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Afbeeldingen, foto's & Toernooitekst",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner & fotogalerij",
@@ -1600,7 +1553,6 @@ export const contentNl: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Activiteitenlog & uitslagbezwaren",
-      "icon": "📜",
       "items": [
         {
           "title": "Toernooigeschiedenis",
@@ -1632,7 +1584,6 @@ export const contentNl: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Back-ups, herstel & import",
-      "icon": "💾",
       "items": [
         {
           "title": "Automatische herstelpunten",
@@ -1666,7 +1617,6 @@ export const contentNl: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Schakel het in en kies de modus",
@@ -1694,15 +1644,7 @@ export const contentNl: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Meer hulpmiddelen voor de toernooidag",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Toernooien van andere arbiters lezen",
-          "content": "Als arbiter kun je elk toernooi op het platform lezen: overzicht, spelers, teams, paringen, standen, rapporten en de instellingen als alleen-lezen oppervlak, plus de TRF-, DWZ- en Excel-gegevensexports. Gebieden met persoonlijke of gevoelige gegevens blijven verborgen: activiteitenlogboek, samenwerkingslijst, back-ups, registraties, check-ins, media en geschillen. Je kunt niets veranderen; daarvoor is eigenaarschap of samenwerking nodig.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Incheckdashboard & QR",
           "content": "Als inchecken is ingeschakeld, telt het dashboard ingecheckte, nog verwachte en alle spelers en toont het per vermelding de methode. 'QR-code scannen' checkt spelers in via de camera (de codes zijn ondertekend en worden op de server gecontroleerd). 'Afwezigen op inactief zetten' markeert alle spelers die niet hebben ingecheckt in één keer als inactief, zodat ze niet worden ingedeeld.",
@@ -1736,7 +1678,6 @@ export const contentNl: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Controles vóór ronde 1 en UX-hulpmiddelen",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Sorteerwaarschuwing vóór ronde 1",
@@ -1771,7 +1712,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Overzicht beheerpaneel",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Toegang via /admin",
@@ -1785,9 +1725,6 @@ export const contentNl: HelpContent = {
           "title": "Rollen & rechten",
           "content": "Vijf rollen, van laagste naar hoogste toegang: VIEWER (gereserveerd voor een toekomstige alleen-lezenrol die arbiters toekennen; kan in deze versie niet worden toegewezen). PLAYER (eigen spelersgegevens + leestoegang; kan meerdere gekoppelde spelers beheren namens kinderen of pupillen). ARBITER (eigen toernooien + geaccepteerde samenwerkingen). ADMIN (alle toernooien/evenementen/ratinglijsten, gebruikersbeheer voor rollen onder het beheerdersniveau). SUPER_ADMIN (alles hierboven, plus anderen tot beheerder promoveren, toegang tot /api/admin/system en destructieve taken zoals backup-purge). Alleen een bestaande SUPER_ADMIN kan ADMIN of SUPER_ADMIN toekennen.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Inloggen als andere gebruiker",
-      "icon": "🎭",
       "items": [
         {
           "title": "Aanmelden als een andere gebruiker",
@@ -1822,7 +1758,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-users",
       "title": "Gebruikersbeheer",
-      "icon": "👤",
       "items": [
         {
           "title": "Gebruikers weergeven en aanmaken",
@@ -1848,7 +1783,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Taken & handmatig starten",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Taken uitvoeren",
@@ -1879,7 +1813,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-system",
       "title": "Systeemstatus",
-      "icon": "📈",
       "items": [
         {
           "title": "Database en migraties",
@@ -1905,7 +1838,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Foutmeldingen",
-      "icon": "📧",
       "items": [
         {
           "title": "Ontvanger",
@@ -1945,7 +1877,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Overzichten, ranglijsten & auditlogboek",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Verdere beheerderstabbladen",
@@ -1975,7 +1906,6 @@ export const contentNl: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Import van ratinglijsten (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Hervatten bij gedeeltelijke fout",
@@ -1999,7 +1929,6 @@ export const contentNl: HelpContent = {
     {
       "id": "mcp",
       "title": "AI-assistenten (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Wat de MCP-server biedt",
@@ -2043,7 +1972,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Projectstructuur & conventies",
-      "icon": "📁",
       "items": [
         {
           "title": "Mappen",
@@ -2062,7 +1990,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM-scripts",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Database en Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Een migratie creëren",
@@ -2108,7 +2034,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Tests",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest-configuratie",
@@ -2135,7 +2060,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Extensiepunten",
-      "icon": "🧩",
       "items": [
         {
           "title": "Een paring-engine toevoegen",
@@ -2154,7 +2078,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internationalisering",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl instellen",
@@ -2169,7 +2092,6 @@ export const contentNl: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentatie & Auth",
-      "icon": "🔬",
       "items": [
         {
           "title": "Opstarthooks van de server",

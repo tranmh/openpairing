@@ -1,6 +1,8 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus, wholeStatusWhere } from "@/lib/main-tournament/where";
+import { countByWholeStatus } from "@/lib/main-tournament/facets";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { PAGE_SIZE, type FilterState } from "@/lib/landing/explorer-state";
 import type { PublicTournament, TournamentListResponse } from "@/lib/landing/types";
 
@@ -14,7 +16,7 @@ export async function loadPublicTournamentList(
   filter: FilterState,
   page: number,
 ): Promise<TournamentListResponse> {
-  const where: Prisma.TournamentWhereInput = { ...PUBLISHED_TOURNAMENT_WHERE };
+  const where: Prisma.TournamentWhereInput = { ...LISTED_TOURNAMENT_WHERE };
   if (filter.q) {
     where.OR = [
       { name: { contains: filter.q, mode: "insensitive" } },
@@ -23,7 +25,7 @@ export async function loadPublicTournamentList(
     ];
   }
   if (filter.types.length) where.type = { in: filter.types };
-  if (filter.statuses.length) where.status = { in: filter.statuses };
+  if (filter.statuses.length) where.AND = wholeStatusWhere(filter.statuses);
 
   let orderBy: Prisma.TournamentOrderByWithRelationInput;
   switch (filter.sort) {
@@ -41,7 +43,7 @@ export async function loadPublicTournamentList(
       orderBy = { dateFrom: { sort: "desc", nulls: "last" } };
   }
 
-  const [items, total, byTypeRaw, byStatusRaw] = await Promise.all([
+  const [items, total, byTypeRaw, byStatus] = await Promise.all([
     db.tournament.findMany({
       where,
       orderBy,
@@ -51,7 +53,9 @@ export async function loadPublicTournamentList(
         id: true,
         name: true,
         type: true,
+        isMatch: true,
         status: true,
+        ...WHOLE_STATUS_SELECT,
         location: true,
         latitude: true,
         longitude: true,
@@ -75,24 +79,22 @@ export async function loadPublicTournamentList(
       where: { ...where, type: undefined },
       _count: { _all: true },
     }),
-    db.tournament.groupBy({
-      by: ["status"],
-      where: { ...where, status: undefined },
-      _count: { _all: true },
-    }),
+    countByWholeStatus({ ...where, AND: undefined }),
   ]);
+
+  const liveIds = await loadLiveTournamentIds(items.filter((t) => wholeStatus(t) === "IN_PROGRESS").map((t) => t.id));
 
   const byType: Record<string, number> = {};
   for (const r of byTypeRaw) byType[r.type] = r._count._all;
-  const byStatus: Record<string, number> = {};
-  for (const r of byStatusRaw) byStatus[r.status] = r._count._all;
 
   return {
     items: items.map<PublicTournament>((t) => ({
       id: t.id,
       name: t.name,
       type: t.type,
-      status: t.status,
+      isMatch: t.isMatch,
+      status: wholeStatus(t),
+      live: liveIds.has(t.id),
       location: t.location,
       latitude: t.latitude,
       longitude: t.longitude,

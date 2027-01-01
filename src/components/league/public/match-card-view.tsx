@@ -9,9 +9,10 @@
  */
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import type { MatchCard, CardPlayer } from "@/lib/league/match-card";
 import { LEAGUE_TIME_ZONE } from "@/lib/league/match-facts";
-import { formatResult, formatScore } from "@/lib/reports/format";
+import { formatResult } from "@/lib/reports/format";
 
 function PlayerCell({ player, empty }: { player: CardPlayer | null; empty: string }) {
   if (!player) return <span className="text-muted-foreground">{empty}</span>;
@@ -29,6 +30,7 @@ export async function MatchCardView({ card, basePath }: { card: MatchCard; baseP
   const tm = await getTranslations("matchFacts");
   const tf = await getTranslations("fixtures");
   const format = await getFormatter();
+  const local = await getFormat();
   const when = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "full", timeStyle: "short", timeZone: LEAGUE_TIME_ZONE });
   const teamLink = (team: { id: string; name: string }) => (
     <Link href={`${basePath}/teams/${team.id}`} className="hover:underline">
@@ -38,7 +40,7 @@ export async function MatchCardView({ card, basePath }: { card: MatchCard; baseP
   const score =
     card.homeScore === null || card.awayScore === null || (!card.decided && card.boards.every((b) => b.result === null))
       ? "–"
-      : `${formatScore(card.homeScore)} : ${formatScore(card.awayScore)}`;
+      : `${local.score(card.homeScore)} : ${local.score(card.awayScore)}`;
 
   return (
     <article aria-labelledby="match-card-heading" data-testid="match-card">
@@ -49,7 +51,7 @@ export async function MatchCardView({ card, basePath }: { card: MatchCard; baseP
       </p>
       <h2 id="match-card-heading" className="bg-h2" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "baseline" }}>
         <span>{teamLink(card.home)}</span>
-        <span className="num" data-testid="match-card-score" style={{ fontSize: 28 }}>
+        <span className="num" data-testid="match-card-score" style={{ fontSize: "1.75rem" }}>
           {score}
         </span>
         <span>{card.away ? teamLink(card.away) : tf("bye")}</span>
@@ -155,7 +157,7 @@ export async function MatchCardView({ card, basePath }: { card: MatchCard; baseP
                         "–"
                       ) : (
                         <>
-                          {`${formatScore(b.homePoints)} : ${formatScore(b.awayPoints)}`}
+                          {`${local.score(b.homePoints)} : ${local.score(b.awayPoints)}`}
                           {b.forfeit && <span className="block text-xs text-muted-foreground">{t("forfeit")}</span>}
                           {b.officialResult && b.result && (
                             <span className="block text-xs text-muted-foreground" data-testid="board-official">

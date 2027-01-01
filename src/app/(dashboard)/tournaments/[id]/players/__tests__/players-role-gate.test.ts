@@ -54,10 +54,11 @@ describe("/tournaments/[id]/players page — access gate", () => {
     expect(await runPage(() => PlayersPage({ params }))).toEqual({ notFound: true });
   });
 
-  it("derives readOnly from getTournamentAccess(), defaulting to true (fail-closed) when access is absent", async () => {
+  it("turns a visitor without access away before the page reads the tournament", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect((await playerTableProps()).readOnly).toBe(true);
+    expect(await runPage(() => PlayersPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
     expect(getTournamentAccess).toHaveBeenCalledWith("t1");
+    expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 
   it("passes readOnly through to <PlayerTable> so mutating controls hide instead of the page redirecting", async () => {
@@ -82,7 +83,7 @@ describe("/tournaments/[id]/players page — access gate", () => {
       where: unknown;
       select: { _count: { select: { roundsList: { where: unknown } } } };
     };
-    expect(query.where).toEqual({ eventId: "e1", id: { not: "t1" } });
+    expect(query.where).toEqual({ eventId: "e1", id: { not: "t1" }, followUpOf: { is: null } });
     expect(query.select._count.select.roundsList.where).toEqual({ status: { not: "PENDING" } });
   });
 });

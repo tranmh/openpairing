@@ -42,6 +42,7 @@ vi.mock("@/lib/db", async () => ({
 }));
 // The viewer is no SUPER_ADMIN (its DB role; the DWZ engine test stays refused).
 vi.mock("@/lib/reports/viewer", () => ({ viewerIsSuperAdmin: async () => false }));
+vi.mock("@/lib/tournament-access", async () => ({ getTournamentAccess: async () => (await import("@/test/server-page")).dashboardAccess() }));
 vi.mock("@/lib/auth", () => ({
   auth: vi.fn(async () => ({ user: { id: "u1", role: "ARBITER" } })),
 }));
@@ -315,6 +316,31 @@ function occurrenceKeys(headers: string[]): string[] {
 }
 
 /**
+ * The HTML's headings are translated (the harness shows their keys), Excel's
+ * are its own fixed English ones: the same column under both names.
+ */
+const EXCEL_LABEL: Record<string, string> = {
+  "standings.rank": "Rank",
+  "standings.avgRtg": "Avg Rtg",
+  "standings.mp": "MP",
+  "standings.gp": "GP",
+  "reports.progressColRank": "Rk",
+  "reports.progressColName": "Name",
+  "reports.progressColTeam": "Team",
+  "reports.progressColPoints": "Pts",
+  "reports.progressColMatchPoints": "MP",
+  "reports.progressColGamePoints": "GP",
+  "reports.leagueStatsColRating": "Rtg",
+  "common.board": "Board",
+  "common.white": "White",
+  "common.black": "Black",
+  "common.result": "Result",
+  "tiebreak.abbreviations.BUCHHOLZ": "BH",
+  "tiebreak.abbreviations.SONNEBORN_BERGER": "SB",
+};
+const excelLabel = (heading: string) => EXCEL_LABEL[heading] ?? heading;
+
+/**
  * Restrict two tables to the columns both have (labels of either side mapped
  * through `alias`), in the HTML's column order. Same-label columns pair up by
  * position among themselves (the first with the first, …).
@@ -325,7 +351,7 @@ function align(
   excel: RawTable,
   alias: Record<string, string>,
 ): [Table, Table] {
-  const htmlHeaders = occurrenceKeys(html.headers.map((h) => alias[h] ?? h));
+  const htmlHeaders = occurrenceKeys(html.headers.map(excelLabel).map((h) => alias[h] ?? h));
   const excelHeaders = occurrenceKeys(excel.headers.map((h) => alias[h] ?? h));
   const common = htmlHeaders.filter((h) => h !== "" && excelHeaders.includes(h));
   noteOneSided(report, "html", htmlHeaders.filter((h) => h !== "" && !excelHeaders.includes(h)));

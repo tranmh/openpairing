@@ -10,9 +10,14 @@ import {
   KnockoutConfigFields,
   RoundRobinConfigFields,
 } from "../stage-config-fields";
+import { WAM_GROUP_SIZE } from "@/lib/wam/group-size-solver";
 import { errMsg, help } from "./field-helpers";
+import { WamGameFormField } from "./wam-game-form-field";
+import { KoStartFields } from "./ko-start-fields";
+import { MatchSettingsFields } from "@/components/match-format/match-settings";
+import { matchSettingsOf, patchMatchSettings } from "./match-fields";
 
-/** Wizard step 3 (classic): format & rounds, adapted to the tournament type. */
+/** The mode step's settings: what the chosen type needs, nothing else. */
 export function WizardFormatStep({
   type,
   isTeam,
@@ -43,6 +48,10 @@ export function WizardFormatStep({
   const t = useTranslations("tournament");
   const tw = useTranslations("wizard");
 
+  if (watch("isMatch")) {
+    return <MatchSettingsFields value={matchSettingsOf(watch())} onChange={(patch) => patchMatchSettings(setValue, patch)} />;
+  }
+
   return (
     <>
       {/* Team / WAM board count */}
@@ -54,8 +63,8 @@ export function WizardFormatStep({
           <input
             id="boardCount"
             type="number"
-            min={1}
-            max={99}
+            min={isWam ? WAM_GROUP_SIZE.min : 1}
+            max={isWam ? WAM_GROUP_SIZE.max : 99}
             className="bg-input"
             style={{ maxWidth: 160 }}
             {...register("boardCount", { valueAsNumber: true })}
@@ -64,8 +73,10 @@ export function WizardFormatStep({
         </div>
       )}
 
-      {/* Manual-round types: Swiss / Swiss-Team / WAM */}
-      {roundsAreManual(type) && (
+      {isWam && <WamGameFormField value={watch("wamGameForm") ?? "ROUND_ROBIN"} onChange={(form) => setValue("wamGameForm", form)} />}
+
+      {/* The expected field: a round count to suggest (Swiss), or the one the cycles make (round robin) */}
+      {(roundsAreManual(type) || isRoundRobin) && (
         <div className="bg-field" style={{ marginBottom: 14 }}>
           <label className="bg-label" htmlFor="expectedParticipants">
             {tw("expected" + (isTeam ? "Teams" : "Players"))}
@@ -92,7 +103,7 @@ export function WizardFormatStep({
               </button>
             )}
           </div>
-          {suggestion !== null
+          {isRoundRobin ? null : suggestion !== null
             ? help(tw("suggestedRounds", { rounds: suggestion, players: expected as number }))
             : help(tw("expectedHelp"))}
         </div>
@@ -115,7 +126,7 @@ export function WizardFormatStep({
             {errMsg(errors.rounds?.message)}
           </>
         ) : (
-          <p style={{ fontSize: 13, color: "var(--bg-muted)" }}>{tw("roundsAutoNote")}</p>
+          <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }}>{isWam ? t("wamGameFormHelp") : tw("roundsAutoNote")}</p>
         )}
       </div>
 
@@ -134,10 +145,12 @@ export function WizardFormatStep({
           }}
           show={{ mode: true, sortOrder: true, cycles: true }}
           teamVariant={isSystem(type, "RR_TEAM")}
+          entrants={expected === "" ? null : expected}
         />
       )}
 
       {/* Knockout specifics — shared block, see stage-config-fields.tsx */}
+      {/* Several formats in a match are set in the formats step; its sections set the number of games. */}
       {isKnockout && (
         <KnockoutConfigFields
           values={{
@@ -153,11 +166,21 @@ export function WizardFormatStep({
             if (patch.grandFinalMode !== undefined) setValue("koGrandFinalMode", patch.grandFinalMode);
           }}
           teamVariant={isSystem(type, "KNOCKOUT_TEAM")}
-          show={{ seedingMethod: true, gamesPerMatch: true }}
+          show={{ seedingMethod: true, gamesPerMatch: !watch("matchSections") }}
           gamesPerMatchInputProps={register("koGamesPerMatch", { valueAsNumber: true })}
           footer={
             // A team bracket breaks a level match with team matches: its help says how (D3.5).
-            isSystem(type, "KNOCKOUT_TEAM") ? (
+            isSystem(type, "KNOCKOUT") && watch("koBracketFormat") === "DOUBLE_ELIMINATION" ? (
+              <>
+                <div style={{ marginTop: 10 }}>
+                  <KoStartFields
+                    values={{ koAllStartUpper: watch("koAllStartUpper"), koUpperStartCount: watch("koUpperStartCount"), koLowerStartCount: watch("koLowerStartCount") }}
+                    setValue={setValue}
+                  />
+                </div>
+                {help(tw("koTiebreakDefaultsNote"))}
+              </>
+            ) : isSystem(type, "KNOCKOUT_TEAM") ? (
               <>
                 {help(tw("koTiebreakDefaultsNote"))}
                 {help(t("koTeamTiedMatchHelp"))}

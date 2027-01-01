@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Toaster } from "sonner";
 import type {
@@ -54,6 +55,8 @@ type TournamentProps = {
   chess960?: boolean;
   /** Online play: the games produce the results, the kiosk offers no submission. */
   onlinePlay?: boolean;
+  /** Several games per Swiss round: entered by the arbiter only (`encounter/player-results.ts`). */
+  encounters?: boolean;
 };
 
 function viewKey(v: KioskView): string {
@@ -98,6 +101,7 @@ export function KioskShell({
 }) {
   const t = useTranslations("kiosk");
   const t960 = useTranslations("chess960");
+  const format = useFormat();
   const [snapshots, setSnapshots] = useState<Record<string, unknown>>(() => ({
     ...initialSnapshots,
   }));
@@ -180,7 +184,7 @@ export function KioskShell({
   }, [unknownSnapshot, knownSnapshot]);
 
   const canSubmit =
-    config.submit && !isTeamTournament(tournament.type) && !tournament.onlinePlay;
+    config.submit && !isTeamTournament(tournament.type) && !tournament.onlinePlay && !tournament.encounters;
 
   const tabs = useMemo(
     () =>
@@ -220,7 +224,7 @@ export function KioskShell({
               <span className="dot" />
               <span>LIVE · </span>
               <time dateTime={now} suppressHydrationWarning>
-                {formatTime(now)}
+                {format.time(now)}
               </time>
             </div>
             {canSubmit && (
@@ -236,7 +240,7 @@ export function KioskShell({
         </header>
       )}
 
-      <main
+      <div
         style={
           activeView.kind === "external"
             ? { flex: 1, overflow: "hidden", padding: 0, display: "flex" }
@@ -268,7 +272,7 @@ export function KioskShell({
             * { animation: none !important; }
           }
         `}</style>
-      </main>
+      </div>
 
       {!config.rotate && config.views.length > 1 && (
         <nav
@@ -289,7 +293,7 @@ export function KioskShell({
               onClick={() => setActiveIndex(tab.i)}
               aria-current={tab.i === activeIndex ? "page" : undefined}
               className={tab.i === activeIndex ? "bg-btn acc" : "bg-btn ghost"}
-              style={{ fontSize: 14 }}
+              style={{ fontSize: "0.875rem" }}
             >
               {t(tab.labelKey)}
             </button>
@@ -314,7 +318,7 @@ function renderView(view: KioskView, snapshots: Record<string, unknown>) {
   const snap = snapshots[view.token];
   if (!snap) {
     return (
-      <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>…</p>
+      <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>…</p>
     );
   }
   if (!isKnownSnapshot(view, snap)) return <KioskReloadNotice />;
@@ -348,18 +352,12 @@ function KioskReloadNotice() {
     <p
       role="status"
       data-testid="kiosk-reload-notice"
-      style={{ fontSize: 22, color: "var(--bg-muted)" }}
+      style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}
     >
       {t("reloadNeeded")}
     </p>
   );
 }
 
-function formatTime(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleTimeString(undefined, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+
 

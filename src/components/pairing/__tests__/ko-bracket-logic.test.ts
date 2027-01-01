@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import {
-  buildBracketMatches,
   countRoundOneSlots,
   hydrateTiedMatches,
   type KoPairingData,
@@ -89,93 +88,6 @@ describe("countRoundOneSlots", () => {
     const b = entrant("p2", "Bert", 2);
     expect(countRoundOneSlots([game("g1", 1, 1, a, null), game("g2", 1, 2, a, b)])).toEqual({ matchSlots: 1, byeSlots: 0 });
     expect(countRoundOneSlots([game("g2", 1, 2, a, b), game("g1", 1, 1, a, null)])).toEqual({ matchSlots: 1, byeSlots: 0 });
-  });
-});
-
-describe("buildBracketMatches", () => {
-  describe.each(CONFIGS)("$name", ({ a, b, c }) => {
-    it("a bye: completed, its entrant wins, no score", () => {
-      expect(buildBracketMatches([game("g1", 1, 1, a, null, "BYE")], "PAIRED", 1)).toEqual([
-        {
-          key: "slot:1",
-          slotNumber: 1,
-          player1: { id: a.id, name: a.name, seed: 1 },
-          player2: null,
-          score1: null,
-          score2: null,
-          winnerId: a.id,
-          status: "completed",
-          live: false,
-        },
-      ]);
-    });
-
-    it("an unplayed match: pending in a PAIRED round, in progress otherwise, no score", () => {
-      const rows = [game("g1", 1, 1, a, b)];
-      expect(buildBracketMatches(rows, "PAIRED", 1)[0]).toMatchObject({ status: "pending", score1: null, score2: null, winnerId: null });
-      expect(buildBracketMatches(rows, "IN_PROGRESS", 1)[0]).toMatchObject({ status: "in_progress", score1: null, score2: null, winnerId: null });
-    });
-
-    it("a decided match: completed, the winner, the score per entrant", () => {
-      expect(buildBracketMatches([game("g1", 1, 1, a, b, "BLACK_WIN")], "IN_PROGRESS", 1)[0]).toMatchObject({
-        status: "completed",
-        score1: 0,
-        score2: 1,
-        winnerId: b.id,
-      });
-    });
-
-    it("a two-game match scores per entrant across the colours; decided early, the rest is moot", () => {
-      // Game 2 swaps the colours: the score stays anchored on game 1's entrants.
-      const rows = [game("g1", 1, 1, a, b, "WHITE_WIN"), game("g2", 1, 2, b, a, "BLACK_WIN")];
-      expect(buildBracketMatches(rows, "IN_PROGRESS", 2)[0]).toMatchObject({
-        player1: { id: a.id },
-        player2: { id: b.id },
-        score1: 2,
-        score2: 0,
-        winnerId: a.id,
-        status: "completed",
-      });
-      const early = [game("g1", 1, 1, a, b, "WHITE_WIN"), game("g2", 1, 2, b, a)];
-      expect(buildBracketMatches(early, "IN_PROGRESS", 3)[0]).toMatchObject({ score1: 1, score2: 0, winnerId: null, status: "in_progress" });
-    });
-
-    it("a game played in an open match shows the running score; game 1 anchors the entrants whatever the row order", () => {
-      const rows = [game("g2", 1, 2, b, a, "NOT_PLAYED"), game("g1", 1, 1, a, b, "DRAW")];
-      expect(buildBracketMatches(rows, "IN_PROGRESS", 2)[0]).toMatchObject({
-        player1: { id: a.id },
-        score1: 0.5,
-        score2: 0.5,
-        winnerId: null,
-        status: "in_progress",
-      });
-    });
-
-    it("matches by slot in slot order (a row without a slot: its board); live when a game is", () => {
-      const rows = [
-        game("g3", 3, 1, c, null, "BYE"),
-        game("g1", 1, 1, a, b, "NOT_PLAYED", { broadcastGame: { id: "bg", status: "LIVE" } }),
-        game("g9", null, null, b, c, "NOT_PLAYED", { boardNumber: 2 }),
-      ];
-      const matches = buildBracketMatches(rows, "IN_PROGRESS", 1);
-      expect(matches.map((m) => [m.slotNumber, m.live])).toEqual([
-        [1, true],
-        [2, false],
-        [3, false],
-      ]);
-    });
-  });
-
-  it("double elimination: a grand final and its reset are matches like any other (both grand-final modes)", () => {
-    const a = entrant("p1", "Anna", 1);
-    const b = entrant("p2", "Bert", 2);
-    // SINGLE_FINAL: the grand final decides; BRACKET_RESET: the reset is paired after it.
-    expect(buildBracketMatches([game("gf", 1, 1, a, b, "BLACK_WIN")], "COMPLETED", 1)[0]).toMatchObject({ winnerId: b.id, status: "completed" });
-    expect(buildBracketMatches([game("gr", 1, 1, b, a)], "PAIRED", 1)[0]).toMatchObject({ winnerId: null, status: "pending" });
-  });
-
-  it("no games: no matches", () => {
-    expect(buildBracketMatches([], "PAIRED", 1)).toEqual([]);
   });
 });
 

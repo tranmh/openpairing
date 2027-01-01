@@ -13,6 +13,7 @@ const mockStageCount = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
     tournamentImage: { findFirst: async () => null, count: async () => 0 },
+    hallPlan: { findUnique: async () => null },
     stage: { count: (...a: unknown[]) => mockStageCount(...a) },
   },
 }));

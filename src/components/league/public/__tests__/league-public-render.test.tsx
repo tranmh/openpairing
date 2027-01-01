@@ -121,7 +121,7 @@ describe("DivisionTableView", () => {
     expect(html).toContain('data-zone="RELEGATION"');
     expect(html).toContain('data-testid="zone-legend"');
     expect(html).toContain('data-testid="tiebreak-legend"');
-    expect(html).toContain("BH = ");
+    expect(html).toContain("BucT = ");
     expect(html).toContain('data-testid="deduction-mark"');
     expect(html).toContain('data-testid="league-table-notes"');
   });

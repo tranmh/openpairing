@@ -13,24 +13,13 @@ import { generateCheckInSignature } from "../../../helpers/qr-signature";
 const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
 /**
- * Read-only ("viewer") role coverage for the player journey.
+ * An account without rights on a tournament. Every account has the same
+ * rights (docs/plans/one-account.md); this one is still stored with the former
+ * PLAYER role, as an account from before the migration. Per public surface:
  *
- * The User schema enum is { ADMIN, ARBITER, PLAYER } — there is no separate
- * VIEWER role; PLAYER is the read-only tier (no tournament-mutation
- * privileges, but logged-in to NextAuth so the session JWT carries a real
- * userId). We assert two axes per public surface:
- *
- *   1. Read parity: a logged-in PLAYER can fetch the same anonymous-public
- *      pages and endpoints the public anonymous user can fetch.
- *   2. Write block: a logged-in PLAYER cannot call any of the arbiter-side
- *      mutations on a tournament they don't own (registrations approve/
- *      reject, manual check-in, mark-absent, scan check-in).
- *
- * The PLAYER session cookie is created by registering the user via the
- * public flow, demoting via setUserRoleDirect (registration auto-promotes
- * to PLAYER which is what we want here, but explicit-set is more robust),
- * and logging in. The tournament under test is owned by the `driver`
- * fixture's ARBITER user — so the PLAYER is a non-owner-non-arbiter.
+ *   1. Read parity: it can fetch what an anonymous visitor can fetch.
+ *   2. Write block: it cannot call any mutation on a tournament of the
+ *      `driver` fixture's account (registrations, check-ins).
  */
 
 async function createPlayerSession(
@@ -41,8 +30,6 @@ async function createPlayerSession(
   const driver = new ApiDriver(ctx, baseUrl);
   const email = uniqueEmail("viewer-role");
   await driver.registerUser(`Viewer ${uniqueId()}`, email, "Test123!");
-  // Self-registration sets role=PLAYER already, but explicit-set guards
-  // against future security policy changes.
   await setUserRoleDirect(email, "PLAYER");
   await driver.login(email, "Test123!");
   return { driver, email, dispose: () => ctx.dispose() };

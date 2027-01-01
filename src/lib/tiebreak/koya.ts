@@ -1,4 +1,4 @@
-import { pointsForOutcome } from "./score";
+import { maxRoundPoints } from "./round-points";
 import type { TournamentContext } from "./types";
 
 /**
@@ -18,7 +18,7 @@ export function calculateKoya(
   const totalRounds = ctx.rounds.length;
   if (totalRounds === 0) return 0;
 
-  const threshold = (totalRounds * pointsForOutcome("win", ctx.tournament.pairingsAccordingTo)) / 2;
+  const threshold = ctx.rounds.reduce((sum, round) => sum + maxRoundPoints(ctx.tournament, round), 0) / 2;
   let sum = 0;
 
   for (const opp of opponents) {

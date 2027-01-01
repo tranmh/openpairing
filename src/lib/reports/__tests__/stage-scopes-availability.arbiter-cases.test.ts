@@ -53,10 +53,10 @@ describe("spansSeveralStages", () => {
   });
 });
 
-describe("mayBeGroupedStage — only round robins and WAM whose rounds carry one stage", () => {
+describe("mayBeGroupedStage — only round robins, WAM and the individual Swiss whose rounds carry one stage", () => {
   const oneStage = [r(1, "s0"), r(2, "s0")];
 
-  it.each(ALL_TYPES.map((t) => [t, t === "ROUND_ROBIN" || t === "RR_TEAM" || t === "WAM"] as const))(
+  it.each(ALL_TYPES.map((t) => [t, t === "SWISS" || t === "ROUND_ROBIN" || t === "RR_TEAM" || t === "WAM"] as const))(
     "%s with one stage → %s",
     (type, expected) => {
       expect(mayBeGroupedStage(type, oneStage)).toBe(expected);
@@ -89,12 +89,13 @@ describe("needsStageScopes", () => {
     expect(needsStageScopes(type, [r(1, null), r(2, null)])).toBe(false);
   });
 
-  it("a Swiss with one stage: classic reading (no query)", () => {
-    expect(needsStageScopes("SWISS", [r(1, "s0")])).toBe(false);
+  it("a team Swiss with one stage: classic reading (no query)", () => {
+    expect(needsStageScopes("SWISS_TEAM", [r(1, "s0")])).toBe(false);
   });
 
-  it("a WAM with one stage: the loaders decide on the groups", () => {
+  it("a WAM or an individual Swiss with one stage: the loaders decide on the groups", () => {
     expect(needsStageScopes("WAM", [r(1, "s0")])).toBe(true);
+    expect(needsStageScopes("SWISS", [r(1, "s0")])).toBe(true);
   });
 });
 
@@ -167,12 +168,12 @@ describe("availability: inputs outside the seven types", () => {
     }
   });
 
-  it("a non-FIDE individual Swiss offers 14 of 20 types to a normal arbiter", () => {
+  it("a non-FIDE individual Swiss offers 15 of 21 types to a normal arbiter", () => {
     // minus norm-list, it1, it3, rating-report, match-protocols, official-dwz
     expect(availableReportTypes({ tournamentType: "SWISS", ratedFide: false }).map((x) => x.key)).toEqual([
       "starting-rank", "alphabetical", "pairings", "results", "standings", "standings-2col",
       "crosstable", "progress", "statistics", "arbiter-report", "player-cards", "name-cards",
-      "game-protocols", "prize-list",
+      "game-protocols", "prize-list", "upsets",
     ]);
   });
 
@@ -186,7 +187,7 @@ describe("availability: inputs outside the seven types", () => {
 });
 
 describe("excel-support", () => {
-  it.each(["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz"] as ReportType[])(
+  it.each(["name-cards", "game-protocols", "match-protocols", "prize-list", "official-dwz", "upsets"] as ReportType[])(
     "%s is print only",
     (type) => {
       expect(hasExcelExport(type)).toBe(false);

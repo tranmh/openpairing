@@ -173,7 +173,7 @@ const tdNum: React.CSSProperties = { ...td, textAlign: "right" };
 const archiveBadge: React.CSSProperties = {
   marginLeft: 8,
   padding: "1px 6px",
-  fontSize: 11,
+  fontSize: "0.6875rem",
   borderRadius: 2,
   border: "1px solid var(--bg-rule2, #999)",
   color: "var(--bg-muted, #555)",

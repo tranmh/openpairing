@@ -1,5 +1,7 @@
 # Role separation: VIEWER stub + SUPER_ADMIN promotion
 
+> **Superseded in part by [one-account.md](one-account.md):** the roles PLAYER, VIEWER and ARBITER are one account now; the admin tier below still holds.
+
 > **Status: SHIPPED (with VIEWER as a reserved stub).** Adds `VIEWER` and
 > `SUPER_ADMIN` to `enum UserRole`, splits "admin" into a two-tier model
 > (ADMIN can manage tournaments/users; SUPER_ADMIN can promote others into

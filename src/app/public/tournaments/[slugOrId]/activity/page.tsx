@@ -54,8 +54,7 @@ export default async function PublicActivityPage({
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 12,
-            fontFamily: "var(--bg-mono)",
+            fontSize: "0.75rem",
             letterSpacing: ".04em",
             marginBottom: 18,
           }}

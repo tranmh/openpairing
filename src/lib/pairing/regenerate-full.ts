@@ -1,8 +1,11 @@
+import { stampRoundPhase } from "@/lib/match-format/stamp";
 import { NextResponse } from "next/server";
 import type { Prisma, Round, SortingDisplay, Tournament } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { stampChess960Positions } from "@/lib/chess960";
 import { getPairingEngine } from "@/lib/pairing/engine";
+import { loadRegenerateGroups, runSwissEngineInGroups, writeSwissRoundGroups, type SwissRoundGroups } from "@/lib/swiss-groups/round";
+import { allocatedByeResult, tableEngineInput } from "@/lib/encounter/pairing-input";
 import {
   buildExcludedRoundPairings,
   getByeResult,
@@ -78,6 +81,7 @@ export async function planFullRegenerate(args: {
       ratingNationalAtStart: true,
       ratingInternationalAtStart: true,
       clubNumber: true,
+      subgroupId: true,
     },
   });
   const allPlayers = allPlayersIncludingWithdrawn.filter((p) => p.active);
@@ -99,13 +103,16 @@ export async function planFullRegenerate(args: {
 
   // Pre-compute cumulative scores so club-protection thresholds can
   // release high scorers for this round.
-  const playerScoresForControls = playerScoresFromRounds(historyRounds);
+  // With encounters or weighted sections: the table points, as in swiss-engine-run.ts.
+  const table = args.swiss ? tableEngineInput(tournament, historyRounds, roundNumber) : null;
+  const playerScoresForControls = table?.scores ?? playerScoresFromRounds(historyRounds);
 
   // Build pairing controls
   const controls = buildPairingControls(
     {
-      accelerationType:
-        stageSwissOverrides.accelerationType ?? tournament.accelerationType,
+      accelerationType: table
+        ? "NONE"
+        : (stageSwissOverrides.accelerationType ?? tournament.accelerationType),
       initialColor:
         stageSwissOverrides.initialColor ?? tournament.initialColor,
       clubProtection: tournament.clubProtection,
@@ -116,7 +123,7 @@ export async function planFullRegenerate(args: {
         stageSwissOverrides.pairingAlgorithm ?? tournament.pairingAlgorithm,
     },
     players,
-    forbiddenPairs,
+    table ? [...forbiddenPairs, ...table.metPairs] : forbiddenPairs,
     roundNumber,
     playerScoresForControls
   );
@@ -147,6 +154,7 @@ export async function planFullRegenerate(args: {
     ),
     gameHistory: roundsToPastGames(historyRounds),
     controls,
+    ...(table ? { scoreHistory: table.scoreHistory } : {}),
   };
 
   // The round-1 rating preflight of generation (swiss-engine-run.ts), with
@@ -174,16 +182,29 @@ export async function planFullRegenerate(args: {
     }
   }
 
+  const inGroups = args.swiss ? await loadRegenerateGroups(tournament, round, args.t) : null;
+  if (inGroups && !inGroups.ok) return inGroups;
+  const groupOf = inGroups?.groups.groupOf ?? new Map<string, number>();
+
   let pairingOutput;
   try {
-    pairingOutput = await engine.generatePairings(pairingInput);
+    if (groupOf.size > 0) {
+      const run = await runSwissEngineInGroups(
+        { tournament, stageSwissOverrides, allPlayers: allPlayersIncludingWithdrawn, pairablePlayerIds: new Set(players.map((p) => p.id)), completedRounds: historyRounds, forbiddenPairs, roundNumber, t: args.t },
+        groupOf,
+      );
+      if (!run.ok) return refused(run.response);
+      pairingOutput = run.output;
+    } else {
+      pairingOutput = await engine.generatePairings(pairingInput);
+    }
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Pairing generation failed";
     return refused(NextResponse.json({ error: message }, { status: 400 }));
   }
 
-  const byeResult = getByeResult(tournament.pointsForBye);
+  const byeResult = args.swiss ? allocatedByeResult(tournament) : getByeResult(tournament.pointsForBye);
   const requestedByeResult = getByeResult(tournament.pointsForRequestedBye);
 
   // The new rows: the engine's games, its byes, then the requested byes.
@@ -224,6 +245,7 @@ export async function planFullRegenerate(args: {
 
   return makePlan("swiss-regenerate", "full", roundNumber, [plannedRound(roundNumber, {}, rows)], {
     roundId: round.id,
+    ...(inGroups?.groups.write ? { groupWrite: inGroups.groups.write } : {}),
   });
 }
 
@@ -272,7 +294,7 @@ export async function hasStartedOnlineGame(
  */
 export async function persistFullRegenerate(
   tx: Prisma.TransactionClient,
-  args: { tournament: Tournament; round: Pick<Round, "id">; plan: GenerationPlan },
+  args: { tournament: Tournament; round: Pick<Round, "id" | "roundNumber" | "pairingSystem">; plan: GenerationPlan },
 ) {
   const { tournament, round, plan } = args;
   // Snapshot pairings before deletion so the audit carries the regenerated-over state.
@@ -281,6 +303,8 @@ export async function persistFullRegenerate(
     orderBy: { boardNumber: "asc" },
     select: { boardNumber: true, whitePlayerId: true, blackPlayerId: true, result: true },
   });
+
+  await writeSwissRoundGroups(tx, (plan.data.groupWrite as unknown as SwissRoundGroups["write"]) ?? null);
 
   // Delete all existing pairings for this round
   await tx.pairing.deleteMany({
@@ -291,6 +315,7 @@ export async function persistFullRegenerate(
 
   // The engine's games, its byes, the requested byes (plan order).
   await writePlannedRows(tx, round.id, plan.rounds[0]);
+  await stampRoundPhase(tx, tournament, round);
 
   // Regenerating with the exclusions applied IS the arbiter's approval —
   // flip PENDING requests so the player portal stops showing them as

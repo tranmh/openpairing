@@ -1,7 +1,9 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus, wholeStatusWhere } from "@/lib/main-tournament/where";
+import { countByWholeStatus } from "@/lib/main-tournament/facets";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { TOURNAMENT_TYPES } from "@/lib/tournament-types";
 import { route } from "@/lib/api/route";
 
@@ -49,7 +51,7 @@ export const GET = route(
     const page = clampInt(searchParams.get("page"), 1, 1, 10_000);
     const pageSize = clampInt(searchParams.get("pageSize"), DEFAULT_PAGE_SIZE, 1, MAX_PAGE_SIZE);
 
-    const where: Prisma.TournamentWhereInput = { ...PUBLISHED_TOURNAMENT_WHERE };
+    const where: Prisma.TournamentWhereInput = { ...LISTED_TOURNAMENT_WHERE };
     if (q.length > 0) {
       where.OR = [
         { name: { contains: q, mode: "insensitive" } },
@@ -58,7 +60,7 @@ export const GET = route(
       ];
     }
     if (types.length > 0) where.type = { in: types };
-    if (statuses.length > 0) where.status = { in: statuses };
+    if (statuses.length > 0) where.AND = wholeStatusWhere(statuses);
     if (dateFrom || dateTo) {
       where.dateFrom = {};
       if (dateFrom) (where.dateFrom as Prisma.DateTimeNullableFilter).gte = dateFrom;
@@ -81,7 +83,7 @@ export const GET = route(
         orderBy = { dateFrom: { sort: "desc", nulls: "last" } };
     }
 
-    const [items, total, byTypeRaw, byStatusRaw] = await Promise.all([
+    const [items, total, byTypeRaw, byStatus] = await Promise.all([
       db.tournament.findMany({
         where,
         orderBy,
@@ -92,6 +94,7 @@ export const GET = route(
           name: true,
           type: true,
           status: true,
+          ...WHOLE_STATUS_SELECT,
           location: true,
           latitude: true,
           longitude: true,
@@ -117,17 +120,13 @@ export const GET = route(
         where: { ...where, type: undefined },
         _count: { _all: true },
       }),
-      db.tournament.groupBy({
-        by: ["status"],
-        where: { ...where, status: undefined },
-        _count: { _all: true },
-      }),
+      countByWholeStatus({ ...where, AND: undefined }),
     ]);
+
+    const liveIds = await loadLiveTournamentIds(items.filter((t) => wholeStatus(t) === "IN_PROGRESS").map((t) => t.id));
 
     const byType: Record<string, number> = {};
     for (const row of byTypeRaw) byType[row.type] = row._count._all;
-    const byStatus: Record<string, number> = {};
-    for (const row of byStatusRaw) byStatus[row.status] = row._count._all;
 
     return NextResponse.json(
       {
@@ -135,7 +134,8 @@ export const GET = route(
           id: t.id,
           name: t.name,
           type: t.type,
-          status: t.status,
+          status: wholeStatus(t),
+          live: liveIds.has(t.id),
           location: t.location,
           latitude: t.latitude,
           longitude: t.longitude,

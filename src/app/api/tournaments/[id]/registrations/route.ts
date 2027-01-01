@@ -15,12 +15,13 @@ export const GET = route<Params>(
     const status = url.searchParams.get("status");
 
     const where: Record<string, unknown> = { tournamentId: id };
-    if (status && ["PENDING", "APPROVED", "REJECTED"].includes(status)) {
+    if (status && ["PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "WAITLISTED"].includes(status)) {
       where.status = status;
     }
 
     const registrations = await db.registration.findMany({
       where,
+      omit: { manageTokenHash: true, promotionTokenHash: true },
       include: {
         player: { select: { id: true, name: true, startingRank: true } },
       },

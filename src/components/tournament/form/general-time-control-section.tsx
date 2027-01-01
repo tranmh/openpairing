@@ -28,6 +28,8 @@ export function GeneralTimeControlSection({
     <>
       {/* Time Control */}
       <div className="bg-grid-2" style={{ marginBottom: 14 }}>
+        {/* A 1-against-1 match: its sections name times and formats. */}
+        {!values.isMatch && <>
         <div className="bg-field">
           <label htmlFor="timeControl" className="bg-label">{t("timeControl")}</label>
           <input id="timeControl" className="bg-input" {...register("timeControl")} placeholder={t("timeControlPlaceholder")} />
@@ -60,6 +62,7 @@ export function GeneralTimeControlSection({
           </Select>
           {help(t("timeControlTypeHelp"))}
         </div>
+        </>}
       </div>
 
       {/* Visibility */}
@@ -83,7 +86,7 @@ export function GeneralTimeControlSection({
             </SelectContent>
           </Select>
           {visibilityLocked && (
-            <p id="visibility-test-copy" className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: 13, marginTop: 6 }}>
+            <p id="visibility-test-copy" className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: "0.8125rem", marginTop: 6 }}>
               {tBlocks("reason.TEST_COPY_NOT_PUBLIC")}
             </p>
           )}

@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { LiveStanding } from "@/lib/landing/types";
+import { useFormat } from "@/i18n/use-format";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
   const t = useTranslations("landing");
+  const format = useFormat();
   const [items, setItems] = useState(initial);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
       }}
     >
       <div
+        className="bg-scroll-dark"
         style={{
           display: "flex",
           alignItems: "stretch",
@@ -55,11 +58,10 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
             alignItems: "center",
             gap: 8,
             flexShrink: 0,
-            fontSize: 12,
+            fontSize: "0.75rem",
             fontWeight: 700,
             letterSpacing: ".06em",
             textTransform: "uppercase",
-            fontFamily: "var(--bg-mono)",
           }}
         >
           <span
@@ -95,7 +97,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
               >
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: "0.75rem",
                     fontWeight: 600,
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -107,9 +109,8 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
                 </span>
                 <span
                   style={{
-                    fontFamily: "var(--bg-mono)",
-                    fontSize: 10,
-                    color: "var(--bg-muted)",
+                    fontSize: "0.6875rem",
+                    color: "var(--bg-muted-on-dark)",
                     flexShrink: 0,
                   }}
                 >
@@ -121,20 +122,19 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
                   display: "flex",
                   gap: 12,
                   marginTop: 4,
-                  fontFamily: "var(--bg-mono)",
-                  fontSize: 11,
+                  fontSize: "0.6875rem",
                 }}
               >
                 {it.top3.map((r, i) => (
                   // Ranks are tie-aware (tied leaders share rank 1), so the
                   // rank alone is not unique — key on the position instead.
-                  <span key={i} style={{ color: "var(--bg-muted)" }}>
-                    <span style={{ color: "var(--bg-accent)", fontWeight: 700 }}>
+                  <span key={i} style={{ color: "var(--bg-muted-on-dark)" }}>
+                    <span style={{ color: "var(--bg-accent-on-dark)", fontWeight: 700 }}>
                       #{r.rank}
                     </span>{" "}
                     {r.name}{" "}
                     <span style={{ color: "var(--bg-fg-inv, #f5efe2)", fontWeight: 600 }}>
-                      {r.score}
+                      {format.score(r.score)}
                     </span>
                   </span>
                 ))}

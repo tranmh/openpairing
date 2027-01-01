@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
-import { getCurrentUserRole } from "@/lib/current-user";
-import { redirect } from "next/navigation";
+import { requireAdminPage } from "@/lib/page-guards/admin";
 import { getTranslations } from "next-intl/server";
 import { UserTable } from "@/components/admin/user-table";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -15,12 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AdminUsersPage() {
-  const session = await auth();
-  if (!session?.user) redirect("/login");
   // DB-authoritative role — drives which promote/demote actions UserTable
   // offers. The JWT claim can be stale (e.g. a SUPER_ADMIN promoted after
   // login), which would wrongly hide actions the API would allow.
-  const currentUserRole = (await getCurrentUserRole()) ?? "";
+  const currentUserRole = await requireAdminPage();
+  const session = await auth();
 
   const users = await db.user.findMany({
     orderBy: { createdAt: "asc" },
@@ -36,7 +34,7 @@ export default async function AdminUsersPage() {
 
   return (
     <UserTable
-      currentUserId={session.user.id ?? ""}
+      currentUserId={session?.user?.id ?? ""}
       currentUserRole={currentUserRole}
       users={users.map((u) => ({
         ...u,

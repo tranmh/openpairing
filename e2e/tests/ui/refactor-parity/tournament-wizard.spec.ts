@@ -14,7 +14,7 @@ import { uniqueId } from "../../../helpers/unique-id";
 import { dumpForParity, openPage, pinEnglish, recordMutations, toCaptured, type CapturedRequest } from "./parity-helpers";
 
 function stepTitle(page: Page, title: string) {
-  return page.locator(".bg-form-card h4", { hasText: new RegExp(`^${title}$`) });
+  return page.locator(".bg-form-card :is(h2, h3, h4)", { hasText: new RegExp(`^${title}$`) });
 }
 
 const next = (page: Page) => page.getByRole("button", { name: "Next", exact: true }).click();
@@ -65,7 +65,7 @@ function pageMutations(page: Page): Promise<string[]> {
 const CREATE = "POST /api/tournaments";
 
 /**
- * Leaves the scoring step with "Next", checks that this lands on Review
+ * Leaves the registration step with "Next", checks that this lands on Review
  * without sending anything, then creates the tournament and returns the POST.
  *
  * Follow-up 13b: "Next" and "Create tournament" used to be one DOM <button>
@@ -74,14 +74,14 @@ const CREATE = "POST /api/tournaments";
  * microtask checkpoint, before the button's activation behaviour ran, so the
  * click that left Scoring submitted the form at once.
  */
-async function nextFromScoringAndCreate(page: Page, mutations: CapturedRequest[]): Promise<CapturedRequest> {
+async function nextFromRegistrationAndCreate(page: Page, mutations: CapturedRequest[]): Promise<CapturedRequest> {
   const before = mutations.length;
   await next(page);
-  await expect(stepTitle(page, "Review & create")).toBeVisible();
+  await expect(stepTitle(page, "Summary")).toBeVisible();
   // Deterministic: a stray submit from that click would already be logged.
   expect(await pageMutations(page)).toEqual([]);
   expect(mutations).toHaveLength(before);
-  await expect(stepTitle(page, "Review & create")).toBeVisible();
+  await expect(stepTitle(page, "Summary")).toBeVisible();
 
   const pending = page.waitForRequest(
     (r) => r.method() === "POST" && new URL(r.url()).pathname === "/api/tournaments",
@@ -100,7 +100,7 @@ function waitForCreatedTournament(page: Page) {
 }
 
 async function openWizard(page: Page) {
-  await openPage(page, "/tournaments/new", () => stepTitle(page, "Tournament type"));
+  await openPage(page, "/tournaments/new", () => stepTitle(page, "Basics"));
 }
 
 test.describe("Refactor parity — tournament wizard", () => {
@@ -116,28 +116,25 @@ test.describe("Refactor parity — tournament wizard", () => {
     const mutations = recordMutations(page);
     await openWizard(page);
 
-    await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
-    await expect(page.getByRole("button", { name: /^Swiss System(?! for Teams)/ })).toHaveAttribute("aria-pressed", "true");
-    await next(page);
-
-    await expect(stepTitle(page, "Basics")).toBeVisible();
     await page.locator("#name").fill(name);
     await page.locator("#location").fill("Graz");
     await next(page);
 
-    await expect(stepTitle(page, "Format & rounds")).toBeVisible();
+    await expect(stepTitle(page, "Mode and stages")).toBeVisible();
+    await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
+    await expect(page.getByRole("button", { name: /^Swiss System(?! for Teams)/ })).toHaveAttribute("aria-pressed", "true");
     await page.locator("#rounds").fill("0");
     await next(page);
-    // Still on the format step, with the field error shown.
-    await expect(stepTitle(page, "Format & rounds")).toBeVisible();
+    // Still on the mode step, with the field error shown.
+    await expect(stepTitle(page, "Mode and stages")).toBeVisible();
     const roundsError = page.locator("#rounds").locator("xpath=following-sibling::p[1]");
     await expect(roundsError).toBeVisible();
-    await expect(roundsError).toHaveText("Too small: expected number to be >=1");
+    await expect(roundsError).toHaveText("Please enter a number of rounds from 1 to 99.");
     dumpForParity("wizard-rounds-error", await roundsError.innerText(), {});
     await page.locator("#rounds").fill("6");
     await next(page);
 
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
+    await expect(stepTitle(page, "Formats and weights")).toBeVisible();
     await back(page);
     await expect(page.locator("#rounds")).toHaveValue("6");
     await back(page);
@@ -145,10 +142,11 @@ test.describe("Refactor parity — tournament wizard", () => {
     await expect(page.locator("#location")).toHaveValue("Graz");
     await next(page);
     await next(page);
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
+    await expect(stepTitle(page, "Formats and weights")).toBeVisible();
     expect(mutations).toEqual([]);
 
-    const req = await nextFromScoringAndCreate(page, mutations);
+    await next(page);
+    const req = await nextFromRegistrationAndCreate(page, mutations);
     expect(mutations).toHaveLength(1);
     const body = req.body as Record<string, unknown>;
     expect(body).toMatchObject({ name, location: "Graz", type: "SWISS", rounds: 6 });
@@ -163,20 +161,19 @@ test.describe("Refactor parity — tournament wizard", () => {
     const mutations = recordMutations(page);
     await openWizard(page);
 
-    await page.getByRole("button", { name: /^Swiss System for Teams/ }).click();
-    await expect(page.getByRole("button", { name: /^Swiss System for Teams/ })).toHaveAttribute("aria-pressed", "true");
-    await next(page);
     await page.locator("#name").fill(name);
     await next(page);
-
-    await expect(stepTitle(page, "Format & rounds")).toBeVisible();
+    await expect(stepTitle(page, "Mode and stages")).toBeVisible();
+    await page.getByRole("button", { name: /^Swiss System for Teams/ }).click();
+    await expect(page.getByRole("button", { name: /^Swiss System for Teams/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#boardCount")).toHaveValue("4");
     await page.locator("#boardCount").fill("6");
     await page.locator("#rounds").fill("5");
     await next(page);
 
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
-    const req = await nextFromScoringAndCreate(page, mutations);
+    await expect(stepTitle(page, "Formats and weights")).toBeVisible();
+    await next(page);
+    const req = await nextFromRegistrationAndCreate(page, mutations);
     expect(mutations).toHaveLength(1);
     const body = req.body as Record<string, unknown>;
     expect(body).toMatchObject({ name, type: "SWISS_TEAM", boardCount: 6, rounds: 5 });
@@ -184,56 +181,22 @@ test.describe("Refactor parity — tournament wizard", () => {
     await waitForCreatedTournament(page);
   });
 
-  test("Next on the scoring step shows the review without sending anything", async ({ arbiter, page }) => {
+  test("Next on the registration step shows the summary without sending anything", async ({ arbiter, page }) => {
     void arbiter; // the fixture registers and logs in the arbiter
     const mutations = recordMutations(page);
     await openWizard(page);
-    await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
-    await next(page);
     await page.locator("#name").fill(`Parity Wizard ${uniqueId()}`);
     await next(page);
+    await page.getByRole("button", { name: /^Swiss System(?! for Teams)/ }).click();
     await next(page);
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
+    await expect(stepTitle(page, "Formats and weights")).toBeVisible();
     await next(page);
-    await expect(stepTitle(page, "Review & create")).toBeVisible();
+    await expect(stepTitle(page, "Registration")).toBeVisible();
+    await next(page);
+    await expect(stepTitle(page, "Summary")).toBeVisible();
     expect(await pageMutations(page)).toEqual([]);
     expect(mutations).toEqual([]);
-    await expect(stepTitle(page, "Review & create")).toBeVisible();
-  });
-
-  test("multi-stage preset: Next on the scoring step shows the review, create posts once", async ({ arbiter, page }) => {
-    void arbiter; // the fixture registers and logs in the arbiter
-    const name = `Parity Pipeline Wizard ${uniqueId()}`;
-    const mutations = recordMutations(page);
-    await openWizard(page);
-    await page.getByRole("button", { name: /^Multi-stage/ }).click();
-    await expect(page.getByRole("button", { name: /^Multi-stage/ })).toHaveAttribute("aria-pressed", "true");
-    await next(page);
-    await page.locator("#name").fill(name);
-    await next(page);
-
-    await expect(stepTitle(page, "Stage pipeline")).toBeVisible();
-    await page.getByRole("button", { name: /^Qualifier \+ final round/ }).click();
-    // `exact`: "Rounds" also matches the suggestion panel's "Available rounds".
-    await page.getByLabel("Rounds", { exact: true }).first().fill("2");
-    await page.getByLabel("Qualifiers").fill("4");
-    await next(page);
-
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
-    expect(mutations).toEqual([]);
-    const req = await nextFromScoringAndCreate(page, mutations);
-    const body = req.body as Record<string, unknown>;
-    // Tournament.rounds is the pipeline's sum: 2 Swiss rounds + a 4-slot bracket (2).
-    expect(body).toMatchObject({ name, type: "SWISS", rounds: 4 });
-    await waitForCreatedTournament(page);
-
-    // The preset's stages are named in the arbiter's locale (English here), not
-    // in German: stage 0 is PATCHed onto the implicit stage, stage 1 POSTed.
-    const stageWrites = () =>
-      mutations
-        .filter((m) => /^\/api\/tournaments\/[^/]+\/stages(\/[^/]+)?$/.test(m.path))
-        .map((m) => `${m.method} ${(m.body as { name?: string } | undefined)?.name}`);
-    await expect.poll(stageWrites).toEqual(["PATCH Qualifier", "POST Knockout stage"]);
+    await expect(stepTitle(page, "Summary")).toBeVisible();
   });
 });
 
@@ -241,38 +204,25 @@ test.describe("Refactor parity — tournament wizard", () => {
 type WizardPath = {
   label: string;
   card: RegExp;
-  /** Fills what the format / pipeline step needs to be valid. */
+  /** Fills what the format step needs to be valid. */
   format?: (page: Page) => Promise<void>;
-  multiStage?: boolean;
 };
 
 const INDIVIDUAL: WizardPath = { label: "SWISS", card: /^Swiss System(?! for Teams)/ };
 const TEAM: WizardPath = { label: "SWISS_TEAM", card: /^Swiss System for Teams/ };
-const MULTI_STAGE: WizardPath = {
-  label: "multi-stage preset",
-  card: /^Multi-stage/,
-  multiStage: true,
-  format: async (page) => {
-    await page.getByRole("button", { name: /^Qualifier \+ final round/ }).click();
-    // `exact`: "Rounds" also matches the suggestion panel's "Available rounds".
-    await page.getByLabel("Rounds", { exact: true }).first().fill("2");
-    await page.getByLabel("Qualifiers").fill("4");
-  },
-};
-
-/** Type → Basics → Format/Pipeline → Scoring, with Next clicked once per step. */
-async function reachScoring(page: Page, path: WizardPath, name: string) {
+/** Basics → mode → formats → registration, with Next clicked once per step. */
+async function reachRegistration(page: Page, path: WizardPath, name: string) {
   await openWizard(page);
-  await page.getByRole("button", { name: path.card }).click();
-  await expect(page.getByRole("button", { name: path.card })).toHaveAttribute("aria-pressed", "true");
-  await next(page);
-  await expect(stepTitle(page, "Basics")).toBeVisible();
   await page.locator("#name").fill(name);
   await next(page);
-  await expect(stepTitle(page, path.multiStage ? "Stage pipeline" : "Format & rounds")).toBeVisible();
+  await expect(stepTitle(page, "Mode and stages")).toBeVisible();
+  await page.getByRole("button", { name: path.card }).click();
+  await expect(page.getByRole("button", { name: path.card })).toHaveAttribute("aria-pressed", "true");
   await path.format?.(page);
   await next(page);
-  await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
+  await expect(stepTitle(page, "Formats and weights")).toBeVisible();
+  await next(page);
+  await expect(stepTitle(page, "Registration")).toBeVisible();
 }
 
 /** Every create POST the page has sent, once the redirect has happened. */
@@ -317,22 +267,22 @@ test.describe("Refactor parity — tournament wizard: double-click and keyboard"
       await createButton(page).focus();
       await page.keyboard.press("Enter");
     }],
-    [MULTI_STAGE, "Space", async (page) => {
+    [INDIVIDUAL, "Space", async (page) => {
       await createButton(page).focus();
       await page.keyboard.press("Space");
     }],
   ];
   for (const [path, how, activate] of activations) {
     for (const [pace, doubleClickNext] of doubleClicks) {
-      test(`${path.label}: ${pace} on Next at Scoring shows the review; ${how} on Create posts once`, async ({ arbiter, page }) => {
+      test(`${path.label}: ${pace} on Next at Registration shows the review; ${how} on Create posts once`, async ({ arbiter, page }) => {
         void arbiter; // the fixture registers and logs in the arbiter
-        await reachScoring(page, path, `Parity Dblclick ${uniqueId()}`);
+        await reachRegistration(page, path, `Parity Dblclick ${uniqueId()}`);
         expect(await pageMutations(page)).toEqual([]);
 
         await doubleClickNext(page);
-        await expect(stepTitle(page, "Review & create")).toBeVisible();
+        await expect(stepTitle(page, "Summary")).toBeVisible();
         expect(await pageMutations(page)).toEqual([]);
-        await expect(stepTitle(page, "Review & create")).toBeVisible();
+        await expect(stepTitle(page, "Summary")).toBeVisible();
 
         await activate(page);
         expect(await createsAfterRedirect(page)).toEqual([CREATE]);
@@ -344,9 +294,9 @@ test.describe("Refactor parity — tournament wizard: double-click and keyboard"
   for (const path of [INDIVIDUAL, TEAM]) {
     test(`${path.label}: double-click on Create posts once`, async ({ arbiter, page }) => {
       void arbiter; // the fixture registers and logs in the arbiter
-      await reachScoring(page, path, `Parity Dblclick Create ${uniqueId()}`);
+      await reachRegistration(page, path, `Parity Dblclick Create ${uniqueId()}`);
       await next(page);
-      await expect(stepTitle(page, "Review & create")).toBeVisible();
+      await expect(stepTitle(page, "Summary")).toBeVisible();
       await createButton(page).dblclick();
       expect(await createsAfterRedirect(page)).toEqual([CREATE]);
     });
@@ -363,9 +313,9 @@ test.describe("Refactor parity — tournament wizard: double-click and keyboard"
   for (const path of [INDIVIDUAL, TEAM]) {
     test(`${path.label}: a click counted as click 2 on Create, after Review has been visible a moment, posts once`, async ({ arbiter, page }) => {
       void arbiter; // the fixture registers and logs in the arbiter
-      await reachScoring(page, path, `Parity Late Click Create ${uniqueId()}`);
+      await reachRegistration(page, path, `Parity Late Click Create ${uniqueId()}`);
       await next(page);
-      await expect(stepTitle(page, "Review & create")).toBeVisible();
+      await expect(stepTitle(page, "Summary")).toBeVisible();
       await createButton(page).hover();
       // Let more than a double-click interval (500 ms) pass since Create
       // mounted — the time on screen is what this test is about.
@@ -390,8 +340,8 @@ const KNOCKOUT: WizardPath = { label: "KNOCKOUT", card: /^Knockout(?! for Teams)
 const RR_TEAM: WizardPath = { label: "RR_TEAM", card: /^Round Robin for Teams/ };
 const KNOCKOUT_TEAM: WizardPath = { label: "KNOCKOUT_TEAM", card: /^Knockout for Teams/ };
 
-/** All seven tournament types plus the multi-stage preset. */
-const ALL_PATHS = [INDIVIDUAL, ROUND_ROBIN, WAM, KNOCKOUT, TEAM, RR_TEAM, KNOCKOUT_TEAM, MULTI_STAGE];
+/** All seven tournament types. */
+const ALL_PATHS = [INDIVIDUAL, ROUND_ROBIN, WAM, KNOCKOUT, TEAM, RR_TEAM, KNOCKOUT_TEAM];
 
 /**
  * The text-like inputs (the ones Enter can implicitly submit from) a user can
@@ -414,17 +364,19 @@ async function enterableFields(page: Page) {
 /** Walks every step to Review, running `onStep` on each step before Review. */
 async function walkSteps(page: Page, path: WizardPath, onStep: (title: string) => Promise<void>) {
   await openWizard(page);
-  await page.getByRole("button", { name: path.card }).click();
-  await expect(page.getByRole("button", { name: path.card })).toHaveAttribute("aria-pressed", "true");
-  const titles = ["Tournament type", "Basics", path.multiStage ? "Stage pipeline" : "Format & rounds", "Scoring & rating"];
-  for (const [index, title] of titles.entries()) {
+  const titles = ["Basics", "Mode and stages", "Formats and weights", "Registration"];
+  for (const title of titles) {
     await expect(stepTitle(page, title)).toBeVisible();
     if (title === "Basics") await page.locator("#name").fill(`Parity Enter ${uniqueId()}`);
-    if (index === 2) await path.format?.(page);
+    if (title === "Mode and stages") {
+      await page.getByRole("button", { name: path.card }).click();
+      await expect(page.getByRole("button", { name: path.card })).toHaveAttribute("aria-pressed", "true");
+      await path.format?.(page);
+    }
     await onStep(title);
     await next(page);
   }
-  await expect(stepTitle(page, "Review & create")).toBeVisible();
+  await expect(stepTitle(page, "Summary")).toBeVisible();
   expect(await pageMutations(page)).toEqual([]);
 }
 

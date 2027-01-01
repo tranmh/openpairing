@@ -92,6 +92,10 @@ export const PLAYER_FIELDS = {
   profileConsent: blank("NONE", PERSONAL),
   claimCode: blank(null, "claiming a test-copy row would link it to a person"),
   entryFeeStatus: copy,
+  feeAmount: copy,
+  feeTier: copy,
+  feeMethod: copy,
+  feePaidAt: copy,
   withdrawnAt: copy,
   withdrawnReason: copy,
   acceptedRulesVersion: blank(null, PERSONAL),
@@ -105,6 +109,7 @@ export const PLAYER_FIELDS = {
   // Team leagues, Phase 4: the squad entry the player plays as (by value;
   // the lineup rules count a person's appearances by it).
   squadEntryId: copy,
+  wamRatingBoost: copy,
 } satisfies Record<keyof typeof Prisma.PlayerScalarFieldEnum, FieldPolicy>;
 
 export const SUBGROUP_FIELDS = {
@@ -229,7 +234,11 @@ export const PAIRING_FIELDS = {
   isManual: copy,
   koBracketSlot: copy,
   koMatchNumber: copy,
+  gameFormat: copy,
+  gameTimeControl: copy,
+  gameWeight: copy,
   chess960Sp: copy,
+  encounterResults: copyJson,
   createdAt: fresh,
   updatedAt: fresh,
   roundId: remap("round"),
@@ -246,6 +255,9 @@ export const TEAM_PAIRING_FIELDS = {
   matchNumber: copy,
   koBracketSlot: copy,
   koMatchNumber: copy,
+  gameFormat: copy,
+  gameTimeControl: copy,
+  gameWeight: copy,
   // Team leagues, Phase 3: date, venue (link and snapshot), host club,
   // postponement and remarks of the match, as in the original (a test copy
   // lives on the same server: the venue and club links stay valid).

@@ -1,7 +1,7 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { route } from "@/lib/api/route";
 
 /**
@@ -35,7 +35,7 @@ export const GET = route<Params>(
         email: true,
         heroImageUrl: true,
         tournaments: {
-          where: PUBLISHED_TOURNAMENT_WHERE,
+          where: LISTED_TOURNAMENT_WHERE,
           select: {
             id: true,
             name: true,

@@ -27,6 +27,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  *   its roster checks under the lock.
  */
 
+vi.mock("@/lib/score-sheets/store", () => ({ deleteSheetsOf: vi.fn() }));
 vi.mock("next/server", () => ({
   NextResponse: {
     json: vi.fn((body: unknown, init?: { status?: number }) => ({ body, status: init?.status ?? 200 })),
@@ -158,6 +159,8 @@ describe("player DELETE (one)", () => {
       'tx.player.findUnique {"where":{"id":"p1","tournamentId":"t1"},"select":{"name":true,"startingRank":true,"ratingNational":true,"ratingInternational":true,"tournament":{"select":{"type":true,"leagueLineups":true}}}}',
       'tx.player.delete {"where":{"id":"p1","tournamentId":"t1"}}',
       "audit PLAYER_REMOVED",
+      // The place is free: does anybody wait for it? (after the commit)
+      'db.registration.count {"where":{"tournamentId":"t1","status":"WAITLISTED"}}',
     ]);
   });
 

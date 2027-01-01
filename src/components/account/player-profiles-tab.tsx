@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { SplitPlayerModal } from "@/components/account/split-player-modal";
 import { apiFetch } from "@/lib/client/api-fetch";
 
@@ -21,6 +22,7 @@ interface Props {
 
 export function PlayerProfilesTab({ profiles }: Props) {
   const t = useTranslations("playerProfile");
+  const format = useFormat();
   const [busy, setBusy] = useState<string | null>(null);
   const [splitFor, setSplitFor] = useState<{
     profileKey: string;
@@ -65,8 +67,8 @@ export function PlayerProfilesTab({ profiles }: Props) {
   if (profiles.length === 0) {
     return (
       <div className="bg-form-card">
-        <h4>{t("playerProfileSection")}</h4>
-        <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 12px" }}>
+        <h2>{t("playerProfileSection")}</h2>
+        <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 12px" }}>
           {t("noPlayerProfiles")}
         </p>
         <Link href="/public/profile/claim" className="bg-btn link">
@@ -78,7 +80,7 @@ export function PlayerProfilesTab({ profiles }: Props) {
 
   return (
     <div className="bg-form-card">
-      <h4>{t("playerProfileSection")}</h4>
+      <h2>{t("playerProfileSection")}</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {profiles.map((p) => {
           const url = `/public/players/${p.publicSlug ?? p.profileKey}`;
@@ -114,7 +116,7 @@ export function PlayerProfilesTab({ profiles }: Props) {
                   <div
                     style={{
                       fontFamily: "var(--bg-mono)",
-                      fontSize: 11,
+                      fontSize: "0.6875rem",
                       color: "var(--bg-muted)",
                       marginTop: 2,
                     }}
@@ -155,9 +157,7 @@ export function PlayerProfilesTab({ profiles }: Props) {
                     disabled={busy === p.profileKey}
                   >
                     {t("cancelErasure", {
-                      date: new Date(
-                        p.pendingErasureExecuteAt
-                      ).toLocaleDateString(),
+                      date: format.date(p.pendingErasureExecuteAt),
                     })}
                   </button>
                 ) : (

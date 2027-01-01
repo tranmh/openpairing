@@ -44,52 +44,15 @@ export async function planWamRounds(ctx: RoundGenerationContext): Promise<PlanRe
     },
   });
 
-  // Group players by their group assignment
-  const groupMap = new Map<string, { playerId: string; index: number }[]>();
-  for (const p of players) {
-    if (!p.group) {
-      return refused(refusalAnswer(ctx, "wamPlayersNeedGroup"));
-    }
-    const list = groupMap.get(p.group) ?? [];
-    list.push({ playerId: p.id, index: list.length + 1 });
-    groupMap.set(p.group, list);
-  }
-
-  if (groupMap.size === 0) {
-    return refused(refusalAnswer(ctx, "wamNoGroupsFound"));
-  }
-
-  // A group of one player has no game: its round robin cannot be built
-  // (altbach-day FINDING-29 — an arbiter's typo, or the rest of the group
-  // withdrawn). Explained, naming the group.
-  const lonely = [...groupMap.entries()]
-    .filter(([, members]) => members.length === 1)
-    .map(([name]) => name)
-    .sort(compareWamGroupNames);
-  if (lonely.length > 0) {
-    const params = { groups: lonely.join(", "), count: lonely.length };
-    // GROUPS_INCOMPLETE's reason speaks of missing groups: the detail names
-    // the group of one.
-    return refused(
-      blockAnswer(
-        { ...generatorRefusalBlock("wamGroupTooSmall", params), detail: ctx.t.tApi("wamGroupTooSmall", params) },
-        id,
-        ctx.t,
-      ),
-    );
-  }
+  const grouped = groupsToPair(ctx, players);
+  if ("refusal" in grouped) return grouped.refusal;
 
   // Build input for WAM pairing generator
-  const wamGroups: WamGroupForPairing[] = Array.from(groupMap.entries())
-    .sort(([a], [b]) => compareWamGroupNames(a, b))
-    .map(([name, members]) => ({
-      id: name,
-      name,
-      members: members.map((m) => ({
-        playerId: m.playerId,
-        positionInGroup: m.index,
-      })),
-    }));
+  const wamGroups: WamGroupForPairing[] = grouped.groups.map(({ name, playerIds }) => ({
+    id: name,
+    name,
+    members: playerIds.map((playerId, i) => ({ playerId, positionInGroup: i + 1 })),
+  }));
 
   const { rounds: wamRounds, maxRounds } = generateWamPairings(wamGroups);
 
@@ -110,6 +73,51 @@ export async function planWamRounds(ctx: RoundGenerationContext): Promise<PlanRe
     ),
   );
   return makePlan("wam", "groups", nextRoundNumber, rounds, { maxRounds });
+}
+
+/** The groups of the active players in the WAM group order, or why they cannot be paired. */
+export function groupsToPair(
+  ctx: RoundGenerationContext,
+  players: readonly { id: string; group: string | null }[],
+): { groups: { name: string; playerIds: string[] }[] } | { refusal: PlanResult } {
+  const { id } = ctx;
+  const groupMap = new Map<string, string[]>();
+  for (const p of players) {
+    if (!p.group) {
+      return { refusal: refused(refusalAnswer(ctx, "wamPlayersNeedGroup")) };
+    }
+    groupMap.set(p.group, [...(groupMap.get(p.group) ?? []), p.id]);
+  }
+
+  if (groupMap.size === 0) {
+    return { refusal: refused(refusalAnswer(ctx, "wamNoGroupsFound")) };
+  }
+
+  // A group of one player has no game: its round robin cannot be built
+  // (altbach-day FINDING-29 — an arbiter's typo, or the rest of the group
+  // withdrawn). Explained, naming the group.
+  const lonely = [...groupMap.entries()]
+    .filter(([, members]) => members.length === 1)
+    .map(([name]) => name)
+    .sort(compareWamGroupNames);
+  if (lonely.length > 0) {
+    const params = { groups: lonely.join(", "), count: lonely.length };
+    // GROUPS_INCOMPLETE's reason speaks of missing groups: the detail names
+    // the group of one.
+    return {
+      refusal: refused(
+        blockAnswer(
+          { ...generatorRefusalBlock("wamGroupTooSmall", params), detail: ctx.t.tApi("wamGroupTooSmall", params) },
+          id,
+          ctx.t,
+        ),
+      ),
+    };
+  }
+
+  return {
+    groups: [...groupMap.entries()].sort(([a], [b]) => compareWamGroupNames(a, b)).map(([name, playerIds]) => ({ name, playerIds })),
+  };
 }
 
 /** Write a WAM plan: the group phase, `Tournament.rounds` = its length, the start. */

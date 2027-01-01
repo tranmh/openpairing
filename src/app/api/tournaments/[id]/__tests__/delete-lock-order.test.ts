@@ -70,6 +70,7 @@ function recorder(prefix: string) {
               return async (args: unknown) => {
                 const entry = `${prefix}${String(model)}.${String(method)} ${JSON.stringify(args)}`;
                 log.push(entry);
+                if (entry.startsWith("db.tournamentFollowUp.findMany")) return [];
                 if (entry.startsWith("db.tournament.findUnique")) return { publicSlug: "slug" };
                 if (entry.startsWith("tx.tournament.deleteMany")) return { count: deletedCount };
                 if (entry.startsWith("tx.round.deleteMany")) return { count: 1 };

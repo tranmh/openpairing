@@ -21,6 +21,7 @@ Manual smoke is *not* a substitute. Every UI-touching task must include:
 
 - **Forms**: Zod schema + React Hook Form + `@hookform/resolvers`. Schema lives in `src/lib/validations/`.
 - **i18n**: client → `useTranslations("namespace")`; server → `await getTranslations("namespace")`.
+- **Dates and numbers**: `useFormat()` (`@/i18n/use-format`) in client and non-async components, `await getFormat()` (`@/i18n/get-format`) in server pages; never `toLocaleDateString()` / `toLocaleString()`. `day` / `dayRange` for calendar days, `date` / `dateTime` / `time` for moments.
 - **Sweep adjacent surfaces**: when fixing one UX gap (tooltip, help text, empty state, error copy, label), audit sibling fields/components in the same form/tab/family. Don't narrow-scope to the single reported instance.
 
 ## Client data access and component structure
@@ -52,9 +53,10 @@ Manual smoke is *not* a substitute. Every UI-touching task must include:
 
 ## Site header nav (`nav/`)
 
-- **One list per header** in `nav/nav-links.ts`: `dashboardLinks` (filtered per role by `getDashboardLinks`) and `publicLinks`. Each link declares `group: "primary" | "more"`. `navbar.tsx` renders `primary` links inline and `more` links in the "More" dropdown (`more-menu.tsx`, Base UI menu via `ui/dropdown-menu`); the hamburger sheet (`mobile-nav.tsx`) always lists every link flat. Never build a second list for mobile or for the dropdown.
-- **Adding a link**: add it to the list with a `group`, label key in all 31 bundles (or a dotted key reusing an existing label), role gating via `managerOnly` / `adminOnly` (no inline role strings). `primary` is for the work entry points (dashboard: tournaments, events, rating lists, admin; public: clubs, players, rankings, help); directory/analytics/stats and help on the dashboard go to `more`. A new `primary` link — or a longer label — changes the row width: re-measure.
-- **Thresholds** (`nav/inline-nav.ts`): the inline row and the hamburger swap by a pure-CSS container query on the header, one threshold per tier (`public`, `publicSignedIn`, `dashboardPlayer`, `dashboardManager`, `dashboardAdmin`) plus per-locale overrides for measured outliers. Threshold = widest single-line row (content box, 30-char user name) across the locales it covers + ~3 %, rounded up to 10 px, floored at `INLINE_NAV_FLOOR` (tablets keep the hamburger) and ≤ 1200 so laptops (1280 px) get the inline row. Measure in the browser at a wide viewport: sum the visible header children's widths + the 22 px gaps for every locale × tier; spell any new threshold out in `INLINE_NAV_CLASSES` (Tailwind needs literals; the unit test pins it). `e2e/tests/ui/layout/no-horizontal-overflow.spec.ts` (header matrix, "More" menu, hamburger parity) fails when a row wraps, overflows or loses a link.
+- **One bar for every page and visitor**: `barLinks` in `nav/nav-links.ts`, same entries, same order, signed in or not. `navbar.tsx` is the only header (chrome-less: kiosk, print, projector). `group: "primary"` is inline, `"more"` in the "More" dropdown; the hamburger sheet (`mobile-nav.tsx`) lists them all. Never add a role condition, a second list or a page-specific action: actions belong into the page.
+- **What belongs to the account** is in the menu behind its name (`accountLinks`: profile, my tournaments, my clubs, settings, admin). The only other difference by session is "Sign in" in its place.
+- **Highlight**: the most specific of `href` and `areas` (`active-path.ts`).
+- **Thresholds** (`nav/inline-nav.ts`): the inline row and the hamburger swap by a container query on the header, one width plus per-locale overrides, all measured with a 30-character name. A new or longer `primary` link: re-measure, and spell a new width out in the class table (Tailwind needs literals). `e2e/tests/ui/layout/no-horizontal-overflow.spec.ts` fails when a row wraps or loses a link.
 
 ## Area layout
 

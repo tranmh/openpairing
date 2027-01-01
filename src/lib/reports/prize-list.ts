@@ -69,7 +69,7 @@ import { playerMatchesCategory } from "@/lib/category/predicate";
 import { loadCategoryPlayerMap } from "@/lib/category/load-filter";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { loadBracketRanks, rankRowsByBracket } from "@/lib/standings/bracket-ranks";
-import { isBracketSystem, isRoundRobinSystem, isSystem, isTeamSystem } from "@/lib/tournament-types";
+import { isBracketSystem, canHaveStageGroups, isSystem, isTeamSystem } from "@/lib/tournament-types";
 import { loadWamGroupScopes } from "@/lib/wam/group-scopes";
 import { loadGroupStandings } from "./group-standings";
 import {
@@ -525,7 +525,7 @@ async function isGroupedStage(
   tournamentId: string,
   stage: { id: string; pairingSystem: string },
 ): Promise<boolean> {
-  if (isRoundRobinSystem(stage.pairingSystem)) {
+  if (canHaveStageGroups(stage.pairingSystem)) {
     return (await db.stageGroup.count({ where: { stageId: stage.id } })) > 0;
   }
   if (isSystem(stage.pairingSystem, "WAM")) return (await loadWamGroupScopes(tournamentId, stage.id)) !== null;

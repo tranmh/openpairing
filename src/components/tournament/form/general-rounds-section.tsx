@@ -6,6 +6,8 @@ import { isRoundRobinSystem, isSystem } from "@/lib/tournament-types";
 import { rrModesFor, type RrMode } from "@/lib/team/system-options";
 import type { TournamentFormSectionProps } from "./form-context";
 import { errMsg, help } from "./field-helpers";
+import { CyclesField } from "./cycles-field";
+import { WamGameFormField } from "./wam-game-form-field";
 import { AgeClassesField } from "./age-classes-field";
 
 /** General tab: rounds / round-robin mode / dates, age groups, board count. */
@@ -19,10 +21,11 @@ export function GeneralRoundsSection({
   isWam,
   isKnockout,
   rrAuto,
-}: TournamentFormSectionProps) {
+  entrantCount,
+  roundsPaired = false,
+}: TournamentFormSectionProps & { entrantCount?: number | null; roundsPaired?: boolean }) {
   const t = useTranslations("tournament");
   const tRr = useTranslations("rrModeType");
-  const tCycle = useTranslations("cycleType");
   const tSortOrder = useTranslations("sortOrder");
   const individualModes = rrModesFor(tournamentType).includes("scheveningen");
 
@@ -32,12 +35,12 @@ export function GeneralRoundsSection({
       <div className="bg-grid-3" style={{ marginBottom: 14 }}>
         <div className="bg-field">
           <label htmlFor="rounds" className="bg-label">{t("roundsLabel")}</label>
-          {isKnockout ? (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)", paddingTop: 8 }}>
-              {t("roundsDetermined")}
+          {isKnockout || isWam ? (
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", paddingTop: 8 }}>
+              {t(isWam ? "wamGameFormHelp" : "roundsDetermined")}
             </p>
           ) : rrAuto ? (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)", paddingTop: 8 }}>
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", paddingTop: 8 }}>
               {t("roundsDetermined")}{(values.replays ?? 1) > 1 ? ` (${values.replays} ${t("cycles")})` : ""}
             </p>
           ) : (
@@ -92,26 +95,7 @@ export function GeneralRoundsSection({
             </Select>
           </div>
         )}
-        {rrAuto && (
-          <div className="bg-field">
-            <label className="bg-label">{t("cycles")}</label>
-            <Select
-              value={String(values.replays ?? 1)}
-              onValueChange={(v) => setValue("replays", Number(v))}
-              items={{ "1": tCycle("single"), "2": tCycle("double"), "3": tCycle("triple"), "4": tCycle("quadruple") }}
-            >
-              <SelectTrigger aria-label={t("cycles")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">{tCycle("single")}</SelectItem>
-                <SelectItem value="2">{tCycle("double")}</SelectItem>
-                <SelectItem value="3">{tCycle("triple")}</SelectItem>
-                <SelectItem value="4">{tCycle("quadruple")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        )}
+        {rrAuto && <CyclesField value={values.replays ?? 1} entrants={values.rrMode === "standard" || !values.rrMode ? entrantCount : null} onChange={(n) => setValue("replays", n, { shouldDirty: true })} />}
         <div className="bg-field">
           <label htmlFor="dateFrom" className="bg-label">{t("dateFrom")}</label>
           <input id="dateFrom" type="date" className="bg-input" {...register("dateFrom")} />
@@ -134,6 +118,7 @@ export function GeneralRoundsSection({
           <input id="boardCount" type="number" className="bg-input" {...register("boardCount", { valueAsNumber: true })} />
         </div>
       )}
+      {isWam && <WamGameFormField value={values.wamGameForm ?? "ROUND_ROBIN"} disabled={roundsPaired} onChange={(form) => setValue("wamGameForm", form, { shouldDirty: true })} />}
     </>
   );
 }

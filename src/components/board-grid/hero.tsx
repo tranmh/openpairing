@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 interface HeroProps {
   kicker?: ReactNode;
   title: ReactNode;
+  /** The title's heading level; 2 where the page has its own h1. */
+  titleLevel?: 1 | 2;
   crumbs?: ReactNode;
   meta?: ReactNode;
   actions?: ReactNode;
@@ -15,27 +17,24 @@ interface HeroProps {
 export function Hero({
   kicker,
   title,
+  titleLevel = 1,
   crumbs,
   meta,
   actions,
   rightSlot,
   accentColor,
 }: HeroProps) {
+  const Title = titleLevel === 2 ? "h2" : "h1";
   if (rightSlot) {
     return (
       <div
-        className="bg-hero"
-        style={{
-          padding: 0,
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1.5fr) minmax(0, 1fr)",
-          borderBottomColor: accentColor,
-        }}
+        className="bg-hero grid grid-cols-1 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+        style={{ padding: 0, borderBottomColor: accentColor }}
       >
-        <div style={{ padding: "44px 40px 40px" }}>
+        <div className="px-4 pt-8 pb-7 md:px-10 md:pt-11 md:pb-10">
           {crumbs && <div className="crumbs">{crumbs}</div>}
           {kicker}
-          <h1 style={{ marginTop: 18 }}>{title}</h1>
+          <Title className="title" style={{ marginTop: 18 }}>{title}</Title>
           {meta && (
             <div className="bg-meta dark" style={{ marginTop: 22 }}>
               {meta}
@@ -55,7 +54,7 @@ export function Hero({
     <div className="bg-hero" style={accentColor ? { borderBottomColor: accentColor } : undefined}>
       {crumbs && <div className="crumbs">{crumbs}</div>}
       {kicker}
-      <h1 style={{ marginTop: 14 }}>{title}</h1>
+      <Title className="title" style={{ marginTop: 14 }}>{title}</Title>
       {meta && (
         <div className="bg-meta dark" style={{ marginTop: 20 }}>
           {meta}

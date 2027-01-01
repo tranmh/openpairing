@@ -2,7 +2,7 @@
 
 Change under test:
 
-- New step-by-step wizard at `/tournaments/new` (default create entry for ARBITER/ADMIN/SUPER_ADMIN). Five steps: **Type → Basics → Format & rounds → Scoring & rating → Review & create**.
+- New step-by-step wizard at `/tournaments/new` (default create entry for ARBITER/ADMIN/SUPER_ADMIN). Five steps: **Basics → Mode and stages → Formats and weights → Registration → Summary** (the order since docs/plans/one-tournament-stages-weights-profile.md, 3; "Step 3" below is now part of "Mode and stages"). Entries stay in the browser tab; "Save as draft" creates it unpublished from any step.
 - Collects only the must-have fields; on Create it POSTs to the unchanged `POST /api/tournaments` and redirects to `/tournaments/{id}` for the rest (tiebreaks, categories, schedule, prizes — unchanged).
 - Type-adaptive Step 3: Swiss/Swiss-Team/WAM show rounds (+ board count + an expected-participants → suggested-rounds helper); Round-Robin shows mode/sort/cycles and an auto-rounds note; Knockout shows bracket/seeding/games/3rd-place (+ grand-final mode for double-elim, hidden for `KNOCKOUT_TEAM`).
 - Classic 9-tab form preserved at `/tournaments/new/expert`; wizard ⇄ expert links both ways.

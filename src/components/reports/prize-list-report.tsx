@@ -1,6 +1,6 @@
 import { ReportHeader } from "./report-header";
-import { formatScore } from "@/lib/reports/format";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import type { LeagueTableNote } from "@/lib/league/table-notes";
 import { TranslatedLeagueTableNotes } from "@/components/league/translated-table-notes";
 
@@ -81,6 +81,7 @@ export function PrizeListReport({
   const t = useTranslations("prizeListReport");
   const tr = useTranslations("reports");
   const tc = useTranslations("columnDefaults");
+  const format = useFormat();
   const methodLabel = splitMethod === "HORT" ? t("hortSystem") : splitMethod === "NO_SPLIT" ? t("noSplit") : t("equalSplit");
   const hasCategoryPrizes = categoryEntries.length > 0 || categoryNotAwarded !== undefined;
   const showPlaceList = entries.length > 0 || !hasCategoryPrizes;
@@ -136,7 +137,7 @@ export function PrizeListReport({
                         <td className="px-3 py-2 tabular-nums">{row.rank}</td>
                         <td className="px-3 py-2">{row.name}</td>
                         <td className="px-3 py-2 text-end tabular-nums">{row.rating || "\u2014"}</td>
-                        <td className="px-3 py-2 text-end tabular-nums">{formatScore(row.score)}</td>
+                        <td className="px-3 py-2 text-end tabular-nums">{format.score(row.score)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -165,9 +166,9 @@ export function PrizeListReport({
                   <td className="px-3 py-2 tabular-nums">{entry.place}</td>
                   <td className="px-3 py-2">{entry.playerName}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{entry.rating || "\u2014"}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{entry.score === null ? "—" : formatScore(entry.score)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{entry.score === null ? "—" : format.score(entry.score)}</td>
                   <td className="px-3 py-2 text-right tabular-nums font-medium">
-                    {entry.amount.toFixed(2)} {entry.currency}
+                    {format.number(entry.amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {entry.currency}
                   </td>
                 </tr>
               ))}
@@ -214,12 +215,12 @@ export function PrizeListReport({
                           <td className="px-3 py-2 text-end tabular-nums">{entry.rank}</td>
                           <td className="px-3 py-2 text-end tabular-nums">{entry.rating || "\u2014"}</td>
                           <td className="px-3 py-2 text-end tabular-nums">
-                            {entry.score === null ? "—" : formatScore(entry.score)}
+                            {entry.score === null ? "—" : format.score(entry.score)}
                           </td>
                         </>
                       )}
                       <td className="px-3 py-2 text-end tabular-nums font-medium">
-                        {entry.amount.toFixed(2)} {entry.currency}
+                        {format.number(entry.amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {entry.currency}
                       </td>
                     </tr>
                   ))}

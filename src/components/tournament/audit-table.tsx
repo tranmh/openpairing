@@ -290,7 +290,7 @@ export function AuditTable({
                       </table>
                     ) : null}
                     {ev.payload.meta && Object.keys(ev.payload.meta).length > 0 ? (
-                      <pre className="mt-2 overflow-x-auto rounded bg-background p-2 text-[10px]">
+                      <pre className="mt-2 overflow-x-auto rounded bg-background p-2 text-[0.625rem]">
                         {JSON.stringify(ev.payload.meta, null, 2)}
                       </pre>
                     ) : null}

@@ -1,60 +1,56 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { CopyableCode } from "@/components/ui/copyable-code";
 import { resolveHelpCode, type HelpContent, type HelpSection } from "./content";
+import { HELP_AUDIENCES, HELP_PATHS, helpGroup, movedHelpAnchors, type HelpAudience } from "./audiences";
+import { MovedHelpAnchor } from "./moved-anchor";
+import { searchHelp } from "./search";
 
-interface TocColumn {
-  title: string;
-  sections: HelpSection[];
+function AudienceNav({ content, current }: { content: HelpContent; current?: HelpAudience }) {
+  return (
+    <nav aria-label={content.pageTitle} className="help-audiences">
+      {HELP_AUDIENCES.map((audience) => (
+        <Link
+          key={audience}
+          href={HELP_PATHS[audience]}
+          className={audience === current ? "on" : undefined}
+          aria-current={audience === current ? "page" : undefined}
+        >
+          {helpGroup(content, audience).title}
+        </Link>
+      ))}
+    </nav>
+  );
 }
 
-function TableOfContents({
-  title,
-  columns,
-}: {
-  title: string;
-  columns: TocColumn[];
-}) {
+function HelpSearchForm({ query, label }: { query: string; label: string }) {
   return (
-    <nav
-      style={{
-        background: "var(--bg-surface)",
-        border: "1px solid var(--bg-rule)",
-        padding: 18,
-        marginBottom: 32,
-      }}
-    >
-      <h2 className="bg-h3" style={{ marginBottom: 12 }}>
+    // A plain GET form: the results are rendered on the server (/help?q=…) and
+    // can be linked to; the content itself never ships to the browser twice.
+    <form action="/help" method="get" role="search" className="help-search">
+      <input type="search" name="q" defaultValue={query} aria-label={label} className="bg-input" maxLength={80} />
+      <button type="submit" className="bg-btn">
+        {label}
+      </button>
+    </form>
+  );
+}
+
+function TableOfContents({ title, sections }: { title: string; sections: HelpSection[] }) {
+  return (
+    <nav aria-labelledby="help-toc" className="help-toc">
+      <h2 id="help-toc" className="bg-h3">
         {title}
       </h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {columns.map((column) => (
-          <div key={column.title} style={{ minWidth: 0 }}>
-            <div
-              className="bg-label"
-              style={{ marginBottom: 8 }}
-            >
-              {column.title}
-            </div>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 4 }}>
-              {column.sections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    style={{
-                      color: "var(--bg-accent)",
-                      fontSize: 13,
-                      textDecoration: "none",
-                    }}
-                    className="hover:underline"
-                  >
-                    {section.icon} {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <ul>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <a href={`#${section.id}`} className="hover:underline">
+              {section.title}
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </nav>
   );
 }
@@ -73,12 +69,12 @@ function SectionCards({
           <h3
             style={{
               margin: "0 0 12px",
-              fontSize: 18,
+              fontSize: "1.125rem",
               fontWeight: 600,
               letterSpacing: "-.01em",
             }}
           >
-            {section.icon} {section.title}
+            {section.title}
           </h3>
           <div
             style={{
@@ -95,7 +91,7 @@ function SectionCards({
                   <div
                     style={{
                       fontFamily: "var(--bg-mono)",
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".16em",
                       textTransform: "uppercase",
                       color: "var(--bg-accent)",
@@ -107,7 +103,7 @@ function SectionCards({
                   <h4
                     style={{
                       margin: "0 0 8px",
-                      fontSize: 15,
+                      fontSize: "0.9375rem",
                       fontWeight: 600,
                       lineHeight: 1.3,
                       display: "flex",
@@ -126,7 +122,7 @@ function SectionCards({
                   <p
                     style={{
                       color: "var(--bg-ink2)",
-                      fontSize: 13,
+                      fontSize: "0.8125rem",
                       lineHeight: 1.55,
                       margin: 0,
                       // Long URLs / flags in the prose (e.g. /public/kiosk/…
@@ -154,7 +150,7 @@ function SectionCards({
                         display: "inline-block",
                         marginTop: 10,
                         color: "var(--bg-accent)",
-                        fontSize: 13,
+                        fontSize: "0.8125rem",
                       }}
                     >
                       {item.href.label}
@@ -170,43 +166,41 @@ function SectionCards({
   );
 }
 
-function SectionDivider() {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        height: 1,
-        background: "var(--bg-rule)",
-        margin: "32px 0",
-      }}
-    />
-  );
-}
-
 export function HelpPage({
   content,
   origin,
+  audience,
+  query = "",
+  labels,
   after,
 }: {
   content: HelpContent;
   /** Server base URL substituted for `{origin}` in code snippets. */
   origin: string;
+  audience: HelpAudience;
+  /** Search words: the page shows the matches of the whole help instead of its own sections. */
+  query?: string;
+  labels: { search: string; noResults: string };
   /** Rendered after the last section (the offline-download card). */
   after?: ReactNode;
 }) {
+  const searching = query.trim() !== "";
+  const own = helpGroup(content, audience);
+  const found = searching ? searchHelp(content, query) : [];
   return (
     // overflow-wrap is inherited: an unbreakable run in a (machine-
     // translated) title or paragraph wraps instead of widening the page
     // ("&QQQQ…" once made /help ~2,950 px wide in az). Code blocks keep
     // their own horizontal scroll.
     <div style={{ overflowWrap: "anywhere" }}>
-      <div style={{ marginBottom: 28 }}>
+      {audience === "player" && <MovedHelpAnchor moved={movedHelpAnchors(content)} />}
+      <div style={{ marginBottom: 20 }}>
         <h1 className="bg-h1">{content.pageTitle}</h1>
         <p
           style={{
             color: "var(--bg-muted)",
             marginTop: 8,
-            fontSize: 14,
+            fontSize: "0.875rem",
             maxWidth: 720,
           }}
         >
@@ -214,49 +208,30 @@ export function HelpPage({
         </p>
       </div>
 
-      <TableOfContents
-        title={content.tocTitle}
-        columns={[
-          { title: content.playerSectionTitle, sections: content.playerSection },
-          { title: content.arbiterSectionTitle, sections: content.arbiterSection },
-          { title: content.adminSectionTitle, sections: content.adminSection },
-          { title: content.developerSectionTitle, sections: content.developerSection },
-        ]}
-      />
+      <HelpSearchForm query={query} label={labels.search} />
+      <AudienceNav content={content} current={searching ? undefined : audience} />
 
-      <div>
-        <h2 className="bg-h2" style={{ marginBottom: 20 }}>
-          {content.playerSectionTitle}
-        </h2>
-        <SectionCards sections={content.playerSection} origin={origin} />
-      </div>
-
-      <SectionDivider />
-
-      <div>
-        <h2 className="bg-h2" style={{ marginBottom: 20 }}>
-          {content.arbiterSectionTitle}
-        </h2>
-        <SectionCards sections={content.arbiterSection} origin={origin} />
-      </div>
-
-      <SectionDivider />
-
-      <div>
-        <h2 className="bg-h2" style={{ marginBottom: 20 }}>
-          {content.adminSectionTitle}
-        </h2>
-        <SectionCards sections={content.adminSection} origin={origin} />
-      </div>
-
-      <SectionDivider />
-
-      <div>
-        <h2 className="bg-h2" style={{ marginBottom: 20 }}>
-          {content.developerSectionTitle}
-        </h2>
-        <SectionCards sections={content.developerSection} origin={origin} />
-      </div>
+      {searching ? (
+        <div role="region" aria-label={labels.search}>
+          {found.length === 0 && <p style={{ fontSize: "0.875rem" }}>{labels.noResults}</p>}
+          {found.map((group) => (
+            <div key={group.audience} style={{ marginBottom: 32 }}>
+              <h2 className="bg-h2" style={{ marginBottom: 20 }}>
+                {group.title}
+              </h2>
+              <SectionCards sections={group.sections} origin={origin} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <TableOfContents title={content.tocTitle} sections={own.sections} />
+          <h2 className="bg-h2" style={{ marginBottom: 20 }}>
+            {own.title}
+          </h2>
+          <SectionCards sections={own.sections} origin={origin} />
+        </>
+      )}
       {after}
     </div>
   );

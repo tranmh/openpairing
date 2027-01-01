@@ -1,7 +1,7 @@
 // src/lib/export/excel.ts
 import ExcelJS from "exceljs";
 import { spToFen } from "@/lib/chess960";
-import { formatResult, formatScore } from "@/lib/reports/format";
+import { formatPairingResult, formatResult, formatScore } from "@/lib/reports/format";
 import { boardHasOfficialScore, matchResultMarks } from "@/lib/league/report-display";
 import { DIRECTOR_VIEW } from "@/lib/league/match-decided";
 import { plainDateTime } from "@/lib/league/match-facts";
@@ -75,6 +75,8 @@ export interface IndividualPairing {
   whitePlayer: { name: string; startingRank: number } | null;
   blackPlayer: { name: string; startingRank: number } | null;
   result: string;
+  /** The single games of a Swiss encounter. */
+  encounterResults?: unknown;
   // Chess960 GAME mode: this game's Scharnagl number
   chess960Sp?: number | null;
 }
@@ -468,7 +470,7 @@ function writeIndividualResultsBlock(
     row.getCell(2).value = p.whitePlayer
       ? `${p.whitePlayer.startingRank}. ${p.whitePlayer.name}`
       : "";
-    row.getCell(3).value = formatResult(p.result);
+    row.getCell(3).value = formatPairingResult(p);
     row.getCell(4).value = p.blackPlayer
       ? `${p.blackPlayer.startingRank}. ${p.blackPlayer.name}`
       : p.result !== "NOT_PLAYED" ? "bye" : "";

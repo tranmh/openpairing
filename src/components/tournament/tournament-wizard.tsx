@@ -1,10 +1,12 @@
 "use client";
 
+import { RoundPhasesSection } from "./form/round-phases-section";
+import { wamGroupSize } from "@/lib/wam/group-size-solver";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Stepper, type StepperStep } from "@/components/ui/stepper";
 import {
@@ -46,8 +48,18 @@ import {
 import { WizardTypeStep } from "./form/wizard-type-step";
 import { WizardFormatStep } from "./form/wizard-format-step";
 import { WizardScoringStep } from "./form/wizard-scoring-step";
+import { EncounterSection } from "./form/encounter-section";
 import { Review } from "./form/wizard-review";
+import { MATCH_PRESET, NO_MATCH_PRESET } from "@/lib/match-format/preset";
 import { WizardNavigation } from "./form/wizard-navigation";
+import { RegistrationSection } from "./form/registration-section";
+import { WizardStagesSection } from "./form/wizard-stages-section";
+import { useFieldErrors, WizardIssues } from "./form/wizard-issues";
+import { SectionsToggle } from "@/components/match-format/sections-editor";
+import { MAX_MATCH_GAMES, SECTION_DEFAULTS, type MatchSection } from "@/lib/match-format/sections";
+import { NO_STAGES, offersStages, planFor, wizardIssues, type StagePlan } from "@/lib/wizard/stage-plan";
+import { writeStagePlan } from "./wizard-api";
+import { keepEntries, readEntries } from "./wizard-storage";
 
 /**
  * Guided, step-by-step create-tournament flow for arbiters. Collects only the
@@ -92,6 +104,9 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
    * tournament behind; retrying without remembering it created a SECOND one and
    * orphaned the first. Set once, never cleared — a retry resumes into it.
    */
+  /** Groups of the first stage, the finals after it, who goes where. */
+  const [stagePlan, setStagePlan] = useState<StagePlan>(NO_STAGES);
+  const [restored, setRestored] = useState(false);
   const [createdTournamentId, setCreatedTournamentId] = useState<string | null>(
     null,
   );
@@ -99,15 +114,57 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors: schemaErrors },
     setValue,
     watch,
     trigger,
+    reset,
   } = useForm<TournamentFormValues>({
     resolver: zodResolver(tournamentFormSchema) as never,
     defaultValues: tournamentDefaults,
     mode: "onTouched",
   });
+
+  const errors = useFieldErrors(schemaErrors);
+
+  // What was entered in this tab before: read once the page is there (the
+  // server knows nothing of it), written after every change.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const kept = initialStep ? null : readEntries();
+    if (kept) {
+      reset({ ...tournamentDefaults, ...kept.values });
+      setStagePlan({ ...NO_STAGES, ...kept.plan });
+      setExpected(kept.expected);
+      setStepIndex(Math.max(0, STEP_ORDER.indexOf(kept.step as StepKey)));
+      setRestored(true);
+    }
+    setReady(true);
+  }, [initialStep, reset]);
+  const entered = JSON.stringify({ values: watch(), plan: stagePlan, expected });
+  const [untouched] = useState(() => JSON.stringify({ values: tournamentDefaults, plan: NO_STAGES, expected: "" }));
+  useEffect(() => {
+    if (!ready || createdTournamentId || entered === untouched) return;
+    keepEntries({ ...JSON.parse(entered), step: STEP_ORDER[stepIndex] ?? "review" });
+  }, [ready, createdTournamentId, entered, untouched, stepIndex]);
+
+  // A long step leaves the page scrolled down: the next one starts at its top.
+  const top = useRef<HTMLFormElement>(null);
+  const shownStep = useRef(stepIndex);
+  useEffect(() => {
+    if (shownStep.current !== stepIndex) top.current?.scrollIntoView?.({ block: "start" });
+    shownStep.current = stepIndex;
+  }, [stepIndex]);
+
+  function startOver() {
+    keepEntries(null);
+    reset(tournamentDefaults);
+    setStagePlan(NO_STAGES);
+    setExpected("");
+    setMode("classic");
+    setStepIndex(0);
+    setRestored(false);
+  }
 
   const type = watch("type");
   const isTeam = isTeamTournament(type);
@@ -116,19 +173,22 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
   const isRoundRobin = isRoundRobinSystem(type);
 
   const steps: { key: StepKey; label: string; title: string; subtitle: string }[] = [
-    { key: "type", label: tw("step.type.label"), title: tw("step.type.title"), subtitle: tw("step.type.subtitle") },
     { key: "basics", label: tw("step.basics.label"), title: tw("step.basics.title"), subtitle: tw("step.basics.subtitle") },
-    // The pipeline builder REPLACES the single-format step — a multi-stage
-    // tournament has no one format to configure, every stage has its own.
-    mode === "multiStage"
-      ? { key: "stages", label: tStages("wizard.step.label"), title: tStages("wizard.step.title"), subtitle: tStages("wizard.step.subtitle") }
-      : { key: "format", label: tw("step.format.label"), title: tw("step.format.title"), subtitle: tw("step.format.subtitle") },
+    { key: "type", label: tw("step.type.label"), title: tw("step.type.title"), subtitle: tw("step.type.subtitle") },
+    // The pipeline builder's own step: every stage has its own format there.
+    ...(mode === "multiStage"
+      ? [{ key: "stages" as const, label: tStages("wizard.step.label"), title: tStages("wizard.step.title"), subtitle: tStages("wizard.step.subtitle") }]
+      : []),
     { key: "scoring", label: tw("step.scoring.label"), title: tw("step.scoring.title"), subtitle: tw("step.scoring.subtitle") },
+    { key: "registration", label: tw("step.registration.label"), title: tw("step.registration.title"), subtitle: tw("step.registration.subtitle") },
     { key: "review", label: tw("step.review.label"), title: tw("step.review.title"), subtitle: tw("step.review.subtitle") },
   ];
   const stepperSteps: StepperStep[] = steps.map((s) => ({ key: s.key, label: s.label }));
   const current = steps[stepIndex];
   const isLast = stepIndex === steps.length - 1;
+  const plan = mode === "classic" ? planFor(watch(), stagePlan) : NO_STAGES;
+  const expectedCount = typeof expected === "number" && expected > 0 ? expected : null;
+  const issues = mode === "classic" ? wizardIssues(watch(), plan, expectedCount) : [];
 
   /** Set the type; an individual type drops the division settings (hidden fields the schema refuses). */
   function setType(typ: (typeof TOURNAMENT_TYPES)[number]) {
@@ -138,13 +198,29 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
     }
   }
 
+  /** The 1-against-1 match: a knockout of one match with its own settings. */
+  function selectMatch() {
+    if (watch("isMatch")) return;
+    setMode("classic");
+    setType(MATCH_PRESET.type);
+    for (const [field, value] of Object.entries(MATCH_PRESET)) setValue(field as never, value as never);
+  }
+
+  function leaveMatch() {
+    if (!watch("isMatch")) return;
+    for (const [field, value] of Object.entries(NO_MATCH_PRESET)) setValue(field as never, value as never);
+  }
+
   function selectType(typ: (typeof TOURNAMENT_TYPES)[number]) {
     // Picking a plain type is also how the arbiter leaves the multi-stage path.
     setMode("classic");
+    leaveMatch();
     setType(typ);
     // Smart default: team events need a board count > 1 to be meaningful;
     // seed one the first time a team type is chosen (DB default is 1).
-    if (isTeamTournament(typ) && !watch("boardCount")) {
+    if (isSystem(typ, "WAM")) {
+      setValue("boardCount", wamGroupSize(watch("boardCount")));
+    } else if (isTeamTournament(typ) && !watch("boardCount")) {
       setValue("boardCount", 4);
     }
     // Team knockout is single-elimination only, a team round robin standard
@@ -164,6 +240,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
    * calls it while `MULTI_STAGE_WIZARD_ENABLED` is false.
    */
   function selectMultiStage() {
+    leaveMatch();
     setMode("multiStage");
     if (stageDrafts.length > 0) {
       // M2 — the arbiter left the pipeline (picking a plain type), possibly
@@ -212,8 +289,13 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
       toast.error(tStages("validation.fixBeforeContinue"));
       return;
     }
-    const valid = await trigger(STEP_FIELDS[current.key]);
-    if (!valid) return;
+    const fields = STEP_FIELDS[current.key];
+    // The 1-against-1 match has its sections in the mode step.
+    const valid = await trigger(current.key === "type" && watch("isMatch") ? [...fields, "matchSections"] : fields);
+    if (!valid || issues.some((i) => i.blocking && i.step === current.key)) {
+      toast.error(tw("fixFirst"));
+      return;
+    }
     setStepIndex((i) => Math.min(i + 1, steps.length - 1));
   }
 
@@ -241,7 +323,25 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
     };
   }
 
-  async function onSubmit(data: TournamentFormValues) {
+  /** To the step with the first error: nothing is refused without a visible reason. */
+  function showFirstError(fields: readonly string[]) {
+    const index = steps.findIndex((s) => STEP_FIELDS[s.key].some((f) => fields.includes(f)));
+    if (index >= 0) setStepIndex(index);
+    toast.error(tw("fixFirst"));
+  }
+
+  /** The same as Create, from any step, but not public. */
+  function saveDraft() {
+    void handleSubmit((data) => onSubmit({ ...data, visibility: "DRAFT" }, true), (found) => showFirstError(Object.keys(found)))();
+  }
+
+  async function onSubmit(data: TournamentFormValues, draft = false) {
+    const blocked = issues.find((i) => i.blocking);
+    if (blocked) {
+      setStepIndex(steps.findIndex((s) => s.key === blocked.step));
+      toast.error(tw("fixFirst"));
+      return;
+    }
     setLoading(true);
     setServerStageIssues([]);
     try {
@@ -287,7 +387,12 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
         }
       }
 
-      router.push(`/tournaments/${tournamentId}`);
+      // The tournament is there: from here on nothing creates it a second time.
+      keepEntries(null);
+      const complete = mode === "multiStage" || (await writeStagePlan(tournamentId, data.type, plan).catch(() => false));
+      if (!complete) toast.error(tw("stagesPartly"), { duration: 10_000 });
+      else if (draft) toast.success(tw("draftSaved"), { duration: 10_000 });
+      router.push(`/tournaments/${tournamentId}${complete ? "" : "/stages"}`);
       router.refresh();
     } catch {
       setLoading(false);
@@ -309,17 +414,17 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
       event.preventDefault();
       return;
     }
-    void handleSubmit(onSubmit)(event);
+    void handleSubmit((data) => onSubmit(data), (found) => showFirstError(Object.keys(found)))(event);
   }
 
   const errMsg = (msg?: string) =>
-    msg ? <p style={{ fontSize: 12, color: "var(--bg-err)" }}>{msg}</p> : null;
+    msg ? <p style={{ fontSize: "0.75rem", color: "var(--bg-err)" }}>{msg}</p> : null;
 
   const suggestion =
     typeof expected === "number" ? suggestRounds(type, expected) : null;
 
   return (
-    <form onSubmit={submitForm}>
+    <form ref={top} onSubmit={submitForm} style={{ scrollMarginTop: 72 }}>
       <div
         style={{
           display: "flex",
@@ -337,29 +442,59 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
         />
         <Link
           href="/tournaments/new/expert"
-          className="text-[13px] underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"
+          className="text-[0.8125rem] underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"
         >
           {tw("expertMode")}
         </Link>
       </div>
 
+      {restored && (
+        <p role="status" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 14, fontSize: "0.875rem" }}>
+          {tw("restored")}
+          <button type="button" className="bg-btn ghost sm" onClick={startOver}>{tw("startOver")}</button>
+        </p>
+      )}
+
       <div className="bg-form-card">
-        <h4>{current.title}</h4>
-        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
+        <h2>{current.title}</h2>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
           {current.subtitle}
         </p>
 
-        {/* STEP 1 — Type */}
+        {/* Mode and stages */}
         {current.key === "type" && (
           <WizardTypeStep
             type={type}
             mode={mode}
+            isMatch={watch("isMatch") ?? false}
+            selectMatch={selectMatch}
             selectType={selectType}
             selectMultiStage={selectMultiStage}
           />
         )}
+        {current.key === "type" && mode === "classic" && (
+          <div style={{ marginTop: 20 }}>
+            <WizardFormatStep
+              type={type}
+              isTeam={isTeam}
+              isWam={isWam}
+              isKnockout={isKnockout}
+              isRoundRobin={isRoundRobin}
+              register={register}
+              errors={errors}
+              setValue={setValue}
+              watch={watch}
+              expected={expected}
+              setExpected={setExpected}
+              suggestion={suggestion}
+            />
+            {offersStages({ isMatch: watch("isMatch") }) && (
+              <WizardStagesSection values={{ type, rrMode: watch("rrMode") }} plan={plan} expected={expectedCount} onChange={setStagePlan} />
+            )}
+          </div>
+        )}
 
-        {/* STEP 3 (multi-stage) — pipeline builder */}
+        {/* The pipeline builder */}
         {current.key === "stages" && (
           <StageBuilder
             teamMode={isTeam}
@@ -377,7 +512,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
           />
         )}
 
-        {/* STEP 2 — Basics */}
+        {/* Basics */}
         {current.key === "basics" && (
           <>
             <div className="bg-field" style={{ marginBottom: 14 }}>
@@ -388,7 +523,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             <div className="bg-grid-2" style={{ marginBottom: 14 }}>
               <div className="bg-field">
                 <label htmlFor="dateFrom" className="bg-label">{t("dateFrom")}</label>
-                <input id="dateFrom" type="date" className="bg-input" {...register("dateFrom")} />
+                <input id="dateFrom" type="date" className="bg-input" {...register("dateFrom", { deps: ["dateTo"] })} />
                 {errMsg(errors.dateFrom?.message)}
               </div>
               <div className="bg-field">
@@ -410,25 +545,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
           </>
         )}
 
-        {/* STEP 3 — Format & rounds (type-adaptive) */}
-        {current.key === "format" && (
-          <WizardFormatStep
-            type={type}
-            isTeam={isTeam}
-            isWam={isWam}
-            isKnockout={isKnockout}
-            isRoundRobin={isRoundRobin}
-            register={register}
-            errors={errors}
-            setValue={setValue}
-            watch={watch}
-            expected={expected}
-            setExpected={setExpected}
-            suggestion={suggestion}
-          />
-        )}
-
-        {/* STEP 4 — Scoring & rating */}
+        {/* Formats and weights */}
         {current.key === "scoring" && (
           <WizardScoringStep
             register={register}
@@ -437,10 +554,34 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             watch={watch}
             isKnockout={isKnockout}
             teamByeScored={isSystem(type, "SWISS_TEAM", "RR_TEAM")}
+          >
+            {isKnockout && !watch("isMatch") && (
+              <SectionsToggle
+                sections={watch("matchSections") as MatchSection[] | null | undefined}
+                onChange={(sections) => setValue("matchSections", sections, { shouldDirty: true })}
+                start={[{ ...SECTION_DEFAULTS[watch("timeControlType")], games: watch("koGamesPerMatch") || 1 }]}
+                maxGames={MAX_MATCH_GAMES}
+              />
+            )}
+            <EncounterSection values={watch()} setValue={setValue} register={register} />
+            <RoundPhasesSection values={watch()} setValue={setValue} />
+          </WizardScoringStep>
+        )}
+
+        {current.key === "registration" && (
+          <RegistrationSection
+            values={watch()}
+            setValue={setValue}
+            register={register}
+            errors={errors}
+            readOnly={false}
+            mode="create"
+            isTeam={isTeam}
+            onlyWhenOpen
           />
         )}
 
-        {/* STEP 5 — Review */}
+        {/* Summary */}
         {current.key === "review" && (
           <Review
             // M2 — the SAME transformation `onSubmit` posts. Reviewing `watch()`
@@ -450,6 +591,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             // reordered), and the arbiter then confirmed a summary that
             // contradicted the tournament they got.
             data={multiStagePayload(watch())}
+            plan={plan}
             pipeline={
               mode === "multiStage"
                 ? {
@@ -467,6 +609,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             }
           />
         )}
+        <WizardIssues issues={current.key === "review" ? issues : issues.filter((i) => i.step === current.key)} />
       </div>
 
       {/* Navigation */}
@@ -476,6 +619,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
         loading={loading}
         goBack={goBack}
         goNext={goNext}
+        saveDraft={saveDraft}
       />
     </form>
   );

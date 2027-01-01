@@ -40,7 +40,7 @@ function pathOf(template: string, args: { tournamentId: string } & Record<string
 }
 
 /** Registration statuses the GET route filters on (others are ignored by REST). */
-const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED"] as const;
+const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "WAITLISTED"] as const;
 
 export const SEARCH_USERS_MAX_LIMIT = 50;
 

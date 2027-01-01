@@ -1,3 +1,9 @@
+import { roundPhasesOf } from "@/lib/round-phases/phases";
+import { PhaseTables } from "@/components/round-phases/phase-tables";
+import { PhaseOverallNote } from "@/components/round-phases/phase-ranges";
+import { PlayerName } from "@/components/pairing/player-card";
+import { GroupComparisons, LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
+import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -13,7 +19,7 @@ import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import type { WamStandingsResult } from "@/lib/wam/wam-calculator";
 import type { KoStandingsResult } from "@/lib/knockout/ko-calculator";
 import { calculateBoardPerformanceFromData } from "@/lib/tiebreak/board-performance";
-import { isRoundRobinSystem, isTeamTournament } from "@/lib/tournament-types";
+import { isKnockoutTournament, canHaveStageGroups, isSystem, isTeamTournament } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneMarksByTeam, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import type { ZoneSlots } from "@/lib/league/zones";
@@ -23,8 +29,8 @@ import { DeductionMark, LeagueTableNotes } from "@/components/league/table-notes
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getPlayerRating } from "@/lib/pairing/converter";
-import { formatTiebreak } from "@/lib/reports/format";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import type { SortingDisplay, CategoryType } from "@/generated/prisma/client";
 import {
   RatingPreviewCell,
@@ -32,15 +38,18 @@ import {
 } from "@/components/dwz/rating-preview-cell";
 import { DashboardPrintRow } from "@/components/print/dashboard-print-row";
 import { SectionHelp } from "@/components/ui/section-help";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { inGroupOnShow, loadWamGroupView } from "@/lib/wam/group-view";
+import { HallLinks } from "@/components/hall/hall-links";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
 import { withdrawnRowClass } from "@/lib/withdrawn-row";
 import { SEASON_FACT_SELECT } from "@/lib/league/season-fact";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -260,6 +269,7 @@ async function TeamStandingsView({
     ? await loadTeamPenalties(tournamentId)
     : [];
   const tn = await getTranslations("league.notes");
+  const format = await getFormat();
   const noteText = (note: LeagueTableNote) => tn(note.key, note.params);
 
   return (
@@ -277,7 +287,7 @@ async function TeamStandingsView({
       {tables.map(({ group, standings: teamStandings }) => {
         const zones = zoneMarksByTeam(teamStandings.rows, zoneSlots);
         const table = (
-      <div key={group?.id} className="overflow-x-auto rounded-md border">
+      <div key={group?.id ?? "all"} className="overflow-x-auto rounded-md border">
         <table className="w-full text-sm" aria-labelledby={group ? groupHeadingId(group.id) : undefined}>
           <thead>
             <tr className="border-b bg-muted/50">
@@ -290,15 +300,14 @@ async function TeamStandingsView({
                 <th
                   key={col.type}
                   className="px-3 py-2 text-right font-medium"
-                  title={col.type}
                 >
-                  {col.abbreviation}
+                  <TiebreakLabel column={col} />
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {teamStandings.rows.map((row) => (
+            {teamStandings.rows.map((row, i) => (
               <tr key={row.teamId} className={withdrawnRowClass(`border-b ${zoneRowClass(zones.get(row.teamId))}`.trim(), row.withdrawn)}>
                 <td className="px-3 py-2">
                   {row.rank}
@@ -309,22 +318,19 @@ async function TeamStandingsView({
                   {row.withdrawn && (
                     <span className="ml-2 text-xs text-muted-foreground">({translations.withdrawn})</span>
                   )}
+                  <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.teamId} place={i + 1} />
                 </td>
                 <td className="px-3 py-2 text-right">{row.averageRating}</td>
                 <td className="px-3 py-2 text-right font-semibold">
-                  {row.matchPoints % 1 === 0
-                    ? row.matchPoints.toFixed(0)
-                    : row.matchPoints.toFixed(1)}
+                  {format.score(row.matchPoints)}
                   <DeductionMark show={rowHasDeduction(row)} label={tn("markLabel")} />
                 </td>
                 <td className="px-3 py-2 text-right">
-                  {row.gamePoints % 1 === 0
-                    ? row.gamePoints.toFixed(0)
-                    : row.gamePoints.toFixed(1)}
+                  {format.score(row.gamePoints)}
                 </td>
                 {row.tiebreaks.map((tb, i) => (
                   <td key={i} className="px-3 py-2 text-right">
-                    {formatTiebreak(tb.value)}
+                    {format.tiebreak(tb.value)}
                   </td>
                 ))}
               </tr>
@@ -379,12 +385,10 @@ async function TeamStandingsView({
                       {entry.gamesPlayed}
                     </td>
                     <td className="px-3 py-1.5 text-right">
-                      {entry.score % 1 === 0
-                        ? entry.score.toFixed(0)
-                        : entry.score.toFixed(1)}
+                      {format.score(entry.score)}
                     </td>
                     <td className="px-3 py-1.5 text-right">
-                      {entry.percentage.toFixed(1)}%
+                      {format.number(entry.percentage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                     </td>
                   </tr>
                 ))}
@@ -404,13 +408,14 @@ export default async function StandingsPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ round?: string; category?: string }>;
+  searchParams: Promise<{ round?: string; category?: string; group?: string }>;
 }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
-  const { round: roundParam, category: categoryParam } = await searchParams;
+  await requireTournamentPage(id);
+  const { round: roundParam, category: categoryParam, group: groupParam } = await searchParams;
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -426,6 +431,7 @@ export default async function StandingsPage({
       relegationPlayoff: true,
       leagueWithdrawnLast: true,
       rounds: true,
+      roundPhases: true,
       timeControlType: true,
       federation: true,
       registrationOpen: true,
@@ -459,6 +465,9 @@ export default async function StandingsPage({
   if (!tournament) {
     return <p className="text-muted-foreground">Tournament not found.</p>;
   }
+
+  // A knockout has no table, its matches are the bracket.
+  if (isKnockoutTournament(tournament.type)) redirect(`/tournaments/${id}/pairings`);
 
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
@@ -500,6 +509,8 @@ export default async function StandingsPage({
     checkInEnabled: tournament.checkInEnabled,
   };
 
+  const wamView = isSystem(tournament.type, "WAM") ? await loadWamGroupView(id, groupParam) : null;
+
   if (completedRounds.length === 0) {
     return (
       <div>
@@ -507,6 +518,9 @@ export default async function StandingsPage({
         <div className="px-4 py-6 sm:px-6 lg:px-8 space-y-4">
           <h2 className="bg-h2">{ts("standings")}</h2>
           <SectionHelp text={th("standings.section")} />
+          <LiveStageTable tournamentId={id} surface="dashboard" />
+          <GroupComparisons tournamentId={id} surface="dashboard" />
+          {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
           <div className="bg-empty">
             <h3>{ts("noCompletedRounds")}</h3>
           </div>
@@ -531,7 +545,7 @@ export default async function StandingsPage({
   // a round robin whose rounds carry a stage can be grouped; every other
   // tournament reads as before, without a stage query.
   const groupedStage =
-    isRoundRobinSystem(tournament.type) && tournament.roundsList.some((r) => r.stageId)
+    canHaveStageGroups(tournament.type) && tournament.roundsList.some((r) => r.stageId)
       ? await loadReportFirstStage(
           id,
           tournament.roundsList.map((r) => ({ roundNumber: r.roundNumber, status: "COMPLETED", stageId: r.stageId })),
@@ -632,6 +646,7 @@ export default async function StandingsPage({
         <div className="bg-toolbar" style={{ marginBottom: 14 }}>
           <h2 className="bg-h2">{ts("standings")}</h2>
           <span style={{ flex: 1 }} />
+          <HallLinks tournamentId={id} view="standings" round={selectedRound} category={categoryParam} />
           <Link
             href={`/tournaments/${id}`}
             className="bg-btn ghost sm print:hidden"
@@ -641,14 +656,19 @@ export default async function StandingsPage({
         </div>
         <SectionHelp text={th("standings.section")} />
         {multiStage && (
-          <p className="bg-panel" style={{ fontSize: 12, padding: 8 }} data-testid="standings-first-stage-only">
+          <p className="bg-panel" style={{ fontSize: "0.75rem", padding: 8 }} data-testid="standings-first-stage-only">
             {ts("firstStageOnly")}
           </p>
         )}
 
+      <LiveStageTable tournamentId={id} surface="dashboard" />
+      <GroupComparisons tournamentId={id} surface="dashboard" />
+      {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
+      <PhaseOverallNote phases={roundPhasesOf(tournament)} />
       {loaded.category === "wam" ? (
         <WamStandingsView
-          result={loaded.standings}
+          tournamentId={id}
+          result={{ ...loaded.standings, groups: inGroupOnShow(loaded.standings.groups, wamView, (g) => g.groupName) }}
           translations={{
             rank: individualTranslations.rank,
             name: individualTranslations.name,
@@ -694,6 +714,7 @@ export default async function StandingsPage({
           translations={individualTranslations}
         />
       )}
+      <PhaseTables tournament={tournament} round={selectedRound} groups={groups} group={wamView?.selected} />
       </div>
     </div>
   );
@@ -735,6 +756,7 @@ async function IndividualStandingsView({
     ratingCurrentTooltip: string;
   };
 }) {
+  const format = await getFormat();
   const categories = tournament.categoryConfigs;
   // Each table keeps the rows of the selected category (a group without one is
   // omitted, open issues A12); ranks are renumbered per table.
@@ -815,7 +837,7 @@ async function IndividualStandingsView({
       {displayTables.map(({ group, standings, rows: displayRows }) => {
         const showDwz = anyPlayerHasRatingPreview(standings.rows);
         const table = (
-      <div key={group?.id} className="overflow-x-auto rounded-md border">
+      <div key={group?.id ?? "all"} className="overflow-x-auto rounded-md border">
         <table className="w-full text-sm" aria-labelledby={group ? groupHeadingId(group.id) : undefined}>
           <thead>
             <tr className="border-b bg-muted/50">
@@ -835,9 +857,8 @@ async function IndividualStandingsView({
                 <th
                   key={col.type}
                   className="px-3 py-2 text-right font-medium"
-                  title={col.type}
                 >
-                  {col.abbreviation}
+                  <TiebreakLabel column={col} />
                 </th>
               ))}
             </tr>
@@ -854,6 +875,8 @@ async function IndividualStandingsView({
                     {row.name}
                   </Link>
                   {row.withdrawn && <span className="ml-2 text-xs text-muted-foreground">({translations.withdrawn})</span>}
+                  {/* The place in the whole table, also under a category filter. */}
+                  <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.playerId} place={standings.rows.findIndex((r) => r.playerId === row.playerId) + 1} />
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums">
                   {row.rating}
@@ -867,9 +890,7 @@ async function IndividualStandingsView({
                   )}
                 </td>
                 <td className="px-3 py-2 text-right font-semibold">
-                  {row.score % 1 === 0
-                    ? row.score.toFixed(0)
-                    : row.score.toFixed(1)}
+                  {format.score(row.score)}
                 </td>
                 {showDwz && (
                   <td className="px-3 py-2 text-right">
@@ -882,7 +903,7 @@ async function IndividualStandingsView({
                 )}
                 {row.tiebreaks.map((tb, i) => (
                   <td key={i} className="px-3 py-2 text-right">
-                    {formatTiebreak(tb.value)}
+                    {format.tiebreak(tb.value)}
                   </td>
                 ))}
               </tr>
@@ -930,7 +951,7 @@ function KoStandingsView({
           {result.entries.map((entry) => (
             <tr key={entry.playerId} className="border-b">
               <td className="px-3 py-2">{entry.rank}</td>
-              <td className="px-3 py-2 font-medium whitespace-nowrap">{entry.playerName}</td>
+              <td className="px-3 py-2 font-medium whitespace-nowrap"><PlayerName id={entry.playerId} name={entry.playerName} /></td>
             </tr>
           ))}
         </tbody>
@@ -970,9 +991,11 @@ function KoTeamStandingsView({
 }
 
 async function WamStandingsView({
+  tournamentId,
   result,
   translations,
 }: {
+  tournamentId: string;
   result: WamStandingsResult;
   translations: {
     rank: string;
@@ -983,6 +1006,7 @@ async function WamStandingsView({
 }) {
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
+  const format = await getFormat();
 
   const dwzPreviewLabel = ts("dwzPreview");
   const dwzPreviewTooltip = ts("dwzPreviewTooltip");
@@ -1024,20 +1048,20 @@ async function WamStandingsView({
                     <th
                       key={col.type}
                       className="px-3 py-2 text-right font-medium"
-                      title={col.type}
                     >
-                      {col.abbreviation}
+                      <TiebreakLabel column={col} />
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {group.standings.rows.map((row) => (
+                {group.standings.rows.map((row, i) => (
                   <tr key={row.playerId} className={withdrawnRowClass("border-b", row.withdrawn)}>
                     <td className="px-3 py-2">{row.rank}</td>
                     <td className="px-3 py-2 font-medium whitespace-nowrap">
-                      {row.name}
+                      <PlayerName id={row.playerId} name={row.name} />
                       {row.withdrawn && <span className="ml-2 text-xs text-muted-foreground">({ts("withdrawn")})</span>}
+                      <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.playerId} place={i + 1} />
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {row.rating}
@@ -1051,9 +1075,7 @@ async function WamStandingsView({
                       )}
                     </td>
                     <td className="px-3 py-2 text-right font-semibold">
-                      {row.score % 1 === 0
-                        ? row.score.toFixed(0)
-                        : row.score.toFixed(1)}
+                      {format.score(row.score)}
                     </td>
                     {showDwz && (
                       <td className="px-3 py-2 text-right">
@@ -1066,7 +1088,7 @@ async function WamStandingsView({
                     )}
                     {row.tiebreaks.map((tb, i) => (
                       <td key={i} className="px-3 py-2 text-right">
-                        {formatTiebreak(tb.value)}
+                        {format.tiebreak(tb.value)}
                       </td>
                     ))}
                   </tr>

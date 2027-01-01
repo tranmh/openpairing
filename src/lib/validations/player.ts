@@ -88,6 +88,8 @@ export const playerFormSchema = z.object({
   group: z.string().trim().max(100).optional(),
   type: z.string().optional(),
   pointsAdd: z.number().min(0).optional(),
+  // The player's fixed board, kept in every round (src/lib/pairing/boards.ts); null = none.
+  boardNumberPair: z.number().int().min(1).max(9999).nullable().optional(),
   // Edit-only directive, NOT a Player column: explicitly overwrite the frozen
   // ratingNationalAtStart / ratingInternationalAtStart snapshot with the new
   // live values (arbiter corrects a wrong tournament-start rating). Routes

@@ -58,11 +58,11 @@ describe("GeneralKnockoutSection bracket lock", () => {
     expect(disabled.length).toBeGreaterThanOrEqual(2);
   });
 
-  test("locked: the grand-final mode stays editable (the server accepts it)", () => {
+  test("locked: where the players start and the grand final's rematch too, the tiebreak policy not", () => {
     const html = render(true, { koBracketFormat: "DOUBLE_ELIMINATION", koGrandFinalMode: "SINGLE_FINAL" });
     const triggers = html.match(/<button[^>]*>/g) ?? [];
-    // bracket format + seeding disabled, grand-final + tiebreak policy not.
-    expect(triggers.filter((t) => isDisabled(t))).toHaveLength(2);
+    expect(triggers.filter((t) => isDisabled(t))).toHaveLength(3);
+    expect(tagWith(html, 'id="koAllStartUpper"')).toMatch(DISABLED);
     expect(triggers.length).toBeGreaterThanOrEqual(4);
   });
 

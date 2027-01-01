@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 
 // PortalFeeStatus has zero test coverage. Its only hook is useTranslations
 // (globally mocked in src/test/setup-intl.ts), so it's callable directly as
-// a plain function — same direct-call technique as bracket-tree.test.tsx.
+// a plain function.
 
 import { PortalFeeStatus } from "../portal-fee-status";
 

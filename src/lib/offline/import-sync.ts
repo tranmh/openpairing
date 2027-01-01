@@ -99,7 +99,7 @@ export async function importSyncPayloadTx(tx: Tx, payload: SyncPayload, options:
   const plan = keepIds
     ? planBackupRows(tournamentId, data, { sameTournament: false, existingUserIds: new Set() }, (r) => r.id as string)
     : planBackupRows(tournamentId, data, { sameTournament: false, existingUserIds: new Set() });
-  const settings = buildTournamentData(payload.tournament);
+  const settings = buildTournamentData(payload.tournament, payload.rounds);
   if (await tx.tournament.findUnique({ where: { id: tournamentId }, select: { id: true } })) {
     throw new SyncImportConflictError(tournamentId);
   }
@@ -130,7 +130,7 @@ export async function importSyncPayloadTx(tx: Tx, payload: SyncPayload, options:
 
 /** Import the payload with its ids, in one transaction; answers the tournament id. */
 export async function importSyncPayload(client: PrismaClient, payload: SyncPayload, options: ImportSyncOptions): Promise<string> {
-  const settings = buildTournamentData(payload.tournament);
+  const settings = buildTournamentData(payload.tournament, payload.rounds);
   const tournamentId = await client.$transaction(
     (tx: Tx) => importSyncPayloadTx(tx, payload, { createdById: options.createdById, remote: options.remote, eventId: options.eventId }),
     TOURNAMENT_WRITE_TX,
@@ -159,7 +159,7 @@ export async function replaceFromSyncPayloadTx(
   await lockTournamentWide(tx, tournamentId, { players: { mode: "delete", playerId: null }, stagesAndTeams: true });
   const data = payload as unknown as Record<string, unknown>;
   const plan = planBackupRows(tournamentId, data, { sameTournament: false, existingUserIds: new Set() }, (r) => r.id as string);
-  const settings = buildTournamentData(payload.tournament);
+  const settings = buildTournamentData(payload.tournament, payload.rounds);
   await deleteTournamentChildren(tx, tournamentId);
   await tx.tournament.update({
     where: { id: tournamentId },

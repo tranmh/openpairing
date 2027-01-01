@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { loadPublicResultView } from "@/lib/league/report-display-load";
 import { lineupNamesPublicFor } from "@/lib/league/public-lineup-players";
 import { kioskTeamMatch } from "./report-marks";
-import { isKnockoutSystem, isSystem } from "@/lib/tournament-types";
+import { isSystem } from "@/lib/tournament-types";
 import { resolveChess960Sp } from "@/lib/chess960";
 import {
   buildStageRoundLabelData,
@@ -11,30 +11,18 @@ import {
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 import type { KioskKoBracketSnapshot, KioskStageContext } from "./types";
 import { fetchTournamentMeta, liveGameRefsForRound, now } from "./shared";
-import { loadKioskStages } from "./stage-pipeline";
+import { bracketStageOf, loadKioskStages } from "./stage-pipeline";
+import { loadPublicBracket, publicMatchOf } from "@/lib/knockout/load-public-bracket";
 
 export async function getKoBracketSnapshot(
   tournamentId: string,
 ): Promise<KioskKoBracketSnapshot> {
   const t = await fetchTournamentMeta(tournamentId);
   const pipeline = await loadKioskStages(tournamentId);
-  // The bracket to draw is the pipeline's bracket STAGE — the active one when it is a
-  // bracket, otherwise the last bracket stage there is (a finished knockout stays the
-  // interesting picture while a placement play-off runs). `t.type === "KNOCKOUT_TEAM"`
+  // The bracket to draw is the pipeline's bracket STAGE. `t.type === "KNOCKOUT_TEAM"`
   // is only correct for a classic tournament: a `SWISS_TEAM → KNOCKOUT_TEAM` pipeline
   // reports type SWISS_TEAM, and a team bracket read as individual finds no matches.
-  const bracketStage = pipeline.multiStage
-    ? ((pipeline.activeStage &&
-        isKnockoutSystem(pipeline.activeStage.pairingSystem)
-        ? pipeline.activeStage
-        : null) ??
-      [...pipeline.stages]
-        .reverse()
-        .find(
-          (stage) => isKnockoutSystem(stage.pairingSystem),
-        ) ??
-      null)
-    : null;
+  const bracketStage = bracketStageOf(pipeline);
   const isTeam = bracketStage
     ? isSystem(bracketStage.pairingSystem, "KNOCKOUT_TEAM")
     : isSystem(t.type, "KNOCKOUT_TEAM");
@@ -209,6 +197,7 @@ export async function getKoBracketSnapshot(
     grandFinalMode: t.koGrandFinalMode ?? null,
     chess960Mode: t.chess960 ? t.chess960Mode : null,
     rounds: result,
+    ...(t.isMatch ? { match: publicMatchOf(await loadPublicBracket(tournamentId)) } : {}),
     updatedAt: now(),
     ...stageMeta,
   };

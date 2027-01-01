@@ -97,7 +97,7 @@ export {
 export type { KoTranslator, KoRoundsSources } from "./ranking";
 
 // Round-label builder (knows about koBracketType + koTiebreakStage)
-export { buildKoRoundLabel } from "./round-label";
+export { buildKoRoundLabel, doubleElimLabels, type DoubleElimLabels } from "./round-label";
 // Placement per-match place-range label ("Platz 5–8", "Spiel um Platz 3", …)
 export { buildPlacementLabel } from "./placement-label";
 
@@ -159,7 +159,7 @@ export {
 
 // Tiebreak-chain aggregation: walks parent → child rounds when a
 // tied match has spawned tiebreak sub-rounds.
-export { aggregateAcrossTiebreakChain } from "./tiebreak-chain";
+export { aggregateAcrossTiebreakChain, armageddonSlots, latestGamesBySlot } from "./tiebreak-chain";
 
 // Standings elimination outcome: folds tiebreak sub-rounds into their
 // parent bracket round so ranks are keyed on true bracket depth.

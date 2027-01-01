@@ -42,6 +42,9 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("notFound");
   },
+  redirect: (to: string) => {
+    throw new Error(`redirect:${to}`);
+  },
 }));
 
 vi.mock("../player-table-api", async (importOriginal) => ({
@@ -95,6 +98,8 @@ vi.mock("@/lib/auth", () => ({ auth: vi.fn(async () => null) }));
 
 const getTournamentAccess = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/tournament-access", () => ({ getTournamentAccess }));
+
+vi.mock("@/lib/club-rating/seeding", () => ({ isSeededByClubRating: vi.fn(async () => false) }));
 
 import { PlayerTable } from "../player-table";
 import { fetchRatingLists } from "../player-table-api";
@@ -241,9 +246,9 @@ describe("players page wires readOnly from getTournamentAccess", () => {
     expect((await playerTableProps()).readOnly).toBe(false);
   });
 
-  it("fails closed: missing access renders read-only, never editable", async () => {
+  it("missing access sends the visitor to the public view", async () => {
     getTournamentAccess.mockResolvedValue(null);
-    expect((await playerTableProps()).readOnly).toBe(true);
+    await expect(playerTableProps()).rejects.toThrow("redirect:/public/tournaments/t1");
   });
 });
 

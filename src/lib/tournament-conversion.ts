@@ -177,7 +177,7 @@ export type ConversionRefusal =
 export type ConversionMode = "in-place" | "append-stage" | "adopt-stage";
 
 /** Columns a conversion may write (all scalar `Tournament` fields). */
-export type ConversionData = Partial<Omit<Tournament, "id" | "createdAt" | "updatedAt">> & {
+export type ConversionData = Partial<Omit<Tournament, "id" | "createdAt" | "updatedAt" | "koRoundGames">> & {
   type: TournamentType;
 };
 
@@ -257,6 +257,17 @@ const KNOCKOUT_CREATION_DEFAULTS = {
   koTiebreakBlitzTime: tournamentDefaults.koTiebreakBlitzTime!,
   koTiebreakArmageddonWhiteTime: tournamentDefaults.koTiebreakArmageddonWhiteTime!,
   koTiebreakArmageddonBlackTime: tournamentDefaults.koTiebreakArmageddonBlackTime!,
+  koPlayAllGames: tournamentDefaults.koPlayAllGames!,
+  // A 1-against-1 match is no other system: its settings go with it.
+  isMatch: false,
+  matchFirstWhite: "FIRST",
+  matchSections: null,
+  koRoundSections: null,
+  koAllStartUpper: tournamentDefaults.koAllStartUpper!,
+  koUpperStartCount: null,
+  koLowerStartCount: null,
+  koArmageddonBidding: tournamentDefaults.koArmageddonBidding!,
+  koArmageddonMaxSeconds: tournamentDefaults.koArmageddonMaxSeconds!,
   koTotalRounds: null,
 } satisfies Partial<Tournament>;
 
@@ -271,6 +282,7 @@ const WAM_GROUP_SIZE_DEFAULT = { boardCount: 1 } satisfies Partial<Tournament>;
 /** WAM knockout-final settings (not in the settings form) back to column defaults. */
 const WAM_RESET = {
   ...WAM_GROUP_SIZE_DEFAULT,
+  wamGameForm: "ROUND_ROBIN",
   wamKoEnabled: false,
   wamKoGamesPerMatch: 1,
   wamKoQualifyCount: null,

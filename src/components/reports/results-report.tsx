@@ -1,8 +1,9 @@
 import { ReportHeader } from "./report-header";
-import { formatResult, formatScore } from "@/lib/reports/format";
+import { formatPairingResult, formatResult } from "@/lib/reports/format";
 import { getVisibleColumns } from "@/lib/reports/layout";
 import { isRightAligned, type LayoutColumn } from "@/lib/reports/column-defaults";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 
 interface IndividualPairing {
   boardNumber: number;
@@ -21,6 +22,8 @@ interface IndividualPairing {
     ratingInternational?: number;
   } | null;
   result: string;
+  /** The single games of a Swiss encounter. */
+  encounterResults?: unknown;
 }
 
 interface TeamMatch {
@@ -68,7 +71,7 @@ function resolveValue(key: string, p: IndividualPairing): string {
           ? "bye"
           : "";
     case "result":
-      return formatResult(p.result);
+      return formatPairingResult(p);
     case "whiteRating":
       return p.whitePlayer?.ratingInternational
         ? String(p.whitePlayer.ratingInternational)
@@ -99,6 +102,8 @@ export function ResultsReport({
   columns,
 }: ResultsReportProps) {
   const t = useTranslations("reports");
+  const tc = useTranslations("common");
+  const format = useFormat();
   const visible = getVisibleColumns(columns ?? null, "results");
 
   return (
@@ -119,7 +124,7 @@ export function ResultsReport({
               <h3 className="font-semibold text-sm mb-1">
                 {match.homeTeam.name}{" "}
                 {match.awayTeam
-                  ? `${formatScore(match.homeScore)} - ${formatScore(match.awayScore)} ${match.awayTeam.name}`
+                  ? `${format.score(match.homeScore)} - ${format.score(match.awayScore)} ${match.awayTeam.name}`
                   : "bye"}
               </h3>
               {match.awayTeam && match.factsLine && (
@@ -132,10 +137,10 @@ export function ResultsReport({
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-muted/50">
-                        <th className="px-3 py-2 text-left font-medium w-12">Bd</th>
-                        <th className="px-3 py-2 text-left font-medium">White</th>
-                        <th className="px-3 py-2 text-center font-medium w-24">Result</th>
-                        <th className="px-3 py-2 text-left font-medium">Black</th>
+                        <th className="px-3 py-2 text-left font-medium w-12">{tc("board")}</th>
+                        <th className="px-3 py-2 text-left font-medium">{tc("white")}</th>
+                        <th className="px-3 py-2 text-center font-medium w-24">{tc("result")}</th>
+                        <th className="px-3 py-2 text-left font-medium">{tc("black")}</th>
                       </tr>
                     </thead>
                     <tbody>

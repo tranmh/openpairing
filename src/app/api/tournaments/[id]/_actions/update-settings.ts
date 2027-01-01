@@ -1,3 +1,6 @@
+import { carryToStages } from "@/lib/main-tournament/cascade";
+import { loadMainOf } from "@/lib/follow-up/links";
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { applyLeagueDefaultsTx } from "@/lib/league/league-defaults";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -34,6 +37,7 @@ import {
 } from "@/lib/fide-mode";
 import { blocked, exit, isUniqueViolation, pass } from "@/lib/api/route";
 import { fireTournamentCompleted } from "@/lib/tournament-completed-hooks";
+import { refreshKoRounds } from "@/lib/rounds/ko-refresh";
 import type { PutActionContext } from "./context";
 import { checkDivisionParentInTx, checkDivisionParentUpdate, leagueLineupsLocked, lockDivisionSeasons } from "@/lib/league/division-settings";
 import { STAGE_SYSTEMS, isBracketSystem, isKnockoutSystem } from "@/lib/tournament-types";
@@ -68,6 +72,8 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
   // the descriptions, the visibility, the slug (every public link, QR code
   // and kiosk URL depends on it) —, an explicit null / "" clears it.
   const data = toTournamentUpdateData(validated, body, currentTournament);
+  // A further stage has its address from the main tournament.
+  if (await loadMainOf(id)) delete data.publicSlug;
 
   pass(
     await assertEventAttachable(
@@ -282,6 +288,7 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
     if (emptyPlaceholders.length > 0) {
       await tx.round.deleteMany({ where: { id: { in: emptyPlaceholders }, status: "PENDING" } });
     }
+    if (currentTournament) await carryToStages(tx, currentTournament);
     await logAudit(
       {
         tournamentId: id,
@@ -341,6 +348,10 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
   });
 
   if (completedNow) fireTournamentCompleted(id);
+  // More places or a later deadline: the waiting list moves up.
+  if (validated.registrationMaxPlayers !== undefined || validated.registrationDeadline !== undefined || validated.registrationOpen !== undefined) await fillFreedPlaces(id);
+  // "Play every game" switched over: an open bracket round may be complete now, or open again.
+  if (currentTournament && validated.koPlayAllGames !== undefined && validated.koPlayAllGames !== currentTournament.koPlayAllGames) await refreshKoRounds(id);
 
   if (validated.chiefArbiter) {
     await upsertArbiterAlias(validated.chiefArbiter).catch((e) => {

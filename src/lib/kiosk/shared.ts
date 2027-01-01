@@ -1,8 +1,15 @@
 /** Internals shared by the kiosk snapshot builders. */
 import { db } from "@/lib/db";
+import { encounterScoreLabel } from "@/lib/encounter/display";
 import type { KioskLiveGameRef } from "./types";
 
 export const now = () => new Date().toISOString();
+
+/** The `encounterScore` of a row, only for a Swiss encounter with an entered game. */
+export function encounterScoreOf(row: { encounterResults?: unknown }): { encounterScore?: string } {
+  const encounterScore = encounterScoreLabel(row);
+  return encounterScore ? { encounterScore } : {};
+}
 
 export async function fetchTournamentMeta(tournamentId: string) {
   const t = await db.tournament.findUnique({
@@ -23,6 +30,7 @@ export async function fetchTournamentMeta(tournamentId: string) {
       // Bracket depth for the stage-aware round labels (a KO stage's rounds are
       // labelled "Viertelfinale", not "Runde 5").
       koTotalRounds: true,
+      isMatch: true,
       // Team leagues: a division table's promotion / relegation zones.
       promotionSlots: true,
       relegationSlots: true,

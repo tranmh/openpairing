@@ -9,10 +9,9 @@ import { getTournamentAccess } from "@/lib/tournament-access";
 import { Tag, type StatusKind } from "@/components/board-grid";
 import { isTeamTournament } from "@/lib/tournament-types";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -40,6 +39,7 @@ export default async function DisputesPage({ params }: PageProps) {
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -162,8 +162,7 @@ export default async function DisputesPage({ params }: PageProps) {
                 >
                   <span
                     style={{
-                      fontFamily: "var(--bg-mono)",
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".14em",
                       textTransform: "uppercase",
                       color: "var(--bg-muted)",
@@ -175,10 +174,10 @@ export default async function DisputesPage({ params }: PageProps) {
                     {d.status}
                   </Tag>
                 </div>
-                <h3 style={{ margin: "4px 0 10px", fontSize: 16 }}>
+                <h3 style={{ margin: "4px 0 10px", fontSize: "1rem" }}>
                   {white} vs {black ?? "(BYE)"}
                 </h3>
-                <dl style={{ fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+                <dl style={{ fontSize: "0.8125rem", lineHeight: 1.6, margin: 0 }}>
                   <div>
                     <strong>{t("raisedBy")}:</strong> {d.raisedBy?.name ?? t("raisedByTeamOfficial")}
                   </div>

@@ -51,10 +51,10 @@ vi.mock("@/lib/email", async (orig) => ({
     return true;
   }),
 }));
-const registered = vi.hoisted(() => [] as { email: string; role: string }[]);
+const registered = vi.hoisted(() => [] as { email: string }[]);
 vi.mock("@/lib/notify/notify-user-registered", () => ({
   notifyUserRegistered: vi.fn(async (input: { email: string; role: string }) => {
-    registered.push({ email: input.email, role: input.role });
+    registered.push({ email: input.email });
   }),
 }));
 
@@ -171,9 +171,9 @@ describe("M7: an invitation is bound to the invited address", () => {
     expect(ok.status).toBe(200);
     expect((await json(ok)).created).toBe(true);
     const user = await db.user.findFirstOrThrow({ where: { email: "new.captain@example.org" } });
-    expect(user.role).toBe("PLAYER");
+    expect(user.role).toBe("ARBITER");
     // m6: the admins hear of the new account, as after the registration form.
-    expect(registered).toContainEqual({ email: "new.captain@example.org", role: "PLAYER" });
+    expect(registered).toContainEqual({ email: "new.captain@example.org" });
   });
 
   test("every acceptance writes an audit row with the accepting user and mails the inviter once", async () => {

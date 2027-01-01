@@ -1,8 +1,7 @@
 import type { LocalSyncEntry } from "@/lib/offline/binary-sync";
 import type { LocalSyncStatus } from "@/lib/offline/sync";
 import { CONFIRMED_ACTIONS, downloadPercent, formatMegabytes, orderedActions, ratingListsNeedArbiter, remoteRowAction, syncStatusTone, visibleEntries } from "../sync-logic";
-import { OFFLINE_NAV_LINK, withOfflineNavLink } from "../offline-nav";
-import { getDashboardLinks } from "@/components/nav/nav-links";
+import { OFFLINE_NAV_LINK, offlineAccountLinks } from "../offline-nav";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -64,26 +63,13 @@ describe("sync-logic", () => {
   });
 });
 
-describe("withOfflineNavLink", () => {
-  const links = [{ labelKey: "tournaments", href: "/tournaments", group: "primary" as const }];
-  it("the same array outside the profile", () => {
+describe("offlineAccountLinks", () => {
+  it("nothing outside the profile; in it the sync page for the local owner only", () => {
     vi.stubEnv("OPENPAIRING_PROFILE", "");
-    expect(withOfflineNavLink(links, "ADMIN")).toBe(links);
-  });
-  it("in the profile: appended in More for the local owner only", () => {
+    expect(offlineAccountLinks("ADMIN")).toEqual([]);
     vi.stubEnv("OPENPAIRING_PROFILE", "offline");
-    expect(withOfflineNavLink(links, "ADMIN")).toEqual([...links, OFFLINE_NAV_LINK]);
-    expect(withOfflineNavLink(links, "ARBITER")).toEqual(links);
-    expect(OFFLINE_NAV_LINK.group).toBe("more");
-  });
-  it("in the profile the club directory (hosted only) is left out; outside it stays (team leagues, finding 16)", () => {
-    const arbiter = getDashboardLinks("ARBITER");
-    expect(arbiter.some((l) => l.href === "/league/clubs")).toBe(true);
-    vi.stubEnv("OPENPAIRING_PROFILE", "");
-    expect(withOfflineNavLink(arbiter, "ARBITER").some((l) => l.href === "/league/clubs")).toBe(true);
-    vi.stubEnv("OPENPAIRING_PROFILE", "offline");
-    expect(withOfflineNavLink(arbiter, "ARBITER").some((l) => l.href === "/league/clubs")).toBe(false);
-    expect(withOfflineNavLink(getDashboardLinks("ADMIN"), "ADMIN").some((l) => l.href === "/league/clubs")).toBe(false);
+    expect(offlineAccountLinks("ADMIN")).toEqual([OFFLINE_NAV_LINK]);
+    expect(offlineAccountLinks("ARBITER")).toEqual([]);
   });
 });
 

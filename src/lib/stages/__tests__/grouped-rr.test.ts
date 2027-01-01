@@ -158,7 +158,7 @@ describe("buildGroupedRoundRobinSchedule — cycles", () => {
 
   test("an invalid cycle count is rejected", () => {
     expect(() => buildGroupedRoundRobinSchedule([group(0, "a", 4)], 0)).toThrow();
-    expect(() => buildGroupedRoundRobinSchedule([group(0, "a", 4)], 5)).toThrow();
+    expect(() => buildGroupedRoundRobinSchedule([group(0, "a", 4)], 1.5)).toThrow();
   });
 });
 
@@ -191,7 +191,7 @@ describe("stageCyclesFromConfig", () => {
     expect(stageCyclesFromConfig({}, null)).toBe(1);
     expect(stageCyclesFromConfig({}, undefined)).toBe(1);
     expect(stageCyclesFromConfig({}, 0)).toBe(1);
-    expect(stageCyclesFromConfig({}, 9)).toBe(1);
+    expect(stageCyclesFromConfig({}, 9)).toBe(9);
     expect(stageCyclesFromConfig(null, 2)).toBe(2);
   });
 });

@@ -6,11 +6,10 @@ const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
  * Browser flows for the four landing visual features. The landing page (`/`)
  * is unauthenticated, so we just `page.goto("/")` — no driver/login needed.
  * German is the default locale, so rendered strings are German:
- *   viewGrid = "Karten", viewMap = "Karte", liveTickerTitle = "Live",
+ *   viewGrid = "Liste", viewMap = "Landkarte", liveTickerTitle = "Live",
  *   highlightsTitle = "Höhepunkte", tournamentsPerMonth = "Turniere pro Monat".
- * "Karten" (grid) and "Karte" (map) overlap textually, so the toggle buttons
- * are addressed via their `.bg-view-toggle` group + `aria-pressed` instead of
- * by accessible name.
+ * The toggle buttons are addressed via their `.bg-view-toggle` group +
+ * `aria-pressed`.
  */
 test.describe("Landing visuals", () => {
   test("stats strip, sparkline, highlights, live ticker, and map toggle", async ({
@@ -18,10 +17,10 @@ test.describe("Landing visuals", () => {
   }) => {
     await page.goto(`${BASE_URL}/`);
 
-    // --- Animated stat charts -------------------------------------------
+    // --- Stat numbers ----------------------------------------------------
     const statsStrip = page.locator(".landing-stats-strip");
     await expect(statsStrip).toBeVisible();
-    // At least one tile renders a number (count-up final value).
+    // At least one tile renders a number (the final value is in the HTML).
     await expect(statsStrip.getByText(/\d/).first()).toBeVisible();
 
     // Sparkline: role="img" with the per-month aria-label, containing an SVG.

@@ -54,6 +54,12 @@ export interface StageContext {
    * standings) — every entered result.
    */
   publicView?: boolean;
+  /**
+   * The table as it stands at this moment: the results already entered in
+   * rounds not completed count too (`standings/live-rounds.ts`). For the
+   * preview of the next stage only; a transition never reads it.
+   */
+  live?: boolean;
 }
 
 /**

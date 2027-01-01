@@ -34,6 +34,9 @@ const SAME_KEY: ReadonlySet<string> = new Set([
   "TEAM_SONNEBORN_BERGER",
   "TEAM_DIRECT_ENCOUNTER",
   "TEAM_BERLIN",
+  "ENCOUNTER_GAME_DIFFERENCE",
+  "SUM_BUCHHOLZ_VARIABLE",
+  "AVG_RECURSIVE_PERFORMANCE",
 ]);
 
 /** The key under `tiebreak.labels` naming `type`; null: none. */
@@ -51,4 +54,10 @@ export function tiebreakName(column: { type: string; abbreviation: string }, tra
   const key = tiebreakLabelKey(column.type);
   if (key) return translate(key);
   return Object.hasOwn(TIEBREAK_LABELS, column.type) ? TIEBREAK_LABELS[column.type] : column.abbreviation;
+}
+
+/** A column's short heading in the reader's language (`tiebreak.abbreviations`, the same keys as the names). */
+export function tiebreakAbbreviation(column: { type: string; abbreviation: string }, translate: (key: string) => string): string {
+  const key = tiebreakLabelKey(column.type);
+  return key ? translate(key) : column.abbreviation;
 }

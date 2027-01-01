@@ -146,6 +146,11 @@ export function isRoundRobinSystem(system: SystemInput): boolean {
   return inSet(ROUND_ROBIN_TYPES, system);
 }
 
+/** Stage systems that can be split into groups (`StageGroup`), each with a table of its own: round robins and the individual Swiss. */
+export function canHaveStageGroups(system: SystemInput): boolean {
+  return isRoundRobinSystem(system) || isSystem(system, "SWISS");
+}
+
 /**
  * Exact identity check against one or more literals, e.g.
  * `isSystem(type, "WAM")` or `isSystem(system, "KNOCKOUT", "PLACEMENT_BRACKET")`.

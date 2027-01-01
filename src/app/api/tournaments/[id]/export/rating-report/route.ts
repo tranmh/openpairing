@@ -8,6 +8,8 @@ import {
 import { buildFideRatingReportWorkbook } from "@/lib/export/excel";
 import { slugify } from "@/lib/slug";
 import { resolveStartRating } from "@/lib/pairing/rating-snapshot";
+import { expandEncounter } from "@/lib/encounter/single-games";
+import { isOtherFormat } from "@/lib/match-format/sections";
 import { isTeamTournament } from "@/lib/tournament-types";
 import type { GameResult } from "@/generated/prisma/client";
 import { getTranslations } from "next-intl/server";
@@ -77,10 +79,13 @@ export const GET = route<{ id: string }>(
                 whitePlayerId: true,
                 blackPlayerId: true,
                 result: true,
+                encounterResults: true,
+                gameFormat: true,
               },
             },
             teamPairings: {
               select: {
+                gameFormat: true,
                 boardPairings: {
                   select: {
                     whitePlayerId: true,
@@ -109,6 +114,7 @@ export const GET = route<{ id: string }>(
     for (const round of tournament.roundsList) {
       if (isTeam) {
         for (const teamPairing of round.teamPairings) {
+          if (isOtherFormat(teamPairing, tournament.timeControlType)) continue;
           for (const board of teamPairing.boardPairings) {
             games.push({
               roundNumber: round.roundNumber,
@@ -119,7 +125,9 @@ export const GET = route<{ id: string }>(
           }
         }
       } else {
-        for (const pairing of round.pairings) {
+        for (const pairing of round.pairings.flatMap(expandEncounter)) {
+          // Rated in the list of its own format (export/formats).
+          if (isOtherFormat(pairing, tournament.timeControlType)) continue;
           games.push({
             roundNumber: round.roundNumber,
             whitePlayerId: pairing.whitePlayerId,

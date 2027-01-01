@@ -27,6 +27,10 @@ import {
 
 type Entrants = "individual" | "team";
 
+function viewOptions(ctx: StageContext): { publicView?: true; live?: true } {
+  return { ...(ctx.publicView ? { publicView: true } : {}), ...(ctx.live ? { live: true } : {}) };
+}
+
 /** playerId/teamId → StageGroup id, for grouped stages (grouped RR). */
 function groupByEntrant(
   ctx: StageContext,
@@ -66,8 +70,8 @@ async function rankGroupedStage(
 
   for (const { group, scope } of groupScopes) {
     if (kind === "team") {
-      const result = ctx.publicView
-        ? await calculateTeamStandings(ctx.tournament.id, upToRound, scope, { publicView: true })
+      const result = ctx.publicView || ctx.live
+        ? await calculateTeamStandings(ctx.tournament.id, upToRound, scope, viewOptions(ctx))
         : await calculateTeamStandings(ctx.tournament.id, upToRound, scope);
       for (const row of result.rows) {
         ranking.push({
@@ -84,7 +88,7 @@ async function rankGroupedStage(
       continue;
     }
 
-    const result = await calculateStandings(ctx.tournament.id, upToRound, scope);
+    const result = await (ctx.live ? calculateStandings(ctx.tournament.id, undefined, scope, { live: true }) : calculateStandings(ctx.tournament.id, upToRound, scope));
     for (const row of result.rows) {
       ranking.push({
         playerId: row.playerId,
@@ -172,8 +176,8 @@ export function createScoreStageEngine(
         // ranking is the very same invocation it was before Phase 4. A public
         // view (final review) passes `publicView`: a division that does not
         // release captain results before approval holds them back here too.
-        const result = ctx.publicView
-          ? await calculateTeamStandings(ctx.tournament.id, upToRound, scope, { publicView: true })
+        const result = ctx.publicView || ctx.live
+          ? await calculateTeamStandings(ctx.tournament.id, upToRound, scope, viewOptions(ctx))
           : scope
           ? await calculateTeamStandings(ctx.tournament.id, upToRound, scope)
           : await calculateTeamStandings(ctx.tournament.id, upToRound);
@@ -186,7 +190,9 @@ export function createScoreStageEngine(
         }));
       }
 
-      const result = scope
+      const result = ctx.live
+        ? await calculateStandings(ctx.tournament.id, undefined, scope, { live: true })
+        : scope
         ? await calculateStandings(ctx.tournament.id, upToRound, scope)
         : await calculateStandings(ctx.tournament.id, upToRound);
       return result.rows.map((row) => ({

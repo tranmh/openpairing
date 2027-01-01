@@ -284,6 +284,10 @@ describe("the copied row (source started) — identity travels, structure does n
     acceptedRulesVersion: null,
     acceptedPrivacyVersion: null,
     entryFeeStatus: "UNPAID",
+    feeAmount: null,
+    feeTier: null,
+    feeMethod: null,
+    feePaidAt: null,
     registeredBy: null,
   };
 

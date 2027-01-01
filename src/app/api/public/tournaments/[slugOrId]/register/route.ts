@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { resolvePublicTournamentForApi } from "@/lib/public/resolve-public-tournament";
-import { getPortalEmail } from "@/lib/portal-auth";
+import { addressMayTry, mailboxMayTry } from "@/lib/address-limit";
 import { checkInviteAccess } from "@/lib/invite-token";
 import {
   registrationFormSchema,
   bulkRegistrationSchema,
 } from "@/lib/validations/registration";
+import { contactEmail } from "@/lib/validations/email";
+import { normalizeEmail } from "@/lib/email/address";
+import { getServerBaseUrl } from "@/lib/url/server-base-url";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { registrationReceivedEmail } from "@/lib/email-templates";
@@ -15,25 +18,29 @@ import { buildSingleEvent } from "@/lib/landing/ical";
 import { getBaseUrl } from "@/lib/landing/base-url";
 import { recognizeReturningPlayer } from "@/lib/profile/load-profile-data";
 import { findOrCreatePlayerUser } from "@/lib/profile/user-resolver";
-import {
-  isSameRegistrationIdentity,
-  type RegistrationIdentity,
-} from "@/lib/profile/key";
 import { route } from "@/lib/api/route";
+import { notifyNewRegistration } from "@/lib/notify/new-registration";
 import { withSchoolGrade } from "@/lib/registration/school-grade";
+import { registrationContact } from "@/lib/registration/contact";
+import { DuplicateRegistrationError, isSameEntrant, loadEntrantIdentities } from "@/lib/registration/duplicates";
+import { checkRequirements } from "@/lib/registration/fide-check";
+import { hasOverlongText, requirementRefusal, stateRefusal } from "@/lib/registration/refusal";
+import { requiredFields } from "@/lib/registration/requirements";
+import { countEntrants, loadStageLock, registrationState } from "@/lib/registration/state";
+import { generateToken, hashToken } from "@/lib/magic-link";
+import { lockTournamentRow } from "@/lib/rounds/lock";
+import { feeSettings, quoteFee } from "@/lib/fees/tiers";
+import { loadWaiting, nextWaitlistPosition, noteWaitlist } from "@/lib/registration/waitlist";
 
-/**
- * Thrown inside the registration transaction when a submitted player matches
- * an existing PENDING registration, a Player already in the tournament, or
- * another player in the same submit. Registration has no unique constraint
- * (playerData is JSON), so this in-transaction re-check is best-effort
- * serialization: it shrinks the race window from "entire request" to the
- * transaction body — the same trade-off the result-submission routes make.
- */
-class DuplicateRegistrationError extends Error {
-  constructor(readonly playerName: string) {
-    super("duplicateRegistration");
-    this.name = "DuplicateRegistrationError";
+/** Open registrations one address may hold in a tournament: an account registers a whole club, an unproven address a family. */
+const MAX_OPEN = { account: 100, other: 20 } as const;
+
+/** Raised inside the transaction: the address holds too many open registrations. */
+class TooManyRegistrationsError extends Error {}
+/** Raised inside the transaction: the last place went to somebody else, or the tournament started. */
+class NotOpenError extends Error {
+  constructor(readonly state: Exclude<ReturnType<typeof registrationState>, "open">) {
+    super(state);
   }
 }
 
@@ -53,18 +60,10 @@ export const POST = route<Params>(
     if (!tournament) {
       return NextResponse.json({ error: t("tournamentNotFound") }, { status: 404 });
     }
-    // An arbiter may leave registration open after the end; a finished
-    // tournament takes no new entrants.
-    if (tournament.status === "COMPLETED") {
-      return NextResponse.json({ error: t("tournamentFinishedNoRegistration") }, { status: 409 });
-    }
-
-    if (!tournament.registrationOpen) {
-      return NextResponse.json(
-        { error: t("registrationNotOpen") },
-        { status: 403 }
-      );
-    }
+    // Finished, started, closed or past the deadline; a full field is checked
+    // with the number of players below.
+    const state = registrationState({ ...tournament, registrationMaxPlayers: null, stageLock: await loadStageLock(db, tournament.id) }, 0);
+    if (state !== "open") return stateRefusal(state);
 
     const url = new URL(request.url);
     const inviteResult = checkInviteAccess(tournament, url.searchParams.get("invite"));
@@ -72,23 +71,9 @@ export const POST = route<Params>(
       return NextResponse.json({ error: inviteResult.reason }, { status: 403 });
     }
 
-    if (
-      tournament.registrationDeadline &&
-      new Date() > tournament.registrationDeadline
-    ) {
-      return NextResponse.json({ error: t("registrationDeadlinePassed") }, { status: 403 });
+    if (!(await addressMayTry(request, "registration"))) {
+      return NextResponse.json({ error: t("tooManyRequests") }, { status: 429 });
     }
-
-    const email = await getPortalEmail(tournament.id);
-    if (!email) {
-      return NextResponse.json({ error: t("magicLinkRequired") }, { status: 401 });
-    }
-
-    // Phase B: ensure a User row exists for this email. Auto-creates a
-    // PLAYER User on first registration; finds it on subsequent ones.
-    // Player.userId is set on Player creation in the approval route — see
-    // src/app/api/tournaments/[id]/registrations/[registrationId]/route.ts.
-    const registrantUser = await findOrCreatePlayerUser(email);
 
     // Malformed JSON is client-sendable — coalesce to null so the schema
     // parse below answers 400 invalidRegistrationData instead of the
@@ -102,6 +87,20 @@ export const POST = route<Params>(
     const parsed = isBulk
       ? bulkRegistrationSchema.parse(body)
       : { players: [registrationFormSchema.parse(body)], registrant: undefined, consents: undefined };
+    // The form's trap field: invisible to people, filled in by programs.
+    if ((body as { website?: unknown }).website || parsed.players.some(hasOverlongText)) {
+      return NextResponse.json({ error: t("invalidRegistrationData") }, { status: 400 });
+    }
+
+    // Whose address: the account's or the proven portal address, never asked
+    // for again; otherwise the one typed in, which is required.
+    const contact = await registrationContact(tournament.id);
+    const typed = contact ? null : contactEmail("").safeParse((body as { email?: unknown }).email);
+    if (typed && !typed.success) {
+      return NextResponse.json({ error: t("registrationEmailRequired"), code: "EMAIL_REQUIRED" }, { status: 400 });
+    }
+    const email = contact?.email ?? normalizeEmail(typed!.data!);
+
     // The school grade is kept only for a school tournament (F-B1).
     const playersData = {
       ...parsed,
@@ -132,6 +131,27 @@ export const POST = route<Params>(
       );
     }
 
+    const required = await checkRequirements(playersData.players, requiredFields(tournament.registrationRequiredFields));
+    if (!required.ok) return requirementRefusal(required.refusal);
+
+    // A typed address gets a mail nobody there may have asked for: few of them.
+    if (!contact && !(await mailboxMayTry("registration", email))) {
+      return NextResponse.json({ error: t("tooManyRequests") }, { status: 429 });
+    }
+
+    // The account the approved player is linked to. An address proven by the
+    // sign-in link makes one on first use; an unproven address never does.
+    const linkedUserId = contact?.kind === "account" ? contact.userId : contact ? (await findOrCreatePlayerUser(email)).id : undefined;
+    // An account's first own entry is the account holder; everybody after it,
+    // and everybody entered through "register another player" or as somebody's
+    // child or pupil, is not.
+    const forOther =
+      contact?.kind === "account" &&
+      !isBulk &&
+      ((body as { forOther?: unknown }).forOther === true ||
+        (playersData.players[0].registrantRelationship ?? "SELF") !== "SELF" ||
+        (await db.registration.count({ where: { tournamentId: tournament.id, registeredByUserId: contact.userId, status: { in: ["PENDING", "APPROVED", "WAITLISTED"] } } })) > 0);
+
     // Build the enriched payloads first (pure), then create ALL rows in one
     // transaction below — a partial failure must not leave a half-committed
     // bulk submit behind.
@@ -147,7 +167,13 @@ export const POST = route<Params>(
       // the relationship enum exists to prevent (preserve kid autonomy).
       const inferredRegistrant = isBulk
         ? playersData.registrant
-        : player.registrantRelationship
+        : contact?.kind === "account"
+          ? {
+              registrantName: contact.name,
+              registrantRelationship: !forOther ? ("SELF" as const) : player.registrantRelationship && player.registrantRelationship !== "SELF" ? player.registrantRelationship : ("OTHER" as const),
+              preferredLocale: player.preferredLocale,
+            }
+          : player.registrantRelationship
           ? {
               registrantName: player.registrantName,
               registrantRelationship: player.registrantRelationship,
@@ -170,14 +196,18 @@ export const POST = route<Params>(
         ),
         // Phase B: pass the registrant's User id so the approval route can set
         // Player.userId on the new Player row.
-        _userId: registrantUser.id,
+        _userId: linkedUserId,
+        // Nobody has proven the typed address: the approval links no account by it.
+        ...(contact ? {} : { _addressUnverified: true }),
       };
-      return { player, enrichedPlayerData };
+      // Without an account the confirmation mail carries the way to change it.
+      const token = contact?.kind === "account" ? null : generateToken();
+      return { player, enrichedPlayerData, token };
     });
 
     // All-or-nothing create with an in-transaction duplicate guard.
     //
-    // Identity key (see isSameRegistrationIdentity): fideId > nationalId >
+    // Identity key (see isSameRegistrationIdentity; the name in any order): fideId > nationalId >
     // pkz+dwzIndex > normalized name (+ birth year when both sides know it).
     // Deliberately NOT email — a parent registers several kids from one
     // mailbox. A submitted player is a duplicate when it matches
@@ -188,55 +218,61 @@ export const POST = route<Params>(
     //       registrations AND withdrawn players — re-activating a withdrawn
     //       player is the arbiter's job, not a second registration), or
     //   (c) an earlier player in the same bulk submit.
+    // Full: only whoever says so goes on the waiting list.
+    const joinWaitlist = (body as { joinWaitlist?: unknown }).joinWaitlist === true;
     let created;
     try {
       created = await db.$transaction(async (tx) => {
-        const [pendingRegs, tournamentPlayers] = await Promise.all([
-          tx.registration.findMany({
-            where: { tournamentId: tournament.id, status: "PENDING" },
-            select: { playerData: true },
-          }),
-          tx.player.findMany({
-            where: { tournamentId: tournament.id },
-            select: {
-              name: true,
-              fideId: true,
-              nationalId: true,
-              pkz: true,
-              dwzIndex: true,
-              birthDate: true,
-            },
-          }),
-        ]);
-        const existing: RegistrationIdentity[] = [
-          ...pendingRegs
-            .map((r) => r.playerData as Partial<RegistrationIdentity> | null)
-            .filter(
-              (d): d is RegistrationIdentity =>
-                !!d && typeof d.name === "string"
-            ),
-          ...tournamentPlayers,
-        ];
+        // Submits of one tournament take turns: the duplicate check and the
+        // number of places hold.
+        await lockTournamentRow(tx, tournament.id);
+        const current = await tx.tournament.findUnique({ where: { id: tournament.id } });
+        const at = new Date();
+        const entrants = current ? await countEntrants(tx, current) : 0;
+        const waiting = (await loadWaiting(tx, tournament.id)).length;
+        let now = current ? registrationState({ ...current, stageLock: await loadStageLock(tx, current.id) }, entrants, at, enriched.length) : "closed";
+        // Nobody overtakes the waiting list: whoever waits comes first.
+        if (now === "open" && waiting > 0 && current!.registrationMaxPlayers != null) now = "full";
+        if (now !== "open" && !(now === "full" && joinWaitlist)) throw new NotOpenError(now);
+        let free = now === "open" ? Infinity : waiting > 0 ? 0 : current!.registrationMaxPlayers! - entrants;
+        let position = await nextWaitlistPosition(tx, tournament.id);
+        const fees = feeSettings(current!);
+        const held = await tx.registration.count({ where: { tournamentId: tournament.id, email, status: { in: ["PENDING", "WAITLISTED"] } } });
+        if (held + enriched.length > (contact?.kind === "account" ? MAX_OPEN.account : MAX_OPEN.other)) throw new TooManyRegistrationsError();
+        const existing = await loadEntrantIdentities(tx, tournament.id);
 
         const rows = [];
-        for (const { player, enrichedPlayerData } of enriched) {
-          if (existing.some((e) => isSameRegistrationIdentity(player, e))) {
+        for (const [i, { player, enrichedPlayerData, token }] of enriched.entries()) {
+          if (existing.some((e) => isSameEntrant(player, e))) {
             throw new DuplicateRegistrationError(player.name);
           }
           existing.push(player); // catch duplicates within the same submit
-          rows.push(
-            await tx.registration.create({
+          const placed = free-- > 0;
+          const fee = quoteFee(fees, player, at);
+          const row = await tx.registration.create({
               data: {
+                createdAt: at,
+                ...(placed ? {} : { status: "WAITLISTED", waitlistPosition: position++ }),
+                ...(fee ? { feeAmount: fee.amount, feeTier: fee.reason } : {}),
                 email,
                 playerData: JSON.parse(JSON.stringify(enrichedPlayerData)),
                 tournamentId: tournament.id,
+                fideCheck: required.fide[i],
+                registeredByUserId: contact?.kind === "account" ? contact.userId : null,
+                manageTokenHash: token ? hashToken(token) : null,
               },
-            })
-          );
+              omit: { manageTokenHash: true, promotionTokenHash: true },
+            });
+          if (!placed) await noteWaitlist(tx, tournament.id, row, "JOINED");
+          rows.push(row);
         }
         return rows;
       });
     } catch (err) {
+      if (err instanceof NotOpenError) return stateRefusal(err.state);
+      if (err instanceof TooManyRegistrationsError) {
+        return NextResponse.json({ error: t("tooManyOpenRegistrations") }, { status: 429 });
+      }
       if (err instanceof DuplicateRegistrationError) {
         return NextResponse.json(
           { error: t("duplicateRegistration", { name: err.playerName }) },
@@ -245,6 +281,17 @@ export const POST = route<Params>(
       }
       throw err;
     }
+
+    // The owner hears of it; a failed mail never fails the registration.
+    void notifyNewRegistration({
+      tournamentId: tournament.id,
+      players: playersData.players.map((p, i) => ({ name: p.name, club: p.club, fideCheck: required.fide[i] })),
+      at: created[0]?.createdAt ?? new Date(),
+    });
+
+    // Each waiting entry's place in the queue.
+    const queue = created.some((r) => r.status === "WAITLISTED") ? (await loadWaiting(db, tournament.id)).map((r) => r.id) : [];
+    const waiting = created.flatMap((r, i) => (r.status === "WAITLISTED" ? [{ name: enriched[i].player.name, place: queue.indexOf(r.id) + 1 }] : [])).filter((w) => w.place > 0);
 
     // Build .ics attachment from tournament dates so the registrant gets
     // a calendar invite alongside the confirmation.
@@ -265,7 +312,12 @@ export const POST = route<Params>(
       subject: `${(await getTranslations("email"))("registrationReceivedSubject")} - ${tournament.name}`,
       html: await registrationReceivedEmail(
         tournament.name,
-        playersData.players.map((p) => p.name).join(", ")
+        playersData.players.map((p) => p.name).join(", "),
+        enriched.map(({ player, token }) => ({
+          name: player.name,
+          url: `${getServerBaseUrl()}/public/tournaments/${encodeURIComponent(tournament.publicSlug || tournament.id)}${token ? `/register/manage?token=${token}` : ""}`,
+        })),
+        waiting,
       ),
       attachments: icsValue
         ? [
@@ -281,15 +333,16 @@ export const POST = route<Params>(
     // Phase A: surface returning-player hints so the form can show a
     // welcome-back banner. Best-effort — never blocks registration on failure.
     let returningHints: Awaited<ReturnType<typeof recognizeReturningPlayer>> | null = null;
+    // Never for a typed address: the answer would tell a stranger about its owner.
     try {
-      returningHints = await recognizeReturningPlayer(email);
+      if (contact) returningHints = await recognizeReturningPlayer(email);
     } catch (err) {
       console.error("[register] recognizeReturningPlayer failed:", err);
     }
 
     const responseBody = isBulk
       ? { registrations: created, returning: returningHints }
-      : { ...created[0], returning: returningHints };
+      : { ...created[0], ...(waiting[0] ? { waitlistPlace: waiting[0].place } : {}), returning: returningHints };
 
     return NextResponse.json(responseBody, { status: 201 });
   },

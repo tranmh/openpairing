@@ -16,9 +16,9 @@ import type { RatingPreviewOrder, StandingsRow } from "@/lib/tiebreak/types";
 
 function deltaColorClass(delta: number): string {
   return delta > 0
-    ? "text-emerald-600 dark:text-emerald-400"
+    ? "text-emerald-800 dark:text-emerald-400"
     : delta < 0
-      ? "text-rose-600 dark:text-rose-400"
+      ? "text-rose-800 dark:text-rose-400"
       : "text-muted-foreground";
 }
 

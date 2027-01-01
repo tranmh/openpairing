@@ -21670,6 +21670,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > KNOCKOUT × statistics 1`] = `
 }
 `;
 
+exports[`bulk (?bulk=true&reports=<type>:2) > KNOCKOUT × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`bulk (?bulk=true&reports=<type>:2) > KNOCKOUT_TEAM × alphabetical 1`] = `
 {
   "body": {
@@ -22009,6 +22021,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > KNOCKOUT_TEAM × statistics 1`] = 
   "contentDisposition": "attachment; filename="characterization-open-2026-bulk.xlsx"",
   "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "status": 200,
+}
+`;
+
+exports[`bulk (?bulk=true&reports=<type>:2) > KNOCKOUT_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
 }
 `;
 
@@ -22352,6 +22376,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > ROUND_ROBIN × statistics 1`] = `
 }
 `;
 
+exports[`bulk (?bulk=true&reports=<type>:2) > ROUND_ROBIN × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`bulk (?bulk=true&reports=<type>:2) > RR_TEAM × alphabetical 1`] = `
 {
   "body": {
@@ -22675,6 +22711,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > RR_TEAM × statistics 1`] = `
   "contentDisposition": "attachment; filename="characterization-open-2026-bulk.xlsx"",
   "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "status": 200,
+}
+`;
+
+exports[`bulk (?bulk=true&reports=<type>:2) > RR_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
 }
 `;
 
@@ -28186,6 +28234,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > SWISS × statistics 1`] = `
 }
 `;
 
+exports[`bulk (?bulk=true&reports=<type>:2) > SWISS × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`bulk (?bulk=true&reports=<type>:2) > SWISS_TEAM × alphabetical 1`] = `
 {
   "body": [
@@ -32336,6 +32396,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > SWISS_TEAM × statistics 1`] = `
 }
 `;
 
+exports[`bulk (?bulk=true&reports=<type>:2) > SWISS_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`bulk (?bulk=true&reports=<type>:2) > WAM × alphabetical 1`] = `
 {
   "body": {
@@ -32673,6 +32745,18 @@ exports[`bulk (?bulk=true&reports=<type>:2) > WAM × statistics 1`] = `
   "contentDisposition": "attachment; filename="characterization-open-2026-bulk.xlsx"",
   "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "status": 200,
+}
+`;
+
+exports[`bulk (?bulk=true&reports=<type>:2) > WAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType: upsets",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
 }
 `;
 
@@ -53884,6 +53968,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > KNOCKOUT
 }
 `;
 
+exports[`single report (?type=, default round = last COMPLETED round) > KNOCKOUT × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`single report (?type=, default round = last COMPLETED round) > KNOCKOUT_TEAM × alphabetical 1`] = `
 {
   "body": {
@@ -54223,6 +54319,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > KNOCKOUT
   "contentDisposition": "attachment; filename="characterization-open-2026-statistics.xlsx"",
   "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "status": 200,
+}
+`;
+
+exports[`single report (?type=, default round = last COMPLETED round) > KNOCKOUT_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
 }
 `;
 
@@ -54566,6 +54674,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > ROUND_RO
 }
 `;
 
+exports[`single report (?type=, default round = last COMPLETED round) > ROUND_ROBIN × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`single report (?type=, default round = last COMPLETED round) > RR_TEAM × alphabetical 1`] = `
 {
   "body": {
@@ -54889,6 +55009,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > RR_TEAM 
   "contentDisposition": "attachment; filename="characterization-open-2026-statistics.xlsx"",
   "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "status": 200,
+}
+`;
+
+exports[`single report (?type=, default round = last COMPLETED round) > RR_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
 }
 `;
 
@@ -60400,6 +60532,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > SWISS ×
 }
 `;
 
+exports[`single report (?type=, default round = last COMPLETED round) > SWISS × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`single report (?type=, default round = last COMPLETED round) > SWISS_TEAM × alphabetical 1`] = `
 {
   "body": [
@@ -64550,6 +64694,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > SWISS_TE
 }
 `;
 
+exports[`single report (?type=, default round = last COMPLETED round) > SWISS_TEAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`single report (?type=, default round = last COMPLETED round) > WAM × alphabetical 1`] = `
 {
   "body": {
@@ -64890,6 +65046,18 @@ exports[`single report (?type=, default round = last COMPLETED round) > WAM × s
 }
 `;
 
+exports[`single report (?type=, default round = last COMPLETED round) > WAM × upsets 1`] = `
+{
+  "body": {
+    "text": "apiError.invalidReportType",
+  },
+  "calls": {},
+  "contentDisposition": null,
+  "contentType": "text/plain;charset=UTF-8",
+  "status": 400,
+}
+`;
+
 exports[`the tournament + stage queries (pinned: C1/C2 move the loaders) 1`] = `
 {
   "stage": [
@@ -64959,9 +65127,14 @@ exports[`the tournament + stage queries (pinned: C1/C2 move the loaders) 1`] = `
                     },
                   },
                 },
-                "orderBy": {
-                  "boardNumber": "asc",
-                },
+                "orderBy": [
+                  {
+                    "boardNumber": "asc",
+                  },
+                  {
+                    "koMatchNumber": "asc",
+                  },
+                ],
               },
               "teamPairings": {
                 "include": {

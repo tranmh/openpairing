@@ -1,22 +1,26 @@
+import { mainIdOf } from "@/lib/follow-up/links";
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import type { Metadata } from "next";
+import { isSeededByClubRating } from "@/lib/club-rating/seeding";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PlayerTable } from "@/components/tournament/player-table";
+import { WamGroupDialog } from "@/components/tournament/wam-group-dialog";
+import { PlannedRoundsNote } from "@/components/tournament/planned-rounds-note";
 import { SectionHelp } from "@/components/ui/section-help";
 import { DashboardPrintRow } from "@/components/print/dashboard-print-row";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
-import { isTeamTournament } from "@/lib/tournament-types";
+import { isSystem, isTeamTournament } from "@/lib/tournament-types";
 import { getTournamentAccess } from "@/lib/tournament-access";
 import { dashboardPlayerRows } from "@/lib/player-read-only";
 import { effectiveAgeClassCutoff } from "@/lib/category/age-class";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import {
-  getTournamentMeta,
-  tournamentContexts,
-} from "@/lib/metadata/tournament-meta";
+import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
+import { tournamentContexts } from "@/lib/metadata/tournament-meta";
+import { requireTournamentPage } from "@/lib/page-guards/tournament";
 
 export async function generateMetadata({
   params,
@@ -41,6 +45,7 @@ export default async function PlayersPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  await requireTournamentPage(id);
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -89,7 +94,8 @@ export default async function PlayersPage({
     const siblings = await db.tournament.findMany({
       where: {
         eventId: tournament.eventId,
-        id: { not: tournament.id },
+        ...MAIN_TOURNAMENT,
+        id: { not: await mainIdOf(tournament.id) },
       },
       select: {
         id: true,
@@ -116,6 +122,7 @@ export default async function PlayersPage({
   // registeredBy, claimCode and staffRemark, as on the API), dates serialized
   // for the client component.
   const players = dashboardPlayerRows(tournament.players, access?.access);
+  const clubSeeded = await isSeededByClubRating(tournament.id, tournament.players);
 
   // Parse age groups from comma-separated string
   const ageGroups = tournament.ageGroups
@@ -177,6 +184,10 @@ export default async function PlayersPage({
           </span>
         </h2>
         <SectionHelp text={th("players.section")} />
+        {isSystem(tournament.type, "WAM") && !readOnly && (
+          <WamGroupDialog tournamentId={tournament.id} playerCount={activeCount} started={tournament.status !== "SETUP"} prominent />
+        )}
+        <PlannedRoundsNote tournamentId={tournament.id} />
         <PlayerTable
           tournamentId={tournament.id}
           tournamentType={tournament.type}
@@ -195,6 +206,7 @@ export default async function PlayersPage({
           rrMode={(tournament as { rrMode?: string }).rrMode ?? "standard"}
           rrSortOrder={tournament.rrSortOrder}
           rrGrouped={(firstStage?._count.groups ?? 0) > 0}
+          clubSeeded={clubSeeded}
           hasRounds={hasRounds}
           fideRatingType={tournament.fideRatingType}
           readOnly={readOnly}

@@ -30,6 +30,10 @@ vi.mock("next-intl/server", () => ({
 }));
 
 const mockResolve = vi.fn();
+// Signed out; no limits here (src/lib/registration/__tests__/self-registration.pglite.test.ts has both).
+vi.mock("@/lib/auth", () => ({ auth: async () => null }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true, mailboxMayTry: async () => true }));
+vi.mock("@/lib/rounds/lock", () => ({ lockTournamentRow: async () => null }));
 vi.mock("@/lib/public/resolve-public-tournament", () => ({
   resolvePublicTournamentForApi: (...args: unknown[]) => mockResolve(...args),
 }));
@@ -81,6 +85,8 @@ vi.mock("@/lib/profile/user-resolver", () => ({
 
 const mockCreateMagicLinkToken = vi.fn();
 vi.mock("@/lib/magic-link", () => ({
+  generateToken: () => "tok",
+  hashToken: () => "hash",
   createMagicLinkToken: (...args: unknown[]) =>
     mockCreateMagicLinkToken(...args),
 }));
@@ -120,6 +126,9 @@ const mockTransaction = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     registration: {
       create: (...args: unknown[]) => mockRegistrationCreate(...args),
       findMany: vi.fn(async () => []),
@@ -146,6 +155,7 @@ const tournament = {
   id: "tournament-A",
   name: "Open A",
   publicSlug: "open-a",
+  status: "SETUP",
   registrationOpen: true,
   registrationDeadline: null,
   rulesVersion: null,

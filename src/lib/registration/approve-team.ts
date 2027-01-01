@@ -9,7 +9,9 @@
  * `players` is in board order — index 0 becomes board 1.
  */
 import { z } from "zod";
-import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { Prisma as PrismaNs } from "@/generated/prisma/client";
+import { quoteFee, type FeeSettings } from "@/lib/fees/tiers";
+import type { FeeStatus, Prisma, PrismaClient } from "@/generated/prisma/client";
 import { teamRegistrationPlayerSchema } from "@/lib/validations/team-registration";
 import {
   InvalidRegistrationDataError,
@@ -49,7 +51,10 @@ export interface ApproveTeamContext {
   tournamentId: string;
   registrationId: string;
   email: string;
-  defaultFeeStatus: "WAIVED" | "PAID" | "UNPAID";
+  defaultFeeStatus: FeeStatus;
+  /** The tournament's prices and when the team registered (src/lib/fees/tiers.ts). */
+  fees?: FeeSettings;
+  registeredAt?: Date;
   /** Next free Team.startingRank (`nextTeamStartingRank`, read in the transaction under the Tournament row). */
   nextTeamRank: number;
   /** Next free Player.startingRank; players consume consecutive ranks. */
@@ -94,6 +99,7 @@ export async function approveTeamRegistration(
 
   const playerIds: string[] = [];
   for (let i = 0; i < teamData.players.length; i++) {
+    const fee = ctx.fees && quoteFee(ctx.fees, teamData.players[i], ctx.registeredAt ?? new Date());
     const player = await tx.player.create({
       data: buildApprovedPlayerData(teamData.players[i], envelope, userId, {
         tournamentId: ctx.tournamentId,
@@ -101,6 +107,7 @@ export async function approveTeamRegistration(
         startingRank: ctx.nextPlayerRank + i,
         roundsExist: ctx.roundsExist,
         email: ctx.email,
+        ...(fee ? { fee: { feeAmount: new PrismaNs.Decimal(fee.amount), feeTier: fee.reason } } : {}),
       }),
     });
     playerIds.push(player.id);

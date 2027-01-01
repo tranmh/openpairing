@@ -62,6 +62,7 @@ async function loadIndividualWinnerRounds(
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
@@ -92,6 +93,7 @@ async function loadTeamWinnerRounds(
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           homeTeamId: true,
           awayTeamId: true,
           homeScore: true,
@@ -112,7 +114,7 @@ async function loadIndividualBracketRounds(ctx: StageContext): Promise<BracketRo
       ...WINNER_ROUND_SELECT,
       koBracketType: true,
       pairings: {
-        select: { koBracketSlot: true, koMatchNumber: true, whitePlayerId: true, blackPlayerId: true, result: true },
+        select: { koBracketSlot: true, koMatchNumber: true, gameWeight: true, whitePlayerId: true, blackPlayerId: true, result: true },
         orderBy: { koMatchNumber: "asc" },
       },
     },
@@ -144,6 +146,7 @@ async function loadTeamBracketRounds(ctx: StageContext): Promise<BracketRound[]>
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           homeTeamId: true,
           awayTeamId: true,
           homeScore: true,

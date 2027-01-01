@@ -28,14 +28,19 @@
  * once it holds the destination's row.
  */
 import type { Prisma } from "@/generated/prisma/client";
-import { assertEntryOpen } from "@/lib/late-entry/completed";
+import { assertEntryOpen, MatchFull } from "@/lib/late-entry/completed";
+import { MATCH_PLAYERS } from "@/lib/match-format/match";
 import { lockTournamentRowForEntry } from "@/lib/rounds/lock";
 
 export async function nextStartingRank(
   tx: Pick<Prisma.TransactionClient, "$queryRaw" | "player">,
   tournamentId: string,
+  /** How many players the transaction enters. */
+  adding = 1,
 ): Promise<number> {
-  assertEntryOpen(tournamentId, await lockTournamentRowForEntry(tx, tournamentId));
+  const row = await lockTournamentRowForEntry(tx, tournamentId);
+  assertEntryOpen(tournamentId, row);
+  if (row?.isMatch && (await tx.player.count({ where: { tournamentId, active: true } })) + adding > MATCH_PLAYERS) throw new MatchFull(tournamentId);
   const max = await tx.player.aggregate({
     where: { tournamentId },
     _max: { startingRank: true },

@@ -105,9 +105,9 @@ async function canonicalFrom(row: CanonicalProfileRow): Promise<ResolvedPlayerPr
  * Priority:
  *   1. PlayerProfile by publicSlug, consent = OPT_IN, claimed
  *   2. PlayerProfile by profileKey, consent = OPT_IN
- *   3. profileKey appears in any consenting Player row → stub
- *   4. profileKey maps to imported rating-list data → rating-list snapshot
- *      (unless an explicit OPT_OUT / erasure says otherwise)
+ *   3. an explicit OPT_OUT / erasure → null
+ *   4. profileKey appears in any consenting Player row → stub
+ *   5. profileKey maps to imported rating-list data → rating-list snapshot
  *
  * Every kind carries the merged rating-list snapshot (`entry`) when one exists,
  * so a profile with tournament history renders a superset of the rating-list
@@ -139,24 +139,21 @@ export const resolvePlayerProfile = cache(async (
   });
   if (profileByKey) return canonicalFrom(profileByKey);
 
-  // Stub: no PlayerProfile row, but at least one consenting Player has this key.
-  // The rating lookup stays AFTER the tournaments check so the opt-out path
-  // below still short-circuits before any rating-list query.
-  const tournaments = await aggregateTournaments(slugOrId);
-  if (tournaments.length > 0) {
-    const entry = await resolveRatingListProfile(slugOrId);
-    return { kind: "stub", profileKey: slugOrId, entry, tournaments };
-  }
-
-  // No claimed profile and no consenting tournament history. Honour an explicit
-  // opt-out (the erasure cron forces consent = OPT_OUT) — never surface a
-  // profile page for someone who asked to be removed, even from public rating
-  // data.
+  // An explicit opt-out (the erasure cron forces consent = OPT_OUT) hides the
+  // whole profile: statistics, tournaments and games, and the public rating
+  // data too.
   const optedOut = await db.playerProfile.findFirst({
     where: { profileKey: slugOrId, consent: "OPT_OUT" },
     select: { id: true },
   });
   if (optedOut) return null;
+
+  // Stub: no PlayerProfile row, but at least one consenting Player has this key.
+  const tournaments = await aggregateTournaments(slugOrId);
+  if (tournaments.length > 0) {
+    const entry = await resolveRatingListProfile(slugOrId);
+    return { kind: "stub", profileKey: slugOrId, entry, tournaments };
+  }
 
   // Rating-list fallback: the public players directory links every rated player
   // (it searches imported DWZ/FIDE reference data), but most have never played a

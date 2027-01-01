@@ -12,6 +12,7 @@ import { bundleTranslator } from "@/test/bundle-translator";
  */
 
 vi.mock("next-intl", () => ({
+  useLocale: () => "en",
   useTranslations: (namespace?: string) => bundleTranslator(en as Record<string, unknown>, namespace),
 }));
 

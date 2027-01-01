@@ -108,7 +108,7 @@ export function PortalByes({ slugOrId, playerId, rounds, excluded, cutoffHours, 
 
   return (
     <div className="bg-form-card">
-      <h4
+      <h2
         style={{
           display: "flex",
           alignItems: "center",
@@ -118,8 +118,8 @@ export function PortalByes({ slugOrId, playerId, rounds, excluded, cutoffHours, 
       >
         <CalendarOff className="h-4 w-4" aria-hidden="true" />
         {t("title")}
-      </h4>
-      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: 13 }}>
+      </h2>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: "0.8125rem" }}>
         {upcoming.map((r, idx) => {
           const ex = r.id ? excluded.find((e) => e.roundId === r.id) : undefined;
           const cutoffPassed = isWithinCutoff(r.scheduledFor);

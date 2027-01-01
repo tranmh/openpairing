@@ -1,3 +1,4 @@
+import type { EncounterConfig } from "@/lib/encounter/config";
 import { buildContext } from "@/lib/tiebreak/context";
 import { tiebreakRegistry } from "@/lib/tiebreak/registry";
 import type {
@@ -34,8 +35,14 @@ export interface WamStandingsInput {
       whitePlayerId: string;
       blackPlayerId: string | null;
       result: GameResult;
+      encounterResults?: unknown;
     }[];
+    /** Several games per pairing; the weight of the round's section (`RoundData`). */
+    encounter?: boolean;
+    weight?: number;
   }[];
+  /** The rules of its encounters; null = one game per round. */
+  encounter?: EncounterConfig | null;
   tiebreakTypes: string[];
   pointsForBye: number;
   /**
@@ -54,7 +61,12 @@ export interface WamStandingsInput {
 export function calculateWamGroupStandings(
   input: WamStandingsInput
 ): StandingsResult {
-  const { players, rounds, tiebreakTypes, pointsForBye } = input;
+  const { players, rounds, pointsForBye, encounter } = input;
+  // "Outcome, then game difference": the difference comes first, as in the other tables.
+  const tiebreakTypes =
+    encounter?.scoring === "MATCH_THEN_GAME_DIFFERENCE" && rounds.some((r) => r.encounter)
+      ? ["ENCOUNTER_GAME_DIFFERENCE", ...input.tiebreakTypes.filter((type) => type !== "ENCOUNTER_GAME_DIFFERENCE")]
+      : input.tiebreakTypes;
   const playerIdSet = new Set(players.map((p) => p.id));
 
   // Convert to tiebreak system types.
@@ -87,6 +99,8 @@ export function calculateWamGroupStandings(
     .map((r) => ({
       roundNumber: r.roundNumber,
       scheduled: r.scheduled ?? true,
+      ...(r.encounter ? { encounter: true } : {}),
+      ...(r.weight === undefined ? {} : { weight: r.weight }),
       pairings: r.pairings.filter(
         (p) =>
           playerIdSet.has(p.whitePlayerId) &&
@@ -102,6 +116,7 @@ export function calculateWamGroupStandings(
       pairingsAccordingTo: "GAME_POINTS_1_HALF_0",
       sortingDisplay: "NATIONAL_RATING",
       pointsForBye,
+      ...(encounter ? { encounter } : {}),
     },
     input.creditCutoffs,
   );

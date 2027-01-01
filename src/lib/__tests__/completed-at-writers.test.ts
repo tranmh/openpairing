@@ -28,7 +28,10 @@ vi.mock("@/lib/backup", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/backup")>()),
   healStagesAfterRestore: vi.fn(async () => undefined),
 }));
-vi.mock("@/lib/validations/tournament", () => ({ tournamentFormSchema: { parse: (x: unknown) => x } }));
+vi.mock("@/lib/validations/tournament", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/validations/tournament")>()),
+  tournamentFormSchema: { parse: (x: unknown) => x },
+}));
 vi.mock("@/lib/validations/tournament-data", () => ({
   toTournamentDbData: (x: { name: string }) => ({ name: x.name, publicSlug: "slug" }),
 }));

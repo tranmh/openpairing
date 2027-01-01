@@ -7,7 +7,7 @@ export default function DashboardLayout({
 }) {
   return (
     <>
-      <Navbar variant="dashboard" />
+      <Navbar />
       <div className="flex-1">{children}</div>
     </>
   );

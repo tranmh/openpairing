@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { useFormat } from "@/i18n/use-format";
 import { z } from "zod";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getRatingStats, type TopClub } from "@/lib/clubs/rating-stats";
@@ -18,10 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
+  const format = useFormat();
   return (
     <div className="bg-form-card" style={{ margin: 0, padding: 20, minWidth: 160 }}>
-      <div style={{ fontSize: 13, color: "var(--bg-muted, #666)" }}>{label}</div>
-      <div style={{ fontSize: 30, fontWeight: 700 }}>{value.toLocaleString()}</div>
+      <div style={{ fontSize: "0.8125rem", color: "var(--bg-muted, #666)" }}>{label}</div>
+      <div style={{ fontSize: "1.875rem", fontWeight: 700 }}>{format.number(value)}</div>
     </div>
   );
 }

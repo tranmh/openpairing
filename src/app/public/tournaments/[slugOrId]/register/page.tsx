@@ -1,7 +1,6 @@
+import { loadStageLinks } from "@/lib/follow-up/links";
 import type { Metadata } from "next";
-import { checkInviteAccess } from "@/lib/invite-token";
-import { isTeamTournament } from "@/lib/tournament-types";
-import { RegisterClient } from "./register-client";
+import { RegistrationSection } from "@/components/public/registration-section";
 import { getTranslations } from "next-intl/server";
 import { loadChromeData } from "@/lib/public/chrome-data";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
@@ -53,74 +52,17 @@ export default async function RegisterPage({
     />
   );
 
-  if (!tournament.registrationOpen) {
-    return (
-      <>
-        {Chrome}
-        <div className="mx-auto max-w-6xl" style={{ padding: "32px" }}>
-          <div className="bg-empty">
-            <h3>{treg("registrationClosed")}</h3>
-            <p>{treg("registrationNotOpen")}</p>
-          </div>
-        </div>
-      </>
-    );
-  }
-
-  if (
-    tournament.registrationDeadline &&
-    new Date() > tournament.registrationDeadline
-  ) {
-    return (
-      <>
-        {Chrome}
-        <div className="mx-auto max-w-6xl" style={{ padding: "32px" }}>
-          <div className="bg-empty">
-            <h3>{treg("deadlinePassed")}</h3>
-            <p>{treg("deadlinePassedDescription")}</p>
-          </div>
-        </div>
-      </>
-    );
-  }
-
-  const inviteCheck = checkInviteAccess(tournament, invite);
-  if (!inviteCheck.allowed) {
-    return (
-      <>
-        {Chrome}
-        <div className="mx-auto max-w-6xl" style={{ padding: "32px" }}>
-          <div className="bg-empty">
-            <h3>{treg("inviteRequired")}</h3>
-            <p>{treg("inviteRequiredDescription")}</p>
-          </div>
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
       {Chrome}
-      <div
-        className="mx-auto max-w-6xl"
-        style={{ padding: "32px", maxWidth: 760 }}
-      >
-        <RegisterClient
-          slugOrId={tournament.publicSlug || tournament.id}
-          tournamentName={tournament.name}
-          inviteToken={tournament.isInviteOnly ? invite : undefined}
-          teamRegistrationEnabled={
-            isTeamTournament(tournament.type) && tournament.allowTeamRegistration
-          }
-          schoolTournament={tournament.isSchoolTournament}
-          consentInfo={{
-            privacyVersion: tournament.privacyVersion,
-            rulesVersion: tournament.rulesVersion,
-            rulesText: tournament.rulesText,
-            rulesUrl: tournament.rulesUrl,
-          }}
-        />
+      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
+        {tournament.status === "COMPLETED" && (await loadStageLinks(tournament.id)).every((s) => s.status === "COMPLETED") ? (
+          <div className="bg-empty">
+            <h3>{treg("registrationClosed")}</h3>
+          </div>
+        ) : (
+          <RegistrationSection tournament={tournament} invite={invite} />
+        )}
       </div>
     </>
   );

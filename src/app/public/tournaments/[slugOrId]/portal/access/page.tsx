@@ -53,7 +53,7 @@ export default async function PortalAccessPage({ params, searchParams }: PagePro
   // arrives in the fragment (QR) or is typed here.
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h2 style={{ fontSize: 22, fontWeight: 600, marginBottom: 12 }}>{tournament.name}</h2>
+      <h2 style={{ fontSize: "1.375rem", fontWeight: 600, marginBottom: 12 }}>{tournament.name}</h2>
       {walkIn === "invalid" || walkIn === "limited" ? (
         <p role="alert" data-testid="walk-in-invalid" className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
           {walkIn === "limited" ? tApi("slipTooManyAttempts") : t("invalidOrExpiredAccessToken")}

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { arbiterAccountRefusal, RatingListImportError } from "../binary-rating-lists";
 
 describe("arbiterAccountRefusal", () => {
-  it.each(["PLAYER", "VIEWER", "", "SOMETHING_ELSE"])("refuses a stored %j account with ARBITER_ACCOUNT_REQUIRED", (role) => {
+  it.each(["", "SOMETHING_ELSE"])("refuses a stored %j account with ARBITER_ACCOUNT_REQUIRED", (role) => {
     const err = arbiterAccountRefusal({ role });
     expect(err).toBeInstanceOf(RatingListImportError);
     expect(err?.code).toBe("ARBITER_ACCOUNT_REQUIRED");

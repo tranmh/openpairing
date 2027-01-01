@@ -35,12 +35,12 @@ export default async function TournamentDirectoryPage({
   const initialList = await loadPublicTournamentList(filter, page);
 
   return (
-    <main className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </header>
       <LandingExplorer initial={initialList} />
-    </main>
+    </div>
   );
 }

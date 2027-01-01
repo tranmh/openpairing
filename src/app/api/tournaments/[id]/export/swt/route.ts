@@ -5,6 +5,7 @@ import { loadStruckTeamIds } from "@/lib/tiebreak/struck-teams";
 import { getTranslations } from "next-intl/server";
 import { requireTournamentReadAccess } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { ENCOUNTER_SELECT, encounterConfigOfRound } from "@/lib/encounter/config";
 import { slugify } from "@/lib/slug";
 import { SwtExportNotSupportedError } from "@/lib/export/swt-export";
 import {
@@ -111,6 +112,7 @@ export const GET = route<{ id: string }>(
         timeControl: true,
         rounds: true,
         boardCount: true,
+        ...ENCOUNTER_SELECT,
         // A league division's rules the file cannot hold (notes, Phase 2b review finding 13).
         pairingsAccordingTo: true,
         leagueMatchPointsWin: true,
@@ -211,6 +213,11 @@ export const GET = route<{ id: string }>(
     }
     if (multiStage && !stage) {
       return new Response(tApi("swtExportStageRequired"), { status: 400 });
+    }
+    // Several games per round (docs/plans/swiss-encounters.md): the file holds
+    // one game per player and round, so it could only be wrong.
+    if (encounterConfigOfRound(tournament, { pairingSystem: multiStage ? stage!.pairingSystem : tournament.type })) {
+      return new Response(tApi("encounterExportUnsupported"), { status: 400 });
     }
 
     // Multi-stage: gate on the STAGE's system (tournament.type is pinned to

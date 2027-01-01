@@ -33,7 +33,7 @@ export function PageHeader({ title, subtitle, status, actions }: PageHeaderProps
               style={{
                 color: "var(--bg-muted)",
                 marginTop: 6,
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 display: "flex",
                 alignItems: "center",
                 gap: 10,

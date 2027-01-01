@@ -5,13 +5,15 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { PortalResultDispute } from "@/components/public/portal-result-dispute";
 import type { GameResult } from "@/generated/prisma/client";
-import { getResultLabel } from "@/lib/pairing/result-display";
+import { getPairingResultLabel } from "@/lib/pairing/result-display";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 interface Pairing {
   id: string;
   boardNumber: number;
   result: string;
+  /** The single games of a Swiss encounter, entered by the arbiter. */
+  encounterResults?: unknown;
   whitePlayer: { id: string; name: string };
   blackPlayer: { id: string; name: string } | null;
   resultSubmissions: Array<{
@@ -33,6 +35,8 @@ interface PortalGamesProps {
    * 409 ONLINE_PLAY_RESULTS).
    */
   onlinePlay?: boolean;
+  /** A round of encounters: results come from the arbiter, game by game (the routes answer 409 ENCOUNTER_PLAYER_RESULTS). */
+  encounters?: boolean;
   roundStatus: string;
   onUpdate: () => void;
 }
@@ -58,6 +62,7 @@ export function PortalGames({
   playerIds,
   resultEntryMode,
   onlinePlay = false,
+  encounters = false,
   roundStatus,
   onUpdate,
 }: PortalGamesProps) {
@@ -164,7 +169,7 @@ export function PortalGames({
         const isBye = !pairing.blackPlayer;
         const hasResult = pairing.result !== "NOT_PLAYED";
         const canSubmit =
-          !onlinePlay && !isBye && !hasResult && roundStatus !== "COMPLETED";
+          !onlinePlay && !encounters && !isBye && !hasResult && roundStatus !== "COMPLETED";
 
         const mySubmission = pairing.resultSubmissions.find(
           (s) => s.submittedForPlayerId === myPlayerId
@@ -200,9 +205,8 @@ export function PortalGames({
             >
               <div>
                 <span
-                  className="mono"
                   style={{
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted)",
                     letterSpacing: ".06em",
                     textTransform: "uppercase",
@@ -221,13 +225,13 @@ export function PortalGames({
                 <span
                   className="mono"
                   style={{
-                    fontSize: 16,
+                    fontSize: "1rem",
                     fontWeight: 600,
                     padding: "4px 10px",
                     border: "1px solid var(--bg-rule2)",
                   }}
                 >
-                  {resultLabels[pairing.result] || getResultLabel(pairing.result)}
+                  {getPairingResultLabel(pairing)}
                 </span>
               )}
             </div>
@@ -243,7 +247,7 @@ export function PortalGames({
                     padding: 12,
                   }}
                 >
-                  <p style={{ fontSize: 13 }}>
+                  <p style={{ fontSize: "0.8125rem" }}>
                     {t("opponentClaims", {
                       result: resultLabels[opponentSubmission.claimedResult],
                     })}
@@ -275,7 +279,7 @@ export function PortalGames({
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <span>{t("yourSubmission")}</span>
@@ -304,8 +308,15 @@ export function PortalGames({
               )}
 
             {onlinePlay && !hasResult && !isBye && (
-              <p style={{ fontSize: 13, color: "var(--bg-muted)" }} data-testid="portal-online-result-note">
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="portal-online-result-note">
                 {t("onlineResultNote")}
+              </p>
+            )}
+
+            {encounters && !hasResult && !isBye && (
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="portal-encounter-result-note">
+                {t("encounterResultNote")}
+                {pairing.encounterResults != null && ` ${getPairingResultLabel(pairing)}`}
               </p>
             )}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Trophy } from "lucide-react";
 
 interface Prize {
@@ -18,11 +19,12 @@ interface Props {
 
 export function PortalPrizes({ prizes, categoryPrizes = [], currency, earnedPlace }: Props) {
   const t = useTranslations("portal.prizes");
+  const format = useFormat();
   if (!prizes.length && !categoryPrizes.length) return null;
 
   return (
     <div className="bg-form-card">
-      <h4
+      <h2
         style={{
           display: "flex",
           alignItems: "center",
@@ -32,8 +34,8 @@ export function PortalPrizes({ prizes, categoryPrizes = [], currency, earnedPlac
       >
         <Trophy className="h-5 w-5" aria-hidden="true" />
         {t("title")}
-      </h4>
-      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: 13 }}>
+      </h2>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: "0.8125rem" }}>
         {prizes.map((p, idx) => {
           const isEarned = earnedPlace === p.place;
           return (
@@ -56,7 +58,7 @@ export function PortalPrizes({ prizes, categoryPrizes = [], currency, earnedPlac
                 {isEarned && ` ★ ${t("yours")}`}
               </span>
               <span className="v mono">
-                {p.amount.toFixed(2)} {currency}
+                {format.number(p.amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {currency}
               </span>
             </li>
           );
@@ -70,7 +72,7 @@ export function PortalPrizes({ prizes, categoryPrizes = [], currency, earnedPlac
             >
               <span className="k">{t("categoryPlace", { category: category.name, place: k + 1 })}</span>
               <span className="v mono">
-                {amount.toFixed(2)} {currency}
+                {format.number(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {currency}
               </span>
             </li>
           )),

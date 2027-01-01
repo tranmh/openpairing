@@ -309,7 +309,7 @@ export const tools: ToolDefinition[] = [
     name: "create_wam_groups",
     title: "Create WAM groups",
     description:
-      "WAM tournaments only, in SETUP: deal the active players into groups (SEQUENTIAL, SERPENTINE or RANDOM) before generate_round; overwrites previous assignments. Returns groups and conflicts. 400 for other types, outside SETUP or with too few players.",
+      "WAM tournaments only, in SETUP: deal the active players into groups before generate_round: SEQUENTIAL (by strength, clubs kept apart; recommended), SERPENTINE or RANDOM; optional groupSize 3-12, boosts per player id (count for the draw only) or finished groups; overwrites previous assignments. Returns groups and conflicts. 400 for other types, outside SETUP or with too few players.",
     group: "stages",
     profile: "core",
     tier: "write",

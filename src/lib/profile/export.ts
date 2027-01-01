@@ -90,7 +90,7 @@ export async function buildExport(profileKey: string): Promise<SignedExport | nu
   // result awaiting approval in a division that does not release results is
   // not in the counts (team leagues, Phase 6 item 7) until the director
   // approves it.
-  const tournaments = await aggregateTournaments(profileKey, { publicView: true });
+  const tournaments = await aggregateTournaments(profileKey, { publicView: true, includeUnpublished: true });
 
   const [highlights, badges, disputes, reminderRows] = await Promise.all([
     db.highlight.findMany({

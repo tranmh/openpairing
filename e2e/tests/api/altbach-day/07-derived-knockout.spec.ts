@@ -617,22 +617,22 @@ test.describe("Altbach group winners — a derived knockout", () => {
         model.checkNewRound(r3, 4);
       });
 
-      await test.step("reopen round 2 after round 3 exists and flip a winner: KO_RESULT_LATER_ROUND, round 3 untouched", async () => {
+      await test.step("reopen round 2 after round 3 exists and flip a winner: the seats in the unplayed round 3 follow", async () => {
         const r3Before = await koRound(driver, ctx, 3);
         const flip = realMatches(r2).find((m) => m.slot === 2)!;
         const oldWinner = matchWinner(flip)!;
         const newWinner = oldWinner === flip.a ? flip.b! : flip.a;
         await reopen(driver, ctx, 2);
         const changed = await driver.rawRequest("PATCH", `${t(ctx)}/rounds/2`, { results: [winFor(flip.games[0], newWinner)] });
-        // FINDING-05: round 3 was paired from this result — refused, nothing written.
-        const block = expectBlock(changed, "KO_RESULT_LATER_ROUND", false);
-        expect(block.workarounds.map((w) => w.id)).toEqual(["deleteRound", "openPairings"]);
+        // Round 3 was paired from this result and is not played yet: the new winner takes the seat.
+        expect(changed.status, JSON.stringify(changed.body)).toBe(200);
+        const seated = new Set((await koRound(driver, ctx, 3)).pairings.flatMap((p) => [p.whitePlayerId, p.blackPlayerId]));
+        expect(seated.has(newWinner)).toBe(true);
+        // Back again: round 3 is as it was.
+        if ((await koRound(driver, ctx, 2)).status === "COMPLETED") await reopen(driver, ctx, 2);
+        await enter(driver, ctx, 2, [winFor(flip.games[0], oldWinner)]);
         expect(pairsOf(await koRound(driver, ctx, 3))).toEqual(pairsOf(r3Before));
-        const stored = (await koRound(driver, ctx, 2)).pairings.find((p) => p.id === flip.games[0].id)!;
-        expect(stored.result).toBe(flip.games[0].result);
-        // Another pick for the level top board would move round 3 too: refused.
-        const repick = await resolveTied(driver, ctx, 2, 1, pid(ctx, "A061"));
-        expectBlock(repick, "KO_RESULT_LATER_ROUND", false);
+        if ((await koRound(driver, ctx, 2)).status === "COMPLETED") await reopen(driver, ctx, 2);
         // A correction that keeps the winner stays free (a forfeit win, then the game result again).
         await enter(driver, ctx, 2, [winFor(flip.games[0], oldWinner, true)]);
         if ((await koRound(driver, ctx, 2)).status === "COMPLETED") await reopen(driver, ctx, 2);
@@ -1563,10 +1563,10 @@ test.describe("Altbach group winners — a derived knockout", () => {
   // from round 1; the arbiter reopens round 1 (PATCH rounds/1 { action:
   // "reopen" }) and changes a result so the other player won (PATCH rounds/1
   // { results }). Both answered 200 and round 2 still paired the player who
-  // now LOST round 1. The change is now refused with the explained block
-  // KO_RESULT_LATER_ROUND (way out: delete the later rounds first,
+  // now LOST round 1. The new winner now takes the seat (decision 2026-12-30);
+  // with results in round 2 the change is refused with KO_RESULT_LATER_ROUND (way out: delete the later rounds first,
   // src/lib/results/ko-later-round.ts).
-  test("S07-2 (fixed): a winner flipped after the next round exists is refused (KO_RESULT_LATER_ROUND)", async () => {
+  test("S07-2 (fixed): a winner flipped after the next round exists takes the seat there, and is refused once that round has results", async () => {
     const driver = track!.driver;
     const ctx = await createWinnersKnockout(driver, { label: "flip" });
     await postKo(driver, ctx);
@@ -1581,18 +1581,24 @@ test.describe("Altbach group winners — a derived knockout", () => {
     const r2 = await koRound(driver, ctx, 2);
     const inR2 = new Set(r2.pairings.flatMap((p) => [p.whitePlayerId, p.blackPlayerId]));
     test.info().annotations.push({ type: "s07-2", description: JSON.stringify({ patch: res.status, oldWinnerInR2: inR2.has(old), newWinnerInR2: inR2.has(flipped) }) });
-    // Either refused, or round 2 follows the corrected result.
-    const block = expectBlock(res, "KO_RESULT_LATER_ROUND", false);
+    // Round 2 is not played yet: it follows the corrected result.
+    expect(res.status, JSON.stringify(res.body)).toBe(200);
+    expect(inR2.has(old)).toBe(false);
+    expect(inR2.has(flipped)).toBe(true);
+    // Once round 2 has results, another winner is refused.
+    await enter(driver, ctx, 2, decide(ctx, await koRound(driver, ctx, 2)));
+    if ((await koRound(driver, ctx, 1)).status === "COMPLETED") await reopen(driver, ctx, 1);
+    const late = await driver.rawRequest("PATCH", `${t(ctx)}/rounds/1`, { results: [winFor(m.games[0], old)] });
+    const block = expectBlock(late, "KO_RESULT_LATER_ROUND", false);
     expect(block.workarounds.map((w) => w.id)).toEqual(["deleteRound", "openPairings"]);
-    expect(inR2.has(old)).toBe(true);
-    expect(inR2.has(flipped)).toBe(false);
     // The way out: delete round 2, change the result, pair again.
+    if ((await koRound(driver, ctx, 2)).status === "COMPLETED") await reopen(driver, ctx, 2);
     expect((await driver.rawRequest("DELETE", `${t(ctx)}/rounds/2`)).status).toBe(200);
-    await enter(driver, ctx, 1, [winFor(m.games[0], flipped)]);
+    await enter(driver, ctx, 1, [winFor(m.games[0], old)]);
     expect(await postKo(driver, ctx)).toEqual([2]);
     const again = new Set((await koRound(driver, ctx, 2)).pairings.flatMap((p) => [p.whitePlayerId, p.blackPlayerId]));
-    expect(again.has(flipped)).toBe(true);
-    expect(again.has(old)).toBe(false);
+    expect(again.has(old)).toBe(true);
+    expect(again.has(flipped)).toBe(false);
   });
 
   // S07-4 (fixed, FINDING-07): single elimination — a player who won round 1
@@ -1926,6 +1932,9 @@ test.describe("Altbach group winners — a derived knockout", () => {
       const converted = await driver.rawRequest("PUT", t(ctx), { action: "convertType", targetType: "KNOCKOUT", cutSize: 4, acknowledge: ["CONVERT_AFTER_ROUNDS"] });
       expect(converted.status, JSON.stringify(converted.body)).toBe(200);
       expect((converted.body as { conversion: { mode: string; transitionPending?: boolean } }).conversion).toMatchObject({ mode: "append-stage", transitionPending: false });
+      // The arbiter decides level matches: no automatic tiebreak games.
+      const manual = await driver.rawRequest("PUT", t(ctx), { koTiebreakPolicy: "MANUAL" });
+      expect(manual.status, JSON.stringify(manual.body)).toBe(200);
       expect(await postKo(driver, ctx)).toEqual([2]);
       // The semi-finals: a draw the arbiter decides for white, and a black win;
       // the final: white wins. By points the other semi-final loser (0) is
@@ -1952,8 +1961,8 @@ test.describe("Altbach group winners — a derived knockout", () => {
       track!.expectNoServerErrors(from);
     });
 
-    // F-C3: the progress table of a double elimination — "Gewinner R n" /
-    // "Verlierer R n" columns, the grand final (and its reset); a player is out
+    // F-C3: the progress table of a double elimination — "Upper R n" /
+    // "Lower R n" columns, the grand final (and its reset); a player is out
     // after the second lost match and has empty cells on the side of the
     // bracket they never played.
     for (const mode of ["SINGLE_FINAL", "BRACKET_RESET"] as const) {
@@ -1976,12 +1985,12 @@ test.describe("Altbach group winners — a derived knockout", () => {
         const name = new Map((await players(driver, ctx)).map((p) => [p.id, p.name]));
         const table = await knockoutProgress(driver, ctx.tournamentId, await slugOf(driver, ctx));
         expect(table.columns).toEqual([
-          "Gewinner R1",
-          "Gewinner R2",
-          "Verlierer R1",
-          "Verlierer R2",
-          "Großes Finale",
-          ...(mode === "BRACKET_RESET" ? ["Großes Finale (Reset)"] : []),
+          "Upper R1",
+          "Upper R2",
+          "Lower R1",
+          "Lower R2",
+          "Grand Final",
+          ...(mode === "BRACKET_RESET" ? ["Grand Final (Rückspiel)"] : []),
         ]);
         expect(table.rows.map((r) => [r.name, r.rank])).toEqual([
           [name.get(loserChampion), 1],

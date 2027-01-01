@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import type { LocaleFormat } from "@/lib/locale-format";
 import { ReportHeader } from "./report-header";
-import { formatScore } from "@/lib/reports/format";
 import { getVisibleColumns } from "@/lib/reports/layout";
 import { isRightAligned, type LayoutColumn } from "@/lib/reports/column-defaults";
 import type { StandingsResult, StandingsRow } from "@/lib/tiebreak/types";
 import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import type { ZoneMark } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneLabelsFrom, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 
@@ -26,7 +27,7 @@ interface Standings2ColReportProps {
   zones?: Map<string, ZoneMark>;
 }
 
-function resolveValue(key: string, row: StandingsRow): ReactNode {
+function resolveValue(key: string, row: StandingsRow, format: LocaleFormat): ReactNode {
   switch (key) {
     case "rank":
       return row.rank;
@@ -35,7 +36,7 @@ function resolveValue(key: string, row: StandingsRow): ReactNode {
     case "rating":
       return row.rating;
     case "score":
-      return formatScore(row.score);
+      return format.score(row.score);
     default:
       return "";
   }
@@ -86,6 +87,7 @@ function HalfTable({
   rows: StandingsRow[];
   visible: LayoutColumn[];
 }) {
+  const format = useFormat();
   return (
     <div className="overflow-x-auto rounded-md border">
       <table className="w-full text-sm">
@@ -109,7 +111,7 @@ function HalfTable({
                   key={col.key}
                   className={`px-2 py-1 ${isRightAligned(col.key) ? "text-right tabular-nums" : ""} ${col.key === "name" ? "font-medium truncate max-w-[160px]" : ""} ${col.key === "score" ? "font-semibold tabular-nums" : ""}`}
                 >
-                  {resolveValue(col.key, row)}
+                  {resolveValue(col.key, row, format)}
                 </td>
               ))}
             </tr>
@@ -148,6 +150,8 @@ function TeamStandings2Col({
   zones: Map<string, ZoneMark>;
   labels: ZoneLabels;
 }) {
+  const tr = useTranslations("reports");
+  const format = useFormat();
   const mid = Math.ceil(rows.length / 2);
   const leftRows = rows.slice(0, mid);
   const rightRows = rows.slice(mid);
@@ -158,10 +162,10 @@ function TeamStandings2Col({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-2 py-1.5 text-left font-medium">Rk</th>
-              <th className="px-2 py-1.5 text-left font-medium">Team</th>
-              <th className="px-2 py-1.5 text-right font-medium">MP</th>
-              <th className="px-2 py-1.5 text-right font-medium">GP</th>
+              <th className="px-2 py-1.5 text-left font-medium">{tr("progressColRank")}</th>
+              <th className="px-2 py-1.5 text-left font-medium">{tr("progressColTeam")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{tr("progressColMatchPoints")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{tr("progressColGamePoints")}</th>
             </tr>
           </thead>
           <tbody>
@@ -175,10 +179,10 @@ function TeamStandings2Col({
                   {row.name}
                 </td>
                 <td className="px-2 py-1 text-right font-semibold tabular-nums">
-                  {formatScore(row.matchPoints)}
+                  {format.score(row.matchPoints)}
                 </td>
                 <td className="px-2 py-1 text-right tabular-nums">
-                  {formatScore(row.gamePoints)}
+                  {format.score(row.gamePoints)}
                 </td>
               </tr>
             ))}
@@ -189,10 +193,10 @@ function TeamStandings2Col({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-2 py-1.5 text-left font-medium">Rk</th>
-              <th className="px-2 py-1.5 text-left font-medium">Team</th>
-              <th className="px-2 py-1.5 text-right font-medium">MP</th>
-              <th className="px-2 py-1.5 text-right font-medium">GP</th>
+              <th className="px-2 py-1.5 text-left font-medium">{tr("progressColRank")}</th>
+              <th className="px-2 py-1.5 text-left font-medium">{tr("progressColTeam")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{tr("progressColMatchPoints")}</th>
+              <th className="px-2 py-1.5 text-right font-medium">{tr("progressColGamePoints")}</th>
             </tr>
           </thead>
           <tbody>
@@ -206,10 +210,10 @@ function TeamStandings2Col({
                   {row.name}
                 </td>
                 <td className="px-2 py-1 text-right font-semibold tabular-nums">
-                  {formatScore(row.matchPoints)}
+                  {format.score(row.matchPoints)}
                 </td>
                 <td className="px-2 py-1 text-right tabular-nums">
-                  {formatScore(row.gamePoints)}
+                  {format.score(row.gamePoints)}
                 </td>
               </tr>
             ))}

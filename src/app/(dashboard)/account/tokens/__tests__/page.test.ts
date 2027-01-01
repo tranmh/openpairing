@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { listApiTokensForUser } from "@/lib/api-token/manage";
 import { MAX_ACTIVE_TOKENS_PER_USER } from "@/lib/api-token/constants";
 import { ApiTokensManager } from "@/components/account/api-tokens-manager";
-import { UserMenu } from "@/components/nav/user-menu";
+import SettingsPage from "../../settings/page";
 import { findElement, findElements, rendered, runPage } from "@/test/server-page";
 import AccountTokensPage, { generateMetadata } from "../page";
 import AccountProfilePage from "../../profile/page";
@@ -74,9 +74,8 @@ describe("entry points", () => {
     expect(link?.props.children).toBe("apiTokens.manageLink");
   });
 
-  it("the user menu links to /account/tokens", () => {
-    const menu = UserMenu({ userName: "Ann", userRole: "ARBITER" });
-    const hrefs = findElements<{ href: string }>(menu, Link).map((l) => l.props.href);
-    expect(hrefs).toContain("/account/tokens");
+  it("the settings page, which the account menu opens, links to /account/tokens", async () => {
+    const page = rendered(await runPage(() => SettingsPage()));
+    expect(findElements<{ href: string }>(page, Link).map((l) => l.props.href)).toContain("/account/tokens");
   });
 });

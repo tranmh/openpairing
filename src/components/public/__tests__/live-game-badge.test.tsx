@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 
 // LiveGameBadge has zero test coverage. It has no hooks at all, so it can be
 // called directly as a plain function — same direct-call technique as
-// bracket-tree.test.tsx — without rendering via ReactDOM (no jsdom here).
+// impersonation-banner.test.tsx — without rendering via ReactDOM (no jsdom here).
 
 import { LiveGameBadge } from "../live-game-badge";
 

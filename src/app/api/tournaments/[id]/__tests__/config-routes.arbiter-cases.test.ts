@@ -54,6 +54,9 @@ const tx = {
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     user: { findUnique: vi.fn() },
     tournament: { findUnique: vi.fn(), update: vi.fn() },
     tournamentCollaborator: { findUnique: vi.fn() },
@@ -302,7 +305,7 @@ describe("PUT /schedule — one date per round, never past the last round", () =
     expect(tx.roundSchedule.upsert).toHaveBeenCalledWith({
       where: { tournamentId_roundNumber: { tournamentId: "t1", roundNumber: 2 } },
       create: { tournamentId: "t1", roundNumber: 2, dateTime: new Date(other) },
-      update: { dateTime: new Date(other) },
+      update: { dateTime: new Date(other), pausedAt: null },
     });
   });
 });

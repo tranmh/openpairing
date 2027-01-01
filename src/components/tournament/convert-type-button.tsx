@@ -213,7 +213,7 @@ export function ConvertTypeButton({
                 role="note"
                 data-testid="convert-type-mismatch"
                 className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3"
-                style={{ fontSize: 13 }}
+                style={{ fontSize: "0.8125rem" }}
               >
                 {tBlocks("reason.STAGE_TYPE_MISMATCH", { type: currentType, system: pairedAs })}
               </p>
@@ -247,7 +247,7 @@ export function ConvertTypeButton({
           </AlertDialogHeader>
 
           {preview.kind === "blocked" && (
-            <div data-testid="convert-blocked" role="alert" className="flex flex-col gap-2" style={{ fontSize: 13 }}>
+            <div data-testid="convert-blocked" role="alert" className="flex flex-col gap-2" style={{ fontSize: "0.8125rem" }}>
               <p style={{ fontWeight: 600 }}>{tc2("blockedTitle")}</p>
               {preview.blocks.map((b) => (
                 <p key={b.code} data-testid="convert-blocked-reason">
@@ -270,7 +270,7 @@ export function ConvertTypeButton({
           )}
 
           {startedRounds && preview.kind !== "blocked" && (
-            <div data-testid="convert-after-rounds" className="flex flex-col gap-2" style={{ fontSize: 13 }}>
+            <div data-testid="convert-after-rounds" className="flex flex-col gap-2" style={{ fontSize: "0.8125rem" }}>
               <dl className="grid gap-x-3 gap-y-1" style={{ gridTemplateColumns: "auto 1fr" }}>
                 <dt style={{ fontWeight: 600 }}>{tc2("keptTitle")}</dt>
                 <dd data-testid="convert-kept">
@@ -330,7 +330,7 @@ export function ConvertTypeButton({
                     // The cross-group seeding keeps group mates apart in round 1
                     // only for an even number of groups (review finding 6;
                     // src/lib/stages/__tests__/cross-group-snake-odd-groups.test.ts).
-                    <p role="note" className="bg-panel warn" style={{ padding: "6px 10px", fontSize: 13 }} data-testid="convert-odd-groups">
+                    <p role="note" className="bg-panel warn" style={{ padding: "6px 10px", fontSize: "0.8125rem" }} data-testid="convert-odd-groups">
                       {tc2("oddGroupsNotice", { groups: cutBounds.groups })}
                     </p>
                   )}
@@ -367,10 +367,10 @@ export function ConvertTypeButton({
 
           {/* What the arbiter still has to do before round 1 can be paired. */}
           {!startedRounds && isKnockoutTarget && (
-            <p style={{ fontSize: 13 }}>{tt("convertNoteKnockout")}</p>
+            <p style={{ fontSize: "0.8125rem" }}>{tt("convertNoteKnockout")}</p>
           )}
           {!startedRounds && isSystem(targetType, "WAM") && (
-            <p style={{ fontSize: 13 }}>{tt("convertNoteWam")}</p>
+            <p style={{ fontSize: "0.8125rem" }}>{tt("convertNoteWam")}</p>
           )}
           {/* Tiebreaks do NOT change on conversion: a Swiss Buchholz config
               silently degenerates in a round-robin (everyone plays everyone).
@@ -381,12 +381,12 @@ export function ConvertTypeButton({
             <>
               <p
                 role="alert"
-                style={{ color: "var(--bg-accent)", fontWeight: 600, fontSize: 13 }}
+                style={{ color: "var(--bg-accent)", fontWeight: 600, fontSize: "0.8125rem" }}
               >
                 {tt("convertTiebreakWarning", { target: targetLabel })}
               </p>
               <label
-                style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}
+                style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.8125rem" }}
               >
                 <input
                   type="checkbox"

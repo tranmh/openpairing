@@ -1,5 +1,7 @@
 // src/lib/fide/title-norm.ts
-import type { GameResult } from "@/generated/prisma/client";
+import type { GameResult, TimeControlType } from "@/generated/prisma/client";
+import { expandEncounter } from "@/lib/encounter/single-games";
+import { isQuickGame } from "@/lib/match-format/sections";
 import { getScoreForWhite, getScoreForBlack, isForfeit } from "@/lib/tiebreak/score";
 import { getRatingDifference } from "./fide-tables";
 
@@ -237,6 +239,10 @@ export interface NormPairing {
   whitePlayerId: string | null;
   blackPlayerId: string | null;
   result: string;
+  /** The single games of a Swiss encounter: each is a norm game. */
+  encounterResults?: unknown;
+  /** A rapid or blitz game of a match of several formats is no norm game. */
+  gameFormat?: TimeControlType | null;
 }
 
 /**
@@ -255,10 +261,10 @@ export function collectNormGames(
   let score = 0;
 
   for (const round of rounds) {
-    for (const pairing of round.pairings) {
+    for (const pairing of round.pairings.flatMap(expandEncounter)) {
       const result = pairing.result as GameResult;
       if (result === "NOT_PLAYED") continue;
-      if (isForfeit(result)) continue;
+      if (isForfeit(result) || isQuickGame(pairing)) continue;
 
       let opponentId: string | null;
       let isWhite: boolean;

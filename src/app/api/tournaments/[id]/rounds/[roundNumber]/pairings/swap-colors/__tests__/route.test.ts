@@ -747,7 +747,7 @@ describe("POST swap-colors — guards", () => {
   test.each<[string, string, Record<string, unknown>]>([
     ["SWISS", "an appended knockout stage's winner round", { koBracketType: "WINNER", koRoundIndex: 0 }],
     ["SWISS", "its third-place round", { koBracketType: "THIRD_PLACE", koRoundIndex: 0 }],
-    ["SWISS", "a knockout tiebreak sub-round", { koTiebreakStage: "ARMAGEDDON", koRoundIndex: 1 }],
+    ["SWISS", "a rapid tiebreak sub-round (only an Armageddon's White is the arbiter's choice)", { koTiebreakStage: "RAPID", koRoundIndex: 1 }],
     ["WAM", "the knockout phase of a WAM", { wamPhase: "KNOCKOUT" }],
     ["ROUND_ROBIN", "a round stamped KNOCKOUT", { pairingSystem: "KNOCKOUT" }],
     ["SWISS", "a placement-bracket round", { pairingSystem: "PLACEMENT_BRACKET" }],

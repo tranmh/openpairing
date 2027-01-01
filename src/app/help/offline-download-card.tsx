@@ -13,11 +13,11 @@ export function OfflineDownloadCard() {
         {t("helpCardTitle")}
       </h2>
       <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, margin: "0 0 10px" }}>{t("helpCardText")}</p>
-      <a href="/download" className="hover:underline" style={{ color: "var(--bg-accent)", fontSize: 14 }}>
+      <a href="/download" className="hover:underline" style={{ color: "var(--bg-accent)", fontSize: "0.875rem" }}>
         {t("helpCardLink")}
       </a>
       {" · "}
-      <a href="/help/offline" className="hover:underline" style={{ color: "var(--bg-accent)", fontSize: 14 }}>
+      <a href="/help/offline" className="hover:underline" style={{ color: "var(--bg-accent)", fontSize: "0.875rem" }}>
         {t("guideLink")}
       </a>
     </section>

@@ -117,9 +117,9 @@ export function UserTokensDialog({
         </DialogHeader>
         <div aria-live="polite" aria-busy={state.kind === "loading"} className="min-w-0">
           {state.kind === "loading" ? (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: 0 }}>{tc("loading")}</p>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: 0 }}>{tc("loading")}</p>
           ) : state.kind === "error" ? (
-            <p role="alert" style={{ color: "var(--bg-err)", fontSize: 13, margin: 0 }}>
+            <p role="alert" style={{ color: "var(--bg-err)", fontSize: "0.8125rem", margin: 0 }}>
               {state.message}
             </p>
           ) : (

@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import {
   LineChart,
   Line,
@@ -20,7 +21,7 @@ interface Props {
 
 export function CareerDwzCard({ series }: Props) {
   const t = useTranslations("playerProfile.career");
-  const locale = useLocale();
+  const format = useFormat();
 
   if (series.length < 2) return null;
 
@@ -29,12 +30,7 @@ export function CareerDwzCard({ series }: Props) {
     rating: p.ratingNew,
     delta: p.delta,
     cumulative: p.cumulativeDelta,
-    date: p.tournamentDate
-      ? new Date(p.tournamentDate).toLocaleDateString(locale, {
-          year: "numeric",
-          month: "short",
-        })
-      : "—",
+    date: format.month(p.tournamentDate) || "—",
   }));
 
   const finalDelta = series[series.length - 1].cumulativeDelta;
@@ -64,7 +60,7 @@ export function CareerDwzCard({ series }: Props) {
         <h3 className="bg-h3">{t("title")}</h3>
         <span
           className="mono"
-          style={{ fontSize: 12, color: trendColor, fontFamily: "var(--bg-mono)" }}
+          style={{ fontSize: "0.75rem", color: trendColor, fontFamily: "var(--bg-mono)" }}
         >
           {series[0].careerStart} → {series[series.length - 1].ratingNew} ({sign}
           {finalDelta})
@@ -103,8 +99,7 @@ export function CareerDwzCard({ series }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontFamily: "var(--bg-mono)",
-                fontSize: 11,
+                fontSize: "0.6875rem",
               }}
             />
             <ReferenceLine
@@ -113,7 +108,7 @@ export function CareerDwzCard({ series }: Props) {
               strokeDasharray="3 3"
               label={{
                 value: t("careerStart"),
-                fontSize: 10,
+                fontSize: "0.625rem",
                 position: "right",
                 fill: "var(--bg-muted)",
               }}

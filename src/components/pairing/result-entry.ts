@@ -1,4 +1,5 @@
 import type { ApiResult } from "@/lib/client/api-fetch";
+import { parseEncounterResults } from "@/lib/encounter/games";
 
 /**
  * One result cell of a round: a game of an individual round (PairingsView)
@@ -11,16 +12,48 @@ export interface ResultCell<R> {
   set(data: R, cellId: string, result: string): R;
 }
 
-/** The game cells of an individual round (`pairings[].result`). */
+export { encounterCellId } from "@/lib/encounter/match-view";
+
+/** What a cell id addresses: a pairing, or a single game of an encounter. */
+export function parseCellId(cellId: string): { pairingId: string; game?: number } {
+  const at = cellId.lastIndexOf("#");
+  return at < 0 ? { pairingId: cellId } : { pairingId: cellId.slice(0, at), game: Number(cellId.slice(at + 1)) };
+}
+
+/** The games of an encounter with one of them set (open games before it filled in). */
+function withGame(stored: unknown, game: number, result: string): unknown[] {
+  const games = Array.isArray(stored) ? [...(stored as unknown[])] : [];
+  while (games.length < game) games.push("NOT_PLAYED");
+  const before = games[game - 1];
+  // A game of a section keeps its format and weight.
+  games[game - 1] = typeof before === "object" && before !== null ? { ...before, r: result } : result;
+  return games;
+}
+
+/**
+ * The game cells of an individual round: `pairings[].result`, or a single game
+ * of an encounter (`encounterCellId`, `pairings[].encounterResults`).
+ */
 export function pairingResultCell<
-  R extends { pairings: { id: string; result: string }[] },
+  R extends { pairings: { id: string; result: string; encounterResults?: unknown }[] },
 >(): ResultCell<R> {
   return {
-    get: (data, id) => data.pairings.find((p) => p.id === id)?.result,
-    set: (data, id, result) => ({
-      ...data,
-      pairings: data.pairings.map((p) => (p.id === id ? { ...p, result } : p)),
-    }),
+    get: (data, id) => {
+      const { pairingId, game } = parseCellId(id);
+      const pairing = data.pairings.find((p) => p.id === pairingId);
+      if (!pairing || game === undefined) return pairing?.result;
+      return parseEncounterResults(pairing.encounterResults)?.[game - 1] ?? "NOT_PLAYED";
+    },
+    set: (data, id, result) => {
+      const { pairingId, game } = parseCellId(id);
+      return {
+        ...data,
+        pairings: data.pairings.map((p) => {
+          if (p.id !== pairingId) return p;
+          return game === undefined ? { ...p, result } : { ...p, encounterResults: withGame(p.encounterResults, game, result) };
+        }),
+      };
+    },
   };
 }
 

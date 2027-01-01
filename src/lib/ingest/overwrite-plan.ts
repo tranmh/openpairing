@@ -193,6 +193,10 @@ export const OWN_DATA_COLUMN_DEFAULTS = {
   profileConsent: "NONE",
   claimCode: null,
   entryFeeStatus: "UNPAID",
+  feeAmount: null,
+  feeTier: null,
+  feeMethod: null,
+  feePaidAt: null,
   withdrawnAt: null,
   withdrawnReason: null,
   acceptedRulesVersion: null,
@@ -201,9 +205,11 @@ export const OWN_DATA_COLUMN_DEFAULTS = {
   firstPortalVisitAt: null,
   // Team leagues, Phase 4: the squad entry a league player was materialised from.
   squadEntryId: null,
+  // Set by the director for the WAM draw, not in a file.
+  wamRatingBoost: 0,
 } as const satisfies Record<
   Exclude<keyof typeof Prisma.PlayerScalarFieldEnum, OwnedPlayerField | TechnicalPlayerColumn | "userId">,
-  string | boolean | null
+  string | number | boolean | null
 >;
 export type OwnDataColumn = keyof typeof OWN_DATA_COLUMN_DEFAULTS;
 
@@ -227,6 +233,8 @@ const PLAYER_RELATIONS = {
   whiteBoardPairings: "file",
   blackBoardPairings: "file",
   stageSlots: "file",
+  armageddonBids: "file",
+  playerReports: "file",
   excludedRounds: "own",
   forbiddenAs1: "own",
   forbiddenAs2: "own",
@@ -250,7 +258,7 @@ export const OWN_DATA_RELATIONS = (Object.keys(PLAYER_RELATIONS) as (keyof typeo
 /** A player row as the loader reads it for `hasOwnPlayerData`. */
 export type OwnDataRow = { [K in OwnDataColumn]: unknown } & { _count: Record<OwnDataRelation, number> };
 
-function atDefault(value: unknown, fallback: string | boolean | null): boolean {
+function atDefault(value: unknown, fallback: string | number | boolean | null): boolean {
   if (fallback !== null) return value === fallback;
   return value === null || value === undefined || (typeof value === "string" && value.trim() === "");
 }

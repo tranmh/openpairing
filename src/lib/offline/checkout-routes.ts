@@ -46,6 +46,7 @@ export const PORTAL_ROUTE_RULES: Readonly<Record<string, CheckoutRouteRule>> = {
     kind: "allowed",
     why: "a PENDING registration (never a Player); the push keeps it and hands it to the laptop",
   },
+  "PATCH /api/public/tournaments/{slugOrId}/registrations/{registrationId}": { kind: "blocked", why: "the laptop may have approved the entry already" },
   "POST /api/public/tournaments/{slugOrId}/register-team": { kind: "allowed", why: "as register" },
   "POST /api/public/tournaments/{slugOrId}/magic-link": { kind: "allowed", why: "portal sign-in: a kept token, no tournament row" },
   "POST /api/public/tournaments/{slugOrId}/portal/slip": { kind: "allowed", why: "Phase 4: access-slip sign-in — reads a kept token (slips are per server), sets a cookie, no tournament row" },
@@ -69,8 +70,15 @@ export const PORTAL_ROUTE_RULES: Readonly<Record<string, CheckoutRouteRule>> = {
   "POST /api/public/tournaments/{slugOrId}/disputes": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/kiosk/submit-result": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/check-in": { kind: "blocked", why: RUN_ON_SITE },
+  "PUT /api/public/tournaments/{slugOrId}/armageddon": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/byes": { kind: "blocked", why: RUN_ON_SITE },
   "DELETE /api/public/tournaments/{slugOrId}/byes": { kind: "blocked", why: RUN_ON_SITE },
+  "POST /api/public/tournaments/{slugOrId}/my-round": { kind: "blocked", why: RUN_ON_SITE },
+  "PUT /api/public/tournaments/{slugOrId}/score-sheets/{gameId}": { kind: "allowed", why: "a player's own score sheet: a server-only row, no game is written" },
+  "POST /api/public/tournaments/{slugOrId}/score-sheets/{gameId}/photos": { kind: "allowed", why: "as the score sheet; the file is on the server" },
+  "POST /api/public/tournaments/{slugOrId}/score-sheets/{gameId}/read": { kind: "allowed", why: "reads photos, writes nothing" },
+  "DELETE /api/public/tournaments/{slugOrId}/score-sheets/photos/{photoId}": { kind: "allowed", why: "as the score sheet" },
+  "POST /api/public/tournaments/{slugOrId}/survey": { kind: "allowed", why: "an answer to the survey: server-only rows" },
   "POST /api/public/tournaments/{slugOrId}/withdraw": { kind: "blocked", why: RUN_ON_SITE },
   "POST /api/public/tournaments/{slugOrId}/accept-rules": { kind: "blocked", why: RUN_ON_SITE },
 };
@@ -105,6 +113,7 @@ const ACCOUNT = "the caller's own account, tokens or aliases; no tournament row"
 const ADMIN_LIST = "rating lists / clubs / rankings / derived statistics; players carry ratings as values, no tournament row";
 const AUTH = "sign-in, session or credential bootstrap; no tournament row";
 const LEAGUE_CLUBS = "league clubs and their venues: server-only rows (Team.leagueClubId is server-kept), no tournament row";
+const CLUB_RATING = "a club's own rating (docs/plans/club-rating.md): server-only rows, computed from the tournament's results as read, no tournament row";
 const SQUADS = "squad lists of a league season (Phase 4): SquadEntry rows are season rows the push never touches, no tournament row (a checked-out division validates against the snapshot it took)";
 
 const CAPTAIN_MATCH = "a team official's step on a division's match (lineup, results, report, dispute, postponement): rows the push carries";
@@ -122,6 +131,9 @@ export const OTHER_ROUTE_RULES: Readonly<Record<string, OtherRouteRule>> = {
   "POST /api/auth/end-impersonation": nts(AUTH),
   "POST /api/admin/users/{id}/impersonate": nts("starts an admin session as the user; every write after it goes through the guarded routes"),
   "POST /api/account/change-password": nts(AUTH),
+  "POST /api/hall-templates": nts("the account's own hall plan templates, no tournament row"),
+  "DELETE /api/hall-templates/{templateId}": nts("the account's own hall plan templates, no tournament row"),
+  "POST /api/public/geo/nearest": nts("computes the nearest postal code, writes nothing"),
   "POST /api/me/tokens": nts(ACCOUNT),
   "DELETE /api/me/tokens/{id}": nts(ACCOUNT),
   "POST /api/me/aliases": nts(ACCOUNT),
@@ -174,6 +186,24 @@ export const OTHER_ROUTE_RULES: Readonly<Record<string, OtherRouteRule>> = {
   "POST /api/league/clubs/{id}/venues": nts(LEAGUE_CLUBS),
   "PUT /api/league/clubs/{id}/venues/{venueId}": nts(LEAGUE_CLUBS),
   "DELETE /api/league/clubs/{id}/venues/{venueId}": nts(LEAGUE_CLUBS),
+  "PUT /api/league/clubs/{id}/rating": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/members": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/members/{memberId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/members/{memberId}": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/members/{memberId}/invite": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/join-requests": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/join-requests": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/join-requests/{requestId}/decision": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/tournaments": nts("creates a new tournament of a club; no existing tournament row"),
+  "POST /api/league/clubs/{id}/rating-tournaments": nts(CLUB_RATING),
+  "PATCH /api/league/clubs/{id}/rating-tournaments/{tournamentId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/rating-tournaments/{tournamentId}": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/rating-tournaments/{tournamentId}/players": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/games": nts(CLUB_RATING),
+  "PUT /api/league/clubs/{id}/games/{gameId}": nts(CLUB_RATING),
+  "DELETE /api/league/clubs/{id}/games/{gameId}": nts(CLUB_RATING),
+  "POST /api/league/clubs/{id}/games/{gameId}/decision": nts(CLUB_RATING),
+  "POST /api/league/clubs/join": nts(CLUB_RATING),
   "POST /api/league/seasons/{id}/squads": nts(SQUADS),
   "PATCH /api/league/seasons/{id}/squads/{entryId}": nts(SQUADS),
   "DELETE /api/league/seasons/{id}/squads/{entryId}": nts(`${SQUADS}; an entry that played is refused, a materialised player keeps its value`),

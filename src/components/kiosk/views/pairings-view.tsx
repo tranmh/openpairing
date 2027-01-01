@@ -13,7 +13,7 @@ import { Chess960PositionBlock, Chess960SpChip } from "@/components/chess960/pos
 import { formatKioskResult } from "./result-format";
 import { LEAGUE_TIME_ZONE } from "@/lib/league/match-facts";
 
-const HEAD_FS: React.CSSProperties = { fontSize: 12 };
+const HEAD_FS: React.CSSProperties = { fontSize: "0.75rem" };
 const CELL: React.CSSProperties = { padding: "18px 14px" };
 
 function boardBadge(n: number | string) {
@@ -28,7 +28,7 @@ function boardBadge(n: number | string) {
         textAlign: "center",
         display: "inline-block",
         fontFamily: "var(--bg-mono)",
-        fontSize: 16,
+        fontSize: "1rem",
         fontWeight: 600,
       }}
     >
@@ -61,7 +61,7 @@ function IndividualTable({
 }) {
   const t = useTranslations("kiosk");
   return (
-    <table className="bg-table" data-testid={testId} style={{ fontSize: 22 }}>
+    <table className="bg-table" data-testid={testId} style={{ fontSize: "1.375rem" }}>
       <thead>
         <tr>
           <th style={{ ...HEAD_FS, width: 90 }}>{t("board")}</th>
@@ -89,7 +89,7 @@ function IndividualTable({
                 className="num center"
                 style={{ ...CELL, fontWeight: 600, color: cellColor, textAlign: "center" }}
               >
-                {p.blackPlayer ? formatKioskResult(p.result) : "BYE"}
+                {p.blackPlayer ? (p.encounterScore ?? formatKioskResult(p.result)) : "BYE"}
                 {p.liveGame?.live && (
                   <span style={{ marginLeft: 8 }}>
                     <Tag variant="live" dot>
@@ -120,19 +120,19 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
     : null;
 
   if (snapshot.variant === "empty") {
-    return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noPairingsYet")}</p>;
+    return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noPairingsYet")}</p>;
   }
 
   if (snapshot.variant === "wam") {
     return (
       <div data-testid="kiosk-pairings-wam" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+        <p style={{ fontSize: "0.875rem", color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
           {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
         </p>
         {chess960Banner(snapshot.chess960)}
         {snapshot.groups.map((g) => (
           <div key={g.groupName}>
-            <h3 style={{ fontSize: 24, fontWeight: 600, margin: "0 0 10px" }}>
+            <h3 style={{ fontSize: "1.5rem", fontWeight: 600, margin: "0 0 10px" }}>
               {t("group")} {g.groupName}
             </h3>
             {shell(
@@ -150,7 +150,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
   if (snapshot.variant === "team") {
     return (
       <div data-testid="kiosk-pairings-team" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+        <p style={{ fontSize: "0.875rem", color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
           {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
         </p>
         {chess960Banner(snapshot.chess960)}
@@ -164,7 +164,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "baseline",
-                fontSize: 22,
+                fontSize: "1.375rem",
                 fontWeight: 600,
                 marginBottom: 12,
               }}
@@ -181,7 +181,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
             {tp.facts && <KioskFactsLine facts={tp.facts} />}
             {/* Team leagues, Phase 5 review M1 / m19: a captain's result awaiting approval, an official score. */}
             {(tp.report || tp.official) && (
-              <p style={{ fontSize: 16, color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-match-report-mark">
+              <p style={{ fontSize: "1rem", color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-match-report-mark">
                 {tp.report === "held" && t("resultAwaitingApproval")}
                 {tp.report === "unconfirmed" && t("resultUnconfirmed")}
                 {tp.report && tp.official && " · "}
@@ -190,17 +190,17 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
             )}
             {/* League WTO port, phase 5 (SVW WTO § 8 (2)): a struck team's match. */}
             {tp.struck && (
-              <p style={{ fontSize: 16, color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-match-struck">
+              <p style={{ fontSize: "1rem", color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-match-struck">
                 {tRoot("pairing.matchStruck")}
               </p>
             )}
             {/* Phase 6 review M1: a lineup division's boards stay unnamed until its lineup rule allows. */}
             {tp.lineupsHidden && (
-              <p style={{ fontSize: 16, color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-lineups-hidden">
+              <p style={{ fontSize: "1rem", color: "var(--bg-muted)", margin: "0 0 10px" }} data-testid="kiosk-lineups-hidden">
                 {tRoot("pairing.lineupsNotPublic")}
               </p>
             )}
-            <table className="bg-table" style={{ fontSize: 18 }}>
+            <table className="bg-table" style={{ fontSize: "1.125rem" }}>
               <thead>
                 <tr>
                   <th style={{ ...HEAD_FS, width: 70 }}>{t("board")}</th>
@@ -224,7 +224,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
                     <td className="num center" style={{ padding: "12px 14px", textAlign: "center", fontWeight: 600 }}>
                       {formatKioskResult(b.result)}
                       {b.officialResult && (
-                        <span style={{ display: "block", fontSize: 14, fontWeight: 400, color: "var(--bg-muted)" }}>
+                        <span style={{ display: "block", fontSize: "0.875rem", fontWeight: 400, color: "var(--bg-muted)" }}>
                           {t("officialScoreBoard", { result: formatKioskResult(b.officialResult) })}
                         </span>
                       )}
@@ -249,7 +249,7 @@ export function KioskPairingsView({ snapshot }: { snapshot: KioskPairingsSnapsho
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <p className="mono" style={{ fontSize: 14, color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
+      <p style={{ fontSize: "0.875rem", color: "var(--bg-muted)", margin: 0, letterSpacing: ".08em" }}>
         {stageRoundHeading ?? <>{t("round")} {snapshot.round}</>}
       </p>
       {chess960Banner(snapshot.chess960)}
@@ -270,7 +270,7 @@ function KioskFactsLine({ facts }: { facts: KioskMatchFacts }) {
   const format = useFormatter();
   const when = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium", timeStyle: "short", timeZone: LEAGUE_TIME_ZONE });
   return (
-    <p data-testid="kiosk-match-facts" style={{ fontSize: 15, color: "var(--bg-muted)", margin: "0 0 12px" }}>
+    <p data-testid="kiosk-match-facts" style={{ fontSize: "0.9375rem", color: "var(--bg-muted)", margin: "0 0 12px" }}>
       {facts.at ? when(facts.at) : t("noDate")}
       {facts.postponed && (
         <strong style={{ marginLeft: 10 }}>

@@ -14,7 +14,6 @@ export const contentDa: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Offentlig turneringsvisning",
-      "icon": "🌐",
       "items": [
         {
           "title": "Live-stilling og placeringer",
@@ -62,7 +61,6 @@ export const contentDa: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Kioskvisning i spillesalen",
-      "icon": "📺",
       "items": [
         {
           "title": "Hvad er kiosken?",
@@ -89,7 +87,6 @@ export const contentDa: HelpContent = {
     {
       "id": "online-registration",
       "title": "Onlinetilmelding",
-      "icon": "📝",
       "items": [
         {
           "title": "Selvtilmelding",
@@ -111,7 +108,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-portal",
       "title": "Spillerportal og konto",
-      "icon": "🔑",
       "items": [
         {
           "title": "Adgang via magisk link",
@@ -122,7 +118,7 @@ export const contentDa: HelpContent = {
           "content": "I portalen kan du se dine parringer, resultater og nuværende stående. Hold dig opdateret i hele turneringen."
         },
         {
-          "title": "Spillerkonto (PLAYER)",
+          "title": "Spillerkonto",
           "content": "Registrering af en turnering skaber automatisk en password PLAYER konto for dig. Log ind på / login med et magisk link til din e-mail - ingen adgangskode og ingen separat sign-up trin.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-profile",
       "title": "Offentlig spillerprofil",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilside /public/players/…",
@@ -183,7 +178,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Højdepunkter, påmindelser og rapporter",
-      "icon": "✨",
       "items": [
         {
           "title": "Højdepunkter og delekort",
@@ -230,7 +224,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Dine data og rettigheder (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Dataeksport",
@@ -251,7 +244,6 @@ export const contentDa: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Check-in",
-      "icon": "✅",
       "items": [
         {
           "title": "Check-in med QR-kode",
@@ -262,7 +254,6 @@ export const contentDa: HelpContent = {
     {
       "id": "result-submission",
       "title": "Resultatindsendelse",
-      "icon": "📊",
       "items": [
         {
           "title": "Indsendelse af resultater",
@@ -294,7 +285,6 @@ export const contentDa: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Stilling og tiebreaks",
-      "icon": "🏆",
       "items": [
         {
           "title": "Hvordan fungerer placeringen?",
@@ -339,7 +329,6 @@ export const contentDa: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Sådan læses krydstabellen",
-      "icon": "📋",
       "items": [
         {
           "title": "Hvad viser krydstabellen?",
@@ -350,7 +339,6 @@ export const contentDa: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Turneringer med flere faser",
-      "icon": "🔗",
       "items": [
         {
           "title": "Kvalifikation og finale i én turnering",
@@ -384,7 +372,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Ranglister og spillerstatistik",
-      "icon": "🧮",
       "items": [
         {
           "title": "Ranglister ud fra DWZ og Elo",
@@ -434,7 +421,6 @@ export const contentDa: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Klubber og samlet statistik",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Klubkatalog",
@@ -465,7 +451,6 @@ export const contentDa: HelpContent = {
     {
       "id": "more-features",
       "title": "Flere funktioner for spillere",
-      "icon": "✨",
       "items": [
         {
           "title": "Knockoutturneringer",
@@ -546,7 +531,6 @@ export const contentDa: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Oprettelse af turnering",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Turneringsformater",
@@ -583,7 +567,6 @@ export const contentDa: HelpContent = {
     {
       "id": "events",
       "title": "Arrangementer",
-      "icon": "📅",
       "items": [
         {
           "title": "Hvad er et arrangement?",
@@ -617,7 +600,6 @@ export const contentDa: HelpContent = {
     {
       "id": "player-management",
       "title": "Spilleradministration",
-      "icon": "👥",
       "items": [
         {
           "title": "Tilføjelse af spillere",
@@ -651,7 +633,6 @@ export const contentDa: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Ratinglister",
-      "icon": "📊",
       "items": [
         {
           "title": "FIDE-lister",
@@ -674,7 +655,6 @@ export const contentDa: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Vedligeholdelse af ratings under turneringen",
-      "icon": "🪜",
       "items": [
         {
           "title": "Fastfrosset startrating (turnerings-DWZ)",
@@ -721,7 +701,6 @@ export const contentDa: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Parringsmotorer",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentDa: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Tiebreak-systemer",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Indstilling",
@@ -765,7 +743,6 @@ export const contentDa: HelpContent = {
     {
       "id": "round-management",
       "title": "Rundeadministration",
-      "icon": "🔄",
       "items": [
         {
           "title": "Oprettelse af runder og dannelse af parringer",
@@ -806,7 +783,6 @@ export const contentDa: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Tilstande for resultatindtastning",
-      "icon": "📝",
       "items": [
         {
           "title": "Dommeren godkender",
@@ -832,7 +808,6 @@ export const contentDa: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Holdturneringer",
-      "icon": "🏅",
       "items": [
         {
           "title": "Holdadministration",
@@ -855,7 +830,6 @@ export const contentDa: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategorier og præmier",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Alderskategorier (unge)",
@@ -894,7 +868,6 @@ export const contentDa: HelpContent = {
     {
       "id": "registration-management",
       "title": "Tilmeldingsadministration",
-      "icon": "📋",
       "items": [
         {
           "title": "Håndtering af onlinetilmeldinger",
@@ -914,7 +887,6 @@ export const contentDa: HelpContent = {
     {
       "id": "publishing",
       "title": "Offentliggørelse",
-      "icon": "🌐",
       "items": [
         {
           "title": "Offentliggørelse af en turnering",
@@ -937,7 +909,6 @@ export const contentDa: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Rapporter og eksport",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Krydstabel",
@@ -963,7 +934,6 @@ export const contentDa: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Kioskopsætning (visning i salen)",
-      "icon": "📺",
       "items": [
         {
           "title": "Opsætningsside",
@@ -1001,7 +971,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "DWZ-, TRF- og SWT-eksport",
-      "icon": "📤",
       "items": [
         {
           "title": "DWZ-eksport (Wertungsportal XML)",
@@ -1032,7 +1001,6 @@ export const contentDa: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Sikkerhedskopi og værktøjer",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Sikkerhedskopi af turnering",
@@ -1058,7 +1026,6 @@ export const contentDa: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "WAM-turneringer",
-      "icon": "🎯",
       "items": [
         {
           "title": "Gruppefordeling",
@@ -1086,7 +1053,6 @@ export const contentDa: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Knockoutturneringer",
-      "icon": "🥇",
       "items": [
         {
           "title": "Seedning og dannelse af turneringstræ",
@@ -1112,7 +1078,6 @@ export const contentDa: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Medarbejdere og rettigheder",
-      "icon": "🤝",
       "items": [
         {
           "title": "Invitation af medarbejdere",
@@ -1140,7 +1105,6 @@ export const contentDa: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Importér og opdater fra en SwissChess-fil",
-      "icon": "🔄",
       "items": [
         {
           "title": "Hvilken fil?",
@@ -1170,7 +1134,6 @@ export const contentDa: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Opret turnering fra TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "FIDE TRF Import",
@@ -1200,7 +1163,6 @@ export const contentDa: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Offentlig dommerprofil",
-      "icon": "🪪",
       "items": [
         {
           "title": "Profilside /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentDa: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Farezone (nulstil og slet)",
-      "icon": "💣",
       "items": [
         {
           "title": "Hvem kan gøre hvad",
@@ -1271,7 +1232,6 @@ export const contentDa: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Turneringer med flere faser: opbygning af forløbet",
-      "icon": "🔗",
       "items": [
         {
           "title": "Hvad er en fase?",
@@ -1285,8 +1245,7 @@ export const contentDa: HelpContent = {
           "title": "Opsætning af forløbet i guiden",
           "content": "Guidens typetrin tilbyder et 'Multi-stage'-kort. Scenebyggeren dukker derefter op: et kort pr. fase med navn, system, antal runder og en sammenklappelig konfigurationsblok, der kan omarrangeres ved at trække og slippe. Hvert kort undtagen det sidste har en overgangsstrimmel; den sidste er mærket som den endelige placering.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentDa: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Turneringer med flere faser: overgange og slutstilling",
-      "icon": "🏁",
       "items": [
         {
           "title": "Fasestepper",
@@ -1385,7 +1343,6 @@ export const contentDa: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Knockoutvarianter: dobbelt eliminering og tiebreaks",
-      "icon": "🌳",
       "items": [
         {
           "title": "Enkelt og dobbelt eliminering",
@@ -1416,7 +1373,7 @@ export const contentDa: HelpContent = {
         },
         {
           "title": "Sådan afvikles en omkampsrunde",
-          "content": "Når du genererer den næste runde, opretter systemet en separat tiebreak-runde kun for de uafgjorte kampe - kun indeholdende de berørte parringer og mærket med dens fase (hurtigt slutspil, blitz-slutspil, armageddon). Spil den runde, og generer derefter den næste runde igen. For hold afspiller hurtig og blitz alle brætter, mens Armageddon kun er bræt 1, med uafgjort odds til udeholdet."
+          "content": "Når du genererer den næste runde, opretter systemet en separat tiebreak-runde kun for de uafgjorte kampe - kun indeholdende de berørte parringer og mærket med dens fase (hurtigt slutspil, blitz-slutspil, armageddon). Spil den runde, og generer derefter den næste runde igen. For hold afspiller hurtig og blitz alle brætter, mens Armageddon kun er bræt 1, med uafgjort odds til udeholdet. I individuelle turneringer oprettes denne runde af sig selv, så snart kampen står lige."
         },
         {
           "title": "Manuel afgørelse af uafgjorte matcher",
@@ -1439,7 +1396,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: liste, forhåndsvisning og rapportfil",
-      "icon": "🧾",
       "items": [
         {
           "title": "Hvor DWZ-listen kommer fra",
@@ -1493,7 +1449,6 @@ export const contentDa: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Guide og eksperttilstand",
-      "icon": "🧭",
       "items": [
         {
           "title": "Trinvis guide",
@@ -1518,7 +1473,6 @@ export const contentDa: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Livetransmission af partier",
-      "icon": "🎥",
       "items": [
         {
           "title": "Tre kildetyper",
@@ -1564,7 +1518,6 @@ export const contentDa: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Billeder, fotos og turneringstekst",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner og fotogalleri",
@@ -1600,7 +1553,6 @@ export const contentDa: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Aktivitetslog og indsigelser mod resultater",
-      "icon": "📜",
       "items": [
         {
           "title": "Turneringens historik",
@@ -1632,7 +1584,6 @@ export const contentDa: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Sikkerhedskopier, gendannelse og import",
-      "icon": "💾",
       "items": [
         {
           "title": "Automatiske gendannelsespunkter",
@@ -1666,7 +1617,6 @@ export const contentDa: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Aktivering og valg af tilstand",
@@ -1694,15 +1644,7 @@ export const contentDa: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Flere værktøjer til turneringsdagen",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Læseadgang til andre dommeres turneringer",
-          "content": "Som dommer kan du læse hver turnering på platformen - oversigt, spillere, hold, parringer, stillinger, rapporter og indstillingerne som en visningsoverflade plus TRF, DWZ og Excel dataeksport. Områder med personlige eller følsomme data forbliver skjult: aktivitetslog, samarbejdsliste, sikkerhedskopier, registreringer, check-ins, medier og tvister. Du kan ikke ændre noget - det kræver ejerskab eller et samarbejde.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Check-in-oversigt og QR",
           "content": "Når check-in er aktiveret, tæller dashboardet indtjekkede, ventende og samlede spillere og viser metoden pr. 'Scan QR-kode' tjekker spillere ind gennem kameraet (koderne er signeret og verificeret på serversiden). 'Mark fraværende som inaktiv' markerer alle spillere, der ikke har tjekket ind, som inaktive på én gang, så de ikke er parret.",
@@ -1736,7 +1678,6 @@ export const contentDa: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Kontroller før runde 1 og hjælpefunktioner",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Sorteringsadvarsel før runde 1",
@@ -1771,7 +1712,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Adminpaneloversigt",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Adgang via /admin",
@@ -1785,9 +1725,6 @@ export const contentDa: HelpContent = {
           "title": "Roller og rettigheder",
           "content": "Fem roller, laveste til højeste adgang: VIRWER (forbeholdt en fremtidig arbiter-ydet read- only rolle; kan ikke tildeles i denne udgivelse). PLAYER (egen spiller data + læse adgang; kan holde flere forbundne spiller rækker på vegne af børn eller praktikanter). ARBITER (egne turneringer + accepterede samarbejder). ADMIN (alle turneringer / arrangementer / rating- lister, brugerstyring for ikke-admin- tier roller). SUPER _ ADMIN (alt ovenfor, plus fremme andre ind i admin niveau, adgang til / api / admin / system, og destruktive job som backup- udrensning). Kun en eksisterende SUPER _ ADMIN kan give ADMIN eller SUPER _ ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Optræden som anden bruger",
-      "icon": "🎭",
       "items": [
         {
           "title": "Log ind som en anden bruger",
@@ -1822,7 +1758,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-users",
       "title": "Brugeradministration",
-      "icon": "👤",
       "items": [
         {
           "title": "Vis og opret brugere",
@@ -1848,7 +1783,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Jobs og manuelle udløsere",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Kør job",
@@ -1879,7 +1813,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-system",
       "title": "Systemstatus",
-      "icon": "📈",
       "items": [
         {
           "title": "Database og migreringer",
@@ -1905,7 +1838,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Fejlmeddelelser",
-      "icon": "📧",
       "items": [
         {
           "title": "Modtager",
@@ -1945,7 +1877,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Oversigter, ranglister og revisionslog",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Yderligere admin-faner",
@@ -1975,7 +1906,6 @@ export const contentDa: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Import af ratinglister (idempotent)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Genoptag ved delvis svigt",
@@ -1999,7 +1929,6 @@ export const contentDa: HelpContent = {
     {
       "id": "mcp",
       "title": "AI-assistenter (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Hvad MCP-serveren tilbyder",
@@ -2043,7 +1972,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Projektstruktur og konventioner",
-      "icon": "📁",
       "items": [
         {
           "title": "Mapper",
@@ -2062,7 +1990,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "NPM scripts",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Database & Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Opret en migrering",
@@ -2108,7 +2034,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Tests",
-      "icon": "🧪",
       "items": [
         {
           "title": "Vitest-opsætning",
@@ -2135,7 +2060,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Udvidelsespunkter",
-      "icon": "🧩",
       "items": [
         {
           "title": "Tilføjelse af en parringsmotor",
@@ -2154,7 +2078,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internationalisering",
-      "icon": "🌍",
       "items": [
         {
           "title": "next-intl-opsætning",
@@ -2169,7 +2092,6 @@ export const contentDa: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentering og auth",
-      "icon": "🔬",
       "items": [
         {
           "title": "Server Startup Hooks",

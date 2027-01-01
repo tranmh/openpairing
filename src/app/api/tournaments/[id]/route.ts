@@ -1,3 +1,4 @@
+import { stagesAfter } from "@/lib/follow-up/links";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireTournamentAccess, requireTournamentReadAccess, requireConfigPermission, requireOwnerPermission } from "@/lib/auth-helpers";
@@ -167,9 +168,9 @@ export const DELETE = route<Params>(
     // that generation waits at its Tournament step for such a lock. A round
     // committed while this waited (not among the locked ones) re-runs the
     // transaction before anything is deleted.
-    const deleted = await rerunOnRoundSetChange((finalAttempt) =>
+    const deleteOne = (one: string) => rerunOnRoundSetChange((finalAttempt) =>
       db.$transaction(async (tx) => {
-        const lock = await lockTournamentWide(tx, id, {
+        const lock = await lockTournamentWide(tx, one, {
           players: { mode: "delete", playerId: null },
           stagesAndTeams: true,
           tournamentRow: false,
@@ -179,10 +180,16 @@ export const DELETE = route<Params>(
         // so a team match must be gone before its teams), then the
         // tournament; deleteMany: a concurrent DELETE that won answers 404,
         // not P2025.
-        await tx.round.deleteMany({ where: { tournamentId: id } });
-        return (await tx.tournament.deleteMany({ where: { id } })).count;
+        await tx.round.deleteMany({ where: { tournamentId: one } });
+        return (await tx.tournament.deleteMany({ where: { id: one } })).count;
       }, TOURNAMENT_WRITE_TX),
     );
+    // A tournament is deleted with its further stages, a stage with those after it: the last ones first.
+    for (const later of await stagesAfter(id)) {
+      await deleteOne(later);
+      await deleteAllTournamentImages(later);
+    }
+    const deleted = await deleteOne(id);
     if (deleted === 0) {
       return NextResponse.json({ error: tc("notFound") }, { status: 404 });
     }

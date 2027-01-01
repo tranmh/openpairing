@@ -44,11 +44,11 @@ export default function ForgotPasswordPage() {
         }}
       >
         <div className="bg-form-card" style={{ width: "100%", maxWidth: 420 }}>
-          <h2 className="bg-h2">{t("forgotPasswordTitle")}</h2>
+          <h1 className="bg-h2">{t("forgotPasswordTitle")}</h1>
           <div
             style={{
               color: "var(--bg-muted)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
               marginBottom: 18,
             }}
           >
@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
 
           {sent ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <p style={{ fontSize: 13, color: "var(--bg-ink2)", margin: 0 }}>
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)", margin: 0 }}>
                 {t("resetLinkSent")}
               </p>
               <Link
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
                 className="bg-input"
               />
               {refusal && (
-                <p role="alert" style={{ color: "var(--bg-err)", fontSize: 13, marginTop: 12, marginBottom: 0 }}>
+                <p role="alert" style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginTop: 12, marginBottom: 0 }}>
                   {refusal}
                 </p>
               )}
@@ -97,7 +97,7 @@ export default function ForgotPasswordPage() {
                 style={{
                   textAlign: "center",
                   marginTop: 12,
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <Link href="/login" style={{ color: "var(--bg-accent)" }}>

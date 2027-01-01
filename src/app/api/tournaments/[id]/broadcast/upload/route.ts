@@ -5,7 +5,7 @@ import { requireTournamentAccess } from "@/lib/auth-helpers";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import { ingestPgnText } from "@/lib/broadcast/ingest";
 import { BROADCAST_UPLOAD_MAX_BYTES } from "@/lib/validations/broadcast";
-import { authed, route } from "@/lib/api/route";
+import { authed, route, readForm } from "@/lib/api/route";
 
 const UPLOAD_RATE_LIMIT_MAX = 30;
 const UPLOAD_RATE_LIMIT_WINDOW_MS = 60_000;
@@ -72,7 +72,7 @@ async function readPgnBody(request: Request): Promise<string | null> {
   const contentType = request.headers.get("content-type") ?? "";
   let text: string;
   if (contentType.includes("multipart/form-data")) {
-    const form = await request.formData();
+    const form = await readForm(request);
     const file = form.get("file");
     if (!(file instanceof File)) return "";
     if (file.size > BROADCAST_UPLOAD_MAX_BYTES) return null;

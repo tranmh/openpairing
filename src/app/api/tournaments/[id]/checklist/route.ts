@@ -1,6 +1,9 @@
+import { roundPhasesOf, roundWeight } from "@/lib/round-phases/phases";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireTournamentReadAccess } from "@/lib/auth-helpers";
+import { ENCOUNTER_SELECT, encounterConfigOf, isEncounterRound } from "@/lib/encounter/config";
+import { rowPoints } from "@/lib/tiebreak/round-points";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { buildChecklist } from "@/lib/checklist/build-checklist";
 import { getTranslations } from "next-intl/server";
@@ -17,7 +20,7 @@ export const GET = route<Params>(
 
     const tournament = await db.tournament.findUnique({
       where: { id },
-      select: { id: true, sortingDisplay: true },
+      select: { id: true, sortingDisplay: true, type: true, roundPhases: true, ...ENCOUNTER_SELECT },
     });
     if (!tournament) {
       return NextResponse.json(
@@ -32,11 +35,13 @@ export const GET = route<Params>(
       orderBy: { roundNumber: "asc" },
       select: {
         roundNumber: true,
+        pairingSystem: true,
         pairings: {
           select: {
             whitePlayerId: true,
             blackPlayerId: true,
             result: true,
+            encounterResults: true,
             whitePlayer: { select: { id: true, name: true } },
             blackPlayer: { select: { id: true, name: true } },
           },
@@ -67,7 +72,15 @@ export const GET = route<Params>(
       ),
     }));
 
-    const entries = buildChecklist(checklistPlayers, rounds);
+    const encounter = encounterConfigOf(tournament);
+    // How a round counts: its encounters, the weight of its section.
+    const kinds = new Map(
+      rounds.map((r) => [r.roundNumber, { encounter: encounter !== null && isEncounterRound(r, tournament.type, encounter), ...roundWeight(tournament, r) }]),
+    );
+    const entries =
+      encounter || roundPhasesOf(tournament)
+        ? buildChecklist(checklistPlayers, rounds, (round, pairing, isWhite) => rowPoints({ encounter }, kinds.get(round.roundNumber) ?? {}, pairing, isWhite))
+        : buildChecklist(checklistPlayers, rounds);
 
     return NextResponse.json({
       entries,

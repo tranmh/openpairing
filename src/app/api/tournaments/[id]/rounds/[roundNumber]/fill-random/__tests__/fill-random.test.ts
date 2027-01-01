@@ -26,7 +26,7 @@ vi.mock("@/lib/audit", () => ({
   logAudit: vi.fn(),
   userActor: vi.fn(() => ({ type: "user", id: "u1" })),
 }));
-vi.mock("@/lib/backup", () => ({ createAutoBackup: vi.fn(async () => "b1") }));
+vi.mock("@/lib/backup", () => ({ createAutoBackup: vi.fn(async () => "b1"), createRestoreSafetyBackup: vi.fn(async () => "b2") }));
 vi.mock("@/lib/tournament-status", () => ({ syncTournamentStatus: vi.fn(async () => undefined) }));
 
 const apply = vi.hoisted(() => ({
@@ -55,7 +55,7 @@ const tx = vi.hoisted(() => ({
 }));
 
 import { requireTournamentAccess } from "@/lib/auth-helpers";
-import { createAutoBackup } from "@/lib/backup";
+import { createAutoBackup, createRestoreSafetyBackup } from "@/lib/backup";
 import { logAudit } from "@/lib/audit";
 import { syncTournamentStatus } from "@/lib/tournament-status";
 import { POST } from "../route";
@@ -119,7 +119,19 @@ beforeEach(() => {
   tx.pairing.findMany.mockResolvedValue([game("g1", 1), game("g2", 2, "DRAW"), game("bye", 3, "BYE", null)]);
 });
 
-describe("fill-random on a real tournament: never", () => {
+describe("fill-random on a real tournament: administrators, on their word", () => {
+  const as = (role: string) =>
+    vi.mocked(requireTournamentAccess).mockResolvedValue({ permission: "OWNER", session: { user: { id: "u1", role } } } as never);
+  it.each([["ADMIN", {}, 409], ["ARBITER", { realTournament: true }, 409], ["ADMIN", { realTournament: true }, 200], ["SUPER_ADMIN", { realTournament: true }, 200]])("%s %o: %i", async (role, body, status) => {
+    db.tournament.findUnique.mockResolvedValue(realTournament);
+    as(role);
+    expect((await post(body)).status).toBe(status);
+    // A backup always comes first.
+    expect(vi.mocked(createRestoreSafetyBackup).mock.calls).toEqual(status === 200 ? [["t1", "RESULT_OVERRIDDEN"]] : []);
+  });
+});
+
+describe("fill-random on a real tournament: never for an arbiter", () => {
   const ALIASES: [string, unknown, string][] = [
     ["no acknowledgement", {}, ""],
     ["acknowledge: [code]", { acknowledge: ["FILL_RANDOM_NOT_TEST_COPY"] }, ""],

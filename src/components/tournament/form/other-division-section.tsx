@@ -126,7 +126,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
 
   return (
     <div style={{ marginBottom: 18 }} data-testid="division-section">
-      <h5 className="bg-label" style={{ fontSize: 13, marginBottom: 8 }}>
+      <h5 className="bg-label" style={{ fontSize: "0.8125rem", marginBottom: 8 }}>
         {tLeague("division.title")}
       </h5>
       {help(tLeague("division.intro"))}
@@ -155,7 +155,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
         </div>
       )}
       <div data-testid="division-schedule" style={{ marginTop: 12 }}>
-        <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+        <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
           {tLeague("division.scheduleTitle")}
         </h6>
         {isSystem(values.type, "RR_TEAM") && (
@@ -249,7 +249,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
         {help(tLeague("division.postponeHelp"))}
       </div>
       <div data-testid="division-lineups" style={{ marginTop: 12 }}>
-        <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+        <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
           {tLeague("division.lineupsTitle")}
         </h6>
         <div className="bg-field">
@@ -336,7 +336,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
             {errMsg(errors.leagueLineupRules?.message)}
             {help(tLeague("division.lineupRulesHelp"))}
             <div data-testid="division-report" style={{ marginTop: 12 }}>
-              <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+              <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
                 {tLeague("division.reportTitle")}
               </h6>
               <div className="bg-grid-3">
@@ -413,7 +413,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
       </div>
       <DivisionSquadRulesSection values={values} setValue={setValue} errors={errors} />
       <div data-testid="division-stats" style={{ marginTop: 12 }}>
-        <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+        <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
           {tLeague("division.statsTitle")}
         </h6>
         <div className="bg-grid-3">
@@ -438,7 +438,7 @@ export function OtherDivisionSection({ values, setValue, register, errors, isTea
       </div>
       {!isKnockout && (
         <div data-testid="division-regulation" style={{ marginTop: 12 }}>
-          <h6 className="bg-label" style={{ fontSize: 12, marginBottom: 6 }}>
+          <h6 className="bg-label" style={{ fontSize: "0.75rem", marginBottom: 6 }}>
             {tLeague("division.regulationTitle")}
           </h6>
           {help(tLeague("division.regulationIntro"))}

@@ -19,9 +19,9 @@ export function MapCanvas({ points }: { points: MapTournament[] }) {
 
   // A divIcon sidesteps Leaflet's default marker, whose image assets break
   // under bundlers; the colored dot is driven entirely by our CSS token.
-  const iconFor = (status: string) =>
+  const iconFor = ({ status, live }: MapTournament) =>
     L.divIcon({
-      className: "bg-map-marker" + (status === "IN_PROGRESS" ? " live" : ""),
+      className: "bg-map-marker" + (live ? " live" : ""),
       html: `<span style="--c:${markerColor(status)}"></span>`,
       iconSize: [16, 16],
     });
@@ -39,11 +39,11 @@ export function MapCanvas({ points }: { points: MapTournament[] }) {
       />
       <MarkerClusterGroup chunkedLoading>
         {points.map((p) => (
-          <Marker key={p.id} position={[p.lat, p.lng]} icon={iconFor(p.status)}>
+          <Marker key={p.id} title={p.name} position={[p.lat, p.lng]} icon={iconFor(p)}>
             <Popup>
               <strong>{p.name}</strong>
               <br />
-              <StatusBar status={p.status as StatusKind} />
+              <StatusBar status={p.status as StatusKind} live={p.live} />
               <br />
               <a href={p.slug ? `/public/tournaments/${p.slug}` : "#"}>
                 {t("viewTournament")}

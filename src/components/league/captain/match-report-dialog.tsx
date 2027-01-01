@@ -4,6 +4,7 @@ import { FindingsList } from "@/components/league/lineups/findings-list";
 import { resolutionLabel } from "@/lib/league/dispute-resolution";
 import { useEffect, useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -62,6 +63,7 @@ function ReportBody({
 }) {
   const t = useTranslations("captain");
   const td = useTranslations("disputes");
+  const format = useFormat();
   const ids = useId();
   const blocked = useBlockedAction();
   const [json, setJson] = useState<DirectorReportJson | null>(null);
@@ -135,7 +137,7 @@ function ReportBody({
               {t(`status.${json.report.status}`)}
             </span>
             {json.report.late && <span className="rounded border border-amber-400 px-2 py-0.5 text-xs">{t("late")}</span>}
-            {json.report.reportedBy && t("reportedBy", { name: json.report.reportedBy, side: json.report.reportedSide ? t(`side.${json.report.reportedSide}`) : "—", at: json.report.reportedAt ? new Date(json.report.reportedAt).toLocaleString() : "" })}
+            {json.report.reportedBy && t("reportedBy", { name: json.report.reportedBy, side: json.report.reportedSide ? t(`side.${json.report.reportedSide}`) : "—", at: json.report.reportedAt ? format.dateTime(json.report.reportedAt) : "" })}
           </p>
           {json.report.status === "DISPUTED" && <p data-testid="director-disputed-note">{t("disputedDirectorNote")}</p>}
           {json.report.confirmedByRule && <p data-testid="director-confirmed-by-rule">{t("confirmedByRuleDirector")}</p>}

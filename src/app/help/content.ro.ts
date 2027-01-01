@@ -16,7 +16,6 @@ export const contentRo: HelpContent = {
     {
       id: "public-tournament-view",
       title: "Pagina publică a turneului",
-      icon: "🌐",
       items: [
         {
           title: "Clasament și ierarhie în timp real",
@@ -61,7 +60,6 @@ export const contentRo: HelpContent = {
     {
       id: "kiosk-display",
       title: "Afișaj chioșc în sala de joc",
-      icon: "📺",
       items: [
         {
           title: "Ce este chioșcul?",
@@ -85,7 +83,6 @@ export const contentRo: HelpContent = {
     {
       id: "online-registration",
       title: "Înscriere online",
-      icon: "📝",
       items: [
         {
           title: "Auto-înscriere",
@@ -108,7 +105,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-portal",
       title: "Portalul jucătorului și contul",
-      icon: "🔑",
       items: [
         {
           title: "Acces prin Magic Link",
@@ -121,7 +117,7 @@ export const contentRo: HelpContent = {
             "În portal poți vedea împerecherile, rezultatele și poziția ta actuală. Rămâi la curent pe tot parcursul turneului.",
         },
         {
-          title: "Cont de jucător (PLAYER)",
+          title: "Cont de jucător",
           content:
             "Înscrierea la un turneu îți creează automat un cont de jucător (PLAYER) fără parolă. Autentifică-te la /login cu un magic link trimis pe e-mail — fără parolă și fără un pas separat de înregistrare.",
           badges: ["Passwordless"],
@@ -149,7 +145,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-profile",
       title: "Profil public al jucătorului",
-      icon: "🪪",
       items: [
         {
           title: "Pagina de profil /public/players/…",
@@ -177,7 +172,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-highlights",
       title: "Momente speciale, mementouri și rapoarte",
-      icon: "✨",
       items: [
         {
           title: "Momente speciale și carduri de distribuire",
@@ -218,7 +212,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-data-rights",
       title: "Datele și drepturile tale (GDPR)",
-      icon: "🔒",
       items: [
         {
           title: "Export de date",
@@ -237,7 +230,6 @@ export const contentRo: HelpContent = {
     {
       id: "check-in-en",
       title: "Check-in",
-      icon: "✅",
       items: [
         {
           title: "Check-in prin cod QR",
@@ -249,7 +241,6 @@ export const contentRo: HelpContent = {
     {
       id: "result-submission",
       title: "Transmiterea rezultatelor",
-      icon: "📊",
       items: [
         {
           title: "Transmiterea rezultatelor",
@@ -279,7 +270,6 @@ export const contentRo: HelpContent = {
     {
       id: "standings-tiebreaks",
       title: "Clasament și departajări",
-      icon: "🏆",
       items: [
         {
           title: "Cum funcționează clasamentele?",
@@ -320,7 +310,6 @@ export const contentRo: HelpContent = {
     {
       id: "reading-crosstable",
       title: "Citirea tabelului încrucișat",
-      icon: "📋",
       items: [
         {
           title: "Ce arată tabelul încrucișat?",
@@ -332,7 +321,6 @@ export const contentRo: HelpContent = {
     {
       id: "multi-stage-tournaments",
       title: "Turnee în mai multe etape",
-      icon: "🔗",
       items: [
         {
           title: "Calificare și finală într-un singur turneu",
@@ -362,7 +350,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-rankings",
       title: "Clasament & Statistici jucător",
-      icon: "🧮",
       items: [
         {
           title: "Clasamente de la DWZ și Elo",
@@ -408,7 +395,6 @@ export const contentRo: HelpContent = {
     {
       id: "clubs-and-overall-stats",
       title: "Cluburi & Statistici generale",
-      icon: "🏛️",
       items: [
         {
           title: "Directorul clubului",
@@ -437,7 +423,6 @@ export const contentRo: HelpContent = {
     {
       id: "more-features",
       title: "Mai multe funcții pentru jucători",
-      icon: "✨",
       items: [
         {
           title: "Turnee eliminatorii (knockout)",
@@ -508,7 +493,6 @@ export const contentRo: HelpContent = {
     {
       id: "tournament-creation",
       title: "Crearea turneului",
-      icon: "🏗️",
       items: [
         {
           title: "Formate de turneu",
@@ -537,7 +521,6 @@ export const contentRo: HelpContent = {
     {
       id: "events",
       title: "Evenimente",
-      icon: "📅",
       items: [
         {
           title: "Ce este un eveniment?",
@@ -567,7 +550,6 @@ export const contentRo: HelpContent = {
     {
       id: "player-management",
       title: "Gestionarea jucătorilor",
-      icon: "👥",
       items: [
         {
           title: "Adăugarea jucătorilor",
@@ -597,7 +579,6 @@ export const contentRo: HelpContent = {
     {
       id: "rating-lists",
       title: "Liste de rating",
-      icon: "📊",
       items: [
         {
           title: "Liste FIDE",
@@ -616,7 +597,6 @@ export const contentRo: HelpContent = {
     {
       id: "mid-tournament-ratings",
       title: "Întreținerea ratingului în timpul turneului",
-      icon: "🪜",
       items: [
         {
           title: "Rating de start înghețat (DWZ-ul turneului)",
@@ -653,7 +633,6 @@ export const contentRo: HelpContent = {
     {
       id: "pairing-engines",
       title: "Motoare de împerechere",
-      icon: "🔀",
       items: [
         {
           title: "bbpPairings",
@@ -672,7 +651,6 @@ export const contentRo: HelpContent = {
     {
       id: "tiebreak-systems",
       title: "Sisteme de departajare",
-      icon: "⚖️",
       items: [
         {
           title: "Configurare",
@@ -695,7 +673,6 @@ export const contentRo: HelpContent = {
     {
       id: "round-management",
       title: "Gestionarea rundelor",
-      icon: "🔄",
       items: [
         {
           title: "Crearea rundelor și generarea împerecherilor",
@@ -739,7 +716,6 @@ export const contentRo: HelpContent = {
     {
       id: "result-entry-modes",
       title: "Moduri de introducere a rezultatelor",
-      icon: "📝",
       items: [
         {
           title: "Aprobare de către arbitru",
@@ -767,7 +743,6 @@ export const contentRo: HelpContent = {
     {
       id: "team-tournaments",
       title: "Turnee pe echipe",
-      icon: "🏅",
       items: [
         {
           title: "Gestionarea echipelor",
@@ -790,7 +765,6 @@ export const contentRo: HelpContent = {
     {
       id: "categories-prizes",
       title: "Categorii și premii",
-      icon: "🎖️",
       items: [
         {
           title: "Categorii de vârstă (tineret)",
@@ -826,7 +800,6 @@ export const contentRo: HelpContent = {
     {
       id: "registration-management",
       title: "Gestionarea înscrierilor",
-      icon: "📋",
       items: [
         {
           title: "Gestionarea înscrierilor online",
@@ -844,7 +817,6 @@ export const contentRo: HelpContent = {
     {
       id: "publishing",
       title: "Publicare",
-      icon: "🌐",
       items: [
         {
           title: "Publicarea unui turneu",
@@ -871,7 +843,6 @@ export const contentRo: HelpContent = {
     {
       id: "reports-exports",
       title: "Rapoarte și exporturi",
-      icon: "🖨️",
       items: [
         {
           title: "Tabel încrucișat",
@@ -899,7 +870,6 @@ export const contentRo: HelpContent = {
     {
       id: "kiosk-setup",
       title: "Configurare chioșc (afișaj de sală)",
-      icon: "📺",
       items: [
         {
           title: "Pagina de configurare",
@@ -934,7 +904,6 @@ export const contentRo: HelpContent = {
     {
       id: "dwz-trf-export",
       title: "Export DWZ, TRF și SWT",
-      icon: "📤",
       items: [
         {
           title: "Export DWZ (XML Wertungsportal)",
@@ -959,7 +928,6 @@ export const contentRo: HelpContent = {
     {
       id: "backup-utilities",
       title: "Backup și utilitare",
-      icon: "🛠️",
       items: [
         {
           title: "Backup de turneu",
@@ -987,7 +955,6 @@ export const contentRo: HelpContent = {
     {
       id: "wam-tournaments",
       title: "Turnee WAM",
-      icon: "🎯",
       items: [
         {
           title: "Atribuirea grupelor",
@@ -1015,7 +982,6 @@ export const contentRo: HelpContent = {
     {
       id: "knockout-tournaments",
       title: "Turnee eliminatorii (knockout)",
-      icon: "🥇",
       items: [
         {
           title: "Capi de serie și generarea tabloului",
@@ -1039,7 +1005,6 @@ export const contentRo: HelpContent = {
     {
       id: "collaborator-permissions",
       title: "Colaboratori și permisiuni",
-      icon: "🤝",
       items: [
         {
           title: "Invitarea colaboratorilor",
@@ -1064,7 +1029,6 @@ export const contentRo: HelpContent = {
     {
       id: "swt-import-update",
       title: "Import și actualizare dintr-un fișier SwissChess",
-      icon: "🔄",
       items: [
         {
           title: "Ce fișier?",
@@ -1089,7 +1053,6 @@ export const contentRo: HelpContent = {
     {
       id: "trf-import-tournament",
       title: "Crearea turneului dintr-un TRF",
-      icon: "📥",
       items: [
         {
           title: "Import FIDE TRF",
@@ -1114,7 +1077,6 @@ export const contentRo: HelpContent = {
     {
       id: "arbiter-profile",
       title: "Profil public al arbitrului",
-      icon: "🪪",
       items: [
         {
           title: "Pagina de profil /public/arbiters/…",
@@ -1149,7 +1111,6 @@ export const contentRo: HelpContent = {
     {
       id: "danger-zone",
       title: "Zonă periculoasă (Resetare și Ștergere)",
-      icon: "💣",
       items: [
         {
           title: "Cine ce poate face",
@@ -1179,7 +1140,6 @@ export const contentRo: HelpContent = {
     {
       id: "stage-pipeline",
       title: "Turnee în mai multe etape: construirea succesiunii de etape",
-      icon: "🔗",
       items: [
         {
           title: "Ce este o etapă?",
@@ -1191,7 +1151,7 @@ export const contentRo: HelpContent = {
           title: "Crearea succesiunii de etape în asistent",
           content:
             "Pasul „Tip” al asistentului oferă un card „Multi-stage”. Apare apoi constructorul de etape: un card pe etapă cu nume, sistem, număr de runde și un bloc de configurare pliabil, reordonat prin glisare și plasare. Fiecare carte, cu excepția ultimei, poartă o bandă de tranziție; ultimul este marcat ca clasament final.",
-          badges: ["Wizard", "Drag and drop"],
+          badges: ["Wizard"],
         },
         {
           title: "Șabloane",
@@ -1227,7 +1187,6 @@ export const contentRo: HelpContent = {
     {
       id: "stage-transitions",
       title: "Turnee în mai multe etape: tranziții și clasament final",
-      icon: "🏁",
       items: [
         {
           title: "Navigare între etape",
@@ -1274,7 +1233,6 @@ export const contentRo: HelpContent = {
     {
       id: "knockout-variants",
       title: "Variante de eliminare directă: eliminare dublă și departajări",
-      icon: "🌳",
       items: [
         {
           title: "Eliminare simplă și dublă",
@@ -1297,7 +1255,7 @@ export const contentRo: HelpContent = {
         {
           title: "Cum se desfășoară o rundă de departajare",
           content:
-            "Când generați runda următoare, sistemul creează o rundă separată de departajare numai pentru meciurile încheiate la egalitate — conținând doar împerecherile afectate și etichetate cu etapa sa (baraj rapid, baraj blitz, armageddon). Joacă acea rundă, apoi generează din nou runda următoare. Pentru echipe, repetarea rapidă și blitz-ul pe toate tablele în timp ce Armageddonul este doar tabla 1, cu cotele de egalitate fiind îndreptate către echipa oaspete.",
+            "Când generați runda următoare, sistemul creează o rundă separată de departajare numai pentru meciurile încheiate la egalitate — conținând doar împerecherile afectate și etichetate cu etapa sa (baraj rapid, baraj blitz, armageddon). Joacă acea rundă, apoi generează din nou runda următoare. Pentru echipe, repetarea rapidă și blitz-ul pe toate tablele în timp ce Armageddonul este doar tabla 1, cu cotele de egalitate fiind îndreptate către echipa oaspete. La turneele individuale, această rundă se creează singură imediat ce meciul este la egalitate.",
         },
         {
           title: "Rezolvarea manuală a meciurilor egale",
@@ -1320,7 +1278,6 @@ export const contentRo: HelpContent = {
     {
       id: "dwz-reports",
       title: "DWZ: listă, previzualizare și fișier de raport",
-      icon: "🧾",
       items: [
         {
           title: "De unde provine lista DWZ",
@@ -1367,7 +1324,6 @@ export const contentRo: HelpContent = {
     {
       id: "wizard-and-expert",
       title: "Asistent și modul expert",
-      icon: "🧭",
       items: [
         {
           title: "Asistent ghidat",
@@ -1391,7 +1347,6 @@ export const contentRo: HelpContent = {
     {
       id: "live-broadcast",
       title: "Transmisiune live a partidelor",
-      icon: "🎥",
       items: [
         {
           title: "Trei tipuri de surse",
@@ -1428,7 +1383,6 @@ export const contentRo: HelpContent = {
     {
       id: "media-and-description",
       title: "Imagini, fotografii și textul turneului",
-      icon: "🖼️",
       items: [
         {
           title: "Banner și galerie foto",
@@ -1458,7 +1412,6 @@ export const contentRo: HelpContent = {
     {
       id: "activity-and-disputes",
       title: "Jurnal de activitate și contestații de rezultat",
-      icon: "📜",
       items: [
         {
           title: "Istoricul turneului",
@@ -1483,7 +1436,6 @@ export const contentRo: HelpContent = {
     {
       id: "backups-and-restore",
       title: "Backupuri, restaurare și import",
-      icon: "💾",
       items: [
         {
           title: "Puncte de restaurare automată",
@@ -1513,7 +1465,6 @@ export const contentRo: HelpContent = {
     {
       id: "chess960",
       title: "Chess960 (Fischer Random)",
-      icon: "♟️",
       items: [
         {
           title: "Activarea acestuia și alegerea modului",
@@ -1537,14 +1488,7 @@ export const contentRo: HelpContent = {
     {
       id: "arbiter-tools",
       title: "Mai multe instrumente pentru ziua turneului",
-      icon: "🧰",
       items: [
-        {
-          title: "Consultarea turneelor altor arbitri",
-          content:
-            "În calitate de arbitru, puteți citi fiecare turneu de pe platformă - prezentare generală, jucători, echipe, perechi, clasamente, rapoarte și setări ca o suprafață de vizualizare, plus exporturile de date TRF, DWZ și Excel. Zonele cu date personale sau sensibile rămân ascunse: jurnalul de activitate, lista de colaboratori, backup-uri, înregistrări, check-in-uri, media și dispute. Nu puteți schimba nimic - care necesită proprietate sau o colaborare.",
-          badges: ["Read-only"],
-        },
         {
           title: "Panou de check-in și QR",
           content:
@@ -1573,7 +1517,6 @@ export const contentRo: HelpContent = {
     {
       id: "pre-round-one-and-ux",
       title: "Verificări pre-runda 1 și ajutoare UX",
-      icon: "⚠️",
       items: [
         {
           title: "Avertisment de sortare înainte de runda 1",
@@ -1605,7 +1548,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-overview",
       title: "Prezentare generală a panoului de administrare",
-      icon: "🛡️",
       items: [
         {
           title: "Acces prin /admin",
@@ -1617,14 +1559,13 @@ export const contentRo: HelpContent = {
           title: "Roluri și permisiuni",
           content:
             "Cinci roluri, de la cel mai mic la cel mai mare nivel de acces: VIEWER (rezervat pentru un viitor rol de doar citire acordat de arbitru; nu poate fi atribuit în această versiune). PLAYER (datele proprii ale jucătorului + acces de citire; poate deține mai multe rânduri de jucător legate în numele copiilor sau elevilor). ARBITER (turneele proprii + colaborările acceptate). ADMIN (toate turneele/evenimentele/listele de rating, gestionarea utilizatorilor pentru rolurile care nu sunt de nivel admin). SUPER_ADMIN (tot ce este mai sus, plus promovarea altora în nivelul admin, accesul la /api/admin/system și joburile distructive precum backup-purge). Doar un SUPER_ADMIN existent poate acorda ADMIN sau SUPER_ADMIN.",
-          badges: ["VIEWER", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"],
+          badges: ["ADMIN", "SUPER_ADMIN"],
         },
       ],
     },
     {
       id: "admin-impersonation",
       title: "Impersonare",
-      icon: "🎭",
       items: [
         {
           title: "Autentificare ca alt utilizator",
@@ -1648,7 +1589,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-users",
       title: "Gestionarea utilizatorilor",
-      icon: "👤",
       items: [
         {
           title: "Listarea și crearea utilizatorilor",
@@ -1676,7 +1616,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-jobs",
       title: "Joburi și declanșatoare manuale",
-      icon: "⚙️",
       items: [
         {
           title: "Rularea joburilor",
@@ -1705,7 +1644,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-system",
       title: "Starea sistemului",
-      icon: "📈",
       items: [
         {
           title: "Baza de date și migrările",
@@ -1733,7 +1671,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-notifications",
       title: "Notificări de eșec",
-      icon: "📧",
       items: [
         {
           title: "Destinatar",
@@ -1768,7 +1705,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-directories",
       title: "Directoare, clasamente și jurnal de audit",
-      icon: "🗂️",
       items: [
         {
           title: "Alte file de administrare",
@@ -1793,7 +1729,6 @@ export const contentRo: HelpContent = {
     {
       id: "admin-rating-lists",
       title: "Import liste de rating (idempotent)",
-      icon: "🔁",
       items: [
         {
           title: "Reluare în caz de eșec parțial",
@@ -1818,7 +1753,6 @@ export const contentRo: HelpContent = {
     {
       id: "mcp",
       title: "Asistenți AI (MCP)",
-      icon: "🔌",
       items: [
         {
           title: "Ce oferă serverul MCP",
@@ -1868,7 +1802,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-project-layout",
       title: "Structura proiectului și convenții",
-      icon: "📁",
       items: [
         {
           title: "Directoare",
@@ -1890,7 +1823,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-scripts",
       title: "Scripturi NPM",
-      icon: "📦",
       items: [
         {
           title: "Dev, Build, Lint",
@@ -1917,7 +1849,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-prisma",
       title: "Baza de date și Prisma",
-      icon: "🗄️",
       items: [
         {
           title: "Crearea unei migrări",
@@ -1944,7 +1875,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-tests",
       title: "Teste",
-      icon: "🧪",
       items: [
         {
           title: "Configurarea Vitest",
@@ -1972,7 +1902,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-extending",
       title: "Puncte de extindere",
-      icon: "🧩",
       items: [
         {
           title: "Adăugarea unui motor de împerechere",
@@ -1994,7 +1923,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-i18n",
       title: "Internaționalizare",
-      icon: "🌍",
       items: [
         {
           title: "Configurarea next-intl",
@@ -2011,7 +1939,6 @@ export const contentRo: HelpContent = {
     {
       id: "dev-instrumentation",
       title: "Instrumentare și autentificare",
-      icon: "🔬",
       items: [
         {
           title: "Hook-uri de pornire a serverului",

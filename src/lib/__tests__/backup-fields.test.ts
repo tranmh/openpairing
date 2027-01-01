@@ -192,7 +192,7 @@ function sourceTournament() {
     reportLayouts: [row("ReportLayout", 1)],
     forbiddenPairs: [{ player1Id: "P1", player2Id: "P3" }],
     prizeConfigs: [row("PrizeConfig", 1)],
-    registrations: [row("Registration", 1, { playerId: "P1", playerData: { name: "A", _userId: "U1" } })],
+    registrations: [row("Registration", 1, { playerId: "P1", registeredByUserId: "U3", playerData: { name: "A", _userId: "U1" } })],
     teamRegistrations: [row("TeamRegistration", 1, { teamId: "TM1", teamData: { name: "Team", _userId: "U9" } })],
     checkIns: [row("CheckIn", 1, { playerId: "P2" })],
   };
@@ -243,7 +243,7 @@ describe("backup round trip: every carried column comes back", () => {
         if (!VALUE_KINDS.has(policy.kind)) continue;
         // Key columns hold their real values (rank, index, name, the envelopes).
         // userId holds a real user id (the user-link rule is tested below).
-        if (["startingRank", "index", "name", "playerData", "teamData", "subgroupName", "userId"].includes(field)) continue;
+        if (["startingRank", "index", "name", "playerData", "teamData", "subgroupName", "userId", "registeredByUserId"].includes(field)) continue;
         // Team.squadSnapshot is trimmed on export (Phase 4 review M2:
         // `backupSquadSnapshot`, no contact data): a marker string is no
         // snapshot and leaves as null; a real one is pinned in
@@ -316,6 +316,7 @@ describe("the user-link rule", () => {
     expect(plan.player.map((p) => p.userId)).toEqual(["U1", null, "U3"]);
     expect(plan.player[0].claimCode).toBe("Player.claimCode#1");
     expect(plan.registration[0].playerData).toEqual({ name: "A", _userId: "U1" });
+    expect(plan.registration[0].registeredByUserId).toBe("U3");
   });
 
   test("anywhere else (import, another tournament): no profile link, no claim code, no registrant account; e-mail stays", async () => {

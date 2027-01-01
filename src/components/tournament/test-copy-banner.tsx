@@ -24,7 +24,7 @@ export async function TestCopyBanner({ original }: { original: { id: string; nam
         flexWrap: "wrap",
         alignItems: "center",
         gap: "6px 12px",
-        fontSize: 13,
+        fontSize: "0.8125rem",
         lineHeight: 1.4,
       }}
     >

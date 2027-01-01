@@ -330,12 +330,13 @@ describe("dispute on an individual game", () => {
         "tx.highlight.updateMany {"data":{"revokedAt":"<Date>"},"where":{"playerId":"p1","revokedAt":null}}",
         "tx.pairing.findUnique {"select":["roundId"],"where":{"id":"pr1"}}",
         "tx.round.findUnique {"select":["koBracketType","koRoundIndex","koTiebreakStage","pairingSystem","stageId","status","tournamentId","wamPhase"],"where":{"id":"round-1"}}",
-        "tx.tournament.findUnique {"select":["koGamesPerMatch","type"],"where":{"id":"t1"}}",
+        "tx.tournament.findUnique {"select":["koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","matchSections","type"],"where":{"id":"t1"}}",
         "tx.pairing.findMany {"where":{"roundId":"round-1"}}",
         "tx.round.update {"data":{"status":"COMPLETED"},"where":{"id":"round-1"}}",
         "logAudit DISPUTE_RESOLVED (tx)",
         "db.$transaction:commit",
         "syncTournamentStatus ["t1"]",
+        "db.tournament.findUnique {"where":{"id":"t1"}}",
       ]
     `);
   });

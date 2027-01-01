@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { encounterScoreOf } from "./shared";
 import { isTeamTournament, isTeamSystem } from "@/lib/tournament-types";
 import type { KioskLatestResultsSnapshot } from "./types";
 import { fetchTournamentMeta, now } from "./shared";
@@ -125,6 +126,7 @@ export async function getLatestResultsSnapshot(
       whitePlayerName: p.whitePlayer.name,
       blackPlayerName: p.blackPlayer?.name ?? null,
       result: p.result,
+      ...encounterScoreOf(p),
       updatedAt: p.updatedAt.toISOString(),
     })),
     updatedAt: now(),

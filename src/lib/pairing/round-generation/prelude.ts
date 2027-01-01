@@ -5,6 +5,7 @@ import { createAutoBackup } from "@/lib/backup";
 import { acknowledgedBlocks, parseAcknowledgements, pickBlockToAnswer } from "@/lib/blocks/acks";
 import { explainGenerationBlockers, unratedLotteryNotApplicableBlock } from "@/lib/blocks/generation";
 import { getByeResult } from "@/lib/pairing/converter";
+import { allocatedByeResult } from "@/lib/encounter/pairing-input";
 import { notifyErrorResponse } from "@/lib/api-error";
 import { previewActiveStage, resolveOrCreateActiveStage } from "@/lib/stages/ensure-stage";
 import { stageSwissOverridesFromConfig } from "@/lib/stages/stage-pairing-overrides";
@@ -19,9 +20,10 @@ import type {
 } from "./context";
 import { loadGenerationState } from "./generation-state";
 import { BLOCK_OVERRIDE_BACKUP_TRIGGER, simulateGenerationOverrides, type OverrideStep } from "./overrides";
+import { loadFixedBoards } from "./seat-plan";
 import { applyUnratedLottery } from "./unrated-lottery";
 import { parseBracketSide } from "./manual";
-import { isSwissSystem, isTeamTournament, isTournamentType } from "@/lib/tournament-types";
+import { isSwissSystem, isSystem, isTeamTournament, isTournamentType } from "@/lib/tournament-types";
 
 /** route() label of the only caller; keys the admin alert of the 5xx answers built here. */
 const ROUTE_LABEL = "POST /api/tournaments/[id]/rounds";
@@ -183,6 +185,7 @@ export async function prepareRoundGeneration(args: {
     nextStageAfterActive,
     isPlayoffRoundRobin,
     isKnockout,
+    groupKnockout,
     isPlacement,
     rrMode,
     stageGroups,
@@ -292,7 +295,9 @@ export async function prepareRoundGeneration(args: {
     ...(engineOverride && isSwissSystem(stageSystem) ? { pairingEngine: engineOverride } : {}),
   };
 
-  const byeResult = getByeResult(tournament.pointsForBye);
+  const byeResult = isSystem(stageSystem, "SWISS")
+    ? allocatedByeResult(tournament)
+    : getByeResult(tournament.pointsForBye);
 
   // Round 1: the participant ids before any generator builds its engine
   // input. A player move into or out of an unstarted tournament (re-point,
@@ -311,6 +316,9 @@ export async function prepareRoundGeneration(args: {
   // entrants — a team reinstated meanwhile refuses at the Tournament step
   // (the team twin of FINDING-13).
   const withdrawnTeamIds = isTeamTournament(tournament.type) ? await loadWithdrawnTeamIds(db, id) : null;
+
+  // The players' fixed boards (seat-plan.ts); a team seats by its lineup.
+  const fixedBoards = isTeamTournament(tournament.type) ? new Map<string, number>() : await loadFixedBoards(id);
 
   return {
     ctx: {
@@ -331,6 +339,7 @@ export async function prepareRoundGeneration(args: {
       nextStageAfterActive,
       isPlayoffRoundRobin,
       isKnockout,
+      groupKnockout,
       isPlacement,
       rrMode,
       stageGroups,
@@ -341,6 +350,7 @@ export async function prepareRoundGeneration(args: {
       withdrawnTeamIds,
       predecessorRoundId,
       byeResult,
+      fixedBoards,
       t,
     },
     blockers,

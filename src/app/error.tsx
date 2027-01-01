@@ -45,13 +45,13 @@ export default function ErrorPage({
         >
           <AlertTriangle size={28} aria-hidden="true" />
         </div>
-        <h1 className="bg-h1" style={{ fontSize: 32 }}>
+        <h1 className="bg-h1" style={{ fontSize: "2rem" }}>
           {t("title")}
         </h1>
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 14,
+            fontSize: "0.875rem",
             margin: 0,
             maxWidth: 420,
           }}
@@ -71,7 +71,7 @@ export default function ErrorPage({
             style={{
               marginTop: 6,
               fontFamily: "var(--bg-mono)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               color: "var(--bg-muted)",
             }}
           >

@@ -44,7 +44,7 @@ exports[`knockout-double-elim.ts persist > double elimination (BRACKET_RESET): g
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -106,7 +106,7 @@ exports[`knockout-double-elim.ts persist > double elimination (BRACKET_RESET): g
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -166,7 +166,7 @@ exports[`knockout-double-elim.ts persist > double elimination (BRACKET_RESET): g
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -226,7 +226,7 @@ exports[`knockout-double-elim.ts persist > double elimination (BRACKET_RESET): g
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":5,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -258,7 +258,7 @@ exports[`knockout-double-elim.ts persist > double elimination (BRACKET_RESET): g
   },
   "chess960Transaction": [],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":6,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -315,7 +315,7 @@ exports[`knockout-double-elim.ts persist > double elimination (SINGLE_FINAL): ge
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -377,7 +377,7 @@ exports[`knockout-double-elim.ts persist > double elimination (SINGLE_FINAL): ge
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -437,7 +437,7 @@ exports[`knockout-double-elim.ts persist > double elimination (SINGLE_FINAL): ge
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
@@ -472,7 +472,7 @@ exports[`knockout-double-elim.ts persist > double elimination (SINGLE_FINAL): ge
   },
   "chess960Transaction": [],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":5,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -522,7 +522,7 @@ exports[`knockout-double-elim.ts persist > double elimination: tiebreak sub-roun
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":{"in":["GRAND_FINAL","GRAND_FINAL_RESET"]},"status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",

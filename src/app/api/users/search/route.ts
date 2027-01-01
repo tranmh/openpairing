@@ -2,11 +2,20 @@ import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { requireAuth, canManageTournaments } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { emailEquals } from "@/lib/email/address";
 import { authed, route } from "@/lib/api/route";
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 const MAX_SCAN = 400;
+
+/**
+ * The accounts a tournament director may add as arbiters. Every account can
+ * be one (docs/plans/one-account.md), so the search must not turn into a
+ * directory of all players and their addresses: by name it finds only those
+ * who already run or officiate a tournament (as before, the arbiters);
+ * anyone else by their complete e-mail address.
+ */
 
 export const GET = route(
   "GET /api/users/search",
@@ -45,11 +54,14 @@ export const GET = route(
       .filter((id) => id.length > 0 && id !== user.id);
 
     const where: Record<string, unknown> = {
-      role: { in: ["ARBITER", "ADMIN"] },
+      role: { not: "SUPER_ADMIN" },
       id: { notIn: [user.id, ...extraExcludes] },
       OR: [
-        { name: { contains: q, mode: "insensitive" as const } },
-        { email: { contains: q, mode: "insensitive" as const } },
+        {
+          name: { contains: q, mode: "insensitive" as const },
+          OR: [{ role: "ADMIN" }, { tournaments: { some: {} } }, { collaborations: { some: {} } }],
+        },
+        { email: emailEquals(q) },
       ],
     };
 

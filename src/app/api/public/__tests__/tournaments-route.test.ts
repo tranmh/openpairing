@@ -6,6 +6,9 @@ const mockGroupBy = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findMany: (...a: unknown[]) => mockFindMany(...a),
       count: (...a: unknown[]) => mockCount(...a),
@@ -14,6 +17,7 @@ vi.mock("@/lib/db", () => ({
   },
 }));
 
+import { wholeStatusWhere } from "@/lib/main-tournament/where";
 import { GET } from "../tournaments/route";
 
 beforeEach(() => {
@@ -73,7 +77,7 @@ describe("GET /api/public/tournaments — query parsing", () => {
   it("parses comma-separated status filter", async () => {
     await GET(url("status=SETUP,COMPLETED"));
     const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where.status).toEqual({ in: ["SETUP", "COMPLETED"] });
+    expect(args.where.AND).toEqual(wholeStatusWhere(["SETUP", "COMPLETED"]));
   });
 
   it("parses dateFrom / dateTo filters", async () => {
@@ -113,15 +117,15 @@ describe("GET /api/public/tournaments — facets", () => {
     expect(typeCall![0]!.where!.type).toBeUndefined();
     // Status filter must still apply so the chip count is consistent with the
     // user's other selections.
-    expect(typeCall![0]!.where!.status).toEqual({ in: ["COMPLETED"] });
+    expect(typeCall![0]!.where!.AND).toEqual(wholeStatusWhere(["COMPLETED"]));
   });
 
   it("computes byStatus facet by removing the status filter", async () => {
     await GET(url("type=SWISS&status=COMPLETED"));
-    const statusCall = mockGroupBy.mock.calls.find((c) => c[0]?.by?.[0] === "status");
-    expect(statusCall).toBeDefined();
-    expect(statusCall![0]!.where!.status).toBeUndefined();
-    expect(statusCall![0]!.where!.type).toEqual({ in: ["SWISS"] });
+    // The total first, then one count per state of the whole tournament.
+    const [base] = (mockCount.mock.calls[1]![0] as { where: { AND: Record<string, unknown>[] } }).where.AND;
+    expect(base.AND).toBeUndefined();
+    expect(base.type).toEqual({ in: ["SWISS"] });
   });
 });
 

@@ -65,7 +65,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
         maskedEmail={masked}
         accountEmail={mode === "otherAccount" ? (account?.email ?? "") : undefined}
         mode={mode}
-        loginHref={`/login?callbackUrl=${encodeURIComponent(`/league/invite/${token}`)}`}
+        loginHref={`/login?next=${encodeURIComponent(`/league/invite/${token}`)}`}
       />
     </ContentWrapper>
   );

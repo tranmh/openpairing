@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { loadClubRoster } from "@/lib/clubs/load-club-roster";
+import { ClubKindBadge } from "@/components/clubs/club-kind-badge";
 import { ClubRoster, type RosterEntry } from "@/components/clubs/club-roster";
 import { ClubLocationMap } from "@/components/clubs/club-location-map";
 import { PublicJsonExportButton } from "@/components/public/public-json-export-button";
@@ -61,8 +62,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="bg-form-card" style={{ margin: 0, padding: 16, minWidth: 120 }}>
-      <div style={{ fontSize: 12, color: "var(--bg-muted, #666)" }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 600 }}>{value}</div>
+      <div style={{ fontSize: "0.75rem", color: "var(--bg-muted, #666)" }}>{label}</div>
+      <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>{value}</div>
     </div>
   );
 }
@@ -74,6 +75,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
 
   const t = await getTranslations("clubs");
   const tRankings = await getTranslations("rankings");
+  const tJoin = await getTranslations("clubJoin");
   const roster = (await loadClubRoster({
     clubKey: club.clubKey,
     name: club.name,
@@ -92,9 +94,15 @@ export default async function ClubProfilePage({ params }: PageProps) {
         />
         <PublicPrintButton />
       </div>
-      <h1 className="bg-h1">{club.name}</h1>
+      <h1 className="bg-h1">
+        {club.name} <ClubKindBadge kind="official" />
+      </h1>
       <p style={{ color: "var(--bg-muted, #666)" }}>
         {[location, club.state, club.federation].filter(Boolean).join(" · ") || "—"}
+      </p>
+      {/* An official club comes from the rating lists: nobody runs it here. */}
+      <p className="print:hidden text-sm" style={{ color: "var(--bg-muted, #666)" }} data-testid="club-join-no-manager">
+        {tJoin("noManager")}
       </p>
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "20px 0" }}>

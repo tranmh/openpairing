@@ -20,6 +20,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
  *    self-heal stamps its rounds afterwards.
  */
 
+vi.mock("@/lib/score-sheets/relink", () => ({ readPlayersToRelink: async () => [], relinkPlayers: async () => undefined }));
 vi.mock("next/server", () => ({
   NextResponse: {
     json: vi.fn((body: unknown, init?: { status?: number }) => ({

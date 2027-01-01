@@ -43,6 +43,7 @@ const highlight = (over: Partial<LandingHighlight> = {}): LandingHighlight => ({
   type: "STREAK_3",
   payload: {},
   playerName: "Alice",
+  tournamentId: "t1",
   tournamentName: "Spring Open",
   publicSlug: "spring-open",
   at: "2026-01-01T00:00:00Z",
@@ -50,9 +51,9 @@ const highlight = (over: Partial<LandingHighlight> = {}): LandingHighlight => ({
 });
 
 describe("HighlightsSection", () => {
-  it("shows the empty-state message when there are no highlights", () => {
+  it("shows nothing when there are no highlights", () => {
     const out = HighlightsSection({ items: [] });
-    expect(textOf(out)).toContain("landing.highlightsEmpty");
+    expect(out).toBeNull();
   });
 
   it("renders a row per highlight with the player name visible", () => {
@@ -70,10 +71,10 @@ describe("HighlightsSection", () => {
     expect(links.some((l) => l.props.href === "/public/tournaments/spring-open")).toBe(true);
   });
 
-  it("falls back to a dead '#' href when publicSlug is null (tournament not publicly linkable)", () => {
+  it("links by id when the tournament has no public address of its own", () => {
     const out = HighlightsSection({ items: [highlight({ publicSlug: null })] });
     const links = findLinks(out);
-    expect(links.some((l) => l.props.href === "#")).toBe(true);
+    expect(links.map((l) => l.props.href)).toEqual(["/public/tournaments/t1"]);
   });
 
   it("uses each highlight type's own icon from HIGHLIGHT_META (not a shared default)", () => {

@@ -37,9 +37,9 @@ describe("/tournaments/[id]/edit page — access gate", () => {
     expect(await runPage(() => EditTournamentPage({ params }))).toEqual({ notFound: true });
   });
 
-  it("redirects to /tournaments when there is no access at all", async () => {
+  it("redirects to the public view when there is no access at all", async () => {
     vi.mocked(getTournamentAccess).mockResolvedValue(null);
-    expect(await runPage(() => EditTournamentPage({ params }))).toEqual({ redirect: "/tournaments" });
+    expect(await runPage(() => EditTournamentPage({ params }))).toEqual({ redirect: "/public/tournaments/t1" });
   });
 
   it("redirects OPERATIONS collaborators to the tournament overview (config is OWNER/FULL/READ_ONLY-view only)", async () => {

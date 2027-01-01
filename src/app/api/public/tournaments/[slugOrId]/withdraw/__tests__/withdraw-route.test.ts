@@ -35,7 +35,9 @@ vi.mock("@/lib/audit", () => ({
   portalActor: (email: string) => ({ kind: "PORTAL_PLAYER", emailHash: `hash(${email})` }),
 }));
 const tx = {
-  player: { update: (...a: unknown[]) => mockUpdate(...a) },
+  $queryRaw: async () => [],
+  player: { findFirst: (...a: unknown[]) => mockFindFirst(...a), update: (...a: unknown[]) => mockUpdate(...a) },
+  playerReport: { create: async () => ({}) },
 };
 vi.mock("@/lib/db", () => ({
   db: {
@@ -43,9 +45,14 @@ vi.mock("@/lib/db", () => ({
       findFirst: (...a: unknown[]) => mockFindFirst(...a),
       update: (...a: unknown[]) => mockUpdate(...a),
     },
+    // The player's running game: none.
+    pairing: { findMany: async () => [] },
+    boardPairing: { findMany: async () => [] },
     $transaction: async (fn: (t: unknown) => unknown) => fn(tx),
   },
 }));
+
+vi.mock("@/lib/registration/waitlist", () => ({ fillFreedPlaces: async () => undefined }));
 
 import { notifyAdmin } from "@/lib/notify/notify-admin";
 import { POST } from "../route";

@@ -26,6 +26,7 @@ const mockPrizeFindMany = vi.fn();
 const mockExcludedFindMany = vi.fn();
 const mockHighlightFindMany = vi.fn();
 
+vi.mock("@/lib/fees/load", () => ({ loadOwnFees: async () => new Map() }));
 vi.mock("@/lib/db", () => ({
   db: {
     registration: { findMany: (...a: unknown[]) => mockRegistrationFindMany(...a) },

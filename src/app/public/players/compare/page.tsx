@@ -209,8 +209,7 @@ export default async function ComparePlayersPage(props: PageProps) {
           aria-hidden="true"
           style={{
             alignSelf: "center",
-            fontFamily: "var(--bg-mono)",
-            fontSize: 20,
+            fontSize: "1.25rem",
             fontWeight: 700,
             color: "var(--bg-muted)",
             padding: "0 4px",
@@ -263,7 +262,7 @@ export default async function ComparePlayersPage(props: PageProps) {
           </table>
         </div>
         {sharedType === null && (
-          <p style={{ color: "var(--bg-muted, #666)", marginTop: 8, fontSize: 13 }}>
+          <p style={{ color: "var(--bg-muted, #666)", marginTop: 8, fontSize: "0.8125rem" }}>
             {t("noSharedType")}
           </p>
         )}
@@ -279,7 +278,7 @@ export default async function ComparePlayersPage(props: PageProps) {
             points={chartPoints}
           />
         ) : (
-          <p style={{ color: "var(--bg-muted, #666)", fontSize: 13 }}>
+          <p style={{ color: "var(--bg-muted, #666)", fontSize: "0.8125rem" }}>
             {t("noHistory")}
           </p>
         ))}
@@ -317,14 +316,14 @@ function PlayerCard({
       >
         {player.title && <span className="bg-tag">{player.title}</span>}
         {player.club && (
-          <span style={{ color: "var(--bg-ink2)", fontSize: 13 }}>
+          <span style={{ color: "var(--bg-ink2)", fontSize: "0.8125rem" }}>
             {player.club}
           </span>
         )}
       </div>
       <Link
         href={`/public/players/${encodeURIComponent(player.slug)}`}
-        style={{ fontSize: 13, color: "var(--bg-accent)", textDecoration: "underline" }}
+        style={{ fontSize: "0.8125rem", color: "var(--bg-accent)", textDecoration: "underline" }}
       >
         {profileLinkLabel}
       </Link>
@@ -359,7 +358,7 @@ function StatRow({
   });
   return (
     <tr>
-      <td style={{ color: "var(--bg-muted)", fontSize: 12 }}>{label}</td>
+      <td style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>{label}</td>
       <td className="num right" style={cellStyle(aBetter, a)}>
         {fmt(a)}
       </td>

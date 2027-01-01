@@ -11,7 +11,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
-import { activeNavHref } from "./active-path";
+import { activeNavHref, type NavTarget } from "./active-path";
 import { navLabelPath, type NavLink } from "./nav-links";
 
 interface MoreMenuProps {
@@ -22,7 +22,7 @@ interface MoreMenuProps {
    * belongs to the most specific one, so an inline `/public/players` and a
    * `/public/players/milestones` item here never are both active.
    */
-  menuHrefs: readonly string[];
+  menuHrefs: readonly NavTarget[];
 }
 
 /**

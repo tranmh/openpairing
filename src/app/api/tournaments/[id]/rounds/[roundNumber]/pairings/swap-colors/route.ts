@@ -11,6 +11,7 @@ import { createAutoBackup } from "@/lib/backup";
 import { syncTournamentStatus } from "@/lib/tournament-status";
 import { assertFideModeAllows, revokeFideMode } from "@/lib/fide-mode";
 import {
+  mirrorEncounterResults,
   mirrorResultForColorSwap,
   roundIsFullyResulted,
 } from "@/lib/pairing/color-swap";
@@ -39,7 +40,9 @@ type Params = { id: string; roundNumber: string };
  *   across the games of a match; a lone flip would contradict the bracket.
  *   Decided by the round's own system, like the other round actions — not by
  *   the tournament type (a Swiss tournament's appended knockout stage keeps
- *   `type: "SWISS"`).
+ *   `type: "SWISS"`). Except an Armageddon: Black has draw odds there and the
+ *   arbiter says who gets them (decision 2026-12-30), before the game only
+ *   (`armageddonPlayed`).
  *
  * Score rounds of `SWISS`, `ROUND_ROBIN` and `WAM` (groups) are supported.
  */
@@ -48,7 +51,16 @@ async function swapUnsupported(
   round: Parameters<typeof isBracketRound>[0] & { stageId?: string | null },
 ): Promise<boolean> {
   if (isTeamSystem(tournamentType)) return true;
+  if (round.koTiebreakStage === "ARMAGEDDON") return false;
   return isBracketRound({ ...round, stagePairingSystem: await loadStagePairingSystem(db, round) }, tournamentType);
+}
+
+/** The colours of an Armageddon decide a draw: once a result is entered they stand. */
+function armageddonPlayed(
+  round: { koTiebreakStage?: string | null },
+  targets: readonly { result: string }[],
+): boolean {
+  return round.koTiebreakStage === "ARMAGEDDON" && targets.some((p) => p.result !== "NOT_PLAYED");
 }
 
 /**
@@ -163,6 +175,9 @@ export const POST = route<Params>(
     });
     const targetError = swapTargetsError(uniqueIds, targets, tApi);
     if (targetError) return targetError;
+    const armageddonAnswer = () =>
+      NextResponse.json({ error: tApi("swapColorsArmageddonPlayed") }, { status: 400 });
+    if (armageddonPlayed(round, targets)) return armageddonAnswer();
     // Online play: a game played in the browser (started, not aborted) keeps
     // its seats — its moves and clocks belong to them. The block of a locked game.
     const onlineBlock = await startedOnlineGamesBlock(id, roundNumber, targets);
@@ -213,6 +228,7 @@ export const POST = route<Params>(
       });
       const lockedTargetError = swapTargetsError(uniqueIds, lockedTargets, tApi);
       if (lockedTargetError) exit(lockedTargetError);
+      if (armageddonPlayed(round, lockedTargets)) exit(armageddonAnswer());
       // A game started on the Online tab meanwhile: the block, rolled back.
       const lockedOnlineBlock = await startedOnlineGamesBlock(id, roundNumber, lockedTargets, tx);
       if (lockedOnlineBlock) blocked(lockedOnlineBlock, id);
@@ -226,6 +242,7 @@ export const POST = route<Params>(
       }));
 
       for (const p of lockedTargets) {
+        const encounterResults = mirrorEncounterResults(p.encounterResults);
         await tx.pairing.update({
           where: { id: p.id },
           data: {
@@ -234,7 +251,9 @@ export const POST = route<Params>(
             whitePlayerId: p.blackPlayerId!,
             blackPlayerId: p.whitePlayerId,
             result: mirrorResultForColorSwap(p.result),
-            isManual: true,
+            ...(encounterResults ? { encounterResults } : {}),
+            // A tiebreak game stays the bracket's own: no hand-made layout.
+            ...(round.koTiebreakStage ? {} : { isManual: true }),
           },
         });
       }

@@ -5,6 +5,7 @@ import { logAudit, userActor } from "@/lib/audit";
 import { getTranslations } from "next-intl/server";
 import { applyDisputeFinalResult, lockRoundForResultWrite } from "@/lib/results/apply";
 import { syncTournamentStatus } from "@/lib/tournament-status";
+import { syncKoTiebreaks } from "@/lib/pairing/round-generation/ko-tiebreak-auto";
 import { disputeResolutionSchema as schema, type DisputeResolution } from "@/lib/validations/dispute";
 import { koOutcomeChangeBlock, snapshotKoOutcome } from "@/lib/results/ko-later-round";
 import { authed, blocked, exit, route } from "@/lib/api/route";
@@ -71,6 +72,12 @@ export const PATCH = route<Params>(
     if (disputeTournamentId !== id || !roundId) {
       // 404 (not 403) so we don't leak existence of cross-tournament disputes.
       return NextResponse.json({ error: tApi("disputeNotFound") }, { status: 404 });
+    }
+
+    // An encounter's outcome follows from its single games: the arbiter
+    // corrects the game in the pairings, then decides the dispute without a result.
+    if (body.finalResult && dispute.pairing?.encounterResults != null) {
+      return NextResponse.json({ error: tApi("encounterGameRequired") }, { status: 409 });
     }
 
     let reportChange: DirectorEntryReportChange | null = null;
@@ -170,6 +177,7 @@ export const PATCH = route<Params>(
     if ((body.status === "RESOLVED" && body.finalResult) || completed) {
       await syncTournamentStatus(id);
     }
+    if (dispute.pairing) await syncKoTiebreaks(id, dispute.pairing.round.roundNumber);
     if (completed && roundNumber !== null) fireNextRoundPaired(id, roundNumber);
     const change = reportChange as DirectorEntryReportChange | null;
     if (change?.after === "APPROVED") {

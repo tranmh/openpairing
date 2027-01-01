@@ -46,6 +46,8 @@ export async function calculateTeamStandings(
      * report awaiting approval held back — the match is open in this table.
      */
     publicView?: boolean;
+    /** With the decided matches of rounds not completed yet (preview of the next stage). */
+    live?: boolean;
   } = {},
 ): Promise<TeamStandingsResult> {
   // 1. Load tournament settings
@@ -134,7 +136,7 @@ export async function calculateTeamStandings(
   // rounds not completed yet — a postponed match keeps its round open for
   // weeks; every other tournament: completed rounds only. The same filter
   // every table surface reads (`tableRoundsWhere` + `playedRoundsOf`).
-  const tableRule = tableRuleOf(tournament, { publicView: options.publicView });
+  const tableRule = { ...tableRuleOf(tournament, { publicView: options.publicView }), ...(options.live ? { live: true } : {}) };
   const whereClause = tableRoundsWhere(tournamentId, tableRule, { upToRound, stageId: scope?.stageId });
 
   const dbRounds = await db.round.findMany({

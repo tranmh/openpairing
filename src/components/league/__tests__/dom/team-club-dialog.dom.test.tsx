@@ -37,15 +37,15 @@ describe("TeamClubDialog", () => {
       <TeamClubDialog tournamentId="d1" team={{ id: "t1", name: "Team A", leagueClubId: null, clubTeamNumber: null }} onClose={vi.fn()} onSaved={onSaved} />,
     );
     const dialog = await findDialog(/league\.teamClub\.title/);
-    await waitFor(() => expect(within(select(dialog)).getByRole("option", { name: "SF Stuttgart" })).toBeTruthy());
+    await waitFor(() => expect(within(select(dialog)).getByRole("option", { name: /^SF Stuttgart/ })).toBeTruthy());
     await user.selectOptions(select(dialog), "c2");
     await user.selectOptions(within(dialog).getByLabelText(/^league\.teamClub\.number/), "2");
 
     await user.type(within(dialog).getByLabelText("league.teamClub.search"), "Ess");
-    await waitFor(() => expect(within(select(dialog)).getByRole("option", { name: "SC Esslingen" })).toBeTruthy());
+    await waitFor(() => expect(within(select(dialog)).getByRole("option", { name: /^SC Esslingen/ })).toBeTruthy());
     // Stuttgart is not among the matches but stays the selected option.
     expect(select(dialog).value).toBe("c2");
-    expect(within(select(dialog)).getByRole("option", { name: "SF Stuttgart" })).toBeTruthy();
+    expect(within(select(dialog)).getByRole("option", { name: /^SF Stuttgart/ })).toBeTruthy();
 
     await user.click(within(dialog).getByTestId("team-club-save"));
     await waitFor(() => expect(api.sent("PUT", SAVE)).toHaveLength(1));
@@ -103,7 +103,7 @@ describe("TeamClubDialog", () => {
     );
     const dialog = await findDialog(/league\.teamClub\.title/);
     const second = within(dialog).getByTestId("team-club-second") as HTMLSelectElement;
-    await waitFor(() => expect(within(second).getByRole("option", { name: "SF Stuttgart" })).toBeTruthy());
+    await waitFor(() => expect(within(second).getByRole("option", { name: /^SF Stuttgart/ })).toBeTruthy());
     await user.selectOptions(second, "c2");
     await user.click(within(dialog).getByTestId("team-club-save"));
     await waitFor(() => expect(api.sent("PUT", SAVE)).toHaveLength(1));

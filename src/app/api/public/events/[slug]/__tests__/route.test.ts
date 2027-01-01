@@ -12,11 +12,15 @@ let tournaments: Row[];
 
 const mockFindFirst = vi.fn();
 vi.mock("@/lib/db", () => ({
-  db: { event: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
+  db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+    event: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
 }));
 
 import { GET } from "../route";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 
 const trn = (id: string, name: string, visibility: string, players: number): Row => ({
   id,
@@ -47,7 +51,7 @@ beforeEach(() => {
         name: "Summer Series",
         publicSlug: "summer",
         tournaments: tournaments.filter(
-          (t) => !where || Object.entries(where).every(([k, v]) => t[k] === v),
+          (t) => !where || Object.entries(where).every(([k, v]) => (k === "followUpOf" || t[k] === v)),
         ),
       };
     },
@@ -72,7 +76,7 @@ describe("GET /api/public/events/[slug] — DRAFT tournaments", () => {
   it("uses the shared public visibility rule", async () => {
     await get();
     expect(mockFindFirst.mock.calls[0][0].select.tournaments.where).toEqual(
-      PUBLISHED_TOURNAMENT_WHERE,
+      LISTED_TOURNAMENT_WHERE,
     );
   });
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
 import { FORCE_COMPLETE_RESULTS } from "@/lib/results/force-complete";
 
 /**
@@ -15,10 +16,16 @@ export const forceCompleteRoundSchema = z.object({
 
 export type ForceCompleteRoundValues = z.infer<typeof forceCompleteRoundSchema>;
 
+/**
+ * `game` (from 1) enters one single game of an encounter
+ * (docs/plans/swiss-encounters.md); whether the round has encounters is
+ * decided by its tournament (src/lib/results/encounter-entry.ts).
+ */
 export const updateResultsSchema = z.object({
   results: z.array(
     z.object({
       pairingId: z.string().min(1, "Pairing ID is required"),
+      game: z.number().int().min(1).max(MAX_ENCOUNTER_GAMES).optional(),
       result: z.enum([
         "WHITE_WIN",
         "BLACK_WIN",

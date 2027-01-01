@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getFormat } from "@/i18n/get-format";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { listArchiveTournaments } from "@/lib/legacy-archive/queries";
 import {
@@ -34,6 +35,7 @@ interface PageProps {
  */
 export default async function DwzArchivePage({ searchParams }: PageProps) {
   const t = await getTranslations("dwzArchive");
+  const format = await getFormat();
   const sp = await searchParams;
 
   const first = (key: string) => {
@@ -135,7 +137,7 @@ export default async function DwzArchivePage({ searchParams }: PageProps) {
                   <td className="num right">{tn.playerCount}</td>
                   <td>
                     {tn.finishedOn
-                      ? new Date(tn.finishedOn).toLocaleDateString()
+                      ? format.day(tn.finishedOn)
                       : "—"}
                   </td>
                 </tr>

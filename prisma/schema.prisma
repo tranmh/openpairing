@@ -9,6 +9,9 @@ datasource db {
 
 // ─── Enums ───────────────────────────────────────────────
 
+// One account for everything (docs/plans/one-account.md): ARBITER is every
+// ordinary account, ADMIN / SUPER_ADMIN administer the site. PLAYER and VIEWER
+// are former values, no longer written.
 enum UserRole {
   ADMIN
   ARBITER
@@ -182,6 +185,27 @@ enum TiebreakType {
   TEAM_DIRECT_ENCOUNTER
   // Berlin count summed over a team's matches (league tiebreak, docs/plans/team-leagues.md)
   TEAM_BERLIN
+  // Encounters (docs/plans/swiss-encounters.md): games won minus games lost.
+  // Put in front of the configured chain by the calculator when the
+  // tournament scores MATCH_THEN_GAME_DIFFERENCE; not offered in the config UI.
+  ENCOUNTER_GAME_DIFFERENCE
+}
+
+// Individual Swiss with several games per round (docs/plans/swiss-encounters.md).
+enum EncounterMode {
+  // All N games are played.
+  FIXED_GAMES
+  // The encounter ends once a player can no longer be caught up.
+  BEST_OF
+}
+
+enum EncounterScoring {
+  // Every single game scores.
+  GAMES
+  // Only the outcome of the encounter scores.
+  MATCH
+  // The outcome scores; the game difference decides first on equal points.
+  MATCH_THEN_GAME_DIFFERENCE
 }
 
 enum CategoryType {
@@ -196,6 +220,10 @@ enum RegistrationStatus {
   PENDING
   APPROVED
   REJECTED
+  // Taken back by the person who made it.
+  WITHDRAWN
+  // The tournament was full: waits for a place (src/lib/registration/waitlist.ts).
+  WAITLISTED
 }
 
 enum ResultEntryMode {
@@ -241,6 +269,12 @@ enum Chess960Mode {
   GAME
 }
 
+// How a WAM group plays: every pair once, or a small bracket per group.
+enum WamGameForm {
+  ROUND_ROBIN
+  KNOCKOUT
+}
+
 enum WamKoSeedingMethod {
   BY_GROUP_RANK
   BY_OVERALL
@@ -278,6 +312,9 @@ enum KoTiebreakPolicy {
   BLITZ_ARMAGEDDON
   // 2-game rapid block, then 2-game blitz, then Armageddon (FIDE World Cup style).
   FIDE_FULL
+  // A level match stays level: nobody wins (1-against-1 match only,
+  // `Tournament.isMatch`).
+  DRAW
 }
 
 enum KoTiebreakStage {
@@ -315,6 +352,17 @@ enum FeeStatus {
   WAIVED
   PAID
   UNPAID
+  REFUNDED
+}
+
+enum FeeMethod {
+  CASH
+  TRANSFER
+}
+
+enum ReceiptKind {
+  RECEIPT
+  CANCELLATION
 }
 
 enum MagicLinkScope {
@@ -357,6 +405,8 @@ enum ReminderKind {
   ONE_DAY
   // The tournament-completed mail (src/lib/notify/tournament-completed.ts).
   TOURNAMENT_COMPLETED
+  // The survey's link (src/lib/survey/mail.ts).
+  SURVEY
 }
 
 enum DisputeStatus {
@@ -526,8 +576,8 @@ model User {
   id                    String                   @id @default(cuid())
   email                 String                   @unique
   name                  String
-  // Phase C: nullable so PLAYER Users (passwordless via USER_AUTH magic-link)
-  // never carry a credential. ARBITER/ADMIN keep credentials login.
+  // Phase C: null for an account made by a tournament registration: it signs
+  // in through the USER_AUTH magic link until it sets a password.
   passwordHash          String?
   // Forces the user to change their password before they can navigate
   // anywhere except /account/change-password. Set to true when the
@@ -565,6 +615,7 @@ model User {
   claimedPlayerProfiles PlayerProfile[]
   resolvedDisputes      ResultDispute[]          @relation("DisputeResolver")
   players               Player[]
+  registrationsMade     Registration[]           @relation("RegisteredBy")
   auditEvents           TournamentAuditEvent[]
   adminAuditEvents      AdminAuditEvent[]        @relation("AdminAuditActor")
   events                Event[]
@@ -577,9 +628,12 @@ model User {
   postponementsDecided   PostponementRequest[]    @relation("PostponementDecider")
   squadEntriesApproved   SquadEntry[]             @relation("SquadEntryApprover")
   clubOfficials          ClubOfficial[]
+  clubMemberships        ClubMember[]
+  clubJoinRequests       ClubJoinRequest[]
   teamOfficials          TeamOfficial[]
   offlineActivities     OfflineActivity[]
   offlineUserStats      OfflineUserStatDaily[]
+  hallPlanTemplates HallPlanTemplate[]
 }
 
 // Personal API tokens (Bearer `opk_…`) for the REST API and the MCP endpoint
@@ -738,6 +792,8 @@ model Tournament {
   fideEventCode            String?
   federation               String?
   location                 String?
+  // German postal code of the venue, for the search nearby (src/lib/geo/).
+  postalCode               String?
   rounds                   Int                 @default(7)
   boardCount               Int                 @default(1)
   dateFrom                 DateTime?
@@ -758,6 +814,15 @@ model Tournament {
   fideRatingType           RatingListType      @default(FIDE_STANDARD)
   pointsForBye             Float               @default(1)
   pointsForRequestedBye    Float               @default(0.5)
+  // Encounters of an individual Swiss round (docs/plans/swiss-encounters.md).
+  // 1 game = one game per round, as ever; the other fields are then unread.
+  encounterGames           Int                 @default(1)
+  encounterMode            EncounterMode       @default(FIXED_GAMES)
+  encounterDrawsAllowed    Boolean             @default(true)
+  encounterPointsWin       Float               @default(1)
+  encounterPointsDraw      Float               @default(0.5)
+  encounterPointsLoss      Float               @default(0)
+  encounterScoring         EncounterScoring    @default(GAMES)
   matchPointsForBye        Int                 @default(0)
   replays                  Int                 @default(1)
   rrSortOrder              String              @default("rank")
@@ -814,6 +879,11 @@ model Tournament {
   isInviteOnly             Boolean             @default(false)
   registrationToken        String?             @unique
   registrationDeadline     DateTime?
+  // What a registration must state (src/lib/registration/requirements.ts):
+  // FIDE_ID, CLUB, BIRTH_YEAR, FEDERATION. Empty: name only.
+  registrationRequiredFields String[]          @default([])
+  // Self-registration closes at this many players. Null: no limit.
+  registrationMaxPlayers   Int?
   // Team tournaments only: lets a team captain submit a whole team (name +
   // roster in board order) via the public register page. Requires
   // registrationOpen too — see docs/plans/team-captain-registration.md.
@@ -828,8 +898,15 @@ model Tournament {
   disputeWindowMinutes     Int                 @default(60)
   entryFeeAmount           Decimal?            @db.Decimal(10, 2)
   defaultFeeStatus         FeeStatus           @default(UNPAID)
+  // Reduced prices beside entryFeeAmount, as JSON text (src/lib/fees/tiers.ts).
+  entryFeeTiers            String?
+  // The organiser's postal address, printed on receipts.
+  organizerAddress         String?
+  // Hotels of a tournament of several days, as JSON text (src/lib/accommodation/schema.ts).
+  accommodations           String?
   checkInEnabled           Boolean             @default(false)
   resultEntryMode          ResultEntryMode     @default(ARBITER_APPROVE)
+  wamGameForm              WamGameForm         @default(ROUND_ROBIN)
   wamKoEnabled             Boolean             @default(false)
   wamKoGamesPerMatch       Int                 @default(1)
   wamKoQualifyCount        Int?
@@ -840,6 +917,17 @@ model Tournament {
   koGamesPerMatch          Int                 @default(1)
   koSeedingMethod          KoSeedingMethod?
   koThirdPlaceMatch        Boolean             @default(false)
+  // Double elimination: everybody starts in the upper bracket. False: half of
+  // the field starts in the lower one (Player.koBracket, else the seeding).
+  koAllStartUpper          Boolean             @default(true)
+  // How many start in the upper / lower bracket when koAllStartUpper is off.
+  // Null: half and half (docs/plans/follow-up-stages-and-wam-groups.md).
+  koUpperStartCount        Int?
+  koLowerStartCount        Int?
+  // Double elimination: everybody who loses in the same upper round enters the
+  // lower bracket in the same round. False: a bracket begun before this rule
+  // keeps the pairing it started with (src/lib/knockout/round-dispatch.ts).
+  koDropTogether           Boolean             @default(true)
   koTotalRounds            Int?
   // Tied-KO-match playoff configuration. Existing tournaments default to
   // MANUAL (block on tie, arbiter resolves) so behaviour does not change
@@ -849,6 +937,34 @@ model Tournament {
   koTiebreakBlitzTime          String           @default("5+3")
   koTiebreakArmageddonWhiteTime String          @default("5+0")
   koTiebreakArmageddonBlackTime String          @default("4+0")
+  // Games per match of single bracket rounds, by round key
+  // (src/lib/knockout/round-games.ts): { "2": 4, "third": 2 }. NULL, or a round
+  // not named: koGamesPerMatch.
+  koRoundGames             Json?
+  // Every regular game of a match is played, also after it is decided.
+  koPlayAllGames           Boolean             @default(false)
+  // 1-against-1 match (docs/plans/match-formats.md): a knockout of exactly two
+  // players, one round. `matchFirstWhite`: FIRST | SECOND (by starting rank) | DRAW (by lot).
+  isMatch                  Boolean             @default(false)
+  matchFirstWhite          String              @default("FIRST")
+  // The sections of a match, JSON text `[{ format, timeControl, games, weight }]`
+  // (src/lib/match-format/sections.ts). NULL = one format, every game counts 1.
+  // `koRoundSections`: single bracket rounds that differ, keyed as `koRoundGames`.
+  // `encounterSections`: the same for the encounters of a Swiss round.
+  matchSections            String?
+  koRoundSections          String?
+  encounterSections        String?
+  // Several games per pairing also in round robin and WAM rounds. Set with
+  // round 1; false on tournaments from before (there only the Swiss rounds).
+  encounterInSchedule      Boolean             @default(false)
+  // The rounds in sections with a format and a weight each, JSON text
+  // `{ sections: [{ format, timeControl, rounds, weight }], restart }`
+  // (src/lib/round-phases/phases.ts). NULL = one format for all rounds.
+  roundPhases              String?
+  // Armageddon by bidding: both players bid a time for Black (at most
+  // koArmageddonMaxSeconds), the lower bid has Black with it and the draw odds.
+  koArmageddonBidding      Boolean             @default(false)
+  koArmageddonMaxSeconds   Int                 @default(300)
   // Policy for players without a usable rating (DWZ/Elo = 0). Default
   // ESTIMATE_REQUIRED matches the pre-existing preflight that blocks R1
   // generation; SORT_TO_END allows generation but auto-drops ratings-based
@@ -1040,6 +1156,12 @@ model Tournament {
   teams           Team[]
   roundsList      Round[]
   stages          Stage[]
+  // Further stages, each a tournament of its own (docs/plans/follow-up-stages-and-wam-groups.md).
+  followUps       TournamentFollowUp[]    @relation("FollowUpSource")
+  followUpOf      TournamentFollowUp?     @relation("FollowUpTarget")
+  followUpPlan    TournamentFollowUpPlan?
+  // Every further stage of this main tournament, direct or not (docs/plans/one-tournament-stages-weights-profile.md).
+  stageLinks      TournamentFollowUp[]    @relation("MainTournament")
   tiebreakConfigs TiebreakConfig[]
   categoryConfigs CategoryConfig[]
   roundSchedules  RoundSchedule[]
@@ -1048,6 +1170,11 @@ model Tournament {
   subgroups       Subgroup[]
   prizeConfigs    PrizeConfig[]
   registrations   Registration[]
+  waitlistEvents           WaitlistEvent[]
+  playerReports PlayerReport[]
+  hallPlan HallPlan?
+  scoreSheets ScoreSheet[]
+  survey Survey?
   teamRegistrations TeamRegistration[]
   magicLinkTokens MagicLinkToken[]
   checkIns        CheckIn[]
@@ -1059,6 +1186,8 @@ model Tournament {
   onlineGames     OnlineGame[]
   images          TournamentImage[]
   pushFollows     PushFollow[]
+  // The club this tournament belongs to, for the club's own rating.
+  clubTournament  ClubTournament?
 
   @@index([createdById])
   @@index([status])
@@ -1122,6 +1251,8 @@ model Player {
   boardNumberPair            Int?
   rankCorrection             Int?
   pointsAdd                  Float?
+  // Double elimination with a split start: the bracket the director put the
+  // player in, "WINNER" or "LOSER"; NULL = by the seeding.
   koBracket                  String?
   // Swiss subgroup (docs/plans/swiss-subgroup-pairing-preference.md): players
   // tied on points prefer opponents from the same subgroup. 0-or-1 group per
@@ -1132,12 +1263,20 @@ model Player {
   // materialised from (`SquadEntry.id`, by value — no foreign key: the
   // offline binary carries the player without the season's squad tables).
   squadEntryId               String?
+  // WAM: points added to the rating for the group draw only. Never shown
+  // outside the draw dialog: in the global omit of src/lib/db.ts.
+  wamRatingBoost             Int            @default(0)
   // Player journey bundle — per-player journey state
   registeredBy               Json? // { name, email, relationship: RegistrantRelationship }
   preferredLocale            String         @default("de")
   profileConsent             ProfileConsent @default(NONE)
   claimCode                  String?        @unique
   entryFeeStatus             FeeStatus      @default(UNPAID)
+  // The fee fixed at registration, why, and how it was paid (src/lib/fees/).
+  feeAmount                  Decimal?       @db.Decimal(10, 2)
+  feeTier                    Json?
+  feeMethod                  FeeMethod?
+  feePaidAt                  DateTime?
   withdrawnAt                DateTime?
   withdrawnReason            String?
   acceptedRulesVersion       String?
@@ -1158,6 +1297,7 @@ model Player {
   subgroup           Subgroup?        @relation(fields: [subgroupId], references: [id], onDelete: SetNull)
   teamMember         TeamMember?
   whitePairings      Pairing[]        @relation("WhitePlayer")
+  armageddonBids     ArmageddonBid[]
   blackPairings      Pairing[]        @relation("BlackPlayer")
   whiteBoardPairings BoardPairing[]   @relation("WhiteBoardPlayer")
   blackBoardPairings BoardPairing[]   @relation("BlackBoardPlayer")
@@ -1172,6 +1312,8 @@ model Player {
   uploadedImages     TournamentImage[]
   stageSlots         StageSlot[]
   pushFollows        PushFollow[]
+
+  playerReports PlayerReport[]
 
   @@index([tournamentId])
   @@index([tournamentId, active])
@@ -1310,10 +1452,170 @@ model LeagueClub {
   squadEntries  SquadEntry[]
   officials     ClubOfficial[]
   invites       LeagueInvite[]
+  // The club's own rating (docs/plans/club-rating.md).
+  members            ClubMember[]
+  joinRequests       ClubJoinRequest[]
+  ratingSettings     ClubRatingSettings?
+  ratingTournaments  ClubTournament[]
+  memberGames        ClubGame[]
 
   @@index([createdById])
   @@index([name])
   @@index([zps])
+}
+
+// ── Club rating (docs/plans/club-rating.md) ────────────────────────────────
+//
+// A rating that counts within one club only. Nothing derived is stored: the
+// ratings and their history are computed from the settings and every counting
+// game in order of time (src/lib/club-rating/), so a corrected result or a
+// changed setting needs no recalculation job. Server-only tables: not part of
+// a tournament's backup or of the offline payload.
+
+enum ClubRatingVariant {
+  PER_MODE // one rating per time control
+  COMBINED // one rating, each time control weighted
+}
+
+enum ClubGameConfirmation {
+  OPPONENT // counts once the opponent confirms (an admin for one without an account)
+  IMMEDIATE // counts at once, the opponent may object
+  ADMIN // counts once a club admin confirms
+}
+
+enum ClubGameStatus {
+  PENDING
+  CONFIRMED // the only status that counts
+  DISPUTED // the opponent objected: an admin decides
+  REJECTED
+}
+
+// No row = the defaults of src/lib/club-rating/settings.ts (the same values).
+model ClubRatingSettings {
+  startRating      Int                  @default(1500)
+  kFactor          Float                @default(20)
+  variant          ClubRatingVariant    @default(PER_MODE)
+  // COMBINED only: multiplied with the K-factor.
+  weightStandard   Float                @default(1)
+  weightRapid      Float                @default(1)
+  weightBlitz      Float                @default(1)
+  gameConfirmation ClubGameConfirmation @default(OPPONENT)
+  updatedAt        DateTime             @updatedAt
+
+  club   LeagueClub @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId String     @id
+}
+
+// A member of a club. `userId`: the account the member linked through their
+// invitation link (none: the admins enter and confirm for them). `active`
+// false = left the club; the row stays for the games of the others.
+model ClubMember {
+  id              String    @id @default(cuid())
+  name            String
+  fideId          String?
+  nationalId      String?
+  active          Boolean   @default(true)
+  // The open invitation link (sha256 of the token), cleared when used.
+  inviteTokenHash String?   @unique
+  inviteExpiresAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  club       LeagueClub @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId     String
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId     String?
+  whiteGames ClubGame[] @relation("ClubGameWhite")
+  blackGames ClubGame[] @relation("ClubGameBlack")
+
+  @@unique([clubId, userId])
+  @@index([userId])
+}
+
+enum ClubJoinStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+// An account's request to join a club. One row per club and account: asking
+// again opens the same row, so there is never more than one open request.
+model ClubJoinRequest {
+  id          String         @id @default(cuid())
+  message     String?
+  status      ClubJoinStatus @default(PENDING)
+  requestedAt DateTime       @default(now())
+  decidedAt   DateTime?
+
+  club   LeagueClub @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId String
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@unique([clubId, userId])
+  @@index([userId])
+}
+
+// A tournament of the club, and whether its games count for the club rating.
+model ClubTournament {
+  id              String   @id @default(cuid())
+  countsForRating Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  club         LeagueClub             @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId       String
+  tournament   Tournament             @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String                 @unique
+  players      ClubTournamentPlayer[]
+
+  @@index([clubId])
+}
+
+// An admin's assignment of a tournament player to a member, before the
+// automatic match (account, FIDE id, national id, name). `memberId` null = no
+// member. Both by value: a restore replaces the player rows with the same ids.
+model ClubTournamentPlayer {
+  playerId String
+  memberId String?
+
+  clubTournament   ClubTournament @relation(fields: [clubTournamentId], references: [id], onDelete: Cascade)
+  clubTournamentId String
+
+  @@id([clubTournamentId, playerId])
+}
+
+// A game two members played outside a tournament.
+model ClubGame {
+  id                String               @id @default(cuid())
+  mode              TimeControlType
+  // WHITE_WIN, BLACK_WIN or DRAW only (src/lib/validations/club-rating.ts).
+  result            GameResult
+  playedAt          DateTime             @db.Date
+  status            ClubGameStatus
+  // The club's rule when the game was entered: a later change of the setting
+  // does not touch the games already entered.
+  confirmation      ClubGameConfirmation
+  createdByMemberId String
+  // The admin who decided last (no foreign key); set = the opponent's objection is used up.
+  decidedById       String?
+  decidedAt         DateTime?
+  disputeReason     String?
+  // Raised by every change: a confirmation names the version it saw.
+  revision          Int                  @default(1)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  club          LeagueClub @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId        String
+  whiteMember   ClubMember @relation("ClubGameWhite", fields: [whiteMemberId], references: [id], onDelete: Cascade)
+  whiteMemberId String
+  blackMember   ClubMember @relation("ClubGameBlack", fields: [blackMemberId], references: [id], onDelete: Cascade)
+  blackMemberId String
+
+  @@index([clubId, status, playedAt])
+  @@index([whiteMemberId])
+  @@index([blackMemberId])
 }
 
 // A playing venue of a league club, numbered within the club ("Spiellokal 1").
@@ -1416,6 +1718,10 @@ model RoundSchedule {
   centralVenueNumber  Int?
   centralVenueName    String?
   centralVenueAddress String?
+  // The round clock (docs/plans/tournament-day.md): the grace period (null: as
+  // the round before), and since when the clock is stopped.
+  graceMinutes        Int?
+  pausedAt            DateTime?
   updatedAt           DateTime   @default(now()) @updatedAt
 
   tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
@@ -1423,6 +1729,23 @@ model RoundSchedule {
 
   @@unique([tournamentId, roundNumber])
   @@index([centralVenueId])
+}
+
+// A player's bid for Black in an Armageddon (docs/plans/knockout-live-tree.md):
+// the time, in seconds, they would play Black with. Secret until both have bid.
+model ArmageddonBid {
+  id        String   @id @default(cuid())
+  seconds   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pairing   Pairing @relation(fields: [pairingId], references: [id], onDelete: Cascade)
+  pairingId String
+  player    Player  @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  playerId  String
+
+  @@unique([pairingId, playerId])
+  @@index([playerId])
 }
 
 model Pairing {
@@ -1434,6 +1757,17 @@ model Pairing {
   koMatchNumber Int?
   // Chess960 GAME mode: Scharnagl number drawn for this game (0..959).
   chess960Sp    Int?
+  // Encounter of an individual Swiss round: the GameResult of every single
+  // game (index 0 = game 1), read from this row's white player's side whatever
+  // colour they had in that game. NULL = no game entered / an ordinary pairing.
+  // `result` stays NOT_PLAYED until the encounter is over, then holds its outcome.
+  encounterResults Json?
+  // The section of a match this game belongs to (docs/plans/match-formats.md):
+  // its format, time control and the factor its points count with in the match
+  // score. NULL = the tournament's format, factor 1.
+  gameFormat      TimeControlType?
+  gameTimeControl String?
+  gameWeight      Float?
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -1447,6 +1781,7 @@ model Pairing {
   disputes          ResultDispute[]
   broadcastGame     BroadcastGame?
   onlineGame        OnlineGame?
+  armageddonBids    ArmageddonBid[]
 
   @@index([roundId])
   @@index([roundId, boardNumber])
@@ -1468,6 +1803,12 @@ model TeamPairing {
   matchNumber   Int
   koBracketSlot Int?
   koMatchNumber Int?
+  // The section of a match this game belongs to (docs/plans/match-formats.md):
+  // its format, time control and the factor its points count with in the match
+  // score. NULL = the tournament's format, factor 1.
+  gameFormat      TimeControlType?
+  gameTimeControl String?
+  gameWeight      Float?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -2622,6 +2963,25 @@ model Registration {
   rejectionNote String?
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
+  // Result of the FIDE ID check: OK, NAME_DIFFERS or UNCHECKED; null: no ID given.
+  fideCheck     String?
+  // SHA-256 of the token in the personal link of a registration without account.
+  manageTokenHash String?          @unique
+
+  // The account that made the registration (for itself or for somebody else).
+  registeredBy       User?   @relation("RegisteredBy", fields: [registeredByUserId], references: [id], onDelete: SetNull)
+  registeredByUserId String?
+
+  // Waiting list: the order, when a place came up, what became of the mail
+  // about it (PENDING, SENT, FAILED) and the token of that mail's link.
+  waitlistPosition   Int?
+  promotedAt         DateTime?
+  promotionMail      String?
+  promotionTokenHash String?   @unique
+  // The entry fee fixed when the registration was made, and why
+  // (src/lib/fees/tiers.ts). Null: the tournament had none.
+  feeAmount          Decimal?  @db.Decimal(10, 2)
+  feeTier            Json?
 
   tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
   tournamentId String
@@ -2630,6 +2990,174 @@ model Registration {
 
   @@index([tournamentId, status])
   @@index([email, tournamentId])
+  @@index([registeredByUserId])
+}
+
+// What happened on a tournament's waiting list (src/lib/registration/waitlist.ts).
+/// A player's word to the arbiter about a round (docs/plans/tournament-day.md).
+model PlayerReport {
+  id           String     @id @default(cuid())
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String
+  player       Player     @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  playerId     String
+  roundNumber  Int?
+  // The game it is about: a Pairing or a BoardPairing.
+  gameId       String?
+  // LATE, CANCEL, WITHDRAW
+  kind         String
+  // LATE: minutes after the start of the round.
+  minutes      Int?
+  // For the arbiter only.
+  reason       String?
+  // OPEN, DONE, REVOKED
+  status       String     @default("OPEN")
+  handledBy    String?
+  handledAt    DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([tournamentId, status])
+  @@index([playerId])
+}
+
+/// Where the tables stand (docs/plans/tournament-day.md). `layout`: src/lib/hall/plan.ts.
+model HallPlan {
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String     @id
+  layout       Json
+  updatedAt    DateTime   @updatedAt
+}
+
+/// The moves of a game as its player wrote them down (docs/plans/score-sheets-dwz-surveys-readability.md).
+/// Public only while `publishedAt` is set. Never changes a result.
+model ScoreSheet {
+  id           String     @id @default(cuid())
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String
+  // No relation: the rows outlive a restore, which writes the players anew
+  // (src/lib/score-sheets/relink.ts).
+  playerId     String
+  // A Pairing or a BoardPairing, and the number of the game in an encounter.
+  gameId       String
+  gameNo       Int        @default(1)
+  roundNumber  Int
+  // de, en
+  letters      String     @default("de")
+  // [{ text, san, unsure }]: src/lib/score-sheets/notation.ts
+  moves        Json       @default("[]")
+  // What the sheet says: 1-0, 0-1, 1/2-1/2.
+  resultTag    String?
+  // Set by the player's confirmation, with the PGN of what was confirmed.
+  publishedAt  DateTime?
+  pgn          String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  photos ScoreSheetPhoto[]
+
+  @@unique([playerId, gameId, gameNo])
+  @@index([tournamentId, publishedAt])
+}
+
+/// For the player and the arbiter only.
+model ScoreSheetPhoto {
+  id           String     @id @default(cuid())
+  scoreSheet   ScoreSheet @relation(fields: [scoreSheetId], references: [id], onDelete: Cascade)
+  scoreSheetId String
+  storageKey   String
+  createdAt    DateTime   @default(now())
+
+  @@index([scoreSheetId])
+}
+
+/// The questions after a tournament. `questions`: src/lib/survey/questions.ts.
+model Survey {
+  id           String     @id @default(cuid())
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String     @unique
+  questions    Json
+  updatedAt    DateTime   @updatedAt
+
+  participants SurveyParticipant[]
+  answers      SurveyAnswer[]
+}
+
+/// Who took part. No time and no link to the answer: it could tell whose it is.
+model SurveyParticipant {
+  survey   Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  surveyId String
+  // No relation, as ScoreSheet.
+  playerId String
+
+  @@id([surveyId, playerId])
+}
+
+/// What was answered. The id is random (a cuid carries the time).
+model SurveyAnswer {
+  id       String @id @default(uuid())
+  survey   Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  surveyId String
+  answers  Json
+
+  @@index([surveyId])
+}
+
+/// A hall plan an account keeps for its next tournaments.
+model HallPlanTemplate {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  name      String
+  layout    Json
+  createdAt DateTime @default(now())
+
+  @@unique([userId, name])
+}
+
+model WaitlistEvent {
+  id             String     @id @default(cuid())
+  tournament     Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId   String
+  registrationId String
+  name           String
+  // JOINED, PROMOTED, PROMOTED_BY_STAFF, MOVED, LEFT, MAIL_FAILED
+  kind           String
+  // Who did it: an account's name; null: the system or the player.
+  actor          String?
+  createdAt      DateTime   @default(now())
+
+  @@index([tournamentId, createdAt])
+}
+
+// A finished document: a row is never changed (a trigger refuses every UPDATE)
+// and survives its tournament, so it links nothing by foreign key.
+model Receipt {
+  id           String      @id @default(cuid())
+  issuerId     String
+  year         Int
+  number       Int
+  kind         ReceiptKind @default(RECEIPT)
+  // The receipt a cancellation takes back.
+  cancelsId    String?     @unique
+  tournamentId String
+  playerId     String
+  // Everything printed on it (src/lib/fees/receipt.ts).
+  content      Json
+  createdAt    DateTime    @default(now())
+
+  @@unique([issuerId, year, number])
+  @@index([tournamentId])
+  @@index([playerId])
+}
+
+// The last receipt number of an organiser's year, raised in the transaction
+// that writes the receipt: no gaps.
+model ReceiptCounter {
+  issuerId String
+  year     Int
+  last     Int
+
+  @@id([issuerId, year])
 }
 
 // A team captain's whole-team submission (team tournaments only). teamData is
@@ -3241,4 +3769,43 @@ model PushFollow {
   @@index([tournamentId])
   @@index([playerId])
   @@index([teamId])
+}
+
+/// A further stage (a final) of a tournament: a row of Tournament that takes
+/// its entrants from the source's table and belongs to the main tournament
+/// (docs/plans/one-tournament-stages-weights-profile.md). Shown inside it only.
+model TournamentFollowUp {
+  id        String    @id @default(cuid())
+  /// Order of the finals of one source.
+  position  Int
+  /// When the entrants were last transferred.
+  filledAt  DateTime?
+  /// Who came from the source: { source entrant id: entrant id here }.
+  entrants  Json      @default("{}")
+  /// The stage's number in the main tournament, whose first stage is 1: the public address is "<main slug>~<number>".
+  number    Int
+  /// The address the stage had as a tournament of its own; redirects.
+  formerSlug String?  @unique
+  /// Boards before this stage's first one: stages played at the same time never share a board. Null: counts from 1.
+  boardOffset Int?
+  createdAt DateTime  @default(now())
+
+  main     Tournament @relation("MainTournament", fields: [mainId], references: [id], onDelete: Cascade)
+  mainId   String
+  source   Tournament @relation("FollowUpSource", fields: [sourceId], references: [id], onDelete: Cascade)
+  sourceId String
+  target   Tournament @relation("FollowUpTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  targetId String     @unique
+
+  @@unique([mainId, number])
+  @@index([sourceId, position])
+}
+
+/// Which places of a tournament go into which final.
+model TournamentFollowUpPlan {
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  tournamentId String     @id
+  /// [{ from, to, targetId | null (eliminated), bracket? }] (src/lib/follow-up/rules.ts)
+  rules        Json       @default("[]")
+  updatedAt    DateTime   @updatedAt
 }

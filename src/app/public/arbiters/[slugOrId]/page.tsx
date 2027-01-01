@@ -1,3 +1,4 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus } from "@/lib/main-tournament/where";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -84,7 +85,8 @@ export default async function PublicArbiterPage({
       ? { kind: "canonical" as const, userId: resolved.user.id }
       : { kind: "stub" as const, aliasId: resolved.alias.id };
 
-  const arbiterWhere = await getArbiterTournamentWhere(scope);
+  // Published tournaments only, as the page's API routes.
+  const arbiterWhere = { AND: [await getArbiterTournamentWhere(scope), LISTED_TOURNAMENT_WHERE] };
 
   // Aggregate stats and the first page of tournaments — initial-render data
   // for the server component.
@@ -136,6 +138,7 @@ export default async function PublicArbiterPage({
         name: true,
         type: true,
         status: true,
+        ...WHOLE_STATUS_SELECT,
         location: true,
         latitude: true,
         longitude: true,
@@ -161,7 +164,7 @@ export default async function PublicArbiterPage({
       id: t.id,
       name: t.name,
       type: t.type,
-      status: t.status,
+      status: wholeStatus(t),
       location: t.location,
       latitude: t.latitude,
       longitude: t.longitude,
@@ -269,7 +272,7 @@ export default async function PublicArbiterPage({
             : t("discovery.tournamentsHeading")}
         </h2>
         {total === 0 ? (
-          <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
             {t("discovery.noTournamentsYet")}
           </p>
         ) : (

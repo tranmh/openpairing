@@ -27,7 +27,7 @@ const CHECKBOX_ROW: React.CSSProperties = {
   gap: 10,
   alignItems: "center",
   padding: "6px 0",
-  fontSize: 14,
+  fontSize: "0.875rem",
 };
 
 export function KioskSetupForm({
@@ -114,7 +114,7 @@ export function KioskSetupForm({
       data-testid="kiosk-setup-form"
     >
       <div className="bg-form-card">
-        <h4>{t("setupViews")}</h4>
+        <h2>{t("setupViews")}</h2>
         <div className="bg-grid-2">
           {BUILTIN_TOKENS.filter((tok) => supportedBuiltins.includes(tok)).map(
             (tok) => (
@@ -132,8 +132,8 @@ export function KioskSetupForm({
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("externalUrls")}</h4>
-        <p style={{ color: "var(--bg-muted)", fontSize: 12, margin: "0 0 10px" }}>
+        <h2>{t("externalUrls")}</h2>
+        <p style={{ color: "var(--bg-muted)", fontSize: "0.75rem", margin: "0 0 10px" }}>
           {t("externalUrlsHelp")}
         </p>
         <div style={{ display: "flex", gap: 8 }}>
@@ -174,7 +174,7 @@ export function KioskSetupForm({
                   background: "var(--bg-bg2)",
                   border: "1px solid var(--bg-rule)",
                   padding: "6px 12px",
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <span className="mono" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
@@ -196,7 +196,7 @@ export function KioskSetupForm({
       </div>
 
       <div className="bg-form-card">
-        <h4>{t("setupBehavior")}</h4>
+        <h2>{t("setupBehavior")}</h2>
         <label style={{ ...CHECKBOX_ROW, marginBottom: 4 }}>
           <input
             type="checkbox"
@@ -248,7 +248,7 @@ export function KioskSetupForm({
           />
           {t("allowSubmit")}
           {isTeamTournament && (
-            <span style={{ color: "var(--bg-muted)", fontSize: 12 }}>
+            <span style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>
               ({t("submitNotAvailableForTeam")})
             </span>
           )}

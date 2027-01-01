@@ -29,20 +29,26 @@ export function calculatePerformance(
 
   let totalRating = 0;
   let totalScore = 0;
+  // An encounter counts with each game played (`OpponentResult.games`).
+  let gameCount = 0;
 
   for (const opp of nonForfeit) {
     const oppData = ctx.players.get(opp.opponentId);
     if (!oppData) continue;
     const raw = effectiveRating(oppData, ctx.tournament.sortingDisplay);
-    totalRating += applyUnratedPolicy(raw, policy);
+    const games = (opp.games ?? [opp]).filter((g) => !g.isForfeit);
+    totalRating += applyUnratedPolicy(raw, policy) * games.length;
+    gameCount += games.length;
     // Use the normalized 1/0.5/0 result — never the tournament-scaled score,
     // which would push scorePercent above 1 and inflate the performance rating.
-    totalScore += opp.gameScore;
+    for (const game of games) totalScore += game.gameScore;
   }
 
+  if (gameCount === 0) return 0;
+
   // ARO rounded half up (art. 10.1); the table's dp is a whole number.
-  const aro = Math.floor(totalRating / nonForfeit.length + 0.5);
-  return aro + getRatingDifference(totalScore / nonForfeit.length);
+  const aro = Math.floor(totalRating / gameCount + 0.5);
+  return aro + getRatingDifference(totalScore / gameCount);
 }
 
 /**

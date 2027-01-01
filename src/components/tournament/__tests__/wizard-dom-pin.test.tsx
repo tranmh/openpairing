@@ -30,8 +30,9 @@ import React from "react";
  *    `<label for>`; those cells were regenerated deliberately. The diff was
  *    checked markup-against-markup: the added attributes are its only change.
  *
- *    The wizard still STARTS in classic mode, so step 3 is the format step and
- *    the pipeline builder never appears until the card is clicked.
+ * 4. The steps became basics, mode and stages, formats, registration, summary
+ *    (docs/plans/one-tournament-stages-weights-profile.md, 3): every cell was
+ *    regenerated deliberately.
  *
  * There is no jsdom/@testing-library in this repo (see convert-type-button.test.ts
  * header), so components are rendered with react-dom/server's
@@ -70,7 +71,7 @@ const ALL_TYPES = [
   "KNOCKOUT_TEAM",
 ] as const;
 
-const ALL_STEPS = ["type", "basics", "format", "scoring", "review"] as const;
+const ALL_STEPS = ["basics", "type", "scoring", "registration", "review"] as const;
 
 /**
  * Replace React's auto-generated `useId()` values (Base UI derives its
@@ -117,10 +118,10 @@ beforeEach(() => {
   defaultsOverride.type = "SWISS";
 });
 
-describe("TournamentWizard — format step DOM (extraction surface)", () => {
+describe("TournamentWizard — mode step DOM (type cards, format, stages)", () => {
   for (const type of ALL_TYPES) {
-    it(`renders the format step for ${type} unchanged by the stage-config-fields extraction`, async () => {
-      const html = await renderWizard(type, "format");
+    it(`renders the mode step for ${type}`, async () => {
+      const html = await renderWizard(type, "type");
       expect(cardOnly(html)).toMatchSnapshot();
     });
   }

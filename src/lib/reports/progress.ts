@@ -13,7 +13,10 @@
 import { rowHasDeduction, type LeagueTableNote } from "@/lib/league/table-notes";
 import type { GameResult, PairingsAccordingTo } from "@/generated/prisma/client";
 import { formatResultCompact, formatScore } from "./format";
-import { getPlayerScore, isForfeit } from "@/lib/tiebreak/score";
+import { isForfeit } from "@/lib/tiebreak/score";
+import { rowPoints } from "@/lib/tiebreak/round-points";
+import type { EncounterConfig } from "@/lib/encounter/config";
+import { encounterScoreFor } from "@/lib/encounter/display";
 import {
   creditsUnplayed,
   teamMatchCredits,
@@ -52,10 +55,15 @@ export interface ProgressRoundInput {
   roundNumber: number;
   /** Written with a whole schedule (`isScheduledRound`); absent = paired on its own. */
   scheduled?: boolean;
+  /** A round of encounters (`RoundData.encounter`): scored by `ProgressOptions.encounter`. */
+  encounter?: boolean;
+  /** The weight of the round's section (`RoundData.weight`). */
+  weight?: number;
   pairings: readonly {
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: GameResult | string;
+    encounterResults?: unknown;
   }[];
 }
 
@@ -75,7 +83,7 @@ export interface ProgressCell {
   opponentPosition: number | null;
   /** Colour played; null for byes and empty rounds. */
   color: "white" | "black" | null;
-  /** Compact result symbol ("1", "½", "0", "+", "-", or "" when absent). */
+  /** Compact result symbol ("1", "½", "0", "+", "-", or "" when absent); an encounter's score "(2:1)". */
   result: string;
   /** Points credited this round on the tournament's scoring scale. */
   points: number;
@@ -104,6 +112,8 @@ export interface ProgressTable {
 
 export interface ProgressOptions {
   pairingsAccordingTo?: PairingsAccordingTo | null;
+  /** Several games per Swiss round (docs/plans/swiss-encounters.md). */
+  encounter?: EncounterConfig | null;
   /**
    * Withdrawn player → last round whose byes / forfeits count, as the
    * standings used them (`resolveCreditCutoffs`). Absent: derived from `rounds`.
@@ -123,7 +133,7 @@ export function buildProgressTable(
   rounds: ProgressRoundInput[],
   options: ProgressOptions = {},
 ): ProgressTable {
-  const { pairingsAccordingTo } = options;
+  const scale = { pairingsAccordingTo: options.pairingsAccordingTo, encounter: options.encounter ?? undefined };
   const sortedRounds = [...rounds].sort((a, b) => a.roundNumber - b.roundNumber);
   const creditCutoffs =
     options.creditCutoffs ??
@@ -176,7 +186,7 @@ export function buildProgressTable(
 
       // Same credit rule as buildContext: a withdrawn player keeps every game
       // and the byes / forfeits before the withdrawal, none after it.
-      const raw = getPlayerScore(result, isWhite, pairingsAccordingTo);
+      const raw = rowPoints(scale, round, { ...pairing, result }, isWhite);
       const cutoff = input.withdrawn ? creditCutoffs.get(row.playerId) : undefined;
       const points = creditsUnplayed(result, round.roundNumber, cutoff) ? raw : 0;
       cumulative += points;
@@ -197,13 +207,15 @@ export function buildProgressTable(
 
       const forfeitLike = isForfeit(result) || result === "NOT_PLAYED";
       const perspective = isWhite ? "white" : "black";
+      const encounterScore = encounterScoreFor(pairing, isWhite);
       row.cells.push({
         roundNumber: round.roundNumber,
         kind: forfeitLike ? "forfeit" : "game",
         opponentId,
         opponentPosition: position.get(opponentId) ?? null,
         color: perspective,
-        result: result === "NOT_PLAYED" ? "-" : formatResultCompact(result, perspective),
+        result:
+          result === "NOT_PLAYED" ? "-" : encounterScore ? `(${encounterScore})` : formatResultCompact(result, perspective),
         points,
         cumulative,
       });

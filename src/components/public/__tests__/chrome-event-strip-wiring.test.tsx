@@ -10,6 +10,8 @@ import type { ReactElement } from "react";
 
 const mockRoundFindMany = vi.fn();
 const mockImageGroupBy = vi.fn();
+// The planned rounds of a tournament in setup: not under test here.
+vi.mock("@/lib/load-planned-rounds", () => ({ loadPlannedRounds: async () => null }));
 vi.mock("@/lib/db", () => ({
   db: {
     tournamentImage: {
@@ -19,6 +21,7 @@ vi.mock("@/lib/db", () => ({
     },
     round: { findMany: (...a: unknown[]) => mockRoundFindMany(...a) },
     // No knockout stage anywhere (hasKnockoutBracket, loadPublicSiblingFlags).
+    hallPlan: { findUnique: async () => null },
     stage: { count: async () => 0, findMany: async () => [] },
   },
 }));

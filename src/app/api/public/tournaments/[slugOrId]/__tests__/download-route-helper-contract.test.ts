@@ -17,6 +17,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { notFound } from "next/navigation";
 
+vi.mock("@/lib/score-sheets/store", () => ({ loadPublishedGames: async () => [], hasPublishedGames: async () => false }));
 vi.mock("@/lib/notify/notify-admin", () => ({
   notifyAdmin: vi.fn(async () => undefined),
 }));

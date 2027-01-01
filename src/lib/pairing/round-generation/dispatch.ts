@@ -1,5 +1,6 @@
 import type { NextResponse } from "next/server";
 import type { BlockInstance } from "@/lib/blocks/response";
+import { stampPlan } from "@/lib/match-format/stamp";
 import { isSystem } from "@/lib/tournament-types";
 import { answeredBlock } from "./block-answer";
 import type { RoundGenerationContext } from "./context";
@@ -11,6 +12,7 @@ import { persistPlacementRound, planPlacementRound } from "./placement";
 import { persistPlayoffRoundRobinRounds, planPlayoffRoundRobinRounds } from "./playoff-round-robin";
 import { persistRoundRobinRounds, planRoundRobinRounds } from "./round-robin";
 import { persistRoundRobinTeamRounds, planRoundRobinTeamRounds } from "./rr-team";
+import { seatPlanned } from "./seat-plan";
 import { persistSwissRound, planSwissRound } from "./swiss";
 import { persistSwissTeamRound, planSwissTeamRound } from "./swiss-team";
 import { persistWamRounds, planWamRounds } from "./wam";
@@ -27,8 +29,20 @@ import { persistWamRounds, planWamRounds } from "./wam";
  * for a multi-stage pipeline. SWISS is the fallthrough — the prelude's type
  * guard makes it the only remaining system. A hand-made round (`?manual=1`)
  * is one generator for every system (manual.ts).
+ *
+ * Every game of a match of several formats gets its section (match-format/stamp.ts).
+ *
+ * The finished plan gets its boards last (seat-plan.ts): one per knockout
+ * match, the players' fixed boards respected, the match for third place beside
+ * the final. The prelude always loads `fixedBoards`; a context without them keeps
+ * the generator's own numbers.
  */
-export function planRoundGeneration(ctx: RoundGenerationContext): Promise<PlanResult> {
+export async function planRoundGeneration(ctx: RoundGenerationContext): Promise<PlanResult> {
+  const planned = stampPlan(await planByStageSystem(ctx), ctx.tournament, ctx.activeStage.pairingSystem);
+  return ctx.checkOnly || !ctx.fixedBoards ? planned : seatPlanned(planned, ctx.fixedBoards, { tournamentId: ctx.id, stageId: ctx.activeStage?.id, tournament: ctx.tournament });
+}
+
+function planByStageSystem(ctx: RoundGenerationContext): Promise<PlanResult> {
   if (ctx.manual) return planManualRound(ctx);
   if (ctx.isPlayoffRoundRobin) return planPlayoffRoundRobinRounds(ctx);
   if (isSystem(ctx.stageSystem, "ROUND_ROBIN")) return planRoundRobinRounds(ctx);

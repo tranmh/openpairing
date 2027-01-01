@@ -7,6 +7,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/auth-helpers", () => ({
   requireArbiterOrAdmin: vi.fn(),
+  requireAuth: vi.fn(),
+  officialSessionRefusal: vi.fn(async () => null),
   requireLeagueClubAccess: vi.fn(),
   // Phase 5: the club's data and venues also open to its admins (the guard's own tests: officials-guards.pglite.test.ts).
   requireClubOfficialAccess: vi.fn(),
@@ -14,7 +16,7 @@ vi.mock("@/lib/auth-helpers", () => ({
 }));
 vi.mock("@/lib/db", () => {
   const db = {
-    leagueClub: { create: vi.fn(), update: vi.fn(), delete: vi.fn(), findUnique: vi.fn(), findMany: vi.fn(), count: vi.fn() },
+    leagueClub: { create: vi.fn(), findFirst: vi.fn(async () => null), update: vi.fn(), delete: vi.fn(), findUnique: vi.fn(), findMany: vi.fn(), count: vi.fn() },
     clubVenue: { findMany: vi.fn(), create: vi.fn(), updateMany: vi.fn(), deleteMany: vi.fn(), findUnique: vi.fn() },
     team: { count: vi.fn(), findMany: vi.fn(async () => []) },
     clubOfficial: { findMany: vi.fn(async () => []) },
@@ -25,9 +27,11 @@ vi.mock("@/lib/db", () => {
   return { db };
 });
 
+vi.mock("@/lib/league/officials-route", async (original) => ({ ...(await original<object>()), auditClubOfficial: vi.fn() }));
+
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { requireArbiterOrAdmin, requireClubOfficialAccess, requireLeagueClubAccess } from "@/lib/auth-helpers";
+import { requireArbiterOrAdmin, requireAuth, requireClubOfficialAccess, requireLeagueClubAccess } from "@/lib/auth-helpers";
 import { GET as listClubs, POST as createClub } from "../clubs/route";
 import { DELETE as deleteClub, GET as getClub, PUT as updateClub } from "../clubs/[id]/route";
 import { POST as addVenue } from "../clubs/[id]/venues/route";
@@ -41,6 +45,7 @@ const json = (url: string, method: string, body: unknown) =>
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(requireArbiterOrAdmin).mockResolvedValue(arbiter as never);
+  vi.mocked(requireAuth).mockResolvedValue(arbiter as never);
   vi.mocked(requireLeagueClubAccess).mockResolvedValue({ session: arbiter.session, club: { id: "c1", createdById: "u1" } } as never);
   vi.mocked(requireClubOfficialAccess).mockResolvedValue({ ...arbiter, club: { id: "c1", createdById: "u1" }, via: "owner" } as never);
 });
@@ -83,6 +88,9 @@ describe("GET / POST /api/league/clubs", () => {
       zps: "C0505",
       contactEmail: null,
       createdById: "u1",
+      // Who creates a club is a member and its admin.
+      members: { create: { userId: "u1" } },
+      officials: { create: { userId: "u1", role: "CLUB_ADMIN" } },
     });
   });
 

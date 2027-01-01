@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -84,6 +85,8 @@ function TeamClubBody({
 }) {
   const t = useTranslations("league");
   const tc = useTranslations("common");
+  // The clubs to choose from are the ones created in the app.
+  const tClubs = useTranslations("clubs");
   const ids = useId();
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<ClubOption[]>([]);
@@ -167,7 +170,7 @@ function TeamClubBody({
             {shown.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
-                {c.zps ? ` (${c.zps})` : ""}
+                {c.zps ? ` (${c.zps})` : ""} – {tClubs("badgeGroup")}
               </option>
             ))}
           </select>
@@ -175,6 +178,10 @@ function TeamClubBody({
             <small className="text-muted-foreground">{t("teamClub.moreMatches", { shown: options.length, total })}</small>
           )}
         </label>
+        {/* A new tab: the dialog's choices stay; the new club is found by the search. */}
+        <Link href="/league/clubs/new" target="_blank" className="inline-block font-medium underline" data-testid="team-club-new">
+          {t("clubs.create")}
+        </Link>
         <label className="block" htmlFor={`${ids}-number`}>
           {t("teamClub.number")}
           <select id={`${ids}-number`} className="bg-input" disabled={!clubId} {...register("clubTeamNumber")}>
@@ -211,7 +218,7 @@ function TeamClubBody({
               {shownSecond.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
-                  {c.zps ? ` (${c.zps})` : ""}
+                  {c.zps ? ` (${c.zps})` : ""} – {tClubs("badgeGroup")}
                 </option>
               ))}
             </select>

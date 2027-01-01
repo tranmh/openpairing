@@ -5,17 +5,20 @@
  * second-step guards, and the batched dashboard resolver that must agree
  * with the per-tournament one.
  *
- * The matrix is the role table of CLAUDE.md / docs/plans/role-separation.md
- * and docs/plans/multi-arbiter-permissions.md, worked out by hand:
+ * The matrix is the role table of CLAUDE.md / docs/plans/one-account.md and
+ * docs/plans/multi-arbiter-permissions.md, worked out by hand:
  *
  *   caller                     permission     read access
  *   ADMIN / SUPER_ADMIN        OWNER          OWNER        (any tournament)
- *   ARBITER, creator           OWNER          OWNER
- *   ARBITER, FULL row          FULL           FULL
- *   ARBITER, OPERATIONS row    OPERATIONS     OPERATIONS
- *   ARBITER, no row            null           READ_ONLY
- *   PLAYER / VIEWER / unknown  null           null         (even with a row,
+ *   account, creator           OWNER          OWNER
+ *   account, FULL row          FULL           FULL
+ *   account, OPERATIONS row    OPERATIONS     OPERATIONS
+ *   account, no row            null           null
+ *   unknown role               null           null         (even with a row,
  *                                                           even as creator)
+ *
+ * An ordinary account is stored as ARBITER; PLAYER and VIEWER (sessions from
+ * before the migration) are the same.
  */
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
@@ -48,11 +51,11 @@ const ROWS: Array<PermissionLevel | null> = [null, "FULL", "OPERATIONS"];
 
 /** The table above, written out independently of the code. */
 function expected(role: string, isCreator: boolean, row: PermissionLevel | null) {
-  const manage = role === "ARBITER" || role === "ADMIN" || role === "SUPER_ADMIN";
+  const manage = ["ARBITER", "PLAYER", "VIEWER", "ADMIN", "SUPER_ADMIN"].includes(role);
   if (!manage) return { permission: null, read: null, lookup: false };
   if (role === "ADMIN" || role === "SUPER_ADMIN") return { permission: "OWNER", read: "OWNER", lookup: false };
   if (isCreator) return { permission: "OWNER", read: "OWNER", lookup: false };
-  return { permission: row, read: row ?? "READ_ONLY", lookup: true };
+  return { permission: row, read: row, lookup: true };
 }
 
 const MATRIX = ROLES.flatMap((role) =>
@@ -95,9 +98,9 @@ describe("invariants of the rule core", () => {
     }
   });
 
-  test("a PLAYER demoted from ARBITER keeps a stale FULL row: no access at all", () => {
-    expect(permissionFromParts("PLAYER", "u1", "u2", "FULL")).toBeNull();
-    expect(readAccessFromPermission("PLAYER", "FULL")).toBeNull();
+  test("an unknown role with a FULL row: no access at all", () => {
+    expect(permissionFromParts("ROOT", "u1", "u2", "FULL")).toBeNull();
+    expect(readAccessFromPermission("ROOT", "FULL")).toBeNull();
   });
 
   test("role names are case-sensitive: 'admin' is not ADMIN", () => {
@@ -134,7 +137,7 @@ describe("checkTournamentPermission reads the collaborator row only when needed"
     ["ADMIN", "someone-else"],
     ["SUPER_ADMIN", "someone-else"],
     ["ARBITER", "u1"],
-    ["PLAYER", "someone-else"],
+    ["ROOT", "someone-else"],
   ])("%s on a tournament created by %s: no collaborator query", async (role, createdById) => {
     await checkTournamentPermission(role, "u1", "t1", createdById);
     expect(db.tournamentCollaborator.findUnique).not.toHaveBeenCalled();
@@ -191,10 +194,10 @@ describe("the batched dashboard resolver agrees with the rule core for every cal
     expect(db.tournamentCollaborator.findMany).not.toHaveBeenCalled();
   });
 
-  test("a foreign arbiter sees edit controls nowhere but in its collaborations", async () => {
+  test("a foreign tournament is closed; edit controls only in the own ones and the collaborations", async () => {
     vi.mocked(db.user.findUnique).mockResolvedValue({ role: "ARBITER" } as never);
     const batch = await getTournamentAccessBatch(IDS);
-    expect(batch.get("t-foreign")).toMatchObject({ readOnly: true, canAccessConfig: false });
+    expect(batch.get("t-foreign")).toBeNull();
     expect(batch.get("t-ops")).toMatchObject({ readOnly: false, canAccessConfig: false });
     expect(batch.get("t-full")).toMatchObject({ readOnly: false, canAccessConfig: true });
     expect(batch.get("t-own")).toMatchObject({ readOnly: false, canAccessConfig: true });
@@ -217,7 +220,7 @@ describe("the batched dashboard resolver agrees with the rule core for every cal
     vi.mocked(auth).mockResolvedValue({ user: { id: "me", role: "ADMIN" } } as never);
     vi.mocked(db.user.findUnique).mockResolvedValue({ role: "ARBITER" } as never);
     const batch = await getTournamentAccessBatch(["t-foreign"]);
-    expect(batch.get("t-foreign")).toMatchObject({ access: "READ_ONLY" });
+    expect(batch.get("t-foreign")).toBeNull();
   });
 
   test("an empty id list answers an empty map without a session read", async () => {

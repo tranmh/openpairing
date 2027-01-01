@@ -95,6 +95,7 @@ export const AVAILABLE_RATED: Record<ReportType, Row> = {
   // Every type: team boards are rated like individual games. Super admins only
   // (`SUPER_ADMIN_ONLY`).
   "official-dwz": ALL,
+  upsets: ALL,
   // A division of a league season only (`LEAGUE_ONLY`): a team type, the cup included.
   "league-top-scorers": TEAM_ONLY,
   "league-team-season": TEAM_ONLY,
@@ -136,6 +137,7 @@ export const PRINT_ONLY: readonly ReportType[] = [
   "match-protocols",
   "prize-list",
   "official-dwz",
+  "upsets",
 ];
 /**
  * What the Excel export builds for a single-stage tournament: offered by the

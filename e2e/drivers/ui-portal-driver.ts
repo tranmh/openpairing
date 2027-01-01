@@ -1,9 +1,10 @@
-import type { Page } from "@playwright/test";
+import { request, type APIRequestContext, type Page } from "@playwright/test";
 import crypto from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { PortalDriver, PortalData, PortalTeamRegistration } from "./portal-driver";
 import type { RegistrationData, ResultSubmissionData } from "./tournament-driver";
+import { fromOwnAddress } from "./own-address";
 
 /**
  * Read AUTH_SECRET (or legacy NEXTAUTH_SECRET) from process.env, falling
@@ -65,6 +66,20 @@ export class UiPortalDriver implements PortalDriver {
     return this.page.request;
   }
 
+  /**
+   * The visitor without the account signed in on the same page: a registration
+   * belongs to the account, if there is one (docs/plans/self-registration-v2.md).
+   */
+  private async asVisitor<T>(send: (api: APIRequestContext) => Promise<T>): Promise<T> {
+    const cookies = (await this.page.context().cookies()).filter((c) => c.name.startsWith("__portal_") || c.name === "NEXT_LOCALE");
+    const api = await request.newContext({ storageState: { cookies, origins: [] } });
+    try {
+      return await send(api);
+    } finally {
+      await api.dispose();
+    }
+  }
+
   private headers(): Record<string, string> {
     return { "Content-Type": "application/json" };
   }
@@ -121,11 +136,10 @@ export class UiPortalDriver implements PortalDriver {
       acceptedPrivacyVersion: "1.0",
       ...data,
     };
-    const res = await this.api.post(
+    return this.asVisitor(async (api) => this.json(await api.post(
       `${this.baseUrl}/api/public/tournaments/${slugOrId}/register`,
-      { data: enriched, headers: this.headers() }
-    );
-    return this.json(res);
+      { data: enriched, headers: fromOwnAddress(this.headers()) }
+    )));
   }
 
 
@@ -144,21 +158,19 @@ export class UiPortalDriver implements PortalDriver {
         ...((data.consents as Record<string, unknown> | undefined) ?? {}),
       },
     };
-    const res = await this.api.post(
+    return this.asVisitor(async (api) => this.json(await api.post(
       `${this.baseUrl}/api/public/tournaments/${slugOrId}/register-team`,
-      { data: enriched, headers: this.headers() }
-    );
-    return this.json(res);
+      { data: enriched, headers: fromOwnAddress(this.headers()) }
+    )));
   }
 
   async getTeamRegistrations(
     slugOrId: string
   ): Promise<{ teamRegistrations: PortalTeamRegistration[] }> {
-    const res = await this.api.get(
+    return this.asVisitor(async (api) => this.json(await api.get(
       `${this.baseUrl}/api/public/tournaments/${slugOrId}/register-team`,
       { headers: this.headers() }
-    );
-    return this.json(res);
+    )));
   }
 
   async getPortalData(slugOrId: string): Promise<PortalData> {
@@ -226,6 +238,16 @@ export class UiPortalDriver implements PortalDriver {
     path: string,
     data?: unknown
   ): Promise<{ status: number; body: unknown }> {
+    if (/\/api\/public\/tournaments\/[^/]+\/register/.test(path)) return this.asVisitor((api) => this.send(api, method, path, data));
+    return this.send(this.api, method, path, data);
+  }
+
+  private async send(
+    api: APIRequestContext,
+    method: string,
+    path: string,
+    data?: unknown
+  ): Promise<{ status: number; body: unknown }> {
     const url = `${this.baseUrl}${path}`;
     const opts: Record<string, unknown> = { headers: this.headers() };
     if (data) opts.data = data;
@@ -233,19 +255,19 @@ export class UiPortalDriver implements PortalDriver {
     let res;
     switch (method.toUpperCase()) {
       case "GET":
-        res = await this.api.get(url, opts);
+        res = await api.get(url, opts);
         break;
       case "POST":
-        res = await this.api.post(url, opts);
+        res = await api.post(url, opts);
         break;
       case "PUT":
-        res = await this.api.put(url, opts);
+        res = await api.put(url, opts);
         break;
       case "PATCH":
-        res = await this.api.patch(url, opts);
+        res = await api.patch(url, opts);
         break;
       case "DELETE":
-        res = await this.api.delete(url, opts);
+        res = await api.delete(url, opts);
         break;
       default:
         throw new Error(`Unsupported method: ${method}`);

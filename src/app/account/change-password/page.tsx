@@ -57,8 +57,8 @@ export default function ChangePasswordPage() {
       }}
     >
       <div className="bg-form-card" style={{ width: "100%", maxWidth: 420, marginBottom: 0 }}>
-        <h4>{t("changePasswordTitle")}</h4>
-        <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 16px" }}>
+        <h2>{t("changePasswordTitle")}</h2>
+        <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 16px" }}>
           {t("changePasswordDescription")}
         </p>
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -104,7 +104,7 @@ export default function ChangePasswordPage() {
             />
           </div>
           {error && (
-            <p style={{ fontSize: 13, color: "var(--bg-err)" }} role="alert">
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-err)" }} role="alert">
               {error}
             </p>
           )}

@@ -32,8 +32,8 @@ export function RatingHistogram({
       <MeasuredChart height={CHART_HEIGHT}>
         {(width) => (
           <BarChart width={width} height={CHART_HEIGHT} data={bins}>
-            <XAxis dataKey="label" tick={{ fontSize: 11 }} interval={0} angle={-30} textAnchor="end" height={50} />
-            <YAxis tick={{ fontSize: 11 }} allowDecimals={false} width={40} />
+            <XAxis dataKey="label" tick={{ fontSize: "0.6875rem" }} interval={0} angle={-30} textAnchor="end" height={50} />
+            <YAxis tick={{ fontSize: "0.6875rem" }} allowDecimals={false} width={40} />
             <Tooltip />
             <Bar dataKey="count" fill={color} />
           </BarChart>

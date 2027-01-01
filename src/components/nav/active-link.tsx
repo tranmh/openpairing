@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { activeNavHref, isActivePath } from "./active-path";
+import { activeNavHref, isActivePath, type NavTarget } from "./active-path";
 
 interface ActiveLinkProps {
   href: string;
@@ -16,7 +16,7 @@ interface ActiveLinkProps {
    * given, the link is active only if it is the most specific match
    * ({@link activeNavHref}), so nested hrefs never light up twice.
    */
-  menuHrefs?: readonly string[];
+  menuHrefs?: readonly NavTarget[];
 }
 
 export function ActiveLink({

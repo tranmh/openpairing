@@ -16,6 +16,9 @@ const mockTransaction = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     registration: {
       create: (...args: unknown[]) => mockRegistrationCreate(...args),
       findMany: (...args: unknown[]) => mockRegistrationFindMany(...args),
@@ -29,6 +32,10 @@ vi.mock("@/lib/db", () => ({
 }));
 
 const mockResolve = vi.fn();
+// Signed out; no limits here (src/lib/registration/__tests__/self-registration.pglite.test.ts has both).
+vi.mock("@/lib/auth", () => ({ auth: async () => null }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true, mailboxMayTry: async () => true }));
+vi.mock("@/lib/rounds/lock", () => ({ lockTournamentRow: async () => null }));
 vi.mock("@/lib/public/resolve-public-tournament", () => ({
   resolvePublicTournamentForApi: (...args: unknown[]) => mockResolve(...args),
 }));
@@ -78,13 +85,18 @@ vi.mock("next-intl/server", () => ({
 function makeTx() {
   let seq = 0;
   return {
+    // No further stage has begun.
+    tournamentFollowUp: { count: async () => 0 },
     registration: {
+      count: async () => 0,
+      aggregate: async () => ({ _max: { waitlistPosition: null } }),
       create: vi.fn(async () => ({ id: `reg-${++seq}`, status: "PENDING" })),
       findMany: vi.fn(async (): Promise<unknown[]> => []),
     },
     player: {
       findMany: vi.fn(async (): Promise<unknown[]> => []),
     },
+    tournament: { findUnique: async () => mockResolve() },
   };
 }
 
@@ -98,6 +110,7 @@ beforeEach(() => {
     id: "tournament-A",
     name: "Tournament A",
     publicSlug: "tournament-a",
+    status: "SETUP",
     registrationOpen: true,
     registrationDeadline: null,
     rulesVersion: null,
@@ -243,14 +256,14 @@ describe("POST /register — duplicate guard (Bug A)", () => {
     expect(tx.registration.create).toHaveBeenCalledTimes(2);
   });
 
-  it("only PENDING registrations block — a REJECTED one must not (re-register after rejection)", async () => {
+  it("only PENDING and WAITLISTED registrations block — a REJECTED one must not (re-register after rejection)", async () => {
     await callRoute(johnDoe);
 
     expect(tx.registration.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
           tournamentId: "tournament-A",
-          status: "PENDING",
+          status: { in: ["PENDING", "WAITLISTED"] },
         }),
       }),
     );

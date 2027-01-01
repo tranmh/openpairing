@@ -44,6 +44,12 @@ export interface KoMatchResult {
   playerBId: string;
   playerAScore: number; // aggregate score for player A across all games
   playerBScore: number; // aggregate score for player B across all games
+  /**
+   * Who a match still level after its Armageddon goes to, when that is NOT
+   * player B: the arbiter gave player A the black pieces of the Armageddon
+   * game. Absent = player B (game 1's black, black in the Armageddon too).
+   */
+  levelGoesTo?: string;
 }
 
 /**

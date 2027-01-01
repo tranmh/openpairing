@@ -1,3 +1,4 @@
+import { readPlayersToRelink, relinkPlayers } from "@/lib/score-sheets/relink";
 import type {
   Prisma,
   PrismaClient,
@@ -150,6 +151,8 @@ export async function restoreTournamentFromBackup(
         ? await tx.team.findMany({ where: { tournamentId, clubAdminsDelegated: true }, select: { id: true, name: true, leagueClubId: true } })
         : [];
 
+      const playersBefore = sameTournament ? await readPlayersToRelink(tx, tournamentId) : [];
+
       // Delete all child records in dependency order (cascades handle nested children)
       await deleteTournamentChildren(tx, tournamentId);
 
@@ -169,7 +172,7 @@ export async function restoreTournamentFromBackup(
       });
 
       // Update tournament fields (preserve id, createdById, createdAt, publicSlug)
-      const tournamentData = buildTournamentData(data.tournament);
+      const tournamentData = buildTournamentData(data.tournament, data.rounds);
       const restored = await tx.tournament.update({
         where: { id: tournamentId },
         // A restore is not a finish: whatever status the backup names, the
@@ -192,6 +195,7 @@ export async function restoreTournamentFromBackup(
       const reports = settlePlannedReports(plan);
       // Stage pipeline before rounds, players before games: see BACKUP_WRITE_ORDER.
       await writeBackupRows(tx, plan);
+      await relinkPlayers(tx, tournamentId, playersBefore);
       const restoredTeams = restoredTeamRefs(data, plan.team);
       notes = {
         officials: await relinkTeamOfficials(tx, officials, restoredTeams),

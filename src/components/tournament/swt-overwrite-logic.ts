@@ -4,6 +4,7 @@
  * of the two SWT routes (src/lib/api/swt.ts), the acknowledgements a preview
  * asks for, and what the change report shows first. No DOM, no requests.
  */
+import { localeFormat } from "@/lib/locale-format";
 import type { BlockPayload, WorkaroundPayload } from "@/lib/blocks/response";
 import type { KeptPlayer, MatchKey, OverwriteReport } from "@/lib/ingest/overwrite-plan";
 
@@ -100,10 +101,8 @@ export function evidenceMatches(report: OverwriteReport): (KeptPlayer & { matche
   );
 }
 
-/** "HH:MM" of an ISO time in the browser's zone, or null. */
+/** Date and time of an ISO time in the browser's zone, or null. */
 export function lastUpdatedLabel(iso: string | null | undefined, locale: string): string | null {
   if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleString(locale, { dateStyle: "short", timeStyle: "short" });
+  return localeFormat(locale).dateTime(iso) || null;
 }

@@ -23,7 +23,9 @@ export function matchGames(
   mapping: BoardMapping | null = null,
 ): MatchResult[] {
   const byId = new Map(candidates.map((c) => [c.id, c]));
-  const byBoard = new Map(candidates.map((c) => [c.boardNumber, c]));
+  // One board can have several games: a knockout match plays all of its games there.
+  const byBoard = new Map<number, CandidatePairing[]>();
+  for (const c of candidates) byBoard.set(c.boardNumber, [...(byBoard.get(c.boardNumber) ?? []), c]);
   const claimed = new Set<string>();
 
   // Venue boards reported by more than one game are unusable for board-based
@@ -50,7 +52,7 @@ export function matchGames(
 function matchOne(
   game: ParsedGame,
   byId: Map<string, CandidatePairing>,
-  byBoard: Map<number, CandidatePairing>,
+  byBoard: Map<number, CandidatePairing[]>,
   candidates: CandidatePairing[],
   mapping: BoardMapping | null,
   venueBoardCounts: Map<number, number>,
@@ -76,7 +78,7 @@ function matchOne(
 
   // 2. Venue board + offset — but never against the names' explicit veto.
   if (venueBoardUsable) {
-    const candidate = byBoard.get(game.venueBoard! + (mapping?.offset ?? 0));
+    const candidate = gameAtBoard(game, byBoard.get(game.venueBoard! + (mapping?.offset ?? 0)) ?? []);
     if (candidate && candidate.blackName !== null) {
       if (namesContradict(game, candidate)) {
         return unmatched(game, "board-name-conflict");
@@ -93,6 +95,20 @@ function matchOne(
     return unmatched(game, "no-board-or-names");
   }
   return unmatched(game, "no-candidate");
+}
+
+/**
+ * The game played at a board now: the one the names fit, the first without a
+ * result before one already decided.
+ */
+function gameAtBoard(game: ParsedGame, here: CandidatePairing[]): CandidatePairing | undefined {
+  if (here.length < 2) return here[0];
+  const fitting = here.filter(
+    (c) =>
+      game.whiteName && game.blackName && c.blackName !== null &&
+      namesMatch(game.whiteName, c.whiteName) && namesMatch(game.blackName, c.blackName),
+  );
+  return fitting.find((c) => !c.decided) ?? fitting[0] ?? here.find((c) => !c.decided) ?? here[here.length - 1];
 }
 
 function matchByNames(game: ParsedGame, candidates: CandidatePairing[]): MatchResult | null {

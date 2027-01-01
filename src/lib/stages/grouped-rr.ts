@@ -46,7 +46,7 @@ export function stageCyclesFromConfig(
     if (doubleRound === false) return 1;
   }
   const replays = tournamentReplays ?? 1;
-  return Number.isInteger(replays) && replays >= 1 && replays <= 4 ? replays : 1;
+  return Number.isInteger(replays) && replays >= 1 ? replays : 1;
 }
 
 export interface GroupEntrants {
@@ -106,8 +106,8 @@ export function buildGroupedRoundRobinSchedule(
   groups: GroupEntrants[],
   cycles: number = 1,
 ): GroupedRound[] {
-  if (!Number.isInteger(cycles) || cycles < 1 || cycles > 4) {
-    throw new Error(`buildGroupedRoundRobinSchedule: cycles must be an integer 1..4, got ${cycles}`);
+  if (!Number.isInteger(cycles) || cycles < 1) {
+    throw new Error(`buildGroupedRoundRobinSchedule: cycles must be a whole number from 1, got ${cycles}`);
   }
   if (groups.length === 0) {
     throw new StageError(

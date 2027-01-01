@@ -46,6 +46,7 @@ export const PLAYER_AUDIT_FIELDS = {
   group: true,
   type: true,
   pointsAdd: true,
+  boardNumberPair: true,
   active: true,
   birthDate: true,
 } as const;

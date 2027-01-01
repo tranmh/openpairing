@@ -1,3 +1,4 @@
+import { addressMayTry } from "@/lib/address-limit";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { resolvePublicTournamentForApi } from "@/lib/public/resolve-public-tournament";
@@ -25,6 +26,9 @@ export const POST = route<Params>(
 
     // Malformed JSON is client-sendable — coalesce to null so the schema
     // parse answers 400 invalidEmailAddress instead of a 500 (BUG-019).
+    if (!(await addressMayTry(request, "magic-link"))) {
+      return NextResponse.json({ error: t("tooManyRequests") }, { status: 429 });
+    }
     const body = await request.json().catch(() => null);
     const { email } = validate(magicLinkRequestSchema, body, {
       ns: "apiError",

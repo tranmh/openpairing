@@ -57,12 +57,12 @@ export default function ResetPasswordPage() {
           }}
         >
           <div className="bg-form-card" style={{ width: "100%", maxWidth: 420, textAlign: "center" }}>
-            <p style={{ fontSize: 13, color: "var(--bg-muted)", marginBottom: 16 }}>
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginBottom: 16 }}>
               {t("invalidResetToken")}
             </p>
             <Link
               href="/forgot-password"
-              style={{ color: "var(--bg-accent)", fontSize: 13 }}
+              style={{ color: "var(--bg-accent)", fontSize: "0.8125rem" }}
             >
               {t("tryAgain")}
             </Link>
@@ -83,11 +83,11 @@ export default function ResetPasswordPage() {
         }}
       >
         <div className="bg-form-card" style={{ width: "100%", maxWidth: 420 }}>
-          <h2 className="bg-h2">{t("resetPasswordTitle")}</h2>
+          <h1 className="bg-h2">{t("resetPasswordTitle")}</h1>
           <div
             style={{
               color: "var(--bg-muted)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
               marginBottom: 18,
             }}
           >
@@ -96,7 +96,7 @@ export default function ResetPasswordPage() {
 
           {success ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <p style={{ fontSize: 13, color: "var(--bg-ink2)", margin: 0 }}>
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)", margin: 0 }}>
                 {t("passwordResetSuccess")}
               </p>
               <Link
@@ -136,7 +136,7 @@ export default function ResetPasswordPage() {
                 />
               </div>
               {error && (
-                <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+                <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
                   {error}
                 </p>
               )}

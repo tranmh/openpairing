@@ -32,7 +32,7 @@ describe("me tool definitions", () => {
     for (const t of tools) expect(t.profile).toBe(t.name === "whoami" ? "lean" : "core");
   });
 
-  it("lets a PLAYER token reach player-tier tools but not the arbiter-only alias tools", () => {
+  it("lets a token below the read tier reach player-tier tools but not the arbiter-only alias tools", () => {
     for (const name of ["whoami", "get_my_profile", "update_my_profile", "list_my_tokens", "revoke_my_token"]) {
       expect(requireToolAccess({ auth: TOKENS.player }, tool(name))).toBeNull();
     }

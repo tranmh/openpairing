@@ -24,9 +24,11 @@ describe("getPublicTabs", () => {
     expect(paths.includes("/bracket")).toBe(KO.has(type));
     expect(paths.includes("/crosstable")).toBe(!KO.has(type));
     // Always-present tabs.
-    for (const p of ["", "/pairings", "/players", "/activity", "/portal"]) {
+    for (const p of ["/pairings", "/players", "/activity", "/portal"]) {
       expect(paths).toContain(p);
     }
+    // A knockout has no table.
+    expect(paths.includes("")).toBe(!KO.has(type));
   });
 
   it("keeps the established tab order", () => {
@@ -44,6 +46,7 @@ describe("getPublicTabs", () => {
       "games",
       "crosstable",
       "players",
+      "upsets",
       "photos",
       "activity",
       "register",

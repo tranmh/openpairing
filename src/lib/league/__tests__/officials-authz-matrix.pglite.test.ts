@@ -585,7 +585,7 @@ describe("review m9: grants end with the team, the division and the season", () 
   });
 });
 
-describe("final review B2: a READ_ONLY arbiter and the league's release rules", () => {
+describe("final review B2: an account without a grant and the league's release rules", () => {
   const get = <P,>(who: Who, handler: Handler<P>, urlPath: string, params: P) => call(who, handler, "GET", urlPath, params);
 
   test("a league-mode division: every read-tier GET refuses a foreign arbiter (lineups before release, held results, materialised squad players)", async () => {
@@ -605,10 +605,10 @@ describe("final review B2: a READ_ONLY arbiter and the league's release rules", 
     }
   });
 
-  test("the dashboard: no read-only access to a league-mode division (the layout sends a foreign arbiter to the public view)", async () => {
+  test("the dashboard: no access without a grant (the layout sends the visitor to the public view)", async () => {
     actor.session = { user: { ...users.foreign } };
     expect(await getTournamentAccess(ids.division)).toBeNull();
-    expect((await getTournamentAccess(ids.divisionNoLineups))?.access).toBe("READ_ONLY");
+    expect(await getTournamentAccess(ids.divisionNoLineups)).toBeNull();
   });
 
   test("a division without lineups: the internal remark and the user ids stay with the director", async () => {
@@ -618,13 +618,9 @@ describe("final review B2: a READ_ONLY arbiter and the league's release rules", 
     await db.postponementRequest.create({
       data: { tournamentId: d, teamPairingId: m, proposedAt: new Date(FUTURE), requestedById: users.director.id, status: "REFUSED", decidedById: users.director.id },
     });
-    const facts = await (await get("foreign", divisionMatchRoute.GET, `/api/tournaments/${d}/team-matches/${m}`, { id: d, matchId: m })).text();
-    expect(facts).not.toContain("Internal director note");
-    expect(facts).toContain("Entrance at the back");
-    const fixtures = await (await get("foreign", divisionFixturesRoute.GET, `/api/tournaments/${d}/fixtures`, { id: d })).text();
-    expect(fixtures).not.toContain("Internal director note");
-    const list = await (await get("foreign", divisionPostponementsRoute.GET, `/api/tournaments/${d}/postponements`, { id: d })).text();
-    expect(list).not.toContain(users.director.id);
+    expect((await get("foreign", divisionMatchRoute.GET, `/api/tournaments/${d}/team-matches/${m}`, { id: d, matchId: m })).status).toBe(403);
+    expect((await get("foreign", divisionFixturesRoute.GET, `/api/tournaments/${d}/fixtures`, { id: d })).status).toBe(403);
+    expect((await get("foreign", divisionPostponementsRoute.GET, `/api/tournaments/${d}/postponements`, { id: d })).status).toBe(403);
     // The director keeps both.
     expect(await (await get("director", divisionMatchRoute.GET, `/api/tournaments/${d}/team-matches/${m}`, { id: d, matchId: m })).text()).toContain("Internal director note");
     expect(await (await get("director", divisionPostponementsRoute.GET, `/api/tournaments/${d}/postponements`, { id: d })).text()).toContain(users.director.id);

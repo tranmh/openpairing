@@ -1,15 +1,15 @@
 /// <reference types="vitest/globals" />
 /**
- * The read tier from the arbiter's chair: every GET an arbiter's browser
+ * The read tier: every GET the browser of a tournament's staff
  * calls for a tournament, its players and teams and their configuration,
  * driven through the REAL guards (`requireTournamentReadAccess`, the real
  * `resolveApiSession`), only the session source, the token verifier and the
  * database mocked.
  *
- * Rule (CLAUDE.md "Roles", docs/plans/arbiter-read-only-access.md):
+ * Rule (CLAUDE.md "Roles", docs/plans/one-account.md):
  *  - owner, FULL / OPERATIONS collaborator, ADMIN, SUPER_ADMIN → 200
- *  - a foreign ARBITER (no collaborator row) → 200 READ_ONLY, secrets stripped
- *  - PLAYER, VIEWER, an unknown role → 403 forbidden
+ *  - every other account (no collaborator row) → 403 forbidden, whatever the
+ *    account does elsewhere
  *  - no session → 401 unauthorized; a session whose user row is gone → 401
  *    sessionInvalid
  *  - an unknown tournament id → 404 notFound
@@ -188,8 +188,8 @@ async function call(g: (typeof GETS)[number], tournamentId = "t1"): Promise<Res>
   return (await handler(req, { params: Promise.resolve({ id: tournamentId, ...g.params }) })) as Res;
 }
 
-const ALLOWED = ["owner", "full", "ops", "foreign", "admin", "superadmin"] as const;
-const FORBIDDEN = ["player", "viewer", "legacy"] as const;
+const ALLOWED = ["owner", "full", "ops", "admin", "superadmin"] as const;
+const FORBIDDEN = ["foreign", "player", "viewer", "legacy"] as const;
 
 describe.each(GETS)("$name", (g) => {
   test.each(ALLOWED)("%s may read it (200)", async (who) => {
@@ -198,11 +198,12 @@ describe.each(GETS)("$name", (g) => {
     expect(res.status).toBe(200);
   });
 
-  test.each(FORBIDDEN)("%s is refused (403 forbidden), nothing read past the guard", async (who) => {
+  test.each(FORBIDDEN)("%s is refused (403 forbidden), nothing but the owner read", async (who) => {
     setSession(who);
     const res = await call(g);
     expect(res).toEqual({ status: 403, body: { error: "apiError.forbidden" } });
-    expect(db.tournament.findUnique).not.toHaveBeenCalled();
+    expect(db.player.findMany).not.toHaveBeenCalled();
+    expect(db.team.findMany).not.toHaveBeenCalled();
   });
 
   test("no session → 401 unauthorized", async () => {
@@ -223,16 +224,8 @@ describe.each(GETS)("$name", (g) => {
   });
 });
 
-describe("what the read-only tier sees", () => {
+describe("what the staff sees", () => {
   const byName = (name: string) => GETS.find((g) => g.name === name)!;
-
-  test("a foreign arbiter's player list has no email, registrant, claim code or staff remark", async () => {
-    setSession("foreign");
-    const res = await call(byName("GET /players"));
-    const [row] = res.body as Array<Record<string, unknown>>;
-    for (const hidden of ["email", "registeredBy", "claimCode", "staffRemark"]) expect(row).not.toHaveProperty(hidden);
-    expect(row).toMatchObject({ id: "p1", name: "Müller, Jürgen", publicRemark: "Gast" });
-  });
 
   test.each(["owner", "full", "ops", "admin", "superadmin"])("%s sees the full player rows", async (who) => {
     setSession(who);
@@ -241,18 +234,7 @@ describe("what the read-only tier sees", () => {
     expect(row).toMatchObject({ email: "juergen@example.org", claimCode: "CLAIM-123", staffRemark: "pays at the door" });
   });
 
-  test("a foreign arbiter's tournament GET drops the registration token and the owner's email", async () => {
-    setSession("foreign");
-    const res = await call(byName("GET /tournaments/[id]"));
-    const body = res.body as Record<string, unknown>;
-    expect(body).not.toHaveProperty("registrationToken");
-    expect(body.createdBy).toEqual({ name: "Owner" });
-    const [player] = body.players as Array<Record<string, unknown>>;
-    expect(player).not.toHaveProperty("email");
-    expect(player).not.toHaveProperty("claimCode");
-  });
-
-  test("an OPERATIONS collaborator is not read-only: it keeps the registration token", async () => {
+  test("an OPERATIONS collaborator gets the registration token", async () => {
     setSession("ops");
     const res = await call(byName("GET /tournaments/[id]"));
     expect(res.body).toMatchObject({ registrationToken: "secret-registration-token" });
@@ -269,7 +251,7 @@ describe("what the read-only tier sees", () => {
   });
 
   test("the missed rounds of an unknown player → 404 playerNotFound", async () => {
-    setSession("foreign");
+    setSession("owner");
     const handler = await byName("GET /players/[playerId]/missed-rounds").load();
     const res = (await handler({ url: "http://x" } as Request, {
       params: Promise.resolve({ id: "t1", playerId: "ghost" }),
@@ -278,7 +260,7 @@ describe("what the read-only tier sees", () => {
   });
 
   test("the missed rounds of an unknown team → 404 teamNotFound", async () => {
-    setSession("foreign");
+    setSession("owner");
     const handler = await byName("GET /teams/[teamId]/missed-rounds").load();
     const res = (await handler({ url: "http://x" } as Request, {
       params: Promise.resolve({ id: "t1", teamId: "ghost" }),
@@ -323,12 +305,10 @@ describe("personal API tokens on the read tier", () => {
     expect((res.body as Array<Record<string, unknown>>)[0]).toHaveProperty("email");
   });
 
-  test("a READ token of a foreign arbiter reads the stripped rows", async () => {
+  test("a READ token of an account without a grant is refused", async () => {
     bearer();
     token("foreign");
-    const res = await call(players());
-    expect(res.status).toBe(200);
-    expect((res.body as Array<Record<string, unknown>>)[0]).not.toHaveProperty("email");
+    expect(await call(players())).toEqual({ status: 403, body: { error: "apiError.forbidden" } });
   });
 
   test("a revoked token is a 401 even though a cookie session exists (no silent fallback)", async () => {
@@ -346,12 +326,6 @@ describe("personal API tokens on the read tier", () => {
     expect(res).toEqual({ status: 401, body: { error: "apiError.apiTokenInvalid" } });
   });
 
-  test("a PLAYER's token gets the same 403 as the PLAYER's cookie", async () => {
-    bearer();
-    token("player");
-    const res = await call(players());
-    expect(res).toEqual({ status: 403, body: { error: "apiError.forbidden" } });
-  });
 });
 
 describe("GET /api/tournaments (the arbiter's tournament list)", () => {
@@ -372,7 +346,6 @@ describe("GET /api/tournaments (the arbiter's tournament list)", () => {
     ["owner", [], "OWNER"],
     ["full", [{ permission: "FULL" }], "FULL"],
     ["ops", [{ permission: "OPERATIONS" }], "OPERATIONS"],
-    ["foreign", [], "READ_ONLY"],
     ["admin", [], "OWNER"],
     ["superadmin", [], "OWNER"],
   ] as const)("%s sees access %s on a tournament it did not necessarily create", async (who, collaborators, access) => {
@@ -383,7 +356,7 @@ describe("GET /api/tournaments (the arbiter's tournament list)", () => {
     expect((res.body as { tournaments: Array<{ access: string }> }).tournaments[0].access).toBe(access);
   });
 
-  test.each(["player", "viewer"])("%s may not list tournaments (403)", async (who) => {
+  test.each(["legacy"])("an unknown role (%s) may not list tournaments (403)", async (who) => {
     setSession(who);
     const res = await list();
     expect(res).toEqual({ status: 403, body: { error: "apiError.forbidden" } });

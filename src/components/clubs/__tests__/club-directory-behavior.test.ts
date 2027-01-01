@@ -9,8 +9,8 @@ const source = readFileSync(resolve(__dirname, "..", "club-directory.tsx"), "utf
 
 describe("ClubDirectory", () => {
   it("debounces the search by 200ms (setTimeout, cleared on re-run)", () => {
-    expect(source).toMatch(/setTimeout\(load,\s*200\)/);
-    expect(source).toMatch(/return\s*\(\)\s*=>\s*clearTimeout\(id\)/);
+    expect(source).toMatch(/setTimeout\(\(\) => load\([^)]*\), 200\)|setTimeout\(\(\) => load\(\(\) => current\), 200\)/);
+    expect(source).toMatch(/clearTimeout\(id\)/);
   });
 
   it("every text-filter change resets the page back to 1 via onFilterChange", () => {
@@ -52,7 +52,7 @@ describe("ClubDirectory", () => {
     expect(source).toMatch(/<p aria-live="polite">/);
   });
 
-  it("each club name links to its public club page by slug", () => {
-    expect(source).toMatch(/href=\{`\/public\/clubs\/\$\{c\.slug\}`\}/);
+  it("each club name links to its public club page by slug, each group to its own page", () => {
+    expect(source).toContain("`/public/clubs/${c.slug}` : `/public/clubs/groups/${c.id}`");
   });
 });

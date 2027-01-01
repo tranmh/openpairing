@@ -38,6 +38,7 @@ export interface KoStandingsRound extends ChainGroupableRound {
   pairings: {
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
     whitePlayerId: string;
     blackPlayerId: string | null;
     result: string;

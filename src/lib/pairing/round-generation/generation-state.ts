@@ -1,3 +1,5 @@
+import { readSwissGroups } from "@/lib/swiss-groups/assign";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 import type { Stage, StageGroup, StagePairingSystem, Tournament } from "@/generated/prisma/client";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { db } from "@/lib/db";
@@ -27,6 +29,8 @@ export interface StageFacts {
   nextStageAfterActive: Stage | null;
   isPlayoffRoundRobin: boolean;
   isKnockout: boolean;
+  /** A WAM whose groups play a knockout each: its rounds are bracket rounds. */
+  groupKnockout: boolean;
   isPlacement: boolean;
   rrMode: string | null;
   stageGroups: StageGroup[];
@@ -99,7 +103,8 @@ export async function loadGenerationState(
   }
 
   const activeStage = resolution.stage;
-  const stageSystem = activeStage.pairingSystem;
+  const groupKnockout = isGroupKnockout(tournament, activeStage.pairingSystem);
+  const stageSystem = groupKnockout ? ("KNOCKOUT" as const) : activeStage.pairingSystem;
   const isMultiStage = resolution.stages.length > 1;
   // A terminal stage may carry an inert transitionRule (validatePipeline rule
   // 3), so "owes a transition" is `rule !== null AND a following stage`.
@@ -134,7 +139,7 @@ export async function loadGenerationState(
   let stageTransitionPending = false;
   if (isMultiStage && activeStage.transitionRule !== null && nextStageAfterActive) {
     const stageCtx = await loadStageContext(tournament, activeStage);
-    stageTransitionPending = await getStageEngine(stageSystem).isComplete(stageCtx);
+    stageTransitionPending = await getStageEngine(activeStage.pairingSystem).isComplete(stageCtx);
   }
 
   const rrMode = isRoundRobinSystem(stageSystem)
@@ -144,7 +149,7 @@ export async function loadGenerationState(
   // Grouped round-robin stages: queried for the round-robin systems only, empty
   // for every classic round robin.
   const stageGroups =
-    rrMode !== null
+    rrMode !== null || (isSystem(stageSystem, "SWISS") && readSwissGroups(activeStage.config) !== null)
       ? await db.stageGroup.findMany({
           where: { stageId: activeStage.id },
           orderBy: { index: "asc" },
@@ -287,6 +292,7 @@ export async function loadGenerationState(
       nextStageAfterActive,
       isPlayoffRoundRobin,
       isKnockout,
+      groupKnockout,
       isPlacement,
       rrMode,
       stageGroups,

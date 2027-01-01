@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 import { roundChipClass } from "@/components/board-grid/round-chips";
 import { isSystem } from "@/lib/tournament-types";
 import type { RoundSummary } from "./pairing-types";
@@ -53,6 +54,7 @@ export function RoundSelector({
   const t = useTranslations("pairing");
   const tc = useTranslations("common");
   const tType = useTranslations("tournamentType");
+  const format = useFormat();
   // Which system paired each round, once rounds of several systems are listed
   // (a tournament converted mid-event).
   const systems = roundSystemLabels(rounds);
@@ -93,17 +95,17 @@ export function RoundSelector({
                   </>
                 )}
                 {r.status === "COMPLETED" && (
-                  <span style={{ marginLeft: 4, fontSize: 11 }}>&#10003;</span>
+                  <span style={{ marginLeft: 4, fontSize: "0.6875rem" }}>&#10003;</span>
                 )}
               </span>
               {systems[r.roundNumber] && (
-                <span style={{ fontSize: 9, opacity: 0.8 }} data-testid="round-pairing-system">
+                <span style={{ fontSize: "0.5625rem", opacity: 0.8 }} data-testid="round-pairing-system">
                   {tType(systems[r.roundNumber])}
                 </span>
               )}
               {scheduleMap?.[r.roundNumber] && (
-                <span style={{ fontSize: 9, opacity: 0.7 }}>
-                  {new Date(scheduleMap[r.roundNumber]).toLocaleDateString([], { month: "short", day: "numeric" })}
+                <span style={{ fontSize: "0.5625rem", opacity: 0.7 }}>
+                  {format.instantDayMonth(scheduleMap[r.roundNumber])}
                 </span>
               )}
             </button>

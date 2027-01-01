@@ -73,7 +73,7 @@ export function summarizeChain(
   });
   const decided = advanceEntrants(
     matches,
-    (m) => ({ slotNumber: m.slotNumber, aId: m.playerAId, aScore: m.playerAScore, bId: m.playerBId, bScore: m.playerBScore }),
+    (m) => ({ slotNumber: m.slotNumber, aId: m.playerAId, aScore: m.playerAScore, bId: m.playerBId, bScore: m.playerBScore, levelGoesTo: m.levelGoesTo }),
     opts,
   );
   const tiedPairs = decided.tiedMatches.map((m) => [m.playerAId, m.playerBId] as [string, string]);

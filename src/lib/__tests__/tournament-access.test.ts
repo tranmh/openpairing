@@ -95,7 +95,7 @@ describe("getTournamentAccess — ADMIN does EVERYTHING to ALL tournaments", () 
 });
 
 describe("getTournamentAccess — other roles are unchanged", () => {
-  test("foreign ARBITER (no ownership, no collaborator) is READ_ONLY", async () => {
+  test("foreign ARBITER (no ownership, no collaborator) has no dashboard access", async () => {
     mockSession("arb-1", "ARBITER");
     mockDbUserRole("ARBITER");
     mockTournament(OWNER_ID);
@@ -103,9 +103,7 @@ describe("getTournamentAccess — other roles are unchanged", () => {
 
     const access = await getTournamentAccess(TOURNAMENT_ID);
 
-    expect(access!.access).toBe("READ_ONLY");
-    expect(access!.readOnly).toBe(true);
-    expect(access!.canAccessConfig).toBe(false);
+    expect(access).toBeNull();
   });
 
   test("collaborator with FULL permission may access config and is not read-only", async () => {
@@ -146,9 +144,9 @@ describe("getTournamentAccess — other roles are unchanged", () => {
     expect(access!.canAccessConfig).toBe(true);
   });
 
-  test("PLAYER has no dashboard access", async () => {
-    mockSession("p-1", "PLAYER");
-    mockDbUserRole("PLAYER");
+  test("an unknown role has no dashboard access", async () => {
+    mockSession("p-1", "UNKNOWN");
+    mockDbUserRole("UNKNOWN");
     mockTournament(OWNER_ID);
 
     expect(await getTournamentAccess(TOURNAMENT_ID)).toBeNull();

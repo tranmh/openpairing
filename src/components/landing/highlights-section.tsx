@@ -7,17 +7,12 @@ import { HIGHLIGHT_META, formatHighlightDescription } from "@/lib/landing/highli
 
 export function HighlightsSection({ items }: { items: LandingHighlight[] }) {
   const t = useTranslations("landing");
+  if (items.length === 0) return null;
   return (
     <section>
-      <h3 className="bg-h3">{t("highlightsTitle")}</h3>
+      <h2 className="bg-h3">{t("highlightsTitle")}</h2>
       <div style={{ marginTop: 14 }}>
-        {items.length === 0 ? (
-          <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: 12 }}>
-            {t("highlightsEmpty")}
-          </p>
-        ) : (
-          items.map((it) => <HighlightRow key={it.id} item={it} />)
-        )}
+        {items.map((it) => <HighlightRow key={it.id} item={it} />)}
       </div>
     </section>
   );
@@ -33,20 +28,19 @@ function HighlightRow({ item }: { item: LandingHighlight }) {
   const description = formatHighlightDescription(item.type, item.payload, translate);
   return (
     <Link
-      href={item.publicSlug ? `/public/tournaments/${item.publicSlug}` : "#"}
+      href={`/public/tournaments/${item.publicSlug ?? item.tournamentId}`}
       className="bg-stat-row"
       style={{ textDecoration: "none", color: "inherit" }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-        <span style={{ fontSize: 14, flexShrink: 0 }} aria-hidden="true">
+        <span style={{ fontSize: "0.875rem", flexShrink: 0 }} aria-hidden="true">
           {meta.icon}
         </span>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 12, fontWeight: 500 }}>{description}</div>
+          <div style={{ fontSize: "0.75rem", fontWeight: 500 }}>{description}</div>
           <div
             style={{
-              fontFamily: "var(--bg-mono)",
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               overflow: "hidden",
               textOverflow: "ellipsis",

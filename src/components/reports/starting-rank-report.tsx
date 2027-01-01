@@ -1,10 +1,12 @@
 import { ReportHeader } from "./report-header";
+import type { LocaleFormat } from "@/lib/locale-format";
 import { getPlayerListVisibleColumns } from "@/lib/reports/layout";
 import type { PlayerListOptionalColumns } from "@/lib/reports/player-list-extras";
 import { isRightAligned } from "@/lib/reports/column-defaults";
 import type { LayoutColumn } from "@/lib/reports/column-defaults";
 import { formatDwzWithIndex } from "@/lib/dwz/format";
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/i18n/use-format";
 
 interface PlayerRow {
   id: string;
@@ -43,7 +45,7 @@ interface StartingRankReportProps {
   optionalColumns?: PlayerListOptionalColumns;
 }
 
-function resolveValue(key: string, player: PlayerRow): string {
+function resolveValue(key: string, player: PlayerRow, format: LocaleFormat): string {
   switch (key) {
     case "startingRank":
       return String(player.startingRank);
@@ -67,7 +69,7 @@ function resolveValue(key: string, player: PlayerRow): string {
       return player.nationalId ?? "";
     case "birthDate":
       return player.birthDate
-        ? new Date(player.birthDate).toLocaleDateString()
+        ? format.day(player.birthDate)
         : "";
     case "sex":
       return player.sex ?? "";
@@ -93,6 +95,7 @@ export function StartingRankReport({
   optionalColumns,
 }: StartingRankReportProps) {
   const t = useTranslations("reports");
+  const format = useFormat();
   const sorted = [...players].sort((a, b) => a.startingRank - b.startingRank);
   const visibleColumns = getPlayerListVisibleColumns(columns ?? null, "starting-rank", optionalColumns);
 
@@ -128,7 +131,7 @@ export function StartingRankReport({
                     key={col.key}
                     className={`px-3 py-2 ${isRightAligned(col.key) ? "text-right tabular-nums" : ""} ${col.key === "name" ? "font-medium" : ""}`}
                   >
-                    {resolveValue(col.key, p)}
+                    {resolveValue(col.key, p, format)}
                   </td>
                 ))}
               </tr>

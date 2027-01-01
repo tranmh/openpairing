@@ -9,6 +9,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
  */
 
 const mockResolvePublicTournament = vi.fn();
+vi.mock("@/lib/score-sheets/store", () => ({ hasPublishedGames: async () => false }));
 vi.mock("@/lib/public/resolve-tournament", () => ({
   resolvePublicTournament: (...a: unknown[]) => mockResolvePublicTournament(...a),
 }));
@@ -30,6 +31,9 @@ const mockRoundCount = vi.fn();
 const mockBroadcastGameCount = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     event: { findUnique: (...a: unknown[]) => mockEventFindUnique(...a) },
     player: { count: (...a: unknown[]) => mockPlayerCount(...a) },
     round: {
@@ -157,23 +161,30 @@ describe("loadChromeData — event linkage", () => {
 });
 
 describe("loadChromeData — currentRound", () => {
-  it("prefers the highest IN_PROGRESS round over a COMPLETED one", async () => {
-    mockRoundFindFirst.mockImplementation(async ({ where }: { where: { status: string } }) =>
-      where.status === "IN_PROGRESS" ? { roundNumber: 5 } : { roundNumber: 4 },
+  it("prefers the first paired round still being played over a COMPLETED one", async () => {
+    mockRoundFindFirst.mockImplementation(async ({ where }: { where: { status: unknown } }) =>
+      where.status !== "COMPLETED" ? { roundNumber: 5 } : { roundNumber: 4 },
     );
     const data = await loadChromeData("spring-open");
     expect(data.currentRound).toBe(5);
+    // A round robin pairs all its rounds at once: the first one, not the last.
+    expect(mockRoundFindFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { tournamentId: "t1", status: { in: ["PAIRED", "IN_PROGRESS"] } },
+        orderBy: { roundNumber: "asc" },
+      }),
+    );
   });
 
-  it("falls back to the most recent COMPLETED round when nothing is IN_PROGRESS", async () => {
-    mockRoundFindFirst.mockImplementation(async ({ where }: { where: { status: string } }) =>
-      where.status === "IN_PROGRESS" ? null : { roundNumber: 3 },
+  it("falls back to the most recent COMPLETED round when no round is being played", async () => {
+    mockRoundFindFirst.mockImplementation(async ({ where }: { where: { status: unknown } }) =>
+      where.status !== "COMPLETED" ? null : { roundNumber: 3 },
     );
     const data = await loadChromeData("spring-open");
     expect(data.currentRound).toBe(3);
   });
 
-  it("is undefined when there is no IN_PROGRESS and no COMPLETED round", async () => {
+  it("is undefined when there is no paired and no COMPLETED round", async () => {
     mockRoundFindFirst.mockResolvedValue(null);
     const data = await loadChromeData("spring-open");
     expect(data.currentRound).toBeUndefined();

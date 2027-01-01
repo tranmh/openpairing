@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import * as activePath from "../active-path";
-import { dashboardLinks, getDashboardLinks, publicLinks, splitNavLinks } from "../nav-links";
+import { barLinks, splitNavLinks } from "../nav-links";
 import { getTournamentTabs } from "@/lib/nav/tournament-tabs";
 
 const { isActivePath } = activePath;
@@ -114,17 +114,8 @@ describe("isActivePath", () => {
  * link of the header (inline and "More") and across the mobile sheet.
  */
 describe("activeNavHref: the most specific matching link wins", () => {
-  const activeNavHref = (pathname: string, hrefs: string[]) =>
-    (activePath as unknown as {
-      activeNavHref: (p: string, h: string[]) => string | null;
-    }).activeNavHref(pathname, hrefs);
-
-  const HEADERS: Record<string, string[]> = {
-    public: publicLinks.map((l) => l.href),
-    "dashboard (SUPER_ADMIN)": getDashboardLinks("SUPER_ADMIN").map((l) => l.href),
-    "dashboard (ARBITER)": getDashboardLinks("ARBITER").map((l) => l.href),
-    "dashboard (PLAYER)": getDashboardLinks("PLAYER").map((l) => l.href),
-  };
+  const { activeNavHref } = activePath;
+  const bar = barLinks.map((l) => l.href);
 
   /** Every (shorter, longer) pair of hrefs where the shorter one prefixes the longer one. */
   function nestedPairs(hrefs: string[]): Array<[string, string]> {
@@ -138,27 +129,38 @@ describe("activeNavHref: the most specific matching link wins", () => {
   }
 
   it("the nav lists do contain nested hrefs (the case under test)", () => {
-    expect(nestedPairs(HEADERS.public)).toContainEqual([
+    expect(nestedPairs(bar)).toContainEqual([
       "/public/players",
       "/public/players/milestones",
     ]);
-    expect(nestedPairs(dashboardLinks.map((l) => l.href)).length).toBeGreaterThan(0);
   });
 
-  for (const [header, hrefs] of Object.entries(HEADERS)) {
-    for (const [outer, inner] of nestedPairs(hrefs)) {
-      it(`${header}: on ${inner} (and below) ${inner} is active, ${outer} is not`, () => {
-        expect(activeNavHref(inner, hrefs)).toBe(inner);
-        expect(activeNavHref(`${inner}/sub`, hrefs)).toBe(inner);
-      });
-      it(`${header}: on ${outer} itself only ${outer} is active`, () => {
-        expect(activeNavHref(outer, hrefs)).toBe(outer);
-      });
-    }
+  for (const [outer, inner] of nestedPairs(bar)) {
+    it(`on ${inner} (and below) ${inner} is active, ${outer} is not`, () => {
+      expect(activeNavHref(inner, barLinks)).toBe(inner);
+      expect(activeNavHref(`${inner}/sub`, barLinks)).toBe(inner);
+    });
+    it(`on ${outer} itself only ${outer} is active`, () => {
+      expect(activeNavHref(outer, barLinks)).toBe(outer);
+    });
   }
 
+  it.each([
+    ["/", "/#tournaments"],
+    ["/public/tournaments/open-2026/standings", "/#tournaments"],
+    ["/tournaments/abc/players", "/#tournaments"],
+    ["/events/abc", "/#tournaments"],
+    ["/league/my/clubs/abc", "/public/clubs"],
+    ["/public/clubs/groups/abc", "/public/clubs"],
+    ["/help/arbiter", "/help"],
+    ["/account/settings", null],
+    ["/admin/users", null],
+  ])("%s belongs to %s", (path, entry) => {
+    expect(activeNavHref(path, barLinks)).toBe(entry);
+  });
+
   it("inline and \"More\" links are one candidate set: on an analytics page only the \"More\" item matches", () => {
-    const { primary, more } = splitNavLinks(publicLinks);
+    const { primary, more } = splitNavLinks(barLinks);
     const all = [...primary, ...more].map((l) => l.href);
     const active = activeNavHref("/public/players/milestones", all);
     expect(active).toBe("/public/players/milestones");
@@ -167,12 +169,12 @@ describe("activeNavHref: the most specific matching link wins", () => {
   });
 
   it("a player profile below /public/players still marks Players", () => {
-    expect(activeNavHref("/public/players/abc-123", HEADERS.public)).toBe("/public/players");
+    expect(activeNavHref("/public/players/abc-123", barLinks)).toBe("/public/players");
   });
 
   it("no match: null", () => {
-    expect(activeNavHref("/login", HEADERS.public)).toBeNull();
-    expect(activeNavHref("/public/playersx", HEADERS.public)).toBeNull();
+    expect(activeNavHref("/login", barLinks)).toBeNull();
+    expect(activeNavHref("/public/playersx", barLinks)).toBeNull();
   });
 
   it("respects path boundaries like isActivePath", () => {

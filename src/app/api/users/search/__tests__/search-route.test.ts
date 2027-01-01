@@ -2,8 +2,7 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
 
 vi.mock("@/lib/auth-helpers", () => ({
   requireAuth: vi.fn(),
-  canManageTournaments: (role: string) =>
-    role === "ADMIN" || role === "SUPER_ADMIN" || role === "ARBITER",
+  canManageTournaments: (role: string) => role !== "UNKNOWN",
 }));
 
 vi.mock("@/lib/db", () => ({
@@ -58,21 +57,10 @@ describe("GET /api/users/search", () => {
     expect(mockFindMany).not.toHaveBeenCalled();
   });
 
-  test("PLAYER role is forbidden", async () => {
+  test("an unknown role is forbidden", async () => {
     mockRequireAuth.mockResolvedValue({
       session: {} as never,
-      user: { id: "u1", role: "PLAYER", email: "v@b", name: "V" } as never,
-    });
-
-    const res = await callGet(req({ q: "Test" }));
-    expect(res.status).toBe(403);
-    expect(mockFindMany).not.toHaveBeenCalled();
-  });
-
-  test("VIEWER role is forbidden (allow-list, not PLAYER-only deny)", async () => {
-    mockRequireAuth.mockResolvedValue({
-      session: {} as never,
-      user: { id: "u1", role: "VIEWER", email: "v@b", name: "V" } as never,
+      user: { id: "u1", role: "UNKNOWN", email: "v@b", name: "V" } as never,
     });
 
     const res = await callGet(req({ q: "Test" }));
@@ -96,7 +84,7 @@ describe("GET /api/users/search", () => {
     expect(mockFindMany).not.toHaveBeenCalled();
   });
 
-  test("filters by name OR email, restricted to ARBITER/ADMIN, excluding the caller", async () => {
+  test("by name only people who run or officiate a tournament; anyone by the complete address; never the caller", async () => {
     mockFindMany.mockResolvedValue([] as never);
     mockCount.mockResolvedValue(0);
 
@@ -105,11 +93,14 @@ describe("GET /api/users/search", () => {
     expect(mockFindMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
-          role: { in: ["ARBITER", "ADMIN"] },
+          role: { not: "SUPER_ADMIN" },
           id: { notIn: ["u1"] },
           OR: [
-            { name: { contains: "Test", mode: "insensitive" } },
-            { email: { contains: "Test", mode: "insensitive" } },
+            {
+              name: { contains: "Test", mode: "insensitive" },
+              OR: [{ role: "ADMIN" }, { tournaments: { some: {} } }, { collaborations: { some: {} } }],
+            },
+            { email: { equals: "test", mode: "insensitive" } },
           ],
         },
       }),
@@ -271,8 +262,8 @@ describe("GET /api/users/search", () => {
       expect.objectContaining({
         where: expect.objectContaining({
           OR: [
-            { name: { contains: "Test", mode: "insensitive" } },
-            { email: { contains: "Test", mode: "insensitive" } },
+            expect.objectContaining({ name: { contains: "Test", mode: "insensitive" } }),
+            { email: { equals: "test", mode: "insensitive" } },
           ],
         }),
       }),

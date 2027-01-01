@@ -65,11 +65,11 @@ export function RatingHistoryChart({
           <XAxis
             dataKey="round"
             tickFormatter={(v) => `${t("round")} ${v}`}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: "0.75rem" }}
           />
           <YAxis
             domain={["dataMin - 10", "dataMax + 10"]}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: "0.75rem" }}
             width={48}
             allowDecimals={false}
           />
@@ -132,8 +132,8 @@ function HistoryTooltip({
             <span
               className={
                 p.delta > 0
-                  ? "ml-1 text-emerald-600 dark:text-emerald-400"
-                  : "ml-1 text-rose-600 dark:text-rose-400"
+                  ? "ml-1 text-emerald-800 dark:text-emerald-400"
+                  : "ml-1 text-rose-800 dark:text-rose-400"
               }
             >
               ({p.delta > 0 ? "+" : ""}

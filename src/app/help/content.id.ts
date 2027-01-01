@@ -14,7 +14,6 @@ export const contentId: HelpContent = {
     {
       "id": "public-tournament-view",
       "title": "Tampilan Turnamen Publik",
-      "icon": "🌐",
       "items": [
         {
           "title": "Klasemen & Peringkat Langsung",
@@ -62,7 +61,6 @@ export const contentId: HelpContent = {
     {
       "id": "kiosk-display",
       "title": "Tampilan kiosk di ruang bermain",
-      "icon": "📺",
       "items": [
         {
           "title": "Apa itu kiosk?",
@@ -89,7 +87,6 @@ export const contentId: HelpContent = {
     {
       "id": "online-registration",
       "title": "Registrasi Daring",
-      "icon": "📝",
       "items": [
         {
           "title": "Pendaftaran Mandiri",
@@ -111,7 +108,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-portal",
       "title": "Portal & Akun Pemain",
-      "icon": "🔑",
       "items": [
         {
           "title": "Akses dengan Magic Link",
@@ -122,7 +118,7 @@ export const contentId: HelpContent = {
           "content": "Di portal, Anda dapat melihat pasangan, hasil, dan posisi klasemen Anda. Tetap up to date seluruh turnamen."
         },
         {
-          "title": "Akun Pemain (PLAYER)",
+          "title": "Akun Pemain",
           "content": "Mendaftar turnamen secara otomatis menciptakan akun tanpa kata sandi untukmu. Masuk ke / login dengan link ajaib ke surel Anda - tidak ada kata sandi dan tidak ada langkah tanda-up terpisah.",
           "badges": [
             "Passwordless"
@@ -156,7 +152,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-profile",
       "title": "Profil Pemain Publik",
-      "icon": "🪪",
       "items": [
         {
           "title": "Halaman profil /public/players/…",
@@ -183,7 +178,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-highlights",
       "title": "Sorotan, Pengingat & Laporan",
-      "icon": "✨",
       "items": [
         {
           "title": "Sorotan & Kartu Berbagi",
@@ -230,7 +224,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-data-rights",
       "title": "Data & Hak Anda (GDPR)",
-      "icon": "🔒",
       "items": [
         {
           "title": "Ekspor Data",
@@ -251,7 +244,6 @@ export const contentId: HelpContent = {
     {
       "id": "check-in-en",
       "title": "Check-in",
-      "icon": "✅",
       "items": [
         {
           "title": "Check-in dengan Kode QR",
@@ -262,7 +254,6 @@ export const contentId: HelpContent = {
     {
       "id": "result-submission",
       "title": "Pengiriman Hasil",
-      "icon": "📊",
       "items": [
         {
           "title": "Mengirimkan Hasil",
@@ -294,7 +285,6 @@ export const contentId: HelpContent = {
     {
       "id": "standings-tiebreaks",
       "title": "Klasemen & Tiebreak",
-      "icon": "🏆",
       "items": [
         {
           "title": "Bagaimana Peringkat Ditentukan?",
@@ -339,7 +329,6 @@ export const contentId: HelpContent = {
     {
       "id": "reading-crosstable",
       "title": "Membaca Tabel Silang",
-      "icon": "📋",
       "items": [
         {
           "title": "Apa yang Ditampilkan Tabel Silang?",
@@ -350,7 +339,6 @@ export const contentId: HelpContent = {
     {
       "id": "multi-stage-tournaments",
       "title": "Turnamen Multi-Tahap",
-      "icon": "🔗",
       "items": [
         {
           "title": "Babak kualifikasi dan final dalam satu turnamen",
@@ -384,7 +372,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-rankings",
       "title": "Peringkat & Statistik Pemain",
-      "icon": "🧮",
       "items": [
         {
           "title": "Peringkat dari DWZ dan Elo",
@@ -434,7 +421,6 @@ export const contentId: HelpContent = {
     {
       "id": "clubs-and-overall-stats",
       "title": "Klub & Statistik Keseluruhan",
-      "icon": "🏛️",
       "items": [
         {
           "title": "Direktori klub",
@@ -465,7 +451,6 @@ export const contentId: HelpContent = {
     {
       "id": "more-features",
       "title": "Fitur Lain untuk Pemain",
-      "icon": "✨",
       "items": [
         {
           "title": "Turnamen Sistem Gugur",
@@ -546,7 +531,6 @@ export const contentId: HelpContent = {
     {
       "id": "tournament-creation",
       "title": "Membuat Turnamen",
-      "icon": "🏗️",
       "items": [
         {
           "title": "Format Turnamen",
@@ -583,7 +567,6 @@ export const contentId: HelpContent = {
     {
       "id": "events",
       "title": "Acara",
-      "icon": "📅",
       "items": [
         {
           "title": "Apa itu Acara?",
@@ -617,7 +600,6 @@ export const contentId: HelpContent = {
     {
       "id": "player-management",
       "title": "Manajemen Pemain",
-      "icon": "👥",
       "items": [
         {
           "title": "Menambahkan Pemain",
@@ -651,7 +633,6 @@ export const contentId: HelpContent = {
     {
       "id": "rating-lists",
       "title": "Daftar Rating",
-      "icon": "📊",
       "items": [
         {
           "title": "Daftar FIDE",
@@ -674,7 +655,6 @@ export const contentId: HelpContent = {
     {
       "id": "mid-tournament-ratings",
       "title": "Pemeliharaan Rating Selama Turnamen",
-      "icon": "🪜",
       "items": [
         {
           "title": "Rating Awal yang Dibekukan (DWZ Turnamen)",
@@ -721,7 +701,6 @@ export const contentId: HelpContent = {
     {
       "id": "pairing-engines",
       "title": "Mesin Pemasangan",
-      "icon": "🔀",
       "items": [
         {
           "title": "bbpPairings",
@@ -743,7 +722,6 @@ export const contentId: HelpContent = {
     {
       "id": "tiebreak-systems",
       "title": "Sistem Tiebreak",
-      "icon": "⚖️",
       "items": [
         {
           "title": "Konfigurasi",
@@ -765,7 +743,6 @@ export const contentId: HelpContent = {
     {
       "id": "round-management",
       "title": "Manajemen Babak",
-      "icon": "🔄",
       "items": [
         {
           "title": "Membuat Babak & Pasangan",
@@ -806,7 +783,6 @@ export const contentId: HelpContent = {
     {
       "id": "result-entry-modes",
       "title": "Mode Entri Hasil",
-      "icon": "📝",
       "items": [
         {
           "title": "Persetujuan Wasit",
@@ -832,7 +808,6 @@ export const contentId: HelpContent = {
     {
       "id": "team-tournaments",
       "title": "Turnamen Beregu",
-      "icon": "🏅",
       "items": [
         {
           "title": "Manajemen Tim",
@@ -855,7 +830,6 @@ export const contentId: HelpContent = {
     {
       "id": "categories-prizes",
       "title": "Kategori & Hadiah",
-      "icon": "🎖️",
       "items": [
         {
           "title": "Kategori Umur (Pemuda)",
@@ -894,7 +868,6 @@ export const contentId: HelpContent = {
     {
       "id": "registration-management",
       "title": "Manajemen Pendaftaran",
-      "icon": "📋",
       "items": [
         {
           "title": "Mengelola Registrasi Daring",
@@ -914,7 +887,6 @@ export const contentId: HelpContent = {
     {
       "id": "publishing",
       "title": "Penerbitan",
-      "icon": "🌐",
       "items": [
         {
           "title": "Mempublikasikan Turnamen",
@@ -937,7 +909,6 @@ export const contentId: HelpContent = {
     {
       "id": "reports-exports",
       "title": "Laporan & Ekspor",
-      "icon": "🖨️",
       "items": [
         {
           "title": "Tabel Silang",
@@ -963,7 +934,6 @@ export const contentId: HelpContent = {
     {
       "id": "kiosk-setup",
       "title": "Pengaturan Kiosk (tampilan aula)",
-      "icon": "📺",
       "items": [
         {
           "title": "Halaman pengaturan",
@@ -1001,7 +971,6 @@ export const contentId: HelpContent = {
     {
       "id": "dwz-trf-export",
       "title": "Ekspor DWZ, TRF & SWT",
-      "icon": "📤",
       "items": [
         {
           "title": "Ekspor DWZ (XML Wertungsportal)",
@@ -1032,7 +1001,6 @@ export const contentId: HelpContent = {
     {
       "id": "backup-utilities",
       "title": "Cadangan & Utilitas",
-      "icon": "🛠️",
       "items": [
         {
           "title": "Cadangan Turnamen",
@@ -1058,7 +1026,6 @@ export const contentId: HelpContent = {
     {
       "id": "wam-tournaments",
       "title": "Turnamen WAM",
-      "icon": "🎯",
       "items": [
         {
           "title": "Pembagian Kelompok",
@@ -1086,7 +1053,6 @@ export const contentId: HelpContent = {
     {
       "id": "knockout-tournaments",
       "title": "Turnamen Sistem Gugur",
-      "icon": "🥇",
       "items": [
         {
           "title": "Unggulan & Pembuatan Bagan",
@@ -1112,7 +1078,6 @@ export const contentId: HelpContent = {
     {
       "id": "collaborator-permissions",
       "title": "Kolaborator & Izin",
-      "icon": "🤝",
       "items": [
         {
           "title": "Mengundang Kolaborator",
@@ -1140,7 +1105,6 @@ export const contentId: HelpContent = {
     {
       "id": "swt-import-update",
       "title": "Impor dan perbarui dari file SwissChess",
-      "icon": "🔄",
       "items": [
         {
           "title": "File yang mana?",
@@ -1170,7 +1134,6 @@ export const contentId: HelpContent = {
     {
       "id": "trf-import-tournament",
       "title": "Buat Turnamen dari TRF",
-      "icon": "📥",
       "items": [
         {
           "title": "Impor TRF FIDE",
@@ -1200,7 +1163,6 @@ export const contentId: HelpContent = {
     {
       "id": "arbiter-profile",
       "title": "Profil Wasit Publik",
-      "icon": "🪪",
       "items": [
         {
           "title": "Halaman Profil /public/arbiters/…",
@@ -1237,7 +1199,6 @@ export const contentId: HelpContent = {
     {
       "id": "danger-zone",
       "title": "Zona Bahaya (Reset & Hapus)",
-      "icon": "💣",
       "items": [
         {
           "title": "Siapa Boleh Melakukan Apa",
@@ -1271,7 +1232,6 @@ export const contentId: HelpContent = {
     {
       "id": "stage-pipeline",
       "title": "Turnamen Multi-Tahap: Membangun Pipeline",
-      "icon": "🔗",
       "items": [
         {
           "title": "Apa itu tahap?",
@@ -1285,8 +1245,7 @@ export const contentId: HelpContent = {
           "title": "Membuat alur di wizard",
           "content": "Langkah tipe penyihir menawarkan kartu 'Multi-tahap'. Penyusun tahap kemudian muncul: satu kartu per tahap dengan nama, sistem, jumlah babak dan blok konfigurasi yang dapat dilipat, dapat disusun ulang dengan drag dan drop. Setiap kartu kecuali kartu terakhir memiliki strip transisi; yang terakhir diberi lencana sebagai peringkat terakhir.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1328,7 +1287,6 @@ export const contentId: HelpContent = {
     {
       "id": "stage-transitions",
       "title": "Turnamen Multi-Tahap: Transisi & Peringkat Akhir",
-      "icon": "🏁",
       "items": [
         {
           "title": "Langkah tahap",
@@ -1385,7 +1343,6 @@ export const contentId: HelpContent = {
     {
       "id": "knockout-variants",
       "title": "Varian Sistem Gugur: Gugur Ganda & Tiebreak",
-      "icon": "🌳",
       "items": [
         {
           "title": "Gugur tunggal dan gugur ganda",
@@ -1416,7 +1373,7 @@ export const contentId: HelpContent = {
         },
         {
           "title": "Bagaimana babak tiebreak berjalan",
-          "content": "Saat Anda membuat babak berikutnya, sistem akan membuat babak tiebreak terpisah untuk pertandingan seri saja — hanya berisi pasangan yang terkena dampak dan diberi label berdasarkan tahapannya (babak penentuan rapid, babak penentuan blitz, armageddon). Mainkan babak itu, lalu buat babak berikutnya lagi. Untuk tim, putar ulang cepat dan cepat di semua papan sementara armageddon hanya ada di papan 1, dengan peluang seri untuk tim tamu."
+          "content": "Saat Anda membuat babak berikutnya, sistem akan membuat babak tiebreak terpisah untuk pertandingan seri saja — hanya berisi pasangan yang terkena dampak dan diberi label berdasarkan tahapannya (babak penentuan rapid, babak penentuan blitz, armageddon). Mainkan babak itu, lalu buat babak berikutnya lagi. Untuk tim, putar ulang cepat dan cepat di semua papan sementara armageddon hanya ada di papan 1, dengan peluang seri untuk tim tamu. Pada turnamen perorangan, babak ini dibuat otomatis begitu pertandingan berakhir seri."
         },
         {
           "title": "Menentukan pertandingan seri secara manual",
@@ -1439,7 +1396,6 @@ export const contentId: HelpContent = {
     {
       "id": "dwz-reports",
       "title": "DWZ: Daftar, Pratinjau & File Laporan",
-      "icon": "🧾",
       "items": [
         {
           "title": "Dari mana daftar DWZ berasal",
@@ -1493,7 +1449,6 @@ export const contentId: HelpContent = {
     {
       "id": "wizard-and-expert",
       "title": "Wizard & Mode Ahli",
-      "icon": "🧭",
       "items": [
         {
           "title": "Wizard terpandu",
@@ -1518,7 +1473,6 @@ export const contentId: HelpContent = {
     {
       "id": "live-broadcast",
       "title": "Siaran Partai Langsung",
-      "icon": "🎥",
       "items": [
         {
           "title": "Tiga jenis sumber",
@@ -1564,7 +1518,6 @@ export const contentId: HelpContent = {
     {
       "id": "media-and-description",
       "title": "Gambar, Foto & Teks Turnamen",
-      "icon": "🖼️",
       "items": [
         {
           "title": "Banner & galeri foto",
@@ -1600,7 +1553,6 @@ export const contentId: HelpContent = {
     {
       "id": "activity-and-disputes",
       "title": "Log Aktivitas & Sanggahan Hasil",
-      "icon": "📜",
       "items": [
         {
           "title": "Riwayat turnamen",
@@ -1632,7 +1584,6 @@ export const contentId: HelpContent = {
     {
       "id": "backups-and-restore",
       "title": "Cadangan, Pemulihan & Impor",
-      "icon": "💾",
       "items": [
         {
           "title": "Titik pemulihan otomatis",
@@ -1666,7 +1617,6 @@ export const contentId: HelpContent = {
     {
       "id": "chess960",
       "title": "Chess960 (Fischer Random)",
-      "icon": "♟️",
       "items": [
         {
           "title": "Mengaktifkannya dan memilih mode",
@@ -1694,15 +1644,7 @@ export const contentId: HelpContent = {
     {
       "id": "arbiter-tools",
       "title": "Lebih Banyak Alat untuk Hari Turnamen",
-      "icon": "🧰",
       "items": [
-        {
-          "title": "Melihat turnamen wasit lain",
-          "content": "Sebagai wasit, Anda dapat membaca setiap turnamen di platform — ikhtisar, pemain, tim, pasangan, kedudukan, laporan, dan pengaturan sebagai tampilan hanya tampilan, ditambah ekspor data TRF, DWZ, dan Excel. Area dengan data pribadi atau sensitif tetap tersembunyi: log aktivitas, daftar kolaborator, pencadangan, registrasi, check-in, media, dan perselisihan. Anda tidak dapat mengubah apa pun — hal ini memerlukan kepemilikan atau kolaborasi.",
-          "badges": [
-            "Read-only"
-          ]
-        },
         {
           "title": "Dasbor check-in & QR",
           "content": "Saat check-in diaktifkan, dasbor menghitung pemain yang check-in, tertunda, dan total serta menunjukkan metode per entri. 'Pindai kode QR' memeriksa pemain melalui kamera (kode ditandatangani dan diverifikasi di sisi server). 'Tandai orang yang tidak hadir sebagai tidak aktif' menandai setiap pemain yang belum melakukan check-in sebagai tidak aktif sekaligus, sehingga mereka tidak dipasangkan.",
@@ -1736,7 +1678,6 @@ export const contentId: HelpContent = {
     {
       "id": "pre-round-one-and-ux",
       "title": "Pemeriksaan Sebelum Babak 1 & Bantuan UX",
-      "icon": "⚠️",
       "items": [
         {
           "title": "Peringatan Urutan Sebelum Babak 1",
@@ -1771,7 +1712,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-overview",
       "title": "Ikhtisar Panel Admin",
-      "icon": "🛡️",
       "items": [
         {
           "title": "Akses melalui /admin",
@@ -1785,9 +1725,6 @@ export const contentId: HelpContent = {
           "title": "Peran & izin",
           "content": "Lima peran, terendah ke akses tertinggi: VIEWER (disediakan untuk calon wasit — diberikan peran hanya-baca; tidak dapat ditugaskan dalam rilis ini). PLAYER (data pemain sendiri + akses baca; dapat menyimpan beberapa baris pemain terkait atas nama anak-anak atau pelatihan). ARBITER (sendiri turnamen + diterima kolaborasi). ADMIN (semua turnamen / acara / daftar penggaris, manajemen pengguna untuk peran bukan-admin- tier). SUPER _ ADMIN (semuanya di atas, ditambah mempromosikan orang lain ke tingkat admin, akses ke / api / admin / system, dan pekerjaan destruktif seperti backup- pembersihan). Hanya SUPER _ ADMIN yang ada yang dapat mengabulkan ADMIN atau SUPER _ AMDMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]
@@ -1797,7 +1734,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-impersonation",
       "title": "Menyamar sebagai Pengguna",
-      "icon": "🎭",
       "items": [
         {
           "title": "Masuk Sebagai Pengguna Lain",
@@ -1822,7 +1758,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-users",
       "title": "Manajemen Pengguna",
-      "icon": "👤",
       "items": [
         {
           "title": "Daftar & Membuat Pengguna",
@@ -1848,7 +1783,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-jobs",
       "title": "Tugas & Pemicu Manual",
-      "icon": "⚙️",
       "items": [
         {
           "title": "Jalankan Tugas",
@@ -1879,7 +1813,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-system",
       "title": "Status Sistem",
-      "icon": "📈",
       "items": [
         {
           "title": "Basis Data dan Migrasi",
@@ -1905,7 +1838,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-notifications",
       "title": "Notifikasi Kegagalan",
-      "icon": "📧",
       "items": [
         {
           "title": "Penerima",
@@ -1945,7 +1877,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-directories",
       "title": "Direktori, Peringkat & Log Audit",
-      "icon": "🗂️",
       "items": [
         {
           "title": "Tab admin selanjutnya",
@@ -1975,7 +1906,6 @@ export const contentId: HelpContent = {
     {
       "id": "admin-rating-lists",
       "title": "Impor Daftar Rating (Idempoten)",
-      "icon": "🔁",
       "items": [
         {
           "title": "Melanjutkan Setelah Kegagalan Sebagian",
@@ -1999,7 +1929,6 @@ export const contentId: HelpContent = {
     {
       "id": "mcp",
       "title": "Asisten AI (MCP)",
-      "icon": "🔌",
       "items": [
         {
           "title": "Apa yang ditawarkan server MCP",
@@ -2043,7 +1972,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-project-layout",
       "title": "Tata Letak & Konvensi Proyek",
-      "icon": "📁",
       "items": [
         {
           "title": "Direktori",
@@ -2062,7 +1990,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-scripts",
       "title": "Skrip NPM",
-      "icon": "📦",
       "items": [
         {
           "title": "Dev, Build, Lint",
@@ -2085,7 +2012,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-prisma",
       "title": "Basis Data dan Prisma",
-      "icon": "🗄️",
       "items": [
         {
           "title": "Buat Migrasi",
@@ -2108,7 +2034,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-tests",
       "title": "Tes",
-      "icon": "🧪",
       "items": [
         {
           "title": "Penyiapan Vitest",
@@ -2135,7 +2060,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-extending",
       "title": "Titik Ekstensi",
-      "icon": "🧩",
       "items": [
         {
           "title": "Menambahkan Mesin Pemasangan",
@@ -2154,7 +2078,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-i18n",
       "title": "Internasionalisasi",
-      "icon": "🌍",
       "items": [
         {
           "title": "Penyiapan next-intl",
@@ -2169,7 +2092,6 @@ export const contentId: HelpContent = {
     {
       "id": "dev-instrumentation",
       "title": "Instrumentasi & Auth",
-      "icon": "🔬",
       "items": [
         {
           "title": "Server Startup Hooks",

@@ -113,7 +113,7 @@ describe("tier ladder (B1)", () => {
   });
 
   it("an unknown/stale role is denied above player", () => {
-    const stale = { ...TOKENS.superAdmin, role: "VIEWER" as const };
+    const stale = { ...TOKENS.superAdmin, role: "UNKNOWN" as never };
     expect(tierFailure(stale, "player")).toBeNull();
     expect(tierFailure(stale, "read")).toBe("FORBIDDEN");
   });

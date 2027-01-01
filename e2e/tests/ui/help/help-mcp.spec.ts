@@ -1,5 +1,5 @@
 /**
- * Public help page, MCP section (/help#mcp): copy-and-paste MCP client
+ * Public help page, MCP section (/help/dev#mcp; the old /help#mcp leads there): copy-and-paste MCP client
  * configuration for anonymous visitors, plus the API-token variant.
  *
  * Per locale (DE default, EN, RTL ar, CJK ja) the section runs an axe WCAG 2

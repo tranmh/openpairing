@@ -27,7 +27,8 @@ const PLAYER = {
 
 /** The former queries' `pairings` include (the round route and the colour swap: identical). */
 const FORMER_PAIRINGS = {
-  orderBy: { boardNumber: "asc" },
+  // The games of a knockout match share a board: then by game.
+  orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
   include: {
     whitePlayer: PLAYER,
     blackPlayer: PLAYER,

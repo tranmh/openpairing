@@ -107,7 +107,7 @@ export type TransitionStripPatch = {
 
 function help(text: string) {
   return (
-    <small style={{ color: "var(--bg-muted)", fontSize: 11, marginTop: 4 }}>{text}</small>
+    <small style={{ color: "var(--bg-muted)", fontSize: "0.6875rem", marginTop: 4 }}>{text}</small>
   );
 }
 
@@ -139,12 +139,12 @@ function IssueList({ issues }: { issues: BuilderIssue[] }) {
   if (issues.length === 0) return null;
   return (
     <div role="alert" style={{ marginTop: 8 }}>
-      <p style={{ fontSize: 12, color: "var(--bg-err)", marginBottom: 2 }}>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-err)", marginBottom: 2 }}>
         {t("builder.issuesTitle")}
       </p>
       <ul style={{ margin: 0, paddingLeft: 18 }}>
         {issues.map((issue, i) => (
-          <li key={`${issue.messageKey}-${i}`} style={{ fontSize: 12, color: "var(--bg-err)" }}>
+          <li key={`${issue.messageKey}-${i}`} style={{ fontSize: "0.75rem", color: "var(--bg-err)" }}>
             {message(issue)}
           </li>
         ))}
@@ -201,7 +201,7 @@ export function StageTransitionStrip({
               onChange({ k: Number.isNaN(n) ? 0 : n });
             }}
           />
-          <span style={{ fontSize: 12, color: "var(--bg-muted)" }}>
+          <span style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }}>
             {grouped ? t("transition.advanceSuffixPerGroup") : t("transition.advanceSuffix")}
           </span>
         </div>
@@ -322,14 +322,14 @@ export function StageCard({
         >
           <GripVertical className="h-4 w-4" aria-hidden="true" />
         </button>
-        <strong style={{ fontSize: 13 }}>{t("builder.stageLabel", { index: index + 1 })}</strong>
+        <strong style={{ fontSize: "0.8125rem" }}>{t("builder.stageLabel", { index: index + 1 })}</strong>
         {isTerminal && (
-          <span className="bg-chip on" style={{ fontSize: 11, padding: "2px 8px" }}>
+          <span className="bg-chip on" style={{ fontSize: "0.6875rem", padding: "2px 8px" }}>
             {t("builder.terminalBadge")}
           </span>
         )}
         {entrySize !== undefined && (
-          <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+          <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
             {t("builder.entrySize", { count: entrySize })}
           </span>
         )}
@@ -391,7 +391,7 @@ export function StageCard({
             {tt("roundsLabel")}
           </label>
           {derived ? (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)" }}>
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
               {t("builder.roundsDerived", { rounds: draft.rounds })}
             </p>
           ) : (
@@ -415,7 +415,7 @@ export function StageCard({
       <button
         type="button"
         className="bg-btn ghost"
-        style={{ padding: "2px 8px", fontSize: 12 }}
+        style={{ padding: "2px 8px", fontSize: "0.75rem" }}
         aria-expanded={expanded}
         aria-controls={`${idPrefix}config`}
         onClick={onToggleExpanded}
@@ -487,10 +487,10 @@ export function PresetPicker({
 
   return (
     <section aria-labelledby="stage-preset-title" style={{ marginBottom: 14 }}>
-      <h4 id="stage-preset-title" style={{ fontSize: 13, marginBottom: 2 }}>
+      <h4 id="stage-preset-title" style={{ fontSize: "0.8125rem", marginBottom: 2 }}>
         {t("preset.title")}
       </h4>
-      <p style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 8 }}>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 8 }}>
         {t("preset.subtitle")}
       </p>
       <div style={{ display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
@@ -512,7 +512,7 @@ export function PresetPicker({
             onClick={() => onPick(preset)}
           >
             <span style={{ fontWeight: 600 }}>{t(`preset.${PRESET_KEY[preset]}.name`)}</span>
-            <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+            <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
               {t(`preset.${PRESET_KEY[preset]}.description`)}
             </span>
           </button>
@@ -565,12 +565,12 @@ export function PipelineSuggestionBanner({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <h4 id="stage-suggestion-title" style={{ fontSize: 13, margin: 0 }}>
+        <h4 id="stage-suggestion-title" style={{ fontSize: "0.8125rem", margin: 0 }}>
           {t("suggestion.title")}
         </h4>
         <span style={{ flex: 1 }} />
         {onDismiss && (
-          <button type="button" className="bg-btn ghost" style={{ padding: "2px 8px", fontSize: 12 }} onClick={onDismiss}>
+          <button type="button" className="bg-btn ghost" style={{ padding: "2px 8px", fontSize: "0.75rem" }} onClick={onDismiss}>
             {t("suggestion.dismiss")}
           </button>
         )}
@@ -617,7 +617,7 @@ export function PipelineSuggestionBanner({
       </div>
 
       {suggestions.length === 0 ? (
-        <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 8 }}>
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 8 }}>
           {t("suggestion.none")}
         </p>
       ) : (
@@ -627,13 +627,13 @@ export function PipelineSuggestionBanner({
               key={`${suggestion.preset}-${suggestion.totalRounds}-${i}`}
               style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 4 }}
             >
-              <span style={{ fontSize: 12 }}>
+              <span style={{ fontSize: "0.75rem" }}>
                 {t(rationaleMessageKey(suggestion.rationaleKey), suggestion.rationaleParams)}
               </span>
               <button
                 type="button"
                 className="bg-chip"
-                style={{ fontSize: 11 }}
+                style={{ fontSize: "0.6875rem" }}
                 onClick={() => onApply(suggestion)}
               >
                 {t("suggestion.apply")}
@@ -770,7 +770,7 @@ export function StageBuilder({
         />
       )}
 
-      <p style={{ fontSize: 12, color: "var(--bg-muted)", marginBottom: 8 }}>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginBottom: 8 }}>
         {t("builder.reorderHint")}
       </p>
 
@@ -834,7 +834,7 @@ export function StageBuilder({
           <Plus className="h-4 w-4" aria-hidden="true" />
           {t("builder.addStage")}
         </button>
-        <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+        <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
           {t("builder.stageCount", { count: drafts.length })}
           {drafts.length >= MAX_BUILDER_STAGES
             ? ` · ${t("builder.maxStages", { count: MAX_BUILDER_STAGES })}`
@@ -845,7 +845,7 @@ export function StageBuilder({
       <IssueList issues={pipelineLevelIssues(issues)} />
 
       {/* Pipeline summary — the same sentence the review step shows. */}
-      <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 10 }}>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 10 }}>
         {drafts
           .map((d) => `${d.name} (${systemLabel(systemOf(d))}${d.rounds > 0 ? `, ${d.rounds}` : ""})`)
           .join(" → ")}

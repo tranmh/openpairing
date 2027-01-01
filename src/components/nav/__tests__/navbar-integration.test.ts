@@ -1,8 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import en from "../../../../messages/en.json";
-import de from "../../../../messages/de.json";
 
 /**
  * The site header and its pieces, rendered: which layouts mount the Navbar,
@@ -20,10 +18,12 @@ import de from "../../../../messages/de.json";
 const session: { value: unknown } = { value: null };
 const pathname: { value: string } = { value: "/" };
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/lib/auth", () => ({ auth: vi.fn(async () => session.value) }));
 vi.mock("@/app/(dashboard)/actions/sign-out", () => ({ signOutAction: vi.fn() }));
 vi.mock("next/navigation", () => ({
   usePathname: () => pathname.value,
+  useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }),
 }));
 // Key-echo translator like src/test/setup-intl.ts, plus `t.has` (TournamentNav).
@@ -94,6 +94,9 @@ vi.mock("@/components/ui/dropdown-menu", () => {
 });
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: { findUnique: vi.fn(async () => null) },
     tournamentImage: { findFirst: vi.fn(async () => null) },
   },
@@ -105,9 +108,8 @@ import { MobileNav } from "../mobile-nav";
 import { MoreMenu } from "../more-menu";
 import { TournamentNav } from "../tournament-nav";
 import { UserMenu } from "../user-menu";
-import { roleLabelKey } from "../role-config";
-import { dashboardLinks, getDashboardLinks, publicLinks, type NavLink } from "../nav-links";
-import { inlineNavClasses, inlineNavTier } from "../inline-nav";
+import { accountLinks, barLinks } from "../nav-links";
+import { inlineNavClasses } from "../inline-nav";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 
@@ -122,16 +124,14 @@ function elements(node: React.ReactNode, out: React.ReactElement[] = []): React.
   return out;
 }
 
-/** Variants of the Navbar elements in `tree` (Navbar from the current module registry). */
-async function navbarsIn(tree: React.ReactNode | Promise<React.ReactNode>): Promise<string[]> {
+/** How many Navbar elements are in `tree` (Navbar from the current module registry). */
+async function navbarsIn(tree: React.ReactNode | Promise<React.ReactNode>): Promise<number> {
   const { Navbar: CurrentNavbar } = await import("../navbar");
-  return elements(await tree)
-    .filter((el) => el.type === CurrentNavbar)
-    .map((el) => (el.props as { variant: string }).variant);
+  return elements(await tree).filter((el) => el.type === CurrentNavbar).length;
 }
 
-async function renderNavbar(variant: "dashboard" | "public"): Promise<string> {
-  return renderToStaticMarkup(await Navbar({ variant }));
+async function renderNavbar(): Promise<string> {
+  return renderToStaticMarkup(await Navbar());
 }
 
 function user(role: string, name = "Anna Schmidt") {
@@ -140,7 +140,7 @@ function user(role: string, name = "Anna Schmidt") {
 
 /** The inline header row: `<nav class="hidden …">` … `</nav>`. */
 function inlineRow(html: string): string {
-  const start = html.indexOf('<nav class="hidden');
+  const start = html.indexOf('<nav aria-label="a11y.mainNav" class="hidden');
   expect(start, "the inline nav row renders").toBeGreaterThan(-1);
   return html.slice(start, html.indexOf("</nav>", start));
 }
@@ -167,10 +167,6 @@ function activeLink(props: Omit<ActiveLinkProps, "children">): React.ReactElemen
   return React.createElement(ActiveLink, props as ActiveLinkProps, "x");
 }
 
-function link(labelKey: string, href: string, group: NavLink["group"] = "primary"): NavLink {
-  return { labelKey, href, group };
-}
-
 beforeEach(() => {
   session.value = null;
   pathname.value = "/";
@@ -178,17 +174,17 @@ beforeEach(() => {
 
 describe("navbar integration", () => {
   describe("layout wiring", () => {
-    it("dashboard layout renders Navbar with variant dashboard", async () => {
+    it("dashboard layout renders Navbar", async () => {
       const { default: DashboardLayout } = await import("@/app/(dashboard)/layout");
-      expect(await navbarsIn(DashboardLayout({ children: null }))).toEqual(["dashboard"]);
+      expect(await navbarsIn(DashboardLayout({ children: null }))).toBe(1);
     });
 
-    it("public layout renders Navbar with variant public", async () => {
+    it("public layout renders Navbar", async () => {
       const { default: PublicLayout } = await import("@/app/public/layout");
-      expect(await navbarsIn(PublicLayout({ children: null }))).toEqual(["public"]);
+      expect(await navbarsIn(PublicLayout({ children: null }))).toBe(1);
     });
 
-    it("landing page renders Navbar with variant public", async () => {
+    it("landing page renders Navbar", async () => {
       vi.doMock("@/lib/db", () => ({
         db: {
           tournament: {
@@ -201,22 +197,21 @@ describe("navbar integration", () => {
       vi.doMock("@/lib/landing/loaders", () => ({
         loadLandingStats: vi.fn(async () => ({ totalTournaments: 0 })),
         loadLandingActivity: vi.fn(async () => []),
-        loadLandingLeaderboards: vi.fn(async () => ({})),
         loadLandingHighlights: vi.fn(async () => []),
         loadLiveStandings: vi.fn(async () => []),
         loadTournamentTimeseries: vi.fn(async () => []),
       }));
       vi.resetModules();
       const { default: HomePage } = await import("@/app/page");
-      expect(await navbarsIn(HomePage({ searchParams: Promise.resolve({}) }))).toEqual(["public"]);
+      expect(await navbarsIn(HomePage({ searchParams: Promise.resolve({}) }))).toBe(1);
       vi.doUnmock("@/lib/db");
       vi.doUnmock("@/lib/landing/loaders");
       vi.resetModules();
     });
 
-    it("help layout renders Navbar with variant public", async () => {
+    it("help layout renders Navbar", async () => {
       const { default: HelpLayout } = await import("@/app/help/layout");
-      expect(await navbarsIn(HelpLayout({ children: null }))).toEqual(["public"]);
+      expect(await navbarsIn(HelpLayout({ children: null }))).toBe(1);
     });
 
     it("root layout renders no LanguageSwitcher of its own (the Navbar carries it)", async () => {
@@ -256,47 +251,47 @@ describe("navbar integration", () => {
 
   describe("navbar component structure", () => {
     it("is hidden in print (print:hidden on the header)", async () => {
-      expect(tagWith(await renderNavbar("public"), "<header")).toMatch(/class="[^"]*\bprint:hidden\b/);
+      expect(tagWith(await renderNavbar(), "<header")).toMatch(/class="[^"]*\bprint:hidden\b/);
     });
 
     it("reads the session with auth(): login link when signed out, user menu when signed in", async () => {
       const { auth } = await import("@/lib/auth");
       session.value = null;
-      const anon = await renderNavbar("public");
+      const anon = await renderNavbar();
       expect(anon).toContain('href="/login"');
       expect(anon).toContain(">nav.login<");
       expect(anon).not.toContain("nav.userMenu");
 
       session.value = user("ARBITER");
-      const signedIn = await renderNavbar("public");
+      const signedIn = await renderNavbar();
       expect(vi.mocked(auth)).toHaveBeenCalled();
       expect(signedIn).toContain('aria-label="nav.userMenu"');
       expect(signedIn).not.toContain(">nav.login<");
     });
 
     it("renders MobileNav for responsive hamburger menu", async () => {
-      const html = await renderNavbar("public");
+      const html = await renderNavbar();
       expect(html).toContain("data-sheet-trigger");
       expect(html).toContain('<span class="sr-only">nav.openMenu</span>');
     });
 
     it("renders UserMenu for authenticated users", async () => {
       session.value = user("ARBITER");
-      const html = await renderNavbar("dashboard");
+      const html = await renderNavbar();
       expect(tagWith(html, 'aria-label="nav.userMenu"')).toContain("data-menu-trigger");
       expect(html).toContain(">nav.signOut<");
     });
 
     it("renders the LanguageSwitcher in the header (dark tone)", async () => {
-      const html = await renderNavbar("public");
-      const selects = [...html.matchAll(/<select\b[^>]*aria-label="Language"[^>]*>/g)].map((m) => m[0]);
+      const html = await renderNavbar();
+      const selects = [...html.matchAll(/<select\b[^>]*aria-label="a11y.language"[^>]*>/g)].map((m) => m[0]);
       // Header (dark) + mobile sheet (panel).
       expect(selects).toHaveLength(2);
       expect(selects.filter((tag) => tag.includes('style="color:#fff"'))).toHaveLength(1);
     });
 
     it("has sticky positioning", async () => {
-      expect(tagWith(await renderNavbar("public"), "<header")).toMatch(/class="[^"]*\bsticky\b/);
+      expect(tagWith(await renderNavbar(), "<header")).toMatch(/class="[^"]*\bsticky\b/);
     });
 
     // The inline row vs hamburger switch is pure CSS, so only the wiring is
@@ -304,30 +299,44 @@ describe("navbar integration", () => {
     // (thresholds: inline-nav.test.ts). The real proof that the header stays
     // on one line without overflow is the browser matrix in
     // e2e/tests/ui/layout/no-horizontal-overflow.spec.ts.
-    it.each([
-      ["public", null, ""],
-      ["public", "ARBITER", "ARBITER"],
-      ["dashboard", "PLAYER", "PLAYER"],
-      ["dashboard", "ARBITER", "ARBITER"],
-      ["dashboard", "ADMIN", "ADMIN"],
-    ] as const)(
-      "switches inline nav and hamburger per tier inside a size container (%s, %s)",
-      async (variant, role, roleArg) => {
-        session.value = role ? user(role) : null;
-        const html = await renderNavbar(variant);
-        const expected = inlineNavClasses(inlineNavTier(variant, role !== null, roleArg), "en");
-        expect(tagWith(html, "<header")).toMatch(/class="[^"]*@container/);
-        expect(tagWith(html, '<nav class="hidden')).toContain(expected.nav);
-        // The hamburger's wrapper is the first div of the header.
-        const wrapper = html.slice(html.indexOf("<div", html.indexOf("<header")));
-        expect(wrapper.slice(0, wrapper.indexOf(">") + 1)).toContain(expected.hamburger);
-      },
-    );
+    it.each([null, "ARBITER", "ADMIN"])("switches inline nav and hamburger together inside a size container (%s)", async (role) => {
+      session.value = role ? user(role) : null;
+      const html = await renderNavbar();
+      const expected = inlineNavClasses("en");
+      expect(tagWith(html, "<header")).toMatch(/class="[^"]*@container/);
+      expect(tagWith(html, '<nav aria-label="a11y.mainNav" class="hidden')).toContain(expected.nav);
+      // The hamburger's wrapper is the first div of the header.
+      const wrapper = html.slice(html.indexOf("<div", html.indexOf("<header")));
+      expect(wrapper.slice(0, wrapper.indexOf(">") + 1)).toContain(expected.hamburger);
+    });
+  });
 
-    it("the tiers differ, so the per-tier check above is not vacuous", () => {
-      expect(inlineNavClasses(inlineNavTier("public", false, ""), "en")).not.toEqual(
-        inlineNavClasses(inlineNavTier("dashboard", true, "ADMIN"), "en"),
-      );
+  describe("one bar for everyone", () => {
+    const rowHrefs = (html: string) => [...inlineRow(html).matchAll(/<a\b[^>]*href="([^"]*)"/g)].map((m) => m[1]);
+    const sheetHrefs = (html: string) => {
+      const start = html.indexOf('<nav aria-label="a11y.mainNav" class="flex flex-1');
+      return [...html.slice(start, html.indexOf("a11y.language", start)).matchAll(/<a\b[^>]*href="([^"]*)"/g)].map((m) => m[1]);
+    };
+
+    it("shows the same entries in the same order signed out, signed in and as an administrator", async () => {
+      const rows: string[][] = [];
+      for (const role of [null, "ARBITER", "PLAYER", "ADMIN", "SUPER_ADMIN"]) {
+        session.value = role ? user(role) : null;
+        const html = await renderNavbar();
+        rows.push(rowHrefs(html));
+        expect(sheetHrefs(html), String(role)).toEqual(barLinks.map((l) => l.href));
+      }
+      expect(rows[0]).toHaveLength(barLinks.length);
+      for (const row of rows) expect(row).toEqual(rows[0]);
+    });
+
+    it("shows the same entries on every page", async () => {
+      const rows: string[][] = [];
+      for (const path of ["/", "/tournaments/t1", "/public/clubs", "/admin/users", "/help"]) {
+        pathname.value = path;
+        rows.push(rowHrefs(await renderNavbar()));
+      }
+      for (const row of rows) expect(row).toEqual(rows[0]);
     });
   });
 
@@ -353,34 +362,26 @@ describe("navbar integration", () => {
       expect(render("/public/players/milestones")).toContain('aria-current="page"');
     });
 
-    const NESTED = [
-      link("players", "/public/players"),
-      link("milestones", "/public/players/milestones"),
-      link("ratingLists", "/rating-lists"),
-    ];
-
     it("mobile-nav.tsx picks the one most specific active entry (activeNavHref)", () => {
       const render = (path: string) => {
         pathname.value = path;
-        return renderToStaticMarkup(
-          React.createElement(MobileNav, { links: NESTED, isAuthenticated: false }),
-        );
+        return renderToStaticMarkup(React.createElement(MobileNav, { account: null }));
       };
       expect(currentHrefs(render("/public/players/milestones/2026"))).toEqual(["/public/players/milestones"]);
       expect(currentHrefs(render("/public/players"))).toEqual(["/public/players"]);
-      expect(currentHrefs(render("/rating-lists-new"))).toEqual([]);
+      expect(currentHrefs(render("/public/playersx"))).toEqual([]);
     });
 
     it("more-menu.tsx picks the one most specific active entry (activeNavHref)", () => {
       const render = (path: string) => {
         pathname.value = path;
         return renderToStaticMarkup(
-          React.createElement(MoreMenu, { links: NESTED, menuHrefs: NESTED.map((l) => l.href) }),
+          React.createElement(MoreMenu, { links: [...barLinks], menuHrefs: barLinks }),
         );
       };
       expect(currentHrefs(render("/public/players/milestones"))).toEqual(["/public/players/milestones"]);
-      expect(currentHrefs(render("/rating-lists-new"))).toEqual([]);
-      expect(tagWith(render("/rating-lists-new"), "data-menu-trigger")).not.toMatch(/class="[^"]*\bon\b/);
+      expect(currentHrefs(render("/public/playersx"))).toEqual([]);
+      expect(tagWith(render("/public/playersx"), "data-menu-trigger")).not.toMatch(/class="[^"]*\bon\b/);
     });
 
     it("tournament-nav.tsx picks the one most specific active entry (activeNavHref)", () => {
@@ -404,17 +405,17 @@ describe("navbar integration", () => {
     it("navbar.tsx hands the whole header's hrefs to the inline links and the More menu", async () => {
       // /public/players is an inline link of the public header, talent-index a
       // "More" link: on the talent-index page only the More menu lights up.
-      expect(publicLinks.find((l) => l.href === "/public/players")?.group).toBe("primary");
-      expect(publicLinks.find((l) => l.href === "/public/players/talent-index")?.group).toBe("more");
+      expect(barLinks.find((l) => l.href === "/public/players")?.group).toBe("primary");
+      expect(barLinks.find((l) => l.href === "/public/players/talent-index")?.group).toBe("more");
       pathname.value = "/public/players/talent-index";
-      const row = inlineRow(await renderNavbar("public"));
+      const row = inlineRow(await renderNavbar());
       const playersLink = tagWith(row, 'href="/public/players"');
       expect(playersLink).not.toContain("aria-current");
       expect(tagWith(row, "data-menu-trigger")).toMatch(/class="[^"]*\bon\b/);
       expect(currentHrefs(row)).toEqual(["/public/players/talent-index"]);
 
       pathname.value = "/public/players";
-      const onPlayers = inlineRow(await renderNavbar("public"));
+      const onPlayers = inlineRow(await renderNavbar());
       expect(currentHrefs(onPlayers)).toEqual(["/public/players"]);
       expect(tagWith(onPlayers, "data-menu-trigger")).not.toMatch(/class="[^"]*\bon\b/);
     });
@@ -422,52 +423,66 @@ describe("navbar integration", () => {
 
   describe("user-menu structure", () => {
     const renderMenu = (role = "ARBITER") =>
-      renderToStaticMarkup(React.createElement(UserMenu, { userName: "Anna Schmidt", userRole: role }));
+      renderToStaticMarkup(
+        React.createElement(UserMenu, {
+          userName: "Anna Schmidt",
+          userRole: role,
+          links: accountLinks({ role, clubs: true }),
+        }),
+      );
 
     it("contains sign-out functionality (a submit button inside a form)", () => {
       expect(renderMenu()).toMatch(/<form\b[^>]*>(?:(?!<\/form>)[\s\S])*<button type="submit"[^>]*>nav\.signOut<\/button>/);
     });
 
-    it("links to /help", () => {
-      expect(renderMenu()).toMatch(/<a [^>]*href="\/help"[^>]*>nav\.help<\/a>/);
+    it("opens profile, tournaments, clubs and settings, in this order, as Next.js links", () => {
+      const links = [...renderMenu().matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+      expect(links.map((tag) => tag.match(/href="([^"]*)"/)![1])).toEqual([
+        "/me",
+        "/tournaments",
+        "/league/my",
+        "/account/settings",
+      ]);
+      for (const tag of links) expect(tag).toContain("data-next-link");
     });
 
-    it("uses Next.js Link for /help (not plain <a>)", () => {
-      expect(tagWith(renderMenu(), 'href="/help"')).toContain("data-next-link");
-    });
-
-    it("labels every role through the shared role config (no inline role maps)", () => {
-      for (const [role, key] of Object.entries(roleLabelKey)) {
-        expect(renderMenu(role), role).toContain(`>nav.${key}<`);
-      }
-      expect(renderMenu("SOMETHING_ELSE")).toContain(">nav.roleViewer<");
+    it("shows a role only for administrators", () => {
+      expect(renderMenu("ADMIN")).toContain(">nav.roleAdmin<");
+      expect(renderMenu("SUPER_ADMIN")).toContain(">nav.roleSuperAdmin<");
+      expect(renderMenu("ARBITER")).not.toContain("nav.role");
     });
   });
 
   describe("mobile-nav structure", () => {
-    const renderMobile = (props: Partial<React.ComponentProps<typeof MobileNav>> = {}) =>
+    const renderMobile = (role: string | null = "ARBITER") =>
       renderToStaticMarkup(
         React.createElement(MobileNav, {
-          links: publicLinks,
-          isAuthenticated: true,
-          userName: "Anna Schmidt",
-          userRole: "ARBITER",
-          ...props,
+          account: role === null ? null : { name: "Anna Schmidt", role, links: accountLinks({ role, clubs: true }) },
         }),
       );
 
-    it("labels every role through the shared role config (no inline role maps)", () => {
-      for (const [role, key] of Object.entries(roleLabelKey)) {
-        expect(renderMobile({ userRole: role }), role).toContain(`>nav.${key}<`);
-      }
-      expect(renderMobile({ userRole: "SOMETHING_ELSE" })).toContain(">nav.roleViewer<");
+    it("signed in: the name, the account's pages and sign-out, no login", () => {
+      const html = renderMobile();
+      expect(html).toContain(">Anna Schmidt<");
+      for (const l of accountLinks({ role: "ARBITER", clubs: true })) expect(html).toContain(`href="${l.href}"`);
+      expect(html).toContain(">nav.signOut<");
+      expect(html).not.toContain('href="/login"');
+      expect(html).not.toContain("nav.role");
+      expect(renderMobile("ADMIN")).toContain(">nav.roleAdmin<");
+    });
+
+    it("signed out: login, no account pages", () => {
+      const html = renderMobile(null);
+      expect(html).toContain('href="/login"');
+      expect(html).not.toContain("nav.signOut");
+      expect(html).not.toContain('href="/me"');
     });
 
     it("uses Sheet component for drawer: trigger outside, links inside the sheet content", () => {
       const html = renderMobile();
       const content = html.slice(html.indexOf("data-sheet-content"));
       expect(html.indexOf("data-sheet-trigger")).toBeLessThan(html.indexOf("data-sheet-content"));
-      for (const l of publicLinks) expect(content, l.href).toContain(`href="${l.href}"`);
+      for (const l of barLinks) expect(content, l.href).toContain(`href="${l.href}"`);
     });
 
     // The navbar hides the hamburger per tier; a breakpoint on the trigger
@@ -502,96 +517,6 @@ describe("navbar integration", () => {
       expect(renderSwitcher()).toContain('style="color:#fff"');
       expect(renderSwitcher("dark")).not.toContain("text-foreground");
       expect(renderSwitcher("panel")).not.toContain("color:#fff");
-    });
-  });
-
-  describe("role config completeness", () => {
-    it("role-config.ts exports roleLabelKey covering ADMIN, ARBITER, PLAYER", () => {
-      expect(roleLabelKey).toMatchObject({
-        ADMIN: "roleAdmin",
-        ARBITER: "roleArbiter",
-        PLAYER: "rolePlayer",
-      });
-    });
-
-    it("role label keys all exist in en.json nav namespace", () => {
-      const nav = (en as unknown as Record<string, Record<string, string>>).nav;
-      expect(nav).toHaveProperty("roleAdmin");
-      expect(nav).toHaveProperty("roleArbiter");
-      expect(nav).toHaveProperty("rolePlayer");
-    });
-
-    it("role label keys all exist in de.json nav namespace", () => {
-      const nav = (de as unknown as Record<string, Record<string, string>>).nav;
-      expect(nav).toHaveProperty("roleAdmin");
-      expect(nav).toHaveProperty("roleArbiter");
-      expect(nav).toHaveProperty("rolePlayer");
-    });
-  });
-
-  describe("players / age-adjusted discoverability", () => {
-    const hrefs = (links: NavLink[]) => links.map((l) => l.href);
-    const ROLES = ["PLAYER", "ARBITER", "ADMIN"];
-
-    it("dashboard links include the public players directory", () => {
-      // Players was previously only in the public navbar — surface it for
-      // logged-in users too so the whole /public/players cluster is reachable.
-      for (const role of ROLES) expect(hrefs(getDashboardLinks(role)), role).toContain("/public/players");
-    });
-
-    it.each([
-      ["/public/players/talent-index", "ageAdjusted"],
-      ["/public/players/percentile-map", "percentileMap"],
-      ["/public/players/perf-gap", "perfGap"],
-    ])("both navbars link to %s, labelled %s", async (href, labelKey) => {
-      for (const role of ROLES) expect(hrefs(getDashboardLinks(role)), role).toContain(href);
-      expect(hrefs(publicLinks)).toContain(href);
-      for (const l of [...dashboardLinks, ...publicLinks].filter((x) => x.href === href)) {
-        expect(l.labelKey).toBe(labelKey);
-      }
-      // …and the rendered headers show it.
-      session.value = user("PLAYER");
-      expect(await renderNavbar("dashboard")).toContain(`href="${href}"`);
-      session.value = null;
-      expect(await renderNavbar("public")).toContain(`href="${href}"`);
-    });
-
-    it("nav.ageAdjusted label key exists in en + de", () => {
-      const enNav = (en as unknown as Record<string, Record<string, string>>).nav;
-      const deNav = (de as unknown as Record<string, Record<string, string>>).nav;
-      expect(enNav).toHaveProperty("ageAdjusted");
-      expect(deNav).toHaveProperty("ageAdjusted");
-    });
-
-    it("nav.percentileMap label key exists in en + de", () => {
-      const enNav = (en as unknown as Record<string, Record<string, string>>).nav;
-      const deNav = (de as unknown as Record<string, Record<string, string>>).nav;
-      expect(enNav).toHaveProperty("percentileMap");
-      expect(deNav).toHaveProperty("percentileMap");
-    });
-
-    it("nav.perfGap label key exists in en + de", () => {
-      const enNav = (en as unknown as Record<string, Record<string, string>>).nav;
-      const deNav = (de as unknown as Record<string, Record<string, string>>).nav;
-      expect(enNav).toHaveProperty("perfGap");
-      expect(deNav).toHaveProperty("perfGap");
-    });
-  });
-
-  describe("help accessibility", () => {
-    it("the dashboard header links to /help for every role", async () => {
-      for (const role of ["PLAYER", "ARBITER", "ADMIN"]) {
-        expect(getDashboardLinks(role).map((l) => l.href), role).toContain("/help");
-        session.value = user(role);
-        expect(inlineRow(await renderNavbar("dashboard")), role).toContain('href="/help"');
-      }
-    });
-
-    it("user menu provides /help access", () => {
-      const html = renderToStaticMarkup(
-        React.createElement(UserMenu, { userName: "Anna Schmidt", userRole: "PLAYER" }),
-      );
-      expect(html).toContain('href="/help"');
     });
   });
 });
