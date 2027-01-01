@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { requireTournamentReadAccess } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
-import { ENCOUNTER_SELECT, encounterConfigOf } from "@/lib/encounter/config";
+import { ENCOUNTER_SELECT, encounterConfigOfRound } from "@/lib/encounter/config";
 import {
   buildTrfExport,
   isTrfExportableStageSystem,
@@ -176,7 +176,7 @@ export const GET = route<{ id: string }>(
 
     // Several games per round (docs/plans/swiss-encounters.md): the file holds
     // one game per player and round, so it could only be wrong.
-    if (encounterConfigOf(tournament) && isSystem(multiStage ? stage!.pairingSystem : tournament.type, "SWISS")) {
+    if (encounterConfigOfRound(tournament, { pairingSystem: multiStage ? stage!.pairingSystem : tournament.type })) {
       return new Response(tApi("encounterExportUnsupported"), { status: 400 });
     }
 

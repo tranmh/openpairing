@@ -283,7 +283,8 @@
     "surveyAlready": "Šis asmuo jau atsakė.",
     "surveyNotYours": "Atsakyti gali tik turnyro dalyviai.",
     "surveyFixed": "Atsakymų jau yra. Klausimų keisti nebegalima.",
-    "surveyTooFew": "Rezultatai matomi nuo {min} atsakymų."
+    "surveyTooFew": "Rezultatai matomi nuo {min} atsakymų.",
+    "registrationStageStarted": "Antrasis etapas jau prasidėjo; registruotis nebegalima."
   },
   "errorPage": {
     "title": "Kažkas negerai",
@@ -859,7 +860,8 @@
     "swiss": "Šveicarijos sistema",
     "roundRobin": "Ratų turnyras",
     "swissTeams": "Šveicarijos būriai",
-    "rrTeams": "Apskritos Robino komandos"
+    "rrTeams": "Apskritos Robino komandos",
+    "MATCH": "Mačas 1 prieš 1"
   },
   "timeControlType": {
     "STANDARD": "Standartinė",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Visos vietos užimtos. Galite užsirašyti į laukiančiųjų sąrašą; dabar laukia: {count}. Atsiradus laisvai vietai, ją gausite automatiškai ir atsiųsime el. laišką.",
     "waitlistPlace": "Esate laukiančiųjų sąraše, vieta {place}.",
     "joinWaitlist": "Užsirašyti į laukiančiųjų sąrašą",
-    "promotionMailFailed": "Vieta suteikta, bet el. laiškas adresu {email} nepristatytas. Praneškite asmeniui patys."
+    "promotionMailFailed": "Vieta suteikta, bet el. laiškas adresu {email} nepristatytas. Praneškite asmeniui patys.",
+    "stageStartedHint": "Registracija uždaryta: prasidėjo kitas turnyro etapas."
   },
   "profileClaim": {
     "pageTitle": "Perimti profilį",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} d.",
       "hint": "Reitingas, uždirbtas per pastarąsias {days} dienas: {previous} → {current}. Peržiūrėti didžiausių pokyčių sąrašą."
-    }
+    },
+    "tabs": {
+      "label": "Profilio dalys",
+      "statistics": "Statistika"
+    },
+    "placeColumn": "Vieta",
+    "pointsColumn": "Taškai",
+    "placeOf": "{place} iš {total}",
+    "placeInGroup": "{place} iš {total}, {group}",
+    "placeTeam": "Komanda: {place} iš {total}",
+    "running": "dar vyksta",
+    "gamesHint": "Visos patvirtintos partijos su įrašytais ėjimais.",
+    "noGames": "Peržaidžiamų partijų dar nėra.",
+    "noMatchingGames": "Šių filtrų neatitinka nė viena partija.",
+    "all": "Visi",
+    "opponentFilter": "Priešininkas",
+    "colourFilter": "Spalva",
+    "formatFilter": "Formatas",
+    "resultColumn": "Rezultatas",
+    "filter": "Filtruoti",
+    "resetFilter": "Atstatyti filtrus",
+    "replay": "Peržiūrėti partiją",
+    "backToList": "Atgal į sąrašą",
+    "allPgn": "{count, plural, one {# partija} few {# partijos} many {# partijos} other {# partijų}} PGN formatu"
   },
   "playerCompare": {
     "title": "Žaidėjų palyginimas",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Papildoma partija jau sužaista. Partijų skaičiaus keisti nebegalima.",
     "koGamesPlayed": "Partija po {games}-os jau turi rezultatą. Pirmiausia jį ištrinkite.",
     "koSplitNeedsTwoPerBracket": "Pradžiai kiekvienai lentelei reikia bent dviejų žaidėjų. Pakeiskite paskirstymą arba leiskite visiems pradėti viršutinėje lentelėje.",
-    "bracketStartsLocked": "Paskirstymas nekeičiamas nuo 1 rato burtų."
+    "bracketStartsLocked": "Paskirstymas nekeičiamas nuo 1 rato burtų.",
+    "matchNeedsTwoPlayers": "Mače 1 prieš 1 yra lygiai du žaidėjai.",
+    "matchSectionsConfirm": "Šis mačas jau turi rezultatų. Kitos dalys gali pakeisti rezultatą ir nugalėtoją. Rezultatai išlieka. Tęsti?",
+    "encounterSectionsCount": "Dalyse kartu turi būti tiek partijų, kiek susitikime.",
+    "encounterSectionsPlayed": "Partija, kuri būtų pašalinta, jau turi rezultatą.",
+    "noFormatGames": "Šiame formate nėra partijų reitingo failui.",
+    "swissGroupMissing": "{count, plural, one {# asmuo dar nepriskirtas} few {# asmenys dar nepriskirti} many {# asmens dar nepriskirta} other {# asmenų dar nepriskirta}} grupei: {names}. Priskirkite juos puslapyje „Etapai“.",
+    "swissGroupTooSmall": "{group} turi mažiau nei du dalyvius. Pakeiskite paskirstymą puslapyje „Etapai“.",
+    "roundPhasesLockedAfterRound1": "Ratas jau yra, todėl dalys su savo formatu nebekeičiamos."
   },
   "stagesApi": {
     "arbiterMustResolve": "Dalyviai yra vienodi pagal rezultatą ir kiekvieno taibriuko metu. Kvalifikatorius pasirinkite rankiniu būdu.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Siūloma: {rounds} turų {players} dalyviams",
     "step": {
       "type": {
-        "label": "Tipas",
-        "title": "Turnyro tipas",
-        "subtitle": "Pasirinkite formatą. Jis lemia likusią konfigūraciją."
+        "label": "Sistema ir etapai",
+        "title": "Sistema ir etapai",
+        "subtitle": "Pasirinkite, kaip žaidžiama. Paprastam turnyrui pakanka sistemos ir ratų."
       },
       "basics": {
         "label": "Pagrindai",
@@ -4671,14 +4705,19 @@
         "subtitle": "Kaip planuojamos partijos."
       },
       "scoring": {
-        "label": "Taškai",
-        "title": "Taškai ir reitingas",
-        "subtitle": "Taškai, traukimo pagrindas ir reitingas."
+        "label": "Formatai ir svoriai",
+        "title": "Formatai ir svoriai",
+        "subtitle": "Paprastai visos partijos yra vieno formato. Prireikus čia įjunkite kelis formatus."
       },
       "review": {
-        "label": "Peržiūra",
-        "title": "Peržiūrėti ir sukurti",
-        "subtitle": "Patikrinkite esminius dalykus ir sukurkite turnyrą."
+        "label": "Santrauka",
+        "title": "Santrauka",
+        "subtitle": "Patikrinkite visą eigą ir sukurkite turnyrą."
+      },
+      "registration": {
+        "label": "Registracija",
+        "title": "Registracija",
+        "subtitle": "Nuspręskite, ar žaidėjai gali registruotis internetu."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Visi su visais tarp komandų ant kelių lentų.",
       "WAM": "Grupinis turnyras, vertinamas per kelias lentas.",
       "KNOCKOUT": "Vienguba arba dviguba atkrintamoji žaidėjams.",
-      "KNOCKOUT_TEAM": "Vienguba atkrintamoji tarp komandų."
+      "KNOCKOUT_TEAM": "Vienguba atkrintamoji tarp komandų.",
+      "MATCH": "Dviejų žaidėjų mačas iš kelių partijų, taip pat kelių formatų."
     },
-    "moreStages": "Bus daugiau etapų, pavyzdžiui, finalai po grupių etapo. Juos nustatysite sukūrę turnyrą."
+    "saveDraft": "Išsaugoti kaip juodraštį",
+    "draftSaved": "Juodraštis išsaugotas ir nėra viešas. Paskelbkite jį nustatymuose, skiltyje „Matomumas“.",
+    "restored": "Jūsų paskutiniai įrašai tebėra čia.",
+    "startOver": "Pradėti iš naujo",
+    "advanced": "Išplėstiniai nustatymai",
+    "fixFirst": "Pirmiausia pataisykite pažymėtus duomenis.",
+    "stagesPartly": "Turnyras sukurtas, bet ne visus etapus pavyko išsaugoti. Patikrinkite juos čia.",
+    "stages": {
+      "title": "Tolesni etapai",
+      "hint": "Po pirmojo etapo gali vykti vienas ar keli finalai, taip pat ir vienu metu. Jų nustatymus, pavyzdžiui, savus formatus, pakeisite puslapyje „Etapai“ sukūrę turnyrą.",
+      "add": "Pridėti finalą",
+      "defaultName": "Finalas {letter}",
+      "groups": "Grupių skaičius pirmajame etape (1 = be grupių)",
+      "remove": "Pašalinti {name}"
+    },
+    "flow": {
+      "title": "Eiga",
+      "first": "Pirmasis etapas",
+      "only": "Turnyras",
+      "groups": "Grupių: {count}",
+      "advance": "Kas čia patenka: {who}",
+      "places": "{places} vieta",
+      "placesInGroup": "{places} vieta kiekvienoje grupėje",
+      "best": "geriausi ({count}) {places} vietoje, lyginant visas grupes",
+      "fromPlace": "{from} iki galo",
+      "restOut": "Visi kiti iškrenta po pirmojo etapo."
+    },
+    "registrationOff": "Be registracijos internetu",
+    "registrationOn": "Registracija internetu atidaryta",
+    "registrationUntil": "iki {date}",
+    "registrationMax": "ne daugiau kaip {count}",
+    "error": {
+      "name": "Įrašykite turnyro pavadinimą.",
+      "dateTo": "Pabaiga yra anksčiau už pradžią. Pakeiskite vieną iš datų.",
+      "rounds": "Įrašykite ratų skaičių nuo 1 iki 99.",
+      "boardCount": "Įrašykite sveikąjį skaičių, ne mažesnį kaip 1.",
+      "registrationDeadline": "Šis registracijos terminas nėra tinkama data.",
+      "registrationMaxPlayers": "Įrašykite sveikąjį skaičių, ne mažesnį kaip 1, arba palikite lauką tuščią.",
+      "federation": "Įrašykite šalį trimis raidėmis, pavyzdžiui, GER.",
+      "points": "Įrašykite taškų skaičių nuo 0 iki 1.",
+      "other": "Ši reikšmė netinka. Patikrinkite ją."
+    },
+    "issue": {
+      "stageName": "Kiekvienam finalui reikia pavadinimo.",
+      "ruleRange": "Taisyklėje trūksta vietos arba antroji vieta yra prieš pirmąją.",
+      "overlap": "{places} vieta priskirta dviem finalams. Kiekviena vieta gali būti tik vieną kartą.",
+      "groupRange": "Galima nuo 1 iki 26 grupių.",
+      "stageUnused": "Dar nenuspręsta, kas patenka į „{stage}“. Pridėkite taisyklę.",
+      "tooManyRounds": "Dalyvių lentelėje: {players}. Nekartojant porų galima ne daugiau kaip {max} ratų, o suplanuota {rounds}.",
+      "groupsTooSmall": "Dalyvių: {players}, grupių: {groups}. Tai per mažai: kiekvienai grupei reikia bent dviejų.",
+      "maxBelowPlaces": "Registracija ribojama iki {max}, bet taisyklėse nurodyta vietų: {places}.",
+      "deadlineAfterStart": "Registracijos terminas yra po pradžios. Registracija bet kuriuo atveju baigiasi per pirmąjį poravimą."
+    }
   },
   "publicExport": {
     "export": "Eksportuoti JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} jau turi raundą, o jo tvarkaraštis skaičiuojamas {team}: komanda juda tarp divizionų tik anksčiau nei vienas iš jų turi raundą. Pirmiausia ištrinkite raundus arba pašalinkite komandą (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} nėra kitas to paties lygos sezono padalinys (sezono komandinis turnyras, o ne bandomoji kopija): {team} negali ten judėti.",
       "ENCOUNTER_SETTINGS_LOCKED": "Ratas jau yra, todėl kelių partijų per ratą nustatymai užfiksuoti.",
-      "KO_RESULT_RECALCULATE": "{roundNumber} rato mačas gauna kitą nugalėtoją. Nuo jo priklauso jau sužaisti mačai: {matches}"
+      "KO_RESULT_RECALCULATE": "{roundNumber} rato mačas gauna kitą nugalėtoją. Nuo jo priklauso jau sužaisti mačai: {matches}",
+      "ROUND_PHASES_LOCKED": "Ratas jau yra, todėl dalys su savo formatu nebekeičiamos."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnyras vėl atidaromas ir rodomas kaip vykstantis, tada suporuojamas kitas turas.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Prarasti dėl konfiskavimo atsisakius (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partijos per ratą",
+    "title": "Kelios partijos viename susitikime",
     "games": "Partijos per susitikimą",
     "gamesHelp": "1 = viena partija per ratą, kaip įprasta. Nuo 2 iki {max}: abu varžovai kiekviename rate žaidžia kelias partijas.",
     "mode": "Susitikimo tvarka",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Geriausias iš N: baigiasi, kai susitikimas nulemtas",
     "drawsAllowed": "Lygiosios leidžiamos",
     "scoring": "Taškai lentelėje",
-    "scoring_GAMES": "Kiekviena partija duoda taškų",
-    "scoring_MATCH": "Taškų duoda tik bendras rezultatas",
+    "scoring_GAMES": "Partijų taškai: skaičiuojama kiekviena partija su savo svoriu",
+    "scoring_MATCH": "Mačo taškai: skaičiuojamas tik bendras rezultatas",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Bendras rezultatas; esant lygybei pirma lemia partijų skirtumas",
     "pointsWin": "Taškai už pergalę",
     "pointsDraw": "Taškai už lygiąsias",
@@ -7915,7 +8008,9 @@
     "withResults": "Spausdinti ir įvestus rezultatus",
     "place": "Užimta vieta",
     "printSlips": "Spausdinti lentų lapelius",
-    "slipsNone": "Šiame rate nėra poros lapeliui."
+    "slipsNone": "Šiame rate nėra poros lapeliui.",
+    "matchResult": "Bendras rezultatas",
+    "matchSheet": "Mačo protokolas"
   },
   "clubRating": {
     "title": "Klubo reitingas",
@@ -8036,12 +8131,12 @@
     "otherKind": "Po komandinio turnyro gali eiti tik komandinis, po asmeninio tik asmeninis.",
     "notFinished": "Šis etapas dar nebaigtas. Peržiūra rodo dabartinę lentelę.",
     "changedMeanwhile": "Per tą laiką kažkas pasikeitė. Patikrinkite peržiūrą dar kartą.",
-    "intro": "Nustatykite, kas vyks po šio turnyro, pavyzdžiui, finalas A ir finalas B. Kiekvienas etapas turi savo nustatymus ir poras ir gali būti keičiamas, kol neprasidėjo.",
+    "intro": "Pridėkite tai, kas vyksta po šio etapo, pavyzdžiui, finalus A ir B. Visi etapai priklauso tam pačiam turnyrui ir turi bendrą puslapį. Kiekvienas etapas turi savo nustatymus ir poras, jį galima keisti, kol neprasidėjo.",
     "groupCount": "Grupių skaičius (1 = be grupių)",
     "namePlaceholder": "Finalas A",
     "addStage": "Pridėti etapą",
     "started": "Prasidėjo",
-    "deleteStage": "Etapas ištrinamas su nustatymais.",
+    "deleteStage": "Etapas pašalinamas kartu su nustatymais, taip pat ir po jo einantys etapai.",
     "rules": "Kas kur patenka",
     "rulesHint": "Nurodykite tik vietas, kurios žengia toliau. Visi kiti iškrenta. Grupėse skaičiuojama vieta kiekvienoje grupėje.",
     "placeFrom": "Vieta",
@@ -8062,7 +8157,36 @@
     "nextStage": "Kitas etapas",
     "expected": "Numatomi dalyviai",
     "expectedHint": "Taip etapas atrodytų pagal dabartinę „{stage}“ padėtį. Kiekvienas rezultatas dar gali tai pakeisti.",
-    "expectedFixed": "Dalyviai galutiniai. 1 rato burtai dar netraukti."
+    "expectedFixed": "Dalyviai galutiniai. 1 rato burtai dar netraukti.",
+    "firstStage": "Pirmasis etapas",
+    "running": "vyksta",
+    "finalTable": "Galutinė lentelė",
+    "toEnd": "iki galo",
+    "onlyBest": "tik geriausi",
+    "all": "visi",
+    "bestHint": "Pasirinkę „tik geriausi“ lyginate vieną vietą visose grupėse, pavyzdžiui, 10 geriausių antrųjų vietų. Taisykles galima derinti.",
+    "comparisonHint": "Lyginama surinktų ir galimų taškų dalis, paskui papildomi rodikliai. Vietų kitame etape: {count}.",
+    "pointsOfPossible": "Taškai / galimi",
+    "notComparable": "Neskaičiuojama, nes tarp grupių nepalyginama: {tiebreaks}",
+    "drawHint": "Lygiosios dėl paskutinių vietų. Traukite burtus arba žemiau ranka nurodykite, kas patenka toliau po papildomų žaidimų.",
+    "drawLots": "Traukti burtus",
+    "bestOfPlace1": "Geriausi grupių nugalėtojai",
+    "bestOfPlace2": "Geriausi grupių antrieji",
+    "bestOfPlace3": "Geriausi grupių tretieji",
+    "bestOfPlaces": "Geriausi {places} vietoje",
+    "finalTableHint": "Visi dalyviai su vieta visame turnyre: pirmiausia finalai pagal vietas, dėl kurių žaidžiama, paskui iškritusieji pirmajame etape.",
+    "pointsThere": "Taškai ten",
+    "groupMode": "Paskirstymas",
+    "groupModes": {
+      "STRENGTH": "Pagal reitingą (stipresni A grupėje)",
+      "MIXED": "Mišriai, vienodo stiprumo",
+      "MANUAL": "Rankiniu būdu"
+    },
+    "swissGroupsHint": "Kiekviena grupė poruojama atskirai ir turi savo lentelę. Grupės nustatomos per pirmąjį poravimą; iki tol paskirstymas atitinka dalyvių sąrašą. Ką nors perkėlus, paskirstymas tampa rankinis.",
+    "groupOpen": "{count, plural, one {# asmuo dar nepriskirtas} few {# asmenys dar nepriskirti} many {# asmens dar nepriskirta} other {# asmenų dar nepriskirta}} grupei. 1 ratą galima poruoti, kai visi turi grupę.",
+    "groupTooSmall": "Per mažai dalyvių: {groups}. Kiekvienai grupei reikia bent dviejų.",
+    "groupTooFewForRounds": "{groups}: per mažai varžovų {rounds} ratams. Planuokite mažiau ratų arba didesnes grupes.",
+    "withoutGroup": "Be grupės"
   },
   "waitlist": {
     "title": "Laukiančiųjų sąrašas",
@@ -8523,5 +8647,108 @@
     "answer": "Atsakymas",
     "count": "Skaičius",
     "export": "Atsisiųsti CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standartinė",
+    "RAPID": "Greitas",
+    "BLITZ": "Blicas",
+    "title": "Mačas 1 prieš 1",
+    "hint": "Dalys žaidžiamos šia tvarka. Spalvos keičiasi per visą mačą.",
+    "several": "Keli formatai viename mače",
+    "section": "{n} dalis",
+    "format": "Formatas",
+    "games": "Partijos",
+    "weight": "Svoris",
+    "weightHelp": "Svoris yra daugiklis, su kuriuo kiekvienas partijos taškas skaičiuojamas mače. Visada įveskite įprastą rezultatą.",
+    "add": "Pridėti dalį",
+    "remove": "Pašalinti {n} dalį",
+    "unreadable": "Laiko kontrolės nepavyksta perskaityti. Rašykite, pavyzdžiui, 15+10.",
+    "otherFormat": "{minutes} min. žaidėjui laikoma {format}, o ne pasirinktu formatu.",
+    "tooShort": "{minutes} min. žaidėjui per mažai net žaibo šachmatams. Tokios partijos nereitinguojamos.",
+    "firstWhite": "Baltieji 1 partijoje",
+    "first": "Nr. 1 pradiniame sąraše",
+    "second": "Nr. 2 pradiniame sąraše",
+    "draw": "Burtai",
+    "level": "Esant lygiam rezultatui",
+    "levelDraw": "Mačas baigiasi lygiosiomis",
+    "drawn": "Lygiosios",
+    "wins": "{name} laimi",
+    "afterTiebreak": "{name} laimi po papildomų partijų",
+    "oneFormat": "Tik vienas formatas",
+    "edit": "Formatai",
+    "encounterTitle": "Susitikimo partijų formatai",
+    "allFormats": "Visi formatai",
+    "files": "Reitingo failai pagal formatą",
+    "filesIntro": "Kiekviename faile yra tik vieno formato partijos su rezultatais be svorio ir to formato reitingu. Techninių pergalių, Armagedono ir papildomų partijų nėra.",
+    "noFiles": "Reitingo failui partijų dar nėra.",
+    "download": "Atsisiųsti",
+    "unrated": "Neturi FIDE reitingo šiame formate: {names}. FIDE reitinguoja mačą, tik jei jį turi abu žaidėjai.",
+    "waiver": "Paprašyta FIDE išimties",
+    "waiverHelp": "Partijos, sužaistos jau išsprendus mačą: {count}. FIDE jas reitinguoja, tik jei to paprašyta iš anksto. Nepažymėjus jų faile nėra.",
+    "zip": "Viskas kaip ZIP",
+    "start": "Pradėti mačą",
+    "finish": "Baigti mačą",
+    "nextGame": "Į papildomas partijas",
+    "player": "{n} žaidėjas",
+    "rounds": "Roundai",
+    "fair": "Automatiškai teisingai",
+    "fairHelp": "Tada kiekvienas formatas sveria vienodai: didžiausias kurio nors formato partijų skaičius ({most}) dalijamas iš to formato partijų skaičiaus. Paskui vertes galite pakeisti.",
+    "fairApplied": "Pritaikyta"
+  },
+  "roundPhases": {
+    "title": "Dalys su savo formatu",
+    "several": "Žaisti ratus keliais formatais",
+    "hint": "Dalys eina viena po kitos, pavyzdžiui, 5 greitojo šachmato ratai, paskui 5 žaibo ratai. Kiekviena dalis turi savo lentelę. Bendroje lentelėje jos taškai dauginami iš svorio, ir tik ji lemia, kas patenka toliau.",
+    "lastSection": "Paskutinė dalis trunka iki galo, net jei sužaidžiama daugiau ratų, nei čia nurodyta.",
+    "pairing": "Poravimas nuo antrosios dalies",
+    "pairing_overall": "Pagal bendrą padėtį",
+    "pairing_restart": "Kiekviena dalis prasideda nuo nulio",
+    "pairingHelp": "Abiem atvejais jau žaidę tarpusavyje žaidėjai nebeporuojami, kol yra kitų porų.",
+    "lockedHint": "Ratas jau yra, todėl dalys nebekeičiamos.",
+    "issue_rounds": "Dalyse daugiau ratų nei turnyre. Padidinkite ratų skaičių arba sutrumpinkite kurią nors dalį.",
+    "issue_encounter": "Dalių su savo formatu negalima derinti su keliomis partijomis viename susitikime. Susitikimo formatus nustatykite ten.",
+    "issue_fideMode": "FIDE režime visiems ratams taikoma viena laiko kontrolė.",
+    "issue_acceleration": "Dalių su savo formatu negalima derinti su pagreitintu poravimu.",
+    "issue_onlinePlay": "Žaidžiant internetu visiems ratams taikoma viena laiko kontrolė, ir to negalima derinti su dalimis.",
+    "range": "{from}–{to} ratai",
+    "rangeOne": "{from} ratas",
+    "overall": "Bendra lentelė",
+    "tables": "Dalių lentelės",
+    "tablesHint": "Kiekviena iš šių lentelių skaičiuoja tik savo dalies ratus, be svorio. Kas patenka toliau, lemia tik bendra lentelė.",
+    "overallHint": "Bendra lentelė su svertiniais taškais: {formats}."
+  },
+  "clubJoin": {
+    "request": "Prašyti narystės",
+    "message": "Žinutė klubui (neprivaloma)",
+    "sent": "Prašymas išsiųstas",
+    "sentAt": "Išsiųsta {date}. Gausite žinutę, kai tik klubas nuspręs.",
+    "withdraw": "Atšaukti prašymą",
+    "member": "Jūs esate šio klubo narys.",
+    "declined": "Paskutinis jūsų prašymas atmestas. Galite prašyti dar kartą.",
+    "signIn": "Prisijunkite, kad galėtumėte prašyti narystės",
+    "noManager": "Klubas čia dar neturi atsakingo asmens, todėl prašyti narystės negalima.",
+    "title": "Narystės prašymai",
+    "open": "{count, plural, one {# atviras narystės prašymas} few {# atviri narystės prašymai} many {# atviro narystės prašymo} other {# atvirų narystės prašymų}}",
+    "accept": "Priimti",
+    "decline": "Atmesti",
+    "asMember": "Priimti kaip",
+    "newMember": "Naujas narys",
+    "errors": {
+      "closed": "Šis prašymas nebėra atviras. Jis atšauktas arba dėl jo jau nuspręsta.",
+      "pending": "Šiam klubui jau išsiuntėte prašymą.",
+      "member": "Jūs jau esate šio klubo narys.",
+      "tooMany": "Per trumpą laiką išsiuntėte daug prašymų. Bandykite vėliau.",
+      "memberTaken": "Šis narys jau susietas su paskyra. Pasirinkite kitą."
+    },
+    "mail": {
+      "requestSubject": "{name} nori prisijungti prie {club}",
+      "requestBody": "Priimkite arba atmeskite prašymą klubo narių valdyme.",
+      "requestButton": "Rodyti prašymą",
+      "acceptedSubject": "Dabar esate {club} narys",
+      "acceptedBody": "{club} priėmė jūsų narystės prašymą.",
+      "acceptedButton": "Į klubą",
+      "declinedSubject": "Jūsų narystės prašymas klubui {club}",
+      "declinedBody": "{club} atmetė jūsų narystės prašymą."
+    }
   }
 }

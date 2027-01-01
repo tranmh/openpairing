@@ -8,6 +8,7 @@
  * order of the games stay what the generator decided; without a fixed board
  * and without a match of several games it changes nothing.
  */
+import type { StageSeating } from "@/lib/follow-up/board-offsets";
 import type { PlannedPairing, PlannedRound } from "@/lib/pairing/round-generation/plan";
 
 export type FixedBoards = ReadonlyMap<string, number>;
@@ -33,9 +34,10 @@ interface SeatRow {
  * The board of every table, in the order given. A table with a player on a
  * fixed board gets that board (two different fixed boards: the smaller one,
  * and `boardNotices` says so); every other table takes the next free one.
- * A bye needs no table, so it never takes a fixed board.
+ * A bye needs no table, so it never takes a fixed board. `first`: where the
+ * free ones begin (a stage's block, follow-up/board-offsets.ts).
  */
-export function assignBoards(tables: readonly Omit<SeatRow, "boardNumber">[], fixed: FixedBoards, taken: Iterable<number> = []): number[] {
+export function assignBoards(tables: readonly Omit<SeatRow, "boardNumber">[], fixed: FixedBoards, taken: Iterable<number> = [], first = 1): number[] {
   const used = new Set(taken);
   const boards = new Array<number>(tables.length).fill(0);
   tables.forEach((t, i) => {
@@ -48,7 +50,7 @@ export function assignBoards(tables: readonly Omit<SeatRow, "boardNumber">[], fi
     boards[i] = wanted;
     used.add(wanted);
   });
-  let next = 1;
+  let next = first;
   for (let i = 0; i < boards.length; i++) {
     if (boards[i] !== 0) continue;
     while (used.has(next)) next++;
@@ -82,9 +84,11 @@ function tablesOf(rows: readonly PlannedPairing[]): PlannedPairing[][] {
  * (`beside`: the boards of the other bracket's round, when only one of the two
  * is paired again).
  */
-export function seatPlannedRounds(rounds: readonly PlannedRound[], fixed: FixedBoards, parallel: boolean, beside: readonly number[] = []): PlannedRound[] {
+export function seatPlannedRounds(rounds: readonly PlannedRound[], fixed: FixedBoards, parallel: boolean, beside: readonly number[] = [], stage: StageSeating | null = null): PlannedRound[] {
+  const first = (stage?.offset ?? 0) + 1;
+  const own = stage && (stage.offset > 0 || stage.taken.length > 0);
   if (parallel && rounds.some((r) => r.fields.koBracketType === "LOSER") && rounds.every((r) => !r.fields.koTiebreakStage)) {
-    return seatBothBrackets(rounds, fixed, beside);
+    return seatBothBrackets(rounds, fixed, [...beside, ...(stage?.taken ?? [])], first);
   }
   const taken = new Set<number>();
   const fixedBoards = new Set(fixed.values());
@@ -94,8 +98,8 @@ export function seatPlannedRounds(rounds: readonly PlannedRound[], fixed: FixedB
     if (round.pairings.length === 0 || round.fields.koTiebreakStage) return round;
     const tables = tablesOf(round.pairings);
     used = round.pairings.map((p) => p.boardNumber);
-    if (fixed.size === 0 && besideFinal.length === 0 && tables.length === round.pairings.length) return round;
-    const boards = assignBoards(tables.map((t) => t[0]), fixed, [...taken, ...besideFinal]);
+    if (!own && fixed.size === 0 && besideFinal.length === 0 && tables.length === round.pairings.length) return round;
+    const boards = assignBoards(tables.map((t) => t[0]), fixed, [...taken, ...besideFinal, ...(stage?.taken ?? [])], first);
     used = boards;
     if (parallel) for (const b of boards) if (fixedBoards.has(b)) taken.add(b);
     const boardOf = new Map<PlannedPairing, number>();
@@ -107,11 +111,11 @@ export function seatPlannedRounds(rounds: readonly PlannedRound[], fixed: FixedB
 }
 
 /** One set of boards for the upper and the lower round played side by side: the matches first, then the byes. */
-function seatBothBrackets(rounds: readonly PlannedRound[], fixed: FixedBoards, beside: readonly number[]): PlannedRound[] {
+function seatBothBrackets(rounds: readonly PlannedRound[], fixed: FixedBoards, beside: readonly number[], first: number): PlannedRound[] {
   const tables = rounds.flatMap((round, i) => tablesOf(round.pairings).map((rows) => ({ i, rows })));
   const isBye = (t: (typeof tables)[number]) => t.rows[0].blackPlayerId === null;
   const order = [...tables.filter((t) => !isBye(t)), ...tables.filter(isBye)];
-  const boards = assignBoards(order.map((t) => t.rows[0]), fixed, beside);
+  const boards = assignBoards(order.map((t) => t.rows[0]), fixed, beside, first);
   const boardOf = new Map(order.flatMap((t, i) => t.rows.map((row) => [row, boards[i]] as const)));
   return rounds.map((round) => ({ ...round, pairings: round.pairings.map((p) => ({ ...p, boardNumber: boardOf.get(p)! })) }));
 }

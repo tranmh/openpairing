@@ -10,7 +10,7 @@ import {
   parseExcelBulkEntries,
 } from "@/lib/export/excel-bulk-entries";
 import { isReportAvailable } from "@/lib/reports/availability";
-import { isRoundRobinSystem, isSystem } from "@/lib/tournament-types";
+import { canHaveStageGroups, isSystem } from "@/lib/tournament-types";
 import { loadWamGroupScopes } from "@/lib/wam/group-scopes";
 import type { StagePairingSystem } from "@/generated/prisma/client";
 import {
@@ -96,7 +96,7 @@ export const GET = route<{ id: string }>(
     // (final review, finding 2): its stage sheet is the WAM group tables.
     const groupedSingleStage =
       stages.length === 1 &&
-      (isRoundRobinSystem(stages[0].pairingSystem)
+      (canHaveStageGroups(stages[0].pairingSystem)
         ? (await db.stageGroup.count({ where: { stageId: stages[0].id } })) > 0
         : isSystem(stages[0].pairingSystem, "WAM") && (await loadWamGroupScopes(id, stages[0].id)) !== null);
     const multiStage = stages.length > 1 || groupedSingleStage;

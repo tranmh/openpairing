@@ -1,6 +1,6 @@
 import type { StagePairingSystem, StageStatus } from "@/generated/prisma/client";
 import { db as defaultDb } from "@/lib/db";
-import { isKnockoutSystem, isRoundRobinSystem, KNOCKOUT_TYPES } from "@/lib/tournament-types";
+import { isKnockoutSystem, canHaveStageGroups, KNOCKOUT_TYPES } from "@/lib/tournament-types";
 import { pickActiveStage } from "./active-stage";
 import type { SlotEntrantKind } from "./slot-entrant";
 import { resolveStageScope, type StageScopeResolution } from "./stage-scope";
@@ -224,7 +224,7 @@ export async function resolvePublicStageScope(
 ): Promise<StageScopeResolution<PublicStageGroup>> {
   // Only the round-robin systems carry StageGroups (as the kiosk and the
   // reports read them): any other stage pays no group query.
-  const groups = isRoundRobinSystem(stage.pairingSystem)
+  const groups = canHaveStageGroups(stage.pairingSystem)
     ? await loadPublicStageGroups(stage.id, client)
     : [];
   return resolveWithGroups(stage, groups, kind, client);
@@ -277,7 +277,7 @@ export async function resolveSingleStageGroups(
   kind: SlotEntrantKind,
   client: StageExecutor = defaultDb,
 ): Promise<Extract<StageScopeResolution<PublicStageGroup>, { variant: "grouped" }> | null> {
-  if (!isRoundRobinSystem(type)) return null;
+  if (!canHaveStageGroups(type)) return null;
   const stages = await client.stage.findMany({
     where: { tournamentId },
     select: { id: true, index: true },

@@ -187,6 +187,10 @@ export async function deleteSheetsOf(tournamentId: string, playerIds: readonly s
 
 export interface PublishedGame {
   id: string;
+  /** The Pairing or BoardPairing, and the players in it. */
+  gameId: string;
+  whiteId: string;
+  blackId: string;
   round: number;
   board: number;
   no: number | null;
@@ -211,7 +215,7 @@ export async function loadPublishedGames(tournamentId: string, round?: number): 
       if (!game || seen.has(game) || !row.pgn) return [];
       seen.add(game);
       const resultTag = RESULT_TAGS.find((r) => r === row.resultTag) ?? game.official;
-      return [{ id: row.id, round: game.round, board: game.board, no: game.several ? game.no : null, white: game.white.name, black: game.black.name, resultTag, official: game.official, differs: game.official !== null && resultTag !== game.official, pgn: row.pgn }];
+      return [{ id: row.id, gameId: game.id, whiteId: game.white.id, blackId: game.black.id, round: game.round, board: game.board, no: game.several ? game.no : null, white: game.white.name, black: game.black.name, resultTag, official: game.official, differs: game.official !== null && resultTag !== game.official, pgn: row.pgn }];
     })
     .sort((a, b) => a.round - b.round || a.board - b.board || (a.no ?? 0) - (b.no ?? 0));
 }

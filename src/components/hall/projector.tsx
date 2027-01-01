@@ -1,5 +1,6 @@
 "use client";
 
+import { commonFormat } from "@/lib/hall/match-rows";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { apiFetch } from "@/lib/client/api-fetch";
@@ -7,6 +8,7 @@ import { COLUMN_GAP_EM, fixedEm, projectorLayout } from "@/lib/hall/projector-la
 import { projectorRows } from "@/lib/hall/projector-rows";
 import type { KioskPairingsSnapshot } from "@/lib/kiosk/types";
 import { renderStageRoundLabel } from "@/lib/stages/round-label";
+import { useGameFormat } from "@/components/match-format/game-format";
 import { ClockFace } from "./clock-face";
 import { useRoundClock } from "./use-round-clock";
 
@@ -24,6 +26,8 @@ const CLOCK_KEY = "openpairing.projector.clock";
 const CLOCK_MODES = ["small", "full", "off"] as const;
 type ClockMode = (typeof CLOCK_MODES)[number];
 const FONT = "Arial, Helvetica, sans-serif";
+
+const withNote = (row: { white: string; note?: string }) => (row.note ? `${row.white} ${row.note}` : row.white);
 
 /** The names' widths in em, in the font of the page. */
 function measure(names: string[]): number[] {
@@ -45,6 +49,7 @@ export function Projector({ initial, snapshotUrl, clockUrl }: { initial: KioskPa
   const tClock = useTranslations("clock");
   const tRoot = useTranslations();
   const locale = useLocale();
+  const formatLabel = useGameFormat();
   const [snapshot, setSnapshot] = useState(initial);
   const [failures, setFailures] = useState(0);
   const [theme, setTheme] = useState<Theme>("light");
@@ -110,14 +115,15 @@ export function Projector({ initial, snapshotUrl, clockUrl }: { initial: KioskPa
   }, []);
 
   const separator = useMemo(() => new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".", [locale]);
-  const rows = useMemo(() => projectorRows(snapshot, separator, (name) => `${tc("group")} ${name}`), [snapshot, separator, tc]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the labels follow the locale, like `tc`
+  const rows = useMemo(() => projectorRows(snapshot, separator, (name) => `${tc("group")} ${name}`, formatLabel), [snapshot, separator, tc]);
   const layout = useMemo(() => {
     if (!size) return null;
     const pairings = rows.filter((r) => r.kind === "pairing");
     // A score of several games ("1,5:0,5") needs more room than "1:0".
     const scores = snapshot.variant === "team" || pairings.some((r) => (r.result?.length ?? 0) > 3);
     const fixed = fixedEm(Math.max(0, ...pairings.map((r) => r.board)), scores);
-    const names = measure(pairings.flatMap((r) => (r.black === null ? [r.white] : [r.white, r.black])));
+    const names = measure(pairings.flatMap((r) => (r.black === null ? [r.white] : [withNote(r), r.black])));
     return { ...projectorLayout(rows.length, names, fixed, size.width, size.height), fixed };
   }, [rows, size, snapshot.variant]);
 
@@ -159,7 +165,7 @@ export function Projector({ initial, snapshotUrl, clockUrl }: { initial: KioskPa
           </span>
         )}
         {clock && now !== null && clockMode === "small" && <ClockFace clock={clock} now={now} />}
-        <span style={{ whiteSpace: "nowrap" }}>{round}</span>
+        <span style={{ whiteSpace: "nowrap" }}>{[round, formatLabel(commonFormat(snapshot) ?? {})].filter(Boolean).join(" · ")}</span>
       </header>
       <div ref={area} style={{ flex: 1, minHeight: 0, minWidth: 0, borderTop: `2px solid ${colours.color}`, position: "relative" }}>
         {rows.length === 0 && <p style={{ padding: "4vh 0", fontSize: "4vh" }}>{tk("noPairingsYet")}</p>}
@@ -192,7 +198,10 @@ export function Projector({ initial, snapshotUrl, clockUrl }: { initial: KioskPa
                   style={{ display: "grid", gridTemplateColumns: `${layout.fixed.board}em minmax(0, 1fr) ${layout.fixed.result}em minmax(0, 1fr)`, alignItems: "center", borderBottom: `1px solid ${colours.rule}`, minHeight: 0 }}
                 >
                   <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{r.black === null ? "" : r.board}</span>
-                  <span style={cut}>{r.white}</span>
+                  <span style={cut}>
+                    {r.white}
+                    {r.note && <small style={{ fontSize: "0.7em", fontWeight: 400 }}> {r.note}</small>}
+                  </span>
                   <span style={{ textAlign: "center", fontWeight: 700, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{r.black === null ? "" : (r.result ?? "–")}</span>
                   <span style={r.black === null ? { ...cut, fontStyle: "italic" } : cut}>{r.black ?? tk("bye")}</span>
                 </div>

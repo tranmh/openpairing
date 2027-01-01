@@ -283,7 +283,8 @@
     "surveyAlready": "Cette personne a déjà répondu.",
     "surveyNotYours": "Seuls les participants du tournoi peuvent répondre.",
     "surveyFixed": "Il y a déjà des réponses. Les questions ne peuvent plus être modifiées.",
-    "surveyTooFew": "Les résultats sont disponibles à partir de {min} réponses."
+    "surveyTooFew": "Les résultats sont disponibles à partir de {min} réponses.",
+    "registrationStageStarted": "La deuxième phase a commencé ; l'inscription n'est plus possible."
   },
   "errorPage": {
     "title": "Une erreur s'est produite",
@@ -859,7 +860,8 @@
     "swiss": "Système suisse",
     "roundRobin": "Toutes rondes",
     "swissTeams": "Équipes au système suisse",
-    "rrTeams": "Équipes en toutes rondes"
+    "rrTeams": "Équipes en toutes rondes",
+    "MATCH": "Match à 1 contre 1"
   },
   "timeControlType": {
     "STANDARD": "Standard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Toutes les places sont prises. Vous pouvez vous inscrire sur la liste d'attente ; en attente actuellement : {count}. Si une place se libère, vous êtes inscrit automatiquement et recevez un e-mail.",
     "waitlistPlace": "Vous êtes sur la liste d'attente, place {place}.",
     "joinWaitlist": "Rejoindre la liste d'attente",
-    "promotionMailFailed": "Place attribuée, mais l'e-mail à {email} n'a pas été remis. Veuillez prévenir la personne vous-même."
+    "promotionMailFailed": "Place attribuée, mais l'e-mail à {email} n'a pas été remis. Veuillez prévenir la personne vous-même.",
+    "stageStartedHint": "Les inscriptions sont closes : la phase suivante du tournoi a commencé."
   },
   "profileClaim": {
     "pageTitle": "Revendiquer le profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} jours",
       "hint": "Points de classement gagnés au cours des {days} derniers jours : {previous} → {current}. Accéder au tableau des plus fortes évolutions."
-    }
+    },
+    "tabs": {
+      "label": "Sections du profil",
+      "statistics": "Statistiques"
+    },
+    "placeColumn": "Place",
+    "pointsColumn": "Points",
+    "placeOf": "{place} sur {total}",
+    "placeInGroup": "{place} sur {total} dans {group}",
+    "placeTeam": "Équipe : {place} sur {total}",
+    "running": "encore en cours",
+    "gamesHint": "Toutes les parties confirmées dont les coups sont enregistrés.",
+    "noGames": "Il n'y a pas encore de parties à rejouer.",
+    "noMatchingGames": "Aucune partie ne correspond à ces filtres.",
+    "all": "Tous",
+    "opponentFilter": "Adversaire",
+    "colourFilter": "Couleur",
+    "formatFilter": "Format",
+    "resultColumn": "Résultat",
+    "filter": "Filtrer",
+    "resetFilter": "Réinitialiser les filtres",
+    "replay": "Rejouer la partie",
+    "backToList": "Retour à la liste",
+    "allPgn": "{count, plural, one {# partie} other {# parties}} en PGN"
   },
   "playerCompare": {
     "title": "Comparaison de joueurs",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Un départage a déjà été joué. Le nombre de parties ne peut plus changer.",
     "koGamesPlayed": "Une partie après la partie {games} a déjà un résultat. Supprimez-le d’abord.",
     "koSplitNeedsTwoPerBracket": "Chaque tableau demande au moins deux joueurs pour commencer. Modifiez la répartition ou faites commencer tout le monde dans le tableau supérieur.",
-    "bracketStartsLocked": "La répartition est fixée depuis l'appariement de la ronde 1."
+    "bracketStartsLocked": "La répartition est fixée depuis l'appariement de la ronde 1.",
+    "matchNeedsTwoPlayers": "Un match à 1 contre 1 a exactement deux joueurs.",
+    "matchSectionsConfirm": "Ce match a déjà des résultats. D’autres sections peuvent changer le score et le vainqueur. Les résultats sont conservés. Continuer ?",
+    "encounterSectionsCount": "Les sections doivent compter ensemble autant de parties qu’une rencontre.",
+    "encounterSectionsPlayed": "Une partie qui disparaîtrait a déjà un résultat.",
+    "noFormatGames": "Il n’y a pas de parties dans cette cadence pour un fichier d’évaluation.",
+    "swissGroupMissing": "{count, plural, one {# personne n'est} other {# personnes ne sont}} dans aucun groupe : {names}. Affectez-les sur la page « Phases ».",
+    "swissGroupTooSmall": "{group} compte moins de deux participants. Modifiez la répartition sur la page « Phases ».",
+    "roundPhasesLockedAfterRound1": "Une ronde existe déjà, les sections avec leur propre cadence sont donc fixées."
   },
   "stagesApi": {
     "arbiterMustResolve": "Les participants à la limite de qualification sont à égalité de points et sur chaque départage. Choisissez les qualifiés manuellement.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Suggestion : {rounds} rondes pour {players} participants",
     "step": {
       "type": {
-        "label": "Type",
-        "title": "Type de tournoi",
-        "subtitle": "Choisissez le format. Il détermine la suite de la configuration."
+        "label": "Mode et phases",
+        "title": "Mode et phases",
+        "subtitle": "Choisissez comment se joue le tournoi. Un tournoi simple n'a besoin que du mode et des rondes."
       },
       "basics": {
         "label": "Bases",
@@ -4671,14 +4705,19 @@
         "subtitle": "Comment les parties sont planifiées."
       },
       "scoring": {
-        "label": "Points",
-        "title": "Points et classement",
-        "subtitle": "Points, base d’appariement et classement."
+        "label": "Cadences et coefficients",
+        "title": "Cadences et coefficients",
+        "subtitle": "En général, toutes les parties ont la même cadence. Activez ici plusieurs cadences si nécessaire."
       },
       "review": {
-        "label": "Vérifier",
-        "title": "Vérifier et créer",
-        "subtitle": "Vérifiez l’essentiel, puis créez le tournoi."
+        "label": "Résumé",
+        "title": "Résumé",
+        "subtitle": "Vérifiez tout le déroulement et créez le tournoi."
+      },
+      "registration": {
+        "label": "Inscription",
+        "title": "Inscription",
+        "subtitle": "Décidez si les joueurs peuvent s'inscrire en ligne."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Toutes rondes entre équipes sur plusieurs échiquiers.",
       "WAM": "Tournoi par groupes avec score sur plusieurs échiquiers.",
       "KNOCKOUT": "Tableau à élimination simple ou double pour les joueurs.",
-      "KNOCKOUT_TEAM": "Tableau à élimination simple entre équipes."
+      "KNOCKOUT_TEAM": "Tableau à élimination simple entre équipes.",
+      "MATCH": "Un match entre deux joueurs en plusieurs parties, même à plusieurs cadences."
     },
-    "moreStages": "D'autres phases suivent, par exemple des finales après une phase de groupes. Vous les créez une fois le tournoi créé."
+    "saveDraft": "Enregistrer comme brouillon",
+    "draftSaved": "Le brouillon est enregistré et n'est pas public. Publiez-le dans les paramètres, sous « Visibilité ».",
+    "restored": "Vos dernières saisies sont toujours là.",
+    "startOver": "Recommencer",
+    "advanced": "Réglages avancés",
+    "fixFirst": "Veuillez d'abord corriger les indications marquées.",
+    "stagesPartly": "Le tournoi est créé, mais toutes les phases n'ont pas pu être enregistrées. Veuillez les vérifier ici.",
+    "stages": {
+      "title": "Autres phases",
+      "hint": "Une ou plusieurs finales peuvent suivre la première phase, même en parallèle. Modifiez leurs réglages, par exemple leurs propres cadences, sur la page « Phases » après la création du tournoi.",
+      "add": "Ajouter une finale",
+      "defaultName": "Finale {letter}",
+      "groups": "Nombre de groupes dans la première phase (1 = sans groupes)",
+      "remove": "Retirer {name}"
+    },
+    "flow": {
+      "title": "Déroulement",
+      "first": "Première phase",
+      "only": "Tournoi",
+      "groups": "{count} groupes",
+      "advance": "Qualifiés : {who}",
+      "places": "place {places}",
+      "placesInGroup": "place {places} de chaque groupe",
+      "best": "les {count} meilleurs à la place {places}, tous groupes confondus",
+      "fromPlace": "{from} jusqu'à la fin",
+      "restOut": "Tous les autres sont éliminés après la première phase."
+    },
+    "registrationOff": "Pas d'inscription en ligne",
+    "registrationOn": "Inscription en ligne ouverte",
+    "registrationUntil": "jusqu'au {date}",
+    "registrationMax": "{count} au maximum",
+    "error": {
+      "name": "Veuillez donner un nom au tournoi.",
+      "dateTo": "La fin est avant le début. Veuillez modifier l'une des deux dates.",
+      "rounds": "Veuillez indiquer un nombre de rondes de 1 à 99.",
+      "boardCount": "Veuillez indiquer un nombre entier d'au moins 1.",
+      "registrationDeadline": "Cette date limite d'inscription n'est pas une date valide.",
+      "registrationMaxPlayers": "Veuillez indiquer un nombre entier d'au moins 1 ou laisser le champ vide.",
+      "federation": "Veuillez indiquer le pays en trois lettres, par exemple GER.",
+      "points": "Veuillez indiquer un nombre de points entre 0 et 1.",
+      "other": "Cette indication ne convient pas. Veuillez la vérifier."
+    },
+    "issue": {
+      "stageName": "Chaque finale a besoin d'un nom.",
+      "ruleRange": "Il manque une place dans une règle, ou la seconde place précède la première.",
+      "overlap": "La place {places} est attribuée à deux finales. Chaque place ne peut figurer qu'une fois.",
+      "groupRange": "De 1 à 26 groupes sont possibles.",
+      "stageUnused": "On ne sait pas encore qui accède à « {stage} ». Ajoutez une règle.",
+      "tooManyRounds": "Avec {players} participants par classement, {max} rondes au plus sont possibles sans répéter un appariement. Vous en avez prévu {rounds}.",
+      "groupsTooSmall": "{players} participants en {groups} groupes, c'est trop peu : chaque groupe en a besoin d'au moins deux.",
+      "maxBelowPlaces": "Les inscriptions sont limitées à {max}, mais les règles citent {places} places.",
+      "deadlineAfterStart": "La date limite d'inscription est après le début. L'inscription se termine de toute façon au premier appariement."
+    }
   },
   "publicExport": {
     "export": "Exporter en JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} a déjà un tour, et son planning compte {team}: une équipe se déplace entre les divisions seulement avant que l'une ou l'autre n'ait un tour. Supprimez d'abord les tours ou retirez l'équipe (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} n'est pas une autre division de la même saison de championnat (un tournoi par équipe de la saison, pas une copie test): {team} ne peut pas s'y déplacer.",
       "ENCOUNTER_SETTINGS_LOCKED": "Une ronde existe déjà : les réglages des parties multiples par ronde sont figés.",
-      "KO_RESULT_RECALCULATE": "Un match de la ronde {roundNumber} change de vainqueur. Des matchs déjà joués en dépendent : {matches}"
+      "KO_RESULT_RECALCULATE": "Un match de la ronde {roundNumber} change de vainqueur. Des matchs déjà joués en dépendent : {matches}",
+      "ROUND_PHASES_LOCKED": "Une ronde existe déjà, les sections avec leur propre cadence sont donc fixées."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Le tournoi est rouvert et apparaît de nouveau comme en cours, puis la ronde suivante est appariée.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Perdu par forfait lors du retrait (§ 8 (2))"
   },
   "encounter": {
-    "title": "Parties par ronde",
+    "title": "Plusieurs parties par appariement",
     "games": "Parties par rencontre",
     "gamesHelp": "1 = une partie par ronde, comme d’habitude. De 2 à {max}, les deux adversaires jouent plusieurs parties à chaque ronde.",
     "mode": "Mode de la rencontre",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Au meilleur de N : se termine dès que la rencontre est décidée",
     "drawsAllowed": "Nulles autorisées",
     "scoring": "Comptage au classement",
-    "scoring_GAMES": "Chaque partie rapporte des points",
-    "scoring_MATCH": "Seul le résultat global rapporte des points",
+    "scoring_GAMES": "Points de partie : chaque partie compte, avec son coefficient",
+    "scoring_MATCH": "Points de match : seul le résultat total compte",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Résultat global ; à égalité, d’abord la différence de parties",
     "pointsWin": "Points pour un gain",
     "pointsDraw": "Points pour une nulle",
@@ -7915,7 +8008,9 @@
     "withResults": "Imprimer aussi les résultats saisis",
     "place": "Place finale",
     "printSlips": "Imprimer les fiches d’échiquier",
-    "slipsNone": "Cette ronde n’a aucun appariement pour une fiche d’échiquier."
+    "slipsNone": "Cette ronde n’a aucun appariement pour une fiche d’échiquier.",
+    "matchResult": "Résultat total",
+    "matchSheet": "Feuille de match"
   },
   "clubRating": {
     "title": "Elo du club",
@@ -8036,12 +8131,12 @@
     "otherKind": "Un tournoi par équipes ne peut être suivi que d'un tournoi par équipes, un tournoi individuel que d'un tournoi individuel.",
     "notFinished": "Cette phase n'est pas encore terminée. L'aperçu montre le classement actuel.",
     "changedMeanwhile": "Quelque chose a changé entre-temps. Veuillez vérifier l'aperçu à nouveau.",
-    "intro": "Créez ce qui suit ce tournoi, par exemple la finale A et la finale B. Chaque phase a ses propres réglages et appariements et reste modifiable jusqu'à son début.",
+    "intro": "Ajoutez ce qui suit cette phase, par exemple les finales A et B. Toutes les phases appartiennent au même tournoi et partagent une page. Chaque phase a ses propres réglages et appariements et reste modifiable jusqu'à son début.",
     "groupCount": "Nombre de groupes (1 = sans groupes)",
     "namePlaceholder": "Finale A",
     "addStage": "Ajouter une phase",
     "started": "Commencée",
-    "deleteStage": "La phase est supprimée avec ses réglages.",
+    "deleteStage": "La phase est supprimée avec ses réglages, ainsi que les phases suivantes.",
     "rules": "Qui va où",
     "rulesHint": "N’indiquez que les places qui se qualifient. Tous les autres sont éliminés. Avec des groupes, la place compte dans chaque groupe.",
     "placeFrom": "Place",
@@ -8062,7 +8157,36 @@
     "nextStage": "Étape suivante",
     "expected": "Participants attendus",
     "expectedHint": "Voici à quoi ressemblerait l’étape selon le classement actuel de « {stage} ». Chaque résultat peut encore la modifier.",
-    "expectedFixed": "Les participants sont définitifs. La ronde 1 n’est pas encore appariée."
+    "expectedFixed": "Les participants sont définitifs. La ronde 1 n’est pas encore appariée.",
+    "firstStage": "Première phase",
+    "running": "en cours",
+    "finalTable": "Classement final",
+    "toEnd": "jusqu'à la fin",
+    "onlyBest": "seulement les meilleurs",
+    "all": "tous",
+    "bestHint": "Avec « seulement les meilleurs », vous comparez une place entre tous les groupes, par exemple les 10 meilleurs deuxièmes. Les règles peuvent être combinées.",
+    "comparisonHint": "On compare la part des points obtenus sur les points possibles, puis les départages. Places dans la phase suivante : {count}.",
+    "pointsOfPossible": "Points / possibles",
+    "notComparable": "Non pris en compte, car non comparable entre les groupes : {tiebreaks}",
+    "drawHint": "Égalité pour les dernières places. Procédez à un tirage au sort ou désignez ci-dessous à la main qui se qualifie après un départage.",
+    "drawLots": "Tirer au sort",
+    "bestOfPlace1": "Meilleurs premiers de groupe",
+    "bestOfPlace2": "Meilleurs deuxièmes de groupe",
+    "bestOfPlace3": "Meilleurs troisièmes de groupe",
+    "bestOfPlaces": "Meilleurs à la place {places}",
+    "finalTableHint": "Tous les participants avec leur place dans l'ensemble du tournoi : d'abord les finales dans l'ordre des places jouées, puis ceux qui ont été éliminés dans la première phase.",
+    "pointsThere": "Points obtenus",
+    "groupMode": "Répartition",
+    "groupModes": {
+      "STRENGTH": "Par classement (les plus forts dans le groupe A)",
+      "MIXED": "Mélangés, de force égale",
+      "MANUAL": "À la main"
+    },
+    "swissGroupsHint": "Chaque groupe est apparié séparément et a son propre classement. Les groupes sont fixés au premier appariement ; d'ici là, la répartition suit la liste des participants. Déplacer quelqu'un en fait une répartition à la main.",
+    "groupOpen": "{count, plural, one {# personne n'est} other {# personnes ne sont}} dans aucun groupe. La ronde 1 peut être appariée dès que tout le monde a un groupe.",
+    "groupTooSmall": "Trop peu de participants : {groups}. Chaque groupe en a besoin d'au moins deux.",
+    "groupTooFewForRounds": "{groups} : trop peu d'adversaires pour {rounds} rondes. Prévoyez moins de rondes ou des groupes plus grands.",
+    "withoutGroup": "Sans groupe"
   },
   "waitlist": {
     "title": "Liste d'attente",
@@ -8523,5 +8647,108 @@
     "answer": "Réponse",
     "count": "Nombre",
     "export": "Télécharger en CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standard",
+    "RAPID": "Rapide",
+    "BLITZ": "Blitz",
+    "title": "Match à 1 contre 1",
+    "hint": "Les sections se jouent dans cet ordre. Les couleurs alternent sur tout le match.",
+    "several": "Plusieurs cadences dans un match",
+    "section": "Section {n}",
+    "format": "Cadence",
+    "games": "Parties",
+    "weight": "Coefficient",
+    "weightHelp": "Le coefficient est le facteur appliqué à chaque point de partie dans le match. Saisissez toujours le résultat normal.",
+    "add": "Ajouter une section",
+    "remove": "Supprimer la section {n}",
+    "unreadable": "La cadence est illisible. Écrivez par exemple 15+10.",
+    "otherFormat": "{minutes} minutes par joueur correspondent à {format}, pas à la cadence choisie.",
+    "tooShort": "{minutes} minutes par joueur sont trop courtes, même pour le blitz. Ces parties ne sont pas évaluées.",
+    "firstWhite": "Blancs dans la partie 1",
+    "first": "N° 1 de la liste de départ",
+    "second": "N° 2 de la liste de départ",
+    "draw": "Tirage au sort",
+    "level": "En cas d’égalité",
+    "levelDraw": "Le match se termine par un nul",
+    "drawn": "Match nul",
+    "wins": "{name} gagne",
+    "afterTiebreak": "{name} gagne au départage",
+    "oneFormat": "Une seule cadence",
+    "edit": "Cadences",
+    "encounterTitle": "Cadences des parties d’une rencontre",
+    "allFormats": "Toutes les cadences",
+    "files": "Fichiers d’évaluation par cadence",
+    "filesIntro": "Chaque fichier contient seulement les parties d’une cadence, avec les résultats sans coefficient et le classement de cette cadence. Les forfaits, l’Armageddon et les parties de départage n’y figurent pas.",
+    "noFiles": "Il n’y a pas encore de parties pour un fichier d’évaluation.",
+    "download": "Télécharger",
+    "unrated": "Sans classement FIDE dans cette cadence : {names}. La FIDE n’évalue un match que si les deux joueurs en ont un.",
+    "waiver": "Une dérogation FIDE a été demandée",
+    "waiverHelp": "Parties jouées après la décision d’un match : {count}. La FIDE ne les évalue que si cela a été demandé avant. Sans la coche, elles manquent dans le fichier.",
+    "zip": "Tout en ZIP",
+    "start": "Commencer le match",
+    "finish": "Terminer le match",
+    "nextGame": "Passer au départage",
+    "player": "Joueur {n}",
+    "rounds": "Rondes",
+    "fair": "Équilibrage automatique",
+    "fairHelp": "Chaque cadence pèse alors autant : le plus grand nombre de parties d'une cadence ({most}) est divisé par le nombre de parties de la cadence. Vous pouvez ensuite ajuster les valeurs.",
+    "fairApplied": "Appliqué"
+  },
+  "roundPhases": {
+    "title": "Sections avec leur propre cadence",
+    "several": "Jouer les rondes en plusieurs cadences",
+    "hint": "Les sections se suivent, par exemple 5 rondes de rapide, puis 5 rondes de blitz. Chaque section a son propre classement. Dans le classement général, ses points comptent multipliés par le coefficient, et lui seul décide de la qualification.",
+    "lastSection": "La dernière section dure jusqu'à la fin, même si l'on joue plus de rondes qu'indiqué ici.",
+    "pairing": "Appariement à partir de la deuxième section",
+    "pairing_overall": "D'après le classement général",
+    "pairing_restart": "Chaque section repart de zéro",
+    "pairingHelp": "Dans les deux cas, les joueurs qui se sont déjà rencontrés ne sont pas appariés de nouveau tant que d'autres appariements existent.",
+    "lockedHint": "Une ronde existe déjà, les sections sont donc fixées.",
+    "issue_rounds": "Les sections comptent plus de rondes que le tournoi. Augmentez le nombre de rondes ou raccourcissez une section.",
+    "issue_encounter": "Les sections avec leur propre cadence ne peuvent pas être combinées avec plusieurs parties par appariement. Réglez-y plutôt les cadences de chaque appariement.",
+    "issue_fideMode": "Le mode FIDE a une seule cadence pour toutes les rondes.",
+    "issue_acceleration": "Les sections avec leur propre cadence ne peuvent pas être combinées avec l'appariement accéléré.",
+    "issue_onlinePlay": "Le jeu en ligne a une seule cadence pour toutes les rondes et ne peut pas être combiné avec des sections.",
+    "range": "Rondes {from}–{to}",
+    "rangeOne": "Ronde {from}",
+    "overall": "Classement général",
+    "tables": "Classements des sections",
+    "tablesHint": "Chacun de ces classements ne compte que les rondes de sa section, sans coefficient. Seul le classement général décide de la qualification.",
+    "overallHint": "Classement général avec points pondérés : {formats}."
+  },
+  "clubJoin": {
+    "request": "Demander à adhérer",
+    "message": "Message au club (facultatif)",
+    "sent": "Demande envoyée",
+    "sentAt": "Envoyée le {date}. Vous recevrez un message dès que le club aura décidé.",
+    "withdraw": "Retirer la demande",
+    "member": "Vous êtes membre de ce club.",
+    "declined": "Votre dernière demande a été refusée. Vous pouvez en faire une nouvelle.",
+    "signIn": "Connectez-vous pour demander à adhérer",
+    "noManager": "Ce club n'a pas encore de responsable ici, vous ne pouvez donc pas demander à adhérer.",
+    "title": "Demandes d'adhésion",
+    "open": "{count, plural, one {# demande d’adhésion ouverte} other {# demandes d’adhésion ouvertes}}",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "asMember": "Admettre comme",
+    "newMember": "Nouveau membre",
+    "errors": {
+      "closed": "Cette demande n'est plus ouverte. Elle a été retirée ou déjà traitée.",
+      "pending": "Vous avez déjà envoyé une demande à ce club.",
+      "member": "Vous êtes déjà membre de ce club.",
+      "tooMany": "Vous avez envoyé beaucoup de demandes en peu de temps. Veuillez réessayer plus tard.",
+      "memberTaken": "Ce membre est déjà lié à un compte. Veuillez en choisir un autre."
+    },
+    "mail": {
+      "requestSubject": "{name} souhaite rejoindre {club}",
+      "requestBody": "Acceptez ou refusez la demande dans la gestion des membres du club.",
+      "requestButton": "Voir la demande",
+      "acceptedSubject": "Vous êtes maintenant membre de {club}",
+      "acceptedBody": "{club} a accepté votre demande d'adhésion.",
+      "acceptedButton": "Aller au club",
+      "declinedSubject": "Votre demande d'adhésion à {club}",
+      "declinedBody": "{club} a refusé votre demande d'adhésion."
+    }
   }
 }

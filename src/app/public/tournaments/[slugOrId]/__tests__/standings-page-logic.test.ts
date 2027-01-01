@@ -46,6 +46,8 @@ const mockCategoryConfigFindMany = vi.fn();
 const mockRoundFindMany = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
     categoryConfig: {
       findMany: (...a: unknown[]) => mockCategoryConfigFindMany(...a),
       findUnique: vi.fn(async () => null),

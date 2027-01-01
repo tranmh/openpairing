@@ -79,6 +79,7 @@ const DASHBOARD_SUBPATH_BY_PUBLIC_TAB: Record<string, string> = {
   portal: "",
   division: "/standings",
   statistics: "/standings",
+  "final-table": "/final-table",
 };
 
 export function dashboardSubpathForPublicTab(

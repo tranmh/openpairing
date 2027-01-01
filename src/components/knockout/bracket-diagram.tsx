@@ -2,11 +2,12 @@ import { createContext, useContext, type ReactNode } from "react";
 import { PlayerName } from "@/components/pairing/player-card";
 import { useTranslations } from "next-intl";
 import { buildKoRoundLabel } from "@/lib/knockout";
-import { BOX_TABLE, DIAGRAM, boxSize, gameWidth, treeLayout, type TreeLayout, type TreeOptions } from "@/lib/knockout/diagram-layout";
+import { BOX_TABLE, DIAGRAM, boxSize, fitTree, gameWidth, roundKeyOf, stripCount, treeLayout, type TreeLayout, type TreeOptions } from "@/lib/knockout/diagram-layout";
 import { doubleTreeLayout } from "@/lib/knockout/double-elim-layout";
 import type { BracketSection, BracketView, MatchCell, MatchOrigin, MatchView, MatchViewSide } from "@/lib/knockout/match-view";
 import { columnHeads, headText, outcome } from "./match-table";
-import { halves } from "./points";
+import { useGameFormat } from "@/components/match-format/game-format";
+import { useHalves } from "./points";
 
 /** Whether the sides are players of the tournament, whose names open their statistics (teams and places still open: no). */
 export const PlayerSides = createContext(false);
@@ -29,16 +30,20 @@ export function BracketDiagram({
   section,
   winnerRounds,
   tree = {},
+  available = null,
   onSelect,
 }: {
   section: BracketSection;
   winnerRounds: number;
-  tree?: Omit<TreeOptions, "box">;
+  /** The width of the screen's free room, which the rounds then fill; null = their usual size. */
+  available?: number | null;
+  tree?: Omit<TreeOptions, "box" | "columnGap">;
   onSelect?: (match: MatchView) => void;
 }) {
   const t = useTranslations("knockout");
-  const box = boxSize(tree.third ? [...section.columns, tree.third] : section.columns);
-  const layout = treeLayout(section.columns, { ...tree, box });
+  const natural = boxSize(tree.third ? [...section.columns, tree.third] : section.columns);
+  const { box, columnGap } = fitTree(stripCount(section.columns, tree), natural, available);
+  const layout = treeLayout(section.columns, { ...tree, box, columnGap });
   // The loser bracket counts its own rounds.
   const total = section.kind === "LOSER" ? Math.max(section.columns.length, 1) : winnerRounds;
   const labelOf = (column: { koBracketType: string; koRoundIndex: number }) =>
@@ -50,15 +55,19 @@ export function BracketDiagram({
 export function DoubleBracketDiagram({
   bracket,
   hidden,
+  available = null,
   onSelect,
 }: {
   bracket: BracketView;
   hidden?: ReadonlySet<string>;
+  available?: number | null;
   onSelect?: (match: MatchView) => void;
 }) {
   const t = useTranslations("knockout");
-  const box = boxSize(bracket.sections.flatMap((s) => s.columns));
-  const layout = doubleTreeLayout(bracket, { hidden, box });
+  const natural = boxSize(bracket.sections.flatMap((s) => s.columns));
+  const strips = (kind: BracketSection["kind"]) => bracket.sections.find((s) => s.kind === kind)?.columns.filter((c) => !hidden?.has(roundKeyOf(c))).length ?? 0;
+  const { box, columnGap } = fitTree(Math.max(strips("WINNER"), strips("LOSER")) + strips("GRAND_FINAL"), natural, available);
+  const layout = doubleTreeLayout(bracket, { hidden, box, columnGap });
   const labelOf = (column: { koBracketType: string; koRoundIndex: number }) =>
     buildKoRoundLabel({ koBracketType: column.koBracketType, koRoundIndex: column.koRoundIndex, koTiebreakStage: null }, bracket.winnerRounds, t, bracket.double);
   const originText = (origin: MatchOrigin) => {
@@ -148,6 +157,7 @@ function TreeCanvas({
 }
 
 function Box({ match, originText, onSelect }: { match: MatchView; originText?: (origin: MatchOrigin) => string; onSelect?: (match: MatchView) => void }) {
+  const halves = useHalves();
   const className = `ko-tree-box ${match.status}`;
   // One game: its score says it all. Several: the match table.
   const table = match.cells.length > 1;
@@ -184,10 +194,11 @@ function Box({ match, originText, onSelect }: { match: MatchView; originText?: (
 function Heads({ match }: { match: MatchView }) {
   const t = useTranslations("knockout");
   const ts = useTranslations("standings");
+  const formatOf = useGameFormat();
   return (
     <span className="ko-tree-heads" style={{ height: BOX_TABLE.head }} aria-hidden="true">
       {columnHeads(match.cells).map((h, i) => (
-        <span key={match.cells[i].pairingId} style={{ width: gameWidth(h.stage) }} title={headText(h, t)}>
+        <span key={match.cells[i].pairingId} style={{ width: gameWidth(h.stage) }} title={[headText(h, t), formatOf(match.cells[i], true)].filter(Boolean).join(" · ")}>
           {headText(h, t)}
         </span>
       ))}
@@ -216,6 +227,7 @@ function Side({
   const t = useTranslations("knockout");
   const tp = useTranslations("pairing");
   const tr = useTranslations("reports");
+  const halves = useHalves();
   const players = useContext(PlayerSides);
   const fit = useContext(FitNames);
   // The padding of the box and, without a table, the score beside the name.

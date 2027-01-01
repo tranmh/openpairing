@@ -1,3 +1,4 @@
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireEventAccess } from "@/lib/auth-helpers";
@@ -19,6 +20,7 @@ export const GET = route<Params>(
       where: { id },
       include: {
         tournaments: {
+          where: MAIN_TOURNAMENT,
           select: {
             id: true,
             name: true,

@@ -1,3 +1,5 @@
+import { carryToStages } from "@/lib/main-tournament/cascade";
+import { loadMainOf } from "@/lib/follow-up/links";
 import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { applyLeagueDefaultsTx } from "@/lib/league/league-defaults";
 import { NextResponse } from "next/server";
@@ -70,6 +72,8 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
   // the descriptions, the visibility, the slug (every public link, QR code
   // and kiosk URL depends on it) —, an explicit null / "" clears it.
   const data = toTournamentUpdateData(validated, body, currentTournament);
+  // A further stage has its address from the main tournament.
+  if (await loadMainOf(id)) delete data.publicSlug;
 
   pass(
     await assertEventAttachable(
@@ -284,6 +288,7 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
     if (emptyPlaceholders.length > 0) {
       await tx.round.deleteMany({ where: { id: { in: emptyPlaceholders }, status: "PENDING" } });
     }
+    if (currentTournament) await carryToStages(tx, currentTournament);
     await logAudit(
       {
         tournamentId: id,

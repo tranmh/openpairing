@@ -3,8 +3,8 @@
  * (docs/plans/swiss-encounters.md). Pure: the tournament schema refuses on it
  * and the settings form explains it beside the fields, so both say the same.
  */
-import { isSystem } from "@/lib/tournament-types";
-import { encounterConfigOf, type EncounterColumns, type EncounterConfig } from "./config";
+import { GROUP_KNOCKOUT_FORM } from "@/lib/wam/game-form";
+import { encounterConfigOf, hasEncounterSettings, type EncounterColumns, type EncounterConfig } from "./config";
 
 /** Why the settings are refused; the form's texts are `encounter.issue_<code>`. */
 export const ENCOUNTER_ISSUES = {
@@ -22,11 +22,12 @@ export interface EncounterSettings extends Partial<EncounterColumns> {
   fideMode?: string;
   accelerationType?: string;
   onlinePlay?: boolean;
+  wamGameForm?: string | null;
 }
 
 /** The encounter rules the settings describe; null with one game per round or another system. */
 export function encounterConfigOfSettings(settings: EncounterSettings): EncounterConfig | null {
-  return isSystem(settings.type, "SWISS") ? encounterConfigOf(settings) : null;
+  return hasEncounterSettings(settings.type) && settings.wamGameForm !== GROUP_KNOCKOUT_FORM ? encounterConfigOf(settings) : null;
 }
 
 /**

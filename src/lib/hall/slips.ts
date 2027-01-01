@@ -3,6 +3,14 @@
  * the result of each game (docs/plans/live-preview-group-knockout-slips-stats.md, 4).
  * Pure.
  */
+import type { TimeControlType } from "@/generated/prisma/client";
+
+/** A game's own format, time and factor. */
+export interface SlipFormat {
+  format: TimeControlType;
+  timeControl: string | null;
+  weight: number | null;
+}
 
 export interface SlipSide {
   id: string;
@@ -14,6 +22,8 @@ export interface SlipRow {
   white: SlipSide;
   black: SlipSide | null;
   games: number;
+  /** The format of each game, where the match has several. */
+  formats?: readonly (SlipFormat | null)[];
   /** The player of the black pieces stands on the left (the home team of a match). */
   blackLeft?: boolean;
   /** A group's name; null = the round has none. */
@@ -26,6 +36,8 @@ export interface Slip {
   right: SlipSide;
   /** The colour of `left` in each game. */
   colours: ("WHITE" | "BLACK")[];
+  /** Beside them: the format of each game; absent where every game is played in the tournament's own. */
+  formats?: (SlipFormat | null)[];
 }
 
 /** One slip per pairing in the order of the rows; the games of one knockout match share a slip, a bye has none. */
@@ -39,6 +51,8 @@ export function slipsOf(rows: readonly SlipRow[]): Slip[] {
     for (let game = 0; game < row.games; game++) {
       const white = (slip.left.id === row.white.id) === (game % 2 === 0);
       slip.colours.push(white ? "WHITE" : "BLACK");
+      const format = row.formats?.[game];
+      if (format) (slip.formats ??= [])[slip.colours.length - 1] = format;
     }
   }
   return [...slips.values()];

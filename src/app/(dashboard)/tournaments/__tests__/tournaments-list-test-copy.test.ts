@@ -28,6 +28,7 @@ const item = (id: string, name: string, isTestCopy: boolean) => ({
   createdBy: { name: "Ann" },
   collaborators: [],
   _count: { players: 0 },
+  openStage: { id },
 });
 
 beforeEach(() => {

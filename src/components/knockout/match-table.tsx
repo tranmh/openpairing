@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { MatchCell, MatchView } from "@/lib/knockout/match-view";
-import { halves } from "./points";
+import { useGameFormat } from "@/components/match-format/game-format";
+import { useHalves } from "./points";
 
 /**
  * One knockout match as a table: a row per player, a column per game, the
@@ -15,6 +16,8 @@ export function MatchTable({ match, totals = true }: { match: MatchView; totals?
   const tk = useTranslations("kiosk");
   const tr = useTranslations("reports");
   const ts = useTranslations("standings");
+  const halves = useHalves();
+  const formatOf = useGameFormat();
   const heads = columnHeads(match.cells);
   const rows = [
     { side: match.a, points: (c: MatchCell) => c.a, white: (c: MatchCell) => c.aIsWhite, total: match.totalA },
@@ -28,8 +31,9 @@ export function MatchTable({ match, totals = true }: { match: MatchView; totals?
           <tr>
             <th scope="col" className="name">{tk("name")}</th>
             {heads.map((h, i) => (
-              <th key={match.cells[i].pairingId} scope="col">
+              <th key={match.cells[i].pairingId} scope="col" title={formatOf(match.cells[i], true) || undefined}>
                 {headText(h, t)}
+                {match.cells[i].format && <small className="ko-format">{formatOf(match.cells[i])}</small>}
               </th>
             ))}
             {totals && <th scope="col">{ts("overall")}</th>}

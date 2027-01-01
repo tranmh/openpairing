@@ -6,6 +6,7 @@
 import type { GameResult } from "@/generated/prisma/client";
 import type { MatchCell, MatchView, MatchViewSide } from "@/lib/knockout/match-view";
 import { mirrorResultForColorSwap } from "@/lib/pairing/color-swap";
+import { sectionOfGame } from "@/lib/match-format/sections";
 import type { EncounterConfig } from "./config";
 import { encounterState, hasWinner } from "./games";
 import { encounterPoints } from "./points";
@@ -47,6 +48,7 @@ export function encounterMatchView(row: EncounterRow, roundNumber: number, confi
     const aIsWhite = isPairedColour(i + 1);
     const open = own === "NOT_PLAYED";
     const [a, b] = POINTS[own] ?? [0, 0];
+    const section = sectionOfGame(config.sections, i + 1);
     return [{
       pairingId: encounterCellId(row.id, i + 1),
       roundNumber,
@@ -58,6 +60,7 @@ export function encounterMatchView(row: EncounterRow, roundNumber: number, confi
       b: open ? null : b,
       forfeit: own.endsWith("FORFEIT"),
       open,
+      ...(section ? { format: section.format, timeControl: section.timeControl, weight: section.weight } : {}),
     }];
   });
   const started = games.some((g) => g !== "NOT_PLAYED");

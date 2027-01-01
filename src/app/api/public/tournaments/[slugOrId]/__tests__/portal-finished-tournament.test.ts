@@ -32,7 +32,7 @@ vi.mock("@/lib/portal-auth", () => ({ getPortalEmail: mockGetPortalEmail }));
 vi.mock("@/lib/db", () => ({
   db: new Proxy(
     {},
-    { get: (_t, model) => new Proxy({}, { get: (_m, op) => (...args: unknown[]) => writes(model, op, args) }) },
+    { get: (_t, model) => new Proxy({}, { get: (_m, op) => (op === "count" && model === "tournamentFollowUp" ? async () => 0 : (...args: unknown[]) => writes(model, op, args)) }) },
   ),
 }));
 vi.mock("@/lib/profile/user-resolver", () => ({ findOrCreatePlayerUser: (...a: unknown[]) => writes("user", "findOrCreate", a) }));

@@ -1,8 +1,8 @@
 /** The search for tournaments nearby (docs/plans/waitlist-fees-nearby-hotels.md). */
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { leagueDay } from "@/lib/league/league-time";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { countEntrants } from "@/lib/registration/state";
 import { distanceKm, findPostalCode, tournamentPoint, type Place } from "./postal-codes";
 
@@ -64,7 +64,7 @@ export async function searchNearby(q: NearbyQuery): Promise<NearbyResult | null>
   if (!place) return null;
   const rows = await db.tournament.findMany({
     where: {
-      ...PUBLISHED_TOURNAMENT_WHERE,
+      ...LISTED_TOURNAMENT_WHERE,
       ...(q.timeControl ? { timeControlType: q.timeControl } : {}),
       // Every tournament some day of which lies in the period; one without a date only when there is none.
       AND: [

@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { loadPublicResultView } from "@/lib/league/report-display-load";
 import { lineupNamesPublicFor } from "@/lib/league/public-lineup-players";
 import { kioskTeamMatch } from "./report-marks";
-import { isKnockoutSystem, isSystem } from "@/lib/tournament-types";
+import { isSystem } from "@/lib/tournament-types";
 import { resolveChess960Sp } from "@/lib/chess960";
 import {
   buildStageRoundLabelData,
@@ -11,18 +11,8 @@ import {
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 import type { KioskKoBracketSnapshot, KioskStageContext } from "./types";
 import { fetchTournamentMeta, liveGameRefsForRound, now } from "./shared";
-import { loadKioskStages } from "./stage-pipeline";
-
-/**
- * The stage whose bracket is on show: the active one when it is a bracket,
- * else the last bracket stage (a finished knockout stays the interesting
- * picture while a placement play-off runs). Null for a tournament of one stage.
- */
-export function bracketStageOf(pipeline: Awaited<ReturnType<typeof loadKioskStages>>) {
-  if (!pipeline.multiStage) return null;
-  if (pipeline.activeStage && isKnockoutSystem(pipeline.activeStage.pairingSystem)) return pipeline.activeStage;
-  return [...pipeline.stages].reverse().find((stage) => isKnockoutSystem(stage.pairingSystem)) ?? null;
-}
+import { bracketStageOf, loadKioskStages } from "./stage-pipeline";
+import { loadPublicBracket, publicMatchOf } from "@/lib/knockout/load-public-bracket";
 
 export async function getKoBracketSnapshot(
   tournamentId: string,
@@ -207,6 +197,7 @@ export async function getKoBracketSnapshot(
     grandFinalMode: t.koGrandFinalMode ?? null,
     chess960Mode: t.chess960 ? t.chess960Mode : null,
     rounds: result,
+    ...(t.isMatch ? { match: publicMatchOf(await loadPublicBracket(tournamentId)) } : {}),
     updatedAt: now(),
     ...stageMeta,
   };

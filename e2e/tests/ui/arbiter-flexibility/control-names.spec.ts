@@ -86,12 +86,11 @@ test.describe("F-B3: unnamed controls", () => {
 
     async function toFormat(type: RegExp) {
       await visit(page, "/tournaments/new");
-      await expect(stepTitle("Tournament type")).toBeVisible({ timeout: FIRST_LOAD_TIMEOUT });
-      await page.getByRole("button", { name: type }).first().click();
-      await next();
-      await expect(stepTitle("Basics")).toBeVisible();
+      await expect(stepTitle("Basics")).toBeVisible({ timeout: FIRST_LOAD_TIMEOUT });
       await page.locator("#name").fill("F-B3 wizard");
       await next();
+      await expect(stepTitle("Mode and stages")).toBeVisible();
+      await page.getByRole("button", { name: type }).first().click();
     }
 
     for (const [label, type] of [
@@ -102,7 +101,6 @@ test.describe("F-B3: unnamed controls", () => {
       ["Swiss", /^Swiss System(?! for Teams)/],
     ] as const) {
       await toFormat(type);
-      await expect(stepTitle("Format & rounds")).toBeVisible();
       await audit(page, `wizard format: ${label}`, hits);
       if (label === "knockout") {
         await page.getByRole("combobox", { name: "Bracket Format" }).click();

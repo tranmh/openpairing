@@ -5,6 +5,7 @@
  * generation's tied matches. Same for KNOCKOUT (single and double elimination, both
  * grand-final modes) and KNOCKOUT_TEAM (a team takes a player's place).
  */
+import type { TimeControlType } from "@/generated/prisma/client";
 import type { MatchViewRound } from "@/lib/knockout/match-view";
 import { parallelBracketRound } from "@/lib/knockout/parallel-rounds";
 import type { TiedMatchInfo } from "./tied-match-resolver";
@@ -38,6 +39,10 @@ export interface KoPairingData {
   broadcastGame?: { id: string; status: string } | null;
   /** The online game (online play): a started one locks the match in the editor. */
   onlineGame?: { status: string } | null;
+  /** The section the game belongs to (src/lib/match-format/); none = the tournament's format, factor 1. */
+  gameFormat?: TimeControlType | null;
+  gameTimeControl?: string | null;
+  gameWeight?: number | null;
   /** A team match: its board points and the boards still open. */
   points?: { white: number; black: number; open: number };
 }
@@ -97,6 +102,9 @@ export function koMatchRounds(
       white: side(p.whitePlayer),
       black: side(p.blackPlayer),
       live: p.broadcastGame?.status === "LIVE",
+      gameFormat: p.gameFormat,
+      gameTimeControl: p.gameTimeControl,
+      gameWeight: p.gameWeight,
       ...(p.points ? { points: p.points } : {}),
     })),
   }));

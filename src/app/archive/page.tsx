@@ -1,3 +1,4 @@
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
@@ -6,7 +7,6 @@ import { getFormat } from "@/i18n/get-format";
 import { Navbar } from "@/components/nav/navbar";
 import { PageHeader } from "@/components/board-grid";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pageTitle");
@@ -24,9 +24,9 @@ export default async function ArchivePage() {
 
   const tournaments = await db.tournament.findMany({
     where: {
-      status: "COMPLETED",
+      ...ALL_STAGES_COMPLETED,
       // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) or a draft is never archived.
-      ...PUBLISHED_TOURNAMENT_WHERE,
+      ...LISTED_TOURNAMENT_WHERE,
       updatedAt: { lt: ninetyDaysAgo, gte: oneYearAgo },
     },
     include: { _count: { select: { players: true } } },
@@ -45,7 +45,7 @@ export default async function ArchivePage() {
 
   // Find available year archives
   const earliest = await db.tournament.findFirst({
-    where: { status: "COMPLETED", ...PUBLISHED_TOURNAMENT_WHERE },
+    where: { ...ALL_STAGES_COMPLETED, ...LISTED_TOURNAMENT_WHERE },
     orderBy: { dateFrom: "asc" },
     select: { dateFrom: true },
   });
@@ -119,7 +119,7 @@ export default async function ArchivePage() {
                       marginBottom: 8,
                     }}
                   >
-                    {typeLabels[tournament.type]}
+                    {tournament.isMatch ? tType("MATCH") : typeLabels[tournament.type]}
                   </span>
                   <h3
                     style={{

@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useGameFormat } from "@/components/match-format/game-format";
+import { MATCH_FORMATS } from "@/lib/match-format/sections";
 import { buildKoRoundLabel } from "@/lib/knockout/round-label";
 import { getResultLabel } from "@/lib/pairing/result-display";
 import type { PlayerCard } from "@/lib/player-card";
-import type { Balance } from "@/lib/player-summary";
+import { summaryOf, type Balance } from "@/lib/player-summary";
+import type { TimeControlType } from "@/generated/prisma/client";
 import { useFormat } from "@/i18n/use-format";
 
 /** The figures and every game of a player, over all stages: in the sheet behind a name and on the player's page. */
@@ -15,10 +19,20 @@ export function PlayerCardBody({ card }: { card: Pick<PlayerCard, "points" | "su
   const tc = useTranslations("common");
   const tp = useTranslations("pairing");
   const format = useFormat();
-  const { summary } = card;
+  const tm = useTranslations("matchFormat");
+  const formatLabel = useGameFormat();
+  const [shown, setShown] = useState<TimeControlType | "ALL">("ALL");
+  const formats = MATCH_FORMATS.filter((f) => card.games.some((g) => g.format === f));
+  // One format: nothing to choose, the card as ever.
+  const several = formats.length > 1;
+  const all = !several || shown === "ALL";
+  const games = all ? card.games : card.games.filter((g) => g.format === shown);
+  const summary = all ? card.summary : summaryOf(games);
+  // Of one format: the plain points, without the factors of a match score.
+  const points = all ? card.points : summary.wins + summary.draws / 2;
   const balance = (b: Balance) => `+${b.wins} =${b.draws} −${b.losses}`;
   const figures = [
-    { label: tc("score"), value: format.score(card.points) },
+    { label: tc("score"), value: format.score(points) },
     { label: t("wins"), value: summary.wins },
     { label: t("draws"), value: summary.draws },
     { label: t("losses"), value: summary.losses },
@@ -30,6 +44,19 @@ export function PlayerCardBody({ card }: { card: Pick<PlayerCard, "points" | "su
   const stages = card.games.some((g) => g.stage !== null);
   return (
     <>
+      {several && (
+        <label className="bg-field" style={{ maxWidth: 220 }}>
+          <span className="bg-label">{tm("format")}</span>
+          <select className="bg-select" value={shown} onChange={(e) => setShown(e.target.value as typeof shown)} data-testid="player-format">
+            <option value="ALL">{tm("allFormats")}</option>
+            {formats.map((f) => (
+              <option key={f} value={f}>
+                {tm(f)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <dl className="player-figures" data-testid="player-figures">
         {figures.map((f) => (
           <div key={f.label}>
@@ -39,7 +66,7 @@ export function PlayerCardBody({ card }: { card: Pick<PlayerCard, "points" | "su
         ))}
       </dl>
       {summary.forfeits > 0 && <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", margin: 0 }}>{t("forfeits", { count: summary.forfeits })}</p>}
-      {card.games.length === 0 ? (
+      {games.length === 0 ? (
         <p style={{ color: "var(--bg-muted)" }}>{t("noGames")}</p>
       ) : (
         <div style={{ overflowX: "auto" }}>
@@ -48,6 +75,7 @@ export function PlayerCardBody({ card }: { card: Pick<PlayerCard, "points" | "su
               <tr>
                 {stages && <th scope="col">{t("stage")}</th>}
                 <th scope="col">{tc("round")}</th>
+                {several && <th scope="col">{tm("format")}</th>}
                 <th scope="col">{tp("bd")}</th>
                 <th scope="col">{tpl("opponent")}</th>
                 <th scope="col">{tpl("color")}</th>
@@ -55,10 +83,11 @@ export function PlayerCardBody({ card }: { card: Pick<PlayerCard, "points" | "su
               </tr>
             </thead>
             <tbody>
-              {card.games.map((g) => (
+              {games.map((g) => (
                 <tr key={g.id}>
                   {stages && <td>{g.stage ?? "–"}</td>}
                   <td>{g.bracket ? buildKoRoundLabel(g.bracket, g.bracket.koTotalRounds ?? (g.bracket.koRoundIndex ?? 0) + 1, tk, g.bracket.double) : g.roundNumber}</td>
+                  {several && <td>{formatLabel(g) || "–"}</td>}
                   <td className="num">{g.colour === null ? "–" : g.board}</td>
                   <td style={{ overflowWrap: "anywhere" }}>
                     {g.opponent ?? (g.colour === null ? tp("byeParens") : "–")}

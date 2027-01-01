@@ -283,7 +283,8 @@
     "surveyAlready": "Orang ini sudah menjawab.",
     "surveyNotYours": "Hanya peserta turnamen yang dapat menjawab.",
     "surveyFixed": "Sudah ada jawaban. Pertanyaan tidak dapat diubah lagi.",
-    "surveyTooFew": "Hasil tersedia mulai {min} jawaban."
+    "surveyTooFew": "Hasil tersedia mulai {min} jawaban.",
+    "registrationStageStarted": "Tahap kedua sudah dimulai; pendaftaran tidak lagi bisa dilakukan."
   },
   "errorPage": {
     "title": "Terjadi kesalahan",
@@ -859,7 +860,8 @@
     "swiss": "Sistem Swiss",
     "roundRobin": "Round Robin",
     "swissTeams": "Swiss Beregu",
-    "rrTeams": "Round Robin Beregu"
+    "rrTeams": "Round Robin Beregu",
+    "MATCH": "Pertandingan 1 lawan 1"
   },
   "timeControlType": {
     "STANDARD": "Standar",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Semua tempat sudah terisi. Anda dapat masuk daftar tunggu; sedang menunggu: {count}. Jika ada tempat kosong, Anda masuk secara otomatis dan menerima email.",
     "waitlistPlace": "Anda ada di daftar tunggu, urutan {place}.",
     "joinWaitlist": "Masuk daftar tunggu",
-    "promotionMailFailed": "Mendapat tempat, tetapi email ke {email} tidak terkirim. Harap beri tahu orangnya sendiri."
+    "promotionMailFailed": "Mendapat tempat, tetapi email ke {email} tidak terkirim. Harap beri tahu orangnya sendiri.",
+    "stageStartedHint": "Pendaftaran ditutup: tahap berikutnya dari turnamen sudah dimulai."
   },
   "profileClaim": {
     "pageTitle": "Klaim profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} hari",
       "hint": "Rating yang diperoleh dalam {days} hari terakhir: {previous} → {current}. Buka papan pergerakan rating terbesar."
-    }
+    },
+    "tabs": {
+      "label": "Bagian profil",
+      "statistics": "Statistik"
+    },
+    "placeColumn": "Tempat",
+    "pointsColumn": "Poin",
+    "placeOf": "{place} dari {total}",
+    "placeInGroup": "{place} dari {total} di {group}",
+    "placeTeam": "Tim: {place} dari {total}",
+    "running": "masih berlangsung",
+    "gamesHint": "Semua partai terkonfirmasi yang langkahnya tercatat.",
+    "noGames": "Belum ada partai untuk diputar ulang.",
+    "noMatchingGames": "Tidak ada partai yang cocok dengan filter ini.",
+    "all": "Semua",
+    "opponentFilter": "Lawan",
+    "colourFilter": "Warna",
+    "formatFilter": "Format",
+    "resultColumn": "Hasil",
+    "filter": "Filter",
+    "resetFilter": "Reset penyaring",
+    "replay": "Putar ulang",
+    "backToList": "Kembali ke daftar",
+    "allPgn": "{count, plural, one {# partai} other {# partai}} sebagai PGN"
   },
   "playerCompare": {
     "title": "Perbandingan pemain",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Partai penentu sudah dimainkan. Jumlah partai tidak dapat diubah.",
     "koGamesPlayed": "Partai setelah partai {games} sudah memiliki hasil. Hapus dahulu.",
     "koSplitNeedsTwoPerBracket": "Setiap bagan memerlukan sedikitnya dua pemain untuk mulai. Ubah pembagian atau biarkan semua mulai di bagan atas.",
-    "bracketStartsLocked": "Pembagian sudah tetap sejak babak 1 dipasangkan."
+    "bracketStartsLocked": "Pembagian sudah tetap sejak babak 1 dipasangkan.",
+    "matchNeedsTwoPlayers": "Pertandingan 1 lawan 1 memiliki tepat dua pemain.",
+    "matchSectionsConfirm": "Pertandingan ini sudah memiliki hasil. Bagian lain dapat mengubah skor dan pemenang. Hasil tetap disimpan. Lanjutkan?",
+    "encounterSectionsCount": "Jumlah partai semua bagian harus sama dengan jumlah partai satu pertemuan.",
+    "encounterSectionsPlayed": "Partai yang akan dihapus sudah memiliki hasil.",
+    "noFormatGames": "Tidak ada partai dalam format ini untuk berkas rating.",
+    "swissGroupMissing": "{count, plural, one {# orang} other {# orang}} belum masuk grup: {names}. Tempatkan mereka di halaman “Tahap”.",
+    "swissGroupTooSmall": "{group} memiliki kurang dari dua peserta. Ubah pembagian di halaman “Tahap”.",
+    "roundPhasesLockedAfterRound1": "Sudah ada babak, jadi bagian dengan format sendiri tetap."
   },
   "stagesApi": {
     "arbiterMustResolve": "Peserta di batas lolos sama skornya dan sama di setiap tiebreak. Pilih peserta yang lolos secara manual.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Saran: {rounds} babak untuk {players} peserta",
     "step": {
       "type": {
-        "label": "Tipe",
-        "title": "Tipe turnamen",
-        "subtitle": "Pilih format. Ini menentukan sisa pengaturan."
+        "label": "Sistem dan tahap",
+        "title": "Sistem dan tahap",
+        "subtitle": "Pilih cara bermain. Turnamen sederhana hanya memerlukan sistem dan babak."
       },
       "basics": {
         "label": "Dasar",
@@ -4671,14 +4705,19 @@
         "subtitle": "Bagaimana partai dijadwalkan."
       },
       "scoring": {
-        "label": "Skor",
-        "title": "Skor dan rating",
-        "subtitle": "Poin, dasar pemasangan, dan rating."
+        "label": "Format dan bobot",
+        "title": "Format dan bobot",
+        "subtitle": "Biasanya semua partai memakai satu format. Bila perlu, aktifkan beberapa format di sini."
       },
       "review": {
-        "label": "Tinjau",
-        "title": "Tinjau dan buat",
-        "subtitle": "Periksa hal penting, lalu buat turnamen."
+        "label": "Ringkasan",
+        "title": "Ringkasan",
+        "subtitle": "Periksa seluruh alur dan buat turnamen."
+      },
+      "registration": {
+        "label": "Pendaftaran",
+        "title": "Pendaftaran",
+        "subtitle": "Tentukan apakah pemain dapat mendaftar online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Semua lawan semua antartim di beberapa papan.",
       "WAM": "Turnamen berkelompok yang dinilai di beberapa papan.",
       "KNOCKOUT": "Bagan gugur tunggal atau ganda untuk pemain.",
-      "KNOCKOUT_TEAM": "Bagan gugur tunggal antartim."
+      "KNOCKOUT_TEAM": "Bagan gugur tunggal antartim.",
+      "MATCH": "Pertandingan dua pemain dalam beberapa partai, juga dalam beberapa format."
     },
-    "moreStages": "Masih ada tahap berikutnya, misalnya final setelah fase grup. Anda mengaturnya setelah turnamen dibuat."
+    "saveDraft": "Simpan sebagai draf",
+    "draftSaved": "Draf tersimpan dan tidak publik. Terbitkan di pengaturan pada “Visibilitas”.",
+    "restored": "Isian terakhir Anda masih ada.",
+    "startOver": "Mulai ulang",
+    "advanced": "Pengaturan lanjutan",
+    "fixFirst": "Perbaiki dulu isian yang ditandai.",
+    "stagesPartly": "Turnamen sudah dibuat, tetapi tidak semua tahap dapat disimpan. Periksa di sini.",
+    "stages": {
+      "title": "Tahap berikutnya dari turnamen",
+      "hint": "Setelah tahap pertama dapat menyusul satu atau beberapa final, juga bersamaan. Pengaturannya, misalnya format sendiri, diubah di halaman “Tahap” setelah turnamen dibuat.",
+      "add": "Tambah final",
+      "defaultName": "Final {letter}",
+      "groups": "Jumlah grup di tahap pertama (1 = tanpa grup)",
+      "remove": "Hapus {name}"
+    },
+    "flow": {
+      "title": "Alur",
+      "first": "Tahap pertama",
+      "only": "Turnamen",
+      "groups": "{count} grup",
+      "advance": "Yang masuk ke sini: {who}",
+      "places": "peringkat {places}",
+      "placesInGroup": "peringkat {places} setiap grup",
+      "best": "{count} terbaik di peringkat {places}, membandingkan semua grup",
+      "fromPlace": "{from} sampai akhir",
+      "restOut": "Semua yang lain gugur setelah tahap pertama."
+    },
+    "registrationOff": "Tanpa pendaftaran online",
+    "registrationOn": "Pendaftaran online dibuka",
+    "registrationUntil": "sampai {date}",
+    "registrationMax": "paling banyak {count}",
+    "error": {
+      "name": "Beri nama turnamen.",
+      "dateTo": "Akhir berada sebelum awal. Ubah salah satu tanggal.",
+      "rounds": "Isi jumlah babak dari 1 sampai 99.",
+      "boardCount": "Isi bilangan bulat paling sedikit 1.",
+      "registrationDeadline": "Batas pendaftaran ini bukan tanggal yang valid.",
+      "registrationMaxPlayers": "Isi bilangan bulat paling sedikit 1 atau kosongkan.",
+      "federation": "Isi negara dengan tiga huruf, misalnya GER.",
+      "points": "Isi jumlah poin antara 0 dan 1.",
+      "other": "Isian ini tidak sesuai. Periksa kembali."
+    },
+    "issue": {
+      "stageName": "Setiap final memerlukan nama.",
+      "ruleRange": "Ada aturan yang kekurangan peringkat, atau peringkat kedua berada sebelum yang pertama.",
+      "overlap": "Peringkat {places} ditetapkan ke dua final. Setiap peringkat hanya boleh muncul sekali.",
+      "groupRange": "Bisa 1 sampai 26 grup.",
+      "stageUnused": "Belum ditentukan siapa yang masuk ke “{stage}”. Tambahkan aturan.",
+      "tooManyRounds": "Dengan {players} peserta per tabel, paling banyak ada {max} babak tanpa mengulang pasangan. Anda merencanakan {rounds}.",
+      "groupsTooSmall": "{players} peserta dalam {groups} grup terlalu sedikit: setiap grup memerlukan paling sedikit dua.",
+      "maxBelowPlaces": "Pendaftaran dibatasi {max}, tetapi aturan menyebut {places} peringkat.",
+      "deadlineAfterStart": "Batas pendaftaran setelah awal turnamen. Pendaftaran tetap berakhir dengan pemasangan pertama."
+    }
   },
   "publicExport": {
     "export": "Ekspor JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} sudah mempunyai babak, dan jadwalnya dihitung {team}: sebuah tim berpindah antar divisi hanya sebelum salah satu divisi mengadakan babak. Hapus babak terlebih dahulu, atau tarik tim (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} tidak ada divisi lain di musim liga yang sama (turnamen tim musim ini, bukan salinan tes): {team} tidak bisa pindah ke sana.",
       "ENCOUNTER_SETTINGS_LOCKED": "Babak sudah ada, jadi pengaturan beberapa partai per babak sudah tetap.",
-      "KO_RESULT_RECALCULATE": "Satu pertandingan babak {roundNumber} mendapat pemenang lain. Pertandingan yang sudah dimainkan bergantung padanya: {matches}"
+      "KO_RESULT_RECALCULATE": "Satu pertandingan babak {roundNumber} mendapat pemenang lain. Pertandingan yang sudah dimainkan bergantung padanya: {matches}",
+      "ROUND_PHASES_LOCKED": "Sudah ada babak, jadi bagian dengan format sendiri tetap."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnamen dibuka kembali dan ditampilkan sebagai sedang berlangsung, lalu babak berikutnya dipasangkan.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Kalah karena kehilangan penarikan (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partai per babak",
+    "title": "Beberapa partai per pertemuan",
     "games": "Partai per pertemuan",
     "gamesHelp": "1 = satu partai per babak seperti biasa. Dengan 2 sampai {max}, kedua lawan memainkan beberapa partai di setiap babak.",
     "mode": "Mode pertemuan",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Terbaik dari N: berakhir begitu pertemuan ditentukan",
     "drawsAllowed": "Remis diperbolehkan",
     "scoring": "Penilaian di klasemen",
-    "scoring_GAMES": "Setiap partai memberi poin",
-    "scoring_MATCH": "Hanya hasil keseluruhan yang memberi poin",
+    "scoring_GAMES": "Poin partai: setiap partai dihitung dengan bobotnya",
+    "scoring_MATCH": "Poin pertandingan: hanya hasil keseluruhan yang dihitung",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Hasil keseluruhan; jika poin sama, selisih partai lebih dulu",
     "pointsWin": "Poin untuk menang",
     "pointsDraw": "Poin untuk remis",
@@ -7915,7 +8008,9 @@
     "withResults": "Cetak juga hasil yang sudah ada",
     "place": "Peringkat akhir",
     "printSlips": "Cetak slip meja",
-    "slipsNone": "Babak ini tidak memiliki pasangan untuk slip meja."
+    "slipsNone": "Babak ini tidak memiliki pasangan untuk slip meja.",
+    "matchResult": "Hasil keseluruhan",
+    "matchSheet": "Lembar pertandingan"
   },
   "clubRating": {
     "title": "Rating klub",
@@ -8036,12 +8131,12 @@
     "otherKind": "Turnamen beregu hanya dapat dilanjutkan dengan turnamen beregu, dan perorangan dengan perorangan.",
     "notFinished": "Tahap ini belum selesai. Pratinjau menampilkan klasemen saat ini.",
     "changedMeanwhile": "Ada yang berubah sementara itu. Periksa kembali pratinjaunya.",
-    "intro": "Atur apa yang menyusul turnamen ini, misalnya Final A dan Final B. Setiap tahap memiliki pengaturan dan pasangan sendiri dan dapat diubah sampai dimulai.",
+    "intro": "Tambahkan yang mengikuti tahap ini, misalnya final A dan B. Semua tahap termasuk dalam turnamen yang sama dan berbagi satu halaman. Setiap tahap punya pengaturan dan pasangan sendiri dan dapat diubah sampai dimulai.",
     "groupCount": "Jumlah grup (1 = tanpa grup)",
     "namePlaceholder": "Final A",
     "addStage": "Tambah tahap",
     "started": "Sudah dimulai",
-    "deleteStage": "Tahap ini dihapus beserta pengaturannya.",
+    "deleteStage": "Tahap dihapus beserta pengaturannya, begitu juga tahap setelahnya.",
     "rules": "Siapa ke mana",
     "rulesHint": "Sebutkan hanya peringkat yang lolos. Semua yang lain tersingkir. Jika ada grup, peringkat di setiap grup yang berlaku.",
     "placeFrom": "Peringkat",
@@ -8062,7 +8157,36 @@
     "nextStage": "Tahap berikutnya",
     "expected": "Perkiraan peserta",
     "expectedHint": "Beginilah tahap ini menurut keadaan “{stage}” saat ini. Setiap hasil masih dapat mengubahnya.",
-    "expectedFixed": "Peserta sudah final. Babak 1 belum diundi."
+    "expectedFixed": "Peserta sudah final. Babak 1 belum diundi.",
+    "firstStage": "Tahap pertama",
+    "running": "berlangsung",
+    "finalTable": "Tabel akhir",
+    "toEnd": "sampai akhir",
+    "onlyBest": "hanya yang terbaik",
+    "all": "semua",
+    "bestHint": "Dengan “hanya yang terbaik” Anda membandingkan satu peringkat di semua grup, misalnya 10 peringkat dua terbaik. Aturan dapat digabungkan.",
+    "comparisonHint": "Yang dibandingkan adalah porsi poin yang diraih dari poin yang mungkin, lalu tiebreak. Tempat di tahap berikutnya: {count}.",
+    "pointsOfPossible": "Poin / mungkin",
+    "notComparable": "Tidak dihitung karena tidak dapat dibandingkan antargrup: {tiebreaks}",
+    "drawHint": "Seri untuk tempat terakhir. Lakukan undian, atau tentukan secara manual di bawah siapa yang lolos setelah playoff.",
+    "drawLots": "Undi",
+    "bestOfPlace1": "Juara grup terbaik",
+    "bestOfPlace2": "Peringkat dua grup terbaik",
+    "bestOfPlace3": "Peringkat tiga grup terbaik",
+    "bestOfPlaces": "Terbaik di peringkat {places}",
+    "finalTableHint": "Semua peserta dengan peringkatnya di seluruh turnamen: pertama final sesuai urutan peringkat yang diperebutkan, lalu yang gugur di tahap pertama.",
+    "pointsThere": "Poin di sana",
+    "groupMode": "Pembagian",
+    "groupModes": {
+      "STRENGTH": "Menurut rating (yang kuat di grup A)",
+      "MIXED": "Campuran, sama kuat",
+      "MANUAL": "Manual"
+    },
+    "swissGroupsHint": "Setiap grup dipasangkan sendiri dan punya tabel sendiri. Grup menjadi tetap dengan pemasangan pertama; sampai saat itu pembagian mengikuti daftar peserta. Memindahkan seseorang menjadikannya pembagian manual.",
+    "groupOpen": "{count, plural, one {# orang} other {# orang}} belum masuk grup. Babak 1 dapat dipasangkan setelah semua punya grup.",
+    "groupTooSmall": "Peserta terlalu sedikit: {groups}. Setiap grup memerlukan paling sedikit dua.",
+    "groupTooFewForRounds": "{groups}: lawan terlalu sedikit untuk {rounds} babak. Rencanakan lebih sedikit babak atau grup yang lebih besar.",
+    "withoutGroup": "Tanpa grup"
   },
   "waitlist": {
     "title": "Daftar tunggu",
@@ -8523,5 +8647,108 @@
     "answer": "Jawaban",
     "count": "Jumlah",
     "export": "Unduh sebagai CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standar",
+    "RAPID": "Rapid",
+    "BLITZ": "Blitz",
+    "title": "Pertandingan 1 lawan 1",
+    "hint": "Bagian dimainkan sesuai urutan ini. Warna bergantian sepanjang pertandingan.",
+    "several": "Beberapa format dalam satu pertandingan",
+    "section": "Bagian {n}",
+    "format": "Format",
+    "games": "Partai",
+    "weight": "Bobot",
+    "weightHelp": "Bobot adalah faktor untuk setiap poin partai dalam pertandingan. Selalu masukkan hasil biasa.",
+    "add": "Tambah bagian",
+    "remove": "Hapus bagian {n}",
+    "unreadable": "Waktu berpikir tidak terbaca. Tulis misalnya 15+10.",
+    "otherFormat": "{minutes} menit per pemain termasuk {format}, bukan format yang dipilih.",
+    "tooShort": "{minutes} menit per pemain terlalu singkat, bahkan untuk blitz. Partai seperti itu tidak dihitung ratingnya.",
+    "firstWhite": "Putih di partai 1",
+    "first": "No. 1 pada daftar awal",
+    "second": "No. 2 pada daftar awal",
+    "draw": "Undian",
+    "level": "Jika skor sama",
+    "levelDraw": "Pertandingan berakhir seri",
+    "drawn": "Seri",
+    "wins": "{name} menang",
+    "afterTiebreak": "{name} menang setelah tiebreak",
+    "oneFormat": "Satu format saja",
+    "edit": "Format",
+    "encounterTitle": "Format partai dalam satu pertemuan",
+    "allFormats": "Semua format",
+    "files": "Berkas rating per format",
+    "filesIntro": "Setiap berkas hanya berisi partai satu format, dengan hasil tanpa bobot dan rating format itu. Kemenangan WO, Armageddon, dan partai tiebreak tidak disertakan.",
+    "noFiles": "Belum ada partai untuk berkas rating.",
+    "download": "Unduh",
+    "unrated": "Tanpa rating FIDE dalam format ini: {names}. FIDE menilai pertandingan hanya jika kedua pemain memilikinya.",
+    "waiver": "Pengecualian FIDE telah diminta",
+    "waiverHelp": "Partai setelah pertandingan diputuskan: {count}. FIDE menilainya hanya jika diminta sebelumnya. Tanpa centang, partai itu tidak ada dalam berkas.",
+    "zip": "Semua sebagai ZIP",
+    "start": "Mulai pertandingan",
+    "finish": "Selesaikan pertandingan",
+    "nextGame": "Lanjut ke tiebreak",
+    "player": "Pemain {n}",
+    "rounds": "Babak",
+    "fair": "Adil otomatis",
+    "fairHelp": "Dengan begitu setiap format berbobot sama: jumlah partai terbanyak dari satu format ({most}) dibagi jumlah partai format tersebut. Nilainya dapat disesuaikan setelahnya.",
+    "fairApplied": "Diterapkan"
+  },
+  "roundPhases": {
+    "title": "Bagian dengan format sendiri",
+    "several": "Mainkan babak dalam beberapa format",
+    "hint": "Bagian saling menyusul, misalnya 5 babak catur cepat lalu 5 babak catur kilat. Setiap bagian punya tabel sendiri. Di tabel keseluruhan poinnya dikalikan bobot, dan hanya tabel itu yang menentukan siapa yang lolos.",
+    "lastSection": "Bagian terakhir berlangsung sampai akhir, meskipun dimainkan lebih banyak babak daripada yang diisi di sini.",
+    "pairing": "Pemasangan mulai bagian kedua",
+    "pairing_overall": "Menurut klasemen keseluruhan",
+    "pairing_restart": "Setiap bagian mulai dari nol",
+    "pairingHelp": "Dalam kedua kasus, pemain yang sudah bertemu tidak dipasangkan lagi selama masih ada pasangan lain.",
+    "lockedHint": "Sudah ada babak, jadi bagian-bagian ini tetap.",
+    "issue_rounds": "Bagian-bagian memiliki lebih banyak babak daripada turnamen. Tambah jumlah babak atau persingkat satu bagian.",
+    "issue_encounter": "Bagian dengan format sendiri tidak dapat digabungkan dengan beberapa partai per pertemuan. Atur format pertemuan di sana.",
+    "issue_fideMode": "Mode FIDE memiliki satu kontrol waktu untuk semua babak.",
+    "issue_acceleration": "Bagian dengan format sendiri tidak dapat digabungkan dengan pemasangan dipercepat.",
+    "issue_onlinePlay": "Permainan online memiliki satu kontrol waktu untuk semua babak dan tidak dapat digabungkan dengan bagian.",
+    "range": "Babak {from}–{to}",
+    "rangeOne": "Babak {from}",
+    "overall": "Tabel keseluruhan",
+    "tables": "Tabel bagian",
+    "tablesHint": "Setiap tabel ini hanya menghitung babak dari bagiannya, tanpa bobot. Hanya tabel keseluruhan yang menentukan siapa yang lolos.",
+    "overallHint": "Tabel keseluruhan dengan poin berbobot: {formats}."
+  },
+  "clubJoin": {
+    "request": "Minta bergabung",
+    "message": "Pesan untuk klub (opsional)",
+    "sent": "Permintaan terkirim",
+    "sentAt": "Dikirim pada {date}. Anda akan menerima pesan begitu klub memutuskan.",
+    "withdraw": "Tarik permintaan",
+    "member": "Anda anggota klub ini.",
+    "declined": "Permintaan terakhir Anda ditolak. Anda dapat meminta lagi.",
+    "signIn": "Masuk untuk meminta bergabung",
+    "noManager": "Klub ini belum punya penanggung jawab di sini, jadi Anda belum bisa meminta bergabung.",
+    "title": "Permintaan bergabung",
+    "open": "{count, plural, one {# permintaan bergabung terbuka} other {# permintaan bergabung terbuka}}",
+    "accept": "Terima",
+    "decline": "Tolak",
+    "asMember": "Terima sebagai",
+    "newMember": "Anggota baru",
+    "errors": {
+      "closed": "Permintaan ini tidak lagi terbuka. Permintaan sudah ditarik atau diputuskan.",
+      "pending": "Anda sudah mengirim permintaan ke klub ini.",
+      "member": "Anda sudah menjadi anggota klub ini.",
+      "tooMany": "Anda mengirim banyak permintaan dalam waktu singkat. Coba lagi nanti.",
+      "memberTaken": "Anggota ini sudah terhubung dengan akun. Pilih yang lain."
+    },
+    "mail": {
+      "requestSubject": "{name} ingin bergabung dengan {club}",
+      "requestBody": "Terima atau tolak permintaan di pengelolaan anggota klub.",
+      "requestButton": "Lihat permintaan",
+      "acceptedSubject": "Anda sekarang anggota {club}",
+      "acceptedBody": "{club} menerima permintaan bergabung Anda.",
+      "acceptedButton": "Ke klub",
+      "declinedSubject": "Permintaan Anda untuk bergabung dengan {club}",
+      "declinedBody": "{club} menolak permintaan bergabung Anda."
+    }
   }
 }

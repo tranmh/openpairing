@@ -1,3 +1,4 @@
+import { TimeControlText } from "@/components/match-format/time-control-text";
 import { hasHallPlan } from "@/lib/hall/public-hall";
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -28,6 +29,8 @@ interface ChromeProps {
     id: string;
     name: string;
     type: TournamentType;
+    /** A 1-against-1 match (type KNOCKOUT): its own name, its match in place of the bracket. */
+    isMatch?: boolean;
     status: string;
     /** Played right now (`src/lib/public/live-status.ts`; set by `loadChromeData`). */
     live?: boolean;
@@ -37,6 +40,9 @@ interface ChromeProps {
     rounds: number;
     timeControl: string | null;
     timeControlType: string;
+    matchSections?: string | null;
+    encounterSections?: string | null;
+    roundPhases?: string | null;
     registrationOpen: boolean;
     federation: string | null;
     ratedFide: boolean;
@@ -104,6 +110,7 @@ export async function PublicTournamentChrome({
 }: ChromeProps) {
   const t = await getTranslations("publicNav");
   const tStatus = await getTranslations("tournament");
+  const tMatch = await getTranslations("matchFormat");
   const tType = await getTranslations("tournamentType");
   const tNav = await getTranslations("nav");
   const tc = await getTranslations("common");
@@ -149,7 +156,7 @@ export async function PublicTournamentChrome({
 
   const dateRange = format.dayRange(tournament.dateFrom, tournament.dateTo);
 
-  const systemLabel = tType(tournament.type as TournamentType);
+  const systemLabel = tType(tournament.isMatch ? "MATCH" : (tournament.type as TournamentType));
 
   // Beschreibung is the tournament's prose description; show it (first) only
   // when a body exists in the active locale (or the other as fallback). It is
@@ -186,7 +193,7 @@ export async function PublicTournamentChrome({
     ...(leagueDivision ? { leagueDivision } : {}),
   }).map((tab) => ({
     key: tab.key,
-    label: t(tab.key),
+    label: tournament.isMatch && tab.key === "bracket" ? tMatch("title") : t(tab.key),
     href: `${basePath}${tab.suffix}`,
   }));
 
@@ -312,7 +319,7 @@ export async function PublicTournamentChrome({
               {tournament.timeControl && (
                 <div>
                   <span className="l">{tStatus("timeControl")}</span>
-                  {tournament.timeControl} · {tTimeControl(tournament.timeControlType)}
+                  <TimeControlText tournament={tournament}>{tournament.timeControl} · {tTimeControl(tournament.timeControlType)}</TimeControlText>
                 </div>
               )}
               {tournament.federation && (

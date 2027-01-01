@@ -1,3 +1,4 @@
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -42,6 +43,7 @@ export default async function EditEventPage({
     where: { id },
     include: {
       tournaments: {
+        where: MAIN_TOURNAMENT,
         select: {
           id: true,
           name: true,

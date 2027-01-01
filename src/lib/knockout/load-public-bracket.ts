@@ -6,15 +6,14 @@
  */
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { bracketStageOf } from "@/lib/kiosk/ko-bracket-snapshot";
 import { kioskTeamMatch } from "@/lib/kiosk/report-marks";
-import { loadKioskStages } from "@/lib/kiosk/stage-pipeline";
+import { bracketStageOf, loadKioskStages } from "@/lib/kiosk/stage-pipeline";
 import { loadPublicResultView } from "@/lib/league/report-display-load";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 import { isSystem } from "@/lib/tournament-types";
 import { isGroupKnockout } from "@/lib/wam/game-form";
 import { knockoutFinalTable, type FinalPlace } from "./final-table";
-import { bracketView, type BracketView, type MatchViewGame, type MatchViewRound } from "./match-view";
+import { anonymousBracket, bracketView, matchOfBracket, type BracketView, type MatchView, type MatchViewGame, type MatchViewRound } from "./match-view";
 
 const ROUND = {
   id: true,
@@ -36,6 +35,20 @@ export interface PublicBracketData {
   team: boolean;
   /** The final table once every match is decided. */
   places: FinalPlace[] | null;
+  /** A 1-against-1 match (docs/plans/match-formats.md), and whether it may end level. */
+  isMatch: boolean;
+  levelIsDraw: boolean;
+}
+
+/** A 1-against-1 match as anyone may see it; `view` null = not paired yet. */
+export interface PublicMatch {
+  view: MatchView | null;
+  levelIsDraw: boolean;
+}
+
+/** The match without the ids of its games; `players`: with the players' ids, for their statistics. */
+export function publicMatchOf(data: PublicBracketData, players = false): PublicMatch {
+  return { view: matchOfBracket(anonymousBracket(data.bracket, players)), levelIsDraw: data.levelIsDraw };
 }
 
 /** `stageId`: that stage's bracket; else the one on show. */
@@ -43,7 +56,7 @@ export async function loadPublicBracket(tournamentId: string, stageId?: string):
   const [tournament, pipeline] = await Promise.all([
     db.tournament.findUniqueOrThrow({
       where: { id: tournamentId },
-      select: { type: true, koTotalRounds: true, koBracketFormat: true, koThirdPlaceMatch: true, koGrandFinalMode: true, koPlayAllGames: true, koDropTogether: true, wamGameForm: true },
+      select: { type: true, koTotalRounds: true, koBracketFormat: true, koThirdPlaceMatch: true, koGrandFinalMode: true, koPlayAllGames: true, koDropTogether: true, wamGameForm: true, isMatch: true, koTiebreakPolicy: true },
     }),
     loadKioskStages(tournamentId),
   ]);
@@ -58,7 +71,7 @@ export async function loadPublicBracket(tournamentId: string, stageId?: string):
     playAll: tournament.koPlayAllGames,
     dropTogether: tournament.koDropTogether,
   };
-  return { team, bracket: bracketView(view, options), places: knockoutFinalTable(view, options) };
+  return { team, isMatch: tournament.isMatch, levelIsDraw: tournament.koTiebreakPolicy === "DRAW", bracket: bracketView(view, options), places: knockoutFinalTable(view, options) };
 }
 
 /** The rounds of a bracket with their games as `match-view.ts` reads them. */
@@ -79,6 +92,9 @@ async function playerGames(roundIds: string[]): Promise<Map<string, MatchViewGam
       result: true,
       koBracketSlot: true,
       koMatchNumber: true,
+      gameFormat: true,
+      gameTimeControl: true,
+      gameWeight: true,
       whitePlayer: ENTRANT,
       blackPlayer: ENTRANT,
       broadcastGame: { select: { status: true } },
@@ -90,6 +106,9 @@ async function playerGames(roundIds: string[]): Promise<Map<string, MatchViewGam
     result: p.result,
     koBracketSlot: p.koBracketSlot,
     koMatchNumber: p.koMatchNumber,
+    gameFormat: p.gameFormat,
+    gameTimeControl: p.gameTimeControl,
+    gameWeight: p.gameWeight,
     white: side(p.whitePlayer),
     black: side(p.blackPlayer),
     live: p.broadcastGame?.status === "LIVE",
@@ -116,6 +135,9 @@ async function teamGames(tournamentId: string, rounds: readonly { id: string; st
       result: "NOT_PLAYED",
       koBracketSlot: tp.koBracketSlot,
       koMatchNumber: tp.koMatchNumber,
+      gameFormat: tp.gameFormat,
+      gameTimeControl: tp.gameTimeControl,
+      gameWeight: tp.gameWeight,
       white: side(tp.homeTeam),
       black: side(tp.awayTeam),
       points: {

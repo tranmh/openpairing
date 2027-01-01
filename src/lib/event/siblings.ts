@@ -5,9 +5,9 @@
  *
  * See docs/plans/dashboard-event-switcher.md.
  */
+import { LISTED_TOURNAMENT_WHERE, MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { getPublicTabPaths } from "@/lib/public/public-tabs";
 import { getTournamentTabs } from "@/lib/nav/tournament-tabs";
 import { KNOCKOUT_TYPES } from "@/lib/tournament-types";
@@ -55,7 +55,7 @@ export const loadEventSiblings = cache(
         // Team leagues (Phase 6): a season's team tournaments are divisions (their public tabs).
         kind: true,
         tournaments: {
-          ...(scope === "public" ? { where: PUBLISHED_TOURNAMENT_WHERE } : {}),
+          where: scope === "public" ? LISTED_TOURNAMENT_WHERE : MAIN_TOURNAMENT,
           select: {
             id: true,
             name: true,

@@ -77,7 +77,7 @@ export default async function PublicBracketPage({
         playerCount={chrome.playerCount}
         hasBroadcastGames={chrome.hasBroadcastGames}
       />
-      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
+      <div className="bracket-wide px-3 py-6 sm:px-8">
         {ownBracket ? (
           <PublicBracketSection tournamentId={tournament.id} />
         ) : (

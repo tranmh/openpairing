@@ -1,3 +1,4 @@
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { normalizeArbiterName } from "@/lib/arbiter/normalize";
 import type { Prisma } from "@/generated/prisma/client";
@@ -33,7 +34,7 @@ export async function getArbiterTournamentWhere(
     const aliasRawNames = aliases.flatMap((a) => a.rawNames);
 
     if (aliasNormalised.length === 0) {
-      return { createdById: scope.userId, ...REAL_TOURNAMENT };
+      return { createdById: scope.userId, ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT };
     }
 
     return {
@@ -41,7 +42,7 @@ export async function getArbiterTournamentWhere(
         { createdById: scope.userId },
         { chiefArbiter: { in: aliasRawNames } },
       ],
-      ...REAL_TOURNAMENT,
+      ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT,
     };
   }
 
@@ -54,7 +55,7 @@ export async function getArbiterTournamentWhere(
     // claimed aliases are never reached via stub scope; return a no-match clause
     return { id: "__never_match__" };
   }
-  return { chiefArbiter: { in: alias.rawNames }, ...REAL_TOURNAMENT };
+  return { chiefArbiter: { in: alias.rawNames }, ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT };
 }
 
 /**

@@ -1,4 +1,6 @@
 /** What the "Stages" page shows: the table of the stage, the rules, and the further stages. */
+import { readSwissGroups, type GroupedPlayer, type SwissGroupMode } from "@/lib/swiss-groups/assign";
+import { loadSwissField } from "@/lib/swiss-groups/round";
 import { db } from "@/lib/db";
 import { readStartBracket } from "@/lib/knockout/split-start";
 import { ensureImplicitStage } from "@/lib/stages/ensure-stage";
@@ -7,9 +9,10 @@ import { groupCountFromConfig } from "@/lib/stages/groups";
 import { getStageEngine } from "@/lib/stages/registry";
 import { isStageError, type StageRanking } from "@/lib/stages/types";
 import { slotEntrantId } from "@/lib/stages/slot-entrant";
-import { isRoundRobinSystem, isTeamTournament } from "@/lib/tournament-types";
+import { canHaveStageGroups, isSystem, isTeamTournament } from "@/lib/tournament-types";
 import type { TournamentType } from "@/generated/prisma/client";
 import { shortStageName } from "./links";
+import { loadRelativeScores } from "./relative";
 import type { Assignment, PlacedEntrant, PlaceRule } from "./rules";
 
 export interface FinalView {
@@ -18,6 +21,7 @@ export interface FinalView {
   slug: string;
   name: string;
   type: TournamentType;
+  isMatch?: boolean;
   /** A round exists: no more changes from here. */
   started: boolean;
   filledAt: string | null;
@@ -31,8 +35,15 @@ export interface FollowUpView {
   team: boolean;
   /** Every planned round is completed. */
   finished: boolean;
-  /** Round robin: groups can be set until round 1 is paired. */
-  groupSetting: { stageId: string; pairingSystem: string; count: number; editable: boolean } | null;
+  /** Round robin and individual Swiss: groups can be set until round 1 is paired. */
+  groupSetting: {
+    stageId: string;
+    pairingSystem: string;
+    count: number;
+    editable: boolean;
+    /** A Swiss: how the field is split, for the preview. */
+    swiss?: { mode: SwissGroupMode; rounds: number; field: (GroupedPlayer & { name: string })[] };
+  } | null;
   groups: string[];
   /** The places a rule can name: the largest group, else the field. */
   places: number;
@@ -57,7 +68,7 @@ export function placeEntrants(ranking: StageRanking, names: ReadonlyMap<string, 
       const inTable = !e.outsideGroups && (!grouped || group !== null);
       const place = inTable ? (next.get(group) ?? 0) + 1 : null;
       if (place !== null) next.set(group, place);
-      return [{ id, name: names.get(id) ?? "", group, place, rank: e.rank, score: e.score, withdrawn: e.withdrawn === true }];
+      return [{ id, name: names.get(id) ?? "", group, place, rank: e.rank, score: e.score, tiebreaks: e.tiebreaks, withdrawn: e.withdrawn === true }];
     });
   return { groups: groups.map(([, label]) => label), entrants };
 }
@@ -82,6 +93,7 @@ export async function loadFollowUps(tournamentId: string, options: { publicView?
             name: true,
             visibility: true,
             type: true,
+            isMatch: true,
             koBracketFormat: true,
             koAllStartUpper: true,
             koUpperStartCount: true,
@@ -115,7 +127,14 @@ export async function loadFollowUps(tournamentId: string, options: { publicView?
   // A team's ranking entry has no withdrawal of its own.
   const placed = placeEntrants(ranking.map((e) => (active.get(slotEntrantId(e) ?? "") === false ? { ...e, withdrawn: true } : e)), new Map(field.map((e) => [e.id, e.name])));
 
-  const count = stages.length === 1 && isRoundRobinSystem(stage.pairingSystem) ? groupCountFromConfig(stage.config) : 0;
+  // Groups are compared by what was scored of what was possible.
+  if (placed.groups.length > 1) {
+    const relative = await loadRelativeScores(tournament, stage, !complete);
+    placed.entrants = placed.entrants.map((e) => ({ ...e, points: 0, possible: 0, ...relative.get(e.id) }));
+  }
+
+  const groupable = stages.length === 1 && canHaveStageGroups(stage.pairingSystem);
+  const count = groupable ? groupCountFromConfig(stage.config) : 0;
   const perGroup = Math.max(0, ...placed.groups.map((_, g) => placed.entrants.filter((e) => e.group === g).length));
   const activeCount = field.filter((e) => e.active).length;
   const transferred: Record<string, Assignment> = {};
@@ -128,8 +147,16 @@ export async function loadFollowUps(tournamentId: string, options: { publicView?
     team,
     finished: complete,
     groupSetting:
-      stages.length === 1 && isRoundRobinSystem(stage.pairingSystem)
-        ? { stageId: stage.id, pairingSystem: stage.pairingSystem, count: Math.max(1, count), editable: rounds === 0 && tournament.status === "SETUP" }
+      groupable
+        ? {
+            stageId: stage.id,
+            pairingSystem: stage.pairingSystem,
+            count: Math.max(1, count),
+            editable: rounds === 0 && tournament.status === "SETUP",
+            ...(isSystem(stage.pairingSystem, "SWISS")
+              ? { swiss: { mode: readSwissGroups(stage.config)?.mode ?? "STRENGTH", rounds: tournament.rounds, field: rounds === 0 ? await loadSwissField(tournament) : [] } }
+              : {}),
+          }
         : null,
     groups: placed.groups,
     places: placed.groups.length > 0 ? perGroup : placed.entrants.length > 0 ? placed.entrants.length : count > 1 ? Math.ceil(activeCount / count) : activeCount,
@@ -141,6 +168,7 @@ export async function loadFollowUps(tournamentId: string, options: { publicView?
       // The name of a stage not published yet stays with the director.
       name: options.publicView && l.target.visibility !== "PUBLISHED" ? "" : shortStageName(l.target.name, tournament.name),
       type: l.target.type,
+      isMatch: l.target.isMatch,
       started: l.target._count.roundsList > 0,
       filledAt: l.filledAt?.toISOString() ?? null,
       doubleElimination: l.target.koBracketFormat === "DOUBLE_ELIMINATION",

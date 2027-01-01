@@ -283,7 +283,8 @@
     "surveyAlready": "Den här personen har redan svarat.",
     "surveyNotYours": "Bara turneringens deltagare kan svara.",
     "surveyFixed": "Det finns redan svar. Frågorna kan inte längre ändras.",
-    "surveyTooFew": "Resultat finns från {min} svar."
+    "surveyTooFew": "Resultat finns från {min} svar.",
+    "registrationStageStarted": "Den andra etappen har börjat; det går inte längre att anmäla sig."
   },
   "errorPage": {
     "title": "Något gick fel",
@@ -859,7 +860,8 @@
     "swiss": "Schweizersystem",
     "roundRobin": "Alla mot alla",
     "swissTeams": "Schweizer, lag",
-    "rrTeams": "Alla mot alla, lag"
+    "rrTeams": "Alla mot alla, lag",
+    "MATCH": "Match 1 mot 1"
   },
   "timeControlType": {
     "STANDARD": "Standard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Alla platser är tagna. Du kan ställa dig på väntelistan; väntar just nu: {count}. Blir en plats ledig flyttas du upp automatiskt och får ett mejl.",
     "waitlistPlace": "Du står på väntelistan, plats {place}.",
     "joinWaitlist": "Ställ mig på väntelistan",
-    "promotionMailFailed": "Uppflyttad, men mejlet till {email} kunde inte levereras. Meddela personen själv."
+    "promotionMailFailed": "Uppflyttad, men mejlet till {email} kunde inte levereras. Meddela personen själv.",
+    "stageStartedHint": "Anmälan är stängd: turneringens nästa etapp har börjat."
   },
   "profileClaim": {
     "pageTitle": "Gör anspråk på profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dagar",
       "hint": "Ratingvinst de senaste {days} dagarna: {previous} → {current}. Gå till tavlan för störst förändring."
-    }
+    },
+    "tabs": {
+      "label": "Profilens delar",
+      "statistics": "Statistik"
+    },
+    "placeColumn": "Plats",
+    "pointsColumn": "Poäng",
+    "placeOf": "{place} av {total}",
+    "placeInGroup": "{place} av {total} i {group}",
+    "placeTeam": "Lag: {place} av {total}",
+    "running": "pågår fortfarande",
+    "gamesHint": "Alla bekräftade partier vars drag finns sparade.",
+    "noGames": "Det finns inga partier att spela upp ännu.",
+    "noMatchingGames": "Inget parti passar dessa filter.",
+    "all": "Alla",
+    "opponentFilter": "Motståndare",
+    "colourFilter": "Färg",
+    "formatFilter": "Format",
+    "resultColumn": "Resultat",
+    "filter": "Filtrera",
+    "resetFilter": "Återställ filter",
+    "replay": "Spela igenom",
+    "backToList": "Tillbaka till listan",
+    "allPgn": "{count, plural, one {# parti} other {# partier}} som PGN"
   },
   "playerCompare": {
     "title": "Jämför spelare",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Ett särspel har redan spelats. Antalet partier kan inte ändras.",
     "koGamesPlayed": "Ett parti efter parti {games} har redan ett resultat. Ta bort det först.",
     "koSplitNeedsTwoPerBracket": "Varje träd behöver minst två spelare för att starta. Ändra fördelningen eller låt alla starta i det övre trädet.",
-    "bracketStartsLocked": "Fördelningen ligger fast sedan rond 1 lottades."
+    "bracketStartsLocked": "Fördelningen ligger fast sedan rond 1 lottades.",
+    "matchNeedsTwoPlayers": "En match 1 mot 1 har exakt två spelare.",
+    "matchSectionsConfirm": "Den här matchen har redan resultat. Andra avsnitt kan ändra ställningen och vinnaren. Resultaten behålls. Fortsätta?",
+    "encounterSectionsCount": "Avsnitten måste tillsammans ha lika många partier som ett möte.",
+    "encounterSectionsPlayed": "Ett parti som skulle försvinna har redan ett resultat.",
+    "noFormatGames": "Det finns inga partier i detta format för en ratingfil.",
+    "swissGroupMissing": "{count, plural, one {# person är} other {# personer är}} ännu inte i någon grupp: {names}. Placera dem på sidan ”Etapper”.",
+    "swissGroupTooSmall": "{group} har färre än två deltagare. Ändra indelningen på sidan ”Etapper”.",
+    "roundPhasesLockedAfterRound1": "Det finns redan en rond, så avsnitten med eget format är låsta."
   },
   "stagesApi": {
     "arbiterMustResolve": "Deltagarna vid cut är lika på poäng och vid varje särskiljning. Välj kvalificeringarna manuellt.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Förslag: {rounds} ronder för {players} deltagare",
     "step": {
       "type": {
-        "label": "Typ",
-        "title": "Turneringstyp",
-        "subtitle": "Välj format. Det avgör resten av inställningen."
+        "label": "Spelform och etapper",
+        "title": "Spelform och etapper",
+        "subtitle": "Välj hur det spelas. För en enkel turnering räcker spelform och ronder."
       },
       "basics": {
         "label": "Grunder",
@@ -4671,14 +4705,19 @@
         "subtitle": "Hur partierna schemaläggs."
       },
       "scoring": {
-        "label": "Poäng",
-        "title": "Poäng och rating",
-        "subtitle": "Poäng, lottningsgrund och rating."
+        "label": "Format och vikter",
+        "title": "Format och vikter",
+        "subtitle": "Oftast har alla partier samma format. Slå på flera format här vid behov."
       },
       "review": {
-        "label": "Granska",
-        "title": "Granska och skapa",
-        "subtitle": "Kontrollera det viktigaste och skapa turneringen."
+        "label": "Sammanfattning",
+        "title": "Sammanfattning",
+        "subtitle": "Kontrollera hela upplägget och skapa turneringen."
+      },
+      "registration": {
+        "label": "Registrering",
+        "title": "Registrering",
+        "subtitle": "Bestäm om spelare kan anmäla sig online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Alla möter alla mellan lag på flera bord.",
       "WAM": "Gruppturnering med poäng över flera bord.",
       "KNOCKOUT": "Enkel eller dubbel utslagning för spelare.",
-      "KNOCKOUT_TEAM": "Enkel utslagning mellan lag."
+      "KNOCKOUT_TEAM": "Enkel utslagning mellan lag.",
+      "MATCH": "En match mellan två spelare över flera partier, även i flera format."
     },
-    "moreStages": "Fler etapper följer, till exempel finaler efter ett gruppspel. Du skapar dem när turneringen är skapad."
+    "saveDraft": "Spara som utkast",
+    "draftSaved": "Utkastet är sparat och inte offentligt. Publicera det i inställningarna under ”Synlighet”.",
+    "restored": "Dina senaste uppgifter finns kvar.",
+    "startOver": "Börja om",
+    "advanced": "Avancerade inställningar",
+    "fixFirst": "Rätta först de markerade uppgifterna.",
+    "stagesPartly": "Turneringen har skapats, men alla etapper kunde inte sparas. Kontrollera dem här.",
+    "stages": {
+      "title": "Fler etapper",
+      "hint": "Efter första etappen kan en eller flera finaler följa, även samtidigt. Deras inställningar, till exempel egna format, ändrar du på sidan ”Etapper” när turneringen har skapats.",
+      "add": "Lägg till final",
+      "defaultName": "Final {letter}",
+      "groups": "Antal grupper i första etappen (1 = inga grupper)",
+      "remove": "Ta bort {name}"
+    },
+    "flow": {
+      "title": "Upplägg",
+      "first": "Första etappen",
+      "only": "Turnering",
+      "groups": "{count} grupper",
+      "advance": "Hit kommer: {who}",
+      "places": "plats {places}",
+      "placesInGroup": "plats {places} i varje grupp",
+      "best": "de {count} bästa på plats {places}, alla grupper jämförda",
+      "fromPlace": "{from} till slutet",
+      "restOut": "Alla andra är ute efter första etappen."
+    },
+    "registrationOff": "Ingen onlineanmälan",
+    "registrationOn": "Onlineanmälan öppen",
+    "registrationUntil": "till {date}",
+    "registrationMax": "högst {count}",
+    "error": {
+      "name": "Ge turneringen ett namn.",
+      "dateTo": "Slutet ligger före början. Ändra ett av datumen.",
+      "rounds": "Ange ett antal ronder från 1 till 99.",
+      "boardCount": "Ange ett heltal som är minst 1.",
+      "registrationDeadline": "Sista anmälningsdagen är inget giltigt datum.",
+      "registrationMaxPlayers": "Ange ett heltal som är minst 1 eller lämna fältet tomt.",
+      "federation": "Ange landet med tre bokstäver, till exempel GER.",
+      "points": "Ange ett poängtal mellan 0 och 1.",
+      "other": "Uppgiften passar inte. Kontrollera den."
+    },
+    "issue": {
+      "stageName": "Varje final behöver ett namn.",
+      "ruleRange": "En regel saknar en plats, eller så ligger den andra platsen före den första.",
+      "overlap": "Plats {places} är tilldelad två finaler. Varje plats får bara förekomma en gång.",
+      "groupRange": "1 till 26 grupper är möjliga.",
+      "stageUnused": "Det är ännu inte bestämt vem som kommer till ”{stage}”. Lägg till en regel.",
+      "tooManyRounds": "Med {players} deltagare per tabell finns det högst {max} ronder utan att en lottning upprepas. Du har planerat {rounds}.",
+      "groupsTooSmall": "{players} deltagare i {groups} grupper är för få: varje grupp behöver minst två.",
+      "maxBelowPlaces": "Anmälan är begränsad till {max}, men reglerna nämner {places} platser.",
+      "deadlineAfterStart": "Sista anmälningsdagen ligger efter början. Anmälan slutar i alla fall med första lottningen."
+    }
   },
   "publicExport": {
     "export": "Exportera JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} har redan en omgång, och dess schema räknas {team}: ett lag flyttar mellan divisionerna först innan någon av dem har en omgång. Ta bort omgångarna först, eller dra tillbaka laget (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} är ingen annan division i samma ligasäsong (en lagturnering för säsongen, inte en testkopia): {team} kan inte flytta dit.",
       "ENCOUNTER_SETTINGS_LOCKED": "Det finns redan en rond, så inställningarna för flera partier per rond är låsta.",
-      "KO_RESULT_RECALCULATE": "En match i rond {roundNumber} får en annan vinnare. Redan spelade matcher beror på den: {matches}"
+      "KO_RESULT_RECALCULATE": "En match i rond {roundNumber} får en annan vinnare. Redan spelade matcher beror på den: {matches}",
+      "ROUND_PHASES_LOCKED": "Det finns redan en rond, så avsnitten med eget format är låsta."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turneringen öppnas igen och visas som pågående, sedan lottas nästa rond.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Förlorad genom förverkande vid uttag (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partier per rond",
+    "title": "Flera partier per möte",
     "games": "Partier per möte",
     "gamesHelp": "1 = ett parti per rond som vanligt. Med 2 till {max} spelar de två motståndarna flera partier mot varandra i varje rond.",
     "mode": "Mötets form",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Bäst av N: slutar så snart mötet är avgjort",
     "drawsAllowed": "Remi tillåten",
     "scoring": "Poäng i tabellen",
-    "scoring_GAMES": "Varje parti ger poäng",
-    "scoring_MATCH": "Endast slutresultatet ger poäng",
+    "scoring_GAMES": "Partipoäng: varje parti räknas, med sin vikt",
+    "scoring_MATCH": "Matchpoäng: bara totalresultatet räknas",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Slutresultat; vid lika poäng avgör partiskillnaden först",
     "pointsWin": "Poäng för vinst",
     "pointsDraw": "Poäng för remi",
@@ -7915,7 +8008,9 @@
     "withResults": "Skriv ut inmatade resultat",
     "place": "Placering",
     "printSlips": "Skriv ut brädlappar",
-    "slipsNone": "Ronden har ingen lottning för en brädlapp."
+    "slipsNone": "Ronden har ingen lottning för en brädlapp.",
+    "matchResult": "Totalresultat",
+    "matchSheet": "Matchprotokoll"
   },
   "clubRating": {
     "title": "Klubbrating",
@@ -8036,12 +8131,12 @@
     "otherKind": "En lagturnering kan bara följas av en lagturnering, en individuell bara av en individuell.",
     "notFinished": "Den här etappen är inte klar ännu. Förhandsvisningen visar aktuell ställning.",
     "changedMeanwhile": "Något har ändrats under tiden. Kontrollera förhandsvisningen igen.",
-    "intro": "Skapa det som kommer efter turneringen, till exempel final A och final B. Varje etapp har egna inställningar och lottningar och kan ändras tills den har börjat.",
+    "intro": "Lägg till det som kommer efter den här etappen, till exempel final A och B. Alla etapper hör till samma turnering och delar en sida. Varje etapp har egna inställningar och lottningar och kan ändras tills den har börjat.",
     "groupCount": "Antal grupper (1 = inga grupper)",
     "namePlaceholder": "Final A",
     "addStage": "Lägg till etapp",
     "started": "Har börjat",
-    "deleteStage": "Etappen tas bort med sina inställningar.",
+    "deleteStage": "Etappen raderas med sina inställningar, liksom etapperna efter den.",
     "rules": "Vem går vart",
     "rulesHint": "Ange bara de placeringar som går vidare. Alla andra är utslagna. Med grupper räknas placeringen i varje grupp.",
     "placeFrom": "Plats",
@@ -8062,7 +8157,36 @@
     "nextStage": "Nästa etapp",
     "expected": "Förväntade deltagare",
     "expectedHint": "Så skulle etappen se ut enligt den aktuella ställningen i ”{stage}”. Varje resultat kan fortfarande ändra det.",
-    "expectedFixed": "Deltagarna är klara. Rond 1 är ännu inte lottad."
+    "expectedFixed": "Deltagarna är klara. Rond 1 är ännu inte lottad.",
+    "firstStage": "Första etappen",
+    "running": "pågår",
+    "finalTable": "Sluttabell",
+    "toEnd": "till slutet",
+    "onlyBest": "bara de bästa",
+    "all": "alla",
+    "bestHint": "Med ”bara de bästa” jämför du en placering mellan alla grupper, till exempel de 10 bästa grupptvåorna. Regler kan kombineras.",
+    "comparisonHint": "Andelen uppnådda poäng av de möjliga jämförs, därefter särskiljning. Platser i nästa etapp: {count}.",
+    "pointsOfPossible": "Poäng / möjliga",
+    "notComparable": "Räknas inte eftersom det inte går att jämföra mellan grupperna: {tiebreaks}",
+    "drawHint": "Lika om de sista platserna. Dra lott, eller ange nedan för hand vem som går vidare efter ett särspel.",
+    "drawLots": "Dra lott",
+    "bestOfPlace1": "Bästa gruppettor",
+    "bestOfPlace2": "Bästa grupptvåor",
+    "bestOfPlace3": "Bästa grupptreor",
+    "bestOfPlaces": "Bästa på plats {places}",
+    "finalTableHint": "Alla deltagare med sin placering i hela turneringen: först finalerna i ordning efter platserna de gäller, sedan de som slogs ut i första etappen.",
+    "pointsThere": "Poäng där",
+    "groupMode": "Indelning",
+    "groupModes": {
+      "STRENGTH": "Efter rating (starkare spelare i grupp A)",
+      "MIXED": "Blandat, lika starka",
+      "MANUAL": "För hand"
+    },
+    "swissGroupsHint": "Varje grupp lottas för sig och har en egen tabell. Grupperna är fasta från första lottningen; till dess följer indelningen deltagarlistan. Om du flyttar någon blir det en indelning för hand.",
+    "groupOpen": "{count, plural, one {# person är} other {# personer är}} ännu inte i någon grupp. Rond 1 kan lottas när alla har en grupp.",
+    "groupTooSmall": "För få deltagare: {groups}. Varje grupp behöver minst två.",
+    "groupTooFewForRounds": "{groups}: för få motståndare för {rounds} ronder. Planera färre ronder eller större grupper.",
+    "withoutGroup": "Utan grupp"
   },
   "waitlist": {
     "title": "Väntelista",
@@ -8523,5 +8647,108 @@
     "answer": "Svar",
     "count": "Antal",
     "export": "Ladda ner som CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standard",
+    "RAPID": "Snabbschack",
+    "BLITZ": "Blitz",
+    "title": "Match 1 mot 1",
+    "hint": "Avsnitten spelas i den här ordningen. Färgerna växlar under hela matchen.",
+    "several": "Flera format i en match",
+    "section": "Avsnitt {n}",
+    "format": "Format",
+    "games": "Partier",
+    "weight": "Viktning",
+    "weightHelp": "Viktningen är den faktor som varje partipoäng räknas med i matchen. Ange alltid det vanliga resultatet.",
+    "add": "Lägg till avsnitt",
+    "remove": "Ta bort avsnitt {n}",
+    "unreadable": "Betänketiden går inte att läsa. Skriv till exempel 15+10.",
+    "otherFormat": "{minutes} minuter per spelare räknas som {format}, inte som det valda formatet.",
+    "tooShort": "{minutes} minuter per spelare är för kort även för blixt. Sådana partier ratas inte.",
+    "firstWhite": "Vit i parti 1",
+    "first": "Nr 1 på startlistan",
+    "second": "Nr 2 på startlistan",
+    "draw": "Lottning",
+    "level": "Vid lika ställning",
+    "levelDraw": "Matchen slutar oavgjort",
+    "drawn": "Oavgjort",
+    "wins": "{name} vinner",
+    "afterTiebreak": "{name} vinner efter särspel",
+    "oneFormat": "Bara ett format",
+    "edit": "Format",
+    "encounterTitle": "Format för partierna i ett möte",
+    "allFormats": "Alla format",
+    "files": "Ratingfiler per format",
+    "filesIntro": "Varje fil innehåller bara partierna i ett format, med oviktade resultat och ratingtalet för det formatet. Walkover, Armageddon och särspelspartier ingår inte.",
+    "noFiles": "Det finns inga partier för en ratingfil ännu.",
+    "download": "Ladda ner",
+    "unrated": "Utan FIDE-rating i detta format: {names}. FIDE ratar en match bara om båda spelarna har ett ratingtal.",
+    "waiver": "Ett FIDE-undantag har begärts",
+    "waiverHelp": "Partier spelade efter att en match avgjorts: {count}. FIDE ratar dem bara om det begärts i förväg. Utan bocken saknas de i filen.",
+    "zip": "Alla som ZIP",
+    "start": "Starta match",
+    "finish": "Avsluta match",
+    "nextGame": "Vidare till särspel",
+    "player": "Spelare {n}",
+    "rounds": "Ronder",
+    "fair": "Automatiskt rättvist",
+    "fairHelp": "Varje format väger då lika: det högsta antalet partier i ett format ({most}) delas med antalet partier i formatet. Du kan justera värdena efteråt.",
+    "fairApplied": "Använt"
+  },
+  "roundPhases": {
+    "title": "Avsnitt med eget format",
+    "several": "Spela ronderna i flera format",
+    "hint": "Avsnitten följer på varandra, till exempel 5 ronder snabbschack och sedan 5 ronder blixt. Varje avsnitt har en egen tabell. I totaltabellen räknas poängen gånger vikten, och bara den avgör vem som går vidare.",
+    "lastSection": "Det sista avsnittet varar till slutet, även om det spelas fler ronder än vad som anges här.",
+    "pairing": "Lottning från och med andra avsnittet",
+    "pairing_overall": "Efter totalställningen",
+    "pairing_restart": "Varje avsnitt börjar från noll",
+    "pairingHelp": "I båda fallen lottas spelare som redan har mötts inte ihop igen så länge det finns andra lottningar.",
+    "lockedHint": "Det finns redan en rond, så avsnitten är låsta.",
+    "issue_rounds": "Avsnitten har fler ronder än turneringen. Öka antalet ronder eller korta ett avsnitt.",
+    "issue_encounter": "Avsnitt med eget format kan inte kombineras med flera partier per möte. Ange i stället mötets format där.",
+    "issue_fideMode": "FIDE-läget har en betänketid för alla ronder.",
+    "issue_acceleration": "Avsnitt med eget format kan inte kombineras med accelererad lottning.",
+    "issue_onlinePlay": "Onlinespel har en betänketid för alla ronder och kan inte kombineras med avsnitt.",
+    "range": "Rond {from}–{to}",
+    "rangeOne": "Rond {from}",
+    "overall": "Totaltabell",
+    "tables": "Avsnittens tabeller",
+    "tablesHint": "Var och en av dessa tabeller räknar bara ronderna i sitt avsnitt, utan vikt. Bara totaltabellen avgör vem som går vidare.",
+    "overallHint": "Totaltabell med viktade poäng: {formats}."
+  },
+  "clubJoin": {
+    "request": "Be om medlemskap",
+    "message": "Meddelande till klubben (valfritt)",
+    "sent": "Förfrågan skickad",
+    "sentAt": "Skickad {date}. Du får ett meddelande så snart klubben har bestämt sig.",
+    "withdraw": "Dra tillbaka förfrågan",
+    "member": "Du är medlem i den här klubben.",
+    "declined": "Din senaste förfrågan avslogs. Du kan fråga igen.",
+    "signIn": "Logga in för att be om medlemskap",
+    "noManager": "Klubben har ännu ingen ansvarig här, så du kan inte be om medlemskap.",
+    "title": "Medlemsförfrågningar",
+    "open": "{count, plural, one {# öppen medlemsförfrågan} other {# öppna medlemsförfrågningar}}",
+    "accept": "Godkänn",
+    "decline": "Avböj",
+    "asMember": "Ta in som",
+    "newMember": "Ny medlem",
+    "errors": {
+      "closed": "Den här förfrågan är inte längre öppen. Den har dragits tillbaka eller redan avgjorts.",
+      "pending": "Du har redan skickat en förfrågan till den här klubben.",
+      "member": "Du är redan medlem i den här klubben.",
+      "tooMany": "Du har skickat många förfrågningar på kort tid. Försök igen senare.",
+      "memberTaken": "Den här medlemmen är redan kopplad till ett konto. Välj en annan."
+    },
+    "mail": {
+      "requestSubject": "{name} vill gå med i {club}",
+      "requestBody": "Godkänn eller avslå förfrågan i klubbens medlemshantering.",
+      "requestButton": "Visa förfrågan",
+      "acceptedSubject": "Du är nu medlem i {club}",
+      "acceptedBody": "{club} har godkänt din medlemsförfrågan.",
+      "acceptedButton": "Till klubben",
+      "declinedSubject": "Din medlemsförfrågan till {club}",
+      "declinedBody": "{club} har avslagit din medlemsförfrågan."
+    }
   }
 }

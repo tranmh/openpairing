@@ -15,7 +15,7 @@ import { DuplicateRegistrationError, isSameEntrant, loadEntrantIdentities } from
 import type { FideCheck } from "./fide-check";
 import { receiptLinks, type ReceiptLink } from "@/lib/fees/load";
 import { readReason, type FeeQuote } from "@/lib/fees/tiers";
-import { mayChangeRegistration } from "./state";
+import { loadStageLock, mayChangeRegistration } from "./state";
 import { noteWaitlist, waitlistPlaces } from "./waitlist";
 
 /** What the form asks about a player. */
@@ -100,11 +100,11 @@ export async function mayManage(registration: Registration, contact: Registratio
 export type ManageOutcome = { kind: "ok"; playerId: string | null } | { kind: "over" } | { kind: "decided" };
 
 /** The registration as it is now, under the player's and the Tournament row's lock (lock order: player first). */
-async function locked(tx: Prisma.TransactionClient, registration: Registration, allowed: (t: Tournament, r: Registration) => boolean): Promise<Registration | "over" | "decided"> {
+async function locked(tx: Prisma.TransactionClient, registration: Registration, allowed: (t: Tournament & { stageLock?: boolean }, r: Registration) => boolean): Promise<Registration | "over" | "decided"> {
   if (registration.playerId) await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${registration.playerId} FOR UPDATE`;
   await lockTournamentRow(tx, registration.tournamentId);
   const now = await tx.registration.findUnique({ where: { id: registration.id }, include: { tournament: true } });
-  if (!now || !allowed(now.tournament, now)) return "over";
+  if (!now || !allowed({ ...now.tournament, stageLock: await loadStageLock(tx, now.tournamentId) }, now)) return "over";
   // Approved, refused or withdrawn meanwhile: read it again first.
   if (now.status !== registration.status || !["PENDING", "APPROVED", "WAITLISTED"].includes(now.status)) return "decided";
   return now;

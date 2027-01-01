@@ -6,7 +6,8 @@ import { ArrowLeftRight, Pencil } from "lucide-react";
 import { Chess960SpChip } from "@/components/chess960/position-block";
 import { PositionOverrideDialog } from "@/components/chess960/position-override-dialog";
 import { columnHeads, headText } from "@/components/knockout/match-table";
-import { halves } from "@/components/knockout/points";
+import { useHalves } from "@/components/knockout/points";
+import { useGameFormat } from "@/components/match-format/game-format";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { hasWinner } from "@/lib/encounter/games";
 import type { GameResult } from "@/generated/prisma/client";
@@ -77,6 +78,7 @@ export function KoMatchList({
   boardNotes,
   nameNotes,
   drawsAllowed = true,
+  oneMatch = false,
   bidding,
   groups,
 }: {
@@ -94,6 +96,8 @@ export function KoMatchList({
   boardNotes?: Readonly<Record<string, ReactNode>>;
   /** Beside a player's name, by the player's id. */
   nameNotes?: Readonly<Record<string, ReactNode>>;
+  /** The only match of its tournament: no order of matches to choose. */
+  oneMatch?: boolean;
   /** False: a game is won by one of the two. */
   drawsAllowed?: boolean;
   /** An Armageddon whose colours the players' bids decide: no change of colours by hand. */
@@ -103,12 +107,14 @@ export function KoMatchList({
   const tk = useTranslations("knockout");
   const ts = useTranslations("standings");
   const tc = useTranslations("common");
+  const halves = useHalves();
+  const formatOf = useGameFormat();
   const [correcting, setCorrecting] = useState<string | null>(null);
   const choices = drawsAllowed ? RESULT_OPTIONS : RESULT_OPTIONS.filter((o) => o.value === "NOT_PLAYED" || hasWinner(o.value as GameResult));
   const anyOpen = matches.some((m) => m.cells.some((c) => c.open && roundStatus?.(c.roundNumber) !== "COMPLETED"));
 
   return (
-    <QuickResults enabled={actions !== undefined && anyOpen} severalGames={matches.some((m) => m.cells.length > 1)}>
+    <QuickResults enabled={actions !== undefined && anyOpen} severalGames={!oneMatch && matches.some((m) => m.cells.length > 1)}>
       {/* Left is player A in every language, as the keys say. */}
       <div className="ko-list" dir="ltr">
         {matches.map((match) => {
@@ -152,7 +158,9 @@ export function KoMatchList({
                     setCorrecting(null);
                     return actions?.correctResult?.(cell.roundNumber, cell.pairingId, result);
                   };
-                  const label = cell.stage === null ? t("match", { index: heads[i].n }) : headText(heads[i], tk);
+                  const format = formatOf(cell, true);
+                  const number = cell.stage === null ? t("match", { index: heads[i].n }) : headText(heads[i], tk);
+                  const label = format ? `${number} (${format})` : number;
                   const options = Object.fromEntries(RESULT_OPTIONS.map((o) => [o.value, sideAResultLabel(o.value, cell)]));
                   return (
                     <div key={cell.pairingId} className="ko-block-game" data-testid={`ko-game-${cell.pairingId}`}>
@@ -187,6 +195,11 @@ export function KoMatchList({
                         <span className="ko-block-result">{sideAResultLabel(own, cell)}</span>
                       )}
                       <PieceBar white={!cell.aIsWhite} />
+                      {format && (
+                        <span className="ko-block-note" data-testid="game-format">
+                          {format}
+                        </span>
+                      )}
                       {cell.stage !== null && (
                         <span className="ko-block-note">
                           {label}

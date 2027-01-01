@@ -46,6 +46,9 @@ vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: () => mockLive
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       count: (...a: unknown[]) => mockTournamentCount(...a),
       findFirst: (...a: unknown[]) => mockTournamentFindFirst(...a),
@@ -299,7 +302,7 @@ describe("loadLiveStandings", () => {
     await loadLiveStandings();
     expect(mockTournamentFindMany).toHaveBeenCalledTimes(1);
     const args = mockTournamentFindMany.mock.calls[0]![0]! as Record<string, unknown>;
-    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false, id: { in: ["t1", "t2"] } });
+    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false, id: { in: ["t1", "t2"] }, status: "IN_PROGRESS" });
     expect(args.orderBy).toEqual({ players: { _count: "desc" } });
     expect(args.take).toBe(3);
   });

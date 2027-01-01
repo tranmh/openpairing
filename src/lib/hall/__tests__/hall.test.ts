@@ -1,3 +1,5 @@
+import { pairingTables } from "@/components/hall/print-tables";
+import { commonFormat, matchRows } from "../match-rows";
 import { slipHeight, slipSheets, slipsOf, type SlipRow } from "../slips";
 import { paginate } from "../paginate";
 import { byBoard, byName, type PrintPairing } from "../print-pairings";
@@ -95,6 +97,40 @@ describe("projectorRows", () => {
     const match = (result: string, extra = {}) => ({ id: "m", homeTeam: { id: "h", name: "H" }, awayTeam: { id: "a", name: "A" }, homeScore: 1.5, awayScore: 0.5, boards: [board(result)], ...extra });
     const team = { ...snapshot([]), variant: "team", teamPairings: [match("NOT_PLAYED"), match("DRAW"), match("DRAW", { report: "held" })] } as unknown as KioskPairingsSnapshot;
     expect(projectorRows(team, ",", (g) => g).map((r) => r.kind === "pairing" && r.result)).toEqual([null, "1,5:0,5", null]);
+  });
+});
+
+describe("a match of several games is one line", () => {
+  const game = (n: number, whiteFirst: boolean, result: string, patch = {}): KioskPairingRowIndividual => ({
+    id: `g${n}`, match: "r-0", boardNumber: 1, whitePlayer: whiteFirst ? { id: "a", name: "A" } : { id: "b", name: "B" }, blackPlayer: whiteFirst ? { id: "b", name: "B" } : { id: "a", name: "A" },
+    result, group: null, chess960Sp: null, liveGame: null, ...patch,
+  });
+  const four = [game(1, true, "WHITE_WIN"), game(2, false, "DRAW"), game(3, true, "BLACK_WIN"), game(4, false, "NOT_PLAYED")];
+  const snapshot = (pairings: KioskPairingRowIndividual[]) => ({ variant: "individual", pairings }) as unknown as KioskPairingsSnapshot;
+
+  test("the total of four games, from the side named first", () => {
+    const rows = projectorRows(snapshot(four), ",", (g) => g);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ white: "A", black: "B", result: "1,5:1,5" });
+  });
+  test("weights count, a match not begun has no score, other pairings stay", () => {
+    const rapid = { format: "RAPID" as const, weight: 2 };
+    const rows = projectorRows(snapshot([game(1, true, "WHITE_WIN", rapid), game(2, false, "WHITE_WIN", { format: "BLITZ" }), { ...game(3, true, "NOT_PLAYED"), match: "r-1" }, { ...game(4, true, "DRAW"), match: undefined }]), ",", (g) => g, () => "Rapid");
+    expect(rows.map((r) => r.kind === "pairing" && [r.result, r.note])).toEqual([["2:1", undefined], [null, undefined], ["½:½", undefined]]);
+  });
+  test("the printed list: board, A, the box for the overall result, B", () => {
+    const pairings = matchRows(four).map((p) => ({ board: p.boardNumber, white: { name: p.whitePlayer.name, points: null }, black: { name: p.blackPlayer!.name, points: null } }));
+    const label = { board: "Brett", white: "Weiß", black: "Schwarz", points: "Punkte", result: "Gesamtergebnis", bye: "spielfrei", name: "", colour: "", opponent: "", group: (n: string) => n };
+    const [table] = pairingTables([{ name: null, pairings }], "board", "de", label);
+    expect(table.columns.map((c) => c.label)).toEqual(["Brett", "Weiß", "Gesamtergebnis", "Schwarz"]);
+    expect(table.rows).toEqual([["1", "A", "", "B"]]);
+    expect(table.columns[2].box).toBe(true);
+  });
+  test("one format of the whole round stands in the heading", () => {
+    const blitz = [1, 2].map((n) => ({ ...game(n, true, "DRAW", { format: "BLITZ" }), match: undefined }));
+    expect(commonFormat(snapshot(blitz))).toEqual({ format: "BLITZ", weight: undefined });
+    expect(projectorRows(snapshot(blitz), ",", (g) => g, () => "Blitz").every((r) => r.kind === "pairing" && !r.note)).toBe(true);
+    expect(commonFormat(snapshot([...blitz, game(3, true, "DRAW")]))).toBeNull();
   });
 });
 

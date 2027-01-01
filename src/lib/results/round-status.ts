@@ -62,6 +62,7 @@ export interface IndividualGameRow {
   whitePlayerId: string;
   blackPlayerId: string | null;
   koMatchNumber: number | null;
+  gameWeight?: number | null;
   /** Encounters: the single games entered so far (an open encounter's `result` is NOT_PLAYED). */
   encounterResults?: unknown;
 }

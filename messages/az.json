@@ -283,7 +283,8 @@
     "surveyAlready": "Bu şəxs artıq cavab verib.",
     "surveyNotYours": "Yalnız turnirin iştirakçıları cavab verə bilər.",
     "surveyFixed": "Artıq cavablar var. Sualları dəyişmək olmaz.",
-    "surveyTooFew": "Nəticələr {min} cavabdan sonra görünür."
+    "surveyTooFew": "Nəticələr {min} cavabdan sonra görünür.",
+    "registrationStageStarted": "İkinci mərhələ başlayıb; artıq qeydiyyatdan keçmək olmur."
   },
   "errorPage": {
     "title": "Bir şey yanlış oldu",
@@ -859,7 +860,8 @@
     "swiss": "İsveçrə sistemi",
     "roundRobin": "Dairəvi sistem",
     "swissTeams": "Komandalar üçün İsveçrə sistemi",
-    "rrTeams": "Komandalar üçün dairəvi sistem"
+    "rrTeams": "Komandalar üçün dairəvi sistem",
+    "MATCH": "1-ə 1 matç"
   },
   "timeControlType": {
     "STANDARD": "Standart",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Bütün yerlər tutulub. Gözləmə siyahısına yazıla bilərsiniz; hazırda gözləyən: {count}. Yer boşalsa, onu avtomatik alırsınız və e-poçt göndərilir.",
     "waitlistPlace": "Siz gözləmə siyahısındasınız, sıra {place}.",
     "joinWaitlist": "Gözləmə siyahısına yazıl",
-    "promotionMailFailed": "Yer verildi, amma {email} ünvanına məktub çatmadı. Zəhmət olmasa, şəxsə özünüz xəbər verin."
+    "promotionMailFailed": "Yer verildi, amma {email} ünvanına məktub çatmadı. Zəhmət olmasa, şəxsə özünüz xəbər verin.",
+    "stageStartedHint": "Qeydiyyat bağlıdır: turnirin növbəti mərhələsi başlayıb."
   },
   "profileClaim": {
     "pageTitle": "Profili sahiblən",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} gün",
       "hint": "Son {days} gündə əldə edilən reytinq: {previous} → {current}. Ən böyük dəyişikliklər lövhəsinə keçin."
-    }
+    },
+    "tabs": {
+      "label": "Profil bölmələri",
+      "statistics": "Statistika"
+    },
+    "placeColumn": "Yer",
+    "pointsColumn": "Xal",
+    "placeOf": "{place} / {total}",
+    "placeInGroup": "{place} / {total}, {group}",
+    "placeTeam": "Komanda: {place} / {total}",
+    "running": "hələ davam edir",
+    "gamesHint": "Gedişləri yazılmış bütün təsdiqlənmiş oyunlar.",
+    "noGames": "Hələ baxmaq üçün oyun yoxdur.",
+    "noMatchingGames": "Bu filtrlərə uyğun oyun yoxdur.",
+    "all": "Hamısı",
+    "opponentFilter": "Rəqib",
+    "colourFilter": "Rəng",
+    "formatFilter": "Format",
+    "resultColumn": "Nəticə",
+    "filter": "Filtrlə",
+    "resetFilter": "Filtrləri sıfırla",
+    "replay": "Təkrar bax",
+    "backToList": "Siyahıya qayıt",
+    "allPgn": "PGN kimi {count, plural, one {# oyun} other {# oyun}}"
   },
   "playerCompare": {
     "title": "Oyunçu müqayisəsi",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Əlavə partiya artıq oynanıb. Partiya sayı dəyişdirilə bilməz.",
     "koGamesPlayed": "{games}-ci partiyadan sonrakı partiyanın nəticəsi var. Əvvəlcə onu silin.",
     "koSplitNeedsTwoPerBracket": "Başlamaq üçün hər şəbəkəyə ən azı iki oyunçu lazımdır. Bölgünü dəyişin və ya hamını yuxarı şəbəkədə başladın.",
-    "bracketStartsLocked": "Bölgü 1-ci tur püşk olunandan bəri sabitdir."
+    "bracketStartsLocked": "Bölgü 1-ci tur püşk olunandan bəri sabitdir.",
+    "matchNeedsTwoPlayers": "1-ə 1 matçda düz iki oyunçu olur.",
+    "matchSectionsConfirm": "Bu matçda artıq nəticələr var. Başqa bölmələr hesabı və qalibi dəyişə bilər. Nəticələr saxlanılır. Davam edilsin?",
+    "encounterSectionsCount": "Bölmələrin partiya sayı birlikdə bir görüşünkü qədər olmalıdır.",
+    "encounterSectionsPlayed": "Silinəcək partiyanın artıq nəticəsi var.",
+    "noFormatGames": "Bu formatda reytinq faylı üçün partiya yoxdur.",
+    "swissGroupMissing": "{count, plural, one {# nəfər} other {# nəfər}} hələ heç bir qrupda deyil: {names}. Onları “Mərhələlər” səhifəsində yerləşdirin.",
+    "swissGroupTooSmall": "{group}: ikidən az iştirakçı var. Bölgünü “Mərhələlər” səhifəsində dəyişin.",
+    "roundPhasesLockedAfterRound1": "Artıq tur var, ona görə öz formatı olan hissələr sabitdir."
   },
   "stagesApi": {
     "arbiterMustResolve": "Kəsim həddindəki iştirakçılar xal və bütün əlavə göstəricilər üzrə bərabərdir. Növbəti mərhələyə keçənləri əl ilə seçin.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Təklif: {players} iştirakçı üçün {rounds} tur",
     "step": {
       "type": {
-        "label": "Növ",
-        "title": "Turnir növü",
-        "subtitle": "Formatı seçin. O, qalan tənzimləməni müəyyən edir."
+        "label": "Sistem və mərhələlər",
+        "title": "Sistem və mərhələlər",
+        "subtitle": "Necə oynanılacağını seçin. Sadə turnir üçün sistem və turlar kifayətdir."
       },
       "basics": {
         "label": "Əsaslar",
@@ -4671,14 +4705,19 @@
         "subtitle": "Oyunların necə planlaşdırıldığı."
       },
       "scoring": {
-        "label": "Xallar",
-        "title": "Xallar və reytinq",
-        "subtitle": "Xallar, qoşalaşdırma əsası və reytinq."
+        "label": "Formatlar və çəkilər",
+        "title": "Formatlar və çəkilər",
+        "subtitle": "Adətən bütün oyunlar bir formatda olur. Lazım gələrsə, burada bir neçə formatı aktivləşdirin."
       },
       "review": {
-        "label": "Yoxla",
-        "title": "Yoxla və yarat",
-        "subtitle": "Əsasları yoxlayın, sonra turniri yaradın."
+        "label": "Xülasə",
+        "title": "Xülasə",
+        "subtitle": "Bütün gedişatı yoxlayın və turniri yaradın."
+      },
+      "registration": {
+        "label": "Qeydiyyat",
+        "title": "Qeydiyyat",
+        "subtitle": "Oyunçuların onlayn qeydiyyatdan keçə biləcəyinə qərar verin."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Komandalar arasında bir neçə lövhədə hamı hamı ilə.",
       "WAM": "Bir neçə lövhədə hesablanan qruplu turnir.",
       "KNOCKOUT": "Oyunçular üçün bir və ya iki məğlubiyyətə qədər uduzan çıxır turnir şəbəkəsi.",
-      "KNOCKOUT_TEAM": "Komandalar arasında bir məğlubiyyətə qədər uduzan çıxır turnir şəbəkəsi."
+      "KNOCKOUT_TEAM": "Komandalar arasında bir məğlubiyyətə qədər uduzan çıxır turnir şəbəkəsi.",
+      "MATCH": "İki oyunçu arasında bir neçə partiyalıq, bir neçə formatda da oynanıla bilən matç."
     },
-    "moreStages": "Növbəti mərhələlər olacaq, məsələn, qrup mərhələsindən sonra finallar. Onları turniri yaratdıqdan sonra qurursunuz."
+    "saveDraft": "Qaralama kimi saxla",
+    "draftSaved": "Qaralama saxlanıldı və ictimai deyil. Onu ayarlarda “Görünürlük” altında dərc edin.",
+    "restored": "Son daxil etdikləriniz hələ buradadır.",
+    "startOver": "Yenidən başla",
+    "advanced": "Əlavə ayarlar",
+    "fixFirst": "Əvvəlcə işarələnmiş məlumatları düzəldin.",
+    "stagesPartly": "Turnir yaradıldı, lakin bütün mərhələləri saxlamaq olmadı. Onları burada yoxlayın.",
+    "stages": {
+      "title": "Digər mərhələlər",
+      "hint": "İlk mərhələdən sonra bir və ya bir neçə final, eyni vaxtda da, gələ bilər. Onların ayarlarını, məsələn, öz formatlarını turniri yaratdıqdan sonra “Mərhələlər” səhifəsində dəyişirsiniz.",
+      "add": "Final əlavə et",
+      "defaultName": "Final {letter}",
+      "groups": "İlk mərhələdə qrupların sayı (1 = qrupsuz)",
+      "remove": "Sil: {name}"
+    },
+    "flow": {
+      "title": "Gedişat",
+      "first": "İlk mərhələ",
+      "only": "Turnir",
+      "groups": "{count} qrup",
+      "advance": "Bura kim gəlir: {who}",
+      "places": "{places} yeri",
+      "placesInGroup": "hər qrupun {places} yeri",
+      "best": "bütün qrupların müqayisəsində {places} yerində ən yaxşı {count}",
+      "fromPlace": "{from} – sona qədər",
+      "restOut": "Qalan hamı ilk mərhələdən sonra kənarlaşır."
+    },
+    "registrationOff": "Onlayn qeydiyyat yoxdur",
+    "registrationOn": "Onlayn qeydiyyat açıqdır",
+    "registrationUntil": "son tarix {date}",
+    "registrationMax": "ən çox {count}",
+    "error": {
+      "name": "Turnirə ad verin.",
+      "dateTo": "Son tarix başlanğıcdan əvvəldir. Tarixlərdən birini dəyişin.",
+      "rounds": "1-dən 99-a qədər tur sayı daxil edin.",
+      "boardCount": "Ən azı 1 olan tam ədəd daxil edin.",
+      "registrationDeadline": "Bu qeydiyyat son tarixi düzgün tarix deyil.",
+      "registrationMaxPlayers": "Ən azı 1 olan tam ədəd daxil edin və ya sahəni boş qoyun.",
+      "federation": "Ölkəni üç hərflə daxil edin, məsələn, GER.",
+      "points": "0 ilə 1 arasında xal daxil edin.",
+      "other": "Bu məlumat uyğun deyil. Onu yoxlayın."
+    },
+    "issue": {
+      "stageName": "Hər finala ad lazımdır.",
+      "ruleRange": "Bir qaydada yer çatışmır və ya ikinci yer birincidən əvvəldir.",
+      "overlap": "{places} yeri iki finala təyin edilib. Hər yer yalnız bir dəfə ola bilər.",
+      "groupRange": "1-dən 26-ya qədər qrup mümkündür.",
+      "stageUnused": "“{stage}” mərhələsinə kimin gələcəyi hələ bəlli deyil. Qayda əlavə edin.",
+      "tooManyRounds": "Cədvəl üzrə {players} iştirakçı ilə cüt təkrarlanmadan ən çox {max} tur mümkündür. Siz {rounds} planlaşdırmısınız.",
+      "groupsTooSmall": "{groups} qrupda {players} iştirakçı azdır: hər qrupa ən azı iki nəfər lazımdır.",
+      "maxBelowPlaces": "Qeydiyyat {max} ilə məhdudlaşır, lakin qaydalarda {places} yer göstərilib.",
+      "deadlineAfterStart": "Qeydiyyatın son tarixi başlanğıcdan sonradır. Qeydiyyat hər halda ilk püşklə bitir."
+    }
   },
   "publicExport": {
     "export": "JSON ixrac et",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division}-nun artıq bir raundu var və onun cədvəli {team} sayılır: komanda yalnız raunddan əvvəl bölmələr arasında hərəkət edir. Əvvəlcə turları silin və ya komandanı geri götürün (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} eyni liqa mövsümünün başqa heç bir divizionu deyil (mövsümün komanda turniri, sınaq nüsxəsi deyil): {team} ora köçə bilməz.",
       "ENCOUNTER_SETTINGS_LOCKED": "Artıq tur var, ona görə turda bir neçə oyun parametrləri sabitdir.",
-      "KO_RESULT_RECALCULATE": "{roundNumber}-ci turun bir matçının qalibi dəyişir. Artıq oynanılmış matçlar ondan asılıdır: {matches}"
+      "KO_RESULT_RECALCULATE": "{roundNumber}-ci turun bir matçının qalibi dəyişir. Artıq oynanılmış matçlar ondan asılıdır: {matches}",
+      "ROUND_PHASES_LOCKED": "Artıq tur var, ona görə öz formatı olan hissələr sabitdir."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnir yenidən açılır və yenə davam edən kimi göstərilir, sonra növbəti tur cütləşdirilir.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Çıxarma zamanı müsadirə ilə itirildi (§ 8 (2))"
   },
   "encounter": {
-    "title": "Turda oyun sayı",
+    "title": "Bir görüşdə bir neçə oyun",
     "games": "Görüşdə oyun sayı",
     "gamesHelp": "1 = həmişəki kimi turda bir oyun. 2-dən {max}-ə qədər iki rəqib hər turda bir neçə oyun oynayır.",
     "mode": "Görüşün növü",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "N oyunun ən yaxşısı: görüş həll olunan kimi bitir",
     "drawsAllowed": "Heç-heçəyə icazə var",
     "scoring": "Cədvəldə xallar",
-    "scoring_GAMES": "Hər oyun xal verir",
-    "scoring_MATCH": "Yalnız ümumi nəticə xal verir",
+    "scoring_GAMES": "Oyun xalları: hər oyun öz çəkisi ilə sayılır",
+    "scoring_MATCH": "Matç xalları: yalnız ümumi nəticə sayılır",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Ümumi nəticə; xallar bərabər olduqda əvvəlcə oyun fərqi",
     "pointsWin": "Qələbə üçün xal",
     "pointsDraw": "Heç-heçə üçün xal",
@@ -7915,7 +8008,9 @@
     "withResults": "Mövcud nəticələri də çap et",
     "place": "Yer",
     "printSlips": "Lövhə vərəqələrini çap et",
-    "slipsNone": "Bu turda vərəqə üçün cütlük yoxdur."
+    "slipsNone": "Bu turda vərəqə üçün cütlük yoxdur.",
+    "matchResult": "Ümumi nəticə",
+    "matchSheet": "Matç vərəqi"
   },
   "clubRating": {
     "title": "Klub reytinqi",
@@ -8036,12 +8131,12 @@
     "otherKind": "Komanda turnirindən sonra yalnız komanda turniri, fərdi turnirdən sonra yalnız fərdi turnir gələ bilər.",
     "notFinished": "Bu mərhələ hələ bitməyib. Önbaxış cari vəziyyəti göstərir.",
     "changedMeanwhile": "Bu arada nəsə dəyişib. Zəhmət olmasa önbaxışı yenidən yoxlayın.",
-    "intro": "Bu turnirdən sonra nə gələcəyini qurun, məsələn, Final A və Final B. Hər mərhələnin öz ayarları və cütləri var və başlayana qədər dəyişdirilə bilər.",
+    "intro": "Bu mərhələdən sonra gələni əlavə edin, məsələn, A və B finallarını. Bütün mərhələlər eyni turnirə aiddir və ortaq səhifəsi var. Hər mərhələnin öz ayarları və cütləri var və başlayana qədər dəyişdirilə bilər.",
     "groupCount": "Qrupların sayı (1 = qrupsuz)",
     "namePlaceholder": "Final A",
     "addStage": "Mərhələ əlavə et",
     "started": "Başlayıb",
-    "deleteStage": "Mərhələ ayarları ilə birlikdə silinir.",
+    "deleteStage": "Mərhələ ayarları ilə birlikdə silinir, ondan sonrakı mərhələlər də.",
     "rules": "Kim hara keçir",
     "rulesHint": "Yalnız növbəti mərhələyə keçən yerləri göstərin. Qalan hamı mübarizəni dayandırır. Qruplarda hər qrupdakı yer sayılır.",
     "placeFrom": "Yer",
@@ -8062,7 +8157,36 @@
     "nextStage": "Növbəti mərhələ",
     "expected": "Gözlənilən iştirakçılar",
     "expectedHint": "“{stage}” mərhələsinin hazırkı vəziyyətinə görə bu mərhələ belə görünərdi. Hər nəticə bunu hələ dəyişə bilər.",
-    "expectedFixed": "İştirakçılar qətidir. 1-ci turun püşkü hələ atılmayıb."
+    "expectedFixed": "İştirakçılar qətidir. 1-ci turun püşkü hələ atılmayıb.",
+    "firstStage": "İlk mərhələ",
+    "running": "davam edir",
+    "finalTable": "Yekun cədvəl",
+    "toEnd": "sona qədər",
+    "onlyBest": "yalnız ən yaxşılar",
+    "all": "hamısı",
+    "bestHint": "“Yalnız ən yaxşılar” ilə bir yeri bütün qruplar arasında müqayisə edirsiniz, məsələn, ən yaxşı 10 qrup ikincisi. Qaydalar birləşdirilə bilər.",
+    "comparisonHint": "Əvvəlcə toplanmış xalların mümkün xallara nisbəti, sonra əlavə göstəricilər müqayisə edilir. Növbəti mərhələdə yerlər: {count}.",
+    "pointsOfPossible": "Xal / mümkün",
+    "notComparable": "Qruplar arasında müqayisə edilə bilmədiyi üçün sayılmır: {tiebreaks}",
+    "drawHint": "Son yerlər uğrunda bərabərlik var. Püşk atın və ya əlavə oyundan sonra kimin keçdiyini aşağıda əl ilə göstərin.",
+    "drawLots": "Püşk at",
+    "bestOfPlace1": "Ən yaxşı qrup birinciləri",
+    "bestOfPlace2": "Ən yaxşı qrup ikinciləri",
+    "bestOfPlace3": "Ən yaxşı qrup üçüncüləri",
+    "bestOfPlaces": "{places} yerində ən yaxşılar",
+    "finalTableHint": "Bütün iştirakçılar və bütün turnirdəki yerləri: əvvəlcə uğrunda oynanılan yerlərin sırası ilə finallar, sonra ilk mərhələdə kənarlaşanlar.",
+    "pointsThere": "Oradakı xal",
+    "groupMode": "Bölgü",
+    "groupModes": {
+      "STRENGTH": "Reytinqə görə (güclülər A qrupunda)",
+      "MIXED": "Qarışıq, bərabər güclü",
+      "MANUAL": "Əl ilə"
+    },
+    "swissGroupsHint": "Hər qrup ayrıca cütləşdirilir və öz cədvəli var. Qruplar ilk püşklə müəyyənləşir; o vaxta qədər bölgü iştirakçı siyahısına uyğundur. Kimisə köçürsəniz, bölgü əl ilə edilmiş olur.",
+    "groupOpen": "{count, plural, one {# nəfər} other {# nəfər}} hələ heç bir qrupda deyil. Hamının qrupu olanda 1-ci tur cütləşdirilə bilər.",
+    "groupTooSmall": "İştirakçı azdır: {groups}. Hər qrupa ən azı iki nəfər lazımdır.",
+    "groupTooFewForRounds": "{groups}: {rounds} tur üçün rəqib azdır. Daha az tur və ya daha böyük qruplar planlaşdırın.",
+    "withoutGroup": "Qrupsuz"
   },
   "waitlist": {
     "title": "Gözləmə siyahısı",
@@ -8523,5 +8647,108 @@
     "answer": "Cavab",
     "count": "Say",
     "export": "CSV kimi yüklə"
+  },
+  "matchFormat": {
+    "STANDARD": "Standart",
+    "RAPID": "Rapid",
+    "BLITZ": "Blits",
+    "title": "1-ə 1 matç",
+    "hint": "Bölmələr bu ardıcıllıqla oynanılır. Rənglər bütün matç boyu növbələşir.",
+    "several": "Bir matçda bir neçə format",
+    "section": "Bölmə {n}",
+    "format": "Format",
+    "games": "Partiyalar",
+    "weight": "Çəki",
+    "weightHelp": "Çəki hər partiya xalının matçda vurulduğu əmsaldır. Həmişə adi nəticəni daxil edin.",
+    "add": "Bölmə əlavə et",
+    "remove": "Bölmə {n} sil",
+    "unreadable": "Vaxt nəzarəti oxunmur. Məsələn, 15+10 yazın.",
+    "otherFormat": "Hər oyunçuya {minutes} dəqiqə seçilmiş format yox, {format} sayılır.",
+    "tooShort": "Hər oyunçuya {minutes} dəqiqə hətta blits üçün də azdır. Belə partiyalar reytinqə hesablanmır.",
+    "firstWhite": "1-ci partiyada ağlar",
+    "first": "Başlanğıc siyahısının 1 nömrəsi",
+    "second": "Başlanğıc siyahısının 2 nömrəsi",
+    "draw": "Püşk",
+    "level": "Bərabərlik olduqda",
+    "levelDraw": "Matç heç-heçə bitir",
+    "drawn": "Heç-heçə",
+    "wins": "{name} qalib gəlir",
+    "afterTiebreak": "{name} əlavə partiyalarda qalib gəlir",
+    "oneFormat": "Yalnız bir format",
+    "edit": "Formatlar",
+    "encounterTitle": "Görüşdəki partiyaların formatları",
+    "allFormats": "Bütün formatlar",
+    "files": "Formatlar üzrə reytinq faylları",
+    "filesIntro": "Hər fayl yalnız bir formatın partiyalarını, çəkisiz nəticələri və həmin formatın reytinqini ehtiva edir. Texniki nəticələr, Armageddon və əlavə partiyalar daxil deyil.",
+    "noFiles": "Reytinq faylı üçün hələ partiya yoxdur.",
+    "download": "Endir",
+    "unrated": "Bu formatda FIDE reytinqi olmayanlar: {names}. FIDE matçı yalnız hər iki oyunçunun reytinqi olduqda hesablayır.",
+    "waiver": "FIDE istisnası tələb edilib",
+    "waiverHelp": "Matç həll olunduqdan sonra oynanılan partiyalar: {count}. FIDE onları yalnız əvvəlcədən tələb edilibsə hesablayır. İşarə olmadan faylda yoxdurlar.",
+    "zip": "Hamısı ZIP kimi",
+    "start": "Matçı başlat",
+    "finish": "Matçı bitir",
+    "nextGame": "Əlavə partiyalara keç",
+    "player": "Oyunçu {n}",
+    "rounds": "Turlar",
+    "fair": "Avtomatik ədalətli",
+    "fairHelp": "Onda hər format eyni çəkiyə malik olur: bir formatdakı ən çox oyun sayı ({most}) həmin formatın oyun sayına bölünür. Sonra dəyərləri dəyişə bilərsiniz.",
+    "fairApplied": "Tətbiq edildi"
+  },
+  "roundPhases": {
+    "title": "Öz formatı olan hissələr",
+    "several": "Turları bir neçə formatda oyna",
+    "hint": "Hissələr bir-birinin ardınca gəlir, məsələn, 5 tur rapid, sonra 5 tur blits. Hər hissənin öz cədvəli var. Ümumi cədvəldə onun xalları çəkiyə vurulur və kimin keçdiyini yalnız bu cədvəl müəyyən edir.",
+    "lastSection": "Burada göstəriləndən çox tur oynanılsa belə, son hissə sona qədər davam edir.",
+    "pairing": "İkinci hissədən etibarən cütləşdirmə",
+    "pairing_overall": "Ümumi vəziyyətə görə",
+    "pairing_restart": "Hər hissə sıfırdan başlayır",
+    "pairingHelp": "Hər iki halda artıq qarşılaşmış oyunçular, başqa cütlər olduqca, yenidən cütləşdirilmir.",
+    "lockedHint": "Artıq tur var, ona görə hissələr sabitdir.",
+    "issue_rounds": "Hissələrdə turnirdən çox tur var. Tur sayını artırın və ya bir hissəni qısaldın.",
+    "issue_encounter": "Öz formatı olan hissələr bir görüşdə bir neçə oyunla birləşdirilə bilməz. Görüşün formatlarını orada təyin edin.",
+    "issue_fideMode": "FIDE rejimində bütün turlar üçün bir vaxt nəzarəti var.",
+    "issue_acceleration": "Öz formatı olan hissələr sürətləndirilmiş cütləşdirmə ilə birləşdirilə bilməz.",
+    "issue_onlinePlay": "Onlayn oyunda bütün turlar üçün bir vaxt nəzarəti var və o, hissələrlə birləşdirilə bilməz.",
+    "range": "Turlar {from}–{to}",
+    "rangeOne": "Tur {from}",
+    "overall": "Ümumi cədvəl",
+    "tables": "Hissələrin cədvəlləri",
+    "tablesHint": "Bu cədvəllərin hər biri yalnız öz hissəsinin turlarını çəkisiz sayır. Kimin keçdiyini yalnız ümumi cədvəl müəyyən edir.",
+    "overallHint": "Çəkili xallarla ümumi cədvəl: {formats}."
+  },
+  "clubJoin": {
+    "request": "Üzvlük üçün müraciət et",
+    "message": "Kluba mesaj (istəyə bağlı)",
+    "sent": "Müraciət göndərildi",
+    "sentAt": "{date} tarixində göndərildi. Klub qərar verən kimi mesaj alacaqsınız.",
+    "withdraw": "Müraciəti geri götür",
+    "member": "Siz bu klubun üzvüsünüz.",
+    "declined": "Son müraciətiniz rədd edildi. Yenidən müraciət edə bilərsiniz.",
+    "signIn": "Üzvlük üçün müraciət etməkdən ötrü daxil olun",
+    "noManager": "Klubun burada hələ məsul şəxsi yoxdur, ona görə üzvlük üçün müraciət edə bilməzsiniz.",
+    "title": "Üzvlük müraciətləri",
+    "open": "{count, plural, one {# açıq üzvlük müraciəti} other {# açıq üzvlük müraciəti}}",
+    "accept": "Qəbul et",
+    "decline": "Rədd et",
+    "asMember": "Bu üzv kimi qəbul et",
+    "newMember": "Yeni üzv",
+    "errors": {
+      "closed": "Bu müraciət artıq açıq deyil. Geri götürülüb və ya artıq qərar verilib.",
+      "pending": "Bu kluba artıq müraciət göndərmisiniz.",
+      "member": "Siz artıq bu klubun üzvüsünüz.",
+      "tooMany": "Qısa müddətdə çox müraciət göndərmisiniz. Sonra yenidən cəhd edin.",
+      "memberTaken": "Bu üzv artıq hesaba bağlıdır. Başqasını seçin."
+    },
+    "mail": {
+      "requestSubject": "{name} {club} klubuna qoşulmaq istəyir",
+      "requestBody": "Müraciəti klubun üzv idarəetməsində qəbul və ya rədd edin.",
+      "requestButton": "Müraciəti göstər",
+      "acceptedSubject": "Siz indi {club} üzvüsünüz",
+      "acceptedBody": "{club} üzvlük müraciətinizi qəbul etdi.",
+      "acceptedButton": "Kluba keç",
+      "declinedSubject": "{club} klubuna üzvlük müraciətiniz",
+      "declinedBody": "{club} üzvlük müraciətinizi rədd etdi."
+    }
   }
 }

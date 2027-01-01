@@ -283,7 +283,8 @@
     "surveyAlready": "Denne person har allerede svaret.",
     "surveyNotYours": "Kun turneringens deltagere kan svare.",
     "surveyFixed": "Der er allerede svar. Spørgsmålene kan ikke længere ændres.",
-    "surveyTooFew": "Resultater vises fra {min} svar."
+    "surveyTooFew": "Resultater vises fra {min} svar.",
+    "registrationStageStarted": "Anden etape er begyndt; det er ikke længere muligt at tilmelde sig."
   },
   "errorPage": {
     "title": "Noget gik galt",
@@ -859,7 +860,8 @@
     "swiss": "Schweizersystem",
     "roundRobin": "Alle-mod-alle",
     "swissTeams": "Schweizersystem for hold",
-    "rrTeams": "Alle-mod-alle for hold"
+    "rrTeams": "Alle-mod-alle for hold",
+    "MATCH": "1 mod 1-match"
   },
   "timeControlType": {
     "STANDARD": "Standard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Alle pladser er optaget. Du kan skrive dig på ventelisten; venter lige nu: {count}. Bliver en plads ledig, rykker du automatisk op og får en e-mail.",
     "waitlistPlace": "Du står på ventelisten, plads {place}.",
     "joinWaitlist": "Skriv mig på ventelisten",
-    "promotionMailFailed": "Rykket op, men e-mailen til {email} blev ikke leveret. Giv selv personen besked."
+    "promotionMailFailed": "Rykket op, men e-mailen til {email} blev ikke leveret. Giv selv personen besked.",
+    "stageStartedHint": "Tilmeldingen er lukket: turneringens næste etape er begyndt."
   },
   "profileClaim": {
     "pageTitle": "Gør krav på profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dage",
       "hint": "Ratingpoint vundet i de sidste {days} dage: {previous} → {current}. Gå til tavlen over størst bevægelse."
-    }
+    },
+    "tabs": {
+      "label": "Profilens dele",
+      "statistics": "Statistik"
+    },
+    "placeColumn": "Plads",
+    "pointsColumn": "Point",
+    "placeOf": "{place} af {total}",
+    "placeInGroup": "{place} af {total} i {group}",
+    "placeTeam": "Hold: {place} af {total}",
+    "running": "stadig i gang",
+    "gamesHint": "Alle bekræftede partier, hvis træk er gemt.",
+    "noGames": "Der er endnu ingen partier at spille igennem.",
+    "noMatchingGames": "Intet parti passer til disse filtre.",
+    "all": "Alle",
+    "opponentFilter": "Modstander",
+    "colourFilter": "Farve",
+    "formatFilter": "Format",
+    "resultColumn": "Resultat",
+    "filter": "Filtrer",
+    "resetFilter": "Nulstil filtre",
+    "replay": "Gennemspil",
+    "backToList": "Tilbage til listen",
+    "allPgn": "{count, plural, one {# parti} other {# partier}} som PGN"
   },
   "playerCompare": {
     "title": "Spillersammenligning",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Et omspil er allerede spillet. Antallet af partier kan ikke ændres.",
     "koGamesPlayed": "Et parti efter nummer {games} har allerede et resultat. Slet det først.",
     "koSplitNeedsTwoPerBracket": "Hvert bracket kræver mindst to spillere for at starte. Ændr fordelingen, eller lad alle starte i det øvre bracket.",
-    "bracketStartsLocked": "Fordelingen har ligget fast, siden runde 1 blev parret."
+    "bracketStartsLocked": "Fordelingen har ligget fast, siden runde 1 blev parret.",
+    "matchNeedsTwoPlayers": "En 1 mod 1-match har præcis to spillere.",
+    "matchSectionsConfirm": "Denne match har allerede resultater. Andre afsnit kan ændre stillingen og vinderen. Resultaterne bevares. Fortsæt?",
+    "encounterSectionsCount": "Afsnittene skal tilsammen have lige så mange partier som et opgør.",
+    "encounterSectionsPlayed": "Et parti, der ville forsvinde, har allerede et resultat.",
+    "noFormatGames": "Der er ingen partier i dette format til en ratingfil.",
+    "swissGroupMissing": "{count, plural, one {# person er} other {# personer er}} endnu ikke i en gruppe: {names}. Fordel dem på siden »Etaper«.",
+    "swissGroupTooSmall": "{group} har færre end to deltagere. Ret opdelingen på siden »Etaper«.",
+    "roundPhasesLockedAfterRound1": "Der findes allerede en runde, så afsnittene med eget format ligger fast."
   },
   "stagesApi": {
     "arbiterMustResolve": "Deltagerne ved grænsen står lige på point og på alle tiebreaks. Vælg de kvalificerede manuelt.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Forslag: {rounds} runder til {players} deltagere",
     "step": {
       "type": {
-        "label": "Type",
-        "title": "Turneringstype",
-        "subtitle": "Vælg formatet. Det bestemmer resten af opsætningen."
+        "label": "Spilleform og etaper",
+        "title": "Spilleform og etaper",
+        "subtitle": "Vælg, hvordan der spilles. Til en enkel turnering er spilleform og runder nok."
       },
       "basics": {
         "label": "Grundoplysninger",
@@ -4671,14 +4705,19 @@
         "subtitle": "Hvordan partierne planlægges."
       },
       "scoring": {
-        "label": "Pointgivning",
-        "title": "Point og rating",
-        "subtitle": "Point, parringsgrundlag og rating."
+        "label": "Formater og vægte",
+        "title": "Formater og vægte",
+        "subtitle": "Som regel har alle partier samme format. Slå flere formater til her, hvis det er nødvendigt."
       },
       "review": {
-        "label": "Gennemse",
-        "title": "Gennemse og opret",
-        "subtitle": "Tjek det vigtigste, og opret turneringen."
+        "label": "Oversigt",
+        "title": "Oversigt",
+        "subtitle": "Kontrollér hele forløbet, og opret turneringen."
+      },
+      "registration": {
+        "label": "Tilmelding",
+        "title": "Tilmelding",
+        "subtitle": "Bestem, om spillere kan tilmelde sig online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Alle mod alle mellem hold på flere brætter.",
       "WAM": "Gruppeturnering med point på tværs af flere brætter.",
       "KNOCKOUT": "Turneringstræ med enkelt eller dobbelt eliminering for spillere.",
-      "KNOCKOUT_TEAM": "Turneringstræ med enkelt eliminering mellem hold."
+      "KNOCKOUT_TEAM": "Turneringstræ med enkelt eliminering mellem hold.",
+      "MATCH": "En match mellem to spillere over flere partier, også i flere formater."
     },
-    "moreStages": "Der følger flere stadier, for eksempel finaler efter et gruppespil. Du opretter dem, når turneringen er lavet."
+    "saveDraft": "Gem som kladde",
+    "draftSaved": "Kladden er gemt og ikke offentlig. Offentliggør den i indstillingerne under »Synlighed«.",
+    "restored": "Dine seneste indtastninger er her stadig.",
+    "startOver": "Start forfra",
+    "advanced": "Avancerede indstillinger",
+    "fixFirst": "Ret først de markerede oplysninger.",
+    "stagesPartly": "Turneringen er oprettet, men ikke alle etaper kunne gemmes. Kontrollér dem her.",
+    "stages": {
+      "title": "Flere etaper",
+      "hint": "Efter første etape kan der følge en eller flere finaler, også samtidig. Deres indstillinger, for eksempel egne formater, ændrer du på siden »Etaper«, når turneringen er oprettet.",
+      "add": "Tilføj finale",
+      "defaultName": "Finale {letter}",
+      "groups": "Antal grupper i første etape (1 = ingen grupper)",
+      "remove": "Fjern {name}"
+    },
+    "flow": {
+      "title": "Forløb",
+      "first": "Første etape",
+      "only": "Turnering",
+      "groups": "{count} grupper",
+      "advance": "Hertil kommer: {who}",
+      "places": "plads {places}",
+      "placesInGroup": "plads {places} i hver gruppe",
+      "best": "de {count} bedste på plads {places}, alle grupper sammenlignet",
+      "fromPlace": "{from} til slutningen",
+      "restOut": "Alle andre er ude efter første etape."
+    },
+    "registrationOff": "Ingen onlinetilmelding",
+    "registrationOn": "Onlinetilmelding åben",
+    "registrationUntil": "til {date}",
+    "registrationMax": "højst {count}",
+    "error": {
+      "name": "Giv turneringen et navn.",
+      "dateTo": "Slutningen ligger før begyndelsen. Ret en af datoerne.",
+      "rounds": "Angiv et antal runder fra 1 til 99.",
+      "boardCount": "Angiv et helt tal på mindst 1.",
+      "registrationDeadline": "Denne tilmeldingsfrist er ikke en gyldig dato.",
+      "registrationMaxPlayers": "Angiv et helt tal på mindst 1, eller lad feltet stå tomt.",
+      "federation": "Angiv landet med tre bogstaver, for eksempel GER.",
+      "points": "Angiv et pointtal mellem 0 og 1.",
+      "other": "Denne oplysning passer ikke. Kontrollér den."
+    },
+    "issue": {
+      "stageName": "Hver finale skal have et navn.",
+      "ruleRange": "En regel mangler en plads, eller også ligger den anden plads før den første.",
+      "overlap": "Plads {places} er tildelt to finaler. Hver plads må kun forekomme én gang.",
+      "groupRange": "1 til 26 grupper er mulige.",
+      "stageUnused": "Det er endnu ikke bestemt, hvem der kommer til »{stage}«. Tilføj en regel.",
+      "tooManyRounds": "Med {players} deltagere pr. tabel er der højst {max} runder uden gentagelse af en parring. Du har planlagt {rounds}.",
+      "groupsTooSmall": "{players} deltagere i {groups} grupper er for få: hver gruppe skal have mindst to.",
+      "maxBelowPlaces": "Tilmeldingen er begrænset til {max}, men reglerne nævner {places} pladser.",
+      "deadlineAfterStart": "Tilmeldingsfristen ligger efter begyndelsen. Tilmeldingen slutter under alle omstændigheder med første parring."
+    }
   },
   "publicExport": {
     "export": "Eksportér JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} har allerede en runde, og dens tidsplan tæller {team}: et hold flytter kun mellem divisioner, før begge har en runde. Slet først runderne, eller træk holdet tilbage (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} er ingen anden division i den samme ligasæson (en sæsonens holdturnering, ikke en testkopi): {team} kan ikke flytte dertil.",
       "ENCOUNTER_SETTINGS_LOCKED": "Der findes allerede en runde, så indstillingerne for flere partier pr. runde ligger fast.",
-      "KO_RESULT_RECALCULATE": "En match i runde {roundNumber} får en anden vinder. Allerede spillede matcher afhænger af den: {matches}"
+      "KO_RESULT_RECALCULATE": "En match i runde {roundNumber} får en anden vinder. Allerede spillede matcher afhænger af den: {matches}",
+      "ROUND_PHASES_LOCKED": "Der findes allerede en runde, så afsnittene med eget format ligger fast."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turneringen genåbnes og vises igen som igangværende, derefter parres næste runde.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Tabt ved fortabelse ved tilbagetrækning (§ 8, stk. 2)"
   },
   "encounter": {
-    "title": "Partier pr. runde",
+    "title": "Flere partier pr. opgør",
     "games": "Partier pr. opgør",
     "gamesHelp": "1 = ét parti pr. runde som normalt. Med 2 til {max} spiller de to modstandere flere partier mod hinanden i hver runde.",
     "mode": "Opgørets form",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Bedst af N: slutter, så snart opgøret er afgjort",
     "drawsAllowed": "Remis tilladt",
     "scoring": "Pointgivning i stillingen",
-    "scoring_GAMES": "Hvert parti giver point",
-    "scoring_MATCH": "Kun det samlede resultat giver point",
+    "scoring_GAMES": "Partipoint: hvert parti tæller, med sin vægt",
+    "scoring_MATCH": "Matchpoint: kun det samlede resultat tæller",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Samlet resultat; ved pointlighed først partiforskellen",
     "pointsWin": "Point for gevinst",
     "pointsDraw": "Point for remis",
@@ -7915,7 +8008,9 @@
     "withResults": "Udskriv indtastede resultater",
     "place": "Placering",
     "printSlips": "Udskriv brætsedler",
-    "slipsNone": "Denne runde har ingen parring til en brætseddel."
+    "slipsNone": "Denne runde har ingen parring til en brætseddel.",
+    "matchResult": "Samlet resultat",
+    "matchSheet": "Matchskema"
   },
   "clubRating": {
     "title": "Klubrating",
@@ -8036,12 +8131,12 @@
     "otherKind": "Efter en holdturnering kan der kun følge en holdturnering, efter en individuel kun en individuel.",
     "notFinished": "Dette stadie er ikke færdigt endnu. Forhåndsvisningen viser den aktuelle stilling.",
     "changedMeanwhile": "Noget har ændret sig i mellemtiden. Kontrollér forhåndsvisningen igen.",
-    "intro": "Opret det, der kommer efter denne turnering, for eksempel finale A og finale B. Hvert stadie har sine egne indstillinger og parringer og kan ændres, indtil det er startet.",
+    "intro": "Tilføj det, der kommer efter denne etape, for eksempel finale A og B. Alle etaper hører til samme turnering og deler én side. Hver etape har egne indstillinger og parringer og kan ændres, indtil den er begyndt.",
     "groupCount": "Antal grupper (1 = ingen grupper)",
     "namePlaceholder": "Finale A",
     "addStage": "Tilføj stadie",
     "started": "Startet",
-    "deleteStage": "Stadiet slettes med sine indstillinger.",
+    "deleteStage": "Etapen slettes med sine indstillinger, og det samme gør etaperne efter den.",
     "rules": "Hvem går hvorhen",
     "rulesHint": "Angiv kun de placeringer, der går videre. Alle andre er slået ud. Med grupper tæller placeringen i hver gruppe.",
     "placeFrom": "Plads",
@@ -8062,7 +8157,36 @@
     "nextStage": "Næste etape",
     "expected": "Forventede deltagere",
     "expectedHint": "Sådan ville etapen se ud efter den aktuelle stilling i »{stage}«. Hvert resultat kan stadig ændre det.",
-    "expectedFixed": "Deltagerne ligger fast. Runde 1 er endnu ikke parret."
+    "expectedFixed": "Deltagerne ligger fast. Runde 1 er endnu ikke parret.",
+    "firstStage": "Første etape",
+    "running": "i gang",
+    "finalTable": "Sluttabel",
+    "toEnd": "til slutningen",
+    "onlyBest": "kun de bedste",
+    "all": "alle",
+    "bestHint": "Med »kun de bedste« sammenligner du en placering på tværs af alle grupper, for eksempel de 10 bedste toere. Regler kan kombineres.",
+    "comparisonHint": "Andelen af opnåede point ud af de mulige sammenlignes, derefter korrektion. Pladser i næste etape: {count}.",
+    "pointsOfPossible": "Point / mulige",
+    "notComparable": "Tæller ikke, fordi det ikke kan sammenlignes mellem grupperne: {tiebreaks}",
+    "drawHint": "Lige om de sidste pladser. Træk lod, eller angiv nedenfor i hånden, hvem der går videre efter en omkamp.",
+    "drawLots": "Træk lod",
+    "bestOfPlace1": "Bedste gruppevindere",
+    "bestOfPlace2": "Bedste toere",
+    "bestOfPlace3": "Bedste treere",
+    "bestOfPlaces": "Bedste på plads {places}",
+    "finalTableHint": "Alle deltagere med deres placering i hele turneringen: først finalerne i rækkefølge efter de pladser, de gælder, derefter dem, der blev slået ud i første etape.",
+    "pointsThere": "Point der",
+    "groupMode": "Opdeling",
+    "groupModes": {
+      "STRENGTH": "Efter rating (stærkere spillere i gruppe A)",
+      "MIXED": "Blandet, lige stærke",
+      "MANUAL": "Manuelt"
+    },
+    "swissGroupsHint": "Hver gruppe parres for sig og har sin egen tabel. Grupperne ligger fast fra første parring; indtil da følger opdelingen deltagerlisten. Flytter du nogen, bliver det en opdeling i hånden.",
+    "groupOpen": "{count, plural, one {# person er} other {# personer er}} endnu ikke i en gruppe. Runde 1 kan parres, når alle har en gruppe.",
+    "groupTooSmall": "For få deltagere: {groups}. Hver gruppe skal have mindst to.",
+    "groupTooFewForRounds": "{groups}: for få modstandere til {rounds} runder. Planlæg færre runder eller større grupper.",
+    "withoutGroup": "Uden gruppe"
   },
   "waitlist": {
     "title": "Venteliste",
@@ -8523,5 +8647,108 @@
     "answer": "Svar",
     "count": "Antal",
     "export": "Hent som CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standard",
+    "RAPID": "Rapid",
+    "BLITZ": "Lyn",
+    "title": "1 mod 1-match",
+    "hint": "Afsnittene spilles i denne rækkefølge. Farverne skifter gennem hele matchen.",
+    "several": "Flere formater i én match",
+    "section": "Afsnit {n}",
+    "format": "Format",
+    "games": "Partier",
+    "weight": "Vægt",
+    "weightHelp": "Vægten er den faktor, hvert partipoint tæller med i matchen. Indtast altid det normale resultat.",
+    "add": "Tilføj afsnit",
+    "remove": "Fjern afsnit {n}",
+    "unreadable": "Betænkningstiden kan ikke læses. Skriv for eksempel 15+10.",
+    "otherFormat": "{minutes} minutter pr. spiller regnes som {format}, ikke som det valgte format.",
+    "tooShort": "{minutes} minutter pr. spiller er for lidt selv til lyn. Sådanne partier rates ikke.",
+    "firstWhite": "Hvid i parti 1",
+    "first": "Nr. 1 på startlisten",
+    "second": "Nr. 2 på startlisten",
+    "draw": "Lodtrækning",
+    "level": "Ved lige stilling",
+    "levelDraw": "Matchen ender uafgjort",
+    "drawn": "Uafgjort",
+    "wins": "{name} vinder",
+    "afterTiebreak": "{name} vinder efter omkamp",
+    "oneFormat": "Kun ét format",
+    "edit": "Formater",
+    "encounterTitle": "Formater for partierne i et opgør",
+    "allFormats": "Alle formater",
+    "files": "Ratingfiler pr. format",
+    "filesIntro": "Hver fil indeholder kun partierne i ét format med uvægtede resultater og ratingtallet for det format. Walkover, Armageddon og omkampspartier er ikke med.",
+    "noFiles": "Der er endnu ingen partier til en ratingfil.",
+    "download": "Hent",
+    "unrated": "Uden FIDE-rating i dette format: {names}. FIDE rater kun en match, hvis begge spillere har et ratingtal.",
+    "waiver": "Der er søgt om en FIDE-undtagelse",
+    "waiverHelp": "Partier spillet efter en matchs afgørelse: {count}. FIDE rater dem kun, hvis der er søgt om det på forhånd. Uden fluebenet mangler de i filen.",
+    "zip": "Alle som ZIP",
+    "start": "Start match",
+    "finish": "Afslut match",
+    "nextGame": "Videre til omkamp",
+    "player": "Spiller {n}",
+    "rounds": "Runder",
+    "fair": "Automatisk fair",
+    "fairHelp": "Hvert format vejer så lige meget: det højeste antal partier i et format ({most}) deles med antallet af partier i formatet. Du kan justere værdierne bagefter.",
+    "fairApplied": "Anvendt"
+  },
+  "roundPhases": {
+    "title": "Afsnit med eget format",
+    "several": "Spil runderne i flere formater",
+    "hint": "Afsnittene følger efter hinanden, for eksempel 5 runder hurtigskak og derefter 5 runder lynskak. Hvert afsnit har sin egen tabel. I den samlede tabel tæller pointene gange vægten, og kun den afgør, hvem der går videre.",
+    "lastSection": "Det sidste afsnit varer til slutningen, også selv om der spilles flere runder end angivet her.",
+    "pairing": "Parring fra og med andet afsnit",
+    "pairing_overall": "Efter den samlede stilling",
+    "pairing_restart": "Hvert afsnit begynder fra nul",
+    "pairingHelp": "I begge tilfælde parres spillere, der allerede har mødt hinanden, ikke igen, så længe der findes andre parringer.",
+    "lockedHint": "Der findes allerede en runde, så afsnittene ligger fast.",
+    "issue_rounds": "Afsnittene har flere runder end turneringen. Forøg antallet af runder, eller gør et afsnit kortere.",
+    "issue_encounter": "Afsnit med eget format kan ikke kombineres med flere partier pr. opgør. Angiv i stedet opgørets formater dér.",
+    "issue_fideMode": "FIDE-tilstand har én betænkningstid for alle runder.",
+    "issue_acceleration": "Afsnit med eget format kan ikke kombineres med accelereret parring.",
+    "issue_onlinePlay": "Onlinespil har én betænkningstid for alle runder og kan ikke kombineres med afsnit.",
+    "range": "Runde {from}–{to}",
+    "rangeOne": "Runde {from}",
+    "overall": "Samlet tabel",
+    "tables": "Afsnittenes tabeller",
+    "tablesHint": "Hver af disse tabeller tæller kun runderne i sit eget afsnit, uden vægt. Kun den samlede tabel afgør, hvem der går videre.",
+    "overallHint": "Samlet tabel med vægtede point: {formats}."
+  },
+  "clubJoin": {
+    "request": "Anmod om medlemskab",
+    "message": "Besked til klubben (valgfrit)",
+    "sent": "Anmodning sendt",
+    "sentAt": "Sendt {date}. Du får besked, så snart klubben har besluttet sig.",
+    "withdraw": "Træk anmodningen tilbage",
+    "member": "Du er medlem af denne klub.",
+    "declined": "Din seneste anmodning blev afvist. Du kan anmode igen.",
+    "signIn": "Log ind for at anmode om medlemskab",
+    "noManager": "Klubben har endnu ingen ansvarlig her, så du kan ikke anmode om medlemskab.",
+    "title": "Medlemsanmodninger",
+    "open": "{count, plural, one {# åben medlemsanmodning} other {# åbne medlemsanmodninger}}",
+    "accept": "Acceptér",
+    "decline": "Afvis",
+    "asMember": "Optag som",
+    "newMember": "Nyt medlem",
+    "errors": {
+      "closed": "Denne anmodning er ikke længere åben. Den er trukket tilbage eller allerede afgjort.",
+      "pending": "Du har allerede sendt denne klub en anmodning.",
+      "member": "Du er allerede medlem af denne klub.",
+      "tooMany": "Du har sendt mange anmodninger på kort tid. Prøv igen senere.",
+      "memberTaken": "Dette medlem er allerede knyttet til en konto. Vælg et andet."
+    },
+    "mail": {
+      "requestSubject": "{name} vil være medlem af {club}",
+      "requestBody": "Acceptér eller afvis anmodningen i klubbens medlemsadministration.",
+      "requestButton": "Vis anmodning",
+      "acceptedSubject": "Du er nu medlem af {club}",
+      "acceptedBody": "{club} har accepteret din medlemsanmodning.",
+      "acceptedButton": "Til klubben",
+      "declinedSubject": "Din medlemsanmodning til {club}",
+      "declinedBody": "{club} har afvist din medlemsanmodning."
+    }
   }
 }

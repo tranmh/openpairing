@@ -17,6 +17,8 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 const db = vi.hoisted(() => ({
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
   prizeConfig: { findMany: vi.fn() },
   categoryConfig: { findMany: vi.fn() },
   tournament: { findUnique: vi.fn() },
@@ -58,13 +60,14 @@ beforeEach(() => {
   vi.clearAllMocks();
   db.prizeConfig.findMany.mockResolvedValue(PRIZES);
   db.categoryConfig.findMany.mockResolvedValue([]);
+  db.stage.findMany.mockResolvedValue([]);
   db.stageSlot.findMany.mockResolvedValue([]);
   db.stageGroup.findMany.mockResolvedValue([]);
   db.stageGroup.count.mockResolvedValue(0);
 });
 
 describe("single-stage tournament: unchanged", () => {
-  test("the whole tournament's standings, no stage query, no note", async () => {
+  test("the whole tournament's standings, no stage scope, no note", async () => {
     calc.calculateStandings.mockResolvedValue({
       rows: [standingsRow("p1", "Anna", 1, 4), standingsRow("p2", "Bernd", 2, 3)],
     });
@@ -74,8 +77,6 @@ describe("single-stage tournament: unchanged", () => {
     });
     expect(calc.calculateStandings).toHaveBeenCalledTimes(1);
     expect(calc.calculateStandings).toHaveBeenCalledWith("t1");
-    expect(db.stage.findMany).not.toHaveBeenCalled();
-    expect(db.stage.findFirst).not.toHaveBeenCalled();
     expect(calc.loadFinalRanking).not.toHaveBeenCalled();
     expect(list.basis).toEqual({ kind: "tournament" });
     expect(list.header).toEqual(INFO);

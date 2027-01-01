@@ -1,3 +1,4 @@
+import { RoundPhaseNote } from "@/components/round-phases/phase-ranges";
 import { MyRound } from "@/components/player-reports/my-round";
 import { PlayerName } from "@/components/pairing/player-card";
 import { ExpectedStageField } from "@/components/follow-up/stage-outlook";
@@ -6,7 +7,9 @@ import type { Metadata } from "next";
 import { WamGroupBar } from "@/components/wam/group-bar";
 import { groupWamPlayers } from "@/lib/wam/group-order";
 import { hrefWithGroup } from "@/lib/wam/group-href";
-import { loadWamGroupView } from "@/lib/wam/group-view";
+import type { Prisma } from "@/generated/prisma/client";
+import { groupViewOf, loadWamGroupView } from "@/lib/wam/group-view";
+import { loadGroupLetters } from "@/lib/swiss-groups/round";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { lineupNamesPublicFor, type LineupDivisionRow } from "@/lib/league/public-lineup-players";
@@ -224,7 +227,9 @@ export default async function PublicPairingsPage({
     ? isSystem(selectedStage.pairingSystem, "WAM")
     : isSystem(tournament.type, "WAM");
 
-  const wamView = stageIsWam ? await loadWamGroupView(tournament.id, groupParam) : null;
+  const letters = selectedStage || stageIsTeam ? null : await loadGroupLetters(tournament);
+  const wamView = letters ? groupViewOf(letters.groups, groupParam) : stageIsWam ? await loadWamGroupView(tournament.id, groupParam) : null;
+  const inGroup = wamView?.selected ? (letters ? { whitePlayerId: { in: Object.keys(letters.of).filter((p) => letters.of[p] === wamView.selected) } } : { whitePlayer: { group: wamView.selected } }) : {};
 
   const wamList = koRound && wamView ? await loadGroupMatches(tournament.id, koRound.matches, wamView.selected) : null;
 
@@ -232,7 +237,7 @@ export default async function PublicPairingsPage({
   if (selectedRoundRecord) {
     boardCount = stageIsTeam
       ? await db.teamPairing.count({ where: { roundId: selectedRoundRecord.id } })
-      : await db.pairing.count({ where: { roundId: selectedRoundRecord.id, ...(wamView?.selected ? { whitePlayer: { group: wamView.selected } } : {}) } });
+      : await db.pairing.count({ where: { roundId: selectedRoundRecord.id, ...inGroup } });
   }
 
   return (
@@ -326,6 +331,8 @@ export default async function PublicPairingsPage({
           )}
         </div>
 
+        <RoundPhaseNote tournament={tournament} round={selectedRoundRecord} />
+
         {selectedRoundRecord && tournament.chess960 && tournament.chess960Mode !== "GAME" && (() => {
           const sp = resolveChess960Sp({ tournament, round: selectedRoundRecord });
           return sp !== null ? (
@@ -359,9 +366,10 @@ export default async function PublicPairingsPage({
             showChess960Sp={tournament.chess960 && tournament.chess960Mode === "GAME"}
             gamesPath={`${basePath}/games?round=${selectedRound}`}
           />
-        ) : stageIsWam ? (
+        ) : stageIsWam || (letters && !encounterConfigOfRound(tournament, { ...selectedRoundRecord, stagePairingSystem: null })) ? (
           <WamPairingsTable
-            group={wamView?.selected}
+            where={inGroup}
+            groupOf={letters?.of}
             roundId={selectedRoundRecord.id}
             tournamentId={tournament.id}
             showChess960Sp={tournament.chess960 && tournament.chess960Mode === "GAME"}
@@ -647,20 +655,23 @@ async function IndividualPairingsTable({
 }
 
 async function WamPairingsTable({
-  group,
+  where,
+  groupOf,
   roundId,
   showChess960Sp = false,
   gamesPath,
 }: {
-  /** Only this group's games; null: all groups. */
-  group?: string | null;
+  /** The games of the group on show. */
+  where: Prisma.PairingWhereInput;
+  /** The group per player; absent: their `group` label (WAM). */
+  groupOf?: Record<string, string>;
   roundId: string;
   tournamentId: string;
   showChess960Sp?: boolean;
   gamesPath: string;
 }) {
   const pairings = await db.pairing.findMany({
-    where: { roundId, ...(group ? { whitePlayer: { group } } : {}) },
+    where: { roundId, ...where },
     orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
     include: {
       whitePlayer: { select: { id: true, name: true, group: true, ratingNational: true, ratingInternational: true } },
@@ -675,7 +686,7 @@ async function WamPairingsTable({
   // Group pairings by white player's group
   const grouped = new Map<string, typeof pairings>();
   for (const p of pairings) {
-    const group = p.whitePlayer.group ?? "?";
+    const group = (groupOf ? groupOf[p.whitePlayer.id] : p.whitePlayer.group) ?? "?";
     const list = grouped.get(group) ?? [];
     list.push(p);
     grouped.set(group, list);

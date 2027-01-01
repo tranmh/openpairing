@@ -37,7 +37,7 @@ export function StageList({
             <span style={{ flex: "1 1 220px", minWidth: 0 }}>
               <Link href={`/tournaments/${f.id}`} style={{ fontWeight: 600 }}>{f.name}</Link>
               <span style={{ display: "block", fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
-                {tType(f.type)}
+                {tType(f.isMatch ? "MATCH" : f.type)}
                 {f.doubleElimination && ` · ${tt("doubleElimination")}`}
               </span>
             </span>

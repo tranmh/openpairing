@@ -6,7 +6,7 @@
  */
 import type { GameResult } from "@/generated/prisma/client";
 import type { EncounterConfig } from "@/lib/encounter/config";
-import { encounterState } from "@/lib/encounter/games";
+import { encounterState, storeEncounterGames } from "@/lib/encounter/games";
 import { isPairedColour } from "@/lib/encounter/single-games";
 import { mirrorResultForColorSwap } from "@/lib/pairing/color-swap";
 import type { ResultWrite } from "@/lib/results/encounter-entry";
@@ -42,6 +42,6 @@ export function fillRandomEncounters(
   return open.map(({ row, games }) => ({
     pairingId: row.id,
     result: encounterState(games, config).result,
-    encounterResults: games,
+    encounterResults: storeEncounterGames(games, config.sections),
   }));
 }

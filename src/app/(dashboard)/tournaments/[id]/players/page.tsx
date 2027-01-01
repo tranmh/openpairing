@@ -1,3 +1,5 @@
+import { mainIdOf } from "@/lib/follow-up/links";
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import type { Metadata } from "next";
 import { isSeededByClubRating } from "@/lib/club-rating/seeding";
 import { db } from "@/lib/db";
@@ -92,7 +94,8 @@ export default async function PlayersPage({
     const siblings = await db.tournament.findMany({
       where: {
         eventId: tournament.eventId,
-        id: { not: tournament.id },
+        ...MAIN_TOURNAMENT,
+        id: { not: await mainIdOf(tournament.id) },
       },
       select: {
         id: true,

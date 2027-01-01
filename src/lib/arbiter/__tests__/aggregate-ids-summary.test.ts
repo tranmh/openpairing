@@ -2,6 +2,9 @@ import { describe, test, expect, vi, beforeEach } from "vitest";
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     arbiterAlias: {
       findMany: vi.fn(),
       findUnique: vi.fn(),
@@ -37,7 +40,7 @@ describe("getArbiterTournamentIds", () => {
 
     expect(ids).toEqual(["t1", "t2"]);
     expect(db.tournament.findMany).toHaveBeenCalledWith({
-      where: { createdById: "u1", isTestCopy: false },
+      where: { createdById: "u1", isTestCopy: false, followUpOf: { is: null } },
       select: { id: true },
     });
   });

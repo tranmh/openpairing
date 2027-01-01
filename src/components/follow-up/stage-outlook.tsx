@@ -3,7 +3,8 @@ import { getFormat } from "@/i18n/get-format";
 import { BracketTree } from "@/components/knockout/bracket-tree";
 import { PageRefresher } from "@/components/public/page-refresher";
 import { PublicBracket } from "@/components/public/public-bracket";
-import { loadExpectedField, loadLiveTable, loadPlaceMarks, type PlaceWay } from "@/lib/follow-up/live";
+import { GroupComparisonTable } from "./group-comparison";
+import { loadExpectedField, loadGroupComparisons, loadLiveTable, loadPlaceMarks, type PlaceWay } from "@/lib/follow-up/live";
 
 /** Where a place leads: the stage's name (with its bracket), or out. */
 async function Way({ way, provisional }: { way: PlaceWay; provisional: boolean }) {
@@ -23,6 +24,20 @@ async function Way({ way, provisional }: { way: PlaceWay; provisional: boolean }
 export async function StageMark({ tournamentId, entrantId, place, surface }: { surface: "dashboard" | "public"; tournamentId: string; entrantId: string; place: number }) {
   const marks = await loadPlaceMarks(tournamentId, surface === "public");
   return marks && <Way way={marks.of(entrantId, place)} provisional={marks.provisional} />;
+}
+
+/** "Best runners-up" on the stage's own table, as things stand. */
+export async function GroupComparisons({ tournamentId, surface }: { tournamentId: string; surface: "dashboard" | "public" }) {
+  const list = await loadGroupComparisons(tournamentId, surface === "public");
+  return (
+    <>
+      {list.map((c) => (
+        <div key={c.rule} style={{ margin: "0 0 20px" }}>
+          <GroupComparisonTable comparison={c} groups={c.groups} target={c.target} provisional={c.provisional} />
+        </div>
+      ))}
+    </>
+  );
 }
 
 /** The table of this moment, results of the round under way included, with the ways into the next stage. */

@@ -21,6 +21,8 @@ export type PublicTabKey =
   | "portal"
   | "register"
   | "upsets"
+  // All stages together: reached from the stage tabs, no tab of its own.
+  | "final-table"
   // Team leagues (Phase 6): a league division's own pages.
   | "division"
   | "statistics";

@@ -1,3 +1,4 @@
+import { loadClubsWithJoinRequests } from "@/lib/clubs/join-requests";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -27,7 +28,8 @@ export default async function MyLeaguePage() {
   const t = await getTranslations("captain");
   const tr = await getTranslations("clubRating");
   const tl = await getTranslations("league");
-  const [mine, clubs] = await Promise.all([loadMyLeagueRoles(session.user.id), loadMyClubs(session.user.id)]);
+  const [mine, clubs, waiting] = await Promise.all([loadMyLeagueRoles(session.user.id), loadMyClubs(session.user.id), loadClubsWithJoinRequests(session.user.id)]);
+  const tj = await getTranslations("clubJoin");
   return (
     <ContentWrapper>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -36,6 +38,20 @@ export default async function MyLeaguePage() {
           {tl("clubs.create")}
         </Link>
       </div>
+      {waiting.length > 0 && (
+        <section className="bg-form-card mb-6" aria-labelledby="my-join-requests">
+          <h2 id="my-join-requests">{tj("title")}</h2>
+          <ul className="space-y-1 text-sm" data-testid="my-join-requests">
+            {waiting.map((c) => (
+              <li key={c.id}>
+                <Link href={`/league/my/clubs/${c.id}/rating/settings`} className="font-medium hover:underline">
+                  {c.name}: {tj("open", { count: c.open })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="bg-form-card" aria-labelledby="my-teams">
         <h2 id="my-teams">{t("myTeams")}</h2>
         {mine.teams.length === 0 ? (

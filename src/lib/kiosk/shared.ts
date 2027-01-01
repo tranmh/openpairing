@@ -30,6 +30,7 @@ export async function fetchTournamentMeta(tournamentId: string) {
       // Bracket depth for the stage-aware round labels (a KO stage's rounds are
       // labelled "Viertelfinale", not "Runde 5").
       koTotalRounds: true,
+      isMatch: true,
       // Team leagues: a division table's promotion / relegation zones.
       promotionSlots: true,
       relegationSlots: true,

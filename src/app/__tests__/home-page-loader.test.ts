@@ -17,6 +17,9 @@ const mockGroupBy = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findMany: (...a: unknown[]) => mockFindMany(...a),
       count: (...a: unknown[]) => mockCount(...a),
@@ -43,6 +46,7 @@ vi.mock("@/lib/landing/loaders", () => ({
 // What is live has its own tests (src/lib/public/__tests__/load-live.pglite.test.ts).
 vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: async () => new Set() }));
 
+import { wholeStatusWhere } from "@/lib/main-tournament/where";
 import HomePage from "../page";
 import { LandingExplorer } from "@/components/landing/landing-explorer";
 
@@ -107,7 +111,7 @@ describe("HomePage — loadTournaments where-building", () => {
     // The public home page only lists PUBLISHED tournaments (publishing-hub
     // visibility gate via PUBLISHED_TOURNAMENT_WHERE); with no user filters the
     // where clause is exactly that base restriction.
-    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false });
+    expect(args.where).toEqual({ visibility: "PUBLISHED", isTestCopy: false, followUpOf: { is: null } });
   });
 
   it("q filter ⇒ case-insensitive OR across name/location/organizer", async () => {
@@ -129,7 +133,7 @@ describe("HomePage — loadTournaments where-building", () => {
   it("status filter ⇒ where.status = { in: [...] }", async () => {
     await renderHome({ status: "COMPLETED" });
     const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where.status).toEqual({ in: ["COMPLETED"] });
+    expect(args.where.AND).toEqual(wholeStatusWhere(["COMPLETED"]));
   });
 
   it("invalid type/status tokens are dropped, not passed through raw (parseFilter's job, re-confirmed at the query boundary)", async () => {
@@ -253,16 +257,14 @@ describe("HomePage — loadTournaments row mapping", () => {
 });
 
 describe("HomePage — facet aggregation", () => {
-  it("builds byType/byStatus facets from the two independent groupBy calls, each ignoring its own filter dimension", async () => {
+  it("builds byType/byStatus facets each ignoring its own filter dimension", async () => {
     mockGroupBy
       .mockResolvedValueOnce([
         { type: "SWISS", _count: { _all: 10 } },
         { type: "KNOCKOUT", _count: { _all: 3 } },
-      ])
-      .mockResolvedValueOnce([
-        { status: "IN_PROGRESS", _count: { _all: 8 } },
-        { status: "COMPLETED", _count: { _all: 5 } },
       ]);
+    // The states are those of the whole tournament: counted one by one, after the total.
+    for (const n of [13, 0, 8, 5]) mockCount.mockResolvedValueOnce(n);
     const { initial } = await renderHome({ type: "SWISS", status: "COMPLETED" });
     const facets = initial.facets as { byType: Record<string, number>; byStatus: Record<string, number> };
     expect(facets.byType).toEqual({ SWISS: 10, KNOCKOUT: 3 });
@@ -275,8 +277,8 @@ describe("HomePage — facet aggregation", () => {
     expect(typeGroupByArgs.by).toEqual(["type"]);
     expect(typeGroupByArgs.where.type).toBeUndefined();
 
-    const statusGroupByArgs = mockGroupBy.mock.calls[1]![0]!;
-    expect(statusGroupByArgs.by).toEqual(["status"]);
-    expect(statusGroupByArgs.where.status).toBeUndefined();
+    const [base] = (mockCount.mock.calls[1]![0]! as { where: { AND: Record<string, unknown>[] } }).where.AND;
+    expect(base.AND).toBeUndefined();
+    expect(base.type).toEqual({ in: ["SWISS"] });
   });
 });

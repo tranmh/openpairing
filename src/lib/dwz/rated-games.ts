@@ -24,8 +24,9 @@
 // classical games at the tournament's time control and the DSB rates them. The
 // one exclusion is a KO *tiebreak sub-round* (`koTiebreakStage`), filtered in
 // the query because those are rapid/blitz/Armageddon.
-import type { GameResult, Prisma } from "@/generated/prisma/client";
+import type { GameResult, Prisma, TimeControlType } from "@/generated/prisma/client";
 import { expandEncounter } from "@/lib/encounter/single-games";
+import { isQuickGame } from "@/lib/match-format/sections";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 
 /** The `roundsList` argument of a tournament query: the DWZ-rated rounds. */
@@ -47,12 +48,14 @@ export const DWZ_RATED_ROUNDS = {
         blackPlayerId: true,
         result: true,
         encounterResults: true,
+        gameFormat: true,
       },
     },
     teamPairings: {
       // The round's match order (matchNumber, then id).
       orderBy: TEAM_MATCH_ORDER,
       select: {
+        gameFormat: true,
         boardPairings: {
           orderBy: { boardNumber: "asc" },
           select: {
@@ -83,8 +86,8 @@ export interface DwzRatedRound {
    */
   koTiebreakStage?: string | null;
   /** A Swiss encounter (several games per pairing) carries them in `encounterResults`. */
-  pairings: (RatedGameSide & { encounterResults?: unknown })[];
-  teamPairings: { boardPairings: (RatedGameSide & { withdrawalForfeit?: boolean })[] }[];
+  pairings: (RatedGameSide & { encounterResults?: unknown; gameFormat?: TimeControlType | null })[];
+  teamPairings: { gameFormat?: TimeControlType | null; boardPairings: (RatedGameSide & { withdrawalForfeit?: boolean })[] }[];
 }
 
 /** One game of the continuous list. `blackPlayerId` null = a bye. */
@@ -92,15 +95,27 @@ export interface DwzRatedGame extends RatedGameSide {
   round: number;
 }
 
+/** A played game with its own format (null = the tournament's). */
+export interface FormatGame extends DwzRatedGame {
+  format: TimeControlType | null;
+}
+
 const WITHDRAWAL_FORFEITS: ReadonlySet<GameResult> = new Set<GameResult>(["WHITE_WIN_FORFEIT", "BLACK_WIN_FORFEIT"]);
 
-/** The rounds' games in play order: individual pairings, then team boards. */
+/** The rounds' DWZ-rated games in play order: no rapid or blitz game of a match of several formats. */
 export function dwzRatedGames(rounds: readonly DwzRatedRound[]): DwzRatedGame[] {
-  const games: DwzRatedGame[] = [];
+  return gamesOfEveryFormat(rounds)
+    .filter((g) => !isQuickGame({ gameFormat: g.format }))
+    .map(({ format: _format, ...game }) => game);
+}
+
+/** The rounds' games in play order, whatever their format: individual pairings, then team boards. */
+export function gamesOfEveryFormat(rounds: readonly DwzRatedRound[]): FormatGame[] {
+  const games: FormatGame[] = [];
   for (const round of rounds) {
     if (round.koTiebreakStage != null) continue;
     for (const pairing of round.pairings.flatMap(expandEncounter)) {
-      games.push({ round: round.roundNumber, ...side(pairing) });
+      games.push({ round: round.roundNumber, ...side(pairing), format: pairing.gameFormat ?? null });
     }
     for (const tp of round.teamPairings) {
       for (const bp of tp.boardPairings) {
@@ -109,7 +124,7 @@ export function dwzRatedGames(rounds: readonly DwzRatedRound[]): DwzRatedGame[] 
         // game played at the board keeps its played result (the forfeit is its
         // official score only).
         if (bp.withdrawalForfeit && WITHDRAWAL_FORFEITS.has(bp.result)) continue;
-        games.push({ round: round.roundNumber, ...side(bp) });
+        games.push({ round: round.roundNumber, ...side(bp), format: tp.gameFormat ?? null });
       }
     }
   }

@@ -10,6 +10,8 @@ export interface PublicTournament {
   id: string;
   name: string;
   type: string;
+  /** A 1-against-1 match (type KNOCKOUT). */
+  isMatch?: boolean;
   status: "SETUP" | "IN_PROGRESS" | "COMPLETED";
   /** Played right now (`src/lib/public/live-status.ts`), not merely IN_PROGRESS. */
   live?: boolean;

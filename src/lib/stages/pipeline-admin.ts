@@ -31,6 +31,7 @@ export function toNullableJsonInput(
  */
 export function groupCountOfConfig(config: StageConfig): number {
   switch (config.pairingSystem) {
+    case "SWISS":
     case "ROUND_ROBIN":
     case "RR_TEAM":
       return config.groupCount ?? 0;

@@ -10,7 +10,11 @@ import Link from "next/link";
 // auto-invoke here too; only next/link's Link (real hooks) is left opaque.
 const mockFindFirst = vi.fn();
 vi.mock("@/lib/db", () => ({
-  db: { tournament: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
+  db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+    tournament: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
 }));
 // What is live is decided by src/lib/public/live-status.ts (own tests).
 const mockLiveIds = vi.fn();
@@ -18,6 +22,7 @@ vi.mock("@/lib/public/load-live", () => ({
   loadLiveTournamentIds: (...a: unknown[]) => mockLiveIds(...a),
 }));
 
+import { ALL_STAGES_COMPLETED } from "@/lib/main-tournament/where";
 import { LandingHero } from "../landing-hero";
 
 interface ReactEl<P = Record<string, unknown>> {
@@ -106,7 +111,7 @@ describe("LandingHero — which tournament", () => {
     expect(text).toContain("Spring Open");
     expect(text).toContain("landing.liveNow");
     expect(mockFindFirst).toHaveBeenCalledTimes(1);
-    expect(where(0)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, id: { in: ["t1"] } });
+    expect(where(0)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, followUpOf: { is: null }, id: { in: ["t1"] } });
   });
 
   it("without a live one shows the next tournament to start, labelled as such", async () => {
@@ -123,7 +128,7 @@ describe("LandingHero — which tournament", () => {
     mockFindFirst.mockResolvedValueOnce(null);
     mockFindFirst.mockResolvedValueOnce({ ...baseFeatured, status: "COMPLETED" });
     const text = textOf(await LandingHero({ totalTournaments: 1 }));
-    expect(where(1)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, status: "COMPLETED" });
+    expect(where(1)).toEqual({ visibility: "PUBLISHED", isTestCopy: false, followUpOf: { is: null }, ...ALL_STAGES_COMPLETED });
     expect(text).toContain("landing.heroFinished");
     expect(text).not.toContain("landing.liveNow");
   });

@@ -1,7 +1,7 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { buildRssFeed } from "@/lib/landing/rss";
 import { getBaseUrl } from "@/lib/landing/base-url";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { route } from "@/lib/api/route";
 
 export const revalidate = 300;
@@ -11,12 +11,13 @@ export const GET = route(
   { ns: "common" },
   async (request) => {
     const tournaments = await db.tournament.findMany({
-      where: { ...PUBLISHED_TOURNAMENT_WHERE },
+      where: { ...LISTED_TOURNAMENT_WHERE },
       select: {
         id: true,
         name: true,
         publicSlug: true,
         status: true,
+        ...WHOLE_STATUS_SELECT,
         type: true,
         location: true,
         dateFrom: true,
@@ -29,7 +30,7 @@ export const GET = route(
       take: 30,
     });
 
-    const xml = buildRssFeed(tournaments, getBaseUrl(request));
+    const xml = buildRssFeed(tournaments.map((t) => ({ ...t, status: wholeStatus(t) })), getBaseUrl(request));
     return new Response(xml, {
       headers: {
         "Content-Type": "application/rss+xml; charset=utf-8",

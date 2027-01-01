@@ -3,6 +3,9 @@ import { z } from "zod";
 import type { TournamentType } from "@/generated/prisma/client";
 import { GAME_CONFIRMATIONS, RATING_MODES, RATING_VARIANTS } from "@/lib/club-rating/settings";
 import { leagueDay } from "@/lib/league/league-time";
+import { MATCH_FIRST_WHITE } from "@/lib/match-format/sections";
+import { isSystem } from "@/lib/tournament-types";
+import { matchSectionsSchema } from "./match-sections";
 
 const weight = z.number().min(0).max(10);
 
@@ -27,6 +30,10 @@ export const clubMemberSchema = z.object({
   active: z.literal(true).optional(),
 });
 export type ClubMemberValues = z.infer<typeof clubMemberSchema>;
+
+export const clubJoinRequestSchema = z.object({ message: z.string().trim().max(1000).nullish() });
+/** `memberId`: the existing member the account belongs to; without it a new one. */
+export const clubJoinDecisionSchema = z.object({ action: z.enum(["accept", "decline"]), memberId: id.nullish() });
 
 export const clubJoinSchema = z.object({ token: z.string().min(16).max(256) });
 
@@ -53,6 +60,13 @@ const playedAt = z
 /** The types a club creates with a list of members; a team or WAM tournament needs teams or groups first (added to the club afterwards). */
 export const CLUB_EVENT_TYPES = ["SWISS", "ROUND_ROBIN", "KNOCKOUT"] as const satisfies readonly TournamentType[];
 const calendarDay = z.iso.date();
+/** A 1-against-1 match between two members (docs/plans/match-formats.md); the first of `memberIds` is the first player. */
+const clubMatchSchema = z.object({
+  matchSections: matchSectionsSchema,
+  matchFirstWhite: z.enum(MATCH_FIRST_WHITE),
+  koTiebreakPolicy: z.enum(["DRAW", "MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL"]),
+  koPlayAllGames: z.boolean(),
+});
 export const clubEventSchema = z
   .object({
     name: z.string().trim().min(1).max(200),
@@ -66,7 +80,9 @@ export const clubEventSchema = z
     countsForRating: z.boolean().default(true),
     /** Not on any public page; the club's members see it in the club area. */
     membersOnly: z.boolean().default(true),
+    match: clubMatchSchema.optional(),
   })
+  .refine((v) => !v.match || (isSystem(v.type, "KNOCKOUT") && v.memberIds.length === 2 && v.memberIds[0] !== v.memberIds[1]), { path: ["memberIds"], message: "A match needs exactly two members" })
   .refine((v) => !v.dateTo || v.dateTo >= v.dateFrom, { path: ["dateTo"], message: "The end is before the start" });
 export type ClubEventValues = z.infer<typeof clubEventSchema>;
 

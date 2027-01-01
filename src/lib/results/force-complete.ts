@@ -44,6 +44,7 @@ export interface ForceGameRow {
   boardNumber: number;
   koBracketSlot: number | null;
   koMatchNumber: number | null;
+  gameWeight?: number | null;
 }
 
 /**
@@ -81,6 +82,7 @@ export function openIndividualGames(
         whitePlayerId: g.whitePlayerId,
         blackPlayerId: g.blackPlayerId,
         koMatchNumber: g.koMatchNumber,
+        gameWeight: g.gameWeight,
       })),
       gamesPerMatch,
       { playAll },

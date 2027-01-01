@@ -8,6 +8,7 @@ import {
 } from "@/lib/export/fide-rating-report";
 import { resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { expandEncounter } from "@/lib/encounter/single-games";
+import { isOtherFormat } from "@/lib/match-format/sections";
 import type { ReportTournamentInfo } from "@/lib/reports/types";
 
 export async function FideRatingReportSection({
@@ -53,10 +54,12 @@ export async function FideRatingReportSection({
               blackPlayerId: true,
               result: true,
               encounterResults: true,
+              gameFormat: true,
             },
           },
           teamPairings: {
             select: {
+              gameFormat: true,
               boardPairings: {
                 select: {
                   whitePlayerId: true,
@@ -80,6 +83,7 @@ export async function FideRatingReportSection({
   for (const round of fullTournament.roundsList) {
     if (isTeam) {
       for (const teamPairing of round.teamPairings) {
+        if (isOtherFormat(teamPairing, fullTournament.timeControlType)) continue;
         for (const board of teamPairing.boardPairings) {
           games.push({
             roundNumber: round.roundNumber,
@@ -91,6 +95,7 @@ export async function FideRatingReportSection({
       }
     } else {
       for (const pairing of round.pairings.flatMap(expandEncounter)) {
+        if (isOtherFormat(pairing, fullTournament.timeControlType)) continue;
         games.push({
           roundNumber: round.roundNumber,
           whitePlayerId: pairing.whitePlayerId,

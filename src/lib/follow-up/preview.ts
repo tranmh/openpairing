@@ -2,7 +2,7 @@
 import { firstRoundByes, splitStart, type StartBracket } from "@/lib/knockout/split-start";
 import { isKnockoutSystem } from "@/lib/tournament-types";
 import type { TournamentType } from "@/generated/prisma/client";
-import { bySeed, type Assignment, type PlacedEntrant, type PlaceRule } from "./rules";
+import { bySeed, inRule, type Assignment, type PlacedEntrant, type PlaceRule } from "./rules";
 
 /** A way on as the value of a select: "" = eliminated. */
 export function wayKey(way: { targetId: string | null; bracket?: StartBracket | null } | null | undefined): string {
@@ -17,7 +17,7 @@ export function readWay(key: string): Assignment | null {
 
 /** A new rule names the first places without one. */
 export function nextRule(rules: readonly PlaceRule[], places: number, targetIds: readonly string[]): PlaceRule {
-  const named = (place: number) => rules.some((r) => r.from <= place && place <= r.to);
+  const named = (place: number) => rules.some((r) => !r.best && inRule(r, place));
   let from = 1;
   while (from < places && named(from)) from++;
   // Who is out needs no rule: a new one always names a stage.

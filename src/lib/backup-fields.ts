@@ -310,6 +310,10 @@ export const PAIRING_BACKUP_FIELDS: BackupFieldTable = {
   isManual: carry,
   koBracketSlot: carry,
   koMatchNumber: carry,
+  // Match formats: the game's own format, time control and weight.
+  gameFormat: carry,
+  gameTimeControl: carry,
+  gameWeight: carry,
   chess960Sp: carry,
   encounterResults: carryJson,
   // Carried (players carry theirs): the TRF export tells a late entrant's
@@ -332,6 +336,10 @@ export const TEAM_PAIRING_BACKUP_FIELDS: BackupFieldTable = {
   matchNumber: carry,
   koBracketSlot: carry,
   koMatchNumber: carry,
+  // Match formats: the game's own format, time control and weight.
+  gameFormat: carry,
+  gameTimeControl: carry,
+  gameWeight: carry,
   // Team leagues, Phase 3: the match's date, its venue as a snapshot, the
   // postponement and the remarks travel. The venue and host-club links are
   // rows outside the tournament: restored onto the same tournament while the

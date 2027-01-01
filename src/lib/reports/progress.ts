@@ -57,6 +57,8 @@ export interface ProgressRoundInput {
   scheduled?: boolean;
   /** A round of encounters (`RoundData.encounter`): scored by `ProgressOptions.encounter`. */
   encounter?: boolean;
+  /** The weight of the round's section (`RoundData.weight`). */
+  weight?: number;
   pairings: readonly {
     whitePlayerId: string;
     blackPlayerId: string | null;

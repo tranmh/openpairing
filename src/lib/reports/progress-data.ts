@@ -4,11 +4,12 @@
 // surface — dashboard report, Excel export, public crosstable page — goes
 // through these so the standings, the round filter and the scoring settings
 // are always the same ones the standings engine used.
+import { roundWeight } from "@/lib/round-phases/phases";
 import { loadLeagueTableNotes } from "@/lib/league/penalties";
 import { playedRoundsOf, tableRuleOf } from "@/lib/league/played-matches";
 import { tableRoundsWhere } from "@/lib/league/played-matches-load";
 import { db } from "@/lib/db";
-import { ENCOUNTER_SELECT, encounterConfigOf, isSwissRound } from "@/lib/encounter/config";
+import { ENCOUNTER_SELECT, encounterConfigOf, isEncounterRound } from "@/lib/encounter/config";
 import { calculateStandings } from "@/lib/tiebreak/calculator";
 import { calculateTeamStandings } from "@/lib/tiebreak/team-calculator";
 import { loadPublicTeamStandings } from "@/lib/standings/score-standings";
@@ -62,7 +63,7 @@ export async function loadProgressTable(
     calculateStandings(tournamentId, opts.upToRound, opts.scope),
     db.tournament.findUnique({
       where: { id: tournamentId },
-      select: { pairingsAccordingTo: true, type: true, rrMode: true, ...ENCOUNTER_SELECT },
+      select: { pairingsAccordingTo: true, type: true, rrMode: true, roundPhases: true, ...ENCOUNTER_SELECT },
     }),
     db.player.findMany({
       where: { tournamentId },
@@ -103,9 +104,11 @@ export async function loadProgressTable(
       withdrawn: r.withdrawn,
       pointsAdd: pointsAdd.get(r.playerId) ?? null,
     })),
-    encounter
-      ? creditRounds.map((r, i) => ({ ...r, encounter: isSwissRound(rounds[i], tournament?.type) }))
-      : creditRounds,
+    creditRounds.map((r, i) => ({
+      ...r,
+      ...(encounter ? { encounter: isEncounterRound(rounds[i], tournament?.type, encounter) } : {}),
+      ...roundWeight(tournament, rounds[i]),
+    })),
     { pairingsAccordingTo: tournament?.pairingsAccordingTo ?? null, encounter, creditCutoffs },
   );
 }

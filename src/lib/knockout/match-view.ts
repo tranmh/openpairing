@@ -13,7 +13,8 @@
  * its final as empty boxes, a decided match's winner already in the next one.
  * Double elimination: both brackets to the grand final (double-elim-view.ts).
  */
-import type { KoTiebreakStage } from "@/generated/prisma/client";
+import type { KoTiebreakStage, TimeControlType } from "@/generated/prisma/client";
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
 import {
   bracketMatchChains,
   bracketWinnerRounds,
@@ -41,6 +42,10 @@ export interface MatchViewGame {
   white: MatchViewSide | null;
   black: MatchViewSide | null;
   live?: boolean;
+  /** The section of the match the game belongs to (docs/plans/match-formats.md); absent = one format, factor 1. */
+  gameFormat?: TimeControlType | null;
+  gameTimeControl?: string | null;
+  gameWeight?: number | null;
   /** A team match: its board points and the boards still to play (then `result` is not read). */
   points?: { white: number; black: number; open: number };
 }
@@ -59,7 +64,12 @@ export interface MatchCell {
   aIsWhite: boolean;
   /** The stored result (white-relative). */
   result: string;
-  /** Points of the two sides; null while the game is open. */
+  /** The game's own format and time control; null in a match of one format. */
+  format?: TimeControlType | null;
+  timeControl?: string | null;
+  /** The factor its points count with in the match score; absent = 1. */
+  weight?: number;
+  /** Points of the two sides, without the factor; null while the game is open. */
   a: number | null;
   b: number | null;
   /** The game was not played at the board. */
@@ -134,6 +144,9 @@ export function matchViews(chain: readonly MatchViewRound[], { playAll = false }
     bySlot.set(key, [...(bySlot.get(key) ?? []), g]);
   }
 
+  // Matches of sections: the Armageddon names the winner, the weighted score stays as it was.
+  const sectioned = head.games.some((g) => g.gameFormat != null);
+
   const views = [...bySlot.entries()].map(([key, games]): MatchView => {
     const sorted = [...games].sort(byGame);
     const first = sorted[0];
@@ -169,6 +182,7 @@ export function matchViews(chain: readonly MatchViewRound[], { playAll = false }
         roundNumber: round.roundNumber,
         stage: round.koTiebreakStage as KoTiebreakStage | null,
         aIsWhite,
+        ...(round.koTiebreakStage === null && g.gameFormat ? { format: g.gameFormat, timeControl: g.gameTimeControl ?? null, weight: weightOf(g) } : {}),
         result: g.result,
         a: pts && (aIsWhite ? pts.white : pts.black),
         b: pts && (aIsWhite ? pts.black : pts.white),
@@ -180,14 +194,15 @@ export function matchViews(chain: readonly MatchViewRound[], { playAll = false }
     const winnerId =
       first.koBracketSlot === null ? slotlessWinner(first) : (outcomes.get(slot)?.winner ?? null);
     const played = cells.filter((c) => c.a !== null);
+    const counted = sectioned ? played.filter((c) => c.stage !== "ARMAGEDDON") : played;
     const open = cells.some((c) => c.open);
     return {
       ...base,
       board: Math.min(...sorted.map((g) => g.boardNumber)),
       bye: false,
       cells: winnerId === null ? cells : cells.filter((c) => c.a !== null || (keepOpen && c.stage === null)),
-      totalA: played.length > 0 ? sum(played.map((c) => c.a!)) : null,
-      totalB: played.length > 0 ? sum(played.map((c) => c.b!)) : null,
+      totalA: played.length > 0 ? sum(counted.map((c) => c.a! * (c.weight ?? 1))) : null,
+      totalB: played.length > 0 ? sum(counted.map((c) => c.b! * (c.weight ?? 1))) : null,
       winnerId,
       status: winnerId !== null ? "decided" : !open ? "level" : played.length > 0 ? "running" : "pending",
       live: rows.some(({ g }) => g.live === true),
@@ -229,6 +244,11 @@ export function supersededGames(chain: readonly MatchViewRound[], pairingId: str
   return superseded;
 }
 
+/** The one match of a 1-against-1 tournament (docs/plans/match-formats.md); null before it is paired. */
+export function matchOfBracket(bracket: Pick<BracketView, "sections">): MatchView | null {
+  return bracket.sections.flatMap((s) => s.columns.flatMap((c) => c.matches)).find((m) => m.roundNumber !== null) ?? null;
+}
+
 /** The game to enter next: the first open one; null when none is open. */
 export function nextOpenCell(match: MatchView): MatchCell | null {
   return match.cells.find((c) => c.open) ?? null;
@@ -239,7 +259,7 @@ function byGame(x: MatchViewGame, y: MatchViewGame): number {
 }
 
 function sum(values: readonly number[]): number {
-  return values.reduce((total, v) => total + v, 0);
+  return values.reduce((total, v) => roundPoints(total + v), 0);
 }
 
 /** A hand-made row without a slot decides itself. */
@@ -255,7 +275,8 @@ export function toBracketRounds(rounds: readonly MatchViewRound[]): BracketRound
     games: r.games.flatMap((g) => {
       if (g.white === null) return [];
       const pts = pointsOf(g, r.koTiebreakStage);
-      return [{ slot: g.koBracketSlot, matchNumber: g.koMatchNumber, a: g.white.id, b: g.black?.id ?? null, aScore: pts.white, bScore: pts.black, open: pts.open }];
+      const weight = weightOf(g);
+      return [{ slot: g.koBracketSlot, matchNumber: g.koMatchNumber, a: g.white.id, b: g.black?.id ?? null, aScore: pts.white * weight, bScore: pts.black * weight, open: pts.open * weight }];
     }),
   }));
 }

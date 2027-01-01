@@ -1,3 +1,4 @@
+import { CLUB_JOIN_ERRORS } from "@/lib/clubs/join-requests";
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -106,6 +107,7 @@ const LIB_KEYS: { source: string; ns: string; keys: readonly string[] }[] = [
   { source: "knockout/round-games-change.ts", ns: "tournamentApi", keys: ["koGamesPlayed"] },
   // The club rating routes' refusals (`refuseClubRating`).
   { source: "club-rating/error-keys.ts", ns: "clubRating", keys: CLUB_RATING_ERRORS.map((c) => `errors.${c}`) },
+  { source: "clubs/join-requests.ts", ns: "clubJoin", keys: CLUB_JOIN_ERRORS.map((c) => `errors.${c}`) },
 ];
 
 const BUNDLES = { en, de } as Record<string, Record<string, unknown>>;

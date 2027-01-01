@@ -283,7 +283,8 @@
     "surveyAlready": "Ova osoba je već odgovorila.",
     "surveyNotYours": "Odgovarati mogu samo učesnici turnira.",
     "surveyFixed": "Odgovori već postoje. Pitanja se više ne mogu mijenjati.",
-    "surveyTooFew": "Rezultati su dostupni od {min} odgovora."
+    "surveyTooFew": "Rezultati su dostupni od {min} odgovora.",
+    "registrationStageStarted": "Druga faza je počela; prijava više nije moguća."
   },
   "errorPage": {
     "title": "Nešto je pošlo po zlu",
@@ -859,7 +860,8 @@
     "swiss": "Švicarski sistem",
     "roundRobin": "Kružni sistem",
     "swissTeams": "Švicarski sistem (ekipe)",
-    "rrTeams": "Kružni sistem (timovi)"
+    "rrTeams": "Kružni sistem (timovi)",
+    "MATCH": "Meč 1 na 1"
   },
   "timeControlType": {
     "STANDARD": "Standardni",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Sva su mjesta popunjena. Možete se upisati na listu čekanja; trenutno čeka: {count}. Ako se oslobodi mjesto, dobivate ga automatski i stiže vam e-mail.",
     "waitlistPlace": "Na listi ste čekanja, mjesto {place}.",
     "joinWaitlist": "Upiši me na listu čekanja",
-    "promotionMailFailed": "Mjesto dodijeljeno, ali e-mail na {email} nije isporučen. Obavijestite osobu sami."
+    "promotionMailFailed": "Mjesto dodijeljeno, ali e-mail na {email} nije isporučen. Obavijestite osobu sami.",
+    "stageStartedHint": "Prijave su zatvorene: počela je sljedeća faza turnira."
   },
   "profileClaim": {
     "pageTitle": "Preuzmi profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dana",
       "hint": "Rejting osvojen u zadnjih {days} dana: {previous} → {current}. Idi na tablu najvećih promjena."
-    }
+    },
+    "tabs": {
+      "label": "Dijelovi profila",
+      "statistics": "Statistika"
+    },
+    "placeColumn": "Mjesto",
+    "pointsColumn": "Poeni",
+    "placeOf": "{place} od {total}",
+    "placeInGroup": "{place} od {total} u {group}",
+    "placeTeam": "Ekipa: {place} od {total}",
+    "running": "još traje",
+    "gamesHint": "Sve potvrđene partije čiji su potezi zabilježeni.",
+    "noGames": "Još nema partija za pregled.",
+    "noMatchingGames": "Nijedna partija ne odgovara ovim filterima.",
+    "all": "Sve",
+    "opponentFilter": "Protivnik",
+    "colourFilter": "Boja",
+    "formatFilter": "Format",
+    "resultColumn": "Rezultat",
+    "filter": "Filtriraj",
+    "resetFilter": "Resetujte filtere",
+    "replay": "Pregledaj partiju",
+    "backToList": "Nazad na listu",
+    "allPgn": "{count, plural, one {# partija} few {# partije} other {# partija}} kao PGN"
   },
   "playerCompare": {
     "title": "Poređenje igrača",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Doigravanje je već odigrano. Broj partija se ne može promijeniti.",
     "koGamesPlayed": "Partija nakon broja {games} već ima rezultat. Prvo ga obrišite.",
     "koSplitNeedsTwoPerBracket": "Svako stablo treba najmanje dva igrača za početak. Promijenite podjelu ili neka svi počnu u gornjem stablu.",
-    "bracketStartsLocked": "Podjela je utvrđena od žrijeba 1. kola."
+    "bracketStartsLocked": "Podjela je utvrđena od žrijeba 1. kola.",
+    "matchNeedsTwoPlayers": "Meč 1 na 1 ima tačno dva igrača.",
+    "matchSectionsConfirm": "Ovaj meč već ima rezultate. Drugi dijelovi mogu promijeniti rezultat i pobjednika. Rezultati ostaju. Nastaviti?",
+    "encounterSectionsCount": "Dijelovi zajedno moraju imati onoliko partija koliko i susret.",
+    "encounterSectionsPlayed": "Partija koja bi otpala već ima rezultat.",
+    "noFormatGames": "U ovom tempu nema partija za datoteku za rejting.",
+    "swissGroupMissing": "{count, plural, one {# osoba još nije} few {# osobe još nisu} other {# osoba još nije}} ni u jednoj grupi: {names}. Rasporedite ih na stranici „Faze”.",
+    "swissGroupTooSmall": "{group} ima manje od dva učesnika. Promijenite podjelu na stranici „Faze”.",
+    "roundPhasesLockedAfterRound1": "Kolo već postoji, pa su dijelovi s vlastitim formatom utvrđeni."
   },
   "stagesApi": {
     "arbiterMustResolve": "Učesnici na granici prolaska izjednačeni su po bodovima i po svakom dodatnom kriteriju. Ručno odaberite one koji prolaze.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Prijedlog: {rounds} kola za {players} učesnika",
     "step": {
       "type": {
-        "label": "Tip",
-        "title": "Tip turnira",
-        "subtitle": "Odaberite format. On određuje ostatak podešavanja."
+        "label": "Sistem i faze",
+        "title": "Sistem i faze",
+        "subtitle": "Odaberite kako se igra. Za jednostavan turnir dovoljni su sistem i kola."
       },
       "basics": {
         "label": "Osnove",
@@ -4671,14 +4705,19 @@
         "subtitle": "Kako se partije raspoređuju."
       },
       "scoring": {
-        "label": "Bodovanje",
-        "title": "Bodovanje i rejting",
-        "subtitle": "Bodovi, osnova uparivanja i rejting."
+        "label": "Formati i ponderi",
+        "title": "Formati i ponderi",
+        "subtitle": "Obično sve partije imaju isti format. Ako treba, ovdje uključite više formata."
       },
       "review": {
-        "label": "Pregled",
-        "title": "Pregled i kreiranje",
-        "subtitle": "Provjerite osnovno, zatim kreirajte turnir."
+        "label": "Sažetak",
+        "title": "Sažetak",
+        "subtitle": "Provjerite cijeli tok i kreirajte turnir."
+      },
+      "registration": {
+        "label": "Registracija",
+        "title": "Registracija",
+        "subtitle": "Odlučite mogu li se igrači prijaviti online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Svako sa svakim između timova na više ploča.",
       "WAM": "Grupni turnir s bodovanjem preko više ploča.",
       "KNOCKOUT": "Pojedinačna ili dvostruka eliminacija za igrače.",
-      "KNOCKOUT_TEAM": "Pojedinačna eliminacija između timova."
+      "KNOCKOUT_TEAM": "Pojedinačna eliminacija između timova.",
+      "MATCH": "Meč dva igrača na više partija, i u više tempa."
     },
-    "moreStages": "Slijede još faze, na primjer finala nakon grupne faze. Postavljate ih nakon kreiranja turnira."
+    "saveDraft": "Sačuvaj kao nacrt",
+    "draftSaved": "Nacrt je sačuvan i nije javan. Objavite ga u postavkama pod „Vidljivost”.",
+    "restored": "Vaši posljednji unosi su još ovdje.",
+    "startOver": "Počni ispočetka",
+    "advanced": "Napredne postavke",
+    "fixFirst": "Najprije ispravite označene podatke.",
+    "stagesPartly": "Turnir je kreiran, ali nisu se sve faze mogle sačuvati. Provjerite ih ovdje.",
+    "stages": {
+      "title": "Daljnje faze",
+      "hint": "Nakon prve faze može slijediti jedno ili više finala, i istovremeno. Njihove postavke, na primjer vlastite formate, mijenjate nakon kreiranja turnira na stranici „Faze”.",
+      "add": "Dodaj finale",
+      "defaultName": "Finale {letter}",
+      "groups": "Broj grupa u prvoj fazi (1 = bez grupa)",
+      "remove": "Ukloni {name}"
+    },
+    "flow": {
+      "title": "Tok",
+      "first": "Prva faza",
+      "only": "Turnir",
+      "groups": "Broj grupa: {count}",
+      "advance": "Ko dolazi ovdje: {who}",
+      "places": "mjesto {places}",
+      "placesInGroup": "mjesto {places} iz svake grupe",
+      "best": "najbolji ({count}) na mjestu {places} u poređenju svih grupa",
+      "fromPlace": "{from} do kraja",
+      "restOut": "Svi ostali ispadaju nakon prve faze."
+    },
+    "registrationOff": "Bez online prijave",
+    "registrationOn": "Online prijava otvorena",
+    "registrationUntil": "do {date}",
+    "registrationMax": "najviše {count}",
+    "error": {
+      "name": "Upišite naziv turnira.",
+      "dateTo": "Kraj je prije početka. Promijenite jedan od datuma.",
+      "rounds": "Upišite broj kola od 1 do 99.",
+      "boardCount": "Upišite cijeli broj, najmanje 1.",
+      "registrationDeadline": "Ovaj rok prijave nije ispravan datum.",
+      "registrationMaxPlayers": "Upišite cijeli broj, najmanje 1, ili ostavite polje prazno.",
+      "federation": "Upišite državu s tri slova, na primjer GER.",
+      "points": "Upišite broj bodova od 0 do 1.",
+      "other": "Ovaj podatak ne odgovara. Provjerite ga."
+    },
+    "issue": {
+      "stageName": "Svako finale treba naziv.",
+      "ruleRange": "U pravilu nedostaje mjesto ili je drugo mjesto prije prvog.",
+      "overlap": "Mjesto {places} dodijeljeno je dvama finalima. Svako mjesto smije se pojaviti samo jednom.",
+      "groupRange": "Moguće je od 1 do 26 grupa.",
+      "stageUnused": "Još nije određeno ko dolazi u „{stage}”. Dodajte pravilo.",
+      "tooManyRounds": "Učesnika po tabeli: {players}. Bez ponavljanja parova moguće je najviše {max} kola, a planirano je {rounds}.",
+      "groupsTooSmall": "Učesnika: {players}, grupa: {groups}. To je premalo: svaka grupa treba najmanje dva.",
+      "maxBelowPlaces": "Prijave su ograničene na {max}, ali pravila navode mjesta: {places}.",
+      "deadlineAfterStart": "Rok prijave je nakon početka. Prijava u svakom slučaju završava prvim parovanjem."
+    }
   },
   "publicExport": {
     "export": "Izvezi JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} već ima rundu, a njegov raspored se računa {team}: tim se kreće između divizija samo prije nego što bilo koja od njih ima rundu. Prvo obrišite runde ili povucite tim (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} nije nijedna druga divizija iste sezone lige (timski turnir sezone, a ne probna kopija): {team} se ne može kretati tamo.",
       "ENCOUNTER_SETTINGS_LOCKED": "Kolo već postoji, pa su postavke za više partija po kolu fiksne.",
-      "KO_RESULT_RECALCULATE": "Meč iz {roundNumber}. kola dobija drugog pobjednika. Od njega zavise već odigrani mečevi: {matches}"
+      "KO_RESULT_RECALCULATE": "Meč iz {roundNumber}. kola dobija drugog pobjednika. Od njega zavise već odigrani mečevi: {matches}",
+      "ROUND_PHASES_LOCKED": "Kolo već postoji, pa su dijelovi s vlastitim formatom utvrđeni."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnir se ponovo otvara i opet se prikazuje kao u toku, a zatim se uparuje sljedeće kolo.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Izgubljeni gubitkom pri povlačenju (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partije po kolu",
+    "title": "Više partija po susretu",
     "games": "Partije po susretu",
     "gamesHelp": "1 = jedna partija po kolu, kao i obično. Od 2 do {max} protivnici u svakom kolu igraju više partija.",
     "mode": "Način susreta",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Najbolji od N: završava čim je susret odlučen",
     "drawsAllowed": "Remi dozvoljen",
     "scoring": "Bodovanje u tabeli",
-    "scoring_GAMES": "Svaka partija donosi bodove",
-    "scoring_MATCH": "Bodove donosi samo ukupni rezultat",
+    "scoring_GAMES": "Bodovi partija: računa se svaka partija sa svojim ponderom",
+    "scoring_MATCH": "Bodovi meča: računa se samo ukupni rezultat",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Ukupni rezultat; kod istih bodova prvo razlika partija",
     "pointsWin": "Bodovi za pobjedu",
     "pointsDraw": "Bodovi za remi",
@@ -7915,7 +8008,9 @@
     "withResults": "Štampaj i unesene rezultate",
     "place": "Plasman",
     "printSlips": "Odštampaj listiće za table",
-    "slipsNone": "U ovom kolu nema para za listić."
+    "slipsNone": "U ovom kolu nema para za listić.",
+    "matchResult": "Ukupni rezultat",
+    "matchSheet": "Zapisnik meča"
   },
   "clubRating": {
     "title": "Klupski Elo",
@@ -8036,12 +8131,12 @@
     "otherKind": "Nakon ekipnog turnira može slijediti samo ekipni, nakon pojedinačnog samo pojedinačni.",
     "notFinished": "Ova faza još nije završena. Pregled pokazuje trenutno stanje.",
     "changedMeanwhile": "U međuvremenu se nešto promijenilo. Provjerite pregled još jednom.",
-    "intro": "Postavite šta slijedi nakon ovog turnira, na primjer finale A i finale B. Svaka faza ima svoje postavke i parove i može se mijenjati dok ne počne.",
+    "intro": "Dodajte šta slijedi nakon ove faze, na primjer finala A i B. Sve faze pripadaju istom turniru i dijele jednu stranicu. Svaka faza ima vlastite postavke i parove i može se mijenjati dok ne počne.",
     "groupCount": "Broj grupa (1 = bez grupa)",
     "namePlaceholder": "Finale A",
     "addStage": "Dodaj fazu",
     "started": "Počelo",
-    "deleteStage": "Faza se briše zajedno s postavkama.",
+    "deleteStage": "Faza se briše zajedno s postavkama, kao i faze nakon nje.",
     "rules": "Ko ide kamo",
     "rulesHint": "Navedite samo mjesta koja idu dalje. Svi ostali ispadaju. Kod grupa važi mjesto u svakoj grupi.",
     "placeFrom": "Mjesto",
@@ -8062,7 +8157,36 @@
     "nextStage": "Sljedeća faza",
     "expected": "Očekivani učesnici",
     "expectedHint": "Ovako bi faza izgledala prema trenutnom stanju „{stage}“. Svaki rezultat to još može promijeniti.",
-    "expectedFixed": "Učesnici su konačni. 1. kolo još nije upareno."
+    "expectedFixed": "Učesnici su konačni. 1. kolo još nije upareno.",
+    "firstStage": "Prva faza",
+    "running": "u toku",
+    "finalTable": "Završna tabela",
+    "toEnd": "do kraja",
+    "onlyBest": "samo najbolji",
+    "all": "svi",
+    "bestHint": "Sa „samo najbolji” poredite jedno mjesto u svim grupama, na primjer 10 najboljih drugoplasiranih. Pravila se mogu kombinovati.",
+    "comparisonHint": "Poredi se udio osvojenih bodova u mogućim, zatim dodatni kriteriji. Mjesta u sljedećoj fazi: {count}.",
+    "pointsOfPossible": "Bodovi / mogući",
+    "notComparable": "Ne računa se jer se ne može porediti među grupama: {tiebreaks}",
+    "drawHint": "Izjednačeno za posljednja mjesta. Izvucite žrijeb ili dolje ručno odredite ko prolazi nakon doigravanja.",
+    "drawLots": "Izvuci žrijeb",
+    "bestOfPlace1": "Najbolji pobjednici grupa",
+    "bestOfPlace2": "Najbolji drugoplasirani",
+    "bestOfPlace3": "Najbolji trećeplasirani",
+    "bestOfPlaces": "Najbolji na mjestu {places}",
+    "finalTableHint": "Svi učesnici s mjestom na cijelom turniru: najprije finala redom mjesta za koja se igra, zatim oni koji su ispali u prvoj fazi.",
+    "pointsThere": "Bodovi tamo",
+    "groupMode": "Podjela",
+    "groupModes": {
+      "STRENGTH": "Prema rejtingu (jači u grupi A)",
+      "MIXED": "Miješano, jednake snage",
+      "MANUAL": "Ručno"
+    },
+    "swissGroupsHint": "Svaka grupa se paruje zasebno i ima vlastitu tabelu. Grupe su utvrđene prvim parovanjem; do tada podjela prati listu učesnika. Premještanjem nekoga podjela postaje ručna.",
+    "groupOpen": "{count, plural, one {# osoba još nije} few {# osobe još nisu} other {# osoba još nije}} ni u jednoj grupi. 1. kolo se može parovati kad svi imaju grupu.",
+    "groupTooSmall": "Premalo učesnika: {groups}. Svaka grupa treba najmanje dva.",
+    "groupTooFewForRounds": "{groups}: premalo protivnika za {rounds} kola. Planirajte manje kola ili veće grupe.",
+    "withoutGroup": "Bez grupe"
   },
   "waitlist": {
     "title": "Lista čekanja",
@@ -8523,5 +8647,108 @@
     "answer": "Odgovor",
     "count": "Broj",
     "export": "Preuzmi kao CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standardni",
+    "RAPID": "Ubrzani",
+    "BLITZ": "Blic",
+    "title": "Meč 1 na 1",
+    "hint": "Dijelovi se igraju ovim redom. Boje se smjenjuju tokom cijelog meča.",
+    "several": "Više tempa u jednom meču",
+    "section": "Dio {n}",
+    "format": "Tempo",
+    "games": "Partije",
+    "weight": "Težina",
+    "weightHelp": "Težina je faktor kojim se svaki bod partije računa u meču. Uvijek unesite običan rezultat.",
+    "add": "Dodaj dio",
+    "remove": "Ukloni dio {n}",
+    "unreadable": "Tempo igre nije čitljiv. Napišite naprimjer 15+10.",
+    "otherFormat": "{minutes} minuta po igraču računa se kao {format}, a ne kao izabrani tempo.",
+    "tooShort": "{minutes} minuta po igraču premalo je i za brzopotez. Takve partije se ne rejtinguju.",
+    "firstWhite": "Bijeli u 1. partiji",
+    "first": "Br. 1 startne liste",
+    "second": "Br. 2 startne liste",
+    "draw": "Žrijeb",
+    "level": "Kod neriješenog rezultata",
+    "levelDraw": "Meč se završava neriješeno",
+    "drawn": "Neriješeno",
+    "wins": "{name} pobjeđuje",
+    "afterTiebreak": "{name} pobjeđuje u doigravanju",
+    "oneFormat": "Samo jedan tempo",
+    "edit": "Tempa",
+    "encounterTitle": "Tempa partija u susretu",
+    "allFormats": "Sva tempa",
+    "files": "Datoteke za rejting po tempu",
+    "filesIntro": "Svaka datoteka sadrži samo partije jednog tempa, s rezultatima bez težine i rejtingom tog tempa. Kontumacije, Armagedon i partije doigravanja su izostavljene.",
+    "noFiles": "Još nema partija za datoteku za rejting.",
+    "download": "Preuzmi",
+    "unrated": "Bez FIDE rejtinga u ovom tempu: {names}. FIDE rejtinguje meč samo ako ga imaju oba igrača.",
+    "waiver": "Zatražen je izuzetak FIDE-a",
+    "waiverHelp": "Partije odigrane nakon odluke meča: {count}. FIDE ih rejtinguje samo ako je to zatraženo unaprijed. Bez kvačice ih nema u datoteci.",
+    "zip": "Sve kao ZIP",
+    "start": "Započni meč",
+    "finish": "Završi meč",
+    "nextGame": "Na doigravanje",
+    "player": "Igrač {n}",
+    "rounds": "Kola",
+    "fair": "Automatski pravedno",
+    "fairHelp": "Svaki format tada ima jednaku težinu: najveći broj partija nekog formata ({most}) dijeli se brojem partija tog formata. Vrijednosti možete kasnije prilagoditi.",
+    "fairApplied": "Primijenjeno"
+  },
+  "roundPhases": {
+    "title": "Dijelovi s vlastitim formatom",
+    "several": "Igraj kola u više formata",
+    "hint": "Dijelovi slijede jedan za drugim, na primjer 5 kola ubrzanog, zatim 5 kola brzopoteznog šaha. Svaki dio ima vlastitu tabelu. U ukupnoj tabeli njegovi bodovi se množe ponderom i samo ona odlučuje o prolasku.",
+    "lastSection": "Posljednji dio traje do kraja, čak i ako se odigra više kola nego što je ovdje upisano.",
+    "pairing": "Parovanje od drugog dijela",
+    "pairing_overall": "Prema ukupnom poretku",
+    "pairing_restart": "Svaki dio počinje od nule",
+    "pairingHelp": "U oba slučaja igrači koji su već igrali ne paruju se ponovo dok postoje drugi parovi.",
+    "lockedHint": "Kolo već postoji, pa su dijelovi utvrđeni.",
+    "issue_rounds": "Dijelovi imaju više kola nego turnir. Povećajte broj kola ili skratite neki dio.",
+    "issue_encounter": "Dijelovi s vlastitim formatom ne mogu se kombinovati s više partija po susretu. Formate susreta postavite tamo.",
+    "issue_fideMode": "FIDE način ima jedno vrijeme za razmišljanje za sva kola.",
+    "issue_acceleration": "Dijelovi s vlastitim formatom ne mogu se kombinovati s ubrzanim parovanjem.",
+    "issue_onlinePlay": "Online igra ima jedno vrijeme za razmišljanje za sva kola i ne može se kombinovati s dijelovima.",
+    "range": "Kola {from}–{to}",
+    "rangeOne": "Kolo {from}",
+    "overall": "Ukupna tabela",
+    "tables": "Tabele dijelova",
+    "tablesHint": "Svaka od ovih tabela računa samo kola svog dijela, bez pondera. O prolasku odlučuje samo ukupna tabela.",
+    "overallHint": "Ukupna tabela s ponderisanim bodovima: {formats}."
+  },
+  "clubJoin": {
+    "request": "Zatraži članstvo",
+    "message": "Poruka klubu (nije obavezno)",
+    "sent": "Zahtjev poslan",
+    "sentAt": "Poslano {date}. Dobit ćete poruku čim klub odluči.",
+    "withdraw": "Povuci zahtjev",
+    "member": "Član ste ovog kluba.",
+    "declined": "Vaš posljednji zahtjev je odbijen. Možete ponovo zatražiti.",
+    "signIn": "Prijavite se da zatražite članstvo",
+    "noManager": "Klub ovdje još nema odgovornu osobu, pa ne možete zatražiti članstvo.",
+    "title": "Zahtjevi za članstvo",
+    "open": "{count, plural, one {# otvoren zahtjev za članstvo} few {# otvorena zahtjeva za članstvo} other {# otvorenih zahtjeva za članstvo}}",
+    "accept": "Prihvati",
+    "decline": "Odbij",
+    "asMember": "Primi kao",
+    "newMember": "Novi član",
+    "errors": {
+      "closed": "Ovaj zahtjev više nije otvoren. Povučen je ili je o njemu već odlučeno.",
+      "pending": "Ovom klubu ste već poslali zahtjev.",
+      "member": "Već ste član ovog kluba.",
+      "tooMany": "Poslali ste mnogo zahtjeva za kratko vrijeme. Pokušajte ponovo kasnije.",
+      "memberTaken": "Ovaj član je već povezan s računom. Odaberite drugog."
+    },
+    "mail": {
+      "requestSubject": "{name} želi se pridružiti klubu {club}",
+      "requestBody": "Prihvatite ili odbijte zahtjev u upravljanju članovima kluba.",
+      "requestButton": "Prikaži zahtjev",
+      "acceptedSubject": "Sada ste član kluba {club}",
+      "acceptedBody": "{club} je prihvatio vaš zahtjev za članstvo.",
+      "acceptedButton": "Na stranicu kluba",
+      "declinedSubject": "Vaš zahtjev za članstvo u klubu {club}",
+      "declinedBody": "{club} je odbio vaš zahtjev za članstvo."
+    }
   }
 }

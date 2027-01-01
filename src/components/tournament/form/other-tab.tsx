@@ -1,5 +1,6 @@
 "use client";
 
+import { RoundPhasesSection } from "./round-phases-section";
 import { useTranslations } from "next-intl";
 import type { TournamentFormSectionProps } from "./form-context";
 import type { FideModeStage } from "@/lib/tournament-settings/fide-mode-rules";
@@ -17,6 +18,7 @@ export type OtherTabProps = TournamentFormSectionProps & {
   fideModeStatus: "NONE" | "ACTIVE" | "REVOKED";
   fideModeRevokedAt: string | null;
   hasGeneratedRounds: boolean;
+  encounterInSchedule: boolean;
   /** The tournament's stages, pipeline order (the FIDE-mode checkbox names a non-Swiss one). */
   stages?: readonly FideModeStage[];
 };
@@ -33,6 +35,7 @@ export function OtherTab(props: OtherTabProps) {
       <OtherSchoolChess960Section {...props} />
       <OtherScoringSection {...props} />
       <EncounterSection {...props} locked={isEncounterSettingsLocked(props.hasGeneratedRounds)} />
+      <RoundPhasesSection {...props} locked={props.hasGeneratedRounds} />
       <OtherDivisionSection {...props} />
       <OtherPairingControlsSection {...props} />
     </div>

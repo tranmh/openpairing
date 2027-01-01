@@ -56,6 +56,9 @@ const mockTeamRegFindMany = vi.fn();
 const mockTransaction = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     teamRegistration: { findMany: (...a: unknown[]) => mockTeamRegFindMany(...a) },
     $transaction: (...a: unknown[]) => mockTransaction(...a),
   },

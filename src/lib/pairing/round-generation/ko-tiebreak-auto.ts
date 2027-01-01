@@ -122,7 +122,7 @@ const ROUND_SELECT = {
   koManualResolutions: true,
   pairings: {
     orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }, { id: "asc" }],
-    select: { id: true, boardNumber: true, result: true, koBracketSlot: true, koMatchNumber: true, whitePlayer: PLAYER, blackPlayer: PLAYER },
+    select: { id: true, boardNumber: true, result: true, koBracketSlot: true, koMatchNumber: true, gameFormat: true, gameTimeControl: true, gameWeight: true, whitePlayer: PLAYER, blackPlayer: PLAYER },
   },
 } as const satisfies Prisma.RoundSelect;
 
@@ -138,6 +138,9 @@ export function toMatchViewRound({ pairings, ...round }: LoadedRound): MatchView
       result: p.result,
       koBracketSlot: p.koBracketSlot,
       koMatchNumber: p.koMatchNumber,
+      gameFormat: p.gameFormat,
+      gameTimeControl: p.gameTimeControl,
+      gameWeight: p.gameWeight,
       white: side(p.whitePlayer),
       black: side(p.blackPlayer),
     })),

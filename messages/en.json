@@ -283,7 +283,8 @@
     "surveyAlready": "This person has already answered.",
     "surveyNotYours": "Only participants of the tournament can answer.",
     "surveyFixed": "There are answers already. The questions can no longer be changed.",
-    "surveyTooFew": "Results are available from {min} answers on."
+    "surveyTooFew": "Results are available from {min} answers on.",
+    "registrationStageStarted": "The second stage has begun; registration is no longer possible."
   },
   "errorPage": {
     "title": "Something went wrong",
@@ -859,7 +860,8 @@
     "swiss": "Swiss System",
     "roundRobin": "Round Robin",
     "swissTeams": "Swiss Teams",
-    "rrTeams": "Round Robin Teams"
+    "rrTeams": "Round Robin Teams",
+    "MATCH": "1-on-1 match"
   },
   "timeControlType": {
     "STANDARD": "Standard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "All places are taken. You can join the waiting list; currently waiting: {count}. If a place comes up, you move in automatically and get an email.",
     "waitlistPlace": "You are on the waiting list, place {place}.",
     "joinWaitlist": "Join the waiting list",
-    "promotionMailFailed": "Moved up, but the email to {email} was not delivered. Please tell the person yourself."
+    "promotionMailFailed": "Moved up, but the email to {email} was not delivered. Please tell the person yourself.",
+    "stageStartedHint": "Registration is closed: the next stage of the tournament has begun."
   },
   "profileClaim": {
     "pageTitle": "Claim profile",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} days",
       "hint": "Rating gained in the last {days} days: {previous} → {current}. Go to the biggest-movers board."
-    }
+    },
+    "tabs": {
+      "label": "Profile sections",
+      "statistics": "Statistics"
+    },
+    "placeColumn": "Place",
+    "pointsColumn": "Points",
+    "placeOf": "{place} of {total}",
+    "placeInGroup": "{place} of {total} in {group}",
+    "placeTeam": "Team: {place} of {total}",
+    "running": "still running",
+    "gamesHint": "All confirmed games whose moves are recorded.",
+    "noGames": "There are no games to replay yet.",
+    "noMatchingGames": "No game matches these filters.",
+    "all": "All",
+    "opponentFilter": "Opponent",
+    "colourFilter": "Colour",
+    "formatFilter": "Format",
+    "resultColumn": "Result",
+    "filter": "Filter",
+    "resetFilter": "Reset filters",
+    "replay": "Replay",
+    "backToList": "Back to the list",
+    "allPgn": "{count, plural, one {# game} other {# games}} as PGN"
   },
   "playerCompare": {
     "title": "Player comparison",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "A tiebreak game was played already. The number of games can no longer change.",
     "koGamesPlayed": "A game after game {games} already has a result. Delete it first.",
     "koSplitNeedsTwoPerBracket": "Each bracket needs at least two players to start. Change the split or let everyone start in the upper bracket.",
-    "bracketStartsLocked": "The split has been fixed since round 1 was paired."
+    "bracketStartsLocked": "The split has been fixed since round 1 was paired.",
+    "matchNeedsTwoPlayers": "A 1-on-1 match has exactly two players.",
+    "matchSectionsConfirm": "This match already has results. Other sections can change the score and the winner. The results are kept. Continue?",
+    "encounterSectionsCount": "The sections must have as many games together as an encounter.",
+    "encounterSectionsPlayed": "A game that would be dropped already has a result.",
+    "noFormatGames": "There are no games in this format for a rating file.",
+    "swissGroupMissing": "{count, plural, one {# person is} other {# people are}} not in a group yet: {names}. Assign them on the page \"Stages\".",
+    "swissGroupTooSmall": "{group} has fewer than two participants. Change the split on the page \"Stages\".",
+    "roundPhasesLockedAfterRound1": "A round already exists, so the sections with their own format are fixed."
   },
   "stagesApi": {
     "arbiterMustResolve": "The entrants at the cut are equal on score and on every tiebreak. Pick the qualifiers manually.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Suggested: {rounds, plural, one {# round} other {# rounds}} for {players} participants",
     "step": {
       "type": {
-        "label": "Type",
-        "title": "Tournament type",
-        "subtitle": "Choose the format. This determines the rest of the setup."
+        "label": "Mode and stages",
+        "title": "Mode and stages",
+        "subtitle": "Choose how the event is played. A simple tournament needs only the mode and the rounds."
       },
       "basics": {
         "label": "Basics",
@@ -4671,14 +4705,19 @@
         "subtitle": "How the games are scheduled."
       },
       "scoring": {
-        "label": "Scoring",
-        "title": "Scoring & rating",
-        "subtitle": "Points, pairing basis and rating."
+        "label": "Formats and weights",
+        "title": "Formats and weights",
+        "subtitle": "Most events use one format for every game. Turn on several formats here if you need them."
       },
       "review": {
-        "label": "Review",
-        "title": "Review & create",
-        "subtitle": "Check the essentials, then create the tournament."
+        "label": "Summary",
+        "title": "Summary",
+        "subtitle": "Check the whole schedule and create the tournament."
+      },
+      "registration": {
+        "label": "Registration",
+        "title": "Registration",
+        "subtitle": "Decide whether players can register online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "All-play-all between teams on several boards.",
       "WAM": "Grouped tournament scored across several boards.",
       "KNOCKOUT": "Single- or double-elimination bracket for players.",
-      "KNOCKOUT_TEAM": "Single-elimination bracket played between teams."
+      "KNOCKOUT_TEAM": "Single-elimination bracket played between teams.",
+      "MATCH": "A match between two players over several games, in several formats too."
     },
-    "moreStages": "More stages follow, for example finals after a group stage. You set them up after creating the tournament."
+    "saveDraft": "Save as draft",
+    "draftSaved": "The draft is saved and not public. Publish it in the settings under “Visibility”.",
+    "restored": "Your last entries are still here.",
+    "startOver": "Start over",
+    "advanced": "Advanced settings",
+    "fixFirst": "Please correct the marked entries first.",
+    "stagesPartly": "The tournament was created, but not every stage could be saved. Please check them here.",
+    "stages": {
+      "title": "Further stages",
+      "hint": "One or more finals can follow the first stage, also at the same time. Change their settings, such as their own formats, on the “Stages” page after creating the tournament.",
+      "add": "Add a final",
+      "defaultName": "Final {letter}",
+      "groups": "Number of groups in the first stage (1 = no groups)",
+      "remove": "Remove {name}"
+    },
+    "flow": {
+      "title": "Schedule",
+      "first": "First stage",
+      "only": "Tournament",
+      "groups": "{count} groups",
+      "advance": "Who gets here: {who}",
+      "places": "places {places}",
+      "placesInGroup": "places {places} of each group",
+      "best": "the best {count} on place {places}, all groups compared",
+      "fromPlace": "{from} to the end",
+      "restOut": "Everybody else is out after the first stage."
+    },
+    "registrationOff": "No online registration",
+    "registrationOn": "Online registration open",
+    "registrationUntil": "until {date}",
+    "registrationMax": "at most {count}",
+    "error": {
+      "name": "Please give the tournament a name.",
+      "dateTo": "The end is before the start. Please change one of the dates.",
+      "rounds": "Please enter a number of rounds from 1 to 99.",
+      "boardCount": "Please enter a whole number of at least 1.",
+      "registrationDeadline": "This registration deadline is not a valid date.",
+      "registrationMaxPlayers": "Please enter a whole number of at least 1, or leave the field empty.",
+      "federation": "Please enter the country with three letters, for example GER.",
+      "points": "Please enter a number of points between 0 and 1.",
+      "other": "This entry does not fit. Please check it."
+    },
+    "issue": {
+      "stageName": "Every final needs a name.",
+      "ruleRange": "A rule lacks a place, or its second place is before the first.",
+      "overlap": "Place {places} is assigned to two finals. Each place may appear only once.",
+      "groupRange": "1 to 26 groups are possible.",
+      "stageUnused": "It is not yet decided who gets to “{stage}”. Add a rule.",
+      "tooManyRounds": "With {players} participants per table there are at most {max} rounds without repeating a pairing. You planned {rounds}.",
+      "groupsTooSmall": "{players} participants in {groups} groups are too few: each group needs at least two.",
+      "maxBelowPlaces": "Registration is limited to {max}, but the rules name {places} places.",
+      "deadlineAfterStart": "The registration deadline is after the start. Registration always ends with the first pairing."
+    }
   },
   "publicExport": {
     "export": "Export JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} has a round already, and its schedule counts {team}: a team moves between divisions only before either has a round. Delete the rounds first, or withdraw the team (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} is no other division of the same league season (a team tournament of the season, not a test copy): {team} cannot move there.",
       "ENCOUNTER_SETTINGS_LOCKED": "A round already exists, so the settings for several games per round are fixed.",
-      "KO_RESULT_RECALCULATE": "A match of round {roundNumber} gets another winner. Matches already played depend on it: {matches}"
+      "KO_RESULT_RECALCULATE": "A match of round {roundNumber} gets another winner. Matches already played depend on it: {matches}",
+      "ROUND_PHASES_LOCKED": "A round already exists, so the sections with their own format are fixed."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "The tournament is reopened and shown as running again, then the next round is paired.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Lost by forfeit on withdrawal (§ 8 (2))"
   },
   "encounter": {
-    "title": "Games per round",
+    "title": "Several games per pairing",
     "games": "Games per encounter",
     "gamesHelp": "1 = one game per round, as usual. With 2 to {max}, the two opponents play several games against each other in every round.",
     "mode": "Encounter mode",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Best of N: ends as soon as the encounter is decided",
     "drawsAllowed": "Draws allowed",
     "scoring": "Scoring in the table",
-    "scoring_GAMES": "Every single game scores",
-    "scoring_MATCH": "Only the overall result scores",
+    "scoring_GAMES": "Game points: every game counts, with its weight",
+    "scoring_MATCH": "Match points: only the overall result counts",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Overall result; equal points are split by game difference first",
     "pointsWin": "Points for a win",
     "pointsDraw": "Points for a draw",
@@ -7915,7 +8008,9 @@
     "withResults": "Print results entered so far",
     "place": "Placement",
     "printSlips": "Print board slips",
-    "slipsNone": "This round has no pairing for a board slip."
+    "slipsNone": "This round has no pairing for a board slip.",
+    "matchResult": "Overall result",
+    "matchSheet": "Match sheet"
   },
   "clubRating": {
     "title": "Club rating",
@@ -8036,12 +8131,12 @@
     "otherKind": "A team tournament can only be followed by a team tournament, an individual one by an individual one.",
     "notFinished": "This stage is not finished yet. The preview shows the current standings.",
     "changedMeanwhile": "Something has changed in the meantime. Please check the preview again.",
-    "intro": "Set up what comes after this tournament, for example final A and final B. Each stage has its own settings and pairings and can be changed until it has started.",
+    "intro": "Add what comes after this stage, for example finals A and B. All stages belong to the same tournament and share one page. Each stage has its own settings and pairings and can be changed until it has begun.",
     "groupCount": "Number of groups (1 = no groups)",
     "namePlaceholder": "Final A",
     "addStage": "Add stage",
     "started": "Started",
-    "deleteStage": "The stage is deleted with its settings.",
+    "deleteStage": "The stage is deleted with its settings, and so are the stages after it.",
     "rules": "Who goes where",
     "rulesHint": "Name only the places that go on. All others are eliminated. With groups, the place counts in each group.",
     "placeFrom": "Place",
@@ -8062,7 +8157,36 @@
     "nextStage": "Next stage",
     "expected": "Expected participants",
     "expectedHint": "This is how the stage would look by the current standings of “{stage}”. Every result can still change it.",
-    "expectedFixed": "The participants are final. Round 1 has not been paired yet."
+    "expectedFixed": "The participants are final. Round 1 has not been paired yet.",
+    "firstStage": "First stage",
+    "running": "in progress",
+    "finalTable": "Final table",
+    "toEnd": "to the end",
+    "onlyBest": "only the best",
+    "all": "all",
+    "bestHint": "With “only the best” you compare a place across all groups, for example the 10 best runners-up. Rules can be combined.",
+    "comparisonHint": "Compared by points scored out of points possible, then by tiebreaks. Places in the next stage: {count}.",
+    "pointsOfPossible": "Points / possible",
+    "notComparable": "Not counted because it cannot be compared between the groups: {tiebreaks}",
+    "drawHint": "Tie for the last places. Draw lots, or set who advances by hand below after a playoff.",
+    "drawLots": "Draw lots",
+    "bestOfPlace1": "Best group winners",
+    "bestOfPlace2": "Best group runners-up",
+    "bestOfPlace3": "Best third-placed",
+    "bestOfPlaces": "Best on place {places}",
+    "finalTableHint": "Everybody with their place in the whole tournament: first the finals in the order of the places they play for, then those eliminated in the first stage.",
+    "pointsThere": "Points there",
+    "groupMode": "Split",
+    "groupModes": {
+      "STRENGTH": "By rating (stronger players in group A)",
+      "MIXED": "Mixed, equally strong",
+      "MANUAL": "By hand"
+    },
+    "swissGroupsHint": "Each group is paired on its own and has its own table. The groups are fixed by the first pairing; until then the split follows the list of participants. Moving somebody makes it a split by hand.",
+    "groupOpen": "{count, plural, one {# person is} other {# people are}} not in a group yet. Round 1 can be paired once everybody has a group.",
+    "groupTooSmall": "Too few participants: {groups}. Every group needs at least two.",
+    "groupTooFewForRounds": "{groups}: too few opponents for {rounds} rounds. Plan fewer rounds or larger groups.",
+    "withoutGroup": "Without a group"
   },
   "waitlist": {
     "title": "Waiting list",
@@ -8523,5 +8647,108 @@
     "answer": "Answer",
     "count": "Count",
     "export": "Download as CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Classical",
+    "RAPID": "Rapid",
+    "BLITZ": "Blitz",
+    "title": "1-on-1 match",
+    "hint": "The sections are played in this order. The colours alternate over the whole match.",
+    "several": "Several formats in one match",
+    "section": "Section {n}",
+    "format": "Format",
+    "games": "Games",
+    "weight": "Weight",
+    "weightHelp": "The weight is the factor each game point counts with in the match. Always enter the normal result.",
+    "add": "Add section",
+    "remove": "Remove section {n}",
+    "unreadable": "The time control cannot be read. Write for example 15+10.",
+    "otherFormat": "{minutes} minutes per player count as {format}, not as the format you chose.",
+    "tooShort": "{minutes} minutes per player are too short even for blitz. Such games are not rated.",
+    "firstWhite": "White in game 1",
+    "first": "No. 1 of the starting list",
+    "second": "No. 2 of the starting list",
+    "draw": "Draw lots",
+    "level": "If the match is level",
+    "levelDraw": "The match ends in a draw",
+    "drawn": "Drawn",
+    "wins": "{name} wins",
+    "afterTiebreak": "{name} wins after the tiebreak",
+    "oneFormat": "One format only",
+    "edit": "Formats",
+    "encounterTitle": "Formats of the games in an encounter",
+    "allFormats": "All formats",
+    "files": "Rating files by format",
+    "filesIntro": "Each file holds only the games of one format, with unweighted results and the rating of that format. Forfeits, Armageddon and tiebreak games are left out.",
+    "noFiles": "There are no games for a rating file yet.",
+    "download": "Download",
+    "unrated": "Without a FIDE rating in this format: {names}. FIDE rates a match only if both players have one.",
+    "waiver": "A FIDE exemption was requested",
+    "waiverHelp": "Games played after a match was decided: {count}. FIDE rates them only if this was requested beforehand. Without the tick they are left out of the file.",
+    "zip": "All as ZIP",
+    "start": "Start match",
+    "finish": "Finish match",
+    "nextGame": "On to the tiebreak",
+    "player": "Player {n}",
+    "rounds": "Rounds",
+    "fair": "Automatically fair",
+    "fairHelp": "Every format then decides the same share: the highest number of games of any format ({most}) is divided by the number of games of the format. You can adjust the values afterwards.",
+    "fairApplied": "Applied"
+  },
+  "roundPhases": {
+    "title": "Sections with their own format",
+    "several": "Play the rounds in several formats",
+    "hint": "The sections follow one another, for example 5 rounds of rapid, then 5 rounds of blitz. Every section has its own table. In the overall table its points count times the weight, and only that table decides who advances.",
+    "lastSection": "The last section lasts until the end, even if more rounds are played than entered here.",
+    "pairing": "Pairing from the second section on",
+    "pairing_overall": "By the overall standings",
+    "pairing_restart": "Every section starts from zero",
+    "pairingHelp": "In both cases, players who have already met are not paired again as long as other pairings exist.",
+    "lockedHint": "A round already exists, so the sections are fixed.",
+    "issue_rounds": "The sections have more rounds than the tournament. Raise the number of rounds or shorten a section.",
+    "issue_encounter": "Sections with their own format cannot be combined with several games per pairing. Set the formats per pairing there instead.",
+    "issue_fideMode": "FIDE mode has one time control for all rounds.",
+    "issue_acceleration": "Sections with their own format cannot be combined with accelerated pairings.",
+    "issue_onlinePlay": "Online play has one time control for all rounds and cannot be combined with sections.",
+    "range": "Rounds {from}–{to}",
+    "rangeOne": "Round {from}",
+    "overall": "Overall table",
+    "tables": "Tables of the sections",
+    "tablesHint": "Each of these tables counts only the rounds of its section, without the weight. Only the overall table decides who advances.",
+    "overallHint": "Overall table with weighted points: {formats}."
+  },
+  "clubJoin": {
+    "request": "Ask to join",
+    "message": "Message to the club (optional)",
+    "sent": "Request sent",
+    "sentAt": "Sent on {date}. You will be notified as soon as the club has decided.",
+    "withdraw": "Withdraw request",
+    "member": "You are a member of this club.",
+    "declined": "Your last request was declined. You can ask again.",
+    "signIn": "Sign in to ask to join",
+    "noManager": "Nobody is responsible for this club here yet, so you cannot ask to join.",
+    "title": "Join requests",
+    "open": "{count, plural, one {# open join request} other {# open join requests}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "asMember": "Admit as",
+    "newMember": "New member",
+    "errors": {
+      "closed": "This request is no longer open. It was withdrawn or already decided.",
+      "pending": "You have already sent this club a request.",
+      "member": "You are already a member of this club.",
+      "tooMany": "You have sent many requests in a short time. Please try again later.",
+      "memberTaken": "This member is already linked to an account. Please choose another one."
+    },
+    "mail": {
+      "requestSubject": "{name} wants to join {club}",
+      "requestBody": "Accept or decline the request in the club's member administration.",
+      "requestButton": "View request",
+      "acceptedSubject": "You are now a member of {club}",
+      "acceptedBody": "{club} has accepted your request to join.",
+      "acceptedButton": "Go to the club",
+      "declinedSubject": "Your request to join {club}",
+      "declinedBody": "{club} has declined your request to join."
+    }
   }
 }

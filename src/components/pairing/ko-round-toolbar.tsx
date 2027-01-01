@@ -16,6 +16,7 @@ export function KoRoundToolbar({
   tournamentId,
   rounds,
   tabSuffix = {},
+  match,
   extra,
   selectedRoundId,
   editableRounds,
@@ -47,6 +48,8 @@ export function KoRoundToolbar({
   rounds: readonly KoRoundInfo[];
   /** A second name of a tab, by its round's id: the match for third place beside the final, the lower bracket's round beside the upper one's. */
   tabSuffix?: Readonly<Record<string, string>>;
+  /** A 1-against-1 match: no round tabs, no round made by hand; `over`: decided, `completed`: the tournament is over. */
+  match?: { over: boolean; completed: boolean } | null;
   /** Beside the round's actions: the games per round. */
   extra?: React.ReactNode;
   selectedRoundId: string | null;
@@ -84,6 +87,7 @@ export function KoRoundToolbar({
 }) {
   const t = useTranslations("pairing");
   const tk = useTranslations("knockout");
+  const tm = useTranslations("matchFormat");
 
   return (
     <div
@@ -96,7 +100,7 @@ export function KoRoundToolbar({
       }}
     >
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-        {rounds.map((r) => (
+        {!match && rounds.map((r) => (
           <button
             key={r.id}
             type="button"
@@ -163,7 +167,7 @@ export function KoRoundToolbar({
               `: ${buildKoRoundLabel({ koBracketType: round.koBracketType ?? null, koRoundIndex: round.koRoundIndex ?? 0, koTiebreakStage: null }, totalKoRounds, tk, double)}`}
           </button>
         ))}
-        {!stageAction && !generationSuppressed && !readOnly && (
+        {!match && !stageAction && !generationSuppressed && !readOnly && (
           <button
             type="button"
             className="bg-btn ghost sm"
@@ -176,7 +180,7 @@ export function KoRoundToolbar({
           </button>
         )}
         {/* Pairing preview (docs/plans/arbiter-flexibility.md, Phase 5). */}
-        {!stageAction && !generationSuppressed && !readOnly && canGenerateNext && (
+        {!match && !stageAction && !generationSuppressed && !readOnly && canGenerateNext && (
           <button
             type="button"
             className="bg-btn ghost sm"
@@ -188,7 +192,7 @@ export function KoRoundToolbar({
           </button>
         )}
         {stageAction ??
-          (!generationSuppressed && !readOnly && canGenerateNext && (
+          (!generationSuppressed && !readOnly && canGenerateNext && !match?.completed && (
             <button
               type="button"
               className="bg-btn acc"
@@ -197,6 +201,8 @@ export function KoRoundToolbar({
             >
               {generating
                 ? t("generating")
+                : match
+                  ? tm(rounds.length === 0 ? "start" : match.over ? "finish" : "nextGame")
                 : rounds.length === 0
                   ? t("generateFirstRound")
                   : t("generateNextRound")}

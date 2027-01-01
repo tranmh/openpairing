@@ -312,6 +312,9 @@ enum KoTiebreakPolicy {
   BLITZ_ARMAGEDDON
   // 2-game rapid block, then 2-game blitz, then Armageddon (FIDE World Cup style).
   FIDE_FULL
+  // A level match stays level: nobody wins (1-against-1 match only,
+  // `Tournament.isMatch`).
+  DRAW
 }
 
 enum KoTiebreakStage {
@@ -626,6 +629,7 @@ model User {
   squadEntriesApproved   SquadEntry[]             @relation("SquadEntryApprover")
   clubOfficials          ClubOfficial[]
   clubMemberships        ClubMember[]
+  clubJoinRequests       ClubJoinRequest[]
   teamOfficials          TeamOfficial[]
   offlineActivities     OfflineActivity[]
   offlineUserStats      OfflineUserStatDaily[]
@@ -939,6 +943,24 @@ model Tournament {
   koRoundGames             Json?
   // Every regular game of a match is played, also after it is decided.
   koPlayAllGames           Boolean             @default(false)
+  // 1-against-1 match (docs/plans/match-formats.md): a knockout of exactly two
+  // players, one round. `matchFirstWhite`: FIRST | SECOND (by starting rank) | DRAW (by lot).
+  isMatch                  Boolean             @default(false)
+  matchFirstWhite          String              @default("FIRST")
+  // The sections of a match, JSON text `[{ format, timeControl, games, weight }]`
+  // (src/lib/match-format/sections.ts). NULL = one format, every game counts 1.
+  // `koRoundSections`: single bracket rounds that differ, keyed as `koRoundGames`.
+  // `encounterSections`: the same for the encounters of a Swiss round.
+  matchSections            String?
+  koRoundSections          String?
+  encounterSections        String?
+  // Several games per pairing also in round robin and WAM rounds. Set with
+  // round 1; false on tournaments from before (there only the Swiss rounds).
+  encounterInSchedule      Boolean             @default(false)
+  // The rounds in sections with a format and a weight each, JSON text
+  // `{ sections: [{ format, timeControl, rounds, weight }], restart }`
+  // (src/lib/round-phases/phases.ts). NULL = one format for all rounds.
+  roundPhases              String?
   // Armageddon by bidding: both players bid a time for Black (at most
   // koArmageddonMaxSeconds), the lower bid has Black with it and the draw odds.
   koArmageddonBidding      Boolean             @default(false)
@@ -1138,6 +1160,8 @@ model Tournament {
   followUps       TournamentFollowUp[]    @relation("FollowUpSource")
   followUpOf      TournamentFollowUp?     @relation("FollowUpTarget")
   followUpPlan    TournamentFollowUpPlan?
+  // Every further stage of this main tournament, direct or not (docs/plans/one-tournament-stages-weights-profile.md).
+  stageLinks      TournamentFollowUp[]    @relation("MainTournament")
   tiebreakConfigs TiebreakConfig[]
   categoryConfigs CategoryConfig[]
   roundSchedules  RoundSchedule[]
@@ -1430,6 +1454,7 @@ model LeagueClub {
   invites       LeagueInvite[]
   // The club's own rating (docs/plans/club-rating.md).
   members            ClubMember[]
+  joinRequests       ClubJoinRequest[]
   ratingSettings     ClubRatingSettings?
   ratingTournaments  ClubTournament[]
   memberGames        ClubGame[]
@@ -1502,6 +1527,31 @@ model ClubMember {
   userId     String?
   whiteGames ClubGame[] @relation("ClubGameWhite")
   blackGames ClubGame[] @relation("ClubGameBlack")
+
+  @@unique([clubId, userId])
+  @@index([userId])
+}
+
+enum ClubJoinStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  WITHDRAWN
+}
+
+// An account's request to join a club. One row per club and account: asking
+// again opens the same row, so there is never more than one open request.
+model ClubJoinRequest {
+  id          String         @id @default(cuid())
+  message     String?
+  status      ClubJoinStatus @default(PENDING)
+  requestedAt DateTime       @default(now())
+  decidedAt   DateTime?
+
+  club   LeagueClub @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  clubId String
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
 
   @@unique([clubId, userId])
   @@index([userId])
@@ -1712,6 +1762,12 @@ model Pairing {
   // colour they had in that game. NULL = no game entered / an ordinary pairing.
   // `result` stays NOT_PLAYED until the encounter is over, then holds its outcome.
   encounterResults Json?
+  // The section of a match this game belongs to (docs/plans/match-formats.md):
+  // its format, time control and the factor its points count with in the match
+  // score. NULL = the tournament's format, factor 1.
+  gameFormat      TimeControlType?
+  gameTimeControl String?
+  gameWeight      Float?
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
@@ -1747,6 +1803,12 @@ model TeamPairing {
   matchNumber   Int
   koBracketSlot Int?
   koMatchNumber Int?
+  // The section of a match this game belongs to (docs/plans/match-formats.md):
+  // its format, time control and the factor its points count with in the match
+  // score. NULL = the tournament's format, factor 1.
+  gameFormat      TimeControlType?
+  gameTimeControl String?
+  gameWeight      Float?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -3709,8 +3771,9 @@ model PushFollow {
   @@index([teamId])
 }
 
-/// A further stage (a final) of a tournament: a tournament of its own that
-/// takes its entrants from the source's table.
+/// A further stage (a final) of a tournament: a row of Tournament that takes
+/// its entrants from the source's table and belongs to the main tournament
+/// (docs/plans/one-tournament-stages-weights-profile.md). Shown inside it only.
 model TournamentFollowUp {
   id        String    @id @default(cuid())
   /// Order of the finals of one source.
@@ -3719,13 +3782,22 @@ model TournamentFollowUp {
   filledAt  DateTime?
   /// Who came from the source: { source entrant id: entrant id here }.
   entrants  Json      @default("{}")
+  /// The stage's number in the main tournament, whose first stage is 1: the public address is "<main slug>~<number>".
+  number    Int
+  /// The address the stage had as a tournament of its own; redirects.
+  formerSlug String?  @unique
+  /// Boards before this stage's first one: stages played at the same time never share a board. Null: counts from 1.
+  boardOffset Int?
   createdAt DateTime  @default(now())
 
+  main     Tournament @relation("MainTournament", fields: [mainId], references: [id], onDelete: Cascade)
+  mainId   String
   source   Tournament @relation("FollowUpSource", fields: [sourceId], references: [id], onDelete: Cascade)
   sourceId String
   target   Tournament @relation("FollowUpTarget", fields: [targetId], references: [id], onDelete: Cascade)
   targetId String     @unique
 
+  @@unique([mainId, number])
   @@index([sourceId, position])
 }
 

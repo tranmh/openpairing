@@ -283,7 +283,8 @@
     "surveyAlready": "Für diese Person liegt bereits eine Antwort vor.",
     "surveyNotYours": "Nur Teilnehmer des Turniers können antworten.",
     "surveyFixed": "Es gibt bereits Antworten. Die Fragen lassen sich nicht mehr ändern.",
-    "surveyTooFew": "Ergebnisse gibt es erst ab {min} Antworten."
+    "surveyTooFew": "Ergebnisse gibt es erst ab {min} Antworten.",
+    "registrationStageStarted": "Die zweite Stufe hat begonnen; Anmeldungen sind nicht mehr möglich."
   },
   "errorPage": {
     "title": "Etwas ist schiefgelaufen",
@@ -859,7 +860,8 @@
     "swiss": "Schweizer System",
     "roundRobin": "Rundenturnier",
     "swissTeams": "Schweizer Mannschaft",
-    "rrTeams": "Rundenturnier Mannschaft"
+    "rrTeams": "Rundenturnier Mannschaft",
+    "MATCH": "1-gegen-1-Match"
   },
   "timeControlType": {
     "STANDARD": "Standard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Alle Plätze sind vergeben. Sie können sich auf die Warteliste setzen; dort stehen zurzeit {count}. Wird ein Platz frei, rücken Sie automatisch nach und erhalten eine E-Mail.",
     "waitlistPlace": "Sie stehen auf der Warteliste, Platz {place}.",
     "joinWaitlist": "Auf die Warteliste setzen",
-    "promotionMailFailed": "Nachgerückt, aber die E-Mail an {email} kam nicht an. Bitte sagen Sie der Person selbst Bescheid."
+    "promotionMailFailed": "Nachgerückt, aber die E-Mail an {email} kam nicht an. Bitte sagen Sie der Person selbst Bescheid.",
+    "stageStartedHint": "Die Anmeldung ist geschlossen: Die nächste Stufe des Turniers hat begonnen."
   },
   "profileClaim": {
     "pageTitle": "Profil beanspruchen",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} Tage",
       "hint": "Wertungsgewinn der letzten {days} Tage: {previous} → {current}. Zur Bestenliste der größten Wertungssprünge."
-    }
+    },
+    "tabs": {
+      "label": "Bereiche des Profils",
+      "statistics": "Statistiken"
+    },
+    "placeColumn": "Platz",
+    "pointsColumn": "Punkte",
+    "placeOf": "{place} von {total}",
+    "placeInGroup": "{place} von {total} in {group}",
+    "placeTeam": "Mannschaft: {place} von {total}",
+    "running": "läuft noch",
+    "gamesHint": "Hier stehen alle Partien, deren Züge vorliegen und die bestätigt sind.",
+    "noGames": "Es gibt noch keine Partien zum Nachspielen.",
+    "noMatchingGames": "Keine Partie passt zu diesen Filtern.",
+    "all": "Alle",
+    "opponentFilter": "Gegner",
+    "colourFilter": "Farbe",
+    "formatFilter": "Format",
+    "resultColumn": "Ergebnis",
+    "filter": "Filtern",
+    "resetFilter": "Filter zurücksetzen",
+    "replay": "Nachspielen",
+    "backToList": "Zurück zur Liste",
+    "allPgn": "{count, plural, one {# Partie} other {# Partien}} als PGN"
   },
   "playerCompare": {
     "title": "Spielervergleich",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Ein Stichkampf wurde schon gespielt. Die Zahl der Partien lässt sich nicht mehr ändern.",
     "koGamesPlayed": "Eine Partie nach Partie {games} hat schon ein Ergebnis. Löschen Sie es zuerst.",
     "koSplitNeedsTwoPerBracket": "Jedes Bracket braucht zum Start mindestens zwei Spieler. Ändern Sie die Aufteilung oder lassen Sie alle im Upper Bracket starten.",
-    "bracketStartsLocked": "Die Aufteilung ist seit der Auslosung von Runde 1 festgelegt."
+    "bracketStartsLocked": "Die Aufteilung ist seit der Auslosung von Runde 1 festgelegt.",
+    "matchNeedsTwoPlayers": "Ein 1-gegen-1-Match hat genau zwei Spieler.",
+    "matchSectionsConfirm": "In diesem Match gibt es schon Ergebnisse. Mit anderen Abschnitten können sich Punktestand und Sieger ändern. Die Ergebnisse bleiben erhalten. Fortfahren?",
+    "encounterSectionsCount": "Die Abschnitte müssen zusammen so viele Partien haben wie eine Begegnung.",
+    "encounterSectionsPlayed": "Zu einer Partie, die wegfallen würde, gibt es schon ein Ergebnis.",
+    "noFormatGames": "In diesem Format gibt es keine Partien für eine Auswertungsdatei.",
+    "swissGroupMissing": "{count, plural, one {# Person ist} other {# Personen sind}} noch in keiner Gruppe: {names}. Teilen Sie sie auf der Seite „Stufen“ zu.",
+    "swissGroupTooSmall": "{group} hat weniger als zwei Teilnehmer. Ändern Sie die Aufteilung auf der Seite „Stufen“.",
+    "roundPhasesLockedAfterRound1": "Es gibt bereits eine Runde, deshalb sind die Abschnitte mit eigenem Format festgelegt."
   },
   "stagesApi": {
     "arbiterMustResolve": "Die Teilnehmer an der Schnittstelle sind in Punkten und allen Feinwertungen gleich. Wählen Sie die Aufsteiger manuell aus.",
@@ -4656,12 +4690,12 @@
     "suggestedRounds": "Vorschlag: {rounds, plural, one {# Runde} other {# Runden}} für {players} Teilnehmer",
     "step": {
       "type": {
-        "label": "Typ",
-        "title": "Turniertyp",
-        "subtitle": "Wählen Sie das Format. Es bestimmt die weitere Einrichtung."
+        "label": "Modus und Stufen",
+        "title": "Modus und Stufen",
+        "subtitle": "Wählen Sie, wie gespielt wird. Für ein einfaches Turnier genügen Modus und Runden."
       },
       "basics": {
-        "label": "Basis",
+        "label": "Grunddaten",
         "title": "Grunddaten",
         "subtitle": "Geben Sie dem Turnier einen Namen und den Zeitraum."
       },
@@ -4671,14 +4705,19 @@
         "subtitle": "Wie die Partien angesetzt werden."
       },
       "scoring": {
-        "label": "Wertung",
-        "title": "Wertung & Rating",
-        "subtitle": "Punkte, Paarungsgrundlage und Wertung."
+        "label": "Formate und Gewichtung",
+        "title": "Formate und Gewichtung",
+        "subtitle": "Ein Format für alle Partien ist die Regel. Mehrere Formate schalten Sie hier bei Bedarf ein."
       },
       "review": {
-        "label": "Prüfen",
-        "title": "Prüfen & erstellen",
-        "subtitle": "Prüfen Sie die wichtigsten Angaben und erstellen Sie das Turnier."
+        "label": "Zusammenfassung",
+        "title": "Zusammenfassung",
+        "subtitle": "Prüfen Sie den ganzen Ablauf und erstellen Sie das Turnier."
+      },
+      "registration": {
+        "label": "Anmeldung",
+        "title": "Anmeldung",
+        "subtitle": "Legen Sie fest, ob sich Spieler online anmelden können."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Jeder gegen jeden zwischen Mannschaften an mehreren Brettern.",
       "WAM": "Gruppiertes Turnier mit Wertung über mehrere Bretter.",
       "KNOCKOUT": "K.-o.-Baum mit einfacher oder doppelter Eliminierung für Spieler.",
-      "KNOCKOUT_TEAM": "K.-o.-Baum mit einfacher Eliminierung zwischen Mannschaften."
+      "KNOCKOUT_TEAM": "K.-o.-Baum mit einfacher Eliminierung zwischen Mannschaften.",
+      "MATCH": "Ein Match zwischen zwei Spielern über mehrere Partien, auch in mehreren Formaten."
     },
-    "moreStages": "Es folgen weitere Stufen, zum Beispiel Endrunden nach einer Gruppenphase. Sie legen sie nach dem Erstellen an."
+    "saveDraft": "Als Entwurf speichern",
+    "draftSaved": "Der Entwurf ist gespeichert und nicht öffentlich. Veröffentlichen Sie ihn in den Einstellungen unter „Sichtbarkeit“.",
+    "restored": "Ihre letzten Eingaben sind noch da.",
+    "startOver": "Neu beginnen",
+    "advanced": "Erweiterte Einstellungen",
+    "fixFirst": "Bitte korrigieren Sie zuerst die markierten Angaben.",
+    "stagesPartly": "Das Turnier ist angelegt, aber nicht alle Stufen konnten gespeichert werden. Bitte prüfen Sie sie hier.",
+    "stages": {
+      "title": "Weitere Stufen",
+      "hint": "Nach der Grundstufe können eine oder mehrere Endrunden folgen, auch gleichzeitig. Ihre Einstellungen, zum Beispiel eigene Formate, ändern Sie nach dem Erstellen auf der Seite „Stufen“.",
+      "add": "Endrunde hinzufügen",
+      "defaultName": "Endrunde {letter}",
+      "groups": "Anzahl der Gruppen in der Grundstufe (1 = keine Gruppen)",
+      "remove": "{name} entfernen"
+    },
+    "flow": {
+      "title": "Ablauf",
+      "first": "Grundstufe",
+      "only": "Turnier",
+      "groups": "{count} Gruppen",
+      "advance": "Hierher kommen: {who}",
+      "places": "Platz {places}",
+      "placesInGroup": "Platz {places} jeder Gruppe",
+      "best": "die {count} Besten auf Platz {places} im Gruppenvergleich",
+      "fromPlace": "{from} bis zum Ende",
+      "restOut": "Alle anderen scheiden nach der Grundstufe aus."
+    },
+    "registrationOff": "Keine Online-Anmeldung",
+    "registrationOn": "Online-Anmeldung offen",
+    "registrationUntil": "bis {date}",
+    "registrationMax": "höchstens {count}",
+    "error": {
+      "name": "Bitte geben Sie dem Turnier einen Namen.",
+      "dateTo": "Das Ende liegt vor dem Beginn. Bitte ändern Sie eines der beiden Daten.",
+      "rounds": "Bitte geben Sie eine Rundenzahl von 1 bis 99 an.",
+      "boardCount": "Bitte geben Sie hier eine ganze Zahl ab 1 an.",
+      "registrationDeadline": "Dieser Anmeldeschluss ist kein gültiges Datum.",
+      "registrationMaxPlayers": "Bitte geben Sie eine ganze Zahl ab 1 an oder lassen Sie das Feld leer.",
+      "federation": "Bitte geben Sie das Land mit drei Buchstaben an, zum Beispiel GER.",
+      "points": "Bitte geben Sie eine Punktzahl zwischen 0 und 1 an.",
+      "other": "Diese Angabe passt nicht. Bitte prüfen Sie sie."
+    },
+    "issue": {
+      "stageName": "Jede Endrunde braucht einen Namen.",
+      "ruleRange": "Bei einer Regel fehlt ein Platz, oder der zweite Platz liegt vor dem ersten.",
+      "overlap": "Platz {places} ist zwei Endrunden zugeordnet. Jeder Platz darf nur einmal vorkommen.",
+      "groupRange": "Möglich sind 1 bis 26 Gruppen.",
+      "stageUnused": "Für „{stage}“ steht noch nicht fest, wer dorthin kommt. Fügen Sie eine Regel hinzu.",
+      "tooManyRounds": "Mit {players} Teilnehmern je Tabelle gibt es ohne Wiederholung höchstens {max} Runden. Sie haben {rounds} geplant.",
+      "groupsTooSmall": "{players} Teilnehmer in {groups} Gruppen sind zu wenige: Jede Gruppe braucht mindestens zwei.",
+      "maxBelowPlaces": "Die Anmeldung ist auf {max} begrenzt, die Regeln nennen aber {places} Plätze.",
+      "deadlineAfterStart": "Der Anmeldeschluss liegt nach dem Turnierbeginn. Mit der ersten Auslosung endet die Anmeldung auf jeden Fall."
+    }
   },
   "publicExport": {
     "export": "Export JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} hat schon eine Runde, und ihr Spielplan zählt {team}: eine Mannschaft wechselt die Staffel nur, solange keine der beiden eine Runde hat. Zuerst die Runden löschen oder die Mannschaft zurückziehen (SVW-WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} ist keine andere Staffel derselben Saison (ein Mannschaftsturnier der Saison, keine Testkopie): {team} kann nicht dorthin wechseln.",
       "ENCOUNTER_SETTINGS_LOCKED": "Es gibt bereits eine Runde, deshalb sind die Einstellungen für mehrere Spiele pro Runde festgelegt.",
-      "KO_RESULT_RECALCULATE": "Ein Match aus Runde {roundNumber} bekommt einen anderen Sieger. Davon hängen Matches ab, die schon gespielt sind: {matches}"
+      "KO_RESULT_RECALCULATE": "Ein Match aus Runde {roundNumber} bekommt einen anderen Sieger. Davon hängen Matches ab, die schon gespielt sind: {matches}",
+      "ROUND_PHASES_LOCKED": "Es gibt bereits eine Runde, deshalb sind die Abschnitte mit eigenem Format festgelegt."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Das Turnier wird wieder geöffnet und erscheint wieder als laufend, danach wird die nächste Runde ausgelost.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Kampflos verloren nach Rückzug (§ 8 (2))"
   },
   "encounter": {
-    "title": "Spiele pro Runde",
+    "title": "Mehrere Partien je Begegnung",
     "games": "Spiele pro Begegnung",
     "gamesHelp": "1 = ein Spiel pro Runde wie gewohnt. Bei 2 bis {max} tragen die beiden Gegner in jeder Runde mehrere Spiele gegeneinander aus.",
     "mode": "Modus der Begegnung",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Best-of-N: endet, sobald die Begegnung entschieden ist",
     "drawsAllowed": "Unentschieden erlaubt",
     "scoring": "Wertung in der Tabelle",
-    "scoring_GAMES": "Jedes Einzelspiel gibt Punkte",
-    "scoring_MATCH": "Nur das Gesamtergebnis gibt Punkte",
+    "scoring_GAMES": "Partiepunkte: jede Partie zählt, mit ihrer Gewichtung",
+    "scoring_MATCH": "Matchpunkte: nur das Gesamtergebnis zählt",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Gesamtergebnis, bei Punktgleichheit zuerst die Differenz der Einzelspiele",
     "pointsWin": "Punkte für Sieg",
     "pointsDraw": "Punkte für Unentschieden",
@@ -7915,7 +8008,9 @@
     "withResults": "Vorhandene Ergebnisse mitdrucken",
     "place": "Platzierung",
     "printSlips": "Tischzettel drucken",
-    "slipsNone": "In dieser Runde ist keine Paarung für einen Tischzettel vorhanden."
+    "slipsNone": "In dieser Runde ist keine Paarung für einen Tischzettel vorhanden.",
+    "matchResult": "Gesamtergebnis",
+    "matchSheet": "Matchblatt"
   },
   "clubRating": {
     "title": "Vereins-Elo",
@@ -8036,12 +8131,12 @@
     "otherKind": "Auf ein Mannschaftsturnier folgt nur ein Mannschaftsturnier, auf ein Einzelturnier nur ein Einzelturnier.",
     "notFinished": "Diese Stufe ist noch nicht beendet. Die Vorschau zeigt den aktuellen Stand.",
     "changedMeanwhile": "Inzwischen hat sich etwas geändert. Bitte prüfen Sie die Vorschau noch einmal.",
-    "intro": "Legen Sie an, was nach diesem Turnier kommt, zum Beispiel Endrunde A und B. Jede Stufe hat ihre eigenen Einstellungen und Paarungen und lässt sich ändern, bis sie begonnen hat.",
+    "intro": "Legen Sie an, was nach dieser Stufe kommt, zum Beispiel Endrunde A und B. Alle Stufen gehören zum selben Turnier, mit einer gemeinsamen Seite. Jede Stufe hat ihre eigenen Einstellungen und Paarungen und lässt sich ändern, bis sie begonnen hat.",
     "groupCount": "Anzahl der Gruppen (1 = keine Gruppen)",
     "namePlaceholder": "Endrunde A",
     "addStage": "Stufe hinzufügen",
     "started": "Begonnen",
-    "deleteStage": "Die Stufe wird mit ihren Einstellungen gelöscht.",
+    "deleteStage": "Die Stufe wird mit ihren Einstellungen gelöscht, ebenso die Stufen danach.",
     "rules": "Wer kommt wohin",
     "rulesHint": "Nennen Sie nur die Plätze, die weiterkommen. Alle anderen scheiden aus. Gibt es Gruppen, zählt der Platz in jeder Gruppe.",
     "placeFrom": "Platz",
@@ -8062,7 +8157,36 @@
     "nextStage": "Nächste Stufe",
     "expected": "Voraussichtliche Teilnehmer",
     "expectedHint": "So sähe diese Stufe nach dem aktuellen Stand von „{stage}“ aus. Jedes Ergebnis kann das noch ändern.",
-    "expectedFixed": "Die Teilnehmer stehen fest. Runde 1 ist noch nicht ausgelost."
+    "expectedFixed": "Die Teilnehmer stehen fest. Runde 1 ist noch nicht ausgelost.",
+    "firstStage": "Grundstufe",
+    "running": "läuft",
+    "finalTable": "Abschlusstabelle",
+    "toEnd": "bis Ende",
+    "onlyBest": "nur die besten",
+    "all": "alle",
+    "bestHint": "Mit „nur die besten“ vergleichen Sie einen Platz über alle Gruppen hinweg, zum Beispiel die 10 besten Gruppenzweiten. Mehrere Regeln lassen sich kombinieren.",
+    "comparisonHint": "Verglichen wird der Anteil der erreichten an den möglichen Punkten, danach die Feinwertung. Plätze für die nächste Stufe: {count}.",
+    "pointsOfPossible": "Punkte / möglich",
+    "notComparable": "Nicht gewertet, weil zwischen den Gruppen nicht vergleichbar: {tiebreaks}",
+    "drawHint": "Gleichstand um die letzten Plätze. Losen Sie, oder legen Sie nach einem Stichkampf unten von Hand fest, wer weiterkommt.",
+    "drawLots": "Losen",
+    "bestOfPlace1": "Beste Gruppenerste",
+    "bestOfPlace2": "Beste Gruppenzweite",
+    "bestOfPlace3": "Beste Gruppendritte",
+    "bestOfPlaces": "Beste auf Platz {places}",
+    "finalTableHint": "Alle Teilnehmer mit dem Platz, den sie im ganzen Turnier erreicht haben. Erst kommen die Endrunden in der Reihenfolge ihrer Plätze, danach alle, die in der Grundstufe ausgeschieden sind.",
+    "pointsThere": "Punkte dort",
+    "groupMode": "Aufteilung",
+    "groupModes": {
+      "STRENGTH": "Nach Wertungszahl (Stärkere in Gruppe A)",
+      "MIXED": "Gleich stark gemischt",
+      "MANUAL": "Von Hand"
+    },
+    "swissGroupsHint": "Jede Gruppe wird für sich gepaart und hat eine eigene Tabelle. Die Gruppen stehen mit der ersten Auslosung fest; bis dahin folgt die Aufteilung der Teilnehmerliste. Wenn Sie jemanden verschieben, gilt die Aufteilung als von Hand.",
+    "groupOpen": "{count, plural, one {# Person ist} other {# Personen sind}} noch in keiner Gruppe. Die erste Runde kann erst ausgelost werden, wenn alle zugeteilt sind.",
+    "groupTooSmall": "Zu wenige Teilnehmer: {groups}. Jede Gruppe braucht mindestens zwei.",
+    "groupTooFewForRounds": "{groups}: zu wenige Gegner für {rounds} Runden. Planen Sie weniger Runden oder größere Gruppen.",
+    "withoutGroup": "Ohne Gruppe"
   },
   "waitlist": {
     "title": "Warteliste",
@@ -8523,5 +8647,108 @@
     "answer": "Antwort",
     "count": "Anzahl",
     "export": "Als CSV herunterladen"
+  },
+  "matchFormat": {
+    "STANDARD": "Klassisch",
+    "RAPID": "Rapid",
+    "BLITZ": "Blitz",
+    "title": "1-gegen-1-Match",
+    "hint": "Die Abschnitte werden in dieser Reihenfolge gespielt. Die Farben wechseln über das ganze Match.",
+    "several": "Mehrere Formate in einem Match",
+    "section": "Abschnitt {n}",
+    "format": "Format",
+    "games": "Partien",
+    "weight": "Gewichtung",
+    "weightHelp": "Die Gewichtung ist der Faktor, mit dem jeder Partiepunkt im Match zählt. Eingegeben wird immer das normale Ergebnis.",
+    "add": "Abschnitt hinzufügen",
+    "remove": "Abschnitt {n} entfernen",
+    "unreadable": "Die Bedenkzeit ist nicht lesbar. Schreiben Sie zum Beispiel 15+10.",
+    "otherFormat": "{minutes} Minuten je Spieler gelten als {format}, nicht als das gewählte Format.",
+    "tooShort": "{minutes} Minuten je Spieler sind auch für Blitz zu kurz. Solche Partien werden nicht gewertet.",
+    "firstWhite": "Weiß in Partie 1",
+    "first": "Nr. 1 der Startliste",
+    "second": "Nr. 2 der Startliste",
+    "draw": "Auslosen",
+    "level": "Bei Gleichstand",
+    "levelDraw": "Das Match endet unentschieden",
+    "drawn": "Unentschieden",
+    "wins": "{name} gewinnt",
+    "afterTiebreak": "{name} gewinnt nach Stichkampf",
+    "oneFormat": "Nur ein Format",
+    "edit": "Formate",
+    "encounterTitle": "Formate der Partien je Begegnung",
+    "allFormats": "Alle Formate",
+    "files": "Auswertungsdateien je Format",
+    "filesIntro": "Jede Datei enthält nur die Partien eines Formats, mit ungewichteten Ergebnissen und der Wertungszahl dieses Formats. Kampflose Partien, Armageddon und Stichpartien sind nicht enthalten.",
+    "noFiles": "Es gibt noch keine Partien für eine Auswertungsdatei.",
+    "download": "Herunterladen",
+    "unrated": "Ohne FIDE-Wertungszahl in diesem Format: {names}. Die FIDE wertet ein Match nur, wenn beide Spieler eine haben.",
+    "waiver": "FIDE-Ausnahme wurde beantragt",
+    "waiverHelp": "Partien nach der Entscheidung eines Matches: {count}. Die FIDE wertet sie nur, wenn das vorher beantragt wurde. Ohne Haken fehlen sie in der Datei.",
+    "zip": "Alle als ZIP",
+    "start": "Match starten",
+    "finish": "Match abschließen",
+    "nextGame": "Weiter zum Stichkampf",
+    "player": "Spieler {n}",
+    "rounds": "Runden",
+    "fair": "Automatisch fair",
+    "fairHelp": "Jedes Format entscheidet dann gleich viel: Die höchste Partienzahl aller Formate ({most}) wird durch die Partienzahl des Formats geteilt. Sie können die Werte danach anpassen.",
+    "fairApplied": "Übernommen"
+  },
+  "roundPhases": {
+    "title": "Abschnitte mit eigenem Format",
+    "several": "Runden in mehreren Formaten spielen",
+    "hint": "Die Abschnitte folgen aufeinander, zum Beispiel 5 Runden Rapid, dann 5 Runden Blitz. Jeder Abschnitt hat eine eigene Tabelle. In der Gesamttabelle zählen seine Punkte mal der Gewichtung, und nur sie entscheidet über das Weiterkommen.",
+    "lastSection": "Der letzte Abschnitt dauert bis zum Ende, auch wenn mehr Runden gespielt werden als hier eingetragen.",
+    "pairing": "Auslosung ab dem zweiten Abschnitt",
+    "pairing_overall": "Nach dem Gesamtstand",
+    "pairing_restart": "Jeder Abschnitt beginnt bei null",
+    "pairingHelp": "Wer schon gegeneinander gespielt hat, trifft in beiden Fällen nicht noch einmal aufeinander, solange es andere Paarungen gibt.",
+    "lockedHint": "Es gibt bereits eine Runde, deshalb sind die Abschnitte festgelegt.",
+    "issue_rounds": "Die Abschnitte haben zusammen mehr Runden als das Turnier. Erhöhen Sie die Rundenzahl oder kürzen Sie einen Abschnitt.",
+    "issue_encounter": "Abschnitte mit eigenem Format lassen sich nicht mit mehreren Partien je Begegnung kombinieren. Dort stellen Sie die Formate je Begegnung ein.",
+    "issue_fideMode": "Im FIDE-Modus gilt eine Bedenkzeit für alle Runden.",
+    "issue_acceleration": "Abschnitte mit eigenem Format lassen sich nicht mit beschleunigter Paarung kombinieren.",
+    "issue_onlinePlay": "Online-Spiel hat eine Bedenkzeit für alle Runden und lässt sich nicht mit Abschnitten kombinieren.",
+    "range": "Runden {from}–{to}",
+    "rangeOne": "Runde {from}",
+    "overall": "Gesamttabelle",
+    "tables": "Tabellen der Abschnitte",
+    "tablesHint": "Jede dieser Tabellen zählt nur die Runden ihres Abschnitts, ohne Gewichtung. Über das Weiterkommen entscheidet allein die Gesamttabelle.",
+    "overallHint": "Gesamttabelle mit gewichteten Punkten: {formats}."
+  },
+  "clubJoin": {
+    "request": "Beitritt anfragen",
+    "message": "Nachricht an den Verein (freiwillig)",
+    "sent": "Anfrage gesendet",
+    "sentAt": "Gesendet am {date}. Sie erhalten eine Nachricht, sobald der Verein entschieden hat.",
+    "withdraw": "Anfrage zurückziehen",
+    "member": "Sie sind Mitglied dieses Vereins.",
+    "declined": "Ihre letzte Anfrage wurde abgelehnt. Sie können erneut anfragen.",
+    "signIn": "Anmelden, um den Beitritt anzufragen",
+    "noManager": "Für diesen Verein gibt es hier noch keinen Verantwortlichen. Ein Beitritt kann deshalb nicht angefragt werden.",
+    "title": "Beitrittsanfragen",
+    "open": "{count, plural, one {# offene Beitrittsanfrage} other {# offene Beitrittsanfragen}}",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "asMember": "Aufnehmen als",
+    "newMember": "Neues Mitglied",
+    "errors": {
+      "closed": "Diese Anfrage ist nicht mehr offen. Sie wurde zurückgezogen oder schon entschieden.",
+      "pending": "Sie haben diesem Verein schon eine Anfrage gesendet.",
+      "member": "Sie sind schon Mitglied dieses Vereins.",
+      "tooMany": "Sie haben in kurzer Zeit viele Anfragen gesendet. Bitte versuchen Sie es später noch einmal.",
+      "memberTaken": "Dieses Mitglied ist schon mit einem Konto verbunden. Bitte wählen Sie ein anderes."
+    },
+    "mail": {
+      "requestSubject": "{name} möchte dem Verein {club} beitreten",
+      "requestBody": "Nehmen Sie die Anfrage in der Mitgliederverwaltung des Vereins an oder lehnen Sie sie ab.",
+      "requestButton": "Anfrage ansehen",
+      "acceptedSubject": "Sie sind jetzt Mitglied im Verein {club}",
+      "acceptedBody": "Der Verein {club} hat Ihre Beitrittsanfrage angenommen.",
+      "acceptedButton": "Zum Verein",
+      "declinedSubject": "Ihre Beitrittsanfrage an {club}",
+      "declinedBody": "Der Verein {club} hat Ihre Beitrittsanfrage abgelehnt."
+    }
   }
 }

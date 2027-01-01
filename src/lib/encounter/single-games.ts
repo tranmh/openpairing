@@ -8,7 +8,7 @@
  */
 import type { GameResult } from "@/generated/prisma/client";
 import { mirrorResultForColorSwap } from "@/lib/pairing/color-swap";
-import { parseEncounterResults } from "./games";
+import { encounterGameFormats, parseEncounterResults } from "./games";
 
 /** Whether the row's white player also has white in this game (1-based). */
 export function isPairedColour(game: number): boolean {
@@ -38,8 +38,10 @@ export function expandEncounter<
 >(pairing: P): P[] {
   const games = parseEncounterResults(pairing.encounterResults);
   if (!games || pairing.blackPlayerId === null) return [pairing];
+  // With sections every game says its format, so it is rated in the right list.
+  const formats = encounterGameFormats(pairing.encounterResults);
   return games.flatMap((result, i) => {
     if (result === "NOT_PLAYED") return [];
-    return [isPairedColour(i + 1) ? { ...pairing, result } : reversed(pairing, result)];
+    return [{ ...(isPairedColour(i + 1) ? { ...pairing, result } : reversed(pairing, result)), ...formats[i] }];
   });
 }

@@ -1,7 +1,9 @@
+import { isQuickGame } from "@/lib/match-format/sections";
+import { phaseIndexOf, phaseOfRound, roundPhasesOf, roundWeight } from "@/lib/round-phases/phases";
 import { db } from "@/lib/db";
 import { effectiveRating, resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { getPlayerRating } from "@/lib/pairing/converter";
-import { ENCOUNTER_SELECT, encounterConfigOf, isSwissRound } from "@/lib/encounter/config";
+import { ENCOUNTER_SELECT, encounterConfigOf, isEncounterRound } from "@/lib/encounter/config";
 import { LIVE_ROUND_STATUS, liveRounds } from "@/lib/standings/live-rounds";
 import { buildContext } from "./context";
 import { resolveCreditCutoffs, SCHEDULED_ROUND_INCLUDE, toCreditRound } from "./withdrawal-cutoffs";
@@ -70,7 +72,7 @@ export async function calculateStandings(
   upToRound?: number,
   scope?: StandingsScope,
   /** `live`: with the results of rounds not completed yet (`standings/live-rounds.ts`). */
-  options: { live?: boolean } = {},
+  options: { live?: boolean; /** The table of one section of rounds alone, unweighted (`round-phases/phases.ts`). */ phase?: number } = {},
 ): Promise<StandingsResult> {
   // 1. Load tournament settings
   const tournament = await db.tournament.findUnique({
@@ -85,6 +87,7 @@ export async function calculateStandings(
       unratedHandling: true,
       unratedDefaultRating: true,
       ...ENCOUNTER_SELECT,
+      roundPhases: true,
     },
   });
   if (!tournament) throw new Error("Tournament not found");
@@ -142,7 +145,9 @@ export async function calculateStandings(
     },
   });
 
-  const dbRounds = options.live ? liveRounds(readRounds) : readRounds;
+  const phases = options.phase === undefined ? null : roundPhasesOf(tournament);
+  const allRounds = options.live ? liveRounds(readRounds) : readRounds;
+  const dbRounds = phases ? allRounds.filter((r) => phaseOfRound(tournament, r) && phaseIndexOf(phases, r.roundNumber) === options.phase) : allRounds;
 
   // 4. Load tiebreak config
   const tiebreakConfigs = await db.tiebreakConfig.findMany({
@@ -150,7 +155,7 @@ export async function calculateStandings(
     orderBy: { priority: "asc" },
   });
 
-  // Several games per Swiss round (docs/plans/swiss-encounters.md); null = one.
+  // Several games per pairing (docs/plans/swiss-encounters.md); null = one.
   const encounter = encounterConfigOf(tournament);
 
   // 5. Build context
@@ -163,7 +168,8 @@ export async function calculateStandings(
     ratingInternationalAtStart: p.ratingInternationalAtStart,
     startingRank: p.startingRank,
     rankCorrection: p.rankCorrection,
-    pointsAdd: p.pointsAdd,
+    // A correction of the points belongs to the overall table.
+    pointsAdd: phases ? null : p.pointsAdd,
     dwzIndex: p.dwzIndex,
     kFactor: p.kFactor,
     birthDate: p.birthDate,
@@ -179,7 +185,8 @@ export async function calculateStandings(
     // A round of a schedule (round robin, WAM group phase): pre-determined
     // pairings for the unplayed-round rules (FIDE C.07 art. 15.2, unplayed-rounds.ts).
     scheduled: toCreditRound(r, tournament).scheduled,
-    ...(encounter && isSwissRound(r, tournament.type) ? { encounter: true } : {}),
+    ...(encounter && isEncounterRound(r, tournament.type, encounter) ? { encounter: true } : {}),
+    ...(phases ? {} : roundWeight(tournament, r)),
     pairings: r.pairings.map((p) => ({
       whitePlayerId: p.whitePlayerId,
       blackPlayerId: p.blackPlayerId,
@@ -196,7 +203,7 @@ export async function calculateStandings(
     tournament,
     withdrawnIds: new Set(dbPlayers.filter((p) => p.active === false).map((p) => p.id)),
     folded: dbRounds.map((r) => toCreditRound(r, tournament)),
-    foldedIsAll: upToRound === undefined && !scope?.stageId,
+    foldedIsAll: upToRound === undefined && !scope?.stageId && !phases,
   });
 
   const ctx = buildContext(
@@ -316,11 +323,13 @@ export async function calculateStandings(
   const koTiebreakRounds = new Set(
     dbRounds.filter((r) => Boolean(r.koTiebreakStage)).map((r) => r.roundNumber),
   );
+  // Nor are the rapid and blitz rounds of a tournament in several formats.
+  const quickRounds = new Set(dbRounds.filter((r) => isQuickGame({ gameFormat: phaseOfRound(tournament, r)?.format })).map((r) => r.roundNumber));
   for (const row of standings) {
     const player = ctx.players.get(row.playerId);
     if (!player) continue;
     const opponents = (ctx.playerOpponents.get(row.playerId) ?? []).filter(
-      (o) => !koTiebreakRounds.has(o.roundNumber),
+      (o) => !koTiebreakRounds.has(o.roundNumber) && !quickRounds.has(o.roundNumber),
     );
     // An encounter counts with each of its games.
     const ratedGames = opponents.flatMap((o) => (o.games ? o.games.map((g) => ({ ...o, ...g })) : [o]));

@@ -1,3 +1,4 @@
+import { loadStageLinks } from "@/lib/follow-up/links";
 import { getTranslations } from "next-intl/server";
 import { getFormat } from "@/i18n/get-format";
 import type { Tournament } from "@/generated/prisma/client";
@@ -13,6 +14,7 @@ import { RegisterClient } from "./register-client";
 /** Why there is no form: `registration.*`. */
 const HINT = {
   started: "startedHint",
+  stage: "stageStartedHint",
   closed: "registrationNotOpen",
   deadline: "deadlinePassedDescription",
   full: "fullHint",
@@ -24,7 +26,11 @@ const HINT = {
  * (docs/plans/self-registration-v2.md): the form itself, or one line saying
  * why there is none. A visitor's own entries stay visible either way.
  */
-export async function RegistrationSection({ tournament, invite }: { tournament: Tournament; invite?: string }) {
+export async function RegistrationSection({ tournament: row, invite }: { tournament: Tournament; invite?: string }) {
+  // In several stages: over once a further stage has begun, whichever stage the page shows.
+  const stages = await loadStageLinks(row.id);
+  const tournament = { ...row, stageLock: stages.some((s) => s.depth > 0 && s.started) };
+  if (stages.length > 0 && (stages.every((s) => s.status === "COMPLETED") || (row.id !== stages[0].id && !tournament.stageLock))) return null;
   const entrants = await countEntrants(db, tournament);
   // Places that come up go to the waiting list first: while somebody waits, a new entry waits too.
   const waiting = tournament.registrationMaxPlayers === null ? 0 : await db.registration.count({ where: { tournamentId: tournament.id, status: "WAITLISTED" } });

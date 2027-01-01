@@ -27,9 +27,11 @@ import type {
   Prisma,
   RoundStatus,
   SortingDisplay,
+  TimeControlType,
 } from "@/generated/prisma/client";
 import type { ReportTournamentInfo } from "@/lib/reports/types";
 import { expandEncounter } from "@/lib/encounter/single-games";
+import { isOtherFormat } from "@/lib/match-format/sections";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { resolveChess960Sp } from "@/lib/chess960";
 import { isBracketSystem, isKnockoutTournament, isTeamTournament } from "@/lib/tournament-types";
@@ -348,8 +350,11 @@ export interface ExcelReportRoundInput {
     blackPlayer: { id: string } | null;
     result: GameResult;
     encounterResults?: unknown;
+    /** A game of a match of several formats (docs/plans/match-formats.md). */
+    gameFormat?: TimeControlType | null;
   }[];
   teamPairings: {
+    gameFormat?: TimeControlType | null;
     homeTeam: { id: string };
     awayTeam: { id: string } | null;
     homeScore: number;
@@ -424,6 +429,7 @@ export function buildIt1Data(
           blackPlayerId: pr.blackPlayerId,
           result: pr.result,
           encounterResults: pr.encounterResults,
+          gameFormat: pr.gameFormat,
         })),
       })),
   );
@@ -470,6 +476,7 @@ export function buildRatingReportData(
     if (round.koTiebreakStage != null) continue;
     if (isTeam) {
       for (const teamPairing of round.teamPairings) {
+        if (isOtherFormat(teamPairing, tournament.timeControlType)) continue;
         for (const board of teamPairing.boardPairings) {
           games.push({
             roundNumber: round.roundNumber,
@@ -481,6 +488,7 @@ export function buildRatingReportData(
       }
     } else {
       for (const pairing of round.pairings.flatMap(expandEncounter)) {
+        if (isOtherFormat(pairing, tournament.timeControlType)) continue;
         games.push({
           roundNumber: round.roundNumber,
           whitePlayerId: pairing.whitePlayerId,

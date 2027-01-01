@@ -53,6 +53,7 @@ export async function IT1View({
           blackPlayerId: true,
           result: true,
           encounterResults: true,
+          gameFormat: true,
         },
       },
     },

@@ -5,6 +5,9 @@ const mockCount = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findMany: (...a: unknown[]) => mockFindMany(...a),
       count: (...a: unknown[]) => mockCount(...a),
@@ -55,13 +58,14 @@ describe("loadTournamentsPage — pagination", () => {
   it("ADMIN sees all tournaments in the 'all' scope (where: {})", async () => {
     await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all" });
     const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual({});
+    expect(args.where).toEqual(MAIN);
   });
 
   it("ARBITER sees own + collaborator tournaments", async () => {
     await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1 });
     const args = mockFindMany.mock.calls[0]![0]!;
     expect(args.where).toEqual({
+      ...MAIN,
       OR: [
         { createdById: "u1" },
         { collaborators: { some: { userId: "u1" } } },
@@ -71,12 +75,16 @@ describe("loadTournamentsPage — pagination", () => {
 
   it("SUPER_ADMIN sees all tournaments in the \"all\" scope", async () => {
     await loadTournamentsPage({ role: "SUPER_ADMIN", userId: "u1", page: 1, scope: "all" });
-    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual({});
+    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual(MAIN);
   });
 
 });
 
+/** A further stage is no tournament of its own (src/lib/main-tournament). */
+const MAIN = { followUpOf: { is: null } };
+
 const MINE_WHERE = {
+  ...MAIN,
   OR: [
     { createdById: "u1" },
     { collaborators: { some: { userId: "u1" } } },
@@ -84,6 +92,7 @@ const MINE_WHERE = {
 };
 
 const PLAYING_WHERE = {
+  ...MAIN,
   isTestCopy: false,
   visibility: { not: "DRAFT" },
   players: { some: { userId: "u1" } },
@@ -136,7 +145,7 @@ describe("loadTournamentsPage — scope", () => {
 
   it("returns mineCount and allCount for the admin tier (tab labels)", async () => {
     mockCount.mockImplementation((args: { where?: object }) =>
-      Promise.resolve(args && Object.keys(args.where ?? {}).length === 0 ? 42 : 7),
+      Promise.resolve(args && Object.keys(args.where ?? {}).length === 1 ? 42 : 7),
     );
     const result = await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all" });
     expect(result.allCount).toBe(42);
@@ -146,7 +155,7 @@ describe("loadTournamentsPage — scope", () => {
 
   it("total matches the active scope for ARBITER on mine", async () => {
     mockCount.mockImplementation((args: { where?: object }) =>
-      Promise.resolve(args && Object.keys(args.where ?? {}).length === 0 ? 42 : 7),
+      Promise.resolve(args && Object.keys(args.where ?? {}).length === 1 ? 42 : 7),
     );
     const result = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "mine" });
     expect(result.total).toBe(7);
@@ -172,7 +181,7 @@ describe("loadTournamentsPage — pageSize + name search (GET /api/tournaments)"
   it("adds a case-insensitive name filter on the all scope", async () => {
     await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all", q: "  Open " });
     const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual({ name: { contains: "Open", mode: "insensitive" } });
+    expect(args.where).toEqual({ AND: [MAIN, { name: { contains: "Open", mode: "insensitive" } }] });
   });
 
   it("ANDs the name filter with the mine scope and applies it to the counts", async () => {
@@ -186,6 +195,6 @@ describe("loadTournamentsPage — pageSize + name search (GET /api/tournaments)"
 
   it("ignores a blank q", async () => {
     await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all", q: "   " });
-    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual({});
+    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual(MAIN);
   });
 });

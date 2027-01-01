@@ -106,12 +106,20 @@ describe("runTournamentCompletedMails — which tournaments", () => {
     expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(1);
     const where = dbMock.tournament.findMany.mock.calls[0][0].where;
     expect(where).toMatchObject({
+      // The whole tournament: no further stage is still open.
       status: "COMPLETED",
+      NOT: { stageLinks: { some: { target: { status: { not: "COMPLETED" } } } } },
       // Only published tournaments: a DRAFT one has no public portal.
       visibility: "PUBLISHED",
       isTestCopy: false,
-      completedAt: { gte: new Date(NOW.getTime() - 7 * DAY), lte: new Date(NOW.getTime() - 2 * HOUR) },
+      followUpOf: { is: null },
+      completedAt: { lte: new Date(NOW.getTime() - 2 * HOUR) },
     });
+    // The last stage to end counts: one of them ended within the week, none in the last two hours.
+    expect(where.AND).toEqual([
+      { OR: [{ completedAt: { gte: new Date(NOW.getTime() - 7 * DAY) } }, { stageLinks: { some: { target: { completedAt: { gte: new Date(NOW.getTime() - 7 * DAY) } } } } }] },
+      { stageLinks: { none: { target: { completedAt: { gt: new Date(NOW.getTime() - 2 * HOUR) } } } } },
+    ]);
     expect(where).not.toHaveProperty("updatedAt");
     expect(where).not.toHaveProperty("OR");
     expect(JSON.stringify(where)).not.toContain("dateTo");

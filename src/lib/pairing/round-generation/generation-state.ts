@@ -1,3 +1,4 @@
+import { readSwissGroups } from "@/lib/swiss-groups/assign";
 import { isGroupKnockout } from "@/lib/wam/game-form";
 import type { Stage, StageGroup, StagePairingSystem, Tournament } from "@/generated/prisma/client";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
@@ -148,7 +149,7 @@ export async function loadGenerationState(
   // Grouped round-robin stages: queried for the round-robin systems only, empty
   // for every classic round robin.
   const stageGroups =
-    rrMode !== null
+    rrMode !== null || (isSystem(stageSystem, "SWISS") && readSwissGroups(activeStage.config) !== null)
       ? await db.stageGroup.findMany({
           where: { stageId: activeStage.id },
           orderBy: { index: "asc" },

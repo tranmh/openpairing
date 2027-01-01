@@ -1,9 +1,9 @@
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { buildCalendar } from "@/lib/landing/ical";
 import { getBaseUrl } from "@/lib/landing/base-url";
 import { resolveArbiterScope } from "@/lib/arbiter/scope";
 import { getArbiterTournamentWhere } from "@/lib/arbiter/aggregate";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { errorResponse } from "@/lib/api-error";
 import { route } from "@/lib/api/route";
 
@@ -22,7 +22,7 @@ export const GET = route<Params>(
     if (!resolved) return new Response("Not found", { status: 404 });
 
     const where = {
-      AND: [await getArbiterTournamentWhere(resolved.scope), PUBLISHED_TOURNAMENT_WHERE],
+      AND: [await getArbiterTournamentWhere(resolved.scope), LISTED_TOURNAMENT_WHERE],
     };
     const tournaments = await db.tournament.findMany({
       where,

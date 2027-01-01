@@ -1,3 +1,5 @@
+import { mainIdOf } from "@/lib/follow-up/links";
+import { writeBoardOffsets } from "@/lib/follow-up/board-offsets";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { authed, exit, parseBody, pass, route } from "@/lib/api/route";
@@ -39,12 +41,14 @@ export const POST = route<Params>("POST /api/tournaments/[id]/follow-ups/transfe
 
   const targets = view.finals.filter((f) => !f.started);
   for (const f of targets) pass(await requireConfigPermission(authed(await requireTournamentAccess(f.id)).permission));
+  const mainId = await mainIdOf(id);
   await db.$transaction(async (tx) => {
     for (const f of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
       const seeded = open.filter((a) => a.targetId === f.id).sort((a, b) => bySeed(entrants.get(a.id)!, entrants.get(b.id)!));
       const filled = await fillFollowUp(tx, id, f.id, seeded.map((a) => ({ id: a.id, bracket: f.doubleElimination ? (a.bracket ?? null) : null })));
       if (!filled) refuse(t("changedMeanwhile"));
     }
+    await writeBoardOffsets(tx, mainId);
     await logAudit(
       {
         tournamentId: id,

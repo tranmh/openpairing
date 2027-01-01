@@ -1,5 +1,6 @@
 import { parallelBracketRound } from "@/lib/knockout/parallel-rounds";
 import { startsSplit } from "@/lib/knockout/split-start";
+import type { TimeControlType } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { encounterScoreOf } from "./shared";
 import { isSystem, isTeamTournament, isTeamSystem } from "@/lib/tournament-types";
@@ -119,6 +120,7 @@ export async function getPairingsSnapshot(
       },
     });
     const liveRefs = await liveGameRefsForRound(roundRec.id);
+    const matchOf = matchesOf(teamPairings);
     const view = await loadPublicResultView(t.id, teamPairings);
     // League WTO port, phase 5 (SVW WTO § 8 (2)): a struck team's match is
     // shown struck (read only with a withdrawn team in the round).
@@ -148,6 +150,8 @@ export async function getPairingsSnapshot(
         const named = lineupNamesPublicFor(t, tp, marks.report === "held");
         return {
           id: tp.id,
+          ...matchOf(tp),
+          ...formatOf(tp),
           homeTeam: { id: tp.homeTeam.id, name: tp.homeTeam.name },
           awayTeam: tp.awayTeam ? { id: tp.awayTeam.id, name: tp.awayTeam.name } : null,
           homeScore: tp.homeScore,
@@ -191,8 +195,11 @@ export async function getPairingsSnapshot(
   });
   const liveRefs = new Map((await Promise.all(roundIds.map(liveGameRefsForRound))).flatMap((refs) => [...refs]));
 
+  const matchOf = matchesOf(pairings);
   const rows: KioskPairingRowIndividual[] = pairings.map((p) => ({
     ...encounterScoreOf(p),
+    ...matchOf(p),
+    ...formatOf(p),
     id: p.id,
     boardNumber: p.boardNumber,
     whitePlayer: { id: p.whitePlayer.id, name: p.whitePlayer.name },
@@ -242,6 +249,21 @@ export async function getPairingsSnapshot(
     ...stageMeta,
   };
 }
+
+/** Names the match of a game where it has several in this round. */
+function matchesOf(rows: readonly { roundId: string; koBracketSlot: number | null }[]) {
+  const key = (r: (typeof rows)[number]) => (r.koBracketSlot == null ? null : `${r.roundId}-${r.koBracketSlot}`);
+  const games = new Map<string | null, number>();
+  for (const r of rows) games.set(key(r), (games.get(key(r)) ?? 0) + 1);
+  return (r: (typeof rows)[number]) => {
+    const match = key(r);
+    return match !== null && games.get(match)! > 1 ? { match } : {};
+  };
+}
+
+/** The game's own format and factor; nothing in a match of one format. */
+const formatOf = (p: { gameFormat: TimeControlType | null; gameWeight: number | null }) =>
+  p.gameFormat ? { format: p.gameFormat, ...(p.gameWeight !== null && p.gameWeight !== 1 ? { weight: p.gameWeight } : {}) } : {};
 
 /** A match's facts as the kiosk shows them; null: none known (no date, no venue). */
 function kioskMatchFacts(f: EffectiveMatchFacts | undefined): KioskMatchFacts | null {

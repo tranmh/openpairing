@@ -1,5 +1,5 @@
 import type { GameResult } from "@/generated/prisma/client";
-import { parseEncounterResults } from "@/lib/encounter/games";
+import { parseEncounterResults, type StoredGame } from "@/lib/encounter/games";
 
 /**
  * Color-swap correction (docs/qa/pairing-color-correction.md).
@@ -51,8 +51,14 @@ export function mirrorResultForColorSwap(result: GameResult): GameResult {
  * The single games of an encounter, read from the other side: like `result`
  * they are stored from the row's white player's side. Null when none is stored.
  */
-export function mirrorEncounterResults(stored: unknown): GameResult[] | null {
-  return parseEncounterResults(stored)?.map(mirrorResultForColorSwap) ?? null;
+export function mirrorEncounterResults(stored: unknown): StoredGame[] | null {
+  const games = parseEncounterResults(stored)?.map(mirrorResultForColorSwap);
+  if (!games) return null;
+  // A game keeps its format and weight.
+  return games.map((r, i) => {
+    const before = (stored as StoredGame[])[i];
+    return typeof before === "object" ? { ...before, r } : r;
+  });
 }
 
 /**

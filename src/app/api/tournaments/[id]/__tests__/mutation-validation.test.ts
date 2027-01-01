@@ -93,6 +93,9 @@ const txMock = {
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     user: { findUnique: vi.fn() },
     tournament: { findUnique: vi.fn(), update: vi.fn(), delete: vi.fn() },
     tournamentCollaborator: { findUnique: vi.fn(), create: vi.fn() },

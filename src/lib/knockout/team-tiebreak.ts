@@ -27,6 +27,7 @@
  * Pure; the generator (`round-generation/knockout-team.ts`) reads the rows.
  */
 import type { KoTiebreakStage } from "@/generated/prisma/client";
+import { roundPoints } from "@/lib/match-format/sections";
 import { berlinMatchCount, type BerlinBoard } from "@/lib/tiebreak/team-berlin";
 import { teamMatchUnplayed, type TeamCreditBoard } from "@/lib/tiebreak/withdrawal";
 import { aggregateTeamMatchResults, type KoTeamMatchResult, type TeamKoGameRow } from "./team-knockout";
@@ -50,8 +51,8 @@ export function aggregateTeamAcrossTiebreakChain(
       const anchor = bySlot.get(row.koBracketSlot);
       if (!anchor) continue;
       const anchorHome = row.homeTeamId === anchor.homeTeamId;
-      anchor.homeScore += anchorHome ? row.homeScore : row.awayScore;
-      anchor.awayScore += anchorHome ? row.awayScore : row.homeScore;
+      anchor.homeScore = roundPoints(anchor.homeScore + (anchorHome ? row.homeScore : row.awayScore));
+      anchor.awayScore = roundPoints(anchor.awayScore + (anchorHome ? row.awayScore : row.homeScore));
     }
   }
   return [...bySlot.values()].sort((a, b) => a.slotNumber - b.slotNumber);

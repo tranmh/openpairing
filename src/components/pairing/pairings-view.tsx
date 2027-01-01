@@ -1,5 +1,6 @@
 "use client";
 
+import { RoundPhaseNote } from "@/components/round-phases/phase-ranges";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { countUnpairedPlayers } from "./pairing-editor-logic";
@@ -124,6 +125,8 @@ interface PairingsViewProps {
   fixedBoards?: FixedBoardMap;
   /** The tournament's encounter columns (several games per Swiss round); absent = one game. */
   encounter?: EncounterColumns;
+  /** `Tournament.roundPhases`: the rounds in sections of their own format. */
+  roundPhases?: string | null;
 }
 
 // --- Component ---
@@ -156,6 +159,7 @@ export function PairingsView({
   stageRoundBudget,
   isTestCopy = false,
   encounter,
+  roundPhases,
   fixedBoards = {},
 }: PairingsViewProps) {
   const t = useTranslations("pairing");
@@ -386,6 +390,8 @@ export function PairingsView({
         handleGenerateManualRound={gate.handleGenerateManualRound}
         handlePreviewRound={() => preview.openPreview()}
       />
+
+      <RoundPhaseNote tournament={{ type: tournamentType, roundPhases, rounds: totalRounds }} round={roundData} />
 
       {checklist.showChecklist ? (
         <ChecklistPanel

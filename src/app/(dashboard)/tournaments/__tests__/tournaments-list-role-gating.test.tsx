@@ -14,7 +14,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const authMock = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => authMock() }));
-vi.mock("@/lib/db", () => ({ db: {} }));
+vi.mock("@/lib/db", () => ({ db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+   } }));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn((to: string) => {
     throw new Error(`REDIRECT:${to}`);
@@ -78,6 +82,7 @@ function row(over: Partial<Row> = {}) {
     players: [] as { id: string; name: string }[],
     publicSlug: "open",
     _count: { players: 0 },
+    openStage: { id: over.id ?? "t1" },
     ...over,
   };
 }

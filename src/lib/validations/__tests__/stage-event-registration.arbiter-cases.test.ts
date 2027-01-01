@@ -43,7 +43,9 @@ describe("stage config per pairing system", () => {
     [{ pairingSystem: "ROUND_ROBIN", groupCount: 26 }, true],
     [{ pairingSystem: "ROUND_ROBIN", groupCount: 1 }, false], // one group is a plain round robin
     [{ pairingSystem: "RR_TEAM", groupCount: 27 }, false], // no letter after Z
-    [{ pairingSystem: "SWISS", groupCount: 2 }, false], // no grouped Swiss
+    [{ pairingSystem: "SWISS", groupCount: 2 }, true], // a Swiss in groups
+    [{ pairingSystem: "SWISS", groupCount: 1 }, false],
+    [{ pairingSystem: "SWISS_TEAM", groupCount: 2 }, false], // teams: divisions of their own
     [{ pairingSystem: "KNOCKOUT", bracketFormat: "DOUBLE_ELIMINATION", grandFinalMode: "BRACKET_RESET" }, true],
     [{ pairingSystem: "KNOCKOUT", bracketFormat: "SINGLE_ELIMINATION", grandFinalMode: "SINGLE_FINAL" }, false],
     [{ pairingSystem: "KNOCKOUT" }, false], // bracket format required

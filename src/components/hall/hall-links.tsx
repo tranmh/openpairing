@@ -13,12 +13,15 @@ export async function HallLinks({
   round,
   category,
   projector = false,
+  match = false,
 }: {
   tournamentId: string;
   view: "pairings" | "standings";
   round?: number;
   category?: string;
   projector?: boolean;
+  /** A 1-against-1 match: also its sheet with every game. */
+  match?: boolean;
 }) {
   const t = await getTranslations("hall");
   const query = new URLSearchParams({ view, ...(round ? { round: String(round) } : {}), ...(category ? { category } : {}) });
@@ -27,6 +30,11 @@ export async function HallLinks({
       <a className="bg-btn ghost sm" href={`/print/${tournamentId}?${query}`} target="_blank" rel="noopener" data-testid={`print-${view}`}>
         <Printer size={14} aria-hidden="true" /> {t(view === "pairings" ? "printPairings" : "printStandings")}
       </a>
+      {match && (
+        <a className="bg-btn ghost sm" href={`/print/${tournamentId}?view=match`} target="_blank" rel="noopener" data-testid="print-match">
+          <Printer size={14} aria-hidden="true" /> {t("matchSheet")}
+        </a>
+      )}
       {view === "pairings" && (
         <a className="bg-btn ghost sm" href={`/print/${tournamentId}?${new URLSearchParams({ ...Object.fromEntries(query), view: "slips" })}`} target="_blank" rel="noopener" data-testid="print-slips">
           <Scissors size={14} aria-hidden="true" /> {t("printSlips")}

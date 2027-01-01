@@ -189,7 +189,7 @@ export const POST = route<Params>(
         // entrants' rows, which hold the Tournament row's key share).
         if (missedRounds.length > 0) await lockMissedRounds(tx, id, missedRounds.map((m) => m.roundNumber));
         // The starting ranks under the Tournament row (FINDING-11).
-        let nextRank = await nextStartingRank(tx, id);
+        let nextRank = await nextStartingRank(tx, id, registrations.length);
         const approved: Awaited<ReturnType<typeof approveOne>>[] = [];
         for (const reg of registrations) {
           const one = await approveOne(tx, reg, nextRank++);

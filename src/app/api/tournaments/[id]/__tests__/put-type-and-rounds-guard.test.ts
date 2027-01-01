@@ -19,6 +19,9 @@ vi.mock("@/lib/auth-helpers", () => ({
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -140,11 +143,12 @@ beforeEach(() => {
   mockTransaction.mockImplementation(async (cb: unknown) => {
     if (typeof cb !== "function") return cb;
     lastTx = {
+      tournamentFollowUp: { findMany: async () => [] },
       // The settings transaction re-counts the rounds (same answer as before it).
       round: db.round,
       // Lowering `rounds` locks every round first (none here).
       $queryRaw: vi.fn(async () => []),
-      tournament: {
+      tournament: { findUniqueOrThrow: async () => ({ id: "t1" }),
         findUnique: vi.fn(async () => txBefore),
         update: mockTournamentUpdate,
       },
@@ -230,7 +234,8 @@ describe("PUT /api/tournaments/[id] — changing `rounds` keeps the stage and th
         round: db.round,
         // Lowering `rounds` locks every round first (none here).
         $queryRaw: vi.fn(async () => []),
-        tournament: { findUnique: vi.fn(async () => txBefore), update: mockTournamentUpdate },
+        tournamentFollowUp: { findMany: async () => [] },
+        tournament: { findUniqueOrThrow: async () => txBefore, findUnique: vi.fn(async () => txBefore), update: mockTournamentUpdate },
         stage: { findMany: vi.fn(async () => txStages), update: mockTxStageUpdate },
       };
       const out = await (cb as (tx: unknown) => unknown)(lastTx);

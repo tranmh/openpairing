@@ -1,3 +1,4 @@
+import { SWISS_GROUP_MODES } from "@/lib/swiss-groups/assign";
 import { z } from "zod";
 import { isSystem, isTeamSystem } from "@/lib/tournament-types";
 
@@ -43,6 +44,8 @@ const swissStageConfigSchema = z
     pairingAlgorithm: z.enum(["DUTCH", "BURSTEIN"]).optional(),
     accelerationType: z.enum(["NONE", "BAKU", "STANDARD"]).optional(),
     initialColor: z.enum(["AUTO", "WHITE", "BLACK"]).optional(),
+    groupCount: z.number().int().min(2).max(26).optional(),
+    groupMode: z.enum(SWISS_GROUP_MODES).optional(),
   })
   .strict();
 
@@ -59,9 +62,8 @@ const swissTeamStageConfigSchema = z
 // `groupCount` is the AUTHORED number of round-robin groups; the matching
 // `StageGroup` rows are materialized from it by the stage CRUD routes (see
 // src/lib/stages/groups.ts) and are what `validatePipeline` /
-// `TOP_K_PER_GROUP` count. Only the two round-robin systems accept it — groups
-// are a round-robin concept, and a "grouped Swiss" would be a different pairing
-// system, not a config flag.
+// `TOP_K_PER_GROUP` count. The two round-robin systems and the individual
+// Swiss accept it (src/lib/swiss-groups/: every group paired on its own).
 //
 // Bounds: >= 2 because one group is a plain round-robin, not a grouped stage
 // (a single `StageGroup` row would make the "is this stage grouped" test and

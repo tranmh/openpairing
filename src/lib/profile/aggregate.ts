@@ -1,3 +1,4 @@
+import { WHOLE_STATUS_SELECT, wholeStatus } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { expandEncounter } from "@/lib/encounter/single-games";
 import { isForfeit } from "@/lib/tiebreak/score";
@@ -57,6 +58,52 @@ export interface AggregatedTournament {
 /** The player won this forfeited game (the opponent did not show). */
 function isForfeitWin(result: GameResult, isWhite: boolean): boolean {
   return (result === "WHITE_WIN_FORFEIT" && isWhite) || (result === "BLACK_WIN_FORFEIT" && !isWhite);
+}
+
+/** A row of a tournament in several stages: which tournament counts, and its state as a whole. */
+export interface StageOf {
+  mainId: string;
+  name: string;
+  date: Date | null;
+  completed: boolean;
+}
+
+/**
+ * One entry per tournament: the stages a person came through are one
+ * (docs/plans/one-tournament-stages-weights-profile.md). Games add up, the
+ * first stage reached gives the player row.
+ */
+export function foldStages(entries: readonly (AggregatedTournament & { stageOf: StageOf | null })[]): AggregatedTournament[] {
+  const byTournament = new Map<string, AggregatedTournament>();
+  for (const { stageOf, ...entry } of entries) {
+    const id = stageOf?.mainId ?? entry.tournamentId;
+    const own: AggregatedTournament = stageOf ? { ...entry, tournamentId: id, tournamentName: stageOf.name, tournamentDate: stageOf.date, completed: stageOf.completed } : entry;
+    const before = byTournament.get(id);
+    if (!before || !stageOf) {
+      // Two rows of one person in one tournament stay two entries, as ever.
+      byTournament.set(before ? `${id}/${entry.playerId}` : id, own);
+      continue;
+    }
+    const first = entry.tournamentId === id ? own : before;
+    byTournament.set(id, {
+      ...first,
+      totalGames: before.totalGames + own.totalGames,
+      wins: before.wins + own.wins,
+      draws: before.draws + own.draws,
+      losses: before.losses + own.losses,
+      withdrawn: before.withdrawn || own.withdrawn,
+      forfeited: before.forfeited + own.forfeited,
+      roundsHeld: before.roundsHeld + own.roundsHeld,
+      roundsPlayed: before.roundsPlayed + own.roundsPlayed,
+    });
+  }
+  return [...byTournament.values()];
+}
+
+/** A player row's tournament in its stages; null: a tournament of its own. */
+export function stageOf(t: { id: string; name: string; dateFrom: Date | null; status: string; stageLinks?: readonly { target: { status: string } }[]; followUpOf?: { main: { id: string; name: string; dateFrom: Date | null; status: string; stageLinks: readonly { target: { status: string } }[] } } | null }): StageOf | null {
+  const main = t.followUpOf?.main ?? (t.stageLinks?.length ? t : null);
+  return main && { mainId: main.id, name: main.name, date: main.dateFrom, completed: wholeStatus({ status: main.status, stageLinks: main.stageLinks }) === "COMPLETED" };
 }
 
 /** Tournaments a profile played: entries minus moved-out rows (one per event move). */
@@ -124,6 +171,9 @@ export async function findPlayersForProfileKey(
       visibility?: "DRAFT" | "PUBLISHED";
       eventId: string | null;
       status: "SETUP" | "IN_PROGRESS" | "COMPLETED";
+      /** Several stages (optional: test doubles of older shape omit them). */
+      stageLinks?: { target: { status: string } }[];
+      followUpOf?: { main: { id: string; name: string; dateFrom: Date | null; status: string; stageLinks: { target: { status: string } }[] } } | null;
       /** COMPLETED rounds (optional: test doubles of older shape omit it). */
       _count?: { roundsList: number };
       /**
@@ -214,6 +264,8 @@ const candidateSelect = {
       eventId: true,
       // Per-tournament badges are earned in a finished tournament only.
       status: true,
+      ...WHOLE_STATUS_SELECT,
+      followUpOf: { select: { main: { select: { id: true, name: true, dateFrom: true, status: true, ...WHOLE_STATUS_SELECT } } } },
       // PERFECT_SCORE: every round of the tournament played and won.
       _count: { select: { roundsList: { where: { status: "COMPLETED" } } } },
       // Held captain results (`heldBoardsExclusion`, `withoutHeldBoards`):
@@ -239,6 +291,14 @@ function holdingBackTournamentIds(players: Awaited<ReturnType<typeof findPlayers
 /** The profile's moved-out rows → the row that counts instead. */
 function movedOutOf(players: Awaited<ReturnType<typeof findPlayersForProfileKey>>) {
   return findMovedOutRows(players.map((p) => ({ ...p, eventId: p.tournament.eventId })));
+}
+
+/** Tournaments of the rows: a person moved within an event, or in several stages, counts once. */
+function countTournaments(players: Awaited<ReturnType<typeof findPlayersForProfileKey>>): number {
+  const movedOut = movedOutOf(players);
+  const rows = players.filter((p) => !movedOut.has(p.id));
+  const stages = rows.flatMap((p) => stageOf(p.tournament)?.mainId ?? []);
+  return rows.length - stages.length + new Set(stages).size;
 }
 
 /** Headline counts for a profile key, without the per-tournament breakdown. */
@@ -324,7 +384,7 @@ export async function summarizePlayerActivity(
   );
 
   return {
-    tournaments: players.length - movedOutOf(players).size,
+    tournaments: countTournaments(players),
     games: pairGames + boardGames + extra(isPlayed),
     wins: pairWins + boardWins + extra(isWon),
     playerName: mostRecent.name,
@@ -357,7 +417,7 @@ export async function aggregateTournaments(
   if (players.length === 0) return [];
 
   const movedOut = movedOutOf(players);
-  const out: AggregatedTournament[] = [];
+  const out: (AggregatedTournament & { stageOf: StageOf | null })[] = [];
   for (const p of players) {
     const [pairings, boardPairings] = await Promise.all([
       db.pairing.findMany({
@@ -414,6 +474,7 @@ export async function aggregateTournaments(
     }
 
     out.push({
+      stageOf: stageOf(p.tournament),
       tournamentId: p.tournament.id,
       tournamentName: p.tournament.name,
       tournamentDate: p.tournament.dateFrom,
@@ -438,7 +499,7 @@ export async function aggregateTournaments(
       roundsPlayed: roundsWithGame.size,
     });
   }
-  return out.sort((a, b) => {
+  return foldStages(out).sort((a, b) => {
     const da = a.tournamentDate?.getTime() ?? 0;
     const db_ = b.tournamentDate?.getTime() ?? 0;
     return db_ - da;

@@ -6,6 +6,7 @@ import type { TournamentFormSectionProps } from "./form-context";
 import { errMsg, help } from "./field-helpers";
 import { teamOptionPatch } from "@/lib/team/system-options";
 import { divisionFieldsClearedFor } from "@/lib/validations/tournament";
+import { MATCH_PRESET, NO_MATCH_PRESET } from "@/lib/match-format/preset";
 
 /** General tab: type chips, event, name, remarks, organizer / website / email, public slug. */
 export function GeneralBasicsSection({ values, setValue, register, errors, mode }: TournamentFormSectionProps) {
@@ -29,18 +30,25 @@ export function GeneralBasicsSection({ values, setValue, register, errors, mode 
               "WAM",
               "KNOCKOUT",
               "KNOCKOUT_TEAM",
+              "MATCH",
             ] as const
-          ).map((typ) => (
+          ).map((typ) => {
+            const on = typ === "MATCH" ? values.isMatch === true : values.type === typ && !values.isMatch;
+            return (
             <button
               key={typ}
               type="button"
-              className={`bg-chip${values.type === typ ? " on" : ""}`}
+              className={`bg-chip${on ? " on" : ""}`}
               // The PUT rejects type changes unconditionally — clicking a
               // different chip in edit mode used to fail silently on
               // save. Conversion happens via the dedicated button on the
               // overview page (SWISS↔RR, SWISS_TEAM↔RR_TEAM).
-              disabled={mode === "edit" && values.type !== typ}
+              disabled={mode === "edit" && !on}
               onClick={() => {
+                if (on) return;
+                const preset = typ === "MATCH" ? MATCH_PRESET : values.isMatch ? NO_MATCH_PRESET : {};
+                for (const [field, value] of Object.entries(preset)) setValue(field as keyof typeof values, value as never);
+                if (typ === "MATCH") return;
                 setValue("type", typ);
                 // A team type keeps only the bracket / round-robin options it
                 // has (src/lib/team/system-options.ts).
@@ -55,7 +63,8 @@ export function GeneralBasicsSection({ values, setValue, register, errors, mode 
             >
               {tType(typ)}
             </button>
-          ))}
+            );
+          })}
         </div>
         {mode === "edit" && help(t("typeChangeViaConvertHint"))}
       </div>

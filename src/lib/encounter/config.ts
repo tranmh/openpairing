@@ -1,5 +1,5 @@
 /**
- * Encounters of the individual Swiss system (docs/plans/swiss-encounters.md):
+ * Encounters of the individual Swiss, round robin and WAM (docs/plans/swiss-encounters.md):
  * the two opponents of a pairing play several games in one round.
  *
  * One `Pairing` row per encounter. `encounterResults` holds the single games,
@@ -9,6 +9,7 @@
  * Pure: shared by the server and the pairing views.
  */
 import type { EncounterMode, EncounterScoring } from "@/generated/prisma/client";
+import { readSections, roundPoints, sectionOfGame, sectionsTotal, type MatchSection } from "@/lib/match-format/sections";
 import { isSystem, isTournamentType, STAGE_SYSTEM_BY_TOURNAMENT_TYPE } from "@/lib/tournament-types";
 
 /** The most games an encounter can have (the knockout match allows 6; best of 9 needs 9). */
@@ -29,9 +30,13 @@ export interface EncounterColumns {
   encounterPointsDraw: number;
   encounterPointsLoss: number;
   encounterScoring: EncounterScoring;
+  /** The sections of an encounter (docs/plans/match-formats.md); none = one format. */
+  encounterSections?: unknown;
+  /** The round robin and WAM rounds are encounters too (set with round 1; older tournaments: the Swiss rounds only). */
+  encounterInSchedule?: boolean | null;
 }
 
-/** The columns by name (settings lock, column lists). */
+/** The columns by name (settings lock, column lists); the sections are compared on their own. */
 export const ENCOUNTER_FIELDS = [
   "encounterGames",
   "encounterMode",
@@ -51,11 +56,17 @@ export const ENCOUNTER_SELECT = {
   encounterPointsDraw: true,
   encounterPointsLoss: true,
   encounterScoring: true,
+  encounterSections: true,
+  encounterInSchedule: true,
 } as const;
 
 /** Only the encounter columns of a row (what a page hands to a client component). */
 export function encounterColumnsOf(tournament: EncounterColumns): EncounterColumns {
-  return Object.fromEntries(ENCOUNTER_FIELDS.map((field) => [field, tournament[field]])) as unknown as EncounterColumns;
+  return {
+    ...(Object.fromEntries(ENCOUNTER_FIELDS.map((field) => [field, tournament[field]])) as unknown as EncounterColumns),
+    ...(tournament.encounterSections ? { encounterSections: tournament.encounterSections } : {}),
+    ...(tournament.encounterInSchedule ? { encounterInSchedule: true } : {}),
+  };
 }
 
 /** The column defaults: one game per round, as before encounters existed. */
@@ -76,6 +87,10 @@ export interface EncounterConfig {
   drawsAllowed: boolean;
   points: { win: number; draw: number; loss: number };
   scoring: EncounterScoring;
+  /** Formats and weights of the games, as many as `games`; absent = one format, every game counts 1. */
+  sections?: MatchSection[];
+  /** Also in the rounds of a round robin and of WAM groups. */
+  inSchedule?: true;
 }
 
 /** The encounter rules of a tournament; null with one game per round (today's behaviour). */
@@ -84,6 +99,7 @@ export function encounterConfigOf(tournament: Partial<EncounterColumns> | null |
   // Not above 1 includes NaN: the settings form's emptied number field.
   if (!tournament || !(games > 1)) return null;
   const d = ENCOUNTER_DEFAULTS;
+  const sections = readSections(tournament.encounterSections);
   return {
     games,
     mode: tournament.encounterMode ?? d.encounterMode,
@@ -94,31 +110,38 @@ export function encounterConfigOf(tournament: Partial<EncounterColumns> | null |
       loss: tournament.encounterPointsLoss ?? d.encounterPointsLoss,
     },
     scoring: tournament.encounterScoring ?? d.encounterScoring,
+    ...(sections && sectionsTotal(sections) === games ? { sections } : {}),
+    ...(tournament.encounterInSchedule ? { inSchedule: true as const } : {}),
   };
 }
 
-/** What tells a round's system (`isSwissRound`); a bracket round may carry only its bracket columns. */
+/** What tells a round's system (`isEncounterRound`); a bracket round may carry only its bracket columns. */
 export interface EncounterRound {
   pairingSystem?: string | null;
   stagePairingSystem?: string | null;
   koRoundIndex?: number | null;
 }
 
+/** The types whose pairings can have several games by these settings (a knockout has its own). */
+export const hasEncounterSettings = (type: string | null | undefined): boolean => isSystem(type, "SWISS", "ROUND_ROBIN", "WAM");
+
 /**
- * Whether a round is paired by the individual Swiss system: its own stamped
- * system, else its stage's, else the tournament type. A knockout stage or a
- * round robin of the same tournament has ordinary games.
+ * Whether the pairings of a round are encounters, by its own stamped system,
+ * else its stage's, else the tournament type: every individual Swiss round,
+ * and the rounds of a round robin or WAM set up with them. A bracket round
+ * has ordinary games.
  */
-export function isSwissRound(
+export function isEncounterRound(
   round: EncounterRound,
   tournamentType: string | null | undefined,
+  config: Pick<EncounterConfig, "inSchedule">,
 ): boolean {
   if (round.koRoundIndex != null) return false;
   const system =
     round.pairingSystem ??
     round.stagePairingSystem ??
     (isTournamentType(tournamentType) ? STAGE_SYSTEM_BY_TOURNAMENT_TYPE[tournamentType] : null);
-  return isSystem(system, "SWISS");
+  return isSystem(system, "SWISS") || (config.inSchedule === true && hasEncounterSettings(system));
 }
 
 /** The encounter rules of one round; null for a round of ordinary games. */
@@ -127,10 +150,22 @@ export function encounterConfigOfRound(
   round: EncounterRound,
 ): EncounterConfig | null {
   const config = encounterConfigOf(tournament);
-  return config && isSwissRound(round, tournament?.type) ? config : null;
+  return config && isEncounterRound(round, tournament?.type, config) ? config : null;
 }
 
-/** The fewest games won that win an encounter. */
-export function winsNeeded(config: Pick<EncounterConfig, "games">): number {
-  return Math.floor(config.games / 2) + 1;
+/** The factor every game of an encounter counts with, game 1 first. */
+export function gameWeights(config: Pick<EncounterConfig, "games" | "sections">): number[] {
+  return Array.from({ length: config.games }, (_, i) => sectionOfGame(config.sections, i + 1)?.weight ?? 1);
+}
+
+/** The points of the shortest course that wins an encounter: as many games won, each with its weight. */
+export function winsNeeded(config: Pick<EncounterConfig, "games" | "sections">): number {
+  const weights = gameWeights(config);
+  const total = weights.reduce((a, b) => a + b, 0);
+  let won = 0;
+  for (const w of weights) {
+    won += w;
+    if (roundPoints(2 * won - total) > 0) break;
+  }
+  return roundPoints(won);
 }

@@ -10,8 +10,9 @@
  * zero-point bye scores nothing.
  */
 import type { GameResult } from "@/generated/prisma/client";
-import { isSwissRound, winsNeeded, type EncounterConfig } from "./config";
-import { countGames, parseEncounterResults } from "./games";
+import { roundPoints } from "@/lib/match-format/sections";
+import { gameWeights, winsNeeded, type EncounterConfig } from "./config";
+import { parseEncounterResults, weighGames } from "./games";
 
 export interface EncounterRow {
   blackPlayerId: string | null;
@@ -26,21 +27,25 @@ const LEVEL: ReadonlySet<GameResult> = new Set<GameResult>(["DRAW", "DRAW_FORFEI
 /** The points of an encounter won, or drawn, without a list of games (byes, the tiebreaks' dummy). */
 export function encounterOutcomePoints(outcome: "win" | "draw", config: EncounterConfig): number {
   if (config.scoring !== "GAMES") return config.points[outcome];
-  return outcome === "win" ? winsNeeded(config) * config.points.win : config.games * config.points.draw;
+  return outcome === "win" ? roundPoints(winsNeeded(config) * config.points.win) : roundPoints(totalWeight(config) * config.points.draw);
 }
 
 /** The most points one encounter can give. */
 export function maxEncounterPoints(config: EncounterConfig): number {
   if (config.scoring !== "GAMES") return config.points.win;
-  return (config.mode === "BEST_OF" ? winsNeeded(config) : config.games) * config.points.win;
+  // With sections a lost light game can lead to more points than the shortest win: the whole encounter is the bound.
+  return roundPoints((config.mode === "BEST_OF" && !config.sections ? winsNeeded(config) : totalWeight(config)) * config.points.win);
 }
 
-/** The games of a finished row; a row with an outcome but no games (imported) as its shortest course. */
-function gamesOf(row: EncounterRow, config: EncounterConfig): GameResult[] {
+const totalWeight = (config: EncounterConfig) => gameWeights(config).reduce((a, b) => a + b, 0);
+
+
+/** The weighted games of a finished row; a row with an outcome but no games (imported) as its shortest course. */
+function gamesOf(row: EncounterRow, config: EncounterConfig) {
   const stored = parseEncounterResults(row.encounterResults);
-  if (stored) return stored.filter((g) => g !== "NOT_PLAYED");
+  if (stored) return weighGames(stored, gameWeights(config));
   const decided = WHITE.has(row.result) || BLACK.has(row.result);
-  return Array.from({ length: decided ? winsNeeded(config) : config.games }, () => row.result);
+  return weighGames([row.result], [decided ? winsNeeded(config) : totalWeight(config)]);
 }
 
 /** One player's table points from a row of an encounter round; 0 while it is open. */
@@ -54,50 +59,15 @@ export function encounterPoints(row: EncounterRow, isWhite: boolean, config: Enc
     if (LEVEL.has(result)) return points.draw;
     return (isWhite ? WHITE : BLACK).has(result) ? points.win : points.loss;
   }
-  const games = gamesOf(row, config);
-  const { won, drawn, lost } = countGames(games);
-  // A double forfeit is lost by both.
-  const lostByBoth = games.length - won - drawn - lost;
+  const { won, drawn, lost, both } = gamesOf(row, config);
   const [mine, theirs] = isWhite ? [won, lost] : [lost, won];
-  return mine * points.win + drawn * points.draw + (theirs + lostByBoth) * points.loss;
+  return roundPoints(mine * points.win + drawn * points.draw + (theirs + both) * points.loss);
 }
 
 /** Games won minus games lost of one player; a bye counts as the shortest win. */
 export function encounterGameDifference(row: EncounterRow, isWhite: boolean, config: EncounterConfig): number {
   if (row.result === "NOT_PLAYED") return 0;
   if (row.blackPlayerId === null) return row.result === "BYE" ? winsNeeded(config) : 0;
-  const { won, lost } = countGames(gamesOf(row, config));
-  return isWhite ? won - lost : lost - won;
-}
-
-/** A round as the table scores below read it. */
-export interface EncounterScoreRound {
-  pairingSystem?: string | null;
-  pairings: readonly (EncounterRow & { whitePlayerId: string })[];
-}
-
-/**
- * The table points before each round of the list and after the last one:
- * entry 0 = everybody on 0, entry n = after n rounds. What the next round is
- * paired by. A round that is no Swiss round keeps the 1 / ½ / 0 of `fallback`.
- */
-export function encounterScoreHistory(
-  rounds: readonly EncounterScoreRound[],
-  tournamentType: string,
-  config: EncounterConfig,
-  fallback: (result: GameResult, isWhite: boolean) => number,
-): Map<string, number>[] {
-  const history: Map<string, number>[] = [new Map()];
-  for (const round of rounds) {
-    const scores = new Map(history[history.length - 1]);
-    const swiss = isSwissRound(round, tournamentType);
-    const add = (id: string, row: EncounterRow, isWhite: boolean) =>
-      scores.set(id, (scores.get(id) ?? 0) + (swiss ? encounterPoints(row, isWhite, config) : fallback(row.result, isWhite)));
-    for (const p of round.pairings) {
-      add(p.whitePlayerId, p, true);
-      if (p.blackPlayerId) add(p.blackPlayerId, p, false);
-    }
-    history.push(scores);
-  }
-  return history;
+  const { won, lost } = gamesOf(row, config);
+  return roundPoints(isWhite ? won - lost : lost - won);
 }

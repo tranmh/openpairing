@@ -283,7 +283,8 @@
     "surveyAlready": "Tämä henkilö on jo vastannut.",
     "surveyNotYours": "Vain turnauksen osallistujat voivat vastata.",
     "surveyFixed": "Vastauksia on jo. Kysymyksiä ei voi enää muuttaa.",
-    "surveyTooFew": "Tulokset näkyvät, kun vastauksia on vähintään {min}."
+    "surveyTooFew": "Tulokset näkyvät, kun vastauksia on vähintään {min}.",
+    "registrationStageStarted": "Toinen vaihe on alkanut; ilmoittautuminen ei ole enää mahdollista."
   },
   "errorPage": {
     "title": "Jokin meni pieleen",
@@ -859,7 +860,8 @@
     "swiss": "Sveitsiläinen järjestelmä",
     "roundRobin": "Kaikki kaikkia vastaan",
     "swissTeams": "Sveitsiläinen, joukkueet",
-    "rrTeams": "Kaikki kaikkia vastaan, joukkueet"
+    "rrTeams": "Kaikki kaikkia vastaan, joukkueet",
+    "MATCH": "Ottelu 1 vastaan 1"
   },
   "timeControlType": {
     "STANDARD": "Standardi",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Kaikki paikat on varattu. Voit ilmoittautua jonotuslistalle; jonossa nyt: {count}. Jos paikka vapautuu, saat sen automaattisesti ja sinulle lähetetään sähköposti.",
     "waitlistPlace": "Olet jonotuslistalla sijalla {place}.",
     "joinWaitlist": "Liity jonotuslistalle",
-    "promotionMailFailed": "Paikka annettu, mutta sähköpostia osoitteeseen {email} ei saatu perille. Ilmoita asiasta henkilölle itse."
+    "promotionMailFailed": "Paikka annettu, mutta sähköpostia osoitteeseen {email} ei saatu perille. Ilmoita asiasta henkilölle itse.",
+    "stageStartedHint": "Ilmoittautuminen on suljettu: turnauksen seuraava vaihe on alkanut."
   },
   "profileClaim": {
     "pageTitle": "Lunasta profiili",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} päivää",
       "hint": "Vahvuuslukupisteitä ansaittu viimeisen {days} päivän aikana: {previous} → {current}. Siirry suurimpien muutosten taulukkoon."
-    }
+    },
+    "tabs": {
+      "label": "Profiilin osiot",
+      "statistics": "Tilastot"
+    },
+    "placeColumn": "Sija",
+    "pointsColumn": "Pisteet",
+    "placeOf": "{place}/{total}",
+    "placeInGroup": "{place}/{total}, {group}",
+    "placeTeam": "Joukkue: {place}/{total}",
+    "running": "vielä käynnissä",
+    "gamesHint": "Kaikki vahvistetut pelit, joiden siirrot on tallennettu.",
+    "noGames": "Läpikäytäviä pelejä ei vielä ole.",
+    "noMatchingGames": "Mikään peli ei vastaa näitä suodattimia.",
+    "all": "Kaikki",
+    "opponentFilter": "Vastustaja",
+    "colourFilter": "Väri",
+    "formatFilter": "Muoto",
+    "resultColumn": "Tulos",
+    "filter": "Suodata",
+    "resetFilter": "Nollaa suodattimet",
+    "replay": "Toista peli",
+    "backToList": "Takaisin luetteloon",
+    "allPgn": "{count, plural, one {# peli} other {# peliä}} PGN-muodossa"
   },
   "playerCompare": {
     "title": "Pelaajavertailu",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Ratkaisupeli on jo pelattu. Pelien määrää ei voi enää muuttaa.",
     "koGamesPlayed": "Pelin {games} jälkeisellä pelillä on jo tulos. Poista se ensin.",
     "koSplitNeedsTwoPerBracket": "Kumpikin kaavio tarvitsee aluksi vähintään kaksi pelaajaa. Muuta jakoa tai anna kaikkien aloittaa yläkaaviosta.",
-    "bracketStartsLocked": "Jako on ollut kiinteä 1. kierroksen parituksesta lähtien."
+    "bracketStartsLocked": "Jako on ollut kiinteä 1. kierroksen parituksesta lähtien.",
+    "matchNeedsTwoPlayers": "Ottelussa 1 vastaan 1 on tasan kaksi pelaajaa.",
+    "matchSectionsConfirm": "Ottelussa on jo tuloksia. Muut osiot voivat muuttaa tilannetta ja voittajaa. Tulokset säilyvät. Jatketaanko?",
+    "encounterSectionsCount": "Osioissa on oltava yhteensä yhtä monta peliä kuin kohtaamisessa.",
+    "encounterSectionsPlayed": "Poistuvalla pelillä on jo tulos.",
+    "noFormatGames": "Tässä pelimuodossa ei ole pelejä vahvuuslukutiedostoon.",
+    "swissGroupMissing": "{count, plural, one {# henkilö ei ole} other {# henkilöä ei ole}} vielä missään ryhmässä: {names}. Sijoita heidät sivulla ”Vaiheet”.",
+    "swissGroupTooSmall": "Ryhmässä {group} on alle kaksi osallistujaa. Muuta jakoa sivulla ”Vaiheet”.",
+    "roundPhasesLockedAfterRound1": "Kierros on jo olemassa, joten osuudet omine pelimuotoineen on lukittu."
   },
   "stagesApi": {
     "arbiterMustResolve": "Karsintarajalla olevat osallistujat ovat tasoissa pisteissä ja jokaisessa tasapisteratkaisussa. Valitse jatkoon pääsijät manuaalisesti.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Ehdotus: {rounds} kierrosta {players} osallistujalle",
     "step": {
       "type": {
-        "label": "Tyyppi",
-        "title": "Turnaustyyppi",
-        "subtitle": "Valitse muoto. Se määrää loput asetuksista."
+        "label": "Pelitapa ja vaiheet",
+        "title": "Pelitapa ja vaiheet",
+        "subtitle": "Valitse, miten pelataan. Yksinkertaiseen turnaukseen riittävät pelitapa ja kierrokset."
       },
       "basics": {
         "label": "Perustiedot",
@@ -4671,14 +4705,19 @@
         "subtitle": "Miten pelit aikataulutetaan."
       },
       "scoring": {
-        "label": "Pisteytys",
-        "title": "Pisteytys ja vahvuusluku",
-        "subtitle": "Pisteet, pariutuksen peruste ja vahvuusluku."
+        "label": "Pelimuodot ja painot",
+        "title": "Pelimuodot ja painot",
+        "subtitle": "Yleensä kaikissa peleissä on sama pelimuoto. Ota tässä tarvittaessa useita käyttöön."
       },
       "review": {
-        "label": "Tarkista",
-        "title": "Tarkista ja luo",
-        "subtitle": "Tarkista olennaiset ja luo turnaus."
+        "label": "Yhteenveto",
+        "title": "Yhteenveto",
+        "subtitle": "Tarkista koko kulku ja luo turnaus."
+      },
+      "registration": {
+        "label": "Ilmoittautuminen",
+        "title": "Ilmoittautuminen",
+        "subtitle": "Päätä, voivatko pelaajat ilmoittautua verkossa."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Kaikki kaikkia vastaan joukkueiden välillä usealla pöydällä.",
       "WAM": "Ryhmäturnaus, joka pisteytetään usealla pöydällä.",
       "KNOCKOUT": "Yksinkertainen tai kaksoispudotuskaavio pelaajille.",
-      "KNOCKOUT_TEAM": "Yksinkertainen pudotuskaavio joukkueiden välillä."
+      "KNOCKOUT_TEAM": "Yksinkertainen pudotuskaavio joukkueiden välillä.",
+      "MATCH": "Kahden pelaajan ottelu, jossa on useita pelejä, myös eri pelimuodoissa."
     },
-    "moreStages": "Tulossa on lisää vaiheita, esimerkiksi loppukilpailut lohkovaiheen jälkeen. Ne luodaan turnauksen luomisen jälkeen."
+    "saveDraft": "Tallenna luonnoksena",
+    "draftSaved": "Luonnos on tallennettu eikä se ole julkinen. Julkaise se asetuksissa kohdassa ”Näkyvyys”.",
+    "restored": "Viimeisimmät tietosi ovat yhä täällä.",
+    "startOver": "Aloita alusta",
+    "advanced": "Lisäasetukset",
+    "fixFirst": "Korjaa ensin merkityt tiedot.",
+    "stagesPartly": "Turnaus on luotu, mutta kaikkia vaiheita ei voitu tallentaa. Tarkista ne täällä.",
+    "stages": {
+      "title": "Lisää vaiheita",
+      "hint": "Ensimmäisen vaiheen jälkeen voi seurata yksi tai useampi finaali, myös samaan aikaan. Niiden asetuksia, kuten omia pelimuotoja, muutetaan sivulla ”Vaiheet” turnauksen luomisen jälkeen.",
+      "add": "Lisää finaali",
+      "defaultName": "Finaali {letter}",
+      "groups": "Ryhmien määrä ensimmäisessä vaiheessa (1 = ei ryhmiä)",
+      "remove": "Poista {name}"
+    },
+    "flow": {
+      "title": "Kulku",
+      "first": "Ensimmäinen vaihe",
+      "only": "Turnaus",
+      "groups": "{count} ryhmää",
+      "advance": "Tänne pääsevät: {who}",
+      "places": "sija {places}",
+      "placesInGroup": "sija {places} jokaisesta ryhmästä",
+      "best": "{count} parasta sijalla {places}, kaikki ryhmät vertailtuina",
+      "fromPlace": "{from} loppuun asti",
+      "restOut": "Kaikki muut putoavat ensimmäisen vaiheen jälkeen."
+    },
+    "registrationOff": "Ei verkkoilmoittautumista",
+    "registrationOn": "Verkkoilmoittautuminen avoinna",
+    "registrationUntil": "{date} asti",
+    "registrationMax": "enintään {count}",
+    "error": {
+      "name": "Anna turnaukselle nimi.",
+      "dateTo": "Loppu on ennen alkua. Muuta toista päivämäärää.",
+      "rounds": "Anna kierrosten määrä väliltä 1–99.",
+      "boardCount": "Anna kokonaisluku, joka on vähintään 1.",
+      "registrationDeadline": "Ilmoittautumisen määräaika ei ole kelvollinen päivämäärä.",
+      "registrationMaxPlayers": "Anna kokonaisluku, joka on vähintään 1, tai jätä kenttä tyhjäksi.",
+      "federation": "Anna maa kolmella kirjaimella, esimerkiksi GER.",
+      "points": "Anna pistemäärä väliltä 0–1.",
+      "other": "Tämä tieto ei kelpaa. Tarkista se."
+    },
+    "issue": {
+      "stageName": "Jokainen finaali tarvitsee nimen.",
+      "ruleRange": "Säännöstä puuttuu sija, tai toinen sija on ennen ensimmäistä.",
+      "overlap": "Sija {places} on annettu kahdelle finaalille. Kukin sija saa esiintyä vain kerran.",
+      "groupRange": "Ryhmiä voi olla 1–26.",
+      "stageUnused": "Vielä ei ole päätetty, kuka pääsee vaiheeseen ”{stage}”. Lisää sääntö.",
+      "tooManyRounds": "Kun taulukossa on {players} osallistujaa, kierroksia voi olla enintään {max} ilman toistuvia pareja. Olet suunnitellut {rounds}.",
+      "groupsTooSmall": "{players} osallistujaa {groups} ryhmässä on liian vähän: jokainen ryhmä tarvitsee vähintään kaksi.",
+      "maxBelowPlaces": "Ilmoittautuminen on rajattu määrään {max}, mutta säännöissä on {places} sijaa.",
+      "deadlineAfterStart": "Ilmoittautumisen määräaika on alun jälkeen. Ilmoittautuminen päättyy joka tapauksessa ensimmäiseen paritukseen."
+    }
   },
   "publicExport": {
     "export": "Vie JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division}:lla on jo kierros, ja sen aikataulussa on huomioitu {team}: joukkue siirtyy divisioonien välillä vasta ennen kuin kummallakaan on kierros. Poista ensin kierrokset tai poista joukkue (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} ei ole toinen saman liigakauden divisioona (kauden joukkueturnaus, ei testikopio): {team} ei voi muuttaa sinne.",
       "ENCOUNTER_SETTINGS_LOCKED": "Kierros on jo olemassa, joten useiden pelien asetukset on lukittu.",
-      "KO_RESULT_RECALCULATE": "Kierroksen {roundNumber} ottelu saa toisen voittajan. Siitä riippuu jo pelattuja otteluita: {matches}"
+      "KO_RESULT_RECALCULATE": "Kierroksen {roundNumber} ottelu saa toisen voittajan. Siitä riippuu jo pelattuja otteluita: {matches}",
+      "ROUND_PHASES_LOCKED": "Kierros on jo olemassa, joten osuudet omine pelimuotoineen on lukittu."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnaus avataan uudelleen ja näytetään taas käynnissä olevana, minkä jälkeen seuraava kierros pariutetaan.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Peruuttamisen yhteydessä menetetty menetys (8 § (2))"
   },
   "encounter": {
-    "title": "Pelejä kierroksella",
+    "title": "Useita pelejä kohtaamista kohden",
     "games": "Pelejä ottelussa",
     "gamesHelp": "1 = yksi peli kierroksella, kuten tavallisesti. Arvoilla 2–{max} vastustajat pelaavat useita pelejä joka kierroksella.",
     "mode": "Ottelun muoto",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Paras N:stä: päättyy heti, kun ottelu on ratkennut",
     "drawsAllowed": "Tasapelit sallittu",
     "scoring": "Pisteet taulukossa",
-    "scoring_GAMES": "Jokainen peli tuo pisteitä",
-    "scoring_MATCH": "Vain kokonaistulos tuo pisteitä",
+    "scoring_GAMES": "Pelipisteet: jokainen peli lasketaan painollaan",
+    "scoring_MATCH": "Ottelupisteet: vain kokonaistulos ratkaisee",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Kokonaistulos; tasapisteissä ratkaisee ensin pelien erotus",
     "pointsWin": "Pisteet voitosta",
     "pointsDraw": "Pisteet tasapelistä",
@@ -7915,7 +8008,9 @@
     "withResults": "Tulosta myös syötetyt tulokset",
     "place": "Sijoitus",
     "printSlips": "Tulosta pöytälaput",
-    "slipsNone": "Tällä kierroksella ei ole paria pöytälappua varten."
+    "slipsNone": "Tällä kierroksella ei ole paria pöytälappua varten.",
+    "matchResult": "Kokonaistulos",
+    "matchSheet": "Ottelupöytäkirja"
   },
   "clubRating": {
     "title": "Kerhon vahvuusluku",
@@ -8036,12 +8131,12 @@
     "otherKind": "Joukkueturnausta voi seurata vain joukkueturnaus ja henkilökohtaista vain henkilökohtainen.",
     "notFinished": "Tämä vaihe ei ole vielä päättynyt. Esikatselu näyttää nykyisen tilanteen.",
     "changedMeanwhile": "Jokin on muuttunut tällä välin. Tarkista esikatselu uudelleen.",
-    "intro": "Luo se, mikä seuraa tätä turnausta, esimerkiksi finaali A ja finaali B. Jokaisella vaiheella on omat asetukset ja paritukset, ja sitä voi muuttaa, kunnes se alkaa.",
+    "intro": "Lisää, mitä tämän vaiheen jälkeen tulee, esimerkiksi finaalit A ja B. Kaikki vaiheet kuuluvat samaan turnaukseen ja niillä on yhteinen sivu. Jokaisella vaiheella on omat asetukset ja parit, ja sitä voi muuttaa, kunnes se on alkanut.",
     "groupCount": "Ryhmien määrä (1 = ei ryhmiä)",
     "namePlaceholder": "Finaali A",
     "addStage": "Lisää vaihe",
     "started": "Alkanut",
-    "deleteStage": "Vaihe poistetaan asetuksineen.",
+    "deleteStage": "Vaihe poistetaan asetuksineen, samoin sen jälkeiset vaiheet.",
     "rules": "Kuka menee minne",
     "rulesHint": "Nimeä vain jatkoon pääsevät sijat. Kaikki muut putoavat. Ryhmissä lasketaan sija kussakin ryhmässä.",
     "placeFrom": "Sija",
@@ -8062,7 +8157,36 @@
     "nextStage": "Seuraava vaihe",
     "expected": "Odotetut osallistujat",
     "expectedHint": "Tältä vaihe näyttäisi vaiheen ”{stage}” nykytilanteen mukaan. Jokainen tulos voi vielä muuttaa sitä.",
-    "expectedFixed": "Osallistujat ovat lopulliset. Kierrosta 1 ei ole vielä paritettu."
+    "expectedFixed": "Osallistujat ovat lopulliset. Kierrosta 1 ei ole vielä paritettu.",
+    "firstStage": "Ensimmäinen vaihe",
+    "running": "käynnissä",
+    "finalTable": "Lopputaulukko",
+    "toEnd": "loppuun asti",
+    "onlyBest": "vain parhaat",
+    "all": "kaikki",
+    "bestHint": "Valinnalla ”vain parhaat” vertaat sijaa kaikkien ryhmien kesken, esimerkiksi 10 parasta ryhmäkakkosta. Sääntöjä voi yhdistää.",
+    "comparisonHint": "Verrataan saatujen pisteiden osuutta mahdollisista, sitten vertailupisteitä. Paikkoja seuraavassa vaiheessa: {count}.",
+    "pointsOfPossible": "Pisteet / mahdolliset",
+    "notComparable": "Ei lasketa, koska ei ole vertailukelpoinen ryhmien välillä: {tiebreaks}",
+    "drawHint": "Tasatilanne viimeisistä paikoista. Arvo tai merkitse alle käsin, kuka jatkaa ratkaisupelin jälkeen.",
+    "drawLots": "Arvo",
+    "bestOfPlace1": "Parhaat ryhmävoittajat",
+    "bestOfPlace2": "Parhaat ryhmäkakkoset",
+    "bestOfPlace3": "Parhaat ryhmäkolmoset",
+    "bestOfPlaces": "Parhaat sijalla {places}",
+    "finalTableHint": "Kaikki osallistujat ja heidän sijansa koko turnauksessa: ensin finaalit niiden sijojen järjestyksessä, joista niissä pelataan, sitten ensimmäisessä vaiheessa pudonneet.",
+    "pointsThere": "Pisteet siellä",
+    "groupMode": "Jako",
+    "groupModes": {
+      "STRENGTH": "Vahvuusluvun mukaan (vahvemmat ryhmään A)",
+      "MIXED": "Sekoitettuna, yhtä vahvat",
+      "MANUAL": "Käsin"
+    },
+    "swissGroupsHint": "Jokainen ryhmä paritetaan erikseen ja sillä on oma taulukko. Ryhmät vahvistuvat ensimmäisessä parituksessa; siihen asti jako seuraa osallistujaluetteloa. Jos siirrät jonkun, jako muuttuu käsin tehdyksi.",
+    "groupOpen": "{count, plural, one {# henkilö ei ole} other {# henkilöä ei ole}} vielä missään ryhmässä. Kierros 1 voidaan parittaa, kun kaikilla on ryhmä.",
+    "groupTooSmall": "Liian vähän osallistujia: {groups}. Jokainen ryhmä tarvitsee vähintään kaksi.",
+    "groupTooFewForRounds": "{groups}: liian vähän vastustajia {rounds} kierrokselle. Suunnittele vähemmän kierroksia tai suurempia ryhmiä.",
+    "withoutGroup": "Ilman ryhmää"
   },
   "waitlist": {
     "title": "Jonotuslista",
@@ -8523,5 +8647,108 @@
     "answer": "Vastaus",
     "count": "Määrä",
     "export": "Lataa CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standardi",
+    "RAPID": "Pikashakki",
+    "BLITZ": "Blitz",
+    "title": "Ottelu 1 vastaan 1",
+    "hint": "Osiot pelataan tässä järjestyksessä. Värit vuorottelevat koko ottelun ajan.",
+    "several": "Useita pelimuotoja ottelussa",
+    "section": "Osio {n}",
+    "format": "Pelimuoto",
+    "games": "Pelit",
+    "weight": "Painokerroin",
+    "weightHelp": "Painokerroin kertoo, millä kertoimella jokainen pelipiste lasketaan ottelussa. Syötä aina tavallinen tulos.",
+    "add": "Lisää osio",
+    "remove": "Poista osio {n}",
+    "unreadable": "Miettimisaikaa ei voi lukea. Kirjoita esimerkiksi 15+10.",
+    "otherFormat": "{minutes} minuuttia pelaajaa kohti on {format}, ei valittu pelimuoto.",
+    "tooShort": "{minutes} minuuttia pelaajaa kohti on liian vähän jopa pikapeliin. Tällaisia pelejä ei lasketa vahvuuslukuun.",
+    "firstWhite": "Valkea pelissä 1",
+    "first": "Lähtölistan nro 1",
+    "second": "Lähtölistan nro 2",
+    "draw": "Arvonta",
+    "level": "Tasatilanteessa",
+    "levelDraw": "Ottelu päättyy tasan",
+    "drawn": "Tasapeli",
+    "wins": "{name} voittaa",
+    "afterTiebreak": "{name} voittaa uusintapelien jälkeen",
+    "oneFormat": "Vain yksi pelimuoto",
+    "edit": "Pelimuodot",
+    "encounterTitle": "Kohtaamisen pelien pelimuodot",
+    "allFormats": "Kaikki pelimuodot",
+    "files": "Vahvuuslukutiedostot pelimuodoittain",
+    "filesIntro": "Jokainen tiedosto sisältää vain yhden pelimuodon pelit, painottamattomat tulokset ja kyseisen pelimuodon vahvuusluvun. Luovutusvoitot, Armageddon ja uusintapelit jätetään pois.",
+    "noFiles": "Vahvuuslukutiedostoon ei ole vielä pelejä.",
+    "download": "Lataa",
+    "unrated": "Ilman FIDE-vahvuuslukua tässä pelimuodossa: {names}. FIDE laskee ottelun vain, jos molemmilla pelaajilla on vahvuusluku.",
+    "waiver": "FIDE-poikkeusta on haettu",
+    "waiverHelp": "Ottelun ratkeamisen jälkeen pelatut pelit: {count}. FIDE laskee ne vain, jos sitä on pyydetty etukäteen. Ilman valintaa ne puuttuvat tiedostosta.",
+    "zip": "Kaikki ZIP-tiedostona",
+    "start": "Aloita ottelu",
+    "finish": "Päätä ottelu",
+    "nextGame": "Siirry uusintapeleihin",
+    "player": "Pelaaja {n}",
+    "rounds": "Kierrokset",
+    "fair": "Automaattisesti reilu",
+    "fairHelp": "Jokainen pelimuoto painaa silloin yhtä paljon: pelimuodon suurin pelimäärä ({most}) jaetaan pelimuodon pelien määrällä. Arvoja voi muuttaa jälkikäteen.",
+    "fairApplied": "Käytetty"
+  },
+  "roundPhases": {
+    "title": "Osuudet, joilla on oma pelimuoto",
+    "several": "Pelaa kierrokset useassa pelimuodossa",
+    "hint": "Osuudet seuraavat toisiaan, esimerkiksi 5 kierrosta nopeaa ja sitten 5 kierrosta pikashakkia. Jokaisella osuudella on oma taulukko. Kokonaistaulukossa sen pisteet kerrotaan painolla, ja vain se ratkaisee jatkoonpääsyn.",
+    "lastSection": "Viimeinen osuus kestää loppuun asti, vaikka pelattaisiin enemmän kierroksia kuin tässä on annettu.",
+    "pairing": "Paritus toisesta osuudesta alkaen",
+    "pairing_overall": "Kokonaistilanteen mukaan",
+    "pairing_restart": "Jokainen osuus alkaa nollasta",
+    "pairingHelp": "Kummassakin tapauksessa jo kohdanneita pelaajia ei pariteta uudelleen niin kauan kuin muita pareja on.",
+    "lockedHint": "Kierros on jo olemassa, joten osuudet on lukittu.",
+    "issue_rounds": "Osuuksissa on enemmän kierroksia kuin turnauksessa. Lisää kierroksia tai lyhennä osuutta.",
+    "issue_encounter": "Osuuksia, joilla on oma pelimuoto, ei voi yhdistää useaan peliin kohtaamista kohden. Aseta kohtaamisen pelimuodot siellä.",
+    "issue_fideMode": "FIDE-tilassa on yksi miettimisaika kaikille kierroksille.",
+    "issue_acceleration": "Osuuksia, joilla on oma pelimuoto, ei voi yhdistää kiihdytettyyn paritukseen.",
+    "issue_onlinePlay": "Verkkopelissä on yksi miettimisaika kaikille kierroksille, eikä sitä voi yhdistää osuuksiin.",
+    "range": "Kierrokset {from}–{to}",
+    "rangeOne": "Kierros {from}",
+    "overall": "Kokonaistaulukko",
+    "tables": "Osuuksien taulukot",
+    "tablesHint": "Kukin näistä taulukoista laskee vain oman osuutensa kierrokset ilman painoa. Vain kokonaistaulukko ratkaisee jatkoonpääsyn.",
+    "overallHint": "Kokonaistaulukko painotetuin pistein: {formats}."
+  },
+  "clubJoin": {
+    "request": "Pyydä jäsenyyttä",
+    "message": "Viesti seuralle (valinnainen)",
+    "sent": "Pyyntö lähetetty",
+    "sentAt": "Lähetetty {date}. Saat viestin heti, kun seura on päättänyt.",
+    "withdraw": "Peru pyyntö",
+    "member": "Olet tämän seuran jäsen.",
+    "declined": "Viimeisin pyyntösi hylättiin. Voit pyytää uudelleen.",
+    "signIn": "Kirjaudu sisään pyytääksesi jäsenyyttä",
+    "noManager": "Seuralla ei ole täällä vielä vastuuhenkilöä, joten et voi pyytää jäsenyyttä.",
+    "title": "Jäsenyyspyynnöt",
+    "open": "{count, plural, one {# avoin jäsenyyspyyntö} other {# avointa jäsenyyspyyntöä}}",
+    "accept": "Hyväksy",
+    "decline": "Hylkää",
+    "asMember": "Ota jäseneksi nimellä",
+    "newMember": "Uusi jäsen",
+    "errors": {
+      "closed": "Tämä pyyntö ei ole enää avoinna. Se on peruttu tai siitä on jo päätetty.",
+      "pending": "Olet jo lähettänyt tälle seuralle pyynnön.",
+      "member": "Olet jo tämän seuran jäsen.",
+      "tooMany": "Olet lähettänyt monta pyyntöä lyhyessä ajassa. Yritä myöhemmin uudelleen.",
+      "memberTaken": "Tämä jäsen on jo liitetty tiliin. Valitse toinen."
+    },
+    "mail": {
+      "requestSubject": "{name} haluaa liittyä seuraan {club}",
+      "requestBody": "Hyväksy tai hylkää pyyntö seuran jäsenhallinnassa.",
+      "requestButton": "Näytä pyyntö",
+      "acceptedSubject": "Olet nyt seuran {club} jäsen",
+      "acceptedBody": "{club} on hyväksynyt jäsenyyspyyntösi.",
+      "acceptedButton": "Seuran sivulle",
+      "declinedSubject": "Jäsenyyspyyntösi seuraan {club}",
+      "declinedBody": "{club} on hylännyt jäsenyyspyyntösi."
+    }
   }
 }

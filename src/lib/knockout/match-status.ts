@@ -1,9 +1,14 @@
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
+
 /**
  * A multi-game KO match is "decided" when one side's lead exceeds the
  * games remaining — so the trailing side cannot catch up even by winning
  * every remaining game. For a 5-game match: 3-0 after 3 games is decided
  * (lead 3 > 2 remaining); 2.5-0.5 after 3 is not decided (lead 2 == 2
  * remaining, trailer can still tie 2.5-2.5 by winning the last two).
+ *
+ * Games of sections with a weight (docs/plans/match-formats.md): the lead is
+ * held against the weighted points still to win, not the number of games.
  *
  * Used by the round-completion logic to mark a KO round COMPLETED once
  * every match is mathematically resolved, even when some games are still
@@ -66,6 +71,7 @@ interface SlotPairingInput {
   whitePlayerId: string;
   blackPlayerId: string | null;
   koMatchNumber: number | null;
+  gameWeight?: number | null;
 }
 
 /**
@@ -97,6 +103,7 @@ export function summarizeKoRoundStatus(
         whitePlayerId: p.whitePlayerId,
         blackPlayerId: p.blackPlayerId,
         koMatchNumber: p.koMatchNumber,
+        gameWeight: p.gameWeight,
       })),
       gamesPerMatch,
       options,
@@ -116,6 +123,15 @@ interface ClassifyInput {
   whitePlayerId: string;
   blackPlayerId: string | null;
   koMatchNumber: number | null;
+  /** The factor of the game's section; absent = 1. */
+  gameWeight?: number | null;
+}
+
+/** The weighted points still to win: the open games, and games of the match without a row (1 each). */
+function pointsLeft(games: readonly ClassifyInput[], gamesPerMatch: number, gamesPlayed: number): number {
+  if (games.every((g) => weightOf(g) === 1)) return Math.max(0, gamesPerMatch - gamesPlayed);
+  const open = games.filter((g) => g.result === "NOT_PLAYED").reduce((sum, g) => sum + weightOf(g), 0);
+  return roundPoints(open + Math.max(0, gamesPerMatch - games.length));
 }
 
 /** `playAll`: the match goes on until its last regular game, even once it is decided. */
@@ -186,21 +202,16 @@ export function classifyMatch(
     }
 
     const aIsWhite = p.whitePlayerId === playerAId;
-    if (aIsWhite) {
-      playerAScore += whiteAdd;
-      playerBScore += blackAdd;
-    } else {
-      playerAScore += blackAdd;
-      playerBScore += whiteAdd;
-    }
+    playerAScore = roundPoints(playerAScore + (aIsWhite ? whiteAdd : blackAdd) * weightOf(p));
+    playerBScore = roundPoints(playerBScore + (aIsWhite ? blackAdd : whiteAdd) * weightOf(p));
   }
 
-  const gamesRemaining = Math.max(0, gamesPerMatch - gamesPlayed);
+  const remaining = pointsLeft(sorted, gamesPerMatch, gamesPlayed);
 
-  if (playAll && gamesRemaining > 0) {
+  if (playAll && remaining > 0) {
     return { status: "ongoing", playerAId, playerBId, playerAScore, playerBScore };
   }
-  if (playerAScore - playerBScore > gamesRemaining) {
+  if (roundPoints(playerAScore - playerBScore) > remaining) {
     return {
       status: "decided",
       winnerId: playerAId,
@@ -211,7 +222,7 @@ export function classifyMatch(
       playerBScore,
     };
   }
-  if (playerBScore - playerAScore > gamesRemaining) {
+  if (roundPoints(playerBScore - playerAScore) > remaining) {
     return {
       status: "decided",
       winnerId: playerBId,
@@ -222,7 +233,7 @@ export function classifyMatch(
       playerBScore,
     };
   }
-  if (gamesRemaining === 0 && playerAScore === playerBScore) {
+  if (remaining === 0 && playerAScore === playerBScore) {
     return {
       status: "tied",
       playerAId,

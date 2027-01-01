@@ -21,6 +21,8 @@
  * `is…Locked` predicates are what the settings form greys out on, so form and
  * server decide alike. Type-only imports: client components import this module.
  */
+import { roundPhasesText } from "@/lib/round-phases/phases";
+import { readRoundSections, readSections } from "@/lib/match-format/sections";
 import { readRoundGames } from "@/lib/knockout/round-games";
 import type { Tournament } from "@/generated/prisma/client";
 import type { BlockInstance } from "@/lib/blocks/response";
@@ -41,6 +43,7 @@ export const SETTINGS_LOCK_MESSAGE_KEYS = [
   "chess960ConfigLockedAfterRound1",
   "onlinePlayLockedWhileGamesRun",
   "encounterSettingsLockedAfterRound1",
+  "roundPhasesLockedAfterRound1",
 ] as const;
 
 // ── Predicates shared with the settings form ──
@@ -66,13 +69,17 @@ export function isKoBracketShapeLocked(hasRounds: boolean, hasBracketRounds = ha
 export function changesKoBracketShape(
   current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod"> & {
     koRoundGames?: unknown;
+    isMatch?: boolean;
+    matchFirstWhite?: string;
+    matchSections?: unknown;
+    koRoundSections?: unknown;
     koAllStartUpper?: boolean;
     koUpperStartCount?: number | null;
     koLowerStartCount?: number | null;
     koGrandFinalMode?: string | null;
   },
   next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod" | "koRoundGames"> &
-    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koUpperStartCount" | "koLowerStartCount" | "koGrandFinalMode">>,
+    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koUpperStartCount" | "koLowerStartCount" | "koGrandFinalMode" | "isMatch" | "matchFirstWhite" | "matchSections" | "koRoundSections">>,
 ): boolean {
   return (
     (next.koGamesPerMatch !== undefined && next.koGamesPerMatch !== current.koGamesPerMatch) ||
@@ -85,9 +92,22 @@ export function changesKoBracketShape(
     (current.koBracketFormat === "DOUBLE_ELIMINATION" &&
       next.koGrandFinalMode !== undefined &&
       (next.koGrandFinalMode ?? "SINGLE_FINAL") !== (current.koGrandFinalMode ?? "SINGLE_FINAL")) ||
+    (next.isMatch !== undefined && next.isMatch !== (current.isMatch ?? false)) ||
+    (next.matchFirstWhite !== undefined && next.matchFirstWhite !== (current.matchFirstWhite ?? "FIRST")) ||
+    // The sections of a paired round change on the same route as its number of games.
+    (next.matchSections !== undefined && sectionsText(next.matchSections) !== sectionsText(current.matchSections)) ||
+    (next.koRoundSections !== undefined && roundSectionsText(next.koRoundSections) !== roundSectionsText(current.koRoundSections)) ||
     // Once paired, a round's own number changes on its own route (knockout-games), which adds and drops the games.
     (next.koRoundGames !== undefined && roundGamesText(next.koRoundGames) !== roundGamesText(current.koRoundGames))
   );
+}
+
+function sectionsText(value: unknown): string {
+  return JSON.stringify(readSections(value));
+}
+
+function roundSectionsText(value: unknown): string {
+  return JSON.stringify(Object.entries(readRoundSections(value)).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 function roundGamesText(value: unknown): string {
@@ -117,8 +137,10 @@ export function changesEncounterSettings(
   current: Partial<EncounterColumns>,
   next: Partial<EncounterColumns>,
 ): boolean {
-  return ENCOUNTER_FIELDS.some(
-    (field) => next[field] !== undefined && next[field] !== (current[field] ?? ENCOUNTER_DEFAULTS[field]),
+  return (
+    ENCOUNTER_FIELDS.some((field) => next[field] !== undefined && next[field] !== (current[field] ?? ENCOUNTER_DEFAULTS[field])) ||
+    // Once paired, the formats and weights change on the route of the games (knockout-games), after a warning.
+    (next.encounterSections !== undefined && sectionsText(next.encounterSections) !== sectionsText(current.encounterSections))
   );
 }
 
@@ -173,7 +195,7 @@ export type SettingsLockCurrent = Pick<
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
 > &
-  Partial<EncounterColumns>;
+  Partial<EncounterColumns> & { roundPhases?: unknown };
 
 /** The validated request (the stored row with the body's fields over it). */
 export type SettingsLockNext = Pick<
@@ -191,7 +213,7 @@ export type SettingsLockNext = Pick<
   | "onlineBaseMinutes"
   | "onlineIncrementSeconds"
 > &
-  Partial<EncounterColumns>;
+  Partial<EncounterColumns> & { roundPhases?: unknown };
 
 /** What the rounds of the tournament say, read once by the route. */
 export interface SettingsRoundFacts {
@@ -328,6 +350,12 @@ export function checkSettingsLocks(
       code: "ENCOUNTER_SETTINGS_LOCKED",
       error: { ns: "tournamentApi", key: "encounterSettingsLockedAfterRound1" },
     };
+  }
+
+  // The sections of rounds: the rounds played were stamped with their format
+  // and paired on their weight.
+  if (hasRounds && next.roundPhases !== undefined && roundPhasesText(next.roundPhases) !== roundPhasesText(current.roundPhases)) {
+    return { code: "ROUND_PHASES_LOCKED", error: { ns: "tournamentApi", key: "roundPhasesLockedAfterRound1" } };
   }
 
   // Online play and its time control while a game runs (or is paused): its

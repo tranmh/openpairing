@@ -283,7 +283,8 @@
     "surveyAlready": "Tato osoba už odpověděla.",
     "surveyNotYours": "Odpovídat mohou jen účastníci turnaje.",
     "surveyFixed": "Odpovědi už existují. Otázky už nelze změnit.",
-    "surveyTooFew": "Výsledky jsou k dispozici od {min} odpovědí."
+    "surveyTooFew": "Výsledky jsou k dispozici od {min} odpovědí.",
+    "registrationStageStarted": "Druhá fáze už začala; přihlásit se už nelze."
   },
   "errorPage": {
     "title": "Něco se pokazilo.",
@@ -859,7 +860,8 @@
     "swiss": "Švýcarský systém",
     "roundRobin": "Každý s každým",
     "swissTeams": "Švýcarský systém – týmy",
-    "rrTeams": "Každý s každým – týmy"
+    "rrTeams": "Každý s každým – týmy",
+    "MATCH": "Zápas 1 na 1"
   },
   "timeControlType": {
     "STANDARD": "Standardní",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Všechna místa jsou obsazena. Můžete se zapsat na pořadník; nyní čeká: {count}. Uvolní-li se místo, dostanete ho automaticky a přijde vám e-mail.",
     "waitlistPlace": "Jste na pořadníku, pozice {place}.",
     "joinWaitlist": "Zapsat se na pořadník",
-    "promotionMailFailed": "Místo přiděleno, ale e-mail na {email} nebyl doručen. Dejte prosím dotyčnému vědět sami."
+    "promotionMailFailed": "Místo přiděleno, ale e-mail na {email} nebyl doručen. Dejte prosím dotyčnému vědět sami.",
+    "stageStartedHint": "Přihlašování je uzavřeno: začala další fáze turnaje."
   },
   "profileClaim": {
     "pageTitle": "Převzít profil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dní",
       "hint": "Zisk ratingu za posledních {days} dní: {previous} → {current}. Přejít na žebříček největších změn."
-    }
+    },
+    "tabs": {
+      "label": "Části profilu",
+      "statistics": "Statistiky"
+    },
+    "placeColumn": "Místo",
+    "pointsColumn": "Body",
+    "placeOf": "{place} z {total}",
+    "placeInGroup": "{place} z {total} ve skupině {group}",
+    "placeTeam": "Družstvo: {place} z {total}",
+    "running": "ještě probíhá",
+    "gamesHint": "Všechny potvrzené partie se zapsanými tahy.",
+    "noGames": "Zatím nejsou žádné partie k přehrání.",
+    "noMatchingGames": "Těmto filtrům neodpovídá žádná partie.",
+    "all": "Všechny",
+    "opponentFilter": "Soupeř",
+    "colourFilter": "Barva",
+    "formatFilter": "Formát",
+    "resultColumn": "Výsledek",
+    "filter": "Filtrovat",
+    "resetFilter": "Obnovit filtry",
+    "replay": "Přehrát partii",
+    "backToList": "Zpět na seznam",
+    "allPgn": "{count, plural, one {# partie} few {# partie} many {# partie} other {# partií}} jako PGN"
   },
   "playerCompare": {
     "title": "Porovnání hráčů",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Rozhodující partie už byla sehrána. Počet partií nelze změnit.",
     "koGamesPlayed": "Partie po čísle {games} už má výsledek. Nejprve ho smažte.",
     "koSplitNeedsTwoPerBracket": "Každý pavouk potřebuje na začátek alespoň dva hráče. Změňte rozdělení, nebo nechte všechny začít v horním pavouku.",
-    "bracketStartsLocked": "Rozdělení je od losu 1. kola pevné."
+    "bracketStartsLocked": "Rozdělení je od losu 1. kola pevné.",
+    "matchNeedsTwoPlayers": "Zápas 1 na 1 má přesně dva hráče.",
+    "matchSectionsConfirm": "Tento zápas už má výsledky. Jiné části mohou změnit stav i vítěze. Výsledky zůstanou. Pokračovat?",
+    "encounterSectionsCount": "Části musí mít dohromady tolik partií jako utkání.",
+    "encounterSectionsPlayed": "Partie, která by odpadla, už má výsledek.",
+    "noFormatGames": "V tomto tempu nejsou partie pro soubor k zápočtu.",
+    "swissGroupMissing": "{count, plural, one {# osoba ještě není} few {# osoby ještě nejsou} many {# osoby ještě není} other {# osob ještě není}} ve skupině: {names}. Zařaďte je na stránce „Fáze“.",
+    "swissGroupTooSmall": "{group} má méně než dva účastníky. Změňte rozdělení na stránce „Fáze“.",
+    "roundPhasesLockedAfterRound1": "Kolo už existuje, proto jsou úseky s vlastním formátem pevné."
   },
   "stagesApi": {
     "arbiterMustResolve": "Účastníci na hranici postupu mají stejné body i všechna pomocná hodnocení. Vyberte postupující ručně.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Návrh: {rounds} kol pro {players} účastníků",
     "step": {
       "type": {
-        "label": "Typ",
-        "title": "Typ turnaje",
-        "subtitle": "Zvolte formát. Určuje zbytek nastavení."
+        "label": "Systém a fáze",
+        "title": "Systém a fáze",
+        "subtitle": "Zvolte, jak se hraje. Pro jednoduchý turnaj stačí systém a kola."
       },
       "basics": {
         "label": "Základ",
@@ -4671,14 +4705,19 @@
         "subtitle": "Jak jsou partie rozvrženy."
       },
       "scoring": {
-        "label": "Bodování",
-        "title": "Bodování a rating",
-        "subtitle": "Body, základ párování a rating."
+        "label": "Formáty a váhy",
+        "title": "Formáty a váhy",
+        "subtitle": "Obvykle mají všechny partie jeden formát. V případě potřeby zde zapněte více formátů."
       },
       "review": {
-        "label": "Kontrola",
-        "title": "Kontrola a vytvoření",
-        "subtitle": "Zkontrolujte základ a vytvořte turnaj."
+        "label": "Souhrn",
+        "title": "Souhrn",
+        "subtitle": "Zkontrolujte celý průběh a vytvořte turnaj."
+      },
+      "registration": {
+        "label": "Registrace",
+        "title": "Registrace",
+        "subtitle": "Rozhodněte, zda se hráči mohou přihlásit online."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Každý s každým mezi týmy na více šachovnicích.",
       "WAM": "Skupinový turnaj bodovaný přes více šachovnic.",
       "KNOCKOUT": "Pavouk s jednoduchou nebo dvojitou eliminací pro hráče.",
-      "KNOCKOUT_TEAM": "Pavouk s jednoduchou eliminací mezi družstvy."
+      "KNOCKOUT_TEAM": "Pavouk s jednoduchou eliminací mezi družstvy.",
+      "MATCH": "Zápas dvou hráčů na více partií, i ve více tempech."
     },
-    "moreStages": "Následují další fáze, například finále po skupinové fázi. Nastavíte je po vytvoření turnaje."
+    "saveDraft": "Uložit jako koncept",
+    "draftSaved": "Koncept je uložen a není veřejný. Zveřejněte ho v nastavení v části „Viditelnost“.",
+    "restored": "Vaše poslední údaje tu stále jsou.",
+    "startOver": "Začít znovu",
+    "advanced": "Pokročilé nastavení",
+    "fixFirst": "Nejprve opravte označené údaje.",
+    "stagesPartly": "Turnaj je vytvořen, ale nepodařilo se uložit všechny fáze. Zkontrolujte je zde.",
+    "stages": {
+      "title": "Další fáze turnaje",
+      "hint": "Po první fázi může následovat jedno nebo více finále, i současně. Jejich nastavení, například vlastní formáty, změníte po vytvoření turnaje na stránce „Fáze“.",
+      "add": "Přidat finále",
+      "defaultName": "Finále {letter}",
+      "groups": "Počet skupin v první fázi (1 = bez skupin)",
+      "remove": "Odebrat {name}"
+    },
+    "flow": {
+      "title": "Průběh",
+      "first": "První fáze",
+      "only": "Turnaj",
+      "groups": "Počet skupin: {count}",
+      "advance": "Kdo se sem dostane: {who}",
+      "places": "místo {places}",
+      "placesInGroup": "místo {places} z každé skupiny",
+      "best": "nejlepší ({count}) na místě {places} při porovnání všech skupin",
+      "fromPlace": "{from} do konce",
+      "restOut": "Všichni ostatní po první fázi končí."
+    },
+    "registrationOff": "Bez online přihlášení",
+    "registrationOn": "Online přihlášení otevřeno",
+    "registrationUntil": "do {date}",
+    "registrationMax": "nejvýše {count}",
+    "error": {
+      "name": "Zadejte název turnaje.",
+      "dateTo": "Konec je před začátkem. Změňte jedno z dat.",
+      "rounds": "Zadejte počet kol od 1 do 99.",
+      "boardCount": "Zadejte celé číslo, nejméně 1.",
+      "registrationDeadline": "Tato uzávěrka přihlášek není platné datum.",
+      "registrationMaxPlayers": "Zadejte celé číslo, nejméně 1, nebo nechte pole prázdné.",
+      "federation": "Zadejte zemi třemi písmeny, například GER.",
+      "points": "Zadejte počet bodů od 0 do 1.",
+      "other": "Tento údaj nevyhovuje. Zkontrolujte ho."
+    },
+    "issue": {
+      "stageName": "Každé finále potřebuje název.",
+      "ruleRange": "V pravidle chybí místo, nebo je druhé místo před prvním.",
+      "overlap": "Místo {places} je přiřazeno dvěma finále. Každé místo se smí objevit jen jednou.",
+      "groupRange": "Možných je 1 až 26 skupin.",
+      "stageUnused": "Ještě není určeno, kdo postoupí do „{stage}“. Přidejte pravidlo.",
+      "tooManyRounds": "Účastníků v tabulce: {players}. Bez opakování dvojic je možných nejvýše {max} kol, naplánováno je {rounds}.",
+      "groupsTooSmall": "Účastníků: {players}, skupin: {groups}. To je málo: každá skupina potřebuje aspoň dva.",
+      "maxBelowPlaces": "Přihlášky jsou omezeny na {max}, ale pravidla uvádějí míst: {places}.",
+      "deadlineAfterStart": "Uzávěrka přihlášek je až po začátku. Přihlašování v každém případě končí prvním losováním."
+    }
   },
   "publicExport": {
     "export": "Exportovat JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} již má kolo a jeho plán se počítá {team}: tým se pohybuje mezi divizemi pouze předtím, než má jedna kolo. Nejprve smažte kola nebo stáhněte tým (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} není žádná jiná divize stejné ligové sezóny (týmový turnaj sezóny, nikoli testovací kopie): {team} se tam nemůže přesunout.",
       "ENCOUNTER_SETTINGS_LOCKED": "Kolo už existuje, proto jsou nastavení více partií v kole pevná.",
-      "KO_RESULT_RECALCULATE": "Zápas {roundNumber}. kola získá jiného vítěze. Závisí na něm už odehrané zápasy: {matches}"
+      "KO_RESULT_RECALCULATE": "Zápas {roundNumber}. kola získá jiného vítěze. Závisí na něm už odehrané zápasy: {matches}",
+      "ROUND_PHASES_LOCKED": "Kolo už existuje, proto jsou úseky s vlastním formátem pevné."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnaj se znovu otevře a opět se zobrazí jako probíhající, potom se vylosuje další kolo.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Prohrané propadnutím při odstoupení od smlouvy (§ 8 odst. 2)"
   },
   "encounter": {
-    "title": "Partie v kole",
+    "title": "Více partií v jednom utkání",
     "games": "Partie v utkání",
     "gamesHelp": "1 = jedna partie v kole jako obvykle. Od 2 do {max} hrají oba soupeři v každém kole více partií.",
     "mode": "Režim utkání",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Na N partií: končí, jakmile je utkání rozhodnuto",
     "drawsAllowed": "Remízy povoleny",
     "scoring": "Bodování v tabulce",
-    "scoring_GAMES": "Každá partie přináší body",
-    "scoring_MATCH": "Body přináší jen celkový výsledek",
+    "scoring_GAMES": "Body za partie: počítá se každá partie se svou váhou",
+    "scoring_MATCH": "Zápasové body: počítá se jen celkový výsledek",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Celkový výsledek; při rovnosti nejprve rozdíl partií",
     "pointsWin": "Body za výhru",
     "pointsDraw": "Body za remízu",
@@ -7915,7 +8008,9 @@
     "withResults": "Vytisknout i zadané výsledky",
     "place": "Umístění",
     "printSlips": "Tisknout lístky na šachovnice",
-    "slipsNone": "V tomto kole není žádná dvojice pro lístek na šachovnici."
+    "slipsNone": "V tomto kole není žádná dvojice pro lístek na šachovnici.",
+    "matchResult": "Celkový výsledek",
+    "matchSheet": "Zápis zápasu"
   },
   "clubRating": {
     "title": "Klubové Elo",
@@ -8036,12 +8131,12 @@
     "otherKind": "Po turnaji družstev může následovat jen turnaj družstev, po turnaji jednotlivců jen turnaj jednotlivců.",
     "notFinished": "Tato fáze ještě neskončila. Náhled ukazuje aktuální pořadí.",
     "changedMeanwhile": "Mezitím se něco změnilo. Zkontrolujte prosím náhled znovu.",
-    "intro": "Založte, co následuje po tomto turnaji, například finále A a finále B. Každá fáze má vlastní nastavení a párování a lze ji měnit, dokud nezačne.",
+    "intro": "Přidejte, co následuje po této fázi, například finále A a B. Všechny fáze patří k témuž turnaji a mají společnou stránku. Každá fáze má vlastní nastavení a nasazení a lze ji měnit, dokud nezačne.",
     "groupCount": "Počet skupin (1 = bez skupin)",
     "namePlaceholder": "Finále A",
     "addStage": "Přidat fázi",
     "started": "Zahájeno",
-    "deleteStage": "Fáze se smaže i s nastavením.",
+    "deleteStage": "Fáze se smaže i s nastavením, stejně tak fáze po ní.",
     "rules": "Kdo kam postupuje",
     "rulesHint": "Uveďte jen místa, která postupují. Všichni ostatní vypadávají. U skupin platí místo v každé skupině.",
     "placeFrom": "Místo",
@@ -8062,7 +8157,36 @@
     "nextStage": "Další fáze",
     "expected": "Očekávaní účastníci",
     "expectedHint": "Takto by fáze vypadala podle aktuálního stavu „{stage}“. Každý výsledek to ještě může změnit.",
-    "expectedFixed": "Účastníci jsou definitivní. 1. kolo ještě nebylo nalosováno."
+    "expectedFixed": "Účastníci jsou definitivní. 1. kolo ještě nebylo nalosováno.",
+    "firstStage": "První fáze",
+    "running": "probíhá",
+    "finalTable": "Konečná tabulka",
+    "toEnd": "do konce",
+    "onlyBest": "jen nejlepší",
+    "all": "všichni",
+    "bestHint": "Volbou „jen nejlepší“ porovnáte jedno místo napříč skupinami, například 10 nejlepších druhých. Pravidla lze kombinovat.",
+    "comparisonHint": "Porovnává se podíl získaných bodů z možných, potom pomocné hodnocení. Míst v další fázi: {count}.",
+    "pointsOfPossible": "Body / možné",
+    "notComparable": "Nepočítá se, protože mezi skupinami není srovnatelné: {tiebreaks}",
+    "drawHint": "Shoda o poslední místa. Losujte, nebo níže ručně určete, kdo postupuje po rozstřelu.",
+    "drawLots": "Losovat",
+    "bestOfPlace1": "Nejlepší vítězové skupin",
+    "bestOfPlace2": "Nejlepší druzí ve skupinách",
+    "bestOfPlace3": "Nejlepší třetí ve skupinách",
+    "bestOfPlaces": "Nejlepší na místě {places}",
+    "finalTableHint": "Všichni účastníci s umístěním v celém turnaji: nejprve finále v pořadí míst, o která se hraje, potom vyřazení v první fázi.",
+    "pointsThere": "Body tam",
+    "groupMode": "Rozdělení",
+    "groupModes": {
+      "STRENGTH": "Podle ratingu (silnější ve skupině A)",
+      "MIXED": "Namíchané, stejně silné",
+      "MANUAL": "Ručně"
+    },
+    "swissGroupsHint": "Každá skupina se losuje zvlášť a má vlastní tabulku. Skupiny jsou pevné od prvního losování; do té doby se rozdělení řídí seznamem účastníků. Přesunutím někoho vznikne ruční rozdělení.",
+    "groupOpen": "{count, plural, one {# osoba ještě není} few {# osoby ještě nejsou} many {# osoby ještě není} other {# osob ještě není}} ve skupině. 1. kolo lze nalosovat, jakmile mají všichni skupinu.",
+    "groupTooSmall": "Příliš málo účastníků: {groups}. Každá skupina potřebuje aspoň dva.",
+    "groupTooFewForRounds": "{groups}: příliš málo soupeřů na {rounds} kol. Naplánujte méně kol nebo větší skupiny.",
+    "withoutGroup": "Bez skupiny"
   },
   "waitlist": {
     "title": "Pořadník",
@@ -8523,5 +8647,108 @@
     "answer": "Odpověď",
     "count": "Počet",
     "export": "Stáhnout jako CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Standardní",
+    "RAPID": "Rapid",
+    "BLITZ": "Blitz",
+    "title": "Zápas 1 na 1",
+    "hint": "Části se hrají v tomto pořadí. Barvy se střídají po celý zápas.",
+    "several": "Více temp v jednom zápase",
+    "section": "Část {n}",
+    "format": "Tempo",
+    "games": "Partie",
+    "weight": "Váha",
+    "weightHelp": "Váha je násobek, kterým se každý bod z partie počítá v zápase. Vždy zadávejte běžný výsledek.",
+    "add": "Přidat část",
+    "remove": "Odebrat část {n}",
+    "unreadable": "Tempo hry nelze přečíst. Napište například 15+10.",
+    "otherFormat": "{minutes} minut na hráče odpovídá tempu {format}, ne zvolenému.",
+    "tooShort": "{minutes} minut na hráče je málo i pro blesk. Takové partie se nezapočítávají.",
+    "firstWhite": "Bílý v 1. partii",
+    "first": "Č. 1 startovní listiny",
+    "second": "Č. 2 startovní listiny",
+    "draw": "Losovat",
+    "level": "Při shodě",
+    "levelDraw": "Zápas končí remízou",
+    "drawn": "Remíza",
+    "wins": "{name} vítězí",
+    "afterTiebreak": "{name} vítězí po rozstřelu",
+    "oneFormat": "Jen jedno tempo",
+    "edit": "Tempa",
+    "encounterTitle": "Tempa partií v utkání",
+    "allFormats": "Všechna tempa",
+    "files": "Soubory k zápočtu podle tempa",
+    "filesIntro": "Každý soubor obsahuje jen partie jednoho tempa s výsledky bez vah a ratingem pro toto tempo. Kontumace, Armageddon a partie rozstřelu chybí.",
+    "noFiles": "Pro soubor k zápočtu zatím nejsou žádné partie.",
+    "download": "Stáhnout",
+    "unrated": "Bez ratingu FIDE v tomto tempu: {names}. FIDE započítá zápas, jen když ho mají oba hráči.",
+    "waiver": "Bylo požádáno o výjimku FIDE",
+    "waiverHelp": "Partie hrané po rozhodnutí zápasu: {count}. FIDE je započítá, jen když se o to žádalo předem. Bez zaškrtnutí v souboru chybí.",
+    "zip": "Vše jako ZIP",
+    "start": "Zahájit zápas",
+    "finish": "Ukončit zápas",
+    "nextGame": "Přejít k rozstřelu",
+    "player": "Hráč {n}",
+    "rounds": "Kola",
+    "fair": "Automaticky spravedlivě",
+    "fairHelp": "Každý formát má pak stejnou váhu: nejvyšší počet partií některého formátu ({most}) se dělí počtem partií daného formátu. Hodnoty lze potom upravit.",
+    "fairApplied": "Použito"
+  },
+  "roundPhases": {
+    "title": "Úseky s vlastním formátem",
+    "several": "Hrát kola ve více formátech",
+    "hint": "Úseky jdou po sobě, například 5 kol rapidu a potom 5 kol blesku. Každý úsek má vlastní tabulku. V celkové tabulce se jeho body násobí váhou a jen ona rozhoduje o postupu.",
+    "lastSection": "Poslední úsek trvá do konce, i když se hraje více kol, než je zde uvedeno.",
+    "pairing": "Losování od druhého úseku",
+    "pairing_overall": "Podle celkového pořadí",
+    "pairing_restart": "Každý úsek začíná od nuly",
+    "pairingHelp": "V obou případech se hráči, kteří už spolu hráli, znovu nenasadí, dokud existuje jiné nasazení.",
+    "lockedHint": "Kolo už existuje, proto jsou úseky pevné.",
+    "issue_rounds": "Úseky mají více kol než turnaj. Zvyšte počet kol nebo zkraťte některý úsek.",
+    "issue_encounter": "Úseky s vlastním formátem nelze kombinovat s více partiemi v jednom utkání. Nastavte formáty utkání tam.",
+    "issue_fideMode": "Režim FIDE má jedno časové tempo pro všechna kola.",
+    "issue_acceleration": "Úseky s vlastním formátem nelze kombinovat se zrychleným losováním.",
+    "issue_onlinePlay": "Online hra má jedno časové tempo pro všechna kola a nelze ji kombinovat s úseky.",
+    "range": "Kola {from}–{to}",
+    "rangeOne": "Kolo {from}",
+    "overall": "Celková tabulka",
+    "tables": "Tabulky úseků",
+    "tablesHint": "Každá z těchto tabulek počítá jen kola svého úseku, bez váhy. O postupu rozhoduje jen celková tabulka.",
+    "overallHint": "Celková tabulka s váženými body: {formats}."
+  },
+  "clubJoin": {
+    "request": "Požádat o členství",
+    "message": "Zpráva klubu (nepovinné)",
+    "sent": "Žádost odeslána",
+    "sentAt": "Odesláno {date}. Dostanete zprávu, jakmile klub rozhodne.",
+    "withdraw": "Stáhnout žádost",
+    "member": "Jste členem tohoto klubu.",
+    "declined": "Vaše poslední žádost byla zamítnuta. Můžete požádat znovu.",
+    "signIn": "Chcete-li požádat o členství, přihlaste se",
+    "noManager": "Klub tu zatím nemá odpovědnou osobu, proto nelze požádat o členství.",
+    "title": "Žádosti o členství",
+    "open": "{count, plural, one {# otevřená žádost o členství} few {# otevřené žádosti o členství} many {# otevřené žádosti o členství} other {# otevřených žádostí o členství}}",
+    "accept": "Přijmout",
+    "decline": "Odmítnout",
+    "asMember": "Přijmout jako",
+    "newMember": "Nový člen",
+    "errors": {
+      "closed": "Tato žádost už není otevřená. Byla stažena nebo už se o ní rozhodlo.",
+      "pending": "Tomuto klubu jste už žádost poslali.",
+      "member": "Už jste členem tohoto klubu.",
+      "tooMany": "V krátké době jste poslali mnoho žádostí. Zkuste to později.",
+      "memberTaken": "Tento člen už je propojen s účtem. Vyberte jiného."
+    },
+    "mail": {
+      "requestSubject": "{name} chce vstoupit do {club}",
+      "requestBody": "Přijměte nebo zamítněte žádost ve správě členů klubu.",
+      "requestButton": "Zobrazit žádost",
+      "acceptedSubject": "Jste nyní členem {club}",
+      "acceptedBody": "{club} přijal vaši žádost o členství.",
+      "acceptedButton": "Přejít na klub",
+      "declinedSubject": "Vaše žádost o členství v {club}",
+      "declinedBody": "{club} zamítl vaši žádost o členství."
+    }
   }
 }

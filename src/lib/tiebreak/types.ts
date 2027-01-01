@@ -51,10 +51,15 @@ export interface RoundData {
    */
   scheduled?: boolean;
   /**
-   * A Swiss round of encounters: several games per pairing, scored by
+   * A round of encounters: several games per pairing, scored by
    * `TournamentSettings.encounter` (`round-points.ts`). Absent = ordinary games.
    */
   encounter?: boolean;
+  /**
+   * The factor its points count with: the weight of the round's section
+   * (`Tournament.roundPhases`, src/lib/round-phases/phases.ts). Absent = 1.
+   */
+  weight?: number;
   pairings: PairingData[];
 }
 
@@ -129,7 +134,7 @@ export interface TournamentSettings {
    */
   unratedHandling?: UnratedHandling;
   unratedDefaultRating?: number | null;
-  /** The encounter rules (several games per Swiss round); absent / null = one game per round. */
+  /** The encounter rules (several games per pairing); absent / null = one game per round. */
   encounter?: EncounterConfig | null;
 }
 

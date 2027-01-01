@@ -1,4 +1,11 @@
-import { ExpectedStageField, LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
+import { roundPhasesOf } from "@/lib/round-phases/phases";
+import { PhaseTables } from "@/components/round-phases/phase-tables";
+import { PhaseOverallNote } from "@/components/round-phases/phase-ranges";
+import { runningStage } from "@/lib/main-tournament/running";
+import { isWholeAddress, loadStageLinks, publicStagePath } from "@/lib/follow-up/links";
+import { permanentRedirect, redirect } from "next/navigation";
+import { TimeControlText } from "@/components/match-format/time-control-text";
+import { ExpectedStageField, GroupComparisons, LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
 import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -64,6 +71,27 @@ function resolveStandingsView(viewParam: string | undefined): StandingsView {
   return viewParam === "description" ? "description" : "standings";
 }
 
+/**
+ * The address of a tournament in several stages opens the stage being played,
+ * after the last one the final table; "~1" and an address with a view asked
+ * for stay. The address a stage had as a tournament of its own moves on.
+ */
+async function openRunningStage(slugOrId: string, id: string, viewAsked: boolean) {
+  if (!isWholeAddress(slugOrId)) return;
+  const links = await loadStageLinks(id, true);
+  const own = links.find((l) => l.id === id);
+  if (links.length < 2 || !own) return;
+  if (own.depth > 0) {
+    if (own.slug && own.slug !== slugOrId && slugOrId !== id && !viewAsked) permanentRedirect(publicStagePath(own));
+    return;
+  }
+  if (viewAsked) return;
+  const all = await loadStageLinks(id);
+  if (all.every((l) => l.status === "COMPLETED")) redirect(`${publicStagePath(own)}/final-table`);
+  const open = runningStage(links);
+  if (open.id !== id) redirect(publicStagePath(open));
+}
+
 export default async function PublicStandingsPage({
   params,
   searchParams,
@@ -87,8 +115,9 @@ export default async function PublicStandingsPage({
     stage: stageParam,
     invite,
   } = await searchParams;
-
   const chrome = await loadChromeData(slugOrId);
+  await openRunningStage(slugOrId, chrome.tournament.id, Object.keys(await searchParams).length > 0);
+
   const { tournament, basePath } = chrome;
   const ts = await getTranslations("standings");
   const tStages = await getTranslations("stages");
@@ -163,7 +192,7 @@ export default async function PublicStandingsPage({
           playerCount={chrome.playerCount}
           hasBroadcastGames={chrome.hasBroadcastGames}
         />
-        <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
+        <div className="bracket-wide px-3 py-6 sm:px-8">
           <SurveyCard tournament={tournament} />
           {!onDescription && <RegistrationSection tournament={tournament} invite={invite} />}
           {onDescription ? <TournamentDescription tournament={tournament} /> : <PublicBracketSection tournamentId={tournament.id} />}
@@ -224,6 +253,7 @@ export default async function PublicStandingsPage({
               </h2>
               {stageTabStrip}
               <LiveStageTable tournamentId={tournament.id} surface="public" />
+              <GroupComparisons tournamentId={tournament.id} surface="public" />
               <ExpectedStageField tournamentId={tournament.id} surface="public" />
               {groupKnockout ? (
                 <WamTrees tournamentId={tournament.id} group={groupParam} />
@@ -306,6 +336,7 @@ export default async function PublicStandingsPage({
 
             {stageTabStrip}
             <LiveStageTable tournamentId={tournament.id} surface="public" />
+            <GroupComparisons tournamentId={tournament.id} surface="public" />
 
             {!isWam && !showFinalRanking && !isBracketStage && completedRounds.length > 0 && (
               <div className="print:hidden" data-testid="round-selector" style={{ marginBottom: 16 }}>
@@ -338,6 +369,7 @@ export default async function PublicStandingsPage({
               />
             )}
 
+            {!showFinalRanking && !isBracketStage && !groupKnockout && <PhaseOverallNote phases={roundPhasesOf(tournament)} />}
             {showFinalRanking ? (
               <FinalRankingTable tournament={tournament} />
             ) : isBracketStage && selectedStage ? (
@@ -413,6 +445,9 @@ export default async function PublicStandingsPage({
                 bracketSystem={bracketSystem}
               />
             )}
+            {!showFinalRanking && !isBracketStage && !groupKnockout && (
+              <PhaseTables tournament={tournament} round={selectedRound} groups={groupedScopes} group={groupParam} playerPath={`${basePath}/players`} />
+            )}
           </>
         )}
 
@@ -480,6 +515,9 @@ async function TournamentInfo({
     location: string | null;
     timeControl: string | null;
     timeControlType: string;
+    matchSections?: string | null;
+    encounterSections?: string | null;
+    roundPhases?: string | null;
     ratedFide: boolean;
     ratedNational: boolean;
     rounds: number;
@@ -541,7 +579,7 @@ async function TournamentInfo({
         {tournament.timeControl && (
           <div>
             <span style={{ color: "var(--bg-muted)" }}>{tt("timeControlLabel")}:</span>{" "}
-            {tournament.timeControl} ({tTimeControl(tournament.timeControlType)})
+            <TimeControlText tournament={tournament}>{tournament.timeControl} ({tTimeControl(tournament.timeControlType)})</TimeControlText>
           </div>
         )}
         <div>

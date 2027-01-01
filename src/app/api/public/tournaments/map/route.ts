@@ -1,8 +1,8 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus, wholeStatusWhere } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { MAP_CAP, toMapTournament, type MapTournament } from "@/lib/landing/map-data";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { TOURNAMENT_TYPES } from "@/lib/tournament-types";
 import { route } from "@/lib/api/route";
@@ -30,7 +30,7 @@ export const GET = route(
     // Mirror the list route's filter building, then require coordinates so the
     // map only ever loads pinned tournaments.
     const where: Prisma.TournamentWhereInput = {
-      ...PUBLISHED_TOURNAMENT_WHERE,
+      ...LISTED_TOURNAMENT_WHERE,
       latitude: { not: null },
       longitude: { not: null },
     };
@@ -42,7 +42,7 @@ export const GET = route(
       ];
     }
     if (types.length > 0) where.type = { in: types };
-    if (statuses.length > 0) where.status = { in: statuses };
+    if (statuses.length > 0) where.AND = wholeStatusWhere(statuses);
 
     const [rows, matched] = await Promise.all([
       db.tournament.findMany({
@@ -55,15 +55,16 @@ export const GET = route(
           latitude: true,
           longitude: true,
           status: true,
+          ...WHOLE_STATUS_SELECT,
           type: true,
         },
       }),
       db.tournament.count({ where }),
     ]);
 
-    const liveIds = await loadLiveTournamentIds(rows.filter((t) => t.status === "IN_PROGRESS").map((t) => t.id));
+    const liveIds = await loadLiveTournamentIds(rows.filter((t) => wholeStatus(t) === "IN_PROGRESS").map((t) => t.id));
     const points = rows
-      .map((t) => toMapTournament({ ...t, live: liveIds.has(t.id) }))
+      .map((t) => toMapTournament({ ...t, status: wholeStatus(t), live: liveIds.has(t.id) }))
       .filter((p): p is MapTournament => p !== null);
 
     return NextResponse.json(

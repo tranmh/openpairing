@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { PrintSlips } from "@/lib/hall/load-slips";
 import { SLIP_LINE, SLIP_PADDING, slipHeight, slipSheets, type Slip } from "@/lib/hall/slips";
+import { useGameFormat } from "@/components/match-format/game-format";
 import { renderStageRoundLabel } from "@/lib/stages/round-label";
 import { fitText } from "@/lib/wam/fit-text";
 
@@ -21,6 +22,7 @@ const CSS = `
 .slip-name { font-weight: 700; line-height: 1.12; text-align: center; overflow-wrap: anywhere; }
 .slip-line { height: ${SLIP_LINE}mm; display: flex; align-items: center; justify-content: center; gap: 1.5mm; font-size: 14pt; }
 .slip-line i { width: 13mm; height: 7mm; border-bottom: 0.3mm solid #000; }
+.slip-format { height: 3mm; margin-bottom: -3mm; font-size: 6.5pt; line-height: 3mm; text-align: center; white-space: nowrap; }
 .slip-colour { box-sizing: border-box; width: 4.5mm; height: 4.5mm; border: 0.35mm solid #000; flex: none; }
 .slip-colour[data-colour=BLACK] { background: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 @media screen { .slip-sheet { margin: 0 auto 6mm; box-shadow: 0 1px 6px rgb(0 0 0 / 0.3); } }
@@ -69,6 +71,7 @@ export function SlipsView({ tournamentName, data }: { tournamentName: string; da
 
 function SlipSection({ slip, board, note }: { slip: Slip; board: string; note: string }) {
   const height = slipHeight(slip);
+  const label = useGameFormat();
   const name = (text: string) => (
     <div className="slip-name" style={{ fontSize: `${fitText(text, NAME_WIDTH, height - 2 * SLIP_PADDING, { max: 17 })}pt` }}>
       {text}
@@ -83,12 +86,15 @@ function SlipSection({ slip, board, note }: { slip: Slip; board: string; note: s
       {name(slip.left.name)}
       <div>
         {slip.colours.map((left, game) => (
-          <div key={game} className="slip-line" data-testid="slip-line">
+          <div key={game}>
+          {slip.formats?.[game] && <div className="slip-format" data-testid="slip-format">{label(slip.formats[game], true)}</div>}
+          <div className="slip-line" data-testid="slip-line">
             <span className="slip-colour" data-colour={left} />
             <i />
             <span>-</span>
             <i />
             <span className="slip-colour" data-colour={left === "WHITE" ? "BLACK" : "WHITE"} />
+          </div>
           </div>
         ))}
       </div>

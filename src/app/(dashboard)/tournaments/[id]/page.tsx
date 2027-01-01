@@ -1,3 +1,4 @@
+import { TimeControlText } from "@/components/match-format/time-control-text";
 import { playedRoundWhere } from "@/lib/tournament-settings/set-status";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +13,7 @@ import { RestoreBackupDialog } from "@/components/tournament/restore-backup-dial
 import { SwtOverwriteDialog } from "@/components/tournament/swt-overwrite-dialog";
 import { overwriteSupportsType } from "@/lib/ingest/overwrite-plan";
 import { WamGroupDialog } from "@/components/tournament/wam-group-dialog";
+import { FormatExportButton } from "@/components/tournament/format-export-button";
 import { DwzExportButton } from "@/components/tournament/dwz-export-button";
 import { TrfExportButton } from "@/components/tournament/trf-export-button";
 import { SwtExportButton } from "@/components/tournament/swt-export-button";
@@ -324,6 +326,12 @@ export default async function TournamentDetailPage({
               editSetupHref={readOnly ? undefined : `/tournaments/${tournament.id}/edit`}
             />
           )}
+          {/* Several formats: one rating file per format, once the games are played. */}
+          {!tournament.isTestCopy &&
+            tournament.status === "COMPLETED" &&
+            Boolean(tournament.matchSections ?? tournament.koRoundSections ?? tournament.encounterSections ?? tournament.roundPhases) && (
+              <FormatExportButton tournamentId={tournament.id} editPlayersHref={readOnly ? undefined : `/tournaments/${tournament.id}/players`} />
+            )}
           {!readOnly && (
             <>
               <a href={`/api/tournaments/${tournament.id}/export/backup`} title={th("overview.exportBackup")}>
@@ -490,9 +498,9 @@ export default async function TournamentDetailPage({
                 {t("timeControl")}
               </div>
               <div style={{ fontSize: "1.125rem", fontWeight: 600 }}>
-                {tTimeControl(tournament.timeControlType)}
+                <TimeControlText tournament={tournament}>{tTimeControl(tournament.timeControlType)}</TimeControlText>
               </div>
-              {tournament.timeControl && (
+              {tournament.timeControl && !tournament.matchSections && !tournament.encounterSections && !tournament.roundPhases && (
                 <div
                   style={{
                     marginTop: 2,

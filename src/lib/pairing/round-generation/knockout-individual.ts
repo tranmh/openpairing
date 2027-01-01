@@ -34,6 +34,7 @@ import { startsSplit } from "@/lib/knockout/split-start";
 import { planGroupBrackets, planNextGroupRound } from "./knockout-groups";
 import { groupsToPair } from "./wam";
 import { persistGeneratedRound } from "./persist-round";
+import { matchOrder } from "@/lib/match-format/match";
 import {
   makePlan,
   plannedRound,
@@ -137,6 +138,21 @@ export async function planIndividualKnockoutRound(
     select: { whitePlayerId: true, blackPlayerId: true },
   });
   const koOpponentHistory = buildOpponentHistory(priorKoPairings);
+
+  // A 1-against-1 match: the two players, White of game 1 first.
+  if (isFirstKoRound && tournament.isMatch) {
+    if (players.length !== 2) return refused(refusalAnswer(ctx, "matchNeedsTwoPlayers"));
+    const [white, black] = matchOrder(players.map((p) => p.id), tournament.matchFirstWhite);
+    const slots = generateBracketFromPlayerIds([white, black]);
+    const games = koGamesOfRound({ ...tournament, koTotalRounds: 1 }, { koRoundIndex: 0 });
+    return makePlan(
+      "knockout-individual",
+      "first",
+      nextRoundNumber,
+      [plannedRound(nextRoundNumber, { koBracketType: "WINNER", koRoundIndex: 0 }, koMatchRows(generateKoRoundPairings(slots, games).matches, byeResult))],
+      { koTotalRounds: 1 },
+    );
+  }
 
   if (isFirstKoRound) {
     // First round: seed players and generate initial bracket
@@ -285,6 +301,7 @@ export async function planIndividualKnockoutRound(
           result: p.result,
           koBracketSlot: p.koBracketSlot,
           koMatchNumber: p.koMatchNumber,
+          gameWeight: p.gameWeight,
         })),
       })),
     );
@@ -314,6 +331,9 @@ export async function planIndividualKnockoutRound(
         (pid) => !activeIds.has(pid),
       ),
     );
+
+    // A 1-against-1 match that may end level: no tiebreak, both share the first place.
+    if (advanced.tiedMatches.length > 0 && tournament.isMatch && tournament.koTiebreakPolicy === "DRAW") return planBracketDecided(ctx);
 
     if (advanced.tiedMatches.length > 0) {
       // Auto-tiebreak: if the policy chain has a next stage, create a

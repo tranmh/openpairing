@@ -132,6 +132,7 @@ export const BLOCK_CODES = [
   "KO_BRACKET_LOCKED",
   "CHESS960_LOCKED",
   "ENCOUNTER_SETTINGS_LOCKED",
+  "ROUND_PHASES_LOCKED",
   "ROUNDS_BELOW_EXISTING",
   "ROUNDS_BELOW_PENDING_ROUND",
   "CONVERT_REPLACES_STAGE_PLAN",
@@ -807,6 +808,7 @@ export const BLOCKS: Record<BlockCode, BlockDefinition> = {
   // Encounter settings (several games per Swiss round) once a round exists:
   // the rounds were paired on the points they give.
   ENCOUNTER_SETTINGS_LOCKED: classII("ENCOUNTER_SETTINGS_LOCKED", ["resetTournament", "copyTournament"]),
+  ROUND_PHASES_LOCKED: classII("ROUND_PHASES_LOCKED", ["resetTournament", "copyTournament"]),
   // Online play or its time control while an online game runs or is paused:
   // its clocks were set from them. Finish, adjudicate or abort the games first.
   ONLINE_SETTINGS_LOCKED: classII("ONLINE_SETTINGS_LOCKED", ["openOnline"]),

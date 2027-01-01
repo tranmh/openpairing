@@ -1,3 +1,5 @@
+import { runningStage } from "@/lib/main-tournament/running";
+import { MAIN_TOURNAMENT, wholeStatus } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { isAdminTier } from "@/lib/roles";
 import { REAL_TOURNAMENT } from "@/lib/test-copy";
@@ -59,6 +61,7 @@ export async function loadTournamentsPage({
   const canSeeAll = adminTier;
 
   const mineWhere: Prisma.TournamentWhereInput = {
+    ...MAIN_TOURNAMENT,
     OR: [
       { createdById: userId },
       { collaborators: { some: { userId } } },
@@ -69,6 +72,7 @@ export async function loadTournamentsPage({
   // others (a child, a trainee). A draft has no page a player could open.
   const playingWhere: Prisma.TournamentWhereInput = {
     ...REAL_TOURNAMENT,
+    ...MAIN_TOURNAMENT,
     visibility: { not: "DRAFT" },
     players: { some: { userId } },
   };
@@ -81,22 +85,22 @@ export async function loadTournamentsPage({
     base: Prisma.TournamentWhereInput,
   ): Prisma.TournamentWhereInput => {
     if (!nameWhere) return base;
-    return Object.keys(base).length === 0 ? nameWhere : { AND: [base, nameWhere] };
+    return { AND: [base, nameWhere] };
   };
 
   const [mineCount, playingCount, allCount] = await Promise.all([
     db.tournament.count({ where: withSearch(mineWhere) }),
     db.tournament.count({ where: withSearch(playingWhere) }),
-    canSeeAll ? db.tournament.count({ where: withSearch({}) }) : Promise.resolve(0),
+    canSeeAll ? db.tournament.count({ where: withSearch(MAIN_TOURNAMENT) }) : Promise.resolve(0),
   ]);
   // No scope asked for: who only plays starts with the tournaments they play in.
   const asked = scope ?? (mineCount === 0 && playingCount > 0 ? "playing" : "mine");
   const effectiveScope: TournamentListScope = asked === "all" && !canSeeAll ? "mine" : asked;
   const where: Prisma.TournamentWhereInput = withSearch(
-    effectiveScope === "all" ? {} : effectiveScope === "playing" ? playingWhere : mineWhere,
+    effectiveScope === "all" ? MAIN_TOURNAMENT : effectiveScope === "playing" ? playingWhere : mineWhere,
   );
 
-  const items = await db.tournament.findMany({
+  const rows = await db.tournament.findMany({
     where,
     orderBy: [
       { dateFrom: { sort: "desc", nulls: "last" } },
@@ -105,6 +109,7 @@ export async function loadTournamentsPage({
     skip: (safePage - 1) * take,
     take,
     include: {
+      stageLinks: { select: { number: true, target: { select: { id: true, publicSlug: true, status: true, _count: { select: { roundsList: { where: { status: { not: "PENDING" } } } } } } } } },
       _count: { select: { players: true } },
       createdBy: { select: { name: true } },
       collaborators: {
@@ -114,6 +119,16 @@ export async function loadTournamentsPage({
       players: { where: { userId }, select: { id: true, name: true }, orderBy: { name: "asc" } },
     },
   });
+
+  // One tournament in all its stages: its state as a whole, and the stage to open.
+  const items = rows.map(({ stageLinks = [], ...row }) => ({
+    ...row,
+    status: wholeStatus({ status: row.status, stageLinks }),
+    openStage: runningStage([
+      { id: row.id, publicSlug: row.publicSlug, status: row.status, number: 1, started: row.status !== "SETUP" },
+      ...stageLinks.map((l) => ({ id: l.target.id, publicSlug: l.target.publicSlug, status: l.target.status, number: l.number, started: l.target._count.roundsList > 0 })),
+    ]),
+  }));
 
   const total = { all: allCount, playing: playingCount, mine: mineCount }[effectiveScope];
 

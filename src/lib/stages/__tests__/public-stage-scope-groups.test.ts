@@ -2,9 +2,9 @@ import { describe, test, expect, vi } from "vitest";
 import { resolvePublicStageScope } from "@/lib/stages/public-surface";
 
 /**
- * `resolvePublicStageScope` reads StageGroups only for a round-robin stage
- * (ROUND_ROBIN, RR_TEAM — the only systems that carry them), as the kiosk and
- * the reports do (review finding 8 of A12): a Swiss stage pays no group query.
+ * `resolvePublicStageScope` reads StageGroups only for a round-robin
+ * or an individual Swiss stage (the systems that carry them), as the kiosk and
+ * the reports do (review finding 8 of A12): a team Swiss stage pays no group query.
  */
 function client(groups: { id: string; index: number; label: string }[]) {
   return {
@@ -18,10 +18,10 @@ function client(groups: { id: string; index: number; label: string }[]) {
   };
 }
 
-describe("resolvePublicStageScope reads groups for a round robin only", () => {
-  test("a Swiss stage past index 0: no group query, the stage's scope", async () => {
+describe("resolvePublicStageScope reads groups only where a stage can have them", () => {
+  test("a team Swiss stage past index 0: no group query, the stage's scope", async () => {
     const c = client([]);
-    const swiss = { id: "s1", index: 1, pairingSystem: "SWISS" as const };
+    const swiss = { id: "s1", index: 1, pairingSystem: "SWISS_TEAM" as const };
     const out = await resolvePublicStageScope(swiss, "individual", c as never);
     expect(c.stageGroup.findMany).not.toHaveBeenCalled();
     expect(out).toEqual({ variant: "single", scope: { stageId: "s1", entrantIds: ["p1", "p2"] } });

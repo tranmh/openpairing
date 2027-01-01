@@ -1,3 +1,4 @@
+import { stampOwnSections } from "@/lib/match-format/stamp";
 import { KO_GAMES_SELECT, koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -23,7 +24,7 @@ import { isEditableKoBracketType } from "@/lib/knockout/manual-slots";
 import { duplicateBoard } from "@/lib/pairing/boards";
 import { applyPairingEdit } from "@/lib/pairing/manual-edit-apply";
 import { getByeResult } from "@/lib/pairing/converter";
-import { ENCOUNTER_SELECT, isSwissRound } from "@/lib/encounter/config";
+import { ENCOUNTER_SELECT, encounterConfigOfRound } from "@/lib/encounter/config";
 import { allocatedByeResult } from "@/lib/encounter/pairing-input";
 import {
   koSlotsAfterEdit,
@@ -85,6 +86,7 @@ export const PATCH = route<Params>(
         pointsForBye: true,
         wamGameForm: true,
         ...ENCOUNTER_SELECT,
+        roundPhases: true,
       },
     });
     // The slot says which group a match belongs to; the editor would number it anew.
@@ -341,10 +343,12 @@ export const PATCH = route<Params>(
         mutation,
         lockedPairings,
         koSlots,
-        byeResult: isSwissRound(round, tournament.type)
+        byeResult: encounterConfigOfRound(tournament, round)
           ? allocatedByeResult(tournament)
           : getByeResult(tournament.pointsForBye),
       });
+      // A match of several formats: the edited games get the section of their number.
+      await stampOwnSections(tx, tournament, round, false);
 
       if (crossGroup) {
         await logAudit(

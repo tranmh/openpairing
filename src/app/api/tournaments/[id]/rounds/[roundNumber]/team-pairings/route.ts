@@ -1,3 +1,4 @@
+import { stampOwnSections } from "@/lib/match-format/stamp";
 import { KO_GAMES_SELECT, koGamesOfRound } from "@/lib/knockout/round-games";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
@@ -376,6 +377,8 @@ export const PATCH = route<Params>(
         fielded,
       });
       warnings = edit.warnings;
+      // A match of several formats: the edited games get the section of their number.
+      await stampOwnSections(tx, tournament, round, true);
 
       // The FIDE break-glass revoke writes the Tournament row: after the match
       // and board writes, which take the key share of the teams and players

@@ -11,6 +11,9 @@ const mockAccess = vi.fn();
 vi.mock("@/lib/tournament-access", () => ({ getTournamentAccess: (id: string) => mockAccess(id) }));
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findFirst: (...a: unknown[]) => mockTournamentFindFirst(...a),
       findUnique: (...a: unknown[]) => mockTournamentFindUnique(...a),
@@ -39,7 +42,7 @@ describe("getPublicTournamentMeta (Phase 6)", () => {
     mockTournamentFindFirst.mockResolvedValue(null);
     await getPublicTournamentMeta("spring-open");
     expect(mockTournamentFindFirst.mock.calls[0][0].where).toEqual({
-      OR: [{ id: "spring-open" }, { publicSlug: "spring-open" }],
+      OR: [{ publicSlug: "spring-open" }, { id: "spring-open" }, { followUpOf: { is: { formerSlug: "spring-open" } } }],
       visibility: "PUBLISHED",
       isTestCopy: false,
     });

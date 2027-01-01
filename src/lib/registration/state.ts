@@ -4,17 +4,20 @@ import type { Prisma, PrismaClient } from "@/generated/prisma/client";
  * May somebody register now? The one rule for the tournament page, the
  * register page and every registration route (docs/plans/self-registration-v2.md).
  */
-export type RegistrationState = "open" | "finished" | "started" | "closed" | "deadline" | "full";
+export type RegistrationState = "open" | "finished" | "started" | "stage" | "closed" | "deadline" | "full";
 
 export interface RegistrationSettings {
   status: string;
   registrationOpen: boolean;
   registrationDeadline: Date | null;
   registrationMaxPlayers?: number | null;
+  /** `loadStageLock`: a further stage has begun, or this is one. */
+  stageLock?: boolean;
 }
 
 /** `entrants`: the players and open registrations so far; `adding`: how many more. */
 export function registrationState(t: RegistrationSettings, entrants: number, now = new Date(), adding = 1): RegistrationState {
+  if (t.stageLock) return "stage";
   if (t.status === "COMPLETED") return "finished";
   if (t.status !== "SETUP") return "started";
   if (!t.registrationOpen) return "closed";
@@ -27,6 +30,15 @@ export function registrationState(t: RegistrationSettings, entrants: number, now
 export const mayChangeRegistration = (t: RegistrationSettings, now = new Date()) => registrationState({ ...t, registrationMaxPlayers: null }, 0, now) === "open";
 
 type Reader = Pick<PrismaClient | Prisma.TransactionClient, "player" | "registration" | "teamRegistration">;
+
+/**
+ * Registration is over for good: a further stage has a paired round. A further
+ * stage itself takes no registrations at all, its entrants come from the
+ * stage before (docs/plans/one-tournament-stages-weights-profile.md, 1.5).
+ */
+export async function loadStageLock(client: Pick<PrismaClient | Prisma.TransactionClient, "tournamentFollowUp">, tournamentId: string): Promise<boolean> {
+  return (await client.tournamentFollowUp.count({ where: { OR: [{ targetId: tournamentId }, { mainId: tournamentId, target: { roundsList: { some: { status: { not: "PENDING" } } } } }] } })) > 0;
+}
 
 /** Active players plus registrations not decided yet; counted only when the tournament has a limit. */
 export async function countEntrants(client: Reader, t: { id: string; registrationMaxPlayers?: number | null }): Promise<number> {
@@ -45,6 +57,7 @@ export async function countEntrants(client: Reader, t: { id: string; registratio
 export const STATE_REFUSAL = {
   finished: { key: "tournamentFinishedNoRegistration", status: 409 },
   started: { key: "registrationStarted", status: 409 },
+  stage: { key: "registrationStageStarted", status: 409 },
   closed: { key: "registrationNotOpen", status: 403 },
   deadline: { key: "registrationDeadlinePassed", status: 403 },
   full: { key: "registrationFull", status: 409 },

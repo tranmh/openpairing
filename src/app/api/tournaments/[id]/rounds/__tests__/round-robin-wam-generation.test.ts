@@ -72,13 +72,15 @@ const stageUpdate = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
     stage: {
       findMany: (...a: unknown[]) => stageFindMany(...a),
       update: (...a: unknown[]) => stageUpdate(...a),
     },
     // Grouped round-robin stages (Phase 5): a classic tournament has none, so
     // every spec in this file resolves to the ungrouped generator.
-    stageGroup: { findMany: vi.fn(async () => []) },
+    stageGroup: { findMany: vi.fn(async () => []), count: async () => 0 },
     tournament: { findUnique: (...a: unknown[]) => tournamentFindUnique(...a) },
     round: {
       findFirst: (...a: unknown[]) => roundFindFirst(...a),

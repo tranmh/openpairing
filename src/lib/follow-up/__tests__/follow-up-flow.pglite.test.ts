@@ -3,10 +3,11 @@
  * the routes (docs/plans/follow-up-stages-and-wam-groups.md): a group phase, two
  * finals, the transfer, its repetition, and what a started final refuses.
  */
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+const engine = existsSync(process.env.BBP_PAIRINGS_PATH ?? path.join(process.cwd(), "bin", "bbpPairings"));
 const dataDir = mkdtempSync(path.join(os.tmpdir(), "op-follow-up-"));
 vi.stubEnv("OPENPAIRING_PROFILE", "offline");
 vi.stubEnv("OPENPAIRING_DATA_DIR", dataDir);
@@ -239,3 +240,53 @@ it("every result moves the provisional field of the next stage at once; nothing 
   expect([marks.provisional, marks.of("x", 1).name, marks.of("x", 3).name]).toEqual([true, "", null]);
   expect(await names(final)).toEqual([]);
 });
+
+/** One more round of a stage, paired and played. */
+async function playRound(id: string) {
+  await ok(await roundsRoute.POST(req("POST"), p({ id })), 201);
+  const r = await db.round.findFirstOrThrow({ where: { tournamentId: id }, orderBy: { roundNumber: "desc" }, include: { pairings: { include: { whitePlayer: true, blackPlayer: true } } } });
+  return { boards: r.pairings.map((g) => g.boardNumber), finish: async () => {
+    const results = r.pairings.filter((g) => g.blackPlayer).map((g) => ({ pairingId: g.id, result: g.whitePlayer.startingRank < g.blackPlayer!.startingRank ? "WHITE_WIN" : "BLACK_WIN" }));
+    await ok(await roundRoute.PATCH(req("PATCH", { results }), p({ id, roundNumber: String(r.roundNumber) })));
+  } };
+}
+
+it.skipIf(!engine)("20 players: a knockout for 1 to 8 and a Swiss for 9 to the end at the same time, one table 1 to 20", async () => {
+  const id = await source("ROUND_ROBIN", 20);
+  const ko = await add(id, { name: "Meister", type: "KNOCKOUT" });
+  const swiss = await add(id, { name: "Platzierung", type: "SWISS", rounds: 3 });
+  await ok(await putRules(id, [{ from: 1, to: 8, targetId: ko }, { from: 9, to: null, targetId: swiss }]));
+  await playToEnd(id);
+  await ok(await transfer(id, await byRules(id)));
+  expect([(await names(ko)).length, (await names(swiss)).length]).toEqual([8, 12]);
+
+  // Both at once; the Swiss plays on while the knockout waits.
+  const first = await playRound(ko);
+  const other = await playRound(swiss);
+  expect(first.boards).toEqual([1, 2, 3, 4]);
+  expect(other.boards).toEqual([5, 6, 7, 8, 9, 10]);
+  await other.finish();
+  const second = await playRound(swiss);
+  expect(second.boards).toEqual([5, 6, 7, 8, 9, 10]);
+  await first.finish();
+  const semi = await playRound(ko);
+  expect(semi.boards.every((b) => b <= 4)).toBe(true);
+  const { loadFinalTable } = await import("../final-table");
+  const during = (await loadFinalTable(id, true))!;
+  expect([during.provisional, during.rows.length]).toEqual([true, 20]);
+  await semi.finish();
+  await second.finish();
+  await (await playRound(swiss)).finish();
+  await (await playRound(ko)).finish();
+  // Nothing left to pair: the bracket is decided.
+  expect((await roundsRoute.POST(req("POST"), p({ id: ko }))).status).toBe(200);
+
+  vi.resetModules();
+  const done = (await loadFinalTable(swiss, true))!;
+  expect(done.stages.map((s) => s.over)).toEqual([true, true, true]);
+  expect(done.provisional).toBe(false);
+  expect(done.rows).toHaveLength(20);
+  expect(new Set(done.rows.map((r) => r.name)).size).toBe(20);
+  expect(done.rows.slice(0, 8).every((r) => r.stageId === ko) && done.rows.slice(8).every((r) => r.stageId === swiss)).toBe(true);
+  expect([done.rows[0].name, done.rows[8].place]).toEqual(["P1", 9]);
+}, 120_000);

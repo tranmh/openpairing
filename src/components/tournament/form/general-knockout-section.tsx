@@ -10,6 +10,10 @@ import type { TournamentFormSectionProps } from "./form-context";
 import { help } from "./field-helpers";
 import { KoStartFields } from "./ko-start-fields";
 import { ClockField } from "./clock-field";
+import { MatchSettingsFields } from "@/components/match-format/match-settings";
+import { SectionsToggle } from "@/components/match-format/sections-editor";
+import { MAX_MATCH_GAMES, SECTION_DEFAULTS, type MatchSection } from "@/lib/match-format/sections";
+import { matchSettingsOf, patchMatchSettings } from "./match-fields";
 import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
 
 /**
@@ -62,14 +66,19 @@ export function GeneralKnockoutSection({
           src/lib/team/system-options.ts). */}
       {bracketSystem && (isKnockout || groups || knockoutStageSystem !== null) && (
         <div style={{ paddingTop: 14, borderTop: "1px solid var(--bg-rule)" }}>
+          {!values.isMatch && (
           <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>
             {t("knockoutSettings")}
           </h3>
+          )}
           {koBracketLocked && (
             <p className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: "0.8125rem", marginBottom: 12 }}>
               {t("koBracketLockedHint")}
             </p>
           )}
+          {values.isMatch ? (
+            <MatchSettingsFields value={matchSettingsOf(values)} onChange={(patch) => patchMatchSettings(setValue, patch)} locked={koBracketLocked} />
+          ) : (
           <div className="bg-grid-2" style={{ marginBottom: 14 }}>
             {!groups && (
             <>
@@ -112,6 +121,7 @@ export function GeneralKnockoutSection({
             </div>
             </>
             )}
+            {!values.matchSections && (
             <div className="bg-field">
               <label htmlFor="koGamesPerMatch" className="bg-label">{t("gamesPerMatch")}</label>
               <input
@@ -125,6 +135,14 @@ export function GeneralKnockoutSection({
               />
               {help(t("koRoundGamesHint"))}
             </div>
+            )}
+            <SectionsToggle
+              sections={values.matchSections as MatchSection[] | null | undefined}
+              onChange={(sections) => setValue("matchSections", sections, { shouldDirty: true })}
+              start={[{ ...SECTION_DEFAULTS[values.timeControlType], games: values.koGamesPerMatch || 1 }]}
+              disabled={koBracketLocked}
+              maxGames={MAX_MATCH_GAMES}
+            />
             <div className="bg-field">
               <div style={{ display: "flex", alignItems: "center", gap: 8, paddingTop: 24 }}>
                 <input
@@ -186,12 +204,15 @@ export function GeneralKnockoutSection({
               </>
             )}
           </div>
+          )}
 
           {/* Tiebreak playoff config */}
+          {values.koTiebreakPolicy !== "DRAW" && !(values.isMatch && values.koTiebreakPolicy === "MANUAL") && (
           <div style={{ paddingTop: 10 }}>
             <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>
               {t("koTiebreakSettings")}
             </h3>
+            {!values.isMatch && (
             <div className="bg-field" style={{ marginBottom: 14 }}>
               <label className="bg-label">{t("koTiebreakPolicy")}</label>
               <Select
@@ -221,6 +242,7 @@ export function GeneralKnockoutSection({
               {help(t("koTiebreakPolicyHelp"))}
               {teamBracket && help(t("koTeamTiedMatchHelp"))}
             </div>
+            )}
 
             {values.koTiebreakPolicy !== "MANUAL" && !teamBracket && (
               <div className="bg-field" style={{ marginBottom: 14 }}>
@@ -293,6 +315,7 @@ export function GeneralKnockoutSection({
               </div>
             )}
           </div>
+          )}
         </div>
       )}
     </>

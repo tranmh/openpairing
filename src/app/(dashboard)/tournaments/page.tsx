@@ -202,7 +202,7 @@ export default async function TournamentsPage({
                 href={
                   effectiveScope === "playing"
                     ? `/public/tournaments/${tournament.publicSlug ?? tournament.id}`
-                    : `/tournaments/${tournament.id}`
+                    : `/tournaments/${tournament.openStage.id}`
                 }
               >
                 <Card className="cursor-pointer transition-shadow hover:shadow-md">
@@ -234,7 +234,7 @@ export default async function TournamentsPage({
                       </div>
                     )}
                     <CardDescription>
-                      {typeLabels[tournament.type]}
+                      {tournament.isMatch ? tType("MATCH") : typeLabels[tournament.type]}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>

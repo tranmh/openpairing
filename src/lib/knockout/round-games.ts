@@ -5,6 +5,8 @@
  * same whatever the size of the field. Pure, browser-safe.
  */
 
+import { readRoundSections, readSections, sectionsTotal, type MatchSection } from "@/lib/match-format/sections";
+
 /** Round key → games per match: "2" the final, "4" the semi-finals, "8" …, "third", "grandFinal", "loser1" …. */
 export type RoundGames = Record<string, number>;
 
@@ -12,7 +14,7 @@ export const MAX_KO_GAMES = 6;
 export const ROUND_GAMES_KEY = /^(third|grandFinal|loser[1-9]\d?|\d{1,4})$/;
 
 /** The columns the rules below read. */
-export const KO_GAMES_SELECT = { koGamesPerMatch: true, koRoundGames: true, koTotalRounds: true, koPlayAllGames: true } as const;
+export const KO_GAMES_SELECT = { koGamesPerMatch: true, koRoundGames: true, koTotalRounds: true, koPlayAllGames: true, matchSections: true, koRoundSections: true } as const;
 
 /** The tournament's rules for the games of its matches. The last three are absent where only one number is known. */
 export interface KoGamesConfig {
@@ -20,6 +22,9 @@ export interface KoGamesConfig {
   koRoundGames?: unknown;
   koTotalRounds?: number | null;
   koPlayAllGames?: boolean | null;
+  /** The sections of a match, and single rounds that differ (src/lib/match-format/sections.ts). */
+  matchSections?: unknown;
+  koRoundSections?: unknown;
 }
 
 /** The key of a bracket round; null when the bracket's depth is unknown (then the general number counts). */
@@ -49,11 +54,29 @@ export function readRoundGames(value: unknown): RoundGames {
   ) as RoundGames;
 }
 
+/**
+ * The sections a match of a bracket round is played in; null = one format. What
+ * the round has of its own counts first (sections, or a plain number of games),
+ * then the tournament's sections.
+ */
+export function koSectionsOfRound(
+  tournament: KoGamesConfig,
+  round: { koBracketType?: string | null; koRoundIndex?: number | null },
+): MatchSection[] | null {
+  const key = roundGamesKey(round.koBracketType, round.koRoundIndex, tournament.koTotalRounds);
+  const own = key !== null ? readRoundSections(tournament.koRoundSections)[key] : undefined;
+  if (own) return own;
+  // A number of games of the round's own: one format, whatever the other rounds have.
+  return key !== null && readRoundGames(tournament.koRoundGames)[key] !== undefined ? null : readSections(tournament.matchSections);
+}
+
 /** Regular games per match of a bracket round (its tiebreak sub-rounds have their own number). */
 export function koGamesOfRound(
   tournament: KoGamesConfig,
   round: { koBracketType?: string | null; koRoundIndex?: number | null },
 ): number {
+  const sections = koSectionsOfRound(tournament, round);
+  if (sections) return sectionsTotal(sections);
   const key = roundGamesKey(round.koBracketType, round.koRoundIndex, tournament.koTotalRounds);
   return (key !== null ? readRoundGames(tournament.koRoundGames)[key] : undefined) ?? tournament.koGamesPerMatch ?? 1;
 }

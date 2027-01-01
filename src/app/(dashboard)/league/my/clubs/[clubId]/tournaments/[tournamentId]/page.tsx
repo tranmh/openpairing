@@ -9,6 +9,8 @@ import { ClubHeader } from "@/components/league/club-area/club-header";
 import { EventFacts } from "@/components/league/club-area/event-facts";
 import { checkTournamentReadAccess } from "@/lib/auth-helpers";
 import { loadClubEvent } from "@/lib/club-rating/club-events";
+import { PublicMatchView } from "@/components/match-format/public-match";
+import { loadPublicBracket, publicMatchOf } from "@/lib/knockout/load-public-bracket";
 import { loadPrintStandings } from "@/lib/hall/load-print";
 import { projectorRows } from "@/lib/hall/projector-rows";
 import { getPairingsSnapshot } from "@/lib/kiosk/snapshots";
@@ -32,7 +34,7 @@ export default async function ClubTournamentPage({ params, searchParams }: { par
   if (!event) notFound();
   const wanted = /^\d{1,3}$/.test(roundParam ?? "") ? Number(roundParam) : undefined;
   const [snapshot, standings, manage] = await Promise.all([
-    event.held ? null : getPairingsSnapshot(tournamentId, wanted, { everyStage: true }),
+    event.held || event.isMatch ? null : getPairingsSnapshot(tournamentId, wanted, { everyStage: true }),
     event.held || isKnockoutTournament(event.type) ? null : loadPrintStandings(tournamentId),
     checkTournamentReadAccess(access.role, access.userId, tournamentId, event.createdById),
   ]);
@@ -87,7 +89,12 @@ export default async function ClubTournamentPage({ params, searchParams }: { par
           </Link>
         )}
       </p>
-      {!event.held && (
+      {event.isMatch && (
+        <section className="bg-form-card">
+          <PublicMatchView match={publicMatchOf(await loadPublicBracket(tournamentId))} />
+        </section>
+      )}
+      {!event.held && !event.isMatch && (
         <section className="bg-form-card" aria-labelledby="event-pairings">
           <h2 id="event-pairings">{tk("viewPairings")}</h2>
           {!paired ? (

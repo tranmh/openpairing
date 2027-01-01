@@ -283,7 +283,8 @@
     "surveyAlready": "この人はすでに回答しました。",
     "surveyNotYours": "回答できるのは大会の参加者だけです。",
     "surveyFixed": "すでに回答があります。質問は変更できません。",
-    "surveyTooFew": "結果は回答が{min}件以上になると表示されます。"
+    "surveyTooFew": "結果は回答が{min}件以上になると表示されます。",
+    "registrationStageStarted": "第2ステージが始まったため、もう申し込みできません。"
   },
   "errorPage": {
     "title": "問題が発生しました",
@@ -859,7 +860,8 @@
     "swiss": "スイスシステム",
     "roundRobin": "総当たり戦",
     "swissTeams": "スイスチーム",
-    "rrTeams": "総当たり戦チーム"
+    "rrTeams": "総当たり戦チーム",
+    "MATCH": "1対1マッチ"
   },
   "timeControlType": {
     "STANDARD": "スタンダード",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "定員に達しました。キャンセル待ちに登録できます。現在の待ち人数:{count}。空きが出ると自動的に繰り上がり、メールでお知らせします。",
     "waitlistPlace": "キャンセル待ち {place} 番目です。",
     "joinWaitlist": "キャンセル待ちに登録",
-    "promotionMailFailed": "繰り上がりましたが、{email} へのメールは届きませんでした。ご本人に直接お知らせください。"
+    "promotionMailFailed": "繰り上がりましたが、{email} へのメールは届きませんでした。ご本人に直接お知らせください。",
+    "stageStartedHint": "申し込みは締め切られました。大会の次のステージが始まっています。"
   },
   "profileClaim": {
     "pageTitle": "プロフィールを申請",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days}日",
       "hint": "直近{days}日間で獲得したレーティング:{previous} → {current}。レーティング変動ランキングへ。"
-    }
+    },
+    "tabs": {
+      "label": "プロフィールの項目",
+      "statistics": "統計"
+    },
+    "placeColumn": "順位",
+    "pointsColumn": "ポイント",
+    "placeOf": "{total}人中{place}位",
+    "placeInGroup": "{group}：{total}人中{place}位",
+    "placeTeam": "チーム：{total}チーム中{place}位",
+    "running": "まだ進行中",
+    "gamesHint": "手順が記録されている確認済みの全対局です。",
+    "noGames": "再生できる対局はまだありません。",
+    "noMatchingGames": "この条件に合う対局はありません。",
+    "all": "すべて",
+    "opponentFilter": "対戦相手",
+    "colourFilter": "色",
+    "formatFilter": "フォーマット",
+    "resultColumn": "結果",
+    "filter": "絞り込む",
+    "resetFilter": "フィルターのリセット",
+    "replay": "再生",
+    "backToList": "一覧に戻る",
+    "allPgn": "{count, plural, one {#局} other {#局}}をPGNで保存"
   },
   "playerCompare": {
     "title": "プレイヤー比較",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "タイブレークがすでに行われています。対局数は変更できません。",
     "koGamesPlayed": "第{games}局より後の対局に結果があります。先に削除してください。",
     "koSplitNeedsTwoPerBracket": "開始には各ブラケットに2名以上の選手が必要です。振り分けを変更するか、全員をアッパーブラケットから開始させてください。",
-    "bracketStartsLocked": "第1ラウンドの組み合わせ決定後は振り分けを変更できません。"
+    "bracketStartsLocked": "第1ラウンドの組み合わせ決定後は振り分けを変更できません。",
+    "matchNeedsTwoPlayers": "1対1マッチのプレーヤーはちょうど2人です。",
+    "matchSectionsConfirm": "このマッチにはすでに結果があります。セクションを変えるとスコアと勝者が変わる場合があります。結果は保持されます。続けますか？",
+    "encounterSectionsCount": "セクションの対局数の合計は、1回の対戦の対局数と同じでなければなりません。",
+    "encounterSectionsPlayed": "なくなる対局にすでに結果があります。",
+    "noFormatGames": "この形式にはレーティングファイルの対象となる対局がありません。",
+    "swissGroupMissing": "{count, plural, one {#人} other {#人}}がまだグループに入っていません：{names}。「ステージ」ページで割り当ててください。",
+    "swissGroupTooSmall": "{group}の参加者が2人未満です。「ステージ」ページで分け方を変更してください。",
+    "roundPhasesLockedAfterRound1": "すでにラウンドがあるため、独自の形式を持つ区間は固定されています。"
   },
   "stagesApi": {
     "arbiterMustResolve": "カットの参加者はスコアもタイブレークもすべて同じです。勝ち上がり者を手動で選択します。",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "提案: {players} 名で {rounds} ラウンド",
     "step": {
       "type": {
-        "label": "種類",
-        "title": "大会の種類",
-        "subtitle": "方式を選びます。以降の設定が決まります。"
+        "label": "方式とステージ",
+        "title": "方式とステージ",
+        "subtitle": "対戦方式を選びます。簡単な大会なら方式とラウンド数だけで十分です。"
       },
       "basics": {
         "label": "基本",
@@ -4671,14 +4705,19 @@
         "subtitle": "対局の組み方。"
       },
       "scoring": {
-        "label": "得点",
-        "title": "得点とレーティング",
-        "subtitle": "得点、組み合わせの基準、レーティング。"
+        "label": "形式と重み",
+        "title": "形式と重み",
+        "subtitle": "通常は全対局が同じ形式です。必要な場合はここで複数の形式を有効にします。"
       },
       "review": {
-        "label": "確認",
-        "title": "確認して作成",
-        "subtitle": "要点を確認して大会を作成します。"
+        "label": "概要",
+        "title": "概要",
+        "subtitle": "全体の流れを確認して大会を作成します。"
+      },
+      "registration": {
+        "label": "参加登録",
+        "title": "参加登録",
+        "subtitle": "選手がオンラインで申し込めるかどうかを決めます。"
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "複数ボードでのチーム対抗総当たり。",
       "WAM": "複数ボードで採点するグループ大会。",
       "KNOCKOUT": "選手向けのシングルまたはダブルイリミネーション。",
-      "KNOCKOUT_TEAM": "チーム対抗のシングルイリミネーション。"
+      "KNOCKOUT_TEAM": "チーム対抗のシングルイリミネーション。",
+      "MATCH": "2人のプレーヤーによる複数局のマッチ。複数の形式も使えます。"
     },
-    "moreStages": "この後に別のステージがあります（例：グループステージ後の決勝）。大会の作成後に設定します。"
+    "saveDraft": "下書きとして保存",
+    "draftSaved": "下書きを保存しました。まだ公開されていません。設定の「公開範囲」で公開してください。",
+    "restored": "前回の入力内容が残っています。",
+    "startOver": "最初からやり直す",
+    "advanced": "詳細設定",
+    "fixFirst": "まず印の付いた項目を修正してください。",
+    "stagesPartly": "大会は作成されましたが、一部のステージを保存できませんでした。ここで確認してください。",
+    "stages": {
+      "title": "その後のステージ",
+      "hint": "第1ステージの後に、1つまたは複数の決勝を同時にも行えます。独自の形式などの設定は、大会の作成後に「ステージ」ページで変更します。",
+      "add": "決勝を追加",
+      "defaultName": "決勝{letter}",
+      "groups": "第1ステージのグループ数（1 = グループなし）",
+      "remove": "{name} を削除"
+    },
+    "flow": {
+      "title": "流れ",
+      "first": "第1ステージ",
+      "only": "トーナメント",
+      "groups": "{count}グループ",
+      "advance": "ここに進む人：{who}",
+      "places": "{places}位",
+      "placesInGroup": "各グループの{places}位",
+      "best": "全グループを比較した{places}位の上位{count}人",
+      "fromPlace": "{from}から最後まで",
+      "restOut": "その他の人は第1ステージで敗退します。"
+    },
+    "registrationOff": "オンライン申し込みなし",
+    "registrationOn": "オンライン申し込み受付中",
+    "registrationUntil": "{date}まで",
+    "registrationMax": "最大{count}",
+    "error": {
+      "name": "大会に名前を付けてください。",
+      "dateTo": "終了日が開始日より前です。どちらかの日付を変更してください。",
+      "rounds": "1から99までのラウンド数を入力してください。",
+      "boardCount": "1以上の整数を入力してください。",
+      "registrationDeadline": "この申し込み期限は正しい日付ではありません。",
+      "registrationMaxPlayers": "1以上の整数を入力するか、空欄にしてください。",
+      "federation": "国を3文字で入力してください（例：GER）。",
+      "points": "0から1までのポイントを入力してください。",
+      "other": "この入力は適切ではありません。確認してください。"
+    },
+    "issue": {
+      "stageName": "各決勝には名前が必要です。",
+      "ruleRange": "ルールに順位が抜けているか、2つ目の順位が1つ目より前になっています。",
+      "overlap": "{places}位が2つの決勝に割り当てられています。各順位は一度しか使えません。",
+      "groupRange": "グループ数は1から26までです。",
+      "stageUnused": "「{stage}」に誰が進むかまだ決まっていません。ルールを追加してください。",
+      "tooManyRounds": "1つの表に{players}人の場合、同じ組み合わせを繰り返さずに行えるのは最大{max}ラウンドです。予定は{rounds}ラウンドです。",
+      "groupsTooSmall": "{players}人を{groups}グループに分けるには少なすぎます。各グループに2人以上必要です。",
+      "maxBelowPlaces": "申し込みは{max}人までですが、ルールには{places}の順位があります。",
+      "deadlineAfterStart": "申し込み期限が開始日より後です。申し込みはいずれにしても最初の組み合わせで終了します。"
+    }
   },
   "publicExport": {
     "export": "JSONをエクスポート",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} にはすでにラウンドがあり、そのスケジュールは {team} にカウントされます。チームはどちらかのラウンドが終了する前にのみディビジョン間を移動します。まずラウンドを削除するか、チームを撤退させてください (SVW WTO § 8 (2))。",
       "TEAM_MOVE_OTHER_SEASON": "{target} は同じリーグ シーズンの他の部門ではありません (シーズンのチーム トーナメントであり、テスト コピーではありません)。{team} はそこに移動できません。",
       "ENCOUNTER_SETTINGS_LOCKED": "すでにラウンドがあるため、1ラウンド複数局の設定は固定されています。",
-      "KO_RESULT_RECALCULATE": "第{roundNumber}ラウンドのマッチの勝者が変わります。すでに行われた次のマッチに影響します: {matches}"
+      "KO_RESULT_RECALCULATE": "第{roundNumber}ラウンドのマッチの勝者が変わります。すでに行われた次のマッチに影響します: {matches}",
+      "ROUND_PHASES_LOCKED": "すでにラウンドがあるため、独自の形式を持つ区間は固定されています。"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "トーナメントが再開されて再び進行中として表示され、その後、次のラウンドの組み合わせが作成されます。",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "出金時の没収による損失 (§ 8 (2))"
   },
   "encounter": {
-    "title": "1ラウンドの対局数",
+    "title": "1回の対戦で複数局",
     "games": "1対戦の対局数",
     "gamesHelp": "1 = 従来どおり1ラウンド1局。2～{max}では、両者が各ラウンドで複数局を戦います。",
     "mode": "対戦方式",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "N番勝負：勝敗が決まった時点で終了",
     "drawsAllowed": "引き分けを認める",
     "scoring": "順位表の得点",
-    "scoring_GAMES": "各対局に得点を与える",
-    "scoring_MATCH": "対戦の総合結果のみに得点を与える",
+    "scoring_GAMES": "局ポイント：各局を重み付きで数える",
+    "scoring_MATCH": "マッチポイント：全体の結果だけを数える",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "総合結果、同点の場合はまず対局の勝敗差",
     "pointsWin": "勝ちの得点",
     "pointsDraw": "引き分けの得点",
@@ -7915,7 +8008,9 @@
     "withResults": "入力済みの結果も印刷",
     "place": "順位",
     "printSlips": "テーブル用紙を印刷",
-    "slipsNone": "このラウンドにはテーブル用紙の対象となる対局がありません。"
+    "slipsNone": "このラウンドにはテーブル用紙の対象となる対局がありません。",
+    "matchResult": "全体の結果",
+    "matchSheet": "マッチ記録用紙"
   },
   "clubRating": {
     "title": "クラブレーティング",
@@ -8036,12 +8131,12 @@
     "otherKind": "団体戦の次は団体戦、個人戦の次は個人戦のみ設定できます。",
     "notFinished": "このステージはまだ終了していません。プレビューは現在の順位を表示しています。",
     "changedMeanwhile": "その間に変更がありました。プレビューをもう一度確認してください。",
-    "intro": "この大会の後に続くもの（例：決勝A、決勝B）を設定します。各ステージには独自の設定と組み合わせがあり、開始するまで変更できます。",
+    "intro": "このステージの後に続くもの（例：決勝AとB）を追加します。すべてのステージは同じ大会に属し、1つのページを共有します。各ステージには独自の設定と組み合わせがあり、始まるまで変更できます。",
     "groupCount": "グループ数（1 = グループなし）",
     "namePlaceholder": "決勝A",
     "addStage": "ステージを追加",
     "started": "開始済み",
-    "deleteStage": "ステージは設定ごと削除されます。",
+    "deleteStage": "ステージは設定ごと削除され、それ以降のステージも削除されます。",
     "rules": "誰がどこへ進むか",
     "rulesHint": "進出する順位だけを指定してください。それ以外は全員敗退です。グループがある場合は各グループ内の順位で数えます。",
     "placeFrom": "順位",
@@ -8062,7 +8157,36 @@
     "nextStage": "次のステージ",
     "expected": "予想される参加者",
     "expectedHint": "「{stage}」の現在の順位では、このステージはこうなります。結果次第でまだ変わります。",
-    "expectedFixed": "参加者は確定しました。第 1 ラウンドはまだ組まれていません。"
+    "expectedFixed": "参加者は確定しました。第 1 ラウンドはまだ組まれていません。",
+    "firstStage": "第1ステージ",
+    "running": "進行中",
+    "finalTable": "最終順位表",
+    "toEnd": "最後まで",
+    "onlyBest": "上位のみ",
+    "all": "全員",
+    "bestHint": "「上位のみ」を選ぶと、同じ順位を全グループで比較します（例：各グループ2位のうち上位10人）。ルールは組み合わせられます。",
+    "comparisonHint": "獲得ポイントの割合、次にタイブレークで比較します。次のステージの枠：{count}。",
+    "pointsOfPossible": "ポイント / 満点",
+    "notComparable": "グループ間で比較できないため対象外：{tiebreaks}",
+    "drawHint": "最後の枠で同点です。抽選するか、プレーオフの後に下で進出者を手動で指定してください。",
+    "drawLots": "抽選する",
+    "bestOfPlace1": "グループ1位の上位",
+    "bestOfPlace2": "グループ2位の上位",
+    "bestOfPlace3": "グループ3位の上位",
+    "bestOfPlaces": "{places}位の上位",
+    "finalTableHint": "全参加者の大会全体での順位です。まず争う順位の順に各決勝、次に第1ステージで敗退した人が並びます。",
+    "pointsThere": "そこでのポイント",
+    "groupMode": "分け方",
+    "groupModes": {
+      "STRENGTH": "レーティング順（強い人がグループA）",
+      "MIXED": "均等に混ぜる",
+      "MANUAL": "手動"
+    },
+    "swissGroupsHint": "各グループは別々に組み合わせられ、独自の順位表があります。グループは最初の組み合わせで確定し、それまでは参加者リストに従います。誰かを移動すると手動の分け方になります。",
+    "groupOpen": "{count, plural, one {#人} other {#人}}がまだグループに入っていません。全員がグループに入ると第1ラウンドを組み合わせられます。",
+    "groupTooSmall": "参加者が足りません：{groups}。各グループに2人以上必要です。",
+    "groupTooFewForRounds": "{groups}：{rounds}ラウンドには対戦相手が足りません。ラウンドを減らすか、グループを大きくしてください。",
+    "withoutGroup": "グループなし"
   },
   "waitlist": {
     "title": "キャンセル待ち",
@@ -8523,5 +8647,108 @@
     "answer": "回答",
     "count": "件数",
     "export": "CSVをダウンロード"
+  },
+  "matchFormat": {
+    "STANDARD": "スタンダード",
+    "RAPID": "ラピッド",
+    "BLITZ": "ブリッツ",
+    "title": "1対1マッチ",
+    "hint": "セクションはこの順に対局します。色はマッチ全体を通して交互になります。",
+    "several": "1つのマッチで複数の形式",
+    "section": "セクション {n}",
+    "format": "形式",
+    "games": "対局",
+    "weight": "重み",
+    "weightHelp": "重みは、各対局のポイントがマッチで数えられる倍率です。入力するのは常に通常の結果です。",
+    "add": "セクションを追加",
+    "remove": "セクション {n} を削除",
+    "unreadable": "持ち時間を読み取れません。例えば 15+10 と入力してください。",
+    "otherFormat": "1人 {minutes} 分は、選択した形式ではなく {format} にあたります。",
+    "tooShort": "1人 {minutes} 分はブリッツとしても短すぎます。このような対局はレーティングの対象外です。",
+    "firstWhite": "第1局の白",
+    "first": "スタートリストの1番",
+    "second": "スタートリストの2番",
+    "draw": "抽選",
+    "level": "同点の場合",
+    "levelDraw": "マッチは引き分けで終了",
+    "drawn": "引き分け",
+    "wins": "{name} の勝利",
+    "afterTiebreak": "{name} がタイブレークで勝利",
+    "oneFormat": "1つの形式のみ",
+    "edit": "形式",
+    "encounterTitle": "1回の対戦の各対局の形式",
+    "allFormats": "すべての形式",
+    "files": "形式別のレーティングファイル",
+    "filesIntro": "各ファイルには1つの形式の対局だけが、重みなしの結果とその形式のレーティングとともに入ります。不戦、アルマゲドン、タイブレークの対局は含まれません。",
+    "noFiles": "レーティングファイルの対象となる対局はまだありません。",
+    "download": "ダウンロード",
+    "unrated": "この形式のFIDEレーティングなし: {names}。FIDEは両者にレーティングがある場合だけマッチを計算します。",
+    "waiver": "FIDEの例外を申請済み",
+    "waiverHelp": "マッチ決着後の対局: {count}。FIDEは事前に申請された場合だけ計算します。チェックしないとファイルに含まれません。",
+    "zip": "すべてZIPで",
+    "start": "マッチを開始",
+    "finish": "マッチを終了",
+    "nextGame": "タイブレークへ",
+    "player": "プレーヤー {n}",
+    "rounds": "ラウンド",
+    "fair": "自動で公平に",
+    "fairHelp": "各形式の重みが等しくなります。最も多い形式の対局数（{most}）を、その形式の対局数で割ります。値は後で調整できます。",
+    "fairApplied": "適用しました"
+  },
+  "roundPhases": {
+    "title": "独自の形式を持つ区間",
+    "several": "複数の形式でラウンドを行う",
+    "hint": "区間は順に続きます（例：ラピッド5ラウンド、次にブリッツ5ラウンド）。各区間に独自の順位表があります。総合順位表ではポイントに重みを掛け、これだけが進出を決めます。",
+    "lastSection": "ここに入力した数より多くのラウンドを行っても、最後の区間は最後まで続きます。",
+    "pairing": "第2区間以降の組み合わせ",
+    "pairing_overall": "総合順位による",
+    "pairing_restart": "各区間をゼロから始める",
+    "pairingHelp": "どちらの場合も、他の組み合わせがある限り、すでに対戦した選手同士は再び組まれません。",
+    "lockedHint": "すでにラウンドがあるため、区間は固定されています。",
+    "issue_rounds": "区間のラウンド数が大会より多くなっています。ラウンド数を増やすか、区間を短くしてください。",
+    "issue_encounter": "独自の形式を持つ区間は、1回の対戦で複数局を行う設定と併用できません。対戦の形式はそちらで設定してください。",
+    "issue_fideMode": "FIDEモードでは全ラウンドの持ち時間が同じです。",
+    "issue_acceleration": "独自の形式を持つ区間は、加速ペアリングと併用できません。",
+    "issue_onlinePlay": "オンライン対局では全ラウンドの持ち時間が同じで、区間と併用できません。",
+    "range": "第{from}～{to}ラウンド",
+    "rangeOne": "第{from}ラウンド",
+    "overall": "総合順位表",
+    "tables": "区間の順位表",
+    "tablesHint": "これらの表は各区間のラウンドだけを重みなしで数えます。進出を決めるのは総合順位表だけです。",
+    "overallHint": "重み付きポイントの総合順位表：{formats}。"
+  },
+  "clubJoin": {
+    "request": "入会を申し込む",
+    "message": "クラブへのメッセージ（任意）",
+    "sent": "申し込みを送信しました",
+    "sentAt": "{date}に送信しました。クラブが決定するとお知らせします。",
+    "withdraw": "申し込みを取り下げる",
+    "member": "あなたはこのクラブのメンバーです。",
+    "declined": "前回の申し込みは承認されませんでした。もう一度申し込めます。",
+    "signIn": "入会を申し込むにはログインしてください",
+    "noManager": "このクラブにはまだ責任者がいないため、入会を申し込めません。",
+    "title": "入会申し込み",
+    "open": "{count, plural, one {未処理の入会申し込み#件} other {未処理の入会申し込み#件}}",
+    "accept": "承認",
+    "decline": "断る",
+    "asMember": "受け入れ先",
+    "newMember": "新しいメンバー",
+    "errors": {
+      "closed": "この申し込みはもう有効ではありません。取り下げられたか、すでに決定されています。",
+      "pending": "このクラブにはすでに申し込んでいます。",
+      "member": "あなたはすでにこのクラブのメンバーです。",
+      "tooMany": "短時間に多くの申し込みが送信されました。後でもう一度お試しください。",
+      "memberTaken": "このメンバーはすでにアカウントに紐付いています。別のメンバーを選んでください。"
+    },
+    "mail": {
+      "requestSubject": "{name}さんが{club}への入会を希望しています",
+      "requestBody": "クラブのメンバー管理で申し込みを承認または却下してください。",
+      "requestButton": "申し込みを見る",
+      "acceptedSubject": "{club}のメンバーになりました",
+      "acceptedBody": "{club}があなたの入会申し込みを承認しました。",
+      "acceptedButton": "クラブへ",
+      "declinedSubject": "{club}への入会申し込み",
+      "declinedBody": "{club}はあなたの入会申し込みを承認しませんでした。"
+    }
   }
 }

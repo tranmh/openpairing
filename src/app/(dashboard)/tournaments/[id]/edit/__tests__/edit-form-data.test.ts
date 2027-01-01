@@ -37,7 +37,7 @@ describe("edit page – formData completeness", () => {
   // parentDivisionId: the division above is chosen in the season's Ligenplan
   // (src/components/league/season-panel.tsx); the settings form leaves it out
   // and the PUT writes only the fields a body names, so its save keeps it.
-  const intentionallyOmitted = ["replays", "parentDivisionId", "playoffDivisionId", "koRoundGames"];
+  const intentionallyOmitted = ["replays", "parentDivisionId", "playoffDivisionId", "koRoundGames", "koRoundSections"];
   const requiredKeys = Object.keys(tournamentFormSchema.shape).filter(
     (key) => !intentionallyOmitted.includes(key),
   );

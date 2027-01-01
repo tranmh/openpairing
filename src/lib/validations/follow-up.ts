@@ -10,11 +10,12 @@ export const followUpRulesSchema = z.object({
       z
         .object({
           from: z.number().int().min(1).max(500),
-          to: z.number().int().min(1).max(500),
+          to: z.number().int().min(1).max(500).nullable().describe("Null = to the end, however many play"),
+          best: z.number().int().min(1).max(500).nullable().optional().describe("Only the best N of these places, compared across the groups by points scored of points possible"),
           targetId: z.string().nullable().describe("The further stage; null = eliminated"),
           bracket,
         })
-        .refine((r) => r.from <= r.to),
+        .refine((r) => r.to === null || r.from <= r.to),
     )
     .max(200),
 });

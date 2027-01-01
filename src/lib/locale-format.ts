@@ -88,7 +88,7 @@ function create(locale: string): LocaleFormat {
     time: (value) => render(value, instant(CLOCK)),
     number: (value, options) => new Intl.NumberFormat(lang, options).format(value),
     // One decimal, never "14.5" beside "1.674": points carry no thousands separator.
-    score: (value) => new Intl.NumberFormat(lang, { maximumFractionDigits: 1, useGrouping: false }).format(value),
+    score: (value) => new Intl.NumberFormat(lang, { maximumFractionDigits: 3, useGrouping: false }).format(value),
     tiebreak: (value) =>
       new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(value),
   };

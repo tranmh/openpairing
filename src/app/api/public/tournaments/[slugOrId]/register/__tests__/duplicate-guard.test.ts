@@ -16,6 +16,9 @@ const mockTransaction = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     registration: {
       create: (...args: unknown[]) => mockRegistrationCreate(...args),
       findMany: (...args: unknown[]) => mockRegistrationFindMany(...args),
@@ -82,6 +85,8 @@ vi.mock("next-intl/server", () => ({
 function makeTx() {
   let seq = 0;
   return {
+    // No further stage has begun.
+    tournamentFollowUp: { count: async () => 0 },
     registration: {
       count: async () => 0,
       aggregate: async () => ({ _max: { waitlistPosition: null } }),

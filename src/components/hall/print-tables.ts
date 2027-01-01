@@ -22,6 +22,7 @@ export interface PairingLabels {
 export function pairingTables(groups: readonly PrintPairingGroup[], sort: "board" | "name", locale: string, l: PairingLabels): PrintTableData[] {
   const hasPoints = groups.some((g) => g.pairings.some((p) => p.white.points !== null));
   const points: PrintColumn[] = hasPoints ? [{ label: l.points, width: 16, align: "center" }] : [];
+  // One line per pairing, however many games it has: board, the box for the (overall) result between the two names.
   if (sort === "name") {
     return [
       {
@@ -38,12 +39,12 @@ export function pairingTables(groups: readonly PrintPairingGroup[], sort: "board
   }
   return groups.map((g) => ({
     title: g.name === null ? null : l.group(g.name),
-    columns: [{ label: l.board, width: 16, align: "center", bold: true }, { label: l.white }, ...points, { label: l.black }, ...points, { label: l.result, width: 26, align: "center", box: true }],
+    columns: [{ label: l.board, width: 16, align: "center", bold: true }, { label: l.white }, ...points, { label: l.result, width: 30, align: "center", box: true }, { label: l.black }, ...points],
     rows: byBoard(g.pairings).map((p) => {
       const cell = (n: number | null | undefined) => (hasPoints ? [score(n)] : []);
       return p.black
-        ? [String(p.board), p.white.name, ...cell(p.white.points), p.black.name, ...cell(p.black.points), ""]
-        : ["–", p.white.name, ...cell(p.white.points), l.bye, ...cell(null), "–"];
+        ? [String(p.board), p.white.name, ...cell(p.white.points), "", p.black.name, ...cell(p.black.points)]
+        : ["–", p.white.name, ...cell(p.white.points), "–", l.bye, ...cell(null)];
     }),
   }));
 }

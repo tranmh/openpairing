@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { ArrowLeftRight } from "lucide-react";
 import { buildKoRoundLabel } from "@/lib/knockout";
@@ -55,6 +56,30 @@ function useTreeView(tournamentId: string): [TreeView, (next: TreeView) => void]
   ];
 }
 
+/** The room the tree has on screen; null on the server and on paper (the usual size there). */
+function useAvailableWidth() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    // Large text draws the tree at 1.3 times its size (globals.css).
+    // Two pixels less: the last box keeps its right border.
+    const read = () => setWidth(Math.floor((el.clientWidth - 2) / (document.documentElement.dataset.text === "large" ? 1.3 : 1)));
+    const observer = new ResizeObserver(read);
+    observer.observe(el);
+    const paper = () => flushSync(() => setWidth(null));
+    window.addEventListener("beforeprint", paper);
+    window.addEventListener("afterprint", read);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("beforeprint", paper);
+      window.removeEventListener("afterprint", read);
+    };
+  }, []);
+  return { ref, width };
+}
+
 const TEST_ID = {
   WINNER: "bracket-section-winner",
   LOSER: "bracket-section-loser",
@@ -83,6 +108,7 @@ export function BracketTree({
 }) {
   const t = useTranslations("knockout");
   const [view, setView] = useTreeView(tournamentId);
+  const { ref, width } = useAvailableWidth();
   const trees = treeSections(bracket);
   const rounds = trees.flatMap(({ section, third }) =>
     section.columns.map((column, i) => {
@@ -139,7 +165,8 @@ export function BracketTree({
           )}
         </div>
       )}
-      {bracket.double && <DoubleBracketDiagram bracket={bracket} hidden={hidden} onSelect={onSelect} />}
+      <div ref={ref} className="ko-tree-room" />
+      {bracket.double && <DoubleBracketDiagram bracket={bracket} hidden={hidden} available={width} onSelect={onSelect} />}
       {!bracket.double && shown.map(({ section, third, twoSided: both }, i) => (
         <section
           key={section.kind}
@@ -154,6 +181,7 @@ export function BracketTree({
           <BracketDiagram
             section={section}
             winnerRounds={bracket.winnerRounds}
+            available={width}
             tree={{ hidden, third, twoSided: both, swap: view.swap }}
             onSelect={onSelect}
           />

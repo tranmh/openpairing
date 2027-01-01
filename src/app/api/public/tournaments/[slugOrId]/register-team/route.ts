@@ -7,7 +7,7 @@ import { isSameEntrant } from "@/lib/registration/duplicates";
 import { checkRequirements } from "@/lib/registration/fide-check";
 import { hasOverlongText, requirementRefusal, stateRefusal } from "@/lib/registration/refusal";
 import { requiredFields } from "@/lib/registration/requirements";
-import { countEntrants, registrationState } from "@/lib/registration/state";
+import { countEntrants, loadStageLock, registrationState } from "@/lib/registration/state";
 import { lockTournamentRow } from "@/lib/rounds/lock";
 import { checkInviteAccess } from "@/lib/invite-token";
 import { teamRegistrationSchema } from "@/lib/validations/team-registration";
@@ -55,6 +55,8 @@ type StoredRoster = { name?: unknown; players?: unknown };
 
 /** Raised inside the transaction: the last places are gone. */
 class FullError extends Error {}
+/** Raised inside the transaction: a further stage has begun. */
+class StageStartedError extends Error {}
 
 /** Roster identities from a stored teamData JSON blob (defensive reads). */
 function rosterIdentities(teamData: unknown): RegistrationIdentity[] {
@@ -90,9 +92,9 @@ export const POST = route<Params>(
       return NextResponse.json({ error: t("tournamentNotFound") }, { status: 404 });
     }
     // Finished or started: no new teams, whatever the settings say.
-    const settings = { ...tournament, registrationMaxPlayers: null };
+    const settings = { ...tournament, registrationMaxPlayers: null, stageLock: await loadStageLock(db, tournament.id) };
     const state = registrationState(settings, 0);
-    if (state === "finished" || state === "started") return stateRefusal(state);
+    if (state === "finished" || state === "started" || state === "stage") return stateRefusal(state);
 
     if (!isTeamTournament(tournament.type)) {
       return NextResponse.json({ error: tApi("notTeamType") }, { status: 400 });
@@ -178,6 +180,7 @@ export const POST = route<Params>(
       created = await db.$transaction(async (tx) => {
         // Submits of one tournament take turns (the duplicate check holds).
         await lockTournamentRow(tx, tournament.id);
+        if (await loadStageLock(tx, tournament.id)) throw new StageStartedError();
         // Counted again under the lock; and nobody overtakes the waiting list.
         const adding = submission.players.length;
         if (registrationState(tournament, await countEntrants(tx, tournament), new Date(), adding) === "full" || (tournament.registrationMaxPlayers != null && (await tx.registration.count({ where: { tournamentId: tournament.id, status: "WAITLISTED" } })) > 0)) throw new FullError();
@@ -261,6 +264,7 @@ export const POST = route<Params>(
       });
     } catch (err) {
       if (err instanceof FullError) return stateRefusal("full");
+      if (err instanceof StageStartedError) return stateRefusal("stage");
       if (err instanceof DuplicateTeamNameError) {
         return NextResponse.json(
           { error: t("duplicateTeamName", { name: err.teamName }) },

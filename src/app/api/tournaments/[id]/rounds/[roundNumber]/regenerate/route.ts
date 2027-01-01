@@ -189,6 +189,8 @@ export const POST = route<Params>(
           ? await planSwissKeepPaired({ tournament, round, stageSwissOverrides, t })
           : await planFullRegenerate({ tournament, round, stageSwissOverrides, t, swiss: !manualRoundRobin }),
         await loadFixedBoards(id),
+        null,
+        id,
       );
 
     if (preview) {

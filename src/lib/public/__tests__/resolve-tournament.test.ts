@@ -5,7 +5,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const mockFindFirst = vi.fn();
 vi.mock("@/lib/db", () => ({
-  db: { tournament: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
+  db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
+    tournament: { findFirst: (...a: unknown[]) => mockFindFirst(...a) } },
 }));
 
 import { resolvePublicTournament } from "../resolve-tournament";
@@ -21,7 +25,7 @@ describe("resolvePublicTournament", () => {
     expect(mockFindFirst.mock.calls[0][0].where).toEqual({
       visibility: "PUBLISHED",
       isTestCopy: false,
-      OR: [{ publicSlug: "spring-open" }, { id: "spring-open" }],
+      OR: [{ publicSlug: "spring-open" }, { id: "spring-open" }, { followUpOf: { is: { formerSlug: "spring-open" } } }],
     });
   });
 

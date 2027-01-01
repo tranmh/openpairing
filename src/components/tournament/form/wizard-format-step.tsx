@@ -14,8 +14,10 @@ import { WAM_GROUP_SIZE } from "@/lib/wam/group-size-solver";
 import { errMsg, help } from "./field-helpers";
 import { WamGameFormField } from "./wam-game-form-field";
 import { KoStartFields } from "./ko-start-fields";
+import { MatchSettingsFields } from "@/components/match-format/match-settings";
+import { matchSettingsOf, patchMatchSettings } from "./match-fields";
 
-/** Wizard step 3 (classic): format & rounds, adapted to the tournament type. */
+/** The mode step's settings: what the chosen type needs, nothing else. */
 export function WizardFormatStep({
   type,
   isTeam,
@@ -45,6 +47,10 @@ export function WizardFormatStep({
 }) {
   const t = useTranslations("tournament");
   const tw = useTranslations("wizard");
+
+  if (watch("isMatch")) {
+    return <MatchSettingsFields value={matchSettingsOf(watch())} onChange={(patch) => patchMatchSettings(setValue, patch)} />;
+  }
 
   return (
     <>
@@ -144,6 +150,7 @@ export function WizardFormatStep({
       )}
 
       {/* Knockout specifics — shared block, see stage-config-fields.tsx */}
+      {/* Several formats in a match are set in the formats step; its sections set the number of games. */}
       {isKnockout && (
         <KnockoutConfigFields
           values={{
@@ -159,7 +166,7 @@ export function WizardFormatStep({
             if (patch.grandFinalMode !== undefined) setValue("koGrandFinalMode", patch.grandFinalMode);
           }}
           teamVariant={isSystem(type, "KNOCKOUT_TEAM")}
-          show={{ seedingMethod: true, gamesPerMatch: true }}
+          show={{ seedingMethod: true, gamesPerMatch: !watch("matchSections") }}
           gamesPerMatchInputProps={register("koGamesPerMatch", { valueAsNumber: true })}
           footer={
             // A team bracket breaks a level match with team matches: its help says how (D3.5).

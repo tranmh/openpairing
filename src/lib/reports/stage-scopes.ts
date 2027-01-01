@@ -53,7 +53,7 @@
 import { db } from "@/lib/db";
 import {
   isBracketSystem,
-  isRoundRobinSystem,
+  canHaveStageGroups,
   isSystem,
   isTeamSystem,
   isTournamentType,
@@ -129,7 +129,7 @@ export function mayBeGroupedStage(
   return (
     type !== undefined &&
     !spansSeveralStages(rounds) &&
-    (isRoundRobinSystem(type) || isSystem(type, "WAM")) &&
+    (canHaveStageGroups(type) || isSystem(type, "WAM")) &&
     rounds.some((round) => Boolean(round.stageId))
   );
 }
@@ -162,7 +162,7 @@ async function resolveReportStageScope(
   if (isSystem(stage.pairingSystem, "WAM")) {
     return { scope: undefined, groups: await loadWamGroupScopes(tournamentId, stage.id) };
   }
-  const groups = isRoundRobinSystem(stage.pairingSystem) ? await loadStageGroups(stage.id) : [];
+  const groups = canHaveStageGroups(stage.pairingSystem) ? await loadStageGroups(stage.id) : [];
   if (stage.index === 0 && groups.length === 0) return { scope: undefined, groups: null };
   const slots = await db.stageSlot.findMany({
     where: { stageId: stage.id },
@@ -229,7 +229,7 @@ async function loadGroupedSingleStage(
   // A single-stage tournament can be grouped too (review finding 2 of A12):
   // its implicit stage takes `groupCount` like a pipeline's round robin; a
   // WAM's groups are its players' labels (final review, finding 2).
-  if (!stage || !(isRoundRobinSystem(stage.pairingSystem) || isSystem(stage.pairingSystem, "WAM"))) return null;
+  if (!stage || !(canHaveStageGroups(stage.pairingSystem) || isSystem(stage.pairingSystem, "WAM"))) return null;
   const { scope, groups } = await resolveReportStageScope(tournamentId, stage);
   if (!groups) return null;
   const completed = await stageTableRounds(tournamentId, stage, rounds);

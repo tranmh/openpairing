@@ -120,6 +120,13 @@ export const TOURNAMENT_CLONEABLE_FIELDS = [
   "koTiebreakArmageddonBlackTime",
   "koRoundGames",
   "koPlayAllGames",
+  "isMatch",
+  "matchFirstWhite",
+  "matchSections",
+  "koRoundSections",
+  "encounterSections",
+  "encounterInSchedule",
+  "roundPhases",
   "koAllStartUpper",
   "wamGameForm",
   // Self-registration: what it must state and how many players fit.

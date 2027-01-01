@@ -126,6 +126,9 @@ const mockTransaction = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     registration: {
       create: (...args: unknown[]) => mockRegistrationCreate(...args),
       findMany: vi.fn(async () => []),

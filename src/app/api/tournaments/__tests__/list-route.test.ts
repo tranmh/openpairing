@@ -27,6 +27,9 @@ vi.mock("next-intl/server", () => ({
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     user: { findUnique: vi.fn() },
     tournament: { findMany: vi.fn(), count: vi.fn() },
   },
@@ -75,7 +78,11 @@ function row(overrides: Record<string, unknown> = {}) {
   };
 }
 
+/** A further stage is no tournament of its own (src/lib/main-tournament). */
+const MAIN = { followUpOf: { is: null } };
+
 const MINE_WHERE = {
+  ...MAIN,
   OR: [
     { createdById: "caller-id" },
     { collaborators: { some: { userId: "caller-id" } } },
@@ -142,9 +149,9 @@ describe("GET /api/tournaments — scope + paging", () => {
   test("scope=all lists every tournament for an admin", async () => {
     loginAs("ADMIN");
     mockCount.mockImplementation(((args: { where?: object }) =>
-      Promise.resolve(Object.keys(args?.where ?? {}).length === 0 ? 42 : 3)) as never);
+      Promise.resolve(Object.keys(args?.where ?? {}).length === 1 ? 42 : 3)) as never);
     const res = await callGet("?scope=all");
-    expect((mockFindMany.mock.calls[0]![0] as { where: unknown }).where).toEqual({});
+    expect((mockFindMany.mock.calls[0]![0] as { where: unknown }).where).toEqual(MAIN);
     expect(res.body.total).toBe(42);
     expect(res.body.scope).toBe("all");
   });

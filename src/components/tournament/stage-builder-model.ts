@@ -219,6 +219,7 @@ export function systemOf(draft: StageDraft): BuilderSystem {
 export function groupCountOf(config: StageConfig): number {
   // `case` labels narrow the StageConfig union so `groupCount` is readable.
   switch (config.pairingSystem) {
+    case "SWISS":
     case "ROUND_ROBIN":
     case "RR_TEAM":
       return config.groupCount ?? 0;

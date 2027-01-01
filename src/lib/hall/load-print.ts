@@ -3,6 +3,8 @@
  * the sources the screens read: the pairings snapshot of the kiosk with the
  * points of the arbiter's pairing list, and the tables of the standings page.
  */
+import { ENCOUNTER_SELECT, encounterConfigOfRound } from "@/lib/encounter/config";
+import { commonFormat, matchRows, teamMatchRows } from "./match-rows";
 import { db } from "@/lib/db";
 import { filterStandingsByCategory } from "@/lib/category/filter";
 import { loadCategoryPlayerMap } from "@/lib/category/load-filter";
@@ -26,7 +28,20 @@ export interface PrintPairings {
   roundLabel: StageRoundLabelData | null;
   rounds: number[];
   team: boolean;
+  /** A pairing has several games: the box is for the overall result. */
+  matches: boolean;
+  /** The format of every game of the round. */
+  format: ReturnType<typeof commonFormat>;
   groups: PrintPairingGroup[];
+}
+
+/** Whether the round's pairings have several games each. */
+async function hasEncounters(tournamentId: string, roundNumber: number): Promise<boolean> {
+  const [tournament, round] = await Promise.all([
+    db.tournament.findUniqueOrThrow({ where: { id: tournamentId }, select: { type: true, ...ENCOUNTER_SELECT } }),
+    db.round.findUniqueOrThrow({ where: { tournamentId_roundNumber: { tournamentId, roundNumber } }, select: { pairingSystem: true, koRoundIndex: true, stage: { select: { pairingSystem: true } } } }),
+  ]);
+  return encounterConfigOfRound(tournament, { ...round, stagePairingSystem: round.stage?.pairingSystem }) !== null;
 }
 
 /** The round's pairings (default: the current round); null = no round is paired. */
@@ -51,13 +66,13 @@ export async function loadPrintPairings(tournamentId: string, round?: number): P
     }));
   const groups: PrintPairingGroup[] =
     snapshot.variant === "wam"
-      ? snapshot.groups.map((g) => ({ name: g.groupName, pairings: games(g.pairings) }))
+      ? snapshot.groups.map((g) => ({ name: g.groupName, pairings: games(matchRows(g.pairings)) }))
       : snapshot.variant === "individual"
-        ? [{ name: null, pairings: games(snapshot.pairings) }]
+        ? [{ name: null, pairings: games(matchRows(snapshot.pairings)) }]
         : [
             {
               name: null,
-              pairings: snapshot.teamPairings.map((m, i) => ({
+              pairings: teamMatchRows(snapshot.teamPairings).map((m, i) => ({
                 board: i + 1,
                 white: { name: m.homeTeam.name, points: points(m.homeTeam.id, teamScoresBefore) },
                 black: m.awayTeam && { name: m.awayTeam.name, points: points(m.awayTeam.id, teamScoresBefore) },
@@ -69,6 +84,10 @@ export async function loadPrintPairings(tournamentId: string, round?: number): P
     roundLabel: snapshot.stageRoundLabel ?? null,
     rounds: paired.map((r) => r.roundNumber),
     team: snapshot.variant === "team",
+    matches:
+      (snapshot.variant === "team" ? snapshot.teamPairings : snapshot.variant === "wam" ? snapshot.groups.flatMap((g) => g.pairings) : snapshot.pairings).some((p) => p.match) ||
+      (snapshot.variant !== "team" && (await hasEncounters(tournamentId, snapshot.round))),
+    format: commonFormat(snapshot),
     groups,
   };
 }

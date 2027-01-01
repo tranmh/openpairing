@@ -90,6 +90,7 @@ export async function calculateKoStandings(
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
@@ -144,6 +145,7 @@ export async function calculateTeamKoStandings(
         select: {
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           homeTeamId: true,
           awayTeamId: true,
           homeScore: true,

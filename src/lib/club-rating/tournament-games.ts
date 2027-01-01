@@ -1,12 +1,13 @@
 /**
  * The games of a club tournament that count for the club rating
  * (docs/plans/club-rating.md): every game played at the board in a completed
- * round, by the DWZ export's list (`dwzRatedGames`) — a Swiss encounter's
+ * round, by the DWZ export's rules (`gamesOfEveryFormat`), each in the list of
+ * its own format in a match of several — a Swiss encounter's
  * single games one by one whatever the table scores for them, no forfeits,
  * byes or knockout tiebreak rounds. Pure.
  */
 import type { TimeControlType } from "@/generated/prisma/client";
-import { dwzRatedGames, type DwzRatedRound } from "@/lib/dwz/rated-games";
+import { gamesOfEveryFormat, type DwzRatedRound } from "@/lib/dwz/rated-games";
 import { leagueDay } from "@/lib/league/league-time";
 import type { RatedGame, RatedResult } from "./elo";
 
@@ -41,13 +42,13 @@ export function tournamentGames(t: ClubTournamentInput, memberOf: ReadonlyMap<st
     const day = roundDay(t, round);
     // A later round never sorts before an earlier one of the same day.
     at = Math.max(at, round.createdAt.getTime());
-    dwzRatedGames([round]).forEach((game, i) => {
+    gamesOfEveryFormat([round]).forEach((game, i) => {
       const whiteId = memberOf.get(game.whitePlayerId);
       const blackId = game.blackPlayerId ? memberOf.get(game.blackPlayerId) : undefined;
       if (!whiteId || !blackId || whiteId === blackId || !PLAYED.has(game.result)) return;
       games.push({
         id: `${t.id}:${round.roundNumber}:${i}`,
-        mode: t.timeControlType,
+        mode: game.format ?? t.timeControlType,
         whiteId,
         blackId,
         result: game.result as RatedResult,

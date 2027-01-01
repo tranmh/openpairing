@@ -30,6 +30,7 @@ interface ChainRound {
     result: string;
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
     isManual: boolean;
   }[];
   teamPairings: {
@@ -39,6 +40,7 @@ interface ChainRound {
     awayScore: number;
     koBracketSlot: number | null;
     koMatchNumber: number | null;
+    gameWeight?: number | null;
     isManual: boolean;
   }[];
 }
@@ -83,6 +85,7 @@ export async function loadKoContinuationBlock(args: {
           result: true,
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           isManual: true,
         },
       },
@@ -94,6 +97,7 @@ export async function loadKoContinuationBlock(args: {
           awayScore: true,
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
           isManual: true,
         },
       },

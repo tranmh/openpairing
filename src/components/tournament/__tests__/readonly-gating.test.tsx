@@ -120,6 +120,9 @@ vi.mock("react-hook-form", async (importOriginal) => {
 });
 
 const db = vi.hoisted(() => ({
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
   tournament: { findUnique: vi.fn(async () => ({ chess960: false, heroImageUrl: null, eventId: null })) },
   tournamentImage: { findFirst: vi.fn(async () => null) },
 }));

@@ -94,6 +94,8 @@
  * (dispatch.ts), the preview commit (preview.ts) and the rounds POST
  * (`isParticipantForeignKeyViolation`) unchanged, as before.
  */
+import { isSystem } from "@/lib/tournament-types";
+import { encounterConfigOf } from "@/lib/encounter/config";
 import { NextResponse } from "next/server";
 import type { Prisma, Round } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
@@ -384,6 +386,10 @@ export async function persistGeneratedRound<L = undefined>(
     await writeAcceptedOverrides(tx, ctx);
     // T
     await tournamentStep(tx, ctx, options.tournamentStep);
+    // From the start on, the games of a round robin or of WAM groups are encounters (encounter/config.ts).
+    if (nextRoundNumber === 1 && encounterConfigOf(tournament) && isSystem(tournament.type, "ROUND_ROBIN", "WAM") && !tournament.encounterInSchedule) {
+      await tx.tournament.update({ where: { id }, data: { encounterInSchedule: true } });
+    }
     // M: the Tournament row lock and the generation's re-checks (stage-status.ts).
     await markStageActive(tx, generationTarget(ctx), activeStage, options.stageRounds);
     // W: an entrant withdrawn / moved out while the plan was made.

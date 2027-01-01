@@ -164,7 +164,7 @@ export async function EventHub({
                 const slugOrId = trn.publicSlug ?? trn.id;
                 const trnDateRange = format.dayRange(trn.dateFrom, trn.dateTo);
                 const tone = PANEL_TONE[trn.status];
-                const typeLabel = tType(trn.type as "SWISS");
+                const typeLabel = tType(trn.isMatch ? "MATCH" : (trn.type as "SWISS"));
                 const roundsLabel =
                   trn.rounds > 0
                     ? tLanding("rounds", { count: trn.rounds })

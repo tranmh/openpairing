@@ -49,8 +49,8 @@ type ShellProps = {
   tournament: { currentRoundNumber: number | null };
 };
 
-async function render(views: string, eventId: string | null, type = "RR_TEAM") {
-  mockResolve.mockResolvedValue({ id: "t1", name: "Division", publicSlug: "div", type, eventId, chess960: false, onlinePlay: false });
+async function render(views: string, eventId: string | null, type = "RR_TEAM", isMatch = false) {
+  mockResolve.mockResolvedValue({ id: "t1", name: "Division", publicSlug: "div", type, isMatch, eventId, chess960: false, onlinePlay: false });
   const out = (await KioskPage({
     params: Promise.resolve({ slugOrId: "div" }),
     searchParams: Promise.resolve({ views }),
@@ -92,6 +92,17 @@ describe("kiosk page: the match day view", () => {
     await render("standings,pairings", "e1", "SWISS");
     await render("standings,pairings", null);
     expect(mockEventFind).not.toHaveBeenCalled();
+  });
+});
+
+describe("kiosk page: a 1-against-1 match has no table", () => {
+  test("the match in place of every table, once", async () => {
+    expect(tokens(await render("standings,pairings,crosstable,latest", null, "KNOCKOUT", true))).toEqual(["ko-bracket", "pairings", "latest"]);
+    expect(tokens(await render("pairings", null, "KNOCKOUT", true))).toEqual(["pairings"]);
+  });
+
+  test("an ordinary knockout keeps the views asked for", async () => {
+    expect(tokens(await render("standings,ko-bracket", null, "KNOCKOUT"))).toEqual(["standings", "ko-bracket"]);
   });
 });
 

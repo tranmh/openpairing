@@ -14,6 +14,11 @@ export function wamGroupView(players: readonly { group: string | null }[], param
   return { groups, selected: param !== undefined && groups.includes(param) ? param : null };
 }
 
+/** The same for groups whose names are known already (a Swiss or round robin in groups). */
+export function groupViewOf(groups: string[], param: string | undefined): WamGroupView {
+  return { groups, selected: param !== undefined && groups.includes(param) ? param : null };
+}
+
 export async function loadWamGroupView(tournamentId: string, param: string | undefined): Promise<WamGroupView> {
   return wamGroupView(await db.player.findMany({ where: { tournamentId }, select: { group: true } }), param);
 }

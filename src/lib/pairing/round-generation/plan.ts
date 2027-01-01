@@ -14,7 +14,7 @@
  * team-pairing id): `writePlannedRows` adds them. A key a generator never
  * wrote is never present (the column keeps its default).
  */
-import type { GameResult, KoTiebreakStage, Prisma } from "@/generated/prisma/client";
+import type { GameResult, KoTiebreakStage, Prisma, TimeControlType } from "@/generated/prisma/client";
 import type { NextResponse } from "next/server";
 import { createManyInChunks, newRowId } from "@/lib/row-id";
 
@@ -27,6 +27,10 @@ export interface PlannedPairing {
   isManual?: boolean;
   koBracketSlot?: number;
   koMatchNumber?: number;
+  /** The section of a match the game belongs to (src/lib/match-format/stamp.ts). */
+  gameFormat?: TimeControlType | null;
+  gameTimeControl?: string | null;
+  gameWeight?: number | null;
 }
 
 /** One BoardPairing row of a planned team match (`teamPairingId` added on write). */
@@ -52,6 +56,9 @@ export interface PlannedTeamMatch {
   isManual?: boolean;
   koBracketSlot?: number;
   koMatchNumber?: number;
+  gameFormat?: TimeControlType | null;
+  gameTimeControl?: string | null;
+  gameWeight?: number | null;
   boards: PlannedBoard[];
 }
 

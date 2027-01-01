@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { useClubAction } from "@/components/league/rating/use-club-action";
 import { createClubEvent } from "@/components/league/rating/rating-api";
 import { RATING_MODES } from "@/lib/club-rating/settings";
+import { MatchSettingsFields } from "@/components/match-format/match-settings";
+import { MATCH_SETTINGS, type MatchSettings } from "@/lib/match-format/preset";
 import { isSwissSystem } from "@/lib/tournament-types";
 import { CLUB_EVENT_TYPES, type ClubEventValues } from "@/lib/validations/club-rating";
 
@@ -30,12 +32,19 @@ export function EventForm({ clubId, members, today }: { clubId: string; members:
   });
   const [type, from, chosen] = useWatch({ control, name: ["type", "dateFrom", "memberIds"] });
   const all = chosen.length === members.length;
+  const tMatch = useTranslations("matchFormat");
+  // A 1-against-1 match: its settings and the two players, apart from the members ticked for the other types.
+  const [match, setMatch] = useState<MatchSettings | null>(null);
+  const [pair, setPair] = useState<[string, string]>(["", ""]);
+  const nameOf = (id: string) => members.find((m) => m.id === id)?.name;
+  const names: [string, string] | undefined = nameOf(pair[0]) && nameOf(pair[1]) ? [nameOf(pair[0])!, nameOf(pair[1])!] : undefined;
+  const incomplete = match ? !names || pair[0] === pair[1] : chosen.length < 2;
 
   return (
     <form
       className="space-y-4"
       data-testid="club-event-form"
-      onSubmit={handleSubmit((v) => run(() => createClubEvent(clubId, v), (d) => router.push(`/league/my/clubs/${clubId}/tournaments/${d.id}`)))}
+      onSubmit={handleSubmit((v) => run(() => createClubEvent(clubId, match ? { ...v, type: "KNOCKOUT", timeControlType: match.matchSections[0].format, memberIds: pair, match } : v), (d) => router.push(`/league/my/clubs/${clubId}/tournaments/${d.id}`)))}
     >
       <label className="bg-field" htmlFor={`${ids}-name`}>
         <span className="bg-label">{tt("tournamentName")}</span>
@@ -44,14 +53,19 @@ export function EventForm({ clubId, members, today }: { clubId: string; members:
       <div className="bg-grid-3">
         <label className="bg-field" htmlFor={`${ids}-type`}>
           <span className="bg-label">{tt("tournamentType")}</span>
-          <select id={`${ids}-type`} className="bg-select" {...register("type")}>
+          <select id={`${ids}-type`} className="bg-select" value={match ? "MATCH" : type} onChange={(e) => {
+            setMatch(e.target.value === "MATCH" ? MATCH_SETTINGS : null);
+            setValue("type", e.target.value === "MATCH" ? "KNOCKOUT" : (e.target.value as ClubEventValues["type"]));
+          }}>
             {CLUB_EVENT_TYPES.map((x) => (
               <option key={x} value={x}>
                 {tType(x)}
               </option>
             ))}
+            <option value="MATCH">{tType("MATCH")}</option>
           </select>
         </label>
+        {!match && (
         <label className="bg-field" htmlFor={`${ids}-mode`}>
           <span className="bg-label">{t("mode")}</span>
           <select id={`${ids}-mode`} className="bg-select" {...register("timeControlType")}>
@@ -62,6 +76,7 @@ export function EventForm({ clubId, members, today }: { clubId: string; members:
             ))}
           </select>
         </label>
+        )}
         {isSwissSystem(type) && (
           <label className="bg-field" htmlFor={`${ids}-rounds`}>
             <span className="bg-label">{tc("rounds")}</span>
@@ -93,6 +108,27 @@ export function EventForm({ clubId, members, today }: { clubId: string; members:
           {t("membersOnly")}
         </label>
       </div>
+      {match && (
+        <>
+          <div className="bg-grid-2">
+            {([0, 1] as const).map((i) => (
+              <label key={i} className="bg-field" htmlFor={`${ids}-player-${i}`}>
+                <span className="bg-label">{tMatch("player", { n: i + 1 })}</span>
+                <select id={`${ids}-player-${i}`} className="bg-select" required value={pair[i]} onChange={(e) => setPair(i === 0 ? [e.target.value, pair[1]] : [pair[0], e.target.value])}>
+                  <option value="">–</option>
+                  {members.map((m) => (
+                    <option key={m.id} value={m.id} disabled={m.id === pair[1 - i]}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <MatchSettingsFields value={match} onChange={(patch) => setMatch({ ...match, ...patch })} players={names} />
+        </>
+      )}
+      {!match && (
       <fieldset className="space-y-2 text-sm">
         <legend className="bg-label">
           {tn("members")} ({chosen.length}/{members.length})
@@ -115,8 +151,9 @@ export function EventForm({ clubId, members, today }: { clubId: string; members:
         </div>
         <small className="block text-muted-foreground">{t("seedHelp")}</small>
       </fieldset>
+      )}
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={busy || chosen.length < 2}>
+        <Button type="submit" disabled={busy || incomplete}>
           {tt("createTournament")}
         </Button>
         <Link href={`/league/my/clubs/${clubId}/tournaments`} className="bg-btn ghost">

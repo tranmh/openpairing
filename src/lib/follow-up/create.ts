@@ -1,4 +1,6 @@
-/** A further stage: a tournament of its own with the source's event data, the same owner and collaborators. */
+/** A further stage: a row of its own inside the main tournament, with the source's event data, the same owner and collaborators. */
+import { lockTournamentRow } from "@/lib/rounds/lock";
+import { stageSlug } from "@/lib/main-tournament/address";
 import type { Prisma, Tournament } from "@/generated/prisma/client";
 import { TOURNAMENT_CONFIG_INCLUDE } from "@/lib/tournament-copy-config";
 import { recommendedTiebreaksFor } from "@/lib/tiebreak/types";
@@ -46,7 +48,12 @@ export async function createFollowUp(
   /** Attached to the source's event (not a league season: its divisions have rules of their own). */
   eventId: string | null,
 ): Promise<Tournament> {
-  const target = await tx.tournament.create({ data: { ...data, eventId } as Prisma.TournamentUncheckedCreateInput });
+  // The stage's number and address in the main tournament; the row lock keeps two additions apart.
+  const mainId = (await tx.tournamentFollowUp.findUnique({ where: { targetId: source.id }, select: { mainId: true } }))?.mainId ?? source.id;
+  await lockTournamentRow(tx, mainId);
+  const main = await tx.tournament.findUniqueOrThrow({ where: { id: mainId }, select: { publicSlug: true } });
+  const number = ((await tx.tournamentFollowUp.aggregate({ where: { mainId }, _max: { number: true } }))._max.number ?? 1) + 1;
+  const target = await tx.tournament.create({ data: { ...data, publicSlug: main.publicSlug && stageSlug(main.publicSlug, number), eventId } as Prisma.TournamentUncheckedCreateInput });
   const same = source.type === target.type;
   const { tiebreakConfigs } = await tx.tournament.findUniqueOrThrow({ where: { id: source.id }, select: { tiebreakConfigs: TOURNAMENT_CONFIG_INCLUDE.tiebreakConfigs } });
   await tx.tiebreakConfig.createMany({
@@ -58,6 +65,6 @@ export async function createFollowUp(
   const collaborators = await tx.tournamentCollaborator.findMany({ where: { tournamentId: source.id }, select: { userId: true, permission: true } });
   await tx.tournamentCollaborator.createMany({ data: collaborators.map((c) => ({ ...c, tournamentId: target.id })) });
   const last = await tx.tournamentFollowUp.aggregate({ where: { sourceId: source.id }, _max: { position: true } });
-  await tx.tournamentFollowUp.create({ data: { sourceId: source.id, targetId: target.id, position: (last._max.position ?? 0) + 1 } });
+  await tx.tournamentFollowUp.create({ data: { mainId, number, sourceId: source.id, targetId: target.id, position: (last._max.position ?? 0) + 1 } });
   return target;
 }

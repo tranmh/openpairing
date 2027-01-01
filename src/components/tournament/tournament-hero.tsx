@@ -1,3 +1,5 @@
+import { loadMainOf } from "@/lib/follow-up/links";
+import { TimeControlText } from "@/components/match-format/time-control-text";
 import Link from "next/link";
 import { Eye } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -89,7 +91,7 @@ export async function TournamentHero({
   // all 14 hero call sites without threading a prop through every page.
   const variantRow = await db.tournament.findUnique({
     where: { id },
-    select: { chess960: true, heroImageUrl: true, eventId: true, onlinePlay: true, entryFeeAmount: true, _count: { select: { registrations: { where: { status: "WAITLISTED" } } } } },
+    select: { isMatch: true, matchSections: true, encounterSections: true, type: true, roundPhases: true, rounds: true, chess960: true, heroImageUrl: true, eventId: true, onlinePlay: true, entryFeeAmount: true, _count: { select: { registrations: { where: { status: "WAITLISTED" } } } } },
   });
 
   // Uploaded banner (wins over external heroImageUrl) for the hero background.
@@ -101,6 +103,8 @@ export async function TournamentHero({
   const bannerUrl = bannerImage
     ? `/api/tournaments/${id}/images/${bannerImage.id}/file?variant=full`
     : variantRow?.heroImageUrl ?? null;
+
+  const mainOf = await loadMainOf(id);
 
   const t = await getTranslations("tournament");
   const tType = await getTranslations("tournamentType");
@@ -120,7 +124,7 @@ export async function TournamentHero({
   return (
     <>
     {variantRow?.eventId && (
-      <DashboardEventStrip eventId={variantRow.eventId} tournamentId={id} />
+      <DashboardEventStrip eventId={variantRow.eventId} tournamentId={mainOf?.mainId ?? id} />
     )}
     <div
       // A banner is drawn under a scrim and the text block gets an opaque
@@ -138,7 +142,7 @@ export async function TournamentHero({
         <div className="crumbs">
           <Link href="/tournaments">{tNav("tournaments")}</Link>
           {" / "}
-          <span>{tType(type)}</span>
+          <span>{tType(variantRow?.isMatch ? "MATCH" : type)}</span>
         </div>
         <div
           style={{
@@ -149,7 +153,7 @@ export async function TournamentHero({
             marginTop: 6,
           }}
         >
-          <h1 style={{ flex: 1, minWidth: "min(320px, 100%)", margin: 0, fontSize: "2.125rem" }}>{name}</h1>
+          <h1 style={{ flex: 1, minWidth: "min(320px, 100%)", margin: 0, fontSize: "2.125rem" }}>{mainOf?.main.name ?? name}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <StatusBar status={status} />
             {resolvedReadOnly && (
@@ -187,7 +191,7 @@ export async function TournamentHero({
           <span>
             <span style={{ color: "var(--bg-dim-on-dark)" }}>{t("tournamentType")}:</span>{" "}
             <span style={{ color: "var(--bg-soft-on-dark)" }}>
-              {tType(type)}
+              {tType(variantRow?.isMatch ? "MATCH" : type)}
               {variantRow?.chess960 ? ` \u00b7 ${t960("badge")}` : ""}
             </span>
           </span>
@@ -214,7 +218,7 @@ export async function TournamentHero({
           {timeControlType && (
             <span>
               <span style={{ color: "var(--bg-dim-on-dark)" }}>{t("timeControlType")}:</span>{" "}
-              <span style={{ color: "var(--bg-soft-on-dark)" }}>{tTimeControl(timeControlType)}</span>
+              <span style={{ color: "var(--bg-soft-on-dark)" }}><TimeControlText tournament={variantRow ?? {}}>{tTimeControl(timeControlType)}</TimeControlText></span>
               {federation ? (
                 <>
                   {" "}<span style={{ color: "#6a6557" }}>·</span>{" "}

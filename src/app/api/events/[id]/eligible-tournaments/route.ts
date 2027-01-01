@@ -1,3 +1,4 @@
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireEventAccess, isAdminTier } from "@/lib/auth-helpers";
@@ -23,11 +24,11 @@ export const GET = route<Params>(
     // cannot be attached (TEST_COPY_NOT_PUBLIC).
     const where =
       isAdminTier(role)
-        ? { OR: [{ eventId: null }, { eventId: { not: id } }], ...REAL_TOURNAMENT }
+        ? { OR: [{ eventId: null }, { eventId: { not: id } }], ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT }
         : {
             createdById: userId,
             OR: [{ eventId: null }, { eventId: { not: id } }],
-            ...REAL_TOURNAMENT,
+            ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT,
           };
 
     const items = await db.tournament.findMany({

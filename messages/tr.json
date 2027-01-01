@@ -283,7 +283,8 @@
     "surveyAlready": "Bu kişi zaten yanıt verdi.",
     "surveyNotYours": "Yalnızca turnuvanın katılımcıları yanıt verebilir.",
     "surveyFixed": "Zaten yanıtlar var. Sorular artık değiştirilemez.",
-    "surveyTooFew": "Sonuçlar en az {min} yanıttan sonra görülebilir."
+    "surveyTooFew": "Sonuçlar en az {min} yanıttan sonra görülebilir.",
+    "registrationStageStarted": "İkinci aşama başladı; artık kayıt olunamaz."
   },
   "errorPage": {
     "title": "Bir şeyler ters gitti",
@@ -859,7 +860,8 @@
     "swiss": "İsviçre Sistemi",
     "roundRobin": "Lig Usulü",
     "swissTeams": "İsviçre Sistemi Takımlar",
-    "rrTeams": "Lig Usulü Takımlar"
+    "rrTeams": "Lig Usulü Takımlar",
+    "MATCH": "1’e 1 maç"
   },
   "timeControlType": {
     "STANDARD": "Standart",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Tüm yerler dolu. Bekleme listesine yazılabilirsiniz; şu anda bekleyen: {count}. Yer açılırsa otomatik olarak alınır ve e-posta ile bilgilendirilirsiniz.",
     "waitlistPlace": "Bekleme listesindesiniz, sıra {place}.",
     "joinWaitlist": "Bekleme listesine yazıl",
-    "promotionMailFailed": "Yer verildi, ancak {email} adresine gönderilen e-posta ulaşmadı. Lütfen kişiye kendiniz haber verin."
+    "promotionMailFailed": "Yer verildi, ancak {email} adresine gönderilen e-posta ulaşmadı. Lütfen kişiye kendiniz haber verin.",
+    "stageStartedHint": "Kayıtlar kapalı: turnuvanın sonraki aşaması başladı."
   },
   "profileClaim": {
     "pageTitle": "Profili talep et",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} gün",
       "hint": "Son {days} günde kazanılan kuvvet puanı: {previous} → {current}. En büyük değişimler tablosuna git."
-    }
+    },
+    "tabs": {
+      "label": "Profil bölümleri",
+      "statistics": "İstatistikler"
+    },
+    "placeColumn": "Sıra",
+    "pointsColumn": "Puan",
+    "placeOf": "{place} / {total}",
+    "placeInGroup": "{place} / {total}, {group}",
+    "placeTeam": "Takım: {place} / {total}",
+    "running": "hâlâ sürüyor",
+    "gamesHint": "Hamleleri kayıtlı tüm onaylanmış oyunlar.",
+    "noGames": "Henüz yeniden oynatılacak oyun yok.",
+    "noMatchingGames": "Bu filtrelere uyan oyun yok.",
+    "all": "Tümü",
+    "opponentFilter": "Rakip",
+    "colourFilter": "Renk",
+    "formatFilter": "Format",
+    "resultColumn": "Sonuç",
+    "filter": "Filtrele",
+    "resetFilter": "Filtreleri sıfırla",
+    "replay": "Tekrar izle",
+    "backToList": "Listeye dön",
+    "allPgn": "PGN olarak {count, plural, one {# oyun} other {# oyun}}"
   },
   "playerCompare": {
     "title": "Oyuncu karşılaştırması",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Bir eşitlik bozma partisi oynandı. Parti sayısı artık değiştirilemez.",
     "koGamesPlayed": "{games}. partiden sonraki bir partinin sonucu var. Önce onu silin.",
     "koSplitNeedsTwoPerBracket": "Başlamak için her tabloda en az iki oyuncu gerekir. Dağılımı değiştirin veya herkesi üst tabloda başlatın.",
-    "bracketStartsLocked": "Dağılım 1. tur eşleştirildiğinden beri sabittir."
+    "bracketStartsLocked": "Dağılım 1. tur eşleştirildiğinden beri sabittir.",
+    "matchNeedsTwoPlayers": "1’e 1 maçta tam iki oyuncu vardır.",
+    "matchSectionsConfirm": "Bu maçta zaten sonuçlar var. Başka bölümler skoru ve kazananı değiştirebilir. Sonuçlar korunur. Devam edilsin mi?",
+    "encounterSectionsCount": "Bölümlerin toplam oyun sayısı bir karşılaşmanınkine eşit olmalıdır.",
+    "encounterSectionsPlayed": "Kaldırılacak bir oyunun zaten sonucu var.",
+    "noFormatGames": "Bu tempoda değerlendirme dosyası için oyun yok.",
+    "swissGroupMissing": "{count, plural, one {# kişi} other {# kişi}} henüz bir grupta değil: {names}. Onları “Aşamalar” sayfasında yerleştirin.",
+    "swissGroupTooSmall": "{group} ikiden az katılımcıya sahip. Dağılımı “Aşamalar” sayfasında değiştirin.",
+    "roundPhasesLockedAfterRound1": "Zaten bir tur var, bu yüzden kendi formatı olan bölümler sabit."
   },
   "stagesApi": {
     "arbiterMustResolve": "Kesim çizgisindeki katılımcılar puanda ve tüm eşitlik bozma kriterlerinde eşit. Üst aşamaya çıkanları elle seçin.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Öneri: {players} katılımcı için {rounds} tur",
     "step": {
       "type": {
-        "label": "Tür",
-        "title": "Turnuva türü",
-        "subtitle": "Formatı seçin. Geri kalan ayarları belirler."
+        "label": "Sistem ve aşamalar",
+        "title": "Sistem ve aşamalar",
+        "subtitle": "Nasıl oynanacağını seçin. Basit bir turnuva için sistem ve turlar yeterlidir."
       },
       "basics": {
         "label": "Temel",
@@ -4671,14 +4705,19 @@
         "subtitle": "Oyunların nasıl planlandığı."
       },
       "scoring": {
-        "label": "Puanlama",
-        "title": "Puanlama ve kuvvet puanı",
-        "subtitle": "Puanlar, eşlendirme temeli ve kuvvet puanı."
+        "label": "Formatlar ve ağırlıklar",
+        "title": "Formatlar ve ağırlıklar",
+        "subtitle": "Genellikle tüm oyunlar tek formattadır. Gerekirse burada birden çok format açın."
       },
       "review": {
-        "label": "Gözden geçir",
-        "title": "Gözden geçir ve oluştur",
-        "subtitle": "Önemli noktaları kontrol edin ve turnuvayı oluşturun."
+        "label": "Özet",
+        "title": "Özet",
+        "subtitle": "Tüm akışı kontrol edin ve turnuvayı oluşturun."
+      },
+      "registration": {
+        "label": "Kayıt",
+        "title": "Kayıt",
+        "subtitle": "Oyuncuların çevrimiçi kayıt olup olamayacağına karar verin."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Birden çok masada takımlar arası herkes herkesle.",
       "WAM": "Birden çok masada puanlanan gruplu turnuva.",
       "KNOCKOUT": "Oyuncular için tek veya çift eleme tablosu.",
-      "KNOCKOUT_TEAM": "Takımlar arasında oynanan tek elemeli eleme tablosu."
+      "KNOCKOUT_TEAM": "Takımlar arasında oynanan tek elemeli eleme tablosu.",
+      "MATCH": "İki oyuncu arasında, birden çok oyunlu ve istenirse birden çok tempolu maç."
     },
-    "moreStages": "Başka aşamalar gelecek, örneğin grup aşamasından sonra finaller. Bunları turnuvayı oluşturduktan sonra ayarlarsınız."
+    "saveDraft": "Taslak olarak kaydet",
+    "draftSaved": "Taslak kaydedildi ve herkese açık değil. Ayarlarda “Görünürlük” altında yayımlayın.",
+    "restored": "Son girdikleriniz hâlâ burada.",
+    "startOver": "Baştan başla",
+    "advanced": "Gelişmiş ayarlar",
+    "fixFirst": "Lütfen önce işaretli bilgileri düzeltin.",
+    "stagesPartly": "Turnuva oluşturuldu, ancak tüm aşamalar kaydedilemedi. Lütfen burada kontrol edin.",
+    "stages": {
+      "title": "Diğer aşamalar",
+      "hint": "İlk aşamayı, aynı anda da olabilen bir veya daha çok final izleyebilir. Kendi formatları gibi ayarlarını, turnuvayı oluşturduktan sonra “Aşamalar” sayfasında değiştirirsiniz.",
+      "add": "Final ekle",
+      "defaultName": "Final {letter}",
+      "groups": "İlk aşamadaki grup sayısı (1 = grup yok)",
+      "remove": "Kaldır: {name}"
+    },
+    "flow": {
+      "title": "Akış",
+      "first": "İlk aşama",
+      "only": "Turnuva",
+      "groups": "{count} grup",
+      "advance": "Buraya gelenler: {who}",
+      "places": "{places}. sıra",
+      "placesInGroup": "her grubun {places}. sırası",
+      "best": "tüm gruplar karşılaştırılarak {places}. sıradaki en iyi {count}",
+      "fromPlace": "{from} ile son arası",
+      "restOut": "Diğer herkes ilk aşamadan sonra elenir."
+    },
+    "registrationOff": "Çevrimiçi kayıt yok",
+    "registrationOn": "Çevrimiçi kayıt açık",
+    "registrationUntil": "son tarih {date}",
+    "registrationMax": "en çok {count}",
+    "error": {
+      "name": "Lütfen turnuvaya bir ad verin.",
+      "dateTo": "Bitiş başlangıçtan önce. Lütfen tarihlerden birini değiştirin.",
+      "rounds": "Lütfen 1 ile 99 arasında bir tur sayısı girin.",
+      "boardCount": "Lütfen en az 1 olan bir tam sayı girin.",
+      "registrationDeadline": "Bu kayıt son tarihi geçerli bir tarih değil.",
+      "registrationMaxPlayers": "Lütfen en az 1 olan bir tam sayı girin veya alanı boş bırakın.",
+      "federation": "Lütfen ülkeyi üç harfle girin, örneğin GER.",
+      "points": "Lütfen 0 ile 1 arasında bir puan girin.",
+      "other": "Bu bilgi uygun değil. Lütfen kontrol edin."
+    },
+    "issue": {
+      "stageName": "Her finalin bir adı olmalı.",
+      "ruleRange": "Bir kuralda sıra eksik veya ikinci sıra birinciden önce.",
+      "overlap": "{places} sırası iki finale atanmış. Her sıra yalnızca bir kez geçebilir.",
+      "groupRange": "1 ile 26 arasında grup olabilir.",
+      "stageUnused": "“{stage}” aşamasına kimin geleceği henüz belli değil. Bir kural ekleyin.",
+      "tooManyRounds": "Tablo başına {players} katılımcıyla, eşleşme yinelenmeden en çok {max} tur oynanabilir. Siz {rounds} tur planladınız.",
+      "groupsTooSmall": "{groups} grupta {players} katılımcı çok az: her grubun en az iki kişiye ihtiyacı var.",
+      "maxBelowPlaces": "Kayıt {max} kişiyle sınırlı, ancak kurallar {places} sıra içeriyor.",
+      "deadlineAfterStart": "Kayıt son tarihi başlangıçtan sonra. Kayıt her durumda ilk eşleştirmeyle biter."
+    }
   },
   "publicExport": {
     "export": "JSON dışa aktar",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division}'nun zaten bir raundu var ve programı da sayılıyor {team}: bir takım sadece ikisinden biri tura çıkmadan önce bölümler arasında geçiş yapar. Önce turları silin veya takımı geri çekin (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} aynı lig sezonunun başka bir bölümü değildir (sezonun bir takım turnuvası, test kopyası değil): {team} oraya taşınamaz.",
       "ENCOUNTER_SETTINGS_LOCKED": "Zaten bir tur var, bu yüzden tur başına birden çok oyun ayarları sabittir.",
-      "KO_RESULT_RECALCULATE": "{roundNumber}. turdaki bir maçın galibi değişiyor. Oynanmış maçlar buna bağlı: {matches}"
+      "KO_RESULT_RECALCULATE": "{roundNumber}. turdaki bir maçın galibi değişiyor. Oynanmış maçlar buna bağlı: {matches}",
+      "ROUND_PHASES_LOCKED": "Zaten bir tur var, bu yüzden kendi formatı olan bölümler sabit."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Turnuva yeniden açılır ve tekrar devam ediyor olarak gösterilir, ardından sonraki tur eşlendirilir.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Geri çekilme sırasında hükmen kaybedilen (§ 8 (2))"
   },
   "encounter": {
-    "title": "Tur başına oyun",
+    "title": "Karşılaşma başına birden çok oyun",
     "games": "Karşılaşma başına oyun",
     "gamesHelp": "1 = her zamanki gibi turda tek oyun. 2 ile {max} arasında iki rakip her turda birkaç oyun oynar.",
     "mode": "Karşılaşma türü",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "N oyunun en iyisi: karşılaşma belli olunca biter",
     "drawsAllowed": "Beraberliğe izin ver",
     "scoring": "Tabloda puanlama",
-    "scoring_GAMES": "Her oyun puan getirir",
-    "scoring_MATCH": "Yalnızca toplam sonuç puan getirir",
+    "scoring_GAMES": "Oyun puanı: her oyun kendi ağırlığıyla sayılır",
+    "scoring_MATCH": "Maç puanı: yalnızca toplam sonuç sayılır",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Toplam sonuç; eşitlikte önce oyun averajı",
     "pointsWin": "Galibiyet puanı",
     "pointsDraw": "Beraberlik puanı",
@@ -7915,7 +8008,9 @@
     "withResults": "Girilmiş sonuçları da yazdır",
     "place": "Sıralama",
     "printSlips": "Masa fişlerini yazdır",
-    "slipsNone": "Bu turda masa fişi için eşleşme yok."
+    "slipsNone": "Bu turda masa fişi için eşleşme yok.",
+    "matchResult": "Toplam sonuç",
+    "matchSheet": "Maç kâğıdı"
   },
   "clubRating": {
     "title": "Kulüp Elosu",
@@ -8036,12 +8131,12 @@
     "otherKind": "Takım turnuvasını yalnızca takım turnuvası, bireysel turnuvayı yalnızca bireysel turnuva izleyebilir.",
     "notFinished": "Bu aşama henüz bitmedi. Önizleme güncel sıralamayı gösterir.",
     "changedMeanwhile": "Bu arada bir şey değişti. Lütfen önizlemeyi yeniden kontrol edin.",
-    "intro": "Bu turnuvadan sonra ne geleceğini ayarlayın, örneğin Final A ve Final B. Her aşamanın kendi ayarları ve eşleştirmeleri vardır ve başlayana kadar değiştirilebilir.",
+    "intro": "Bu aşamadan sonra geleni ekleyin, örneğin final A ve B. Tüm aşamalar aynı turnuvaya aittir ve tek bir sayfayı paylaşır. Her aşamanın kendi ayarları ve eşleştirmeleri vardır ve başlayana kadar değiştirilebilir.",
     "groupCount": "Grup sayısı (1 = grup yok)",
     "namePlaceholder": "Final A",
     "addStage": "Aşama ekle",
     "started": "Başladı",
-    "deleteStage": "Aşama ayarlarıyla birlikte silinir.",
+    "deleteStage": "Aşama ayarlarıyla birlikte silinir, sonraki aşamalar da silinir.",
     "rules": "Kim nereye geçer",
     "rulesHint": "Yalnızca üst tura çıkan sıraları belirtin. Diğer herkes elenir. Gruplarda her gruptaki sıra geçerlidir.",
     "placeFrom": "Sıra",
@@ -8062,7 +8157,36 @@
     "nextStage": "Sonraki aşama",
     "expected": "Beklenen katılımcılar",
     "expectedHint": "“{stage}” aşamasının güncel durumuna göre bu aşama böyle görünürdü. Her sonuç bunu hâlâ değiştirebilir.",
-    "expectedFixed": "Katılımcılar kesinleşti. 1. tur henüz eşlendirilmedi."
+    "expectedFixed": "Katılımcılar kesinleşti. 1. tur henüz eşlendirilmedi.",
+    "firstStage": "İlk aşama",
+    "running": "devam ediyor",
+    "finalTable": "Son tablo",
+    "toEnd": "sona kadar",
+    "onlyBest": "yalnızca en iyiler",
+    "all": "tümü",
+    "bestHint": "“Yalnızca en iyiler” ile bir sırayı tüm gruplar arasında karşılaştırırsınız, örneğin en iyi 10 grup ikincisi. Kurallar birleştirilebilir.",
+    "comparisonHint": "Önce alınan puanların olası puanlara oranı, sonra eşitlik bozma ölçütleri karşılaştırılır. Sonraki aşamadaki yerler: {count}.",
+    "pointsOfPossible": "Puan / olası",
+    "notComparable": "Gruplar arasında karşılaştırılamadığı için sayılmaz: {tiebreaks}",
+    "drawHint": "Son yerler için eşitlik var. Kura çekin veya eşitlik maçından sonra kimin ilerlediğini aşağıda elle belirleyin.",
+    "drawLots": "Kura çek",
+    "bestOfPlace1": "En iyi grup birincileri",
+    "bestOfPlace2": "En iyi grup ikincileri",
+    "bestOfPlace3": "En iyi grup üçüncüleri",
+    "bestOfPlaces": "{places}. sıradaki en iyiler",
+    "finalTableHint": "Tüm katılımcılar ve turnuvanın tamamındaki sıraları: önce oynadıkları sıralara göre finaller, sonra ilk aşamada elenenler.",
+    "pointsThere": "Oradaki puan",
+    "groupMode": "Dağılım",
+    "groupModes": {
+      "STRENGTH": "Reytinge göre (güçlüler A grubunda)",
+      "MIXED": "Karışık, eşit güçte",
+      "MANUAL": "Elle"
+    },
+    "swissGroupsHint": "Her grup ayrı eşleştirilir ve kendi tablosu vardır. Gruplar ilk eşleştirmeyle kesinleşir; o zamana kadar dağılım katılımcı listesini izler. Birini taşırsanız dağılım elle yapılmış olur.",
+    "groupOpen": "{count, plural, one {# kişi} other {# kişi}} henüz bir grupta değil. Herkesin grubu olduğunda 1. tur eşleştirilebilir.",
+    "groupTooSmall": "Çok az katılımcı: {groups}. Her grubun en az iki kişiye ihtiyacı var.",
+    "groupTooFewForRounds": "{groups}: {rounds} tur için çok az rakip. Daha az tur veya daha büyük gruplar planlayın.",
+    "withoutGroup": "Grupsuz"
   },
   "waitlist": {
     "title": "Bekleme listesi",
@@ -8523,5 +8647,108 @@
     "answer": "Yanıt",
     "count": "Sayı",
     "export": "CSV olarak indir"
+  },
+  "matchFormat": {
+    "STANDARD": "Standart",
+    "RAPID": "Hızlı",
+    "BLITZ": "Blitz",
+    "title": "1’e 1 maç",
+    "hint": "Bölümler bu sırayla oynanır. Renkler tüm maç boyunca değişir.",
+    "several": "Bir maçta birden çok tempo",
+    "section": "Bölüm {n}",
+    "format": "Tempo",
+    "games": "Oyunlar",
+    "weight": "Ağırlık",
+    "weightHelp": "Ağırlık, her oyun puanının maçta çarpıldığı katsayıdır. Her zaman normal sonucu girin.",
+    "add": "Bölüm ekle",
+    "remove": "Bölüm {n} sil",
+    "unreadable": "Düşünme süresi okunamıyor. Örneğin 15+10 yazın.",
+    "otherFormat": "Oyuncu başına {minutes} dakika, seçilen tempo değil {format} sayılır.",
+    "tooShort": "Oyuncu başına {minutes} dakika yıldırım için bile kısadır. Böyle oyunlar değerlendirilmez.",
+    "firstWhite": "1. oyunda beyaz",
+    "first": "Başlangıç listesinin 1 numarası",
+    "second": "Başlangıç listesinin 2 numarası",
+    "draw": "Kura",
+    "level": "Eşitlik halinde",
+    "levelDraw": "Maç berabere biter",
+    "drawn": "Berabere",
+    "wins": "{name} kazandı",
+    "afterTiebreak": "{name} eşitlik bozmada kazandı",
+    "oneFormat": "Tek tempo",
+    "edit": "Tempolar",
+    "encounterTitle": "Karşılaşmadaki oyunların tempoları",
+    "allFormats": "Tüm tempolar",
+    "files": "Tempoya göre değerlendirme dosyaları",
+    "filesIntro": "Her dosya yalnızca bir temponun oyunlarını, ağırlıksız sonuçları ve o temponun puanını içerir. Hükmen sonuçlar, Armageddon ve eşitlik bozma oyunları yer almaz.",
+    "noFiles": "Değerlendirme dosyası için henüz oyun yok.",
+    "download": "İndir",
+    "unrated": "Bu tempoda FIDE puanı olmayanlar: {names}. FIDE bir maçı yalnızca iki oyuncunun da puanı varsa değerlendirir.",
+    "waiver": "FIDE istisnası istendi",
+    "waiverHelp": "Maç sonuçlandıktan sonra oynanan oyunlar: {count}. FIDE bunları yalnızca önceden istenmişse değerlendirir. İşaretlenmezse dosyada yer almazlar.",
+    "zip": "Tümü ZIP olarak",
+    "start": "Maçı başlat",
+    "finish": "Maçı bitir",
+    "nextGame": "Eşitlik bozmaya geç",
+    "player": "Oyuncu {n}",
+    "rounds": "Turlar",
+    "fair": "Otomatik adil",
+    "fairHelp": "Böylece her format eşit ağırlık taşır: bir formattaki en yüksek oyun sayısı ({most}), o formatın oyun sayısına bölünür. Değerleri sonra değiştirebilirsiniz.",
+    "fairApplied": "Uygulandı"
+  },
+  "roundPhases": {
+    "title": "Kendi formatı olan bölümler",
+    "several": "Turları birden çok formatta oyna",
+    "hint": "Bölümler birbirini izler, örneğin 5 tur hızlı, ardından 5 tur yıldırım. Her bölümün kendi tablosu vardır. Genel tabloda puanları ağırlıkla çarpılır ve kimin ilerlediğini yalnızca bu tablo belirler.",
+    "lastSection": "Burada girilenden daha çok tur oynansa bile son bölüm sona kadar sürer.",
+    "pairing": "İkinci bölümden itibaren eşleştirme",
+    "pairing_overall": "Genel sıralamaya göre",
+    "pairing_restart": "Her bölüm sıfırdan başlar",
+    "pairingHelp": "Her iki durumda da karşılaşmış oyuncular, başka eşleştirme olduğu sürece yeniden eşleştirilmez.",
+    "lockedHint": "Zaten bir tur var, bu yüzden bölümler sabit.",
+    "issue_rounds": "Bölümlerde turnuvadan daha çok tur var. Tur sayısını artırın veya bir bölümü kısaltın.",
+    "issue_encounter": "Kendi formatı olan bölümler, karşılaşma başına birden çok oyunla birleştirilemez. Karşılaşmanın formatlarını orada belirleyin.",
+    "issue_fideMode": "FIDE modunda tüm turlar için tek bir düşünme süresi vardır.",
+    "issue_acceleration": "Kendi formatı olan bölümler hızlandırılmış eşleştirmeyle birleştirilemez.",
+    "issue_onlinePlay": "Çevrimiçi oyunda tüm turlar için tek bir düşünme süresi vardır ve bölümlerle birleştirilemez.",
+    "range": "Turlar {from}–{to}",
+    "rangeOne": "Tur {from}",
+    "overall": "Genel tablo",
+    "tables": "Bölümlerin tabloları",
+    "tablesHint": "Bu tabloların her biri yalnızca kendi bölümünün turlarını ağırlıksız sayar. Kimin ilerlediğini yalnızca genel tablo belirler.",
+    "overallHint": "Ağırlıklı puanlarla genel tablo: {formats}."
+  },
+  "clubJoin": {
+    "request": "Katılma isteği gönder",
+    "message": "Kulübe mesaj (isteğe bağlı)",
+    "sent": "İstek gönderildi",
+    "sentAt": "{date} tarihinde gönderildi. Kulüp karar verir vermez bir mesaj alırsınız.",
+    "withdraw": "İsteği geri çek",
+    "member": "Bu kulübün üyesisiniz.",
+    "declined": "Son isteğiniz reddedildi. Yeniden istek gönderebilirsiniz.",
+    "signIn": "Katılma isteği göndermek için giriş yapın",
+    "noManager": "Bu kulübün burada henüz bir sorumlusu yok, bu yüzden katılma isteği gönderemezsiniz.",
+    "title": "Katılma istekleri",
+    "open": "{count, plural, one {# açık katılma isteği} other {# açık katılma isteği}}",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "asMember": "Şu üye olarak al",
+    "newMember": "Yeni üye",
+    "errors": {
+      "closed": "Bu istek artık açık değil. Geri çekilmiş veya hakkında karar verilmiş.",
+      "pending": "Bu kulübe zaten bir istek gönderdiniz.",
+      "member": "Zaten bu kulübün üyesisiniz.",
+      "tooMany": "Kısa sürede çok istek gönderdiniz. Lütfen daha sonra yeniden deneyin.",
+      "memberTaken": "Bu üye zaten bir hesaba bağlı. Lütfen başka birini seçin."
+    },
+    "mail": {
+      "requestSubject": "{name}, {club} kulübüne katılmak istiyor",
+      "requestBody": "İsteği kulübün üye yönetiminde kabul edin veya reddedin.",
+      "requestButton": "İsteği göster",
+      "acceptedSubject": "Artık {club} üyesisiniz",
+      "acceptedBody": "{club} katılma isteğinizi kabul etti.",
+      "acceptedButton": "Kulübe git",
+      "declinedSubject": "{club} kulübüne katılma isteğiniz",
+      "declinedBody": "{club} katılma isteğinizi reddetti."
+    }
   }
 }

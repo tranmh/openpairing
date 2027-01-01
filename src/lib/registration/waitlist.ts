@@ -17,7 +17,7 @@ import { generateToken, hashToken } from "@/lib/magic-link";
 import { lockTournamentRow } from "@/lib/rounds/lock";
 import { TOURNAMENT_WRITE_TX } from "@/lib/tx-policy";
 import { getServerBaseUrl } from "@/lib/url/server-base-url";
-import { countEntrants, mayChangeRegistration } from "./state";
+import { countEntrants, loadStageLock, mayChangeRegistration } from "./state";
 
 export const waitlistActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("promote"), registrationId: z.string().min(1).max(100) }),
@@ -81,7 +81,7 @@ export async function fillFreedPlaces(tournamentId: string): Promise<number> {
       await lockTournamentRow(tx, tournamentId);
       const tournament = await tx.tournament.findUnique({ where: { id: tournamentId } });
       // After the deadline or the start the arbiter decides.
-      if (!tournament || !mayChangeRegistration(tournament)) return [];
+      if (!tournament || !mayChangeRegistration({ ...tournament, stageLock: await loadStageLock(tx, tournamentId) })) return [];
       const free = freePlaces(tournament.registrationMaxPlayers, await countEntrants(tx, tournament));
       if (free <= 0) return [];
       const out: Promoted[] = [];

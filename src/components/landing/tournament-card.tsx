@@ -78,7 +78,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
                 color: "var(--bg-accent)",
               }}
             >
-              {tType(tournament.type as "SWISS")}
+              {tType(tournament.isMatch ? "MATCH" : (tournament.type as "SWISS"))}
             </span>
             <StatusBar status={tournament.status} live={tournament.live} />
           </div>

@@ -1,10 +1,13 @@
+import { addressWhere } from "@/lib/main-tournament/address";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Projector } from "@/components/hall/projector";
+import { MatchProjector } from "@/components/match-format/match-projector";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getPairingsSnapshot } from "@/lib/kiosk/snapshots";
+import { loadPublicBracket, publicMatchOf } from "@/lib/knockout/load-public-bracket";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { getTournamentAccess } from "@/lib/tournament-access";
@@ -23,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function ProjectorPage({ params }: { params: Promise<{ slugOrId: string }> }) {
   const { slugOrId } = await params;
-  const tournament = await db.tournament.findFirst({ where: { OR: [{ id: slugOrId }, { publicSlug: slugOrId }] }, select: { id: true } });
+  const tournament = await db.tournament.findFirst({ where: addressWhere(slugOrId), select: { id: true, name: true, isMatch: true } });
   if (!tournament) notFound();
   const published = await db.tournament.findFirst({ where: { id: tournament.id, ...PUBLISHED_TOURNAMENT_WHERE }, select: { id: true } });
   if (!published && !(await getTournamentAccess(tournament.id))) {
@@ -32,5 +35,8 @@ export default async function ProjectorPage({ params }: { params: Promise<{ slug
     notFound();
   }
   const api = `/api/${published ? "public/" : ""}tournaments/${tournament.id}`;
+  if (tournament.isMatch) {
+    return <MatchProjector name={tournament.name} match={publicMatchOf(await loadPublicBracket(tournament.id))} clockUrl={`${api}/clock`} />;
+  }
   return <Projector initial={await getPairingsSnapshot(tournament.id)} snapshotUrl={`${api}/snapshot/pairings`} clockUrl={`${api}/clock`} />;
 }

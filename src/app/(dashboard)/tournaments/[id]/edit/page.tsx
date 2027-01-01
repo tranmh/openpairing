@@ -1,3 +1,4 @@
+import { readRoundPhases } from "@/lib/round-phases/phases";
 import { requiredFields } from "@/lib/registration/requirements";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -11,6 +12,7 @@ import { teamOptionPatch } from "@/lib/team/system-options";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { ENCOUNTER_SELECT } from "@/lib/encounter/config";
+import { readSections, type MatchFirstWhite } from "@/lib/match-format/sections";
 import { isChess960SettingsLocked, isOnlineSettingsLocked } from "@/lib/tournament-settings/settings-locks";
 import {
   RUNNING_ONLINE_GAME_STATUSES,
@@ -169,6 +171,10 @@ export default async function EditTournamentPage({
       koSeedingMethod: true,
       koThirdPlaceMatch: true,
       koTiebreakPolicy: true,
+      isMatch: true,
+      matchFirstWhite: true,
+      matchSections: true,
+      roundPhases: true,
       koTiebreakRapidTime: true,
       koTiebreakBlitzTime: true,
       koTiebreakArmageddonWhiteTime: true,
@@ -353,6 +359,11 @@ export default async function EditTournamentPage({
     koSeedingMethod: tournament.koSeedingMethod || undefined,
     koThirdPlaceMatch: tournament.koThirdPlaceMatch,
     koTiebreakPolicy: tournament.koTiebreakPolicy,
+    isMatch: tournament.isMatch,
+    matchFirstWhite: tournament.matchFirstWhite as MatchFirstWhite,
+    matchSections: readSections(tournament.matchSections),
+    encounterSections: readSections(tournament.encounterSections),
+    roundPhases: readRoundPhases(tournament.roundPhases),
     koTiebreakRapidTime: tournament.koTiebreakRapidTime,
     koTiebreakBlitzTime: tournament.koTiebreakBlitzTime,
     koTiebreakArmageddonWhiteTime: tournament.koTiebreakArmageddonWhiteTime,
@@ -431,6 +442,7 @@ export default async function EditTournamentPage({
           fideModeStatus={tournament.fideMode}
           fideModeRevokedAt={tournament.fideModeRevokedAt?.toISOString() ?? null}
           hasGeneratedRounds={tournament._count.roundsList > 0}
+          encounterInSchedule={tournament.encounterInSchedule}
           entrantCount={isTeam ? tournament._count.teams : tournament._count.players}
           stages={tournament.stages ?? []}
           knockoutStageSystem={knockoutStageSystem}

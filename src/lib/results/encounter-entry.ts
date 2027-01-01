@@ -9,7 +9,7 @@
  */
 import type { GameResult } from "@/generated/prisma/client";
 import type { EncounterConfig } from "@/lib/encounter/config";
-import { encounterState, enterEncounterGame, type EncounterEntryError } from "@/lib/encounter/games";
+import { encounterState, enterEncounterGame, type EncounterEntryError, type StoredGame } from "@/lib/encounter/games";
 import { classifyChanges, type ClassifiedChange } from "./validate";
 
 /** One entry of the request. */
@@ -25,7 +25,7 @@ export interface ResultWrite {
   pairingId: string;
   result: GameResult;
   /** Encounters only: the single games after the entry (null: all cleared). */
-  encounterResults?: GameResult[] | null;
+  encounterResults?: StoredGame[] | null;
 }
 
 export type EncounterResultError =

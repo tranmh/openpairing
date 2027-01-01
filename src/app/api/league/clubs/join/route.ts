@@ -1,3 +1,4 @@
+import { closeJoinRequest } from "@/lib/clubs/join-requests";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth-helpers";
@@ -27,5 +28,6 @@ export const POST = route("POST /api/league/clubs/join", { ns: "common" }, async
     await refuseClubRating("alreadyMember");
   }
   if (!member || count === 0) return refuseClubRating("inviteInvalid", 410);
+  await closeJoinRequest(db, member.clubId, user.id);
   return NextResponse.json({ clubId: member.clubId });
 });

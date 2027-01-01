@@ -3,7 +3,7 @@ import type { EncounterScoring, GameResult } from "@/generated/prisma/client";
 import { ENCOUNTER_DEFAULTS, encounterConfigOf, encounterConfigOfRound, type EncounterConfig } from "../config";
 import { encounterScoreFor, encounterScoreLabel } from "../display";
 import { encounterState, enterEncounterGame, fillEncounter } from "../games";
-import { encounterEngineInput, allocatedByeResult } from "../pairing-input";
+import { tableEngineInput, allocatedByeResult } from "../pairing-input";
 import { encounterGameDifference, encounterPoints } from "../points";
 import { encounterIssues } from "../settings";
 import { expandEncounter } from "../single-games";
@@ -116,7 +116,8 @@ describe("without draws", () => {
     expect(encounterIssues({ ...settings, encounterGames: 2 })).toEqual(["oddGames"]);
     expect(encounterIssues({ ...settings, encounterGames: 3 })).toEqual([]);
     expect(encounterIssues({ ...settings, encounterGames: 1 })).toEqual([]);
-    expect(encounterIssues({ ...settings, encounterGames: 2, type: "ROUND_ROBIN" })).toEqual([]);
+    expect(encounterIssues({ ...settings, encounterGames: 2, type: "ROUND_ROBIN" })).toEqual(["oddGames"]);
+    expect(encounterIssues({ ...settings, encounterGames: 2, type: "SWISS_TEAM" })).toEqual([]);
   });
 });
 
@@ -187,22 +188,23 @@ describe("bye", () => {
 describe("what the engine pairs by", () => {
   const rounds = [
     {
+      roundNumber: 1,
       pairings: [
         { whitePlayerId: "a", ...row([W, W, B], config()) },
         { whitePlayerId: "c", blackPlayerId: null, result: "BYE" as const },
       ],
     },
-    { pairings: [{ whitePlayerId: "a", blackPlayerId: "c", result: "WHITE_WIN_FORFEIT" as const, encounterResults: ["WHITE_WIN_FORFEIT", "WHITE_WIN_FORFEIT", "WHITE_WIN_FORFEIT"] }] },
+    { roundNumber: 2, pairings: [{ whitePlayerId: "a", blackPlayerId: "c", result: "WHITE_WIN_FORFEIT" as const, encounterResults: ["WHITE_WIN_FORFEIT", "WHITE_WIN_FORFEIT", "WHITE_WIN_FORFEIT"] }] },
   ];
 
   it("the table points before each round, and the pairs that met by forfeit", () => {
-    const input = encounterEngineInput({ ...ENCOUNTER_DEFAULTS, encounterGames: 3, type: "SWISS" }, rounds)!;
+    const input = tableEngineInput({ ...ENCOUNTER_DEFAULTS, encounterGames: 3, type: "SWISS" }, rounds, 3)!;
     expect(input.scoreHistory.map((m) => Object.fromEntries(m))).toEqual([{}, { a: 2, b: 1, c: 2 }, { a: 5, b: 1, c: 2 }]);
     expect(input.metPairs).toEqual([{ player1Id: "a", player2Id: "c" }]);
   });
 
   it("nothing with one game per round", () => {
-    expect(encounterEngineInput({ ...ENCOUNTER_DEFAULTS, type: "SWISS" }, rounds)).toBeNull();
+    expect(tableEngineInput({ ...ENCOUNTER_DEFAULTS, type: "SWISS" }, rounds, 3)).toBeNull();
   });
 });
 

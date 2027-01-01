@@ -13,6 +13,7 @@ export const loadPlannedRounds = cache(async (tournamentId: string): Promise<Pla
     where: { id: tournamentId },
     select: {
       type: true,
+      isMatch: true,
       status: true,
       rrMode: true,
       replays: true,
@@ -23,7 +24,7 @@ export const loadPlannedRounds = cache(async (tournamentId: string): Promise<Pla
       _count: { select: { roundsList: { where: { status: { not: "PENDING" } } } } },
     },
   });
-  if (!t || t.status !== "SETUP" || t._count.roundsList > 0 || t.stages.length > 1) return null;
+  if (!t || t.isMatch || t.status !== "SETUP" || t._count.roundsList > 0 || t.stages.length > 1) return null;
   if (isTeamTournament(t.type)) return plannedOf(t, t.stages[0]?.config, await db.team.count({ where: { tournamentId, active: true } }));
   if (!isSystem(t.type, "WAM")) return plannedOf(t, t.stages[0]?.config, await db.player.count({ where: { tournamentId, active: true } }));
   const groups = groupWamPlayers(await db.player.findMany({ where: { tournamentId, active: true, group: { not: null } }, select: { group: true } }));

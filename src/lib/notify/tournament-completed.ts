@@ -1,3 +1,4 @@
+import { WHOLE_STATUS_SELECT, wholeStatus } from "@/lib/main-tournament/where";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { isUniqueViolation } from "@/lib/db-errors";
@@ -81,9 +82,10 @@ export async function notifyTournamentCompleted(tournamentId: string): Promise<C
   const result: CompletedMailResult = { sent: 0, skipped: 0, failed: 0 };
   const tournament = await db.tournament.findUnique({
     where: { id: tournamentId },
-    select: { id: true, name: true, publicSlug: true, isTestCopy: true, status: true, visibility: true },
+    select: { id: true, name: true, publicSlug: true, isTestCopy: true, status: true, visibility: true, followUpOf: { select: { id: true } }, ...WHOLE_STATUS_SELECT },
   });
-  if (!tournament || !isMailable(tournament)) return result;
+  // One mail for the whole tournament, after its last stage.
+  if (!tournament || tournament.followUpOf || !isMailable({ ...tournament, status: wholeStatus(tournament) })) return result;
 
   const players: Recipient[] = await db.player.findMany({
     where: completedMailRecipientsWhere(tournamentId),

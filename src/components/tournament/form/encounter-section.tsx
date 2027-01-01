@@ -2,10 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ENCOUNTER_DEFAULTS, ENCOUNTER_MODES, ENCOUNTER_SCORINGS, MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
+import { ENCOUNTER_DEFAULTS, ENCOUNTER_MODES, ENCOUNTER_SCORINGS, hasEncounterSettings, MAX_ENCOUNTER_GAMES } from "@/lib/encounter/config";
 import { encounterConfigOfSettings, encounterIssues } from "@/lib/encounter/settings";
 import { encounterOutcomePoints } from "@/lib/encounter/points";
 import { isSystem } from "@/lib/tournament-types";
+import { SectionsToggle } from "@/components/match-format/sections-editor";
+import { SECTION_DEFAULTS, sectionsTotal, type MatchSection } from "@/lib/match-format/sections";
+import { GROUP_KNOCKOUT_FORM } from "@/lib/wam/game-form";
 import type { TournamentFormSectionProps } from "./form-context";
 import { errMsg, help } from "./field-helpers";
 
@@ -16,7 +19,7 @@ const POINT_FIELDS = [
 ] as const;
 
 /**
- * Several games per round of an individual Swiss (an "encounter",
+ * Several games per pairing of an individual Swiss, round robin or WAM (an "encounter",
  * docs/plans/swiss-encounters.md): the Other tab of TournamentForm and the
  * wizard's scoring step. Only the number of games shows while it is 1 (one
  * game per round, as before). `locked`: a round exists, the settings PUT
@@ -27,12 +30,19 @@ export function EncounterSection({
   setValue,
   register,
   locked = false,
-}: Pick<TournamentFormSectionProps, "values" | "setValue" | "register"> & { locked?: boolean }) {
+  encounterInSchedule = false,
+}: Pick<TournamentFormSectionProps, "values" | "setValue" | "register"> & { locked?: boolean; encounterInSchedule?: boolean }) {
   const tEncounter = useTranslations("encounter");
-  if (!isSystem(values.type, "SWISS")) return null;
+  if (!hasEncounterSettings(values.type) || values.wamGameForm === GROUP_KNOCKOUT_FORM) return null;
+  // A schedule made with one game per pairing: nothing to show or change.
+  if (locked && !encounterInSchedule && !isSystem(values.type, "SWISS")) return null;
 
   const config = encounterConfigOfSettings(values);
   const issues = encounterIssues(values);
+  /** From one game to several: match points, unless the arbiter chooses otherwise. */
+  const severalGames = (games: number) => {
+    if (!config && games > 1) setValue("encounterScoring", "MATCH", { shouldDirty: true });
+  };
 
   return (
     <div style={{ paddingTop: 14, marginBottom: 18, borderTop: "1px solid var(--bg-rule)" }}>
@@ -52,7 +62,8 @@ export function EncounterSection({
             min={1}
             max={MAX_ENCOUNTER_GAMES}
             disabled={locked}
-            {...register("encounterGames", { valueAsNumber: true })}
+            readOnly={Boolean(values.encounterSections)}
+            {...register("encounterGames", { valueAsNumber: true, onChange: (e) => severalGames(Number(e.target.value)) })}
           />
           {help(tEncounter("gamesHelp", { max: MAX_ENCOUNTER_GAMES }))}
         </div>
@@ -78,6 +89,19 @@ export function EncounterSection({
       </div>
       {config && (
         <>
+          <div style={{ marginBottom: 14 }}>
+            <SectionsToggle
+              sections={values.encounterSections as MatchSection[] | null | undefined}
+              onChange={(sections) => {
+                setValue("encounterSections", sections, { shouldDirty: true });
+                // The sections say how many games an encounter has.
+                if (sections) setValue("encounterGames", sectionsTotal(sections), { shouldDirty: true });
+              }}
+              start={[{ ...SECTION_DEFAULTS[values.timeControlType], games: config.games }]}
+              disabled={locked}
+              maxGames={MAX_ENCOUNTER_GAMES}
+            />
+          </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
             <input
               id="encounterDrawsAllowed"

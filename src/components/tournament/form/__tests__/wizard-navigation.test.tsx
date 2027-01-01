@@ -50,9 +50,11 @@ function render(props: Partial<React.ComponentProps<typeof WizardNavigation>> = 
     loading: false,
     goBack,
     goNext,
+    saveDraft: vi.fn(),
     ...props,
   }) as React.ReactElement<{ children: React.ReactNode }>;
-  const [back, primary] = tree.props.children as ButtonElement[];
+  const [back, right] = tree.props.children as ButtonElement[];
+  const [, primary] = (right.props as { children: ButtonElement[] }).children;
   return { tree, back, primary, goBack, goNext };
 }
 
@@ -76,7 +78,7 @@ describe("WizardNavigation", () => {
 
   it.each([0, 1, 2, 3])("Next is type=button on every step before Review (step %i)", (stepIndex) => {
     const html = renderToStaticMarkup(
-      <WizardNavigation stepIndex={stepIndex} isLast={false} loading={false} goBack={() => {}} goNext={() => {}} />,
+      <WizardNavigation stepIndex={stepIndex} isLast={false} loading={false} goBack={() => {}} goNext={() => {}} saveDraft={() => {}} />,
     );
     expect(html).not.toContain('type="submit"');
     expect(html).toContain('type="button" class="bg-btn acc"');
@@ -85,7 +87,7 @@ describe("WizardNavigation", () => {
 
   it("Create is the only submit button and appears only on Review", () => {
     const html = renderToStaticMarkup(
-      <WizardNavigation stepIndex={4} isLast loading={false} goBack={() => {}} goNext={() => {}} />,
+      <WizardNavigation stepIndex={4} isLast loading={false} goBack={() => {}} goNext={() => {}} saveDraft={() => {}} />,
     );
     expect(html.match(/type="submit"/g)).toHaveLength(1);
     expect(html).toContain("wizard.create");

@@ -22,7 +22,7 @@ function applyNestedWhere(args: {
 }) {
   const where = args.include?.tournaments?.where ?? args.select?.tournaments?.where;
   const tournaments = eventRow.tournaments.filter(
-    (t) => !where || Object.entries(where).every(([k, v]) => t[k] === v),
+    (t) => !where || Object.entries(where).every(([k, v]) => k === "followUpOf" || t[k] === v),
   );
   return { ...eventRow, tournaments };
 }
@@ -31,6 +31,9 @@ const mockFindFirst = vi.fn();
 const mockFindUnique = vi.fn();
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     event: {
       findFirst: (...a: unknown[]) => mockFindFirst(...a),
       findUnique: (...a: unknown[]) => mockFindUnique(...a),
@@ -41,7 +44,7 @@ vi.mock("@/lib/db", () => ({
 }));
 
 import { countEventParticipants, resolvePublicEvent } from "../resolve-event";
-import { PUBLISHED_TOURNAMENT_WHERE } from "../published-filter";
+import { LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { loadEventSiblings } from "@/lib/event/siblings";
 import { EventHub } from "@/components/public/event-hub";
 
@@ -109,14 +112,14 @@ describe("public event hub — DRAFT tournaments", () => {
     expect(event.tournaments.map((t) => t.id)).toEqual(["pub"]);
   });
 
-  it("hub and sibling strip share one visibility rule (PUBLISHED_TOURNAMENT_WHERE)", async () => {
+  it("hub and sibling strip share one visibility rule (LISTED_TOURNAMENT_WHERE)", async () => {
     await resolvePublicEvent("summer");
     await loadEventSiblings("ev1", "public");
     expect(mockFindFirst.mock.calls[0][0].include.tournaments.where).toEqual(
-      PUBLISHED_TOURNAMENT_WHERE,
+      LISTED_TOURNAMENT_WHERE,
     );
     expect(mockFindUnique.mock.calls[0][0].select.tournaments.where).toEqual(
-      PUBLISHED_TOURNAMENT_WHERE,
+      LISTED_TOURNAMENT_WHERE,
     );
   });
 

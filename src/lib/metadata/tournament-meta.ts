@@ -1,3 +1,4 @@
+import { addressWhere } from "@/lib/main-tournament/address";
 import { cache } from "react";
 import type { Tournament } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
@@ -12,7 +13,7 @@ export type TournamentMeta = {
 
 /** What the public pages' description and structured data say as well. */
 export type PublicTournamentMeta = TournamentMeta &
-  Pick<Tournament, "publicSlug" | "type" | "rounds" | "location" | "dateFrom" | "dateTo">;
+  Pick<Tournament, "publicSlug" | "type" | "isMatch" | "rounds" | "location" | "dateFrom" | "dateTo">;
 
 /**
  * The public pages' metadata (`<title>`): only a publicly visible tournament
@@ -22,7 +23,7 @@ export type PublicTournamentMeta = TournamentMeta &
 export const getPublicTournamentMeta = cache(
   async (slugOrId: string): Promise<PublicTournamentMeta | null> => {
     return db.tournament.findFirst({
-      where: { OR: [{ id: slugOrId }, { publicSlug: slugOrId }], ...PUBLISHED_TOURNAMENT_WHERE },
+      where: { ...addressWhere(slugOrId), ...PUBLISHED_TOURNAMENT_WHERE },
       select: {
         id: true,
         name: true,
@@ -30,6 +31,7 @@ export const getPublicTournamentMeta = cache(
         categoryConfigs: { select: { id: true, name: true } },
         publicSlug: true,
         type: true,
+        isMatch: true,
         rounds: true,
         location: true,
         dateFrom: true,

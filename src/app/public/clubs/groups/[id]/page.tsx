@@ -1,3 +1,5 @@
+import { loadJoinState } from "@/lib/clubs/join-requests";
+import { JoinClub } from "@/components/clubs/join-club";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,6 +29,8 @@ export default async function PublicGroupPage({ params }: PageProps) {
   const session = await auth();
   const t = await getTranslations("clubs");
   const tl = await getTranslations("league");
+  const tj = await getTranslations("clubJoin");
+  const join = session?.user?.id ? await loadJoinState(group.id, session.user.id) : null;
   return (
     <div style={{ padding: "24px 32px", maxWidth: 1100, margin: "0 auto" }} className="space-y-4">
       <p>
@@ -48,6 +52,15 @@ export default async function PublicGroupPage({ params }: PageProps) {
         <dt>{t("colMembers")}</dt>
         <dd>{group.memberCount}</dd>
       </dl>
+      {join ? (
+        <JoinClub clubId={group.id} join={join} />
+      ) : (
+        <p>
+          <Link href={`/login?next=${encodeURIComponent(`/public/clubs/groups/${group.id}`)}`} className="bg-btn">
+            {tj("signIn")}
+          </Link>
+        </p>
+      )}
       {session?.user && (
         <p>
           <Link href={`/league/clubs/${group.id}`} className="bg-btn ghost">

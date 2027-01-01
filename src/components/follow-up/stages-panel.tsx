@@ -7,10 +7,13 @@ import { toast } from "sonner";
 import { apiFetch, type ApiResult } from "@/lib/client/api-fetch";
 import { assignByRules, checkRules, type Assignment, type PlaceRule } from "@/lib/follow-up/rules";
 import type { FollowUpView } from "@/lib/follow-up/load";
+import { compareGroups, drawLots, type GroupComparison } from "@/lib/follow-up/compare";
 import { AddStageForm } from "./add-stage-form";
+import { GroupComparisonTable } from "./group-comparison";
 import { GroupCount } from "./group-count";
 import { RulesEditor } from "./rules-editor";
 import { StageList } from "./stage-list";
+import { SwissGroups } from "./swiss-groups";
 import { TransferPreview } from "./transfer-preview";
 
 /**
@@ -50,6 +53,22 @@ export function StagesPanel({ tournamentId, view }: { tournamentId: string; view
     return result;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `rules` and `targetIds` are derived from these
   }, [view, draft, moves, byRules]);
+
+  const comparisons = compareGroups(view.entrants, rules, targetIds);
+  /** Level at the cut, and the director has not decided about every one of them. */
+  const openLots = (c: GroupComparison) => byRules && c.rows.some((r) => r.tied && !(r.id in moves));
+  /** Draws lots among the level ones; who loses goes where the next rule says. */
+  function draw(c: GroupComparison) {
+    const winners = drawLots(c);
+    const others = assignByRules(view.entrants, rules.map((r, i) => (i === c.rule ? { ...r, best: null, from: 501, to: 501 } : r)), targetIds);
+    const rule = rules[c.rule];
+    setMoves((before) => ({
+      ...before,
+      ...Object.fromEntries(
+        c.rows.filter((r) => r.tied).map((r) => [r.id, winners.has(r.id) ? (rule.targetId ? { targetId: rule.targetId, bracket: rule.bracket ?? null } : null) : (others.get(r.id) ?? null)]),
+      ),
+    }));
+  }
 
   /** One request; its refusal as a toast. True: done and the page is read again. */
   async function send(request: () => Promise<ApiResult<unknown>>): Promise<boolean> {
@@ -93,7 +112,15 @@ export function StagesPanel({ tournamentId, view }: { tournamentId: string; view
   return (
     <div style={{ display: "grid", gap: 20 }}>
       <p style={{ margin: 0, maxWidth: 720 }}>{t("intro")}</p>
-      {view.groupSetting && (
+      {view.groupSetting?.swiss && (
+        <SwissGroups
+          key={`${view.groupSetting.count}/${view.groupSetting.swiss.mode}`}
+          setting={{ ...view.groupSetting, swiss: view.groupSetting.swiss }}
+          working={working}
+          onSave={(body) => send(() => apiFetch(`/api/tournaments/${tournamentId}/swiss-groups`, { method: "PUT", body }))}
+        />
+      )}
+      {view.groupSetting && !view.groupSetting.swiss && (
         <GroupCount
           setting={view.groupSetting}
           working={working}
@@ -116,6 +143,7 @@ export function StagesPanel({ tournamentId, view }: { tournamentId: string; view
             rules={rules}
             finals={view.finals}
             places={view.places}
+            grouped={view.groups.length > 1 || (view.groupSetting?.count ?? 1) > 1}
             problems={problems}
             dirty={draft !== null}
             working={working}
@@ -127,12 +155,23 @@ export function StagesPanel({ tournamentId, view }: { tournamentId: string; view
               if (await send(saveRules)) setDraft(null);
             }}
           />
+          {comparisons.map((c) => (
+            <GroupComparisonTable
+              key={c.rule}
+              comparison={c}
+              groups={view.groups}
+              target={view.finals.find((f) => f.id === c.targetId)?.name ?? null}
+              provisional={!view.finished}
+              open={openLots(c)}
+              onDraw={byRules && view.finished ? () => draw(c) : undefined}
+            />
+          ))}
           <TransferPreview
             view={view}
             assigned={assigned}
             moved={new Set(Object.keys(moves))}
             started={started}
-            blocked={!view.finished || working || (byRules && problems.length > 0)}
+            blocked={!view.finished || working || (byRules && (problems.length > 0 || comparisons.some(openLots)))}
             working={working}
             onMove={(id, way) => setMoves((before) => ({ ...before, [id]: way }))}
             onReset={() => {

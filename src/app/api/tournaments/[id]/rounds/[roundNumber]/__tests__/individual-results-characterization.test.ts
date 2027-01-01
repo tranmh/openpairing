@@ -204,7 +204,7 @@ describe("individual results — validation (400 before any read of later state 
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterInSchedule","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","encounterSections","koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","leagueLineups","matchSections","type"],"where":{"id":"t1"}}",
         "db.round.findUnique {"select":["id"],"where":{"id":"round-1"}}",
       ]
     `);
@@ -281,7 +281,7 @@ describe("individual results — entry vs override classification", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterInSchedule","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","encounterSections","koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","leagueLineups","matchSections","type"],"where":{"id":"t1"}}",
         "createAutoBackup ["t1","RESULT_OVERRIDDEN",1]",
         "db.$transaction:begin",
         "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["round-1"]",
@@ -321,7 +321,7 @@ describe("individual results — entry vs override classification", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterInSchedule","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","encounterSections","koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","leagueLineups","matchSections","type"],"where":{"id":"t1"}}",
         "db.$transaction:begin",
         "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["round-1"]",
         "tx.pairing.findMany {"where":{"id":{"in":["pr1"]},"roundId":"round-1"}}",
@@ -371,7 +371,7 @@ describe("individual results — entry vs override classification", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterInSchedule","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","encounterSections","koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","leagueLineups","matchSections","type"],"where":{"id":"t1"}}",
         "db.$transaction:begin",
         "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["round-1"]",
         "tx.pairing.findMany {"where":{"id":{"in":["pr1"]},"roundId":"round-1"}}",
@@ -543,7 +543,7 @@ describe("individual results — KNOCKOUT round status (slot-based)", () => {
     expect(recorder.log).toMatchInlineSnapshot(`
       [
         "db.round.findUnique {"include":["pairings"],"where":{"tournamentId_roundNumber":{"roundNumber":1,"tournamentId":"t1"}}}",
-        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","koGamesPerMatch","koPlayAllGames","koRoundGames","koTotalRounds","leagueLineups","type"],"where":{"id":"t1"}}",
+        "db.tournament.findUnique {"select":["encounterDrawsAllowed","encounterGames","encounterInSchedule","encounterMode","encounterPointsDraw","encounterPointsLoss","encounterPointsWin","encounterScoring","encounterSections","koGamesPerMatch","koPlayAllGames","koRoundGames","koRoundSections","koTotalRounds","leagueLineups","matchSections","type"],"where":{"id":"t1"}}",
         "db.$transaction:begin",
         "tx.$queryRaw SELECT "status" FROM "Round" WHERE "id" = ? FOR NO KEY UPDATE ["round-1"]",
         "tx.pairing.findMany {"where":{"id":{"in":["s1g1"]},"roundId":"round-1"}}",

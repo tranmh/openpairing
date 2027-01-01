@@ -34,7 +34,8 @@ export function recentResultWhere(since: Date): Prisma.RoundWhereInput {
 
 /**
  * The ids of the published tournaments that are live now (`live-status.ts`),
- * of all or of `among`. The dates in the query only narrow the candidates;
+ * of all or of `among`: with the id of a live further stage also the id of its
+ * main tournament (docs/plans/one-tournament-stages-weights-profile.md). The dates in the query only narrow the candidates;
  * the rule itself is `isLiveTournament`.
  */
 export async function loadLiveTournamentIds(
@@ -51,7 +52,7 @@ export async function loadLiveTournamentIds(
     where: {
       ...PUBLISHED_TOURNAMENT_WHERE,
       status: "IN_PROGRESS",
-      ...(among ? { id: { in: among } } : {}),
+      ...(among ? { AND: { OR: [{ id: { in: among } }, { followUpOf: { is: { mainId: { in: among } } } }] } } : {}),
       OR: [
         { dateFrom: { gte: earliestStart, lt: tomorrow } },
         { roundsList: { some: recent } },
@@ -59,6 +60,7 @@ export async function loadLiveTournamentIds(
     },
     select: {
       id: true,
+      followUpOf: { select: { mainId: true } },
       status: true,
       dateFrom: true,
       dateTo: true,
@@ -68,6 +70,6 @@ export async function loadLiveTournamentIds(
   return new Set(
     rows
       .filter((t) => isLiveTournament({ ...t, hasRecentResult: t.roundsList.length > 0 }, now))
-      .map((t) => t.id),
+      .flatMap((t) => (t.followUpOf ? [t.id, t.followUpOf.mainId] : [t.id])),
   );
 }

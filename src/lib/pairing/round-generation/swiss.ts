@@ -2,13 +2,13 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { cumulativeDisplayScores, orderPairingsForDisplay } from "@/lib/pairing/board-order";
 import { buildExcludedRoundPairings, getByeResult } from "@/lib/pairing/converter";
-import { encounterConfigOf } from "@/lib/encounter/config";
-import { encounterTableScores } from "@/lib/encounter/pairing-input";
+import { pairsByTable, tableScores } from "@/lib/encounter/pairing-input";
 import { engineFailedBlock } from "@/lib/blocks/engine";
 import { blockAnswer, refusalAnswer, unratedPreflightAnswer } from "./block-answer";
 import type { RoundGenerationContext } from "./context";
 import { persistGeneratedRound, placeholderGoneAnswer } from "./persist-round";
-import { runSwissEngine, SWISS_ENGINE_PLAYER_SELECT } from "./swiss-engine-run";
+import { SWISS_ENGINE_PLAYER_SELECT } from "./swiss-engine-run";
+import { loadSwissRoundGroups, runSwissEngineInGroups, scoreInGroups, writeSwissRoundGroups, type SwissRoundGroups } from "@/lib/swiss-groups/round";
 import {
   makePlan,
   plannedRound,
@@ -83,6 +83,10 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
     return { ok: false, response: refusalAnswer(ctx, "minTwoActivePlayersRequired") };
   }
 
+  const inGroups = await loadSwissRoundGroups(tournament, ctx.activeStage, ctx.t);
+  if (!inGroups.ok) return inGroups;
+  const { groupOf, write: groupWrite } = inGroups.groups;
+
   // Load completed rounds with pairings for game history
   const completedRounds = await db.round.findMany({
     where: { tournamentId: id, status: "COMPLETED" },
@@ -108,7 +112,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
   // Controls, engine input, preflight, engine run and the subgroup-preference
   // pass are shared with "pair the rest automatically" (regenerate
   // keepPaired) — see swiss-engine-run.ts.
-  const engineRun = await runSwissEngine({
+  const engineRun = await runSwissEngineInGroups({
     tournament,
     stageSwissOverrides,
     allPlayers,
@@ -125,7 +129,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
     // settings as ways out (altbach-day FINDING-03).
     onPreflightFailure: (error) => unratedPreflightAnswer(ctx, error),
     checkOnly: ctx.checkOnly,
-  });
+  }, groupOf);
   if (!engineRun.ok) return { ok: false, response: engineRun.response };
   // The readiness check stops before the engine: nothing refused up to here.
   if (ctx.checkOnly) return makePlan("swiss", "check", nextRoundNumber, []);
@@ -148,8 +152,9 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
     where: { tournamentId: id, roundNumber: { lt: nextRoundNumber } },
     orderBy: { roundNumber: "asc" },
     select: {
-      // Which rounds are Swiss matters only with several games per round.
-      ...(encounterConfigOf(tournament) ? { pairingSystem: true } : {}),
+      roundNumber: true,
+      // A round's system matters only where the table counts more than games.
+      ...(pairsByTable(tournament) ? { pairingSystem: true } : {}),
       pairings: {
         select: {
           whitePlayerId: true,
@@ -161,7 +166,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
     },
   });
   const cumulativeScoreByPlayer =
-    encounterTableScores(tournament, roundsWithResults) ?? cumulativeDisplayScores(roundsWithResults);
+    tableScores(tournament, roundsWithResults, nextRoundNumber) ?? cumulativeDisplayScores(roundsWithResults);
   // Starting rank: allPlayers is already ordered by startingRank ASC, so
   // index gives a stable, lower-is-better rank fallback for round 1.
   const startingRankByPlayer = new Map<string, number>();
@@ -169,7 +174,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
 
   pairingOutput.pairings = orderPairingsForDisplay(pairingOutput.pairings, {
     idsOf: (pr) => [pr.white, pr.black],
-    scoreOf: (pid) => cumulativeScoreByPlayer.get(pid) ?? 0,
+    scoreOf: scoreInGroups((pid) => cumulativeScoreByPlayer.get(pid) ?? 0, groupOf),
     rankOf: (pid) =>
       startingRankByPlayer.get(pid) ?? Number.MAX_SAFE_INTEGER,
   });
@@ -214,6 +219,7 @@ export async function planSwissRound(ctx: RoundGenerationContext): Promise<PlanR
 
   return makePlan("swiss", "engine", nextRoundNumber, [plannedRound(nextRoundNumber, {}, rows)], {
     placeholderRoundId: pendingRoundForExclusions?.id ?? null,
+    ...(groupWrite ? { groupWrite } : {}),
   });
 }
 
@@ -236,6 +242,7 @@ export async function persistSwissRound(
       // Difference to verify (entropy round 2): only the Pairing rows (the round made by hand: TeamPairing too) — harmless: a Swiss round has no team matches.
       clear: "pairings",
     },
+    beforeRounds: plan.data.groupWrite ? (tx) => writeSwissRoundGroups(tx, plan.data.groupWrite as unknown as SwissRoundGroups["write"]) : undefined,
     tournamentStep: { kind: "start" },
     // A player withdrawn / moved out while the engine ran (Phase 4).
     recheckWithdrawn: "players",

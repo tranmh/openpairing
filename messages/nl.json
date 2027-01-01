@@ -283,7 +283,8 @@
     "surveyAlready": "Deze persoon heeft al geantwoord.",
     "surveyNotYours": "Alleen deelnemers van het toernooi kunnen antwoorden.",
     "surveyFixed": "Er zijn al antwoorden. De vragen kunnen niet meer worden gewijzigd.",
-    "surveyTooFew": "Resultaten zijn er vanaf {min} antwoorden."
+    "surveyTooFew": "Resultaten zijn er vanaf {min} antwoorden.",
+    "registrationStageStarted": "De tweede fase is begonnen; inschrijven is niet meer mogelijk."
   },
   "errorPage": {
     "title": "Er ging iets mis.",
@@ -859,7 +860,8 @@
     "swiss": "Zwitsers systeem",
     "roundRobin": "Round-robin",
     "swissTeams": "Teams (Zwitsers systeem)",
-    "rrTeams": "Round-robin teams"
+    "rrTeams": "Round-robin teams",
+    "MATCH": "1-tegen-1-match"
   },
   "timeControlType": {
     "STANDARD": "Standaard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Alle plaatsen zijn bezet. U kunt zich op de wachtlijst zetten; nu wachtend: {count}. Komt er een plaats vrij, dan schuift u automatisch door en krijgt u een e-mail.",
     "waitlistPlace": "U staat op de wachtlijst, plaats {place}.",
     "joinWaitlist": "Op de wachtlijst zetten",
-    "promotionMailFailed": "Doorgeschoven, maar de e-mail aan {email} is niet bezorgd. Laat het de persoon zelf weten."
+    "promotionMailFailed": "Doorgeschoven, maar de e-mail aan {email} is niet bezorgd. Laat het de persoon zelf weten.",
+    "stageStartedHint": "De inschrijving is gesloten: de volgende fase van het toernooi is begonnen."
   },
   "profileClaim": {
     "pageTitle": "Profiel claimen",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dagen",
       "hint": "Ratingwinst in de laatste {days} dagen: {previous} → {current}. Naar het overzicht van grootste stijgers en dalers."
-    }
+    },
+    "tabs": {
+      "label": "Onderdelen van het profiel",
+      "statistics": "Statistieken"
+    },
+    "placeColumn": "Plaats",
+    "pointsColumn": "Punten",
+    "placeOf": "{place} van {total}",
+    "placeInGroup": "{place} van {total} in {group}",
+    "placeTeam": "Team: {place} van {total}",
+    "running": "nog bezig",
+    "gamesHint": "Alle bevestigde partijen waarvan de zetten zijn vastgelegd.",
+    "noGames": "Er zijn nog geen partijen om na te spelen.",
+    "noMatchingGames": "Geen partij past bij deze filters.",
+    "all": "Alles",
+    "opponentFilter": "Tegenstander",
+    "colourFilter": "Kleur",
+    "formatFilter": "Indeling",
+    "resultColumn": "Resultaat",
+    "filter": "Filteren",
+    "resetFilter": "Filters resetten",
+    "replay": "Naspelen",
+    "backToList": "Terug naar de lijst",
+    "allPgn": "{count, plural, one {# partij} other {# partijen}} als PGN"
   },
   "playerCompare": {
     "title": "Spelersvergelijking",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Er is al een beslissingspartij gespeeld. Het aantal partijen kan niet meer veranderen.",
     "koGamesPlayed": "Een partij na partij {games} heeft al een uitslag. Verwijder die eerst.",
     "koSplitNeedsTwoPerBracket": "Elk schema heeft minstens twee spelers nodig om te beginnen. Wijzig de verdeling of laat iedereen in het bovenste schema beginnen.",
-    "bracketStartsLocked": "De verdeling ligt vast sinds ronde 1 is ingedeeld."
+    "bracketStartsLocked": "De verdeling ligt vast sinds ronde 1 is ingedeeld.",
+    "matchNeedsTwoPlayers": "Een 1-tegen-1-match heeft precies twee spelers.",
+    "matchSectionsConfirm": "Deze match heeft al resultaten. Andere onderdelen kunnen de stand en de winnaar veranderen. De resultaten blijven behouden. Doorgaan?",
+    "encounterSectionsCount": "De onderdelen moeten samen evenveel partijen hebben als een ontmoeting.",
+    "encounterSectionsPlayed": "Een partij die zou vervallen, heeft al een resultaat.",
+    "noFormatGames": "Er zijn geen partijen in dit tempo voor een ratingbestand.",
+    "swissGroupMissing": "{count, plural, one {# persoon zit} other {# personen zitten}} nog niet in een groep: {names}. Deel ze in op de pagina ‘Fasen’.",
+    "swissGroupTooSmall": "{group} heeft minder dan twee deelnemers. Wijzig de verdeling op de pagina ‘Fasen’.",
+    "roundPhasesLockedAfterRound1": "Er bestaat al een ronde, dus de onderdelen met een eigen format liggen vast."
   },
   "stagesApi": {
     "arbiterMustResolve": "De deelnemers op de grens zijn gelijk in score en in elke tiebreak. Kies de gekwalificeerden handmatig.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Voorstel: {rounds} ronden voor {players} deelnemers",
     "step": {
       "type": {
-        "label": "Type",
-        "title": "Toernooitype",
-        "subtitle": "Kies het format. Dit bepaalt de rest van de instellingen."
+        "label": "Modus en fasen",
+        "title": "Modus en fasen",
+        "subtitle": "Kies hoe er wordt gespeeld. Voor een eenvoudig toernooi volstaan de modus en de ronden."
       },
       "basics": {
         "label": "Basis",
@@ -4671,14 +4705,19 @@
         "subtitle": "Hoe de partijen worden gepland."
       },
       "scoring": {
-        "label": "Puntentelling",
-        "title": "Puntentelling en rating",
-        "subtitle": "Punten, indelingsbasis en rating."
+        "label": "Formats en weging",
+        "title": "Formats en weging",
+        "subtitle": "Meestal is er één format voor alle partijen. Zet hier zo nodig meerdere formats aan."
       },
       "review": {
-        "label": "Controle",
-        "title": "Controleren en aanmaken",
-        "subtitle": "Controleer het essentiële en maak het toernooi aan."
+        "label": "Samenvatting",
+        "title": "Samenvatting",
+        "subtitle": "Controleer het hele verloop en maak het toernooi aan."
+      },
+      "registration": {
+        "label": "Registratie",
+        "title": "Registratie",
+        "subtitle": "Bepaal of spelers zich online kunnen inschrijven."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Iedereen tegen iedereen tussen teams op meerdere borden.",
       "WAM": "Groepstoernooi met score over meerdere borden.",
       "KNOCKOUT": "Knock-outschema met enkele of dubbele eliminatie voor spelers.",
-      "KNOCKOUT_TEAM": "Knock-outschema met enkele eliminatie tussen teams."
+      "KNOCKOUT_TEAM": "Knock-outschema met enkele eliminatie tussen teams.",
+      "MATCH": "Een match tussen twee spelers over meerdere partijen, ook in meerdere tempo’s."
     },
-    "moreStages": "Er volgen meer fasen, bijvoorbeeld finales na een groepsfase. U stelt ze in nadat het toernooi is aangemaakt."
+    "saveDraft": "Opslaan als concept",
+    "draftSaved": "Het concept is opgeslagen en niet openbaar. Publiceer het in de instellingen onder ‘Zichtbaarheid’.",
+    "restored": "Uw laatste invoer staat er nog.",
+    "startOver": "Opnieuw beginnen",
+    "advanced": "Geavanceerde instellingen",
+    "fixFirst": "Verbeter eerst de gemarkeerde gegevens.",
+    "stagesPartly": "Het toernooi is aangemaakt, maar niet alle fasen konden worden opgeslagen. Controleer ze hier.",
+    "stages": {
+      "title": "Verdere fasen",
+      "hint": "Na de eerste fase kunnen een of meer finales volgen, ook tegelijk. Hun instellingen, zoals eigen formats, wijzigt u na het aanmaken op de pagina ‘Fasen’.",
+      "add": "Finale toevoegen",
+      "defaultName": "Finale {letter}",
+      "groups": "Aantal groepen in de eerste fase (1 = geen groepen)",
+      "remove": "{name} verwijderen"
+    },
+    "flow": {
+      "title": "Verloop",
+      "first": "Eerste fase",
+      "only": "Toernooi",
+      "groups": "{count} groepen",
+      "advance": "Wie komt hier: {who}",
+      "places": "plaats {places}",
+      "placesInGroup": "plaats {places} van elke groep",
+      "best": "de beste {count} op plaats {places}, over alle groepen vergeleken",
+      "fromPlace": "{from} tot het einde",
+      "restOut": "Alle anderen liggen er na de eerste fase uit."
+    },
+    "registrationOff": "Geen online inschrijving",
+    "registrationOn": "Online inschrijving open",
+    "registrationUntil": "tot {date}",
+    "registrationMax": "hoogstens {count}",
+    "error": {
+      "name": "Geef het toernooi een naam.",
+      "dateTo": "Het einde ligt voor het begin. Wijzig een van beide datums.",
+      "rounds": "Vul een aantal ronden van 1 tot 99 in.",
+      "boardCount": "Vul een geheel getal van minstens 1 in.",
+      "registrationDeadline": "Deze inschrijfdeadline is geen geldige datum.",
+      "registrationMaxPlayers": "Vul een geheel getal van minstens 1 in of laat het veld leeg.",
+      "federation": "Vul het land met drie letters in, bijvoorbeeld GER.",
+      "points": "Vul een aantal punten tussen 0 en 1 in.",
+      "other": "Deze invoer klopt niet. Controleer deze."
+    },
+    "issue": {
+      "stageName": "Elke finale heeft een naam nodig.",
+      "ruleRange": "In een regel ontbreekt een plaats, of de tweede plaats ligt voor de eerste.",
+      "overlap": "Plaats {places} is aan twee finales toegewezen. Elke plaats mag maar één keer voorkomen.",
+      "groupRange": "1 tot 26 groepen zijn mogelijk.",
+      "stageUnused": "Het staat nog niet vast wie in ‘{stage}’ komt. Voeg een regel toe.",
+      "tooManyRounds": "Met {players} deelnemers per stand zijn er zonder herhaling hoogstens {max} ronden. U hebt er {rounds} gepland.",
+      "groupsTooSmall": "{players} deelnemers in {groups} groepen is te weinig: elke groep heeft er minstens twee nodig.",
+      "maxBelowPlaces": "De inschrijving is beperkt tot {max}, maar de regels noemen {places} plaatsen.",
+      "deadlineAfterStart": "De inschrijfdeadline ligt na het begin. De inschrijving eindigt in elk geval bij de eerste indeling."
+    }
   },
   "publicExport": {
     "export": "JSON exporteren",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} heeft al een ronde en het schema telt {team}: een team beweegt zich pas tussen divisies voordat een van beide een ronde heeft. Wis eerst de rondes of trek het team terug (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} is geen andere divisie van hetzelfde competitieseizoen (een teamtoernooi van het seizoen, geen testkopie): {team} kan daar niet naartoe bewegen.",
       "ENCOUNTER_SETTINGS_LOCKED": "Er bestaat al een ronde, dus de instellingen voor meerdere partijen per ronde liggen vast.",
-      "KO_RESULT_RECALCULATE": "Een match uit ronde {roundNumber} krijgt een andere winnaar. Daar hangen al gespeelde matches van af: {matches}"
+      "KO_RESULT_RECALCULATE": "Een match uit ronde {roundNumber} krijgt een andere winnaar. Daar hangen al gespeelde matches van af: {matches}",
+      "ROUND_PHASES_LOCKED": "Er bestaat al een ronde, dus de onderdelen met een eigen format liggen vast."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Het toernooi wordt heropend en weer als lopend getoond, daarna wordt de volgende ronde ingedeeld.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Verloren door verbeurdverklaring bij opname (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partijen per ronde",
+    "title": "Meerdere partijen per ontmoeting",
     "games": "Partijen per ontmoeting",
     "gamesHelp": "1 = één partij per ronde, zoals gewoonlijk. Bij 2 tot {max} spelen de twee tegenstanders elke ronde meerdere partijen tegen elkaar.",
     "mode": "Modus van de ontmoeting",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Best of N: eindigt zodra de ontmoeting beslist is",
     "drawsAllowed": "Remises toegestaan",
     "scoring": "Telling in de stand",
-    "scoring_GAMES": "Elke partij levert punten op",
-    "scoring_MATCH": "Alleen het totaalresultaat levert punten op",
+    "scoring_GAMES": "Partijpunten: elke partij telt, met haar weging",
+    "scoring_MATCH": "Matchpunten: alleen de totaaluitslag telt",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Totaalresultaat; bij gelijke punten eerst het partijverschil",
     "pointsWin": "Punten voor winst",
     "pointsDraw": "Punten voor remise",
@@ -7915,7 +8008,9 @@
     "withResults": "Ingevoerde resultaten mee afdrukken",
     "place": "Plaatsing",
     "printSlips": "Bordbriefjes afdrukken",
-    "slipsNone": "Deze ronde heeft geen partij voor een bordbriefje."
+    "slipsNone": "Deze ronde heeft geen partij voor een bordbriefje.",
+    "matchResult": "Totaaluitslag",
+    "matchSheet": "Matchformulier"
   },
   "clubRating": {
     "title": "Clubrating",
@@ -8036,12 +8131,12 @@
     "otherKind": "Op een teamtoernooi kan alleen een teamtoernooi volgen, op een individueel toernooi alleen een individueel toernooi.",
     "notFinished": "Deze fase is nog niet afgelopen. Het voorbeeld toont de huidige stand.",
     "changedMeanwhile": "Er is intussen iets veranderd. Controleer het voorbeeld opnieuw.",
-    "intro": "Stel in wat er na dit toernooi komt, bijvoorbeeld finale A en finale B. Elke fase heeft eigen instellingen en indelingen en is te wijzigen tot ze begonnen is.",
+    "intro": "Voeg toe wat na deze fase komt, bijvoorbeeld finale A en B. Alle fasen horen bij hetzelfde toernooi en delen één pagina. Elke fase heeft eigen instellingen en indelingen en is te wijzigen totdat ze is begonnen.",
     "groupCount": "Aantal groepen (1 = geen groepen)",
     "namePlaceholder": "Finale A",
     "addStage": "Fase toevoegen",
     "started": "Begonnen",
-    "deleteStage": "De fase wordt met haar instellingen verwijderd.",
+    "deleteStage": "De fase wordt met haar instellingen verwijderd, net als de fasen erna.",
     "rules": "Wie gaat waarheen",
     "rulesHint": "Noem alleen de plaatsen die doorgaan. Alle anderen vallen af. Bij groepen telt de plaats in elke groep.",
     "placeFrom": "Plaats",
@@ -8062,7 +8157,36 @@
     "nextStage": "Volgende fase",
     "expected": "Verwachte deelnemers",
     "expectedHint": "Zo zou deze fase er volgens de huidige stand van ‘{stage}’ uitzien. Elke uitslag kan dat nog veranderen.",
-    "expectedFixed": "De deelnemers staan vast. Ronde 1 is nog niet ingedeeld."
+    "expectedFixed": "De deelnemers staan vast. Ronde 1 is nog niet ingedeeld.",
+    "firstStage": "Eerste fase",
+    "running": "bezig",
+    "finalTable": "Eindstand",
+    "toEnd": "tot het einde",
+    "onlyBest": "alleen de besten",
+    "all": "alle",
+    "bestHint": "Met ‘alleen de besten’ vergelijkt u een plaats over alle groepen, bijvoorbeeld de 10 beste nummers twee. Regels zijn te combineren.",
+    "comparisonHint": "Vergeleken wordt het aandeel behaalde punten van de mogelijke punten, daarna de weerstandspunten. Plaatsen in de volgende fase: {count}.",
+    "pointsOfPossible": "Punten / mogelijk",
+    "notComparable": "Telt niet mee, want niet vergelijkbaar tussen de groepen: {tiebreaks}",
+    "drawHint": "Gelijke stand om de laatste plaatsen. Loot, of stel na een beslissingswedstrijd hieronder met de hand in wie doorgaat.",
+    "drawLots": "Loten",
+    "bestOfPlace1": "Beste groepswinnaars",
+    "bestOfPlace2": "Beste nummers twee",
+    "bestOfPlace3": "Beste nummers drie",
+    "bestOfPlaces": "Besten op plaats {places}",
+    "finalTableHint": "Alle deelnemers met hun plaats in het hele toernooi: eerst de finales in de volgorde van hun plaatsen, dan wie in de eerste fase is uitgeschakeld.",
+    "pointsThere": "Punten daar",
+    "groupMode": "Verdeling",
+    "groupModes": {
+      "STRENGTH": "Op rating (sterkere spelers in groep A)",
+      "MIXED": "Gemengd, even sterk",
+      "MANUAL": "Met de hand"
+    },
+    "swissGroupsHint": "Elke groep wordt apart ingedeeld en heeft een eigen stand. De groepen liggen vast bij de eerste indeling; tot dan volgt de verdeling de deelnemerslijst. Wie iemand verplaatst, verdeelt met de hand.",
+    "groupOpen": "{count, plural, one {# persoon zit} other {# personen zitten}} nog niet in een groep. Ronde 1 kan worden ingedeeld zodra iedereen een groep heeft.",
+    "groupTooSmall": "Te weinig deelnemers: {groups}. Elke groep heeft er minstens twee nodig.",
+    "groupTooFewForRounds": "{groups}: te weinig tegenstanders voor {rounds} ronden. Plan minder ronden of grotere groepen.",
+    "withoutGroup": "Zonder groep"
   },
   "waitlist": {
     "title": "Wachtlijst",
@@ -8523,5 +8647,108 @@
     "answer": "Antwoord",
     "count": "Aantal",
     "export": "Als CSV downloaden"
+  },
+  "matchFormat": {
+    "STANDARD": "Standaard",
+    "RAPID": "Rapid",
+    "BLITZ": "Blitz",
+    "title": "1-tegen-1-match",
+    "hint": "De onderdelen worden in deze volgorde gespeeld. De kleuren wisselen over de hele match.",
+    "several": "Meerdere tempo’s in één match",
+    "section": "Onderdeel {n}",
+    "format": "Tempo",
+    "games": "Partijen",
+    "weight": "Weging",
+    "weightHelp": "De weging is de factor waarmee elk partijpunt in de match telt. Voer altijd het gewone resultaat in.",
+    "add": "Onderdeel toevoegen",
+    "remove": "Onderdeel {n} verwijderen",
+    "unreadable": "De bedenktijd is niet leesbaar. Schrijf bijvoorbeeld 15+10.",
+    "otherFormat": "{minutes} minuten per speler gelden als {format}, niet als het gekozen tempo.",
+    "tooShort": "{minutes} minuten per speler zijn zelfs voor blitz te kort. Zulke partijen tellen niet voor de rating.",
+    "firstWhite": "Wit in partij 1",
+    "first": "Nr. 1 van de startlijst",
+    "second": "Nr. 2 van de startlijst",
+    "draw": "Loten",
+    "level": "Bij gelijke stand",
+    "levelDraw": "De match eindigt onbeslist",
+    "drawn": "Onbeslist",
+    "wins": "{name} wint",
+    "afterTiebreak": "{name} wint na de beslissingspartijen",
+    "oneFormat": "Eén tempo",
+    "edit": "Tempo’s",
+    "encounterTitle": "Tempo’s van de partijen in een ontmoeting",
+    "allFormats": "Alle tempo’s",
+    "files": "Ratingbestanden per tempo",
+    "filesIntro": "Elk bestand bevat alleen de partijen van één tempo, met ongewogen resultaten en de rating van dat tempo. Reglementaire uitslagen, Armageddon en beslissingspartijen staan er niet in.",
+    "noFiles": "Er zijn nog geen partijen voor een ratingbestand.",
+    "download": "Downloaden",
+    "unrated": "Zonder FIDE-rating in dit tempo: {names}. De FIDE verwerkt een match alleen als beide spelers er een hebben.",
+    "waiver": "Er is een FIDE-uitzondering aangevraagd",
+    "waiverHelp": "Partijen na de beslissing van een match: {count}. De FIDE verwerkt ze alleen als dat vooraf is aangevraagd. Zonder vinkje ontbreken ze in het bestand.",
+    "zip": "Alles als ZIP",
+    "start": "Match starten",
+    "finish": "Match afronden",
+    "nextGame": "Door naar de beslissing",
+    "player": "Speler {n}",
+    "rounds": "Rondes",
+    "fair": "Automatisch eerlijk",
+    "fairHelp": "Elk format telt dan even zwaar: het hoogste aantal partijen van een format ({most}) wordt gedeeld door het aantal partijen van het format. Daarna kunt u de waarden aanpassen.",
+    "fairApplied": "Toegepast"
+  },
+  "roundPhases": {
+    "title": "Onderdelen met een eigen format",
+    "several": "De ronden in meerdere formats spelen",
+    "hint": "De onderdelen volgen elkaar op, bijvoorbeeld 5 ronden rapid en dan 5 ronden blitz. Elk onderdeel heeft een eigen stand. In de totaalstand tellen de punten maal de weging, en alleen die stand bepaalt wie doorgaat.",
+    "lastSection": "Het laatste onderdeel duurt tot het einde, ook als er meer ronden worden gespeeld dan hier ingevuld.",
+    "pairing": "Indeling vanaf het tweede onderdeel",
+    "pairing_overall": "Volgens de totaalstand",
+    "pairing_restart": "Elk onderdeel begint bij nul",
+    "pairingHelp": "In beide gevallen worden spelers die al tegen elkaar speelden niet opnieuw ingedeeld zolang er andere indelingen zijn.",
+    "lockedHint": "Er bestaat al een ronde, dus de onderdelen liggen vast.",
+    "issue_rounds": "De onderdelen hebben meer ronden dan het toernooi. Verhoog het aantal ronden of maak een onderdeel korter.",
+    "issue_encounter": "Onderdelen met een eigen format zijn niet te combineren met meerdere partijen per ontmoeting. Stel de formats per ontmoeting daar in.",
+    "issue_fideMode": "De FIDE-modus heeft één bedenktijd voor alle ronden.",
+    "issue_acceleration": "Onderdelen met een eigen format zijn niet te combineren met versnelde indeling.",
+    "issue_onlinePlay": "Online spelen heeft één bedenktijd voor alle ronden en is niet te combineren met onderdelen.",
+    "range": "Ronden {from}–{to}",
+    "rangeOne": "Ronde {from}",
+    "overall": "Totaalstand",
+    "tables": "Standen van de onderdelen",
+    "tablesHint": "Elk van deze standen telt alleen de ronden van het eigen onderdeel, zonder weging. Alleen de totaalstand bepaalt wie doorgaat.",
+    "overallHint": "Totaalstand met gewogen punten: {formats}."
+  },
+  "clubJoin": {
+    "request": "Lidmaatschap aanvragen",
+    "message": "Bericht aan de club (optioneel)",
+    "sent": "Aanvraag verstuurd",
+    "sentAt": "Verstuurd op {date}. U krijgt bericht zodra de club heeft beslist.",
+    "withdraw": "Aanvraag intrekken",
+    "member": "U bent lid van deze club.",
+    "declined": "Uw laatste aanvraag is afgewezen. U kunt een nieuwe aanvraag doen.",
+    "signIn": "Meld u aan om lidmaatschap aan te vragen",
+    "noManager": "Deze club heeft hier nog geen verantwoordelijke, dus u kunt geen lidmaatschap aanvragen.",
+    "title": "Lidmaatschapsaanvragen",
+    "open": "{count, plural, one {# open lidmaatschapsaanvraag} other {# open lidmaatschapsaanvragen}}",
+    "accept": "Accepteren",
+    "decline": "Afwijzen",
+    "asMember": "Opnemen als",
+    "newMember": "Nieuw lid",
+    "errors": {
+      "closed": "Deze aanvraag is niet meer open. Ze is ingetrokken of er is al over beslist.",
+      "pending": "U hebt deze club al een aanvraag gestuurd.",
+      "member": "U bent al lid van deze club.",
+      "tooMany": "U hebt in korte tijd veel aanvragen verstuurd. Probeer het later opnieuw.",
+      "memberTaken": "Dit lid is al aan een account gekoppeld. Kies een ander."
+    },
+    "mail": {
+      "requestSubject": "{name} wil lid worden van {club}",
+      "requestBody": "Accepteer of weiger de aanvraag in het ledenbeheer van de club.",
+      "requestButton": "Aanvraag bekijken",
+      "acceptedSubject": "U bent nu lid van {club}",
+      "acceptedBody": "{club} heeft uw lidmaatschapsaanvraag geaccepteerd.",
+      "acceptedButton": "Naar de club",
+      "declinedSubject": "Uw lidmaatschapsaanvraag bij {club}",
+      "declinedBody": "{club} heeft uw lidmaatschapsaanvraag afgewezen."
+    }
   }
 }

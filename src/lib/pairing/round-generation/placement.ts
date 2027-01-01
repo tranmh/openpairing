@@ -15,6 +15,7 @@ import { isStageError } from "@/lib/stages/types";
 import { blockAnswer, koTiedAnswer } from "./block-answer";
 import type { RoundGenerationContext } from "./context";
 import { persistGeneratedRound } from "./persist-round";
+import { koGamesOfRound } from "@/lib/knockout/round-games";
 import { planBracketDecided, persistBracketDecided } from "./bracket-decided";
 import {
   makePlan,
@@ -140,7 +141,7 @@ export async function planPlacementRound(ctx: RoundGenerationContext): Promise<P
   });
   const placementRoundPairings = generatePlacementRoundPairings(
     placementRound,
-    tournament.koGamesPerMatch,
+    koGamesOfRound(tournament, { koBracketType: PLACEMENT_BRACKET_TYPE }),
     buildOpponentHistory(priorPlacementPairings),
   );
 

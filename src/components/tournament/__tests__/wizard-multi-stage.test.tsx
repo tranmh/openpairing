@@ -86,18 +86,18 @@ vi.mock("react-hook-form", async (importOriginal) => {
   };
 });
 
-const STEPS = ["type", "basics", "format", "scoring", "review"] as const;
+const STEPS = ["basics", "type", "scoring", "registration", "review"] as const;
 
 /** Render the wizard at `step` with the flag forced to `enabled`. */
 async function renderWithFlag(
   enabled: boolean,
-  step: (typeof STEPS)[number] | undefined = undefined,
+  step: (typeof STEPS)[number] = "type",
 ): Promise<string> {
   vi.resetModules();
   vi.doMock("../multi-stage-flag", () => ({ MULTI_STAGE_WIZARD_ENABLED: enabled }));
   const { TournamentWizard } = await import("../tournament-wizard");
   const html = renderToStaticMarkup(
-    React.createElement(TournamentWizard, step ? { initialStep: step } : {}),
+    React.createElement(TournamentWizard, { initialStep: step }),
   );
   vi.doUnmock("../multi-stage-flag");
   return html;
@@ -120,13 +120,13 @@ describe("type step with the flag OFF (the shipped state)", () => {
     expect(html).toContain("tournamentType.KNOCKOUT_TEAM");
     expect(html).not.toContain("stages.wizard.modeCard");
     expect(html).not.toContain("stages.preset.title");
-    // Exactly seven selectable cards (aria-pressed is only on the type buttons).
-    expect((html.match(/aria-pressed=/g) ?? []).length).toBe(7);
+    // Exactly eight selectable cards: seven types and the 1-against-1 match (aria-pressed is only on the type buttons).
+    expect((html.match(/aria-pressed=/g) ?? []).length).toBe(8);
   });
 
   it("never renders the builder step label in the stepper", async () => {
     const html = await renderWithFlag(false);
-    expect(html).toContain("wizard.step.format.label");
+    expect(html).toContain("expectedParticipants");
     expect(html).not.toContain("stages.wizard.step.label");
   });
 });
@@ -136,12 +136,12 @@ describe("type step with the flag ON", () => {
     const html = await renderWithFlag(true);
     expect(html).toContain("stages.wizard.modeCard");
     expect(html).toContain("stages.wizard.modeCardDesc");
-    expect((html.match(/aria-pressed=/g) ?? []).length).toBe(8);
+    expect((html.match(/aria-pressed=/g) ?? []).length).toBe(9);
   });
 
-  it("still starts in classic mode: step 3 is the format step, not the builder", async () => {
+  it("still starts in classic mode: no builder step", async () => {
     const html = await renderWithFlag(true);
-    expect(html).toContain("wizard.step.format.label");
+    expect(html).toContain("expectedParticipants");
     expect(html).not.toContain("stages.wizard.step.label");
     expect(html).not.toContain("stages.preset.title");
   });
@@ -174,6 +174,8 @@ describe("flipping the flag changes ONLY the type step", () => {
 
 import { TournamentWizard } from "../tournament-wizard";
 import { WizardTypeStep } from "../form/wizard-type-step";
+import { WizardStagesSection } from "../form/wizard-stages-section";
+import { NO_STAGES } from "@/lib/wizard/stage-plan";
 import { WizardNavigation } from "../form/wizard-navigation";
 import { Review } from "../form/wizard-review";
 import { StageBuilder } from "../stage-builder";
@@ -193,13 +195,20 @@ type Tree = ReturnType<Mounted["render"]>["tree"];
 function mountWizard(): Mounted {
   form.current = null;
   form.persist = true;
-  return mountComponent(TournamentWizard, {});
+  const m = mountComponent(TournamentWizard, {});
+  toStep(m, "type");
+  return m;
 }
 
 const typeStep = (tree: Tree) => findOne(tree, byType(WizardTypeStep), "type step").props as {
   selectType: (type: string) => void;
   selectMultiStage: () => void;
 };
+/** Open a step without the checks of Next. */
+function toStep(m: Mounted, key: string) {
+  const { steps, onStepClick } = findOne(m.render().tree, byType(Stepper)).props as { steps: { key: string }[]; onStepClick: (i: number) => void };
+  onStepClick(steps.findIndex((s) => s.key === key));
+}
 const builder = (tree: Tree) => findOne(tree, byType(StageBuilder), "stage builder").props as {
   initialDrafts: StageDraft[];
   serverIssues: BuilderIssue[];
@@ -286,37 +295,97 @@ afterEach(() => {
 });
 
 describe("the type step's cards", () => {
-  it("a type card calls selectType with its type, the checkbox setMoreStages", () => {
+  it("a type card calls selectType with its type", () => {
     const selectType = vi.fn();
-    const setMoreStages = vi.fn();
     const { tree } = mountComponent(WizardTypeStep, {
       type: "SWISS",
       mode: "classic",
+      isMatch: false,
+      selectMatch: vi.fn(),
       selectType,
       selectMultiStage: vi.fn(),
-      moreStages: false,
-      setMoreStages,
     }).render();
     const card = (label: string) =>
       findOne(tree, (el) => el.type === "button" && textOf(el).includes(label), label);
-    const checkbox = findOne(tree, (el) => el.type === "input", "checkbox");
-    (checkbox.props.onChange as (e: object) => void)({ target: { checked: true } });
-    expect(setMoreStages).toHaveBeenCalledWith(true);
-    expect(selectType).not.toHaveBeenCalled();
     (card("tournamentType.RR_TEAM").props.onClick as () => void)();
     expect(selectType).toHaveBeenCalledWith("RR_TEAM");
   });
 });
 
-describe("entering and leaving the multi-stage path", () => {
-  it("the Mehrstufig card's handler replaces the format step with the builder step", () => {
+describe("finals set up in the wizard", () => {
+  const PLAN = {
+    groups: 2,
+    groupMode: "STRENGTH",
+    stages: [
+      { key: "s1", name: "A", type: "KNOCKOUT", doubleElimination: false, rounds: 5 },
+      { key: "s2", name: "B", type: "SWISS", doubleElimination: false, rounds: 3 },
+    ],
+    rules: [
+      { from: 1, to: 4, targetId: "s1", bracket: null },
+      { from: 5, to: null, targetId: "s2", bracket: null },
+    ],
+  };
+  const answer = (failAt?: string) =>
+    apiFetch.mockImplementation(async (url: string, options: { method: string; body: { name?: string } }) =>
+      failAt && url.endsWith(failAt) ? { ok: false, status: 500 } : { ok: true, status: 200, data: { id: url === "/api/tournaments" ? "t-new" : `id-${options.body.name}` } },
+    );
+  const withPlan = (plan: object = PLAN) => {
     const m = mountWizard();
-    expect(stepKeys(m.render().tree)).toEqual(["type", "basics", "format", "scoring", "review"]);
+    form.current!.setValue("name", "Example Open");
+    (findOne(m.render().tree, byType(WizardStagesSection)).props as { onChange: (p: object) => void }).onChange(plan);
+    return m;
+  };
+  const saveDraft = (m: Mounted) => (findOne(m.render().tree, byType(WizardNavigation)).props as { saveDraft: () => void }).saveDraft();
+
+  it("writes groups, finals and rules after the tournament, with the ids the finals got", async () => {
+    const m = withPlan();
+    for (let i = 0; i < 3; i++) await next(m);
+    answer();
+    submit(m);
+    await vi.waitFor(() => expect(router.push).toHaveBeenCalledWith("/tournaments/t-new"));
+    expect(apiFetch.mock.calls.map(([url, o]) => `${o.method} ${url}`)).toEqual([
+      "POST /api/tournaments",
+      "PUT /api/tournaments/t-new/swiss-groups",
+      "POST /api/tournaments/t-new/follow-ups",
+      "POST /api/tournaments/t-new/follow-ups",
+      "PUT /api/tournaments/t-new/follow-ups",
+    ]);
+    expect(apiFetch.mock.calls[1][1].body).toEqual({ count: 2, mode: "STRENGTH" });
+    expect(apiFetch.mock.calls[4][1].body.rules).toMatchObject([{ from: 1, to: 4, targetId: "id-A" }, { from: 5, to: null, targetId: "id-B" }]);
+  });
+
+  it("opens the Stages page when a final could not be saved; the tournament is not created twice", async () => {
+    const m = withPlan();
+    answer("/follow-ups");
+    for (let i = 0; i < 3; i++) await next(m);
+    submit(m);
+    await vi.waitFor(() => expect(router.push).toHaveBeenCalledWith("/tournaments/t-new/stages"));
+    expect(toast.error).toHaveBeenCalledWith("wizard.stagesPartly", expect.anything());
+    expect(createCalls()).toHaveLength(1);
+  });
+
+  it("saves a draft from any step, and refuses one whose rules contradict each other", async () => {
+    const wrong = withPlan({ ...PLAN, rules: [PLAN.rules[0], { from: 3, to: null, targetId: "s2", bracket: null }] });
+    answer();
+    saveDraft(wrong);
+    await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith("wizard.fixFirst"));
+    expect(apiFetch).not.toHaveBeenCalled();
+
+    saveDraft(withPlan(NO_STAGES));
+    await vi.waitFor(() => expect(router.push).toHaveBeenCalledWith("/tournaments/t-new"));
+    expect(createCalls()[0][1].body).toMatchObject({ name: "Example Open", visibility: "DRAFT" });
+  });
+});
+
+describe("entering and leaving the multi-stage path", () => {
+  it("the Mehrstufig card's handler adds the builder step", () => {
+    const m = mountWizard();
+    expect(stepKeys(m.render().tree)).toEqual([...STEPS]);
     typeStep(m.render().tree).selectMultiStage();
     const { tree, html } = m.render();
-    expect(stepKeys(tree)).toEqual(["type", "basics", "stages", "scoring", "review"]);
+    expect(stepKeys(tree)).toEqual(["basics", "type", "stages", "scoring", "registration", "review"]);
     expect(html).toContain("stages.wizard.step.label");
-    expect(html).not.toContain("wizard.step.format.label");
+    expect(html).not.toContain("expectedParticipants");
     expect(draftsOf(m)).toHaveLength(2);
     expect(hasBuilder(m.render().tree)).toBe(true);
   });
@@ -326,7 +395,6 @@ describe("entering and leaving the multi-stage path", () => {
     typeStep(m.render().tree).selectMultiStage();
     typeStep(m.render().tree).selectType("ROUND_ROBIN");
     const { tree } = m.render();
-    expect(stepKeys(tree)).toContain("format");
     expect(stepKeys(tree)).not.toContain("stages");
     expect(valuesOf(form.current!).type).toBe("ROUND_ROBIN");
   });
@@ -368,7 +436,6 @@ describe("the builder step", () => {
     typeStep(m.render().tree).selectMultiStage();
     form.current!.setValue("name", "Example Open");
     await next(m);
-    await next(m);
     expect(currentStep(m.render().tree)).toBe("stages");
     builder(m.render().tree).onChange(builder(m.render().tree).initialDrafts, [ISSUE]);
     await next(m);
@@ -394,7 +461,7 @@ describe("multi-stage submit path", () => {
   it("derives Tournament.type from stage 0 and Tournament.rounds from the stage sum — the review shows what is posted", async () => {
     const m = await multiStageAtReview("SWISS");
     const drafts = draftsOf(m);
-    for (let i = 0; i < 2; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     // The form's type / rounds lag behind the pipeline (drafts converted on
     // re-entry, a preset applied, a card reordered).
     form.current!.setValue("type", "WAM");
@@ -423,7 +490,7 @@ describe("multi-stage submit path", () => {
     const m = mountWizard();
     typeStep(m.render().tree).selectType("ROUND_ROBIN");
     form.current!.setValue("name", "Example Open");
-    for (let i = 0; i < 4; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     expect(review(m.render().tree).pipeline).toBeUndefined();
     apiFetch.mockResolvedValue(created());
     submit(m);
@@ -435,7 +502,7 @@ describe("multi-stage submit path", () => {
   it("creates the tournament first and only then writes the stages, then opens it", async () => {
     const m = await multiStageAtReview();
     const drafts = draftsOf(m);
-    for (let i = 0; i < 2; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     apiFetch.mockResolvedValue(created("t-7"));
     submitStagePipeline.mockResolvedValue({ ok: true, issues: [] });
     submit(m);
@@ -450,7 +517,7 @@ describe("multi-stage submit path", () => {
   it("keeps the arbiter on the builder with the server's issues when stages fail", async () => {
     const m = await multiStageAtReview();
     const drafts = draftsOf(m);
-    for (let i = 0; i < 2; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     apiFetch.mockResolvedValue(created());
     submitStagePipeline.mockResolvedValue({ ok: false, issues: [ISSUE], errorMessage: "Stufe 2 fehlt." });
     submit(m);
@@ -504,7 +571,7 @@ describe("resumable submit (M1)", () => {
     submit(m);
     await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith("kaputt"));
     expect(builder(m.render().tree).serverIssues).toHaveLength(1);
-    for (let i = 0; i < 2; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     expect(currentStep(m.render().tree)).toBe("review");
     return m;
   }
@@ -524,7 +591,7 @@ describe("resumable submit (M1)", () => {
     submitStagePipeline.mockResolvedValueOnce({ ok: false, issues: [], errorMessage: "noch kaputt" });
     submit(m);
     await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith("noch kaputt"));
-    for (let i = 0; i < 2; i++) await next(m);
+    for (let i = 0; i < 3; i++) await next(m);
     submitStagePipeline.mockResolvedValueOnce({ ok: true, issues: [] });
     submit(m);
     await vi.waitFor(() => expect(router.push).toHaveBeenCalledWith("/tournaments/t-first"));
@@ -591,7 +658,6 @@ describe("stale drafts across a type switch (M2)", () => {
 
 /** Jump back to the type step and return the tree. */
 function stepBack(m: Mounted): Tree {
-  const stepper = findOne(m.render().tree, byType(Stepper)).props as { onStepClick: (i: number) => void };
-  stepper.onStepClick(0);
+  toStep(m, "type");
   return m.render().tree;
 }

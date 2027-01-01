@@ -42,7 +42,7 @@ function persist(chess960Mode: string) {
   return inTx((tx) =>
     persistFullRegenerate(tx, {
       tournament: { id: "t1", chess960: true, chess960Mode } as unknown as Tournament,
-      round: { id: "r2" },
+      round: { id: "r2", roundNumber: 2, pairingSystem: null },
       plan,
     }),
   );

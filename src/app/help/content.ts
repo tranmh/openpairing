@@ -365,7 +365,7 @@ export const contentDe: HelpContent = {
         {
           title: "Vorrunde und Endrunde in einem Turnier",
           content:
-            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — Sie müssen also nicht zwischen zwei Turnierseiten wechseln. Nach einer Gruppenphase können auch mehrere Endrunden gleichzeitig laufen, zum Beispiel Endrunde A und Endrunde B. Jede hat dann ihre eigene Seite; eine Leiste oben auf der Turnierseite führt zu den anderen Stufen.",
+            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — Sie müssen also nicht zwischen zwei Turnierseiten wechseln. Nach einer Gruppenphase können auch mehrere Endrunden gleichzeitig laufen, zum Beispiel Endrunde A und Endrunde B. Eine Leiste oben auf der Turnierseite führt zu den Stufen; in der Turnierliste steht das Turnier nur einmal. Nach dem Ende zeigt 'Abschlusstabelle' alle Teilnehmer mit ihrem Platz im ganzen Turnier. Sobald die zweite Stufe begonnen hat, ist keine Anmeldung mehr möglich.",
           badges: ["1 Turnier", "mehrere Stufen"],
         },
         {
@@ -1190,7 +1190,7 @@ export const contentDe: HelpContent = {
         {
           title: "Pipeline im Assistenten anlegen",
           content:
-            "Setzen Sie im ersten Schritt des Assistenten den Haken bei den weiteren Stufen. Nach dem Erstellen öffnet sich der Reiter 'Stufen'; er lässt sich auch bei jedem anderen Turnier nutzen. Dort legen Sie beliebig viele Endrunden an, jede mit eigenem Namen und Format. Jede Endrunde ist ein eigenes, verknüpftes Turnier: Rundenzahl, Partien pro Begegnung, Bedenkzeit und Feinwertung stellen Sie in ihren Einstellungen ein, bis ihre erste Runde existiert, und Sie veröffentlichen sie einzeln. Unter 'Wer kommt wohin' ordnen Sie jeden Platz einer Endrunde zu oder lassen ihn ausscheiden, bei Gruppen zählt der Platz in jeder Gruppe. Lücken und Überschneidungen werden gemeldet. Ist die Vorrunde beendet, prüfen Sie die Vorschau, verschieben bei Bedarf jemanden von Hand und klicken auf 'Teilnehmer übernehmen'. Plätze, die Sie nicht nennen, scheiden aus. Während die Vorrunde läuft, zeigt eine Vorschau, wer nach dem jetzigen Stand in welche Endrunde käme.",
+            "Im Assistenten öffnen Sie unter 'Modus und Stufen' den Bereich 'Weitere Stufen' und legen dort Gruppen, Endrunden und die Regeln fest. Bei jedem bestehenden Turnier geht das auf der Seite 'Stufen'. Alle Stufen gehören zu einem Turnier mit einer Adresse; Rundenzahl, Formate, Bedenkzeit und Feinwertung einer Endrunde ändern Sie, bis ihre erste Runde existiert. Mehrere Endrunden können gleichzeitig laufen. Unter 'Wer kommt wohin' ordnen Sie Plätze zu, auch 'bis zum Ende' oder 'nur die besten', etwa alle Gruppenersten und die 10 besten Zweiten. Verglichen wird der Anteil der erreichten an den möglichen Punkten, deshalb dürfen die Gruppen verschieden groß sein; bei Gleichstand losen Sie oder entscheiden von Hand. Lücken und Überschneidungen werden gemeldet. Ist die Vorrunde beendet, prüfen Sie die Vorschau und klicken auf 'Teilnehmer übernehmen'. Plätze, die Sie nicht nennen, scheiden aus. Auch ein Schweizer System kann in Gruppen gespielt werden: Jede Gruppe wird für sich ausgelost und hat ihre eigene Tabelle.",
           badges: ["Assistent"],
         },
         {
@@ -1368,7 +1368,7 @@ export const contentDe: HelpContent = {
         {
           title: "Geführter Assistent",
           content:
-            "Neue Turniere legen Sie unter /tournaments/new in fünf Schritten an: Typ, Grunddaten, Format & Runden, Wertung & Rating, Prüfen & erstellen. Mit dem Haken für weitere Stufen auf dem Typ-Schritt kommen Sie nach dem Erstellen direkt zum Reiter 'Stufen'. Der Prüfen-Schritt zeigt genau das, was gespeichert wird.",
+            "Neue Turniere legen Sie unter /tournaments/new in fünf Schritten an: Grunddaten, Modus und Stufen, Formate und Gewichtung, Anmeldung, Zusammenfassung. Für ein einfaches Turnier genügen Name, Modus und Runden; alles Weitere ist eingeklappt. Unter 'Formate und Gewichtung' können Sie mehrere Formate einschalten, je Begegnung oder in Abschnitten von Runden. 'Automatisch fair' gibt jedem Format dasselbe Gewicht. Falsche Angaben werden sofort genannt, und beim Zurückgehen bleibt alles erhalten. Die Zusammenfassung zeigt den ganzen Ablauf; dort können Sie das Turnier auch als Entwurf speichern.",
           badges: ["5 Schritte"],
         },
         {
@@ -2324,7 +2324,7 @@ export const contentEn: HelpContent = {
         {
           title: "Qualifier and final in one tournament",
           content:
-            "Some tournaments run in several stages: first a qualifier (Swiss or round-robin groups), then a final stage as a knockout or a placement bracket. It still remains a single tournament with a single public address — you never have to switch between two tournament pages. After a group stage several finals can also run at the same time, for example final A and final B. Each then has a page of its own; a bar at the top of the tournament page leads to the other stages.",
+            "Some tournaments run in several stages: first a qualifier (Swiss or round-robin groups), then a final stage as a knockout or a placement bracket. It still remains a single tournament with a single public address — you never have to switch between two tournament pages. After a group stage several finals can also run at the same time, for example final A and final B. A bar at the top of the tournament page leads to the stages; the tournament list shows the tournament only once. After the end, 'Final table' shows every participant with their place in the whole tournament. Once the second stage has begun, nobody can register any more.",
           badges: ["1 tournament", "several stages"],
         },
         {
@@ -3149,7 +3149,7 @@ export const contentEn: HelpContent = {
         {
           title: "Authoring the pipeline in the wizard",
           content:
-            "On the wizard's first step, tick the box for further stages. After creating the tournament the 'Stages' tab opens; every other tournament has it too. There you set up any number of finals, each with its own name and format. Each final is a linked tournament of its own: you set rounds, games per match, time control and tiebreaks in its settings until its first round exists, and you publish it separately. Under 'Who goes where' you assign every place to a final or let it be eliminated; with groups the place counts in each group. Gaps and overlaps are reported. Once the qualifier is finished, check the preview, move someone by hand if needed, and click 'Transfer participants'. Places you do not name are eliminated. While the preliminary stage runs, a preview shows who would go to which final as things stand.",
+            "In the wizard, open 'Further stages' under 'System and stages' and set groups, finals and rules there. For an existing tournament, use the 'Stages' page. All stages belong to one tournament with one address; you can change a final's rounds, formats, time control and tiebreaks until its first round exists. Several finals can run at the same time. Under 'Who goes where' you assign places, also 'to the end' or 'only the best', such as all group winners and the 10 best runners-up. The share of points made out of points possible is compared, so the groups may differ in size; level entrants are decided by lot or by hand. Gaps and overlaps are reported. Once the first stage is finished, check the preview and click 'Transfer participants'. Places you do not name are eliminated. A Swiss can be played in groups too: each group is paired on its own and has its own table.",
           badges: ["Wizard"],
         },
         {
@@ -3327,7 +3327,7 @@ export const contentEn: HelpContent = {
         {
           title: "Guided wizard",
           content:
-            "New tournaments are created at /tournaments/new in five steps: type, basics, format & rounds, scoring & rating, review & create. With the box for further stages ticked on the type step, you land on the 'Stages' tab after creating the tournament. The review step shows exactly what will be saved.",
+            "New tournaments are created at /tournaments/new in five steps: basics, system and stages, formats and weights, registration, summary. A simple tournament needs only a name, a system and rounds; everything else is folded away. Under 'Formats and weights' you can turn on several formats, per pairing or in sections of rounds. 'Automatically fair' gives every format the same weight. Wrong entries are named at once, and nothing is lost when you go back. The summary shows the whole flow; there you can also save the tournament as a draft.",
           badges: ["5 steps"],
         },
         {

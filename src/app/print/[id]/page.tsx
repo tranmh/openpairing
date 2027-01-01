@@ -3,10 +3,13 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PrintView } from "@/components/hall/print-view";
 import { SlipsView } from "@/components/hall/slips-view";
+import { MatchSheet } from "@/components/match-format/match-sheet";
+import { PublicMatchView } from "@/components/match-format/public-match";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { loadPrintPairings, loadPrintStandings } from "@/lib/hall/load-print";
 import { loadPrintSlips } from "@/lib/hall/load-slips";
+import { loadPublicBracket, publicMatchOf } from "@/lib/knockout/load-public-bracket";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getTournamentMeta } from "@/lib/metadata/dashboard-meta";
 import { tournamentContexts } from "@/lib/metadata/tournament-meta";
@@ -20,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!(await getTournamentAccess(id))) return {};
   const t = await getTranslations("hall");
   const tournament = await getTournamentMeta(id);
-  return { title: buildPageTitle({ page: t(view === "standings" ? "printStandings" : view === "slips" ? "printSlips" : "printPairings"), contexts: tournament ? tournamentContexts(tournament) : [] }) };
+  return { title: buildPageTitle({ page: t(view === "standings" ? "printStandings" : view === "slips" ? "printSlips" : view === "match" ? "matchSheet" : "printPairings"), contexts: tournament ? tournamentContexts(tournament) : [] }) };
 }
 
 /**
@@ -33,9 +36,9 @@ export default async function PrintPage({ params, searchParams }: Props) {
   const { id } = await params;
   const { view, round: roundParam, category } = await searchParams;
   const session = await auth();
-  if (!session?.user?.id) redirect(`/login?next=${encodeURIComponent(`/print/${id}?view=${view === "standings" || view === "slips" ? view : "pairings"}`)}`);
+  if (!session?.user?.id) redirect(`/login?next=${encodeURIComponent(`/print/${id}?view=${view === "standings" || view === "slips" || view === "match" ? view : "pairings"}`)}`);
   if (!(await getTournamentAccess(id))) notFound();
-  const tournament = await db.tournament.findUniqueOrThrow({ where: { id }, select: { name: true } });
+  const tournament = await db.tournament.findUniqueOrThrow({ where: { id }, select: { name: true, isMatch: true } });
   const parsed = Number.parseInt(roundParam ?? "", 10);
   const round = parsed > 0 ? parsed : undefined;
 
@@ -46,6 +49,13 @@ export default async function PrintPage({ params, searchParams }: Props) {
   if (view === "slips") {
     const data = await loadPrintSlips(id, round);
     return data ? <SlipsView tournamentName={tournament.name} data={data} /> : <Nothing message="kiosk.noPairingsYet" />;
+  }
+  if (view === "match" && tournament.isMatch) {
+    return (
+      <MatchSheet tournamentName={tournament.name}>
+        <PublicMatchView match={publicMatchOf(await loadPublicBracket(id))} />
+      </MatchSheet>
+    );
   }
   const data = await loadPrintPairings(id, round);
   return data ? <PrintView tournamentName={tournament.name} content={{ view: "pairings", data }} /> : <Nothing message="kiosk.noPairingsYet" />;

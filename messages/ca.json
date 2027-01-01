@@ -283,7 +283,8 @@
     "surveyAlready": "Aquesta persona ja ha respost.",
     "surveyNotYours": "Només poden respondre els participants del torneig.",
     "surveyFixed": "Ja hi ha respostes. Les preguntes ja no es poden canviar.",
-    "surveyTooFew": "Els resultats estan disponibles a partir de {min} respostes."
+    "surveyTooFew": "Els resultats estan disponibles a partir de {min} respostes.",
+    "registrationStageStarted": "La segona fase ha començat; ja no és possible inscriure's."
   },
   "errorPage": {
     "title": "Alguna cosa ha anat malament",
@@ -859,7 +860,8 @@
     "swiss": "Sistema suís",
     "roundRobin": "Lliga",
     "swissTeams": "Equips sistema suís",
-    "rrTeams": "Lliga per equips"
+    "rrTeams": "Lliga per equips",
+    "MATCH": "Matx 1 contra 1"
   },
   "timeControlType": {
     "STANDARD": "Estàndard",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Totes les places estan ocupades. Us podeu apuntar a la llista d'espera; ara esperen: {count}. Si queda una plaça lliure, l'obteniu automàticament i rebeu un correu.",
     "waitlistPlace": "Sou a la llista d'espera, posició {place}.",
     "joinWaitlist": "Apuntar-se a la llista d'espera",
-    "promotionMailFailed": "Té plaça, però el correu a {email} no s'ha lliurat. Aviseu la persona vosaltres mateixos."
+    "promotionMailFailed": "Té plaça, però el correu a {email} no s'ha lliurat. Aviseu la persona vosaltres mateixos.",
+    "stageStartedHint": "La inscripció està tancada: ha començat la fase següent del torneig."
   },
   "profileClaim": {
     "pageTitle": "Reclama el perfil",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} dies",
       "hint": "Puntuació guanyada en els últims {days} dies: {previous} → {current}. Vés al rànquing de majors variacions."
-    }
+    },
+    "tabs": {
+      "label": "Seccions del perfil",
+      "statistics": "Estadístiques"
+    },
+    "placeColumn": "Lloc",
+    "pointsColumn": "Punts",
+    "placeOf": "{place} de {total}",
+    "placeInGroup": "{place} de {total} a {group}",
+    "placeTeam": "Equip: {place} de {total}",
+    "running": "encara en curs",
+    "gamesHint": "Totes les partides confirmades amb les jugades registrades.",
+    "noGames": "Encara no hi ha partides per reproduir.",
+    "noMatchingGames": "Cap partida coincideix amb aquests filtres.",
+    "all": "Tots",
+    "opponentFilter": "Adversari",
+    "colourFilter": "Color",
+    "formatFilter": "Format",
+    "resultColumn": "Resultat",
+    "filter": "Filtra",
+    "resetFilter": "Reinicia els filtres",
+    "replay": "Reprodueix la partida",
+    "backToList": "Tornar a la llista",
+    "allPgn": "{count, plural, one {# partida} other {# partides}} en PGN"
   },
   "playerCompare": {
     "title": "Comparació de jugadors",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Ja s’ha jugat un desempat. El nombre de partides no es pot canviar.",
     "koGamesPlayed": "Una partida posterior a la {games} ja té resultat. Primer esborreu-lo.",
     "koSplitNeedsTwoPerBracket": "Cada quadre necessita almenys dos jugadors per començar. Canvieu la divisió o feu que tothom comenci al quadre superior.",
-    "bracketStartsLocked": "La divisió és fixa des que es va aparellar la ronda 1."
+    "bracketStartsLocked": "La divisió és fixa des que es va aparellar la ronda 1.",
+    "matchNeedsTwoPlayers": "Un matx 1 contra 1 té exactament dos jugadors.",
+    "matchSectionsConfirm": "Aquest matx ja té resultats. Unes altres seccions poden canviar el marcador i el guanyador. Els resultats es conserven. Voleu continuar?",
+    "encounterSectionsCount": "Les seccions han de sumar tantes partides com un enfrontament.",
+    "encounterSectionsPlayed": "Una partida que desapareixeria ja té resultat.",
+    "noFormatGames": "No hi ha partides en aquest ritme per a un fitxer de valoració.",
+    "swissGroupMissing": "{count, plural, one {# persona encara no és} other {# persones encara no són}} en cap grup: {names}. Assigneu-les a la pàgina «Fases».",
+    "swissGroupTooSmall": "{group} té menys de dos participants. Canvieu el repartiment a la pàgina «Fases».",
+    "roundPhasesLockedAfterRound1": "Ja existeix una ronda, per això les seccions amb format propi són fixes."
   },
   "stagesApi": {
     "arbiterMustResolve": "Els participants al límit de classificació estan igualats en punts i en tots els desempats. Trieu els classificats manualment.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Suggeriment: {rounds} rondes per a {players} participants",
     "step": {
       "type": {
-        "label": "Tipus",
-        "title": "Tipus de torneig",
-        "subtitle": "Trieu el format. Determina la resta de la configuració."
+        "label": "Mode i fases",
+        "title": "Mode i fases",
+        "subtitle": "Trieu com es juga. Per a un torneig senzill n'hi ha prou amb el mode i les rondes."
       },
       "basics": {
         "label": "Bàsic",
@@ -4671,14 +4705,19 @@
         "subtitle": "Com es programen les partides."
       },
       "scoring": {
-        "label": "Puntuació",
-        "title": "Punts i puntuació",
-        "subtitle": "Punts, base d’aparellament i puntuació."
+        "label": "Formats i pesos",
+        "title": "Formats i pesos",
+        "subtitle": "Normalment totes les partides tenen el mateix format. Si cal, activeu aquí diversos formats."
       },
       "review": {
-        "label": "Revisió",
-        "title": "Revisa i crea",
-        "subtitle": "Comproveu l’essencial i creeu el torneig."
+        "label": "Resum",
+        "title": "Resum",
+        "subtitle": "Reviseu tot el desenvolupament i creeu el torneig."
+      },
+      "registration": {
+        "label": "Registre",
+        "title": "Registre",
+        "subtitle": "Decidiu si els jugadors es poden inscriure en línia."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Tots contra tots entre equips en diversos taulers.",
       "WAM": "Torneig per grups puntuat en diversos taulers.",
       "KNOCKOUT": "Quadre d’eliminació simple o doble per a jugadors.",
-      "KNOCKOUT_TEAM": "Quadre d’eliminació simple entre equips."
+      "KNOCKOUT_TEAM": "Quadre d’eliminació simple entre equips.",
+      "MATCH": "Un matx entre dos jugadors a diverses partides, també amb diversos ritmes."
     },
-    "moreStages": "Hi haurà més fases, per exemple finals després d'una fase de grups. Les configureu després de crear el torneig."
+    "saveDraft": "Desar com a esborrany",
+    "draftSaved": "L'esborrany s'ha desat i no és públic. Publiqueu-lo a la configuració, a «Visibilitat».",
+    "restored": "Les vostres últimes dades encara hi són.",
+    "startOver": "Torna a començar",
+    "advanced": "Configuració avançada",
+    "fixFirst": "Corregiu primer les dades marcades.",
+    "stagesPartly": "El torneig s'ha creat, però no s'han pogut desar totes les fases. Reviseu-les aquí.",
+    "stages": {
+      "title": "Més fases",
+      "hint": "Després de la primera fase hi pot haver una o més finals, també alhora. La seva configuració, com ara formats propis, es canvia a la pàgina «Fases» després de crear el torneig.",
+      "add": "Afegir una final",
+      "defaultName": "Final {letter}",
+      "groups": "Nombre de grups a la primera fase (1 = sense grups)",
+      "remove": "Elimina {name}"
+    },
+    "flow": {
+      "title": "Desenvolupament",
+      "first": "Primera fase",
+      "only": "Torneig",
+      "groups": "{count} grups",
+      "advance": "Qui hi arriba: {who}",
+      "places": "lloc {places}",
+      "placesInGroup": "lloc {places} de cada grup",
+      "best": "els {count} millors al lloc {places}, comparant tots els grups",
+      "fromPlace": "{from} fins al final",
+      "restOut": "Tots els altres queden eliminats després de la primera fase."
+    },
+    "registrationOff": "Sense inscripció en línia",
+    "registrationOn": "Inscripció en línia oberta",
+    "registrationUntil": "fins al {date}",
+    "registrationMax": "com a màxim {count}",
+    "error": {
+      "name": "Poseu un nom al torneig.",
+      "dateTo": "El final és abans del començament. Canvieu una de les dates.",
+      "rounds": "Indiqueu un nombre de rondes d'1 a 99.",
+      "boardCount": "Indiqueu un nombre enter d'almenys 1.",
+      "registrationDeadline": "Aquest termini d'inscripció no és una data vàlida.",
+      "registrationMaxPlayers": "Indiqueu un nombre enter d'almenys 1 o deixeu el camp buit.",
+      "federation": "Indiqueu el país amb tres lletres, per exemple GER.",
+      "points": "Indiqueu un nombre de punts entre 0 i 1.",
+      "other": "Aquesta dada no és correcta. Reviseu-la."
+    },
+    "issue": {
+      "stageName": "Cada final necessita un nom.",
+      "ruleRange": "En una regla falta un lloc, o el segon lloc és anterior al primer.",
+      "overlap": "El lloc {places} està assignat a dues finals. Cada lloc només pot aparèixer una vegada.",
+      "groupRange": "Són possibles d'1 a 26 grups.",
+      "stageUnused": "Encara no està decidit qui arriba a «{stage}». Afegiu una regla.",
+      "tooManyRounds": "Amb {players} participants per classificació hi ha com a màxim {max} rondes sense repetir cap aparellament. N'heu planificat {rounds}.",
+      "groupsTooSmall": "{players} participants en {groups} grups són massa pocs: cada grup en necessita almenys dos.",
+      "maxBelowPlaces": "La inscripció està limitada a {max}, però les regles indiquen {places} llocs.",
+      "deadlineAfterStart": "El termini d'inscripció és posterior al començament. La inscripció acaba sempre amb el primer aparellament."
+    }
   },
   "publicExport": {
     "export": "Exporta JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} ja té una ronda, i el seu calendari compta {team}: un equip es mou entre divisions només abans que qualsevol tingui una ronda. Suprimeix primer les rondes o retira l'equip (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} no és cap altra divisió de la mateixa temporada de lliga (un torneig per equips de la temporada, no una còpia de prova): {team} no es pot moure allà.",
       "ENCOUNTER_SETTINGS_LOCKED": "Ja hi ha una ronda, de manera que la configuració de diverses partides per ronda és fixa.",
-      "KO_RESULT_RECALCULATE": "Un matx de la ronda {roundNumber} té un altre guanyador. En depenen matxs ja jugats: {matches}"
+      "KO_RESULT_RECALCULATE": "Un matx de la ronda {roundNumber} té un altre guanyador. En depenen matxs ja jugats: {matches}",
+      "ROUND_PHASES_LOCKED": "Ja existeix una ronda, per això les seccions amb format propi són fixes."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "El torneig es reobre i torna a aparèixer com a en curs; després s'aparella la ronda següent.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Perdut per pèrdua en la retirada (§ 8 (2))"
   },
   "encounter": {
-    "title": "Partides per ronda",
+    "title": "Diverses partides per enfrontament",
     "games": "Partides per enfrontament",
     "gamesHelp": "1 = una partida per ronda, com sempre. De 2 a {max}, els dos adversaris juguen diverses partides a cada ronda.",
     "mode": "Mode de l’enfrontament",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Al millor de N: acaba quan l’enfrontament està decidit",
     "drawsAllowed": "Taules permeses",
     "scoring": "Puntuació a la classificació",
-    "scoring_GAMES": "Cada partida dona punts",
-    "scoring_MATCH": "Només el resultat global dona punts",
+    "scoring_GAMES": "Punts de partida: cada partida compta, amb el seu pes",
+    "scoring_MATCH": "Punts de matx: només compta el resultat total",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Resultat global; en cas d’empat, primer la diferència de partides",
     "pointsWin": "Punts per victòria",
     "pointsDraw": "Punts per taules",
@@ -7915,7 +8008,9 @@
     "withResults": "Imprimeix els resultats introduïts",
     "place": "Classificació",
     "printSlips": "Imprimeix els fulls de tauler",
-    "slipsNone": "Aquesta ronda no té cap aparellament per a un full de tauler."
+    "slipsNone": "Aquesta ronda no té cap aparellament per a un full de tauler.",
+    "matchResult": "Resultat total",
+    "matchSheet": "Full del matx"
   },
   "clubRating": {
     "title": "Elo del club",
@@ -8036,12 +8131,12 @@
     "otherKind": "Després d'un torneig per equips només pot venir un torneig per equips, i després d'un d'individual, un d'individual.",
     "notFinished": "Aquesta fase encara no ha acabat. La vista prèvia mostra la classificació actual.",
     "changedMeanwhile": "Mentrestant ha canviat alguna cosa. Reviseu la vista prèvia de nou.",
-    "intro": "Creeu el que ve després d'aquest torneig, per exemple la final A i la final B. Cada fase té la seva configuració i els seus aparellaments i es pot canviar fins que comenci.",
+    "intro": "Afegiu el que ve després d'aquesta fase, per exemple les finals A i B. Totes les fases pertanyen al mateix torneig i comparteixen una pàgina. Cada fase té la seva configuració i els seus aparellaments i es pot canviar fins que comença.",
     "groupCount": "Nombre de grups (1 = sense grups)",
     "namePlaceholder": "Final A",
     "addStage": "Afegeix una fase",
     "started": "Començada",
-    "deleteStage": "La fase s'elimina amb la seva configuració.",
+    "deleteStage": "La fase s'elimina amb la seva configuració, igual que les fases posteriors.",
     "rules": "Qui va on",
     "rulesHint": "Indiqueu només els llocs que passen. Tots els altres queden eliminats. Amb grups, compta el lloc dins de cada grup.",
     "placeFrom": "Lloc",
@@ -8062,7 +8157,36 @@
     "nextStage": "Fase següent",
     "expected": "Participants previstos",
     "expectedHint": "Així quedaria la fase segons la classificació actual de «{stage}». Cada resultat encara ho pot canviar.",
-    "expectedFixed": "Els participants són definitius. La ronda 1 encara no s’ha aparellat."
+    "expectedFixed": "Els participants són definitius. La ronda 1 encara no s’ha aparellat.",
+    "firstStage": "Primera fase",
+    "running": "en curs",
+    "finalTable": "Classificació final",
+    "toEnd": "fins al final",
+    "onlyBest": "només els millors",
+    "all": "tots",
+    "bestHint": "Amb «només els millors» compareu un lloc entre tots els grups, per exemple els 10 millors segons. Les regles es poden combinar.",
+    "comparisonHint": "Es compara la proporció de punts obtinguts sobre els possibles i després els desempats. Places a la fase següent: {count}.",
+    "pointsOfPossible": "Punts / possibles",
+    "notComparable": "No compta perquè no és comparable entre els grups: {tiebreaks}",
+    "drawHint": "Empat pels últims llocs. Feu un sorteig o indiqueu a sota a mà qui passa després d'un desempat.",
+    "drawLots": "Sortejar",
+    "bestOfPlace1": "Millors primers de grup",
+    "bestOfPlace2": "Millors segons de grup",
+    "bestOfPlace3": "Millors tercers de grup",
+    "bestOfPlaces": "Millors al lloc {places}",
+    "finalTableHint": "Tots els participants amb el lloc obtingut en tot el torneig: primer les finals per ordre dels llocs en joc i després els eliminats a la primera fase.",
+    "pointsThere": "Punts obtinguts",
+    "groupMode": "Repartiment",
+    "groupModes": {
+      "STRENGTH": "Per puntuació Elo (els més forts al grup A)",
+      "MIXED": "Barrejats, amb força igual",
+      "MANUAL": "A mà"
+    },
+    "swissGroupsHint": "Cada grup s'aparella per separat i té la seva classificació. Els grups queden fixats amb el primer aparellament; fins llavors, el repartiment segueix la llista de participants. Moure algú el converteix en un repartiment a mà.",
+    "groupOpen": "{count, plural, one {# persona encara no és} other {# persones encara no són}} en cap grup. La ronda 1 es pot aparellar quan tothom tingui un grup.",
+    "groupTooSmall": "Massa pocs participants: {groups}. Cada grup en necessita almenys dos.",
+    "groupTooFewForRounds": "{groups}: massa pocs adversaris per a {rounds} rondes. Planifiqueu menys rondes o grups més grans.",
+    "withoutGroup": "Sense grup"
   },
   "waitlist": {
     "title": "Llista d'espera",
@@ -8523,5 +8647,108 @@
     "answer": "Resposta",
     "count": "Nombre",
     "export": "Baixa com a CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Estàndard",
+    "RAPID": "Ràpid",
+    "BLITZ": "Blitz",
+    "title": "Matx 1 contra 1",
+    "hint": "Les seccions es juguen en aquest ordre. Els colors s’alternen durant tot el matx.",
+    "several": "Diversos ritmes en un matx",
+    "section": "Secció {n}",
+    "format": "Ritme",
+    "games": "Partides",
+    "weight": "Pes",
+    "weightHelp": "El pes és el factor amb què cada punt de partida compta al matx. Introduïu sempre el resultat normal.",
+    "add": "Afegeix una secció",
+    "remove": "Elimina la secció {n}",
+    "unreadable": "El ritme de joc no es pot llegir. Escriviu per exemple 15+10.",
+    "otherFormat": "{minutes} minuts per jugador compten com a {format}, no com el ritme triat.",
+    "tooShort": "{minutes} minuts per jugador són massa pocs fins i tot per a blitz. Aquestes partides no es valoren.",
+    "firstWhite": "Blanques a la partida 1",
+    "first": "Núm. 1 de la llista inicial",
+    "second": "Núm. 2 de la llista inicial",
+    "draw": "Sorteig",
+    "level": "En cas d’empat",
+    "levelDraw": "El matx acaba en empat",
+    "drawn": "Empat",
+    "wins": "{name} guanya",
+    "afterTiebreak": "{name} guanya al desempat",
+    "oneFormat": "Un sol ritme",
+    "edit": "Ritmes",
+    "encounterTitle": "Ritmes de les partides d’un enfrontament",
+    "allFormats": "Tots els ritmes",
+    "files": "Fitxers de valoració per ritme",
+    "filesIntro": "Cada fitxer conté només les partides d’un ritme, amb resultats sense pes i el rating d’aquell ritme. Les incompareixences, l’Armageddon i les partides de desempat no hi són.",
+    "noFiles": "Encara no hi ha partides per a un fitxer de valoració.",
+    "download": "Baixa",
+    "unrated": "Sense rating FIDE en aquest ritme: {names}. La FIDE només valora un matx si tots dos jugadors en tenen.",
+    "waiver": "S’ha demanat una excepció a la FIDE",
+    "waiverHelp": "Partides jugades després de decidir-se un matx: {count}. La FIDE només les valora si s’ha demanat abans. Sense la marca no surten al fitxer.",
+    "zip": "Tot en ZIP",
+    "start": "Comença el matx",
+    "finish": "Acaba el matx",
+    "nextGame": "Ves al desempat",
+    "player": "Jugador {n}",
+    "rounds": "Rondes",
+    "fair": "Equilibri automàtic",
+    "fairHelp": "Així cada format pesa igual: el nombre més alt de partides d'un format ({most}) es divideix pel nombre de partides del format. Després podeu ajustar els valors.",
+    "fairApplied": "Aplicat"
+  },
+  "roundPhases": {
+    "title": "Seccions amb format propi",
+    "several": "Jugar les rondes en diversos formats",
+    "hint": "Les seccions van una darrere l'altra, per exemple 5 rondes de ràpides i després 5 de llampec. Cada secció té la seva classificació. A la classificació general els seus punts compten multiplicats pel pes, i només aquesta decideix qui passa.",
+    "lastSection": "L'última secció dura fins al final, encara que es juguin més rondes de les indicades aquí.",
+    "pairing": "Aparellament a partir de la segona secció",
+    "pairing_overall": "Segons la classificació general",
+    "pairing_restart": "Cada secció comença de zero",
+    "pairingHelp": "En tots dos casos, els jugadors que ja s'han enfrontat no es tornen a aparellar mentre hi hagi altres aparellaments.",
+    "lockedHint": "Ja existeix una ronda, per això les seccions són fixes.",
+    "issue_rounds": "Les seccions tenen més rondes que el torneig. Augmenteu el nombre de rondes o escurceu una secció.",
+    "issue_encounter": "Les seccions amb format propi no es poden combinar amb diverses partides per enfrontament. Definiu-hi els formats de l'enfrontament.",
+    "issue_fideMode": "El mode FIDE té un sol ritme de joc per a totes les rondes.",
+    "issue_acceleration": "Les seccions amb format propi no es poden combinar amb l'aparellament accelerat.",
+    "issue_onlinePlay": "El joc en línia té un sol ritme per a totes les rondes i no es pot combinar amb seccions.",
+    "range": "Rondes {from}–{to}",
+    "rangeOne": "Ronda {from}",
+    "overall": "Classificació general",
+    "tables": "Classificacions de les seccions",
+    "tablesHint": "Cadascuna d'aquestes classificacions només compta les rondes de la seva secció, sense pes. Només la classificació general decideix qui passa.",
+    "overallHint": "Classificació general amb punts ponderats: {formats}."
+  },
+  "clubJoin": {
+    "request": "Demanar l'ingrés",
+    "message": "Missatge al club (opcional)",
+    "sent": "Sol·licitud enviada",
+    "sentAt": "Enviada el {date}. Rebreu un missatge quan el club hagi decidit.",
+    "withdraw": "Retirar la sol·licitud",
+    "member": "Sou membre d'aquest club.",
+    "declined": "La vostra última sol·licitud va ser rebutjada. En podeu fer una altra.",
+    "signIn": "Inicieu la sessió per demanar l'ingrés",
+    "noManager": "Aquest club encara no té cap responsable aquí, per això no podeu demanar l'ingrés.",
+    "title": "Sol·licituds d'ingrés",
+    "open": "{count, plural, one {# sol·licitud d’ingrés oberta} other {# sol·licituds d’ingrés obertes}}",
+    "accept": "Acceptar",
+    "decline": "Rebutja",
+    "asMember": "Admetre com a",
+    "newMember": "Membre nou",
+    "errors": {
+      "closed": "Aquesta sol·licitud ja no està oberta. S'ha retirat o ja s'ha decidit.",
+      "pending": "Ja heu enviat una sol·licitud a aquest club.",
+      "member": "Ja sou membre d'aquest club.",
+      "tooMany": "Heu enviat moltes sol·licituds en poc temps. Torneu-ho a provar més tard.",
+      "memberTaken": "Aquest membre ja està vinculat a un compte. Trieu-ne un altre."
+    },
+    "mail": {
+      "requestSubject": "{name} vol ingressar a {club}",
+      "requestBody": "Accepteu o rebutgeu la sol·licitud a la gestió de membres del club.",
+      "requestButton": "Veure la sol·licitud",
+      "acceptedSubject": "Ara sou membre de {club}",
+      "acceptedBody": "{club} ha acceptat la vostra sol·licitud d'ingrés.",
+      "acceptedButton": "Anar al club",
+      "declinedSubject": "La vostra sol·licitud d'ingrés a {club}",
+      "declinedBody": "{club} ha rebutjat la vostra sol·licitud d'ingrés."
+    }
   }
 }

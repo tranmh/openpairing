@@ -26,7 +26,7 @@ import { DuplicateRegistrationError, isSameEntrant, loadEntrantIdentities } from
 import { checkRequirements } from "@/lib/registration/fide-check";
 import { hasOverlongText, requirementRefusal, stateRefusal } from "@/lib/registration/refusal";
 import { requiredFields } from "@/lib/registration/requirements";
-import { countEntrants, registrationState } from "@/lib/registration/state";
+import { countEntrants, loadStageLock, registrationState } from "@/lib/registration/state";
 import { generateToken, hashToken } from "@/lib/magic-link";
 import { lockTournamentRow } from "@/lib/rounds/lock";
 import { feeSettings, quoteFee } from "@/lib/fees/tiers";
@@ -62,7 +62,7 @@ export const POST = route<Params>(
     }
     // Finished, started, closed or past the deadline; a full field is checked
     // with the number of players below.
-    const state = registrationState({ ...tournament, registrationMaxPlayers: null }, 0);
+    const state = registrationState({ ...tournament, registrationMaxPlayers: null, stageLock: await loadStageLock(db, tournament.id) }, 0);
     if (state !== "open") return stateRefusal(state);
 
     const url = new URL(request.url);
@@ -230,7 +230,7 @@ export const POST = route<Params>(
         const at = new Date();
         const entrants = current ? await countEntrants(tx, current) : 0;
         const waiting = (await loadWaiting(tx, tournament.id)).length;
-        let now = current ? registrationState(current, entrants, at, enriched.length) : "closed";
+        let now = current ? registrationState({ ...current, stageLock: await loadStageLock(tx, current.id) }, entrants, at, enriched.length) : "closed";
         // Nobody overtakes the waiting list: whoever waits comes first.
         if (now === "open" && waiting > 0 && current!.registrationMaxPlayers != null) now = "full";
         if (now !== "open" && !(now === "full" && joinWaitlist)) throw new NotOpenError(now);

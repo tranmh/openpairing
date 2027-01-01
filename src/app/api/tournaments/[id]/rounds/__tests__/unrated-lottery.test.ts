@@ -72,12 +72,14 @@ const stageUpdate = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
     stage: {
       findMany: (...a: unknown[]) => stageFindMany(...a),
       update: (...a: unknown[]) => stageUpdate(...a),
     },
     // Only read for round-robin systems (the non-Swiss guard test).
-    stageGroup: { findMany: vi.fn(async () => []) },
+    stageGroup: { findMany: vi.fn(async () => []), count: async () => 0 },
     tournament: { findUnique: (...a: unknown[]) => tournamentFindUnique(...a) },
     round: {
       findFirst: (...a: unknown[]) => roundFindFirst(...a),

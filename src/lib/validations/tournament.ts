@@ -1,3 +1,5 @@
+import { roundPhasesSchema } from "./round-phases";
+import { ROUND_PHASE_ISSUES, roundPhaseIssues } from "@/lib/round-phases/phases";
 import { isAccommodationsText } from "@/lib/accommodation/schema";
 import { isTiersText } from "@/lib/fees/tiers";
 import { REGISTRATION_FIELDS } from "@/lib/registration/requirements";
@@ -18,6 +20,8 @@ import { ENCOUNTER_ISSUES, encounterIssues } from "@/lib/encounter/settings";
 import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
 import { MAX_KO_GAMES, ROUND_GAMES_KEY } from "@/lib/knockout/round-games";
 import { MIN_PER_BRACKET } from "@/lib/knockout/split-start";
+import { MATCH_FIRST_WHITE, sectionsTotal } from "@/lib/match-format/sections";
+import { koRoundSectionsSchema, matchSectionsSchema } from "./match-sections";
 
 // Date inputs arrive as strings (date / datetime-local inputs or API JSON) and
 // are converted with `new Date(...)` in toTournamentDbData. An unparseable
@@ -251,7 +255,8 @@ export const tournamentFormObject = z.object({
   onlineBaseMinutes: onlineSettingsSchema.shape.onlineBaseMinutes.optional(),
   onlineIncrementSeconds: onlineSettingsSchema.shape.onlineIncrementSeconds.optional(),
   onlineChatEnabled: onlineSettingsSchema.shape.onlineChatEnabled.optional(),
-  // Encounters: several games per round of an individual Swiss
+  // Encounters: several games per pairing of an individual
+  // Swiss, round robin or WAM
   // (docs/plans/swiss-encounters.md). 1 = one game, everything below unused;
   // the cross-field rules are in `encounterIssues`, the lock once a round
   // exists is a settings lock (settings-locks.ts).
@@ -273,7 +278,7 @@ export const tournamentFormObject = z.object({
   koGamesPerMatch: z.number().int().min(1).max(6).optional(),
   koSeedingMethod: z.enum(["BY_RATING", "RANDOM", "MANUAL"]).optional(),
   koThirdPlaceMatch: z.boolean().optional(),
-  koTiebreakPolicy: z.enum(["MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL"]).optional(),
+  koTiebreakPolicy: z.enum(["MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL", "DRAW"]).optional(),
   koTiebreakRapidTime: z.string().min(1).max(32).optional(),
   koTiebreakBlitzTime: z.string().min(1).max(32).optional(),
   koTiebreakArmageddonWhiteTime: z.string().min(1).max(32).optional(),
@@ -282,6 +287,14 @@ export const tournamentFormObject = z.object({
   // Black in the Armageddon (docs/plans/knockout-live-tree.md).
   koRoundGames: koRoundGamesSchema.nullable().optional(),
   koPlayAllGames: z.boolean().optional(),
+  // A 1-against-1 match and the sections of a match (docs/plans/match-formats.md).
+  isMatch: z.boolean().optional(),
+  matchFirstWhite: z.enum(MATCH_FIRST_WHITE).optional(),
+  matchSections: matchSectionsSchema.nullable().optional(),
+  koRoundSections: koRoundSectionsSchema.nullable().optional(),
+  encounterSections: matchSectionsSchema.nullable().optional(),
+  // Sections of rounds with their own format and weight.
+  roundPhases: roundPhasesSchema.nullable().optional(),
   // Double elimination: false = part of the field starts in the lower bracket,
   // as many as set below (both null: half and half).
   koAllStartUpper: z.boolean().optional(),
@@ -464,6 +477,20 @@ export function refineTournamentForm(
       });
     }
   }
+  // A 1-against-1 match: one final of two players, made of its sections.
+  if (data.isMatch) {
+    if (!isSystem(data.type, "KNOCKOUT") || data.koBracketFormat === "DOUBLE_ELIMINATION") {
+      ctx.addIssue({ code: "custom", path: ["isMatch"], message: "A 1-against-1 match is a single knockout match of two players" });
+    }
+    if (!data.matchSections) {
+      ctx.addIssue({ code: "custom", path: ["matchSections"], message: "A 1-against-1 match needs at least one section" });
+    }
+  } else if (data.koTiebreakPolicy === "DRAW") {
+    ctx.addIssue({ code: "custom", path: ["koTiebreakPolicy"], message: "Only a 1-against-1 match can end level" });
+  }
+  if (data.encounterSections && sectionsTotal(data.encounterSections) !== (data.encounterGames ?? 1)) {
+    ctx.addIssue({ code: "custom", path: ["encounterSections"], message: "The sections must have as many games as an encounter" });
+  }
   // KNOCKOUT_TEAM is single elimination only, RR_TEAM has the standard and
   // the manual round robin only (src/lib/team/system-options.ts, altbach-day
   // FINDING-17 / FINDING-18): refused here instead of at round generation.
@@ -591,6 +618,9 @@ export function refineTournamentForm(
       path: [issue === "pointsOrder" ? "encounterPointsWin" : "encounterGames"],
       message: ENCOUNTER_ISSUES[issue],
     });
+  }
+  for (const issue of roundPhaseIssues(data)) {
+    ctx.addIssue({ code: "custom", path: ["roundPhases"], message: ROUND_PHASE_ISSUES[issue] });
   }
   // Vereinsschutz thresholds are meaningful only when clubProtection is on
   // — otherwise the user has saved dead config that silently does nothing.
@@ -741,6 +771,12 @@ export const tournamentDefaults: TournamentFormValues = {
   koTiebreakArmageddonWhiteTime: "5+0",
   koTiebreakArmageddonBlackTime: "4+0",
   koPlayAllGames: false,
+  isMatch: false,
+  matchFirstWhite: "FIRST",
+  matchSections: null,
+  koRoundSections: null,
+  encounterSections: null,
+  roundPhases: null,
   koAllStartUpper: true,
   wamGameForm: "ROUND_ROBIN",
   koUpperStartCount: null,

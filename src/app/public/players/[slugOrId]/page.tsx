@@ -1,7 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, getFormatter } from "next-intl/server";
-import { getFormat } from "@/i18n/get-format";
 import { resolvePlayerProfile } from "@/lib/public/resolve-player-profile";
 import { db } from "@/lib/db";
 import { loadProfileData } from "@/lib/profile/load-profile-data";
@@ -58,6 +57,9 @@ import { ClaimProfileLink } from "@/components/profile/claim-profile-link";
 import { MoverChip } from "@/components/profile/mover-chip";
 import { RivalsSection } from "@/components/profile/rivals-section";
 import { EmbedSnippet } from "@/components/profile/embed-snippet";
+import { ProfileGames } from "@/components/profile/profile-games";
+import { ProfileTabs, readProfileTab } from "@/components/profile/profile-tabs";
+import { ProfileTournaments } from "@/components/profile/profile-tournaments";
 import { BadgesWall } from "@/components/profile/badges-wall";
 import { profileBadgesShown } from "@/lib/badges/display";
 
@@ -65,6 +67,8 @@ export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slugOrId: string }>;
+  /** `tab`, `page`, and in the games section its filters and the game shown. */
+  searchParams?: Promise<Record<string, string | undefined>>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
@@ -107,8 +111,10 @@ function initialsOf(name: string): string {
     .toUpperCase();
 }
 
-export default async function PlayerProfilePage({ params }: PageProps) {
+export default async function PlayerProfilePage({ params, searchParams }: PageProps) {
   const { slugOrId } = await params;
+  const query = (await searchParams) ?? {};
+  const tab = readProfileTab(query.tab);
   const resolved = await resolvePlayerProfile(slugOrId);
   if (!resolved) {
     // Archive fallback: a DSB profile key with no current rating-list entry and
@@ -123,8 +129,6 @@ export default async function PlayerProfilePage({ params }: PageProps) {
 
   const t = await getTranslations("playerProfile");
   const tr = await getTranslations("ratingLookup");
-  // "Moved to {name}" — the reason the move writes on the withdrawn row.
-  const tApi = await getTranslations("tournamentApi");
   const isRatingList = resolved.kind === "rating-list";
   // Both the stub and rating-list kinds are unclaimed profiles a visitor can
   // sign in and claim.
@@ -152,7 +156,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
 
   // Career data: chronological DWZ series + per-game lifetime stats. A
   // rating-list profile has no games here, so skip the work entirely.
-  const profileData = isRatingList
+  const profileData = isRatingList || tab !== "statistics"
     ? { careerInputs: [], games: [], tournamentCount: 0 }
     : await loadProfileData(profileKey);
   const careerSeries = buildCareerDwzSeries(profileData.careerInputs);
@@ -189,7 +193,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
   const milestoneChip = await loadMilestoneChip(historyKeys);
   // "🔥 +87 / 30 Tage" — gains-only view of the biggest-movers board.
   const moverChip = await loadMoverChip(historyKeys);
-  const percentileHistory = await loadPercentileHistory(historyKeys);
+  const percentileHistory = tab === "statistics" ? await loadPercentileHistory(historyKeys) : null;
 
   // ── Share bar / embed / JSON-LD inputs ──────────────────────────────────
   // ONE origin for everything this page emits. Deliberately not derived from
@@ -247,7 +251,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
     ? (RANKING_TYPES.find((type) => rankingPerson[RATING_COLUMN[type]] !== null) ?? null)
     : null;
   const rivals =
-    rankingPerson && rivalType
+    tab === "statistics" && rankingPerson && rivalType
       ? await loadRivals({
           type: rivalType,
           subjectKey: profileKey,
@@ -304,7 +308,6 @@ export default async function PlayerProfilePage({ params }: PageProps) {
   const tPerfGap = await getTranslations("playerProfile.perfGapChip");
   const tMilestone = await getTranslations("playerProfile.milestoneChip");
   const format = await getFormatter();
-  const local = await getFormat();
   const fmtMilestoneAge = (a: number) =>
     format.number(a, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const historyCards = (
@@ -510,199 +513,146 @@ export default async function PlayerProfilePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Stats strip */}
-      <section
-        aria-label="player stats"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-          background: "var(--bg-surface)",
-          borderBottom: "1px solid var(--bg-rule)",
-        }}
-      >
-        {statTiles.map((tile, i, arr) => (
-          <div
-            key={tile.id}
+      <ProfileTabs path={`/public/players/${slugOrId}`} active={tab} />
+      {tab === "tournaments" && <ProfileTournaments path={`/public/players/${slugOrId}`} tournaments={tournaments} page={query.page} />}
+      {tab === "games" && <ProfileGames path={`/public/players/${slugOrId}`} apiPath={`/api/public/players/${slugOrId}`} profileKey={profileKey} query={query} />}
+
+      {tab === "statistics" && (
+        <>
+          {/* Stats strip */}
+          <section
+            aria-label="player stats"
             style={{
-              padding: "18px 24px",
-              borderRight: i < arr.length - 1 ? "1px solid var(--bg-rule)" : "0",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+              background: "var(--bg-surface)",
+              borderBottom: "1px solid var(--bg-rule)",
             }}
           >
+            {statTiles.map((tile, i, arr) => (
+              <div
+                key={tile.id}
+                style={{
+                  padding: "18px 24px",
+                  borderRight: i < arr.length - 1 ? "1px solid var(--bg-rule)" : "0",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "0.625rem",
+                    color: "var(--bg-muted)",
+                    letterSpacing: ".14em",
+                    textTransform: "uppercase",
+                    marginBottom: 6,
+                  }}
+                >
+                  {tile.ns === "ratingLookup" ? tr(tile.labelKey) : t(tile.labelKey)}
+                </div>
+                <div
+                  style={{
+                    fontSize: "1.75rem",
+                    fontWeight: 600,
+                    letterSpacing: "-.02em",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
+                  {tile.value}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* Unclaimed (stub / rating-list) claim banner */}
+          {isUnclaimed && (
+            <div style={{ padding: "16px 32px" }}>
+              <div className="bg-form-card" style={{ marginBottom: 0 }}>
+                <p style={{ margin: 0, fontSize: "0.8125rem" }}>
+                  {t("stubBanner")}{" "}
+                  {/* One such URL per player page: no href for crawlers (see UncrawledLink). */}
+                  <ClaimProfileLink profileKey={profileKey}>{t("claimCta")}</ClaimProfileLink>
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Badges */}
+          {wallBadges.length > 0 && (
+            <section style={{ padding: "20px 32px 0" }}>
+              <h2 className="bg-h3 acc" style={{ marginBottom: 10 }}>
+                {t("badges")}
+              </h2>
+              <BadgesWall badges={wallBadges} tournaments={tournaments} />
+            </section>
+          )}
+
+          {/* Charts + lifetime stats (existing client components, still valuable).
+              A rating-list profile has no game data, so these are omitted. */}
+          {!isRatingList && (
             <div
               style={{
-                fontSize: "0.625rem",
-                color: "var(--bg-muted)",
-                letterSpacing: ".14em",
-                textTransform: "uppercase",
-                marginBottom: 6,
+                padding: "24px 32px",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                gap: 24,
               }}
             >
-              {tile.ns === "ratingLookup" ? tr(tile.labelKey) : t(tile.labelKey)}
+              {careerSeries.length >= 2 && <CareerDwzCard series={careerSeries} />}
+              <LifetimeStatsCard
+                bands={bands}
+                colorBalance={colorBalance}
+                topOpponents={opponentLeaderboard}
+              />
             </div>
+          )}
+
+          {/* Career rating history from list imports — shown for ANY profile (incl.
+              rating-list players who never played here) once a series has ≥2 points. */}
+          {historyCards.length > 0 && (
             <div
               style={{
-                fontSize: "1.75rem",
-                fontWeight: 600,
-                letterSpacing: "-.02em",
-                fontVariantNumeric: "tabular-nums",
+                padding: "24px 32px",
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+                gap: 24,
               }}
             >
-              {tile.value}
+              {historyCards.map(([type, series]) => (
+                <RatingHistoryCard key={type} ratingType={type} series={series} />
+              ))}
             </div>
-          </div>
-        ))}
-      </section>
+          )}
 
-      {/* Unclaimed (stub / rating-list) claim banner */}
-      {isUnclaimed && (
-        <div style={{ padding: "16px 32px" }}>
-          <div className="bg-form-card" style={{ marginBottom: 0 }}>
-            <p style={{ margin: 0, fontSize: "0.8125rem" }}>
-              {t("stubBanner")}{" "}
-              {/* One such URL per player page: no href for crawlers (see UncrawledLink). */}
-              <ClaimProfileLink profileKey={profileKey}>{t("claimCta")}</ClaimProfileLink>
-            </p>
-          </div>
-        </div>
-      )}
+          {/* Jahrgang-percentile development ("talent curve") — one multi-line
+              chart; renders only once some series has ≥2 points. */}
+          {percentileHistory && hasPercentileTrend(percentileHistory.series) && (
+            <div style={{ padding: "0 32px 24px" }}>
+              <PercentileHistoryCard
+                series={percentileHistory.series}
+                birthYear={percentileHistory.birthYear}
+              />
+            </div>
+          )}
 
-      {/* Badges */}
-      {wallBadges.length > 0 && (
-        <section style={{ padding: "20px 32px 0" }}>
-          <h2 className="bg-h3 acc" style={{ marginBottom: 10 }}>
-            {t("badges")}
-          </h2>
-          <BadgesWall badges={wallBadges} tournaments={tournaments} />
-        </section>
-      )}
-
-      {/* Charts + lifetime stats (existing client components, still valuable).
-          A rating-list profile has no game data, so these are omitted. */}
-      {!isRatingList && (
-        <div
-          style={{
-            padding: "24px 32px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 24,
-          }}
-        >
-          {careerSeries.length >= 2 && <CareerDwzCard series={careerSeries} />}
-          <LifetimeStatsCard
-            bands={bands}
-            colorBalance={colorBalance}
-            topOpponents={opponentLeaderboard}
+          {/* Rivals & club mates — renders nothing when both lists are empty. */}
+          <RivalsSection
+            clubMates={rivals.clubMates}
+            cohortRivals={rivals.cohortRivals}
+            cohortBirthYear={rankingPerson?.birthYear}
           />
-        </div>
-      )}
 
-      {/* Career rating history from list imports — shown for ANY profile (incl.
-          rating-list players who never played here) once a series has ≥2 points. */}
-      {historyCards.length > 0 && (
-        <div
-          style={{
-            padding: "24px 32px",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: 24,
-          }}
-        >
-          {historyCards.map(([type, series]) => (
-            <RatingHistoryCard key={type} ratingType={type} series={series} />
-          ))}
-        </div>
-      )}
-
-      {/* Jahrgang-percentile development ("talent curve") — one multi-line
-          chart; renders only once some series has ≥2 points. */}
-      {hasPercentileTrend(percentileHistory.series) && (
-        <div style={{ padding: "0 32px 24px" }}>
-          <PercentileHistoryCard
-            series={percentileHistory.series}
-            birthYear={percentileHistory.birthYear}
-          />
-        </div>
-      )}
-
-      {/* Tournament history */}
-      <section style={{ padding: "0 32px 32px" }}>
-        <h2 className="bg-h2" style={{ marginBottom: 14 }}>
-          {t("tournamentHistory")}{" "}
-          <span className="count">{tournamentCount}</span>
-        </h2>
-        {tournaments.length === 0 ? (
-          <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
-            {t("noHistory")}
-          </p>
-        ) : (
-          <div style={{ border: "1px solid var(--bg-rule)" }}>
-            <table className="bg-table">
-              <thead>
-                <tr>
-                  <th>{t("tournamentColumn")}</th>
-                  <th>{t("dateColumn")}</th>
-                  <th className="right">{t("gamesColumn")}</th>
-                  <th className="right">{t("wdlColumn")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tournaments.map((trn) => (
-                  <tr key={trn.tournamentId + trn.playerId}>
-                    <td style={{ fontWeight: 500 }}>
-                      <Link
-                        href={`/public/tournaments/${trn.tournamentId}`}
-                        style={{
-                          color: "inherit",
-                          textDecoration: "none",
-                          borderBottom: "1px dotted var(--bg-rule2)",
-                        }}
-                      >
-                        {trn.tournamentName}
-                      </Link>
-                      {trn.movedTo && (
-                        <div style={{ color: "var(--bg-muted)", fontSize: "0.75rem", fontWeight: 400 }}>
-                          {tApi("playerMovedReason", { name: trn.movedTo.tournamentName })}
-                        </div>
-                      )}
-                    </td>
-                    <td
-                      className="num"
-                      style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
-                    >
-                      {trn.tournamentDate
-                        ? local.day(trn.tournamentDate)
-                        : "—"}
-                    </td>
-                    <td className="num right">{trn.totalGames}</td>
-                    <td className="num right">
-                      {trn.wins} / {trn.draws} / {trn.losses}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      {/* Rivals & club mates — renders nothing when both lists are empty. */}
-      <RivalsSection
-        clubMates={rivals.clubMates}
-        cohortRivals={rivals.cohortRivals}
-        cohortBirthYear={rankingPerson?.birthYear}
-      />
-
-      {/* Embed-this-badge panel — omitted for identities the badge can't serve. */}
-      {showEmbed && (
-        <div style={{ padding: "0 32px 32px" }}>
-          <EmbedSnippet
-            slugOrId={badgeSlug}
-            badgeUrl={buildBadgeUrl({ baseUrl, slugOrId: badgeSlug })}
-            profileUrl={buildProfileUrl({ baseUrl, slugOrId: badgeSlug })}
-            playerName={displayName}
-            availableTypes={availableTypes}
-          />
-        </div>
+          {/* Embed-this-badge panel — omitted for identities the badge can't serve. */}
+          {showEmbed && (
+            <div style={{ padding: "0 32px 32px" }}>
+              <EmbedSnippet
+                slugOrId={badgeSlug}
+                badgeUrl={buildBadgeUrl({ baseUrl, slugOrId: badgeSlug })}
+                profileUrl={buildProfileUrl({ baseUrl, slugOrId: badgeSlug })}
+                playerName={displayName}
+                availableTypes={availableTypes}
+              />
+            </div>
+          )}
+        </>
       )}
     </div>
   );

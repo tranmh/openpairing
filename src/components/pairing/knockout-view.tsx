@@ -7,9 +7,14 @@ import { toast } from "sonner";
 import type { ApiResult } from "@/lib/client/api-fetch";
 import { buildKoRoundLabel, resolveKoTotalRounds } from "@/lib/knockout";
 import { knockoutFinalTable } from "@/lib/knockout/final-table";
-import { bracketView, matchViews, supersededGames, type MatchView } from "@/lib/knockout/match-view";
+import { bracketView, matchOfBracket, matchViews, supersededGames, type MatchView } from "@/lib/knockout/match-view";
 import { groupTrees, type GroupTree } from "@/lib/wam/group-bracket";
 import { koGamesOfRound, type KoGamesConfig } from "@/lib/knockout/round-games";
+import { readSections } from "@/lib/match-format/sections";
+import { MatchScore } from "@/components/match-format/match-score";
+import { SectionsDialog } from "@/components/match-format/sections-dialog";
+import { MATCH_SETTINGS } from "@/lib/match-format/preset";
+import type { TimeControlType } from "@/generated/prisma/client";
 import type { BiddingGame } from "@/lib/knockout/armageddon-bids";
 import { FinalPlaces } from "@/components/knockout/final-places";
 import { SortWarningDialog } from "@/components/pairing/sort-warning-dialog";
@@ -156,6 +161,10 @@ interface KnockoutViewProps {
    * Teams: the embedded team view carries the button (it shows the boards).
    */
   isTestCopy?: boolean;
+  /** The tournament's own format (what several formats in a round begin with). */
+  timeControlType?: TimeControlType;
+  /** A 1-against-1 match (docs/plans/match-formats.md): its score and games in place of the bracket. */
+  match?: { levelIsDraw: boolean; completed: boolean } | null;
 }
 
 /** A match of the group: one of its players sits in it. */
@@ -185,11 +194,14 @@ export function KnockoutView({
   groups,
   fixedBoards = {},
   isTestCopy = false,
+  timeControlType,
+  match = null,
 }: KnockoutViewProps) {
   const t = useTranslations("pairing");
   const tk = useTranslations("knockout");
   const tf = useTranslations("fideMode");
   const tp = useTranslations("player");
+  const tm = useTranslations("matchFormat");
   const router = useRouter();
   // Rounds are never edited locally, so they're read straight from the prop
   // (always fresh after router.refresh()).
@@ -198,7 +210,7 @@ export function KnockoutView({
   const [selectedRoundId, setSelectedRoundId] = useState<string | null>(
     initialRounds.length > 0 ? initialRounds[initialRounds.length - 1].id : null
   );
-  const [view, setView] = useState<"bracket" | "list">("bracket");
+  const [view, setView] = useState<"bracket" | "list">(match ? "list" : "bracket");
   const [tiedMatchesPrompt, setTiedMatchesPrompt] = useState<{
     roundNumber: number;
     matches: TiedMatchInfo[];
@@ -730,6 +742,7 @@ export function KnockoutView({
     }),
   );
   const isBidFor = (pairingId: string) => pairingId in bidding;
+  const single = match ? matchOfBracket(bracket) : null;
 
   return (
     <div className="space-y-4">
@@ -761,8 +774,9 @@ export function KnockoutView({
         workarounds={workarounds}
         preview={preview}
         sortingDisplay="NAT_THEN_INT_RATING"
-        readiness={readiness}
-        showReadiness={!generationSuppressed}
+        // A match under way has no next round to explain, and it is no bracket.
+        readiness={match && readiness ? { ...readiness, pairingSystemLabel: null } : readiness}
+        showReadiness={!generationSuppressed && (match === null || rounds.length === 0)}
         readOnly={readOnly}
       />
       {/* FIDE-mode break-glass for round deletion (the round on show, or the
@@ -780,8 +794,13 @@ export function KnockoutView({
         rounds={tabRounds}
         selectedRoundId={selectedRound?.id ?? null}
         tabSuffix={tabSuffix}
+        match={match && { completed: match.completed, over: single !== null && (single.winnerId !== null || (match.levelIsDraw && single.status === "level")) }}
         extra={
-          !readOnly && canReopenRound && totalKoRounds > 0 ? (
+          match ? (
+            !readOnly && canReopenRound ? (
+              <SectionsDialog tournamentId={tournamentId} round="2" title={tm("title")} sections={readSections(koRules.matchSections)} start={MATCH_SETTINGS.matchSections} clearable={false} />
+            ) : null
+          ) : !readOnly && canReopenRound && totalKoRounds > 0 ? (
             <KoRoundGames
               tournamentId={tournamentId}
               rules={koRules}
@@ -790,10 +809,11 @@ export function KnockoutView({
               splitStart={splitStart}
               loserRounds={bracket.double?.loserRounds}
               thirdPlaceMatch={thirdPlaceMatch}
+              timeControlType={timeControlType}
             />
           ) : null
         }
-        editableRounds={editableRounds}
+        editableRounds={match ? [] : editableRounds}
         fillRounds={openRounds.length > 0 ? openRounds : openOfTab ? [openOfTab] : []}
         totalKoRounds={totalKoRounds}
         double={bracket.double}
@@ -842,7 +862,7 @@ export function KnockoutView({
         />
       )}
 
-      {upcoming && (
+      {upcoming && !match && (
         <KoNextRound matches={upcoming} generating={flow.generating} onConfirm={() => flow.generate()} />
       )}
 
@@ -860,9 +880,15 @@ export function KnockoutView({
           ))}
 
       {/* View-switcher tabs styled as Board Grid tabs */}
-      <KoViewTabs view={view} onViewChange={setView} />
+      {match ? single && (
+        <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
+          <MatchScore match={single} levelIsDraw={match.levelIsDraw} players />
+        </div>
+      ) : (
+        <KoViewTabs view={view} onViewChange={setView} />
+      )}
 
-      {view === "bracket" &&
+      {view === "bracket" && !match &&
         trees?.map((tree) => (
           <section key={tree.label} data-testid="group-tree">
             <h3 className="bg-h3" style={{ marginBottom: 8 }}>
@@ -876,7 +902,7 @@ export function KnockoutView({
             )}
           </section>
         ))}
-      {view === "bracket" && !trees && (
+      {view === "bracket" && !trees && !match && (
         <KoBracketPanel
           players={!isTeam}
           bracket={bracket}
@@ -917,7 +943,7 @@ export function KnockoutView({
         redrawAll="tailwind"
       />
 
-      {view === "list" && (
+      {(view === "list" || match) && (
         teamResultEntry ? (
           // The embedded team view shows the round selected here
           // (decision 2026-12-13): "enter results of round N" lands on N.
@@ -927,7 +953,9 @@ export function KnockoutView({
         ) : (
           <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
             <h2>
-              {selectedRound
+              {match
+                ? tm("games")
+                : selectedRound
                 ? labelOf(selectedRound) + (tabSuffix[selectedRound.id] ? ` / ${tabSuffix[selectedRound.id]}` : "")
                 : t("pairings")}
             </h2>
@@ -941,6 +969,7 @@ export function KnockoutView({
                 actions={matchActions}
                 notes={bidNotes}
                 bidding={isBidFor}
+                oneMatch={match !== null}
               />
             ) : (
               <p style={{ color: "var(--bg-muted)" }}>{t("noPairings")}</p>
@@ -950,7 +979,7 @@ export function KnockoutView({
       )}
 
       {/* Under the bracket: the tree stays the first thing to see, also after the end. */}
-      {places && (
+      {places && !match && (
         <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
           <FinalPlaces places={places} players={!isTeam} />
         </div>

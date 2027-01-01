@@ -13,7 +13,8 @@ import { PairingsView } from "@/components/pairing/pairings-view";
 import { SectionHelp } from "@/components/ui/section-help";
 import { PlannedRoundsNote } from "@/components/tournament/planned-rounds-note";
 import { WamGroupBar } from "@/components/wam/group-bar";
-import { loadWamGroupView } from "@/lib/wam/group-view";
+import { groupViewOf, loadWamGroupView } from "@/lib/wam/group-view";
+import { loadGroupLetters } from "@/lib/swiss-groups/round";
 import { isGroupKnockout } from "@/lib/wam/game-form";
 import { groupWamPlayers } from "@/lib/wam/group-order";
 import { loadGroupTrees } from "@/lib/wam/load-group-trees";
@@ -48,7 +49,10 @@ import {
 import { stageRoundLabelMap } from "@/lib/stages/round-label";
 import type { StagePairingSystem } from "@/generated/prisma/client";
 import type { StatusKind } from "@/components/board-grid";
-import { encounterColumnsOf } from "@/lib/encounter/config";
+import { MAX_ENCOUNTER_GAMES, encounterColumnsOf, encounterConfigOf } from "@/lib/encounter/config";
+import { SECTION_DEFAULTS, readSections } from "@/lib/match-format/sections";
+import { SectionsDialog } from "@/components/match-format/sections-dialog";
+import type { TimeControlType } from "@/generated/prisma/client";
 import { isTeamTournament, isSystem } from "@/lib/tournament-types";
 import { getTranslations } from "next-intl/server";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -232,6 +236,8 @@ export default async function PairingsPage({
 
   const isTeam = isTeamTournament(tournament.type);
 
+  // The groups of a Swiss or round robin in groups.
+  const letters = await loadGroupLetters(tournament);
   // Build player→group map for WAM group display
   const playerGroups: Record<string, string> | undefined =
     isSystem(tournament.type, "WAM")
@@ -240,9 +246,9 @@ export default async function PairingsPage({
             .filter((p) => p.group)
             .map((p) => [p.id, p.group!])
         )
-      : undefined;
+      : letters?.of;
 
-  const wamView = playerGroups ? await loadWamGroupView(id, groupParam) : null;
+  const wamView = letters ? groupViewOf(letters.groups, groupParam) : playerGroups ? await loadWamGroupView(id, groupParam) : null;
   // Withdrawn players keep their place in the group's tree.
   const groupFields = groupKnockout
     ? groupWamPlayers(await db.player.findMany({ where: { tournamentId: id, group: { not: null } }, select: { id: true, group: true } })).map((g) => ({ label: g.label, playerIds: g.members.map((m) => m.id) }))
@@ -253,6 +259,8 @@ export default async function PairingsPage({
     koRoundGames: tournament.koRoundGames,
     koTotalRounds: tournament.koTotalRounds,
     koPlayAllGames: tournament.koPlayAllGames,
+    matchSections: tournament.matchSections,
+    koRoundSections: tournament.koRoundSections,
   };
   const bidding = await loadBiddingGames(tournament.id);
   // Double elimination with a split start: the split is changed here until round 1 is paired.
@@ -263,7 +271,7 @@ export default async function PairingsPage({
   const fixedBoards = Object.fromEntries(fixedBoardsOf(tournament.players));
 
   // Load KO pairings for bracket view (all rounds at once)
-  type KoPairingData = { id: string; boardNumber: number; result: string; koBracketSlot: number | null; koMatchNumber: number | null; chess960Sp?: number | null; whitePlayer: { id: string; name: string; startingRank: number } | null; blackPlayer: { id: string; name: string; startingRank: number } | null; onlineGame?: { status: string } | null; points?: { white: number; black: number; open: number } };
+  type KoPairingData = { id: string; boardNumber: number; result: string; koBracketSlot: number | null; koMatchNumber: number | null; chess960Sp?: number | null; whitePlayer: { id: string; name: string; startingRank: number } | null; blackPlayer: { id: string; name: string; startingRank: number } | null; onlineGame?: { status: string } | null; gameFormat?: TimeControlType | null; gameTimeControl?: string | null; gameWeight?: number | null; points?: { white: number; black: number; open: number } };
   let koPairings: { roundId: string; pairings: KoPairingData[] }[] = [];
   // Scoped to the stage on show, so a pipeline's second bracket cannot inherit the
   // first one's matches (round numbering is continuous across stages).
@@ -296,6 +304,9 @@ export default async function PairingsPage({
         koBracketSlot: p.koBracketSlot,
         koMatchNumber: p.koMatchNumber,
         chess960Sp: p.chess960Sp,
+        gameFormat: p.gameFormat,
+        gameTimeControl: p.gameTimeControl,
+        gameWeight: p.gameWeight,
         whitePlayer: p.whitePlayer ? { id: p.whitePlayer.id, name: p.whitePlayer.name, startingRank: p.whitePlayer.startingRank } : null,
         blackPlayer: p.blackPlayer ? { id: p.blackPlayer.id, name: p.blackPlayer.name, startingRank: p.blackPlayer.startingRank } : null,
         broadcastGame: p.broadcastGame ? { id: p.broadcastGame.id, status: p.broadcastGame.status } : null,
@@ -339,6 +350,9 @@ export default async function PairingsPage({
           result,
           koBracketSlot: tp.koBracketSlot,
           koMatchNumber: tp.koMatchNumber,
+          gameFormat: tp.gameFormat,
+          gameTimeControl: tp.gameTimeControl,
+          gameWeight: tp.gameWeight,
           whitePlayer: tp.homeTeam ? { id: tp.homeTeam.id, name: tp.homeTeam.name, startingRank: tp.homeTeam.startingRank } : null,
           blackPlayer: tp.awayTeam ? { id: tp.awayTeam.id, name: tp.awayTeam.name, startingRank: tp.awayTeam.startingRank } : null,
           // The board points, and the boards still open (none seated yet: the whole match).
@@ -357,6 +371,7 @@ export default async function PairingsPage({
   }
 
   const t = await getTranslations("pairing");
+  const tm = await getTranslations("matchFormat");
   const th = await getTranslations("arbiterHelp");
   const tStages = await getTranslations("stages");
   // Root-scoped translator: `stageRoundLabelMap` resolves fully-qualified keys
@@ -473,6 +488,7 @@ export default async function PairingsPage({
           <span style={{ flex: 1 }} />
           {rounds.some((r) => r.status !== "PENDING") && (
             <HallLinks
+              match={tournament.isMatch}
               tournamentId={tournament.id}
               view="pairings"
               round={pipeline.multiStage && selectedStage?.id !== pipeline.activeStageId ? rounds[rounds.length - 1].roundNumber : undefined}
@@ -572,6 +588,8 @@ export default async function PairingsPage({
           thirdPlaceMatch={tournament.koThirdPlaceMatch}
           fixedBoards={fixedBoards}
           bidding={bidding}
+          timeControlType={tournament.timeControlType}
+          match={tournament.isMatch ? { levelIsDraw: tournament.koTiebreakPolicy === "DRAW", completed: tournament.status === "COMPLETED" } : null}
           chess960={chess960Prop}
           readOnly={readOnly}
           isTestCopy={canSimulate}
@@ -592,6 +610,7 @@ export default async function PairingsPage({
           koRules={koRules}
           grandFinalMode={tournament.koGrandFinalMode}
           dropTogether={tournament.koDropTogether}
+          timeControlType={tournament.timeControlType}
           readOnly={readOnly}
           isTestCopy={canSimulate}
           canChangeSortCriterion={canChangeSortCriterion}
@@ -646,7 +665,17 @@ export default async function PairingsPage({
         />
       ) : (
         <>
-        {wamView && <WamGroupBar view={wamView} tournamentId={tournament.id} />}
+        {wamView && <WamGroupBar view={wamView} tournamentId={letters ? undefined : tournament.id} />}
+        {!readOnly && (access?.canAccessConfig ?? false) && encounterConfigOf(tournament) && (
+          <SectionsDialog
+            tournamentId={tournament.id}
+            round="encounter"
+            title={tm("encounterTitle")}
+            sections={readSections(tournament.encounterSections)}
+            start={[{ ...SECTION_DEFAULTS[tournament.timeControlType], games: tournament.encounterGames }]}
+            maxGames={MAX_ENCOUNTER_GAMES}
+          />
+        )}
         <PairingsView
           tournamentId={tournament.id}
           tournamentType={tournament.type}
@@ -669,6 +698,7 @@ export default async function PairingsPage({
           readOnly={readOnly}
           isTestCopy={canSimulate}
           encounter={encounterColumnsOf(tournament)}
+          roundPhases={tournament.roundPhases}
           fixedBoards={fixedBoards}
           stageAction={stageAction}
           roundLabels={roundLabels}

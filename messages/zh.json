@@ -283,7 +283,8 @@
     "surveyAlready": "此人已经回答过。",
     "surveyNotYours": "只有参赛者可以回答。",
     "surveyFixed": "已有回答，不能再修改问题。",
-    "surveyTooFew": "达到 {min} 份回答后才能查看结果。"
+    "surveyTooFew": "达到 {min} 份回答后才能查看结果。",
+    "registrationStageStarted": "第二阶段已经开始，无法再报名。"
   },
   "errorPage": {
     "title": "出问题了",
@@ -859,7 +860,8 @@
     "swiss": "瑞士制",
     "roundRobin": "循环赛",
     "swissTeams": "团体瑞士制",
-    "rrTeams": "团体循环赛"
+    "rrTeams": "团体循环赛",
+    "MATCH": "一对一对抗赛"
   },
   "timeControlType": {
     "STANDARD": "标准",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "名额已满。您可以加入候补名单;目前等待人数:{count}。有空位时您将自动递补,并收到邮件。",
     "waitlistPlace": "您在候补名单上,第 {place} 位。",
     "joinWaitlist": "加入候补名单",
-    "promotionMailFailed": "已递补,但发给 {email} 的邮件未送达。请自行通知本人。"
+    "promotionMailFailed": "已递补,但发给 {email} 的邮件未送达。请自行通知本人。",
+    "stageStartedHint": "报名已关闭：比赛的下一阶段已经开始。"
   },
   "profileClaim": {
     "pageTitle": "认领档案",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days}天",
       "hint": "最近{days}天获得的等级分涨幅：{previous} → {current}。前往涨跌榜查看。"
-    }
+    },
+    "tabs": {
+      "label": "个人资料栏目",
+      "statistics": "统计"
+    },
+    "placeColumn": "名次",
+    "pointsColumn": "积分",
+    "placeOf": "{place} / {total}",
+    "placeInGroup": "{group}中 {place} / {total}",
+    "placeTeam": "团队：{place} / {total}",
+    "running": "仍在进行",
+    "gamesHint": "所有已确认且有着法记录的对局。",
+    "noGames": "还没有可以回放的对局。",
+    "noMatchingGames": "没有符合这些筛选条件的对局。",
+    "all": "全体",
+    "opponentFilter": "对手",
+    "colourFilter": "执色",
+    "formatFilter": "赛制",
+    "resultColumn": "结果",
+    "filter": "筛选",
+    "resetFilter": "重置过滤器",
+    "replay": "回放",
+    "backToList": "返回列表",
+    "allPgn": "{count, plural, one {# 局} other {# 局}}（PGN）"
   },
   "playerCompare": {
     "title": "棋手对比",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "加赛已经进行，局数不能再更改。",
     "koGamesPlayed": "第{games}局之后的对局已有结果，请先删除。",
     "koSplitNeedsTwoPerBracket": "每个组别开始时至少需要两名棋手。请更改分配，或让所有人从胜者组开始。",
-    "bracketStartsLocked": "第1轮编排后分配不可更改。"
+    "bracketStartsLocked": "第1轮编排后分配不可更改。",
+    "matchNeedsTwoPlayers": "一对一对抗赛恰好有两名棋手。",
+    "matchSectionsConfirm": "这场对抗赛已有结果。更改部分可能改变比分和胜者。已有结果会保留。是否继续？",
+    "encounterSectionsCount": "各部分的对局总数必须与一次交锋的对局数相同。",
+    "encounterSectionsPlayed": "将被删除的对局已有结果。",
+    "noFormatGames": "此赛制中没有可用于等级分文件的对局。",
+    "swissGroupMissing": "{count, plural, one {# 人} other {# 人}}尚未分组：{names}。请在“阶段”页面分配。",
+    "swissGroupTooSmall": "{group} 的参赛者少于两人。请在“阶段”页面修改分组。",
+    "roundPhasesLockedAfterRound1": "已有轮次，因此使用各自赛制的部分已固定。"
   },
   "stagesApi": {
     "arbiterMustResolve": "晋级的参赛者在得分和每次破同分中都是平等的。手动选择限定符。",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "建议：{players} 名参赛者进行 {rounds} 轮",
     "step": {
       "type": {
-        "label": "类型",
-        "title": "赛事类型",
-        "subtitle": "选择赛制，它将决定后续设置。"
+        "label": "赛制与阶段",
+        "title": "赛制与阶段",
+        "subtitle": "选择比赛方式。简单的比赛只需要赛制和轮数。"
       },
       "basics": {
         "label": "基础",
@@ -4671,14 +4705,19 @@
         "subtitle": "对局的编排方式。"
       },
       "scoring": {
-        "label": "计分",
-        "title": "计分与等级分",
-        "subtitle": "得分、编排依据与等级分。"
+        "label": "用时类型与权重",
+        "title": "用时类型与权重",
+        "subtitle": "通常所有对局使用同一种用时类型。如有需要，可在此启用多种。"
       },
       "review": {
-        "label": "检查",
-        "title": "检查并创建",
-        "subtitle": "检查要点后创建赛事。"
+        "label": "总结",
+        "title": "总结",
+        "subtitle": "检查整个流程并创建比赛。"
+      },
+      "registration": {
+        "label": "报名",
+        "title": "报名",
+        "subtitle": "决定棋手是否可以在线报名。"
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "多台次的团体单循环。",
       "WAM": "按组进行、跨台次计分的赛事。",
       "KNOCKOUT": "面向个人的单淘汰或双淘汰赛。",
-      "KNOCKOUT_TEAM": "团体单淘汰赛。"
+      "KNOCKOUT_TEAM": "团体单淘汰赛。",
+      "MATCH": "两名棋手之间的多局对抗赛，也可使用多种赛制。"
     },
-    "moreStages": "之后还有其他阶段，例如小组赛后的决赛。创建比赛后再设置。"
+    "saveDraft": "保存为草稿",
+    "draftSaved": "草稿已保存，尚未公开。请在设置的“可见性”中发布。",
+    "restored": "您上次填写的内容还在。",
+    "startOver": "重新开始",
+    "advanced": "高级设置",
+    "fixFirst": "请先更正标出的内容。",
+    "stagesPartly": "比赛已创建，但并非所有阶段都能保存。请在此检查。",
+    "stages": {
+      "title": "更多阶段",
+      "hint": "第一阶段之后可以有一个或多个决赛，也可以同时进行。创建比赛后，可在“阶段”页面修改其设置，例如各自的用时类型。",
+      "add": "添加决赛",
+      "defaultName": "决赛 {letter}",
+      "groups": "第一阶段的小组数量（1 = 不分组）",
+      "remove": "移除 {name}"
+    },
+    "flow": {
+      "title": "流程",
+      "first": "第一阶段",
+      "only": "比赛",
+      "groups": "{count} 个小组",
+      "advance": "进入此阶段：{who}",
+      "places": "第 {places} 名",
+      "placesInGroup": "每个小组的第 {places} 名",
+      "best": "所有小组比较后，第 {places} 名中最好的 {count} 人",
+      "fromPlace": "{from} 直到最后",
+      "restOut": "其他人在第一阶段后全部淘汰。"
+    },
+    "registrationOff": "无在线报名",
+    "registrationOn": "在线报名已开放",
+    "registrationUntil": "截至 {date}",
+    "registrationMax": "最多 {count}",
+    "error": {
+      "name": "请为比赛命名。",
+      "dateTo": "结束日期早于开始日期。请修改其中一个日期。",
+      "rounds": "请输入 1 到 99 之间的轮数。",
+      "boardCount": "请输入不小于 1 的整数。",
+      "registrationDeadline": "该报名截止日期无效。",
+      "registrationMaxPlayers": "请输入不小于 1 的整数，或将此栏留空。",
+      "federation": "请用三个字母输入国家，例如 GER。",
+      "points": "请输入 0 到 1 之间的分数。",
+      "other": "此内容不合适，请检查。"
+    },
+    "issue": {
+      "stageName": "每个决赛都需要名称。",
+      "ruleRange": "某条规则缺少名次，或第二个名次在第一个之前。",
+      "overlap": "第 {places} 名被分配给两个决赛。每个名次只能出现一次。",
+      "groupRange": "可以有 1 到 26 个小组。",
+      "stageUnused": "尚未确定谁进入“{stage}”。请添加规则。",
+      "tooManyRounds": "每个名次表有 {players} 名参赛者时，不重复配对最多 {max} 轮。您计划了 {rounds} 轮。",
+      "groupsTooSmall": "{players} 名参赛者分 {groups} 个小组太少：每个小组至少需要两人。",
+      "maxBelowPlaces": "报名上限为 {max}，但规则涉及 {places} 个名次。",
+      "deadlineAfterStart": "报名截止日期晚于开始日期。报名在第一次配对时必定结束。"
+    }
   },
   "publicExport": {
     "export": "导出 JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} 已经进行了一轮比赛，并且其日程安排也算在 {team} 中：只有在任何一方进行一轮比赛之前，球队才会在不同的分区之间移动。首先删除轮次，或者撤回队伍（SVW WTO § 8 (2)）。",
       "TEAM_MOVE_OTHER_SEASON": "{target} 不是同一联赛赛季的其他赛区（该赛季的团体赛，不是测试副本）： {team} 无法移动到那里。",
       "ENCOUNTER_SETTINGS_LOCKED": "已有轮次，因此每轮多局的设置已固定。",
-      "KO_RESULT_RECALCULATE": "第{roundNumber}轮的一场对局胜者改变。以下已进行的对局受其影响： {matches}"
+      "KO_RESULT_RECALCULATE": "第{roundNumber}轮的一场对局胜者改变。以下已进行的对局受其影响： {matches}",
+      "ROUND_PHASES_LOCKED": "已有轮次，因此使用各自赛制的部分已固定。"
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "锦标赛将重新开放并再次显示为进行中，然后配对下一轮。",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "因提款而丧失的损失（§ 8 (2)）"
   },
   "encounter": {
-    "title": "每轮对局数",
+    "title": "每次交锋多局",
     "games": "每场对阵局数",
     "gamesHelp": "1 = 与平常一样每轮一局。设为 2 至 {max} 时，双方在每轮中对弈多局。",
     "mode": "对阵模式",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "N 局制胜：胜负一定即结束",
     "drawsAllowed": "允许和棋",
     "scoring": "积分榜计分",
-    "scoring_GAMES": "每一局都计分",
-    "scoring_MATCH": "仅总结果计分",
+    "scoring_GAMES": "局分：每局按权重计算",
+    "scoring_MATCH": "场分：只计算总结果",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "总结果计分；同分时先比较局差",
     "pointsWin": "胜局得分",
     "pointsDraw": "和局得分",
@@ -7915,7 +8008,9 @@
     "withResults": "同时打印已录入的成绩",
     "place": "名次",
     "printSlips": "打印台次记录条",
-    "slipsNone": "本轮没有可打印记录条的对局。"
+    "slipsNone": "本轮没有可打印记录条的对局。",
+    "matchResult": "总结果",
+    "matchSheet": "比赛记录单"
   },
   "clubRating": {
     "title": "俱乐部等级分",
@@ -8036,12 +8131,12 @@
     "otherKind": "团体赛之后只能是团体赛，个人赛之后只能是个人赛。",
     "notFinished": "本阶段尚未结束。预览显示当前排名。",
     "changedMeanwhile": "期间有内容发生变化，请重新检查预览。",
-    "intro": "设置本比赛之后的内容，例如决赛 A 和决赛 B。每个阶段都有自己的设置和对阵，在开始之前都可以更改。",
+    "intro": "添加本阶段之后的内容，例如决赛 A 和 B。所有阶段属于同一比赛，共用一个页面。每个阶段有自己的设置和配对，开始之前都可以修改。",
     "groupCount": "小组数量（1 = 不分组）",
     "namePlaceholder": "决赛 A",
     "addStage": "添加阶段",
     "started": "已开始",
-    "deleteStage": "该阶段将连同其设置一起删除。",
+    "deleteStage": "该阶段及其设置将被删除，之后的阶段也会一并删除。",
     "rules": "谁进入哪里",
     "rulesHint": "只需填写晋级的名次。其他所有人都被淘汰。有分组时，按每组内的名次计算。",
     "placeFrom": "名次",
@@ -8062,7 +8157,36 @@
     "nextStage": "下一阶段",
     "expected": "预计参赛者",
     "expectedHint": "按照“{stage}”的当前排名，本阶段将是这样。每个结果仍可能改变它。",
-    "expectedFixed": "参赛者已确定。第 1 轮尚未编排。"
+    "expectedFixed": "参赛者已确定。第 1 轮尚未编排。",
+    "firstStage": "第一阶段",
+    "running": "进行中",
+    "finalTable": "最终名次表",
+    "toEnd": "直到最后",
+    "onlyBest": "仅最好的",
+    "all": "全部",
+    "bestHint": "选择“仅最好的”时，会在所有小组之间比较同一名次，例如 10 个成绩最好的小组第二。规则可以组合。",
+    "comparisonHint": "先比较已得分占可得分的比例，再比较小分。下一阶段名额：{count}。",
+    "pointsOfPossible": "得分 / 可得分",
+    "notComparable": "不计入，因为各小组之间无法比较：{tiebreaks}",
+    "drawHint": "最后的名额出现并列。请抽签，或在加赛后在下方手动指定晋级者。",
+    "drawLots": "抽签",
+    "bestOfPlace1": "成绩最好的小组第一",
+    "bestOfPlace2": "成绩最好的小组第二",
+    "bestOfPlace3": "成绩最好的小组第三",
+    "bestOfPlaces": "第 {places} 名中最好的",
+    "finalTableHint": "所有参赛者在整个比赛中的名次：先按所争夺名次的顺序列出各决赛，再列出第一阶段被淘汰者。",
+    "pointsThere": "该阶段得分",
+    "groupMode": "分组方式",
+    "groupModes": {
+      "STRENGTH": "按等级分（强者在 A 组）",
+      "MIXED": "混合，实力均衡",
+      "MANUAL": "手动"
+    },
+    "swissGroupsHint": "每个小组单独配对，并有自己的名次表。小组在第一次配对时固定；在此之前，分组随参赛名单变化。移动某人后即成为手动分组。",
+    "groupOpen": "{count, plural, one {# 人} other {# 人}}尚未分组。所有人都有小组后才能配对第 1 轮。",
+    "groupTooSmall": "参赛者太少：{groups}。每个小组至少需要两人。",
+    "groupTooFewForRounds": "{groups}：对手不足以进行 {rounds} 轮。请减少轮数或扩大小组。",
+    "withoutGroup": "未分组"
   },
   "waitlist": {
     "title": "候补名单",
@@ -8523,5 +8647,108 @@
     "answer": "回答",
     "count": "数量",
     "export": "下载 CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "标准",
+    "RAPID": "快棋",
+    "BLITZ": "超快棋",
+    "title": "一对一对抗赛",
+    "hint": "各部分按此顺序进行。执棋颜色在整场对抗赛中轮换。",
+    "several": "一场对抗赛使用多种赛制",
+    "section": "第 {n} 部分",
+    "format": "赛制",
+    "games": "对局",
+    "weight": "权重",
+    "weightHelp": "权重是每个对局分计入对抗赛时的系数。请始终输入正常结果。",
+    "add": "添加部分",
+    "remove": "删除第 {n} 部分",
+    "unreadable": "无法识别用时。请填写例如 15+10。",
+    "otherFormat": "每方 {minutes} 分钟属于{format}，而不是所选赛制。",
+    "tooShort": "每方 {minutes} 分钟即使对超快棋也太短。此类对局不计等级分。",
+    "firstWhite": "第 1 局执白",
+    "first": "起始名单第 1 号",
+    "second": "起始名单第 2 号",
+    "draw": "抽签",
+    "level": "比分相同时",
+    "levelDraw": "对抗赛以平局结束",
+    "drawn": "平局",
+    "wins": "{name} 获胜",
+    "afterTiebreak": "{name} 在加赛中获胜",
+    "oneFormat": "只用一种赛制",
+    "edit": "赛制",
+    "encounterTitle": "一次交锋中各局的赛制",
+    "allFormats": "所有赛制",
+    "files": "按赛制分开的等级分文件",
+    "filesIntro": "每个文件只包含一种赛制的对局，结果不加权，并使用该赛制的等级分。弃权、末日加赛和加赛对局不包括在内。",
+    "noFiles": "还没有可用于等级分文件的对局。",
+    "download": "下载",
+    "unrated": "在此赛制中没有国际棋联等级分：{names}。只有双方都有等级分时，国际棋联才计算对抗赛。",
+    "waiver": "已申请国际棋联例外",
+    "waiverHelp": "胜负已定之后的对局：{count}。只有事先申请，国际棋联才会计算。不勾选则文件中不包含这些对局。",
+    "zip": "全部打包为 ZIP",
+    "start": "开始对抗赛",
+    "finish": "结束对抗赛",
+    "nextGame": "进入加赛",
+    "player": "棋手 {n}",
+    "rounds": "轮次",
+    "fair": "自动均衡",
+    "fairHelp": "这样每种赛制的影响相同：用各赛制中最多的对局数（{most}）除以该赛制的对局数。之后可以调整数值。",
+    "fairApplied": "已应用"
+  },
+  "roundPhases": {
+    "title": "使用各自赛制的部分",
+    "several": "用多种赛制进行各轮",
+    "hint": "各部分依次进行，例如先 5 轮快棋，再 5 轮超快棋。每部分有自己的名次表。在总表中，其得分乘以权重，只有总表决定晋级。",
+    "lastSection": "最后一部分持续到结束，即使实际轮数多于此处填写的轮数。",
+    "pairing": "从第二部分起的配对",
+    "pairing_overall": "按总名次",
+    "pairing_restart": "每部分从零开始",
+    "pairingHelp": "两种情况下，只要还有其他配对，已经交过手的棋手就不会再次配对。",
+    "lockedHint": "已有轮次，因此各部分已固定。",
+    "issue_rounds": "各部分的轮数多于比赛轮数。请增加轮数或缩短某一部分。",
+    "issue_encounter": "使用各自赛制的部分不能与每次交锋多局同时使用。请在那里设置交锋的赛制。",
+    "issue_fideMode": "FIDE 模式的所有轮次使用同一用时。",
+    "issue_acceleration": "使用各自赛制的部分不能与加速配对同时使用。",
+    "issue_onlinePlay": "在线对局的所有轮次使用同一用时，不能与分部分同时使用。",
+    "range": "第 {from}–{to} 轮",
+    "rangeOne": "第 {from} 轮",
+    "overall": "总表",
+    "tables": "各部分的名次表",
+    "tablesHint": "这些表只计算各自部分的轮次，不含权重。只有总表决定晋级。",
+    "overallHint": "加权得分总表：{formats}。"
+  },
+  "clubJoin": {
+    "request": "申请加入",
+    "message": "给俱乐部的留言（可选）",
+    "sent": "申请已发送",
+    "sentAt": "发送于 {date}。俱乐部作出决定后，您会收到通知。",
+    "withdraw": "撤回申请",
+    "member": "您是该俱乐部的成员。",
+    "declined": "您上次的申请被拒绝。您可以再次申请。",
+    "signIn": "登录后申请加入",
+    "noManager": "该俱乐部在此尚无负责人，因此无法申请加入。",
+    "title": "加入申请",
+    "open": "{count, plural, one {# 个待处理的加入申请} other {# 个待处理的加入申请}}",
+    "accept": "接受",
+    "decline": "拒绝",
+    "asMember": "接纳为",
+    "newMember": "新成员",
+    "errors": {
+      "closed": "该申请已不再有效。它已被撤回或已有决定。",
+      "pending": "您已向该俱乐部发送过申请。",
+      "member": "您已经是该俱乐部的成员。",
+      "tooMany": "您在短时间内发送了许多申请。请稍后再试。",
+      "memberTaken": "该成员已关联到一个账户。请选择其他成员。"
+    },
+    "mail": {
+      "requestSubject": "{name} 想加入 {club}",
+      "requestBody": "请在俱乐部的成员管理中接受或拒绝该申请。",
+      "requestButton": "查看申请",
+      "acceptedSubject": "您现在是 {club} 的成员",
+      "acceptedBody": "{club} 已接受您的加入申请。",
+      "acceptedButton": "前往俱乐部",
+      "declinedSubject": "您加入 {club} 的申请",
+      "declinedBody": "{club} 已拒绝您的加入申请。"
+    }
   }
 }

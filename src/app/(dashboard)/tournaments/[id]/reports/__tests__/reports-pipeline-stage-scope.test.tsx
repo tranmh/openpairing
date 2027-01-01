@@ -157,9 +157,8 @@ describe("progress report of a pipeline", () => {
 });
 
 describe("a single-stage tournament is unchanged", () => {
-  test.each(["crosstable", "progress"])("%s: no stage query, the whole tournament", async (type) => {
+  test.each(["crosstable", "progress"])("%s: no stage scope, the whole tournament", async (type) => {
     const { calls } = await render(buildFixture("SWISS"), { type });
-    expect(calls.some((c) => c.startsWith("db.stage."))).toBe(false);
     expect(calls).toContain(
       type === "crosstable" ? 'calculateStandings("t1")' : 'loadProgressTable("t1")',
     );
@@ -220,9 +219,8 @@ describe("prize list of a pipeline", () => {
 });
 
 describe("standings-type reports of a single-stage tournament are unchanged", () => {
-  test.each(["standings", "standings-2col", "prize-list"])("%s: no stage query", async (type) => {
+  test.each(["standings", "standings-2col", "prize-list"])("%s: no stage scope", async (type) => {
     const { calls } = await render(buildFixture("SWISS"), { type });
-    expect(calls.some((c) => c.startsWith("db.stage."))).toBe(false);
     expect(calls.some((c) => c.startsWith("calculateStandings("))).toBe(true);
   });
 });

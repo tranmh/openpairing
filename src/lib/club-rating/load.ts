@@ -3,6 +3,7 @@
  * Computed on every read from the stored games: nothing to invalidate when a
  * result is corrected, a round reopened or a setting changed.
  */
+import { MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { db } from "@/lib/db";
 import { DWZ_RATED_ROUNDS } from "@/lib/dwz/rated-games";
 import { leagueDay } from "@/lib/league/league-time";
@@ -159,7 +160,7 @@ export function loadMyClubs(userId: string) {
 /** The user's own tournaments that belong to no club yet. */
 export function loadAddableTournaments(userId: string) {
   return db.tournament.findMany({
-    where: { ...REAL_TOURNAMENT, clubTournament: null, OR: [{ createdById: userId }, { collaborators: { some: { userId } } }] },
+    where: { ...REAL_TOURNAMENT, ...MAIN_TOURNAMENT, clubTournament: null, OR: [{ createdById: userId }, { collaborators: { some: { userId } } }] },
     orderBy: [{ dateFrom: "desc" }, { createdAt: "desc" }],
     select: { id: true, name: true },
   });

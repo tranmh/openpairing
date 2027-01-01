@@ -1,3 +1,4 @@
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
 import type { KoMatchResult } from "./types";
 
 interface ChainPairing {
@@ -10,6 +11,8 @@ interface ChainPairing {
    * game 1; without it, the first row given (legacy single-game rows).
    */
   koMatchNumber?: number | null;
+  /** The factor of the game's section (docs/plans/match-formats.md); absent = 1. */
+  gameWeight?: number | null;
 }
 
 interface ChainRound {
@@ -57,7 +60,8 @@ export function latestGamesBySlot<P extends { koBracketSlot: number | null }>(ch
  *   black player of game 1 as playerB. Subsequent games (and tiebreak
  *   sub-rounds) may flip colors; scores are reattributed to playerA /
  *   playerB based on who was white THAT game.
- * - Sums playerAScore/playerBScore across all rounds and all games.
+ * - Sums playerAScore/playerBScore across all rounds and all games, each
+ *   game's points times its weight.
  * - Scores a drawn Armageddon game ½ for White and 1 for Black (Black has draw
  *   odds): the match is decided for whoever had Black THAT game — the arbiter
  *   chooses the colours of an Armageddon, so it may be either player. Only the
@@ -122,13 +126,13 @@ export function aggregateAcrossTiebreakChain(
 
       // Reattribute to playerA/playerB if colors flipped this game.
       const aIsWhite = p.whitePlayerId === c.playerAId;
-      const playerAAdd = aIsWhite ? whiteAdd : blackAdd;
-      const playerBAdd = aIsWhite ? blackAdd : whiteAdd;
+      const playerAAdd = (aIsWhite ? whiteAdd : blackAdd) * weightOf(p);
+      const playerBAdd = (aIsWhite ? blackAdd : whiteAdd) * weightOf(p);
 
       const existing = aggregated.get(p.koBracketSlot);
       if (existing) {
-        existing.playerAScore += playerAAdd;
-        existing.playerBScore += playerBAdd;
+        existing.playerAScore = roundPoints(existing.playerAScore + playerAAdd);
+        existing.playerBScore = roundPoints(existing.playerBScore + playerBAdd);
         if (armageddon && !aIsWhite) existing.levelGoesTo = c.playerAId;
       } else {
         aggregated.set(p.koBracketSlot, {

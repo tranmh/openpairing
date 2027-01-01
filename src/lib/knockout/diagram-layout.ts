@@ -78,6 +78,28 @@ export interface TreeOptions {
   /** The match for third place, under the last column. */
   third?: LayoutColumn | null;
   box?: { width: number; height: number };
+  /** The room between two rounds. */
+  columnGap?: number;
+}
+
+/** The widest a box and the room between two rounds grow on a wide screen. */
+const WIDEST = { box: 130, gap: 110 } as const;
+
+/**
+ * Boxes and gaps for a screen of `available` pixels: where the rounds leave
+ * room, the boxes (the names) grow first, then the gaps. A bracket wider than
+ * the screen keeps its size and scrolls sideways.
+ */
+export function fitTree(strips: number, box: { width: number; height: number }, available: number | null): { box: { width: number; height: number }; columnGap: number } {
+  const { boardWidth, columnGap } = DIAGRAM;
+  const free = (available ?? 0) - (strips * (boardWidth + box.width + columnGap) - columnGap);
+  if (strips === 0 || free <= 0) return { box, columnGap };
+  const wider = Math.min(WIDEST.box, Math.floor(free / strips));
+  const rest = free - wider * strips;
+  return {
+    box: { ...box, width: box.width + wider },
+    columnGap: columnGap + (strips > 1 ? Math.min(WIDEST.gap, Math.floor(rest / (strips - 1))) : 0),
+  };
 }
 
 /** The name of a round in the choice of rounds on show. The match for third place goes with the final. */
@@ -99,9 +121,17 @@ export function treeSections(bracket: BracketView): { section: BracketSection; t
     }));
 }
 
+/** How many rounds stand side by side; a two-sided bracket draws all but the final twice. */
+export function stripCount(columns: readonly LayoutColumn[], { hidden, twoSided }: TreeOptions): number {
+  const shown = columns.filter((c) => !hidden?.has(roundKeyOf(c)));
+  const centred = shown.includes(columns[columns.length - 1]);
+  return twoSided ? 2 * shown.length - (centred ? 1 : 0) : shown.length;
+}
+
 export function treeLayout(columns: readonly LayoutColumn[], options: TreeOptions = {}): TreeLayout {
   const { hidden, twoSided = false, swap = false, third = null, box = { width: DIAGRAM.boxWidth, height: DIAGRAM.boxHeight } } = options;
-  const { boardWidth, columnGap, gap, header, caption } = DIAGRAM;
+  const { boardWidth, gap, header, caption } = DIAGRAM;
+  const columnGap = options.columnGap ?? DIAGRAM.columnGap;
   const step = box.height + gap;
   const block = boardWidth + box.width;
 

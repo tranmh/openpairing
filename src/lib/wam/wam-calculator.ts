@@ -1,3 +1,5 @@
+import { ENCOUNTER_SELECT, encounterConfigOf, isEncounterRound } from "@/lib/encounter/config";
+import { phaseIndexOf, roundPhasesOf, roundWeight } from "@/lib/round-phases/phases";
 import { db } from "@/lib/db";
 import { LIVE_ROUND_STATUS, liveRounds } from "@/lib/standings/live-rounds";
 import { calculateWamGroupStandings } from "./standings";
@@ -75,6 +77,8 @@ export interface WamStandingsOptions {
   upToRound?: number;
   /** With the results of rounds not completed yet (`standings/live-rounds.ts`). */
   live?: boolean;
+  /** The tables of one section of rounds alone, unweighted (`round-phases/phases.ts`). */
+  phase?: number;
 }
 
 export async function calculateWamStandings(
@@ -87,6 +91,8 @@ export async function calculateWamStandings(
       pointsForBye: true,
       type: true,
       wamGameForm: true,
+      roundPhases: true,
+      ...ENCOUNTER_SELECT,
     },
   });
   if (!tournament) throw new Error("Tournament not found");
@@ -123,8 +129,10 @@ export async function calculateWamStandings(
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          encounterResults: true,
           koBracketSlot: true,
           koMatchNumber: true,
+          gameWeight: true,
         },
       },
     },
@@ -137,8 +145,12 @@ export async function calculateWamStandings(
     return groupKnockoutStandings(dbPlayers, bracket);
   }
 
+  const encounter = encounterConfigOf(tournament);
+  const phases = options.phase === undefined ? null : roundPhasesOf(tournament);
   const groupRounds = dbRounds.filter((r) => isWamGroupRound(r)).map((r) => ({
     roundNumber: r.roundNumber,
+    ...(encounter && isEncounterRound(r, tournament.type, encounter) ? { encounter: true } : {}),
+    ...(phases ? {} : roundWeight(tournament, r)),
     // A group-phase round is scheduled: a withdrawn player keeps rows after the
     // withdrawal, whose byes / forfeits credit nothing (tiebreak/withdrawal.ts).
     // WAM pairs no round-robin mode (rrMode is hidden for it): a group round
@@ -148,16 +160,18 @@ export async function calculateWamStandings(
       whitePlayerId: p.whitePlayerId,
       blackPlayerId: p.blackPlayerId,
       result: p.result,
+      ...(encounter ? { encounterResults: p.encounterResults } : {}),
     })),
   }));
   // "After round N" folds rounds 1..N, but a withdrawn player's credit cut-off
   // is read from every completed group round (review finding 8): playing
   // round N+1 is what makes the bye of round N count, and the table after
   // round N must not change when later rounds are played.
-  const rounds =
-    options.upToRound === undefined
-      ? groupRounds
-      : groupRounds.filter((r) => r.roundNumber <= options.upToRound!);
+  const rounds = groupRounds.filter(
+    (r) =>
+      (options.upToRound === undefined || r.roundNumber <= options.upToRound) &&
+      (!phases || phaseIndexOf(phases, r.roundNumber) === options.phase),
+  );
   const creditCutoffs = unplayedCreditCutoffs(
     dbPlayers.filter((p) => !p.active).map((p) => p.id),
     groupRounds,
@@ -180,13 +194,14 @@ export async function calculateWamStandings(
         name: p.name,
         rating: p.ratingNational,
         startingRank: p.startingRank,
-        pointsAdd: p.pointsAdd,
+        pointsAdd: phases ? null : p.pointsAdd,
         ...(!p.active ? { withdrawn: true } : {}),
       })),
       rounds,
       tiebreakTypes,
       pointsForBye: tournament.pointsForBye,
       creditCutoffs,
+      encounter,
     });
 
     return {

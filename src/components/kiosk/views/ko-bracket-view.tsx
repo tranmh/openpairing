@@ -5,6 +5,7 @@ import { renderStageRoundLabel } from "@/lib/stages/round-label";
 import { Tag } from "@/components/board-grid/tag";
 import type { KioskKoBracketSnapshot } from "@/lib/kiosk/snapshots";
 import { Chess960SpChip } from "@/components/chess960/position-block";
+import { MatchScore } from "@/components/match-format/match-score";
 import { formatKioskResult } from "./result-format";
 
 function isWhiteWin(result: string): boolean {
@@ -40,6 +41,8 @@ export function KioskKoBracketView({
   if (snapshot.rounds.length === 0) {
     return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noPairingsYet")}</p>;
   }
+
+  if (snapshot.match?.view) return <MatchScore match={snapshot.match.view} levelIsDraw={snapshot.match.levelIsDraw} />;
 
   return (
     <div data-testid="kiosk-ko-bracket" style={{ display: "flex", flexDirection: "column", gap: 18 }}>

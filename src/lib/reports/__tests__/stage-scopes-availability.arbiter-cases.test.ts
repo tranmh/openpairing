@@ -53,10 +53,10 @@ describe("spansSeveralStages", () => {
   });
 });
 
-describe("mayBeGroupedStage — only round robins and WAM whose rounds carry one stage", () => {
+describe("mayBeGroupedStage — only round robins, WAM and the individual Swiss whose rounds carry one stage", () => {
   const oneStage = [r(1, "s0"), r(2, "s0")];
 
-  it.each(ALL_TYPES.map((t) => [t, t === "ROUND_ROBIN" || t === "RR_TEAM" || t === "WAM"] as const))(
+  it.each(ALL_TYPES.map((t) => [t, t === "SWISS" || t === "ROUND_ROBIN" || t === "RR_TEAM" || t === "WAM"] as const))(
     "%s with one stage → %s",
     (type, expected) => {
       expect(mayBeGroupedStage(type, oneStage)).toBe(expected);
@@ -89,12 +89,13 @@ describe("needsStageScopes", () => {
     expect(needsStageScopes(type, [r(1, null), r(2, null)])).toBe(false);
   });
 
-  it("a Swiss with one stage: classic reading (no query)", () => {
-    expect(needsStageScopes("SWISS", [r(1, "s0")])).toBe(false);
+  it("a team Swiss with one stage: classic reading (no query)", () => {
+    expect(needsStageScopes("SWISS_TEAM", [r(1, "s0")])).toBe(false);
   });
 
-  it("a WAM with one stage: the loaders decide on the groups", () => {
+  it("a WAM or an individual Swiss with one stage: the loaders decide on the groups", () => {
     expect(needsStageScopes("WAM", [r(1, "s0")])).toBe(true);
+    expect(needsStageScopes("SWISS", [r(1, "s0")])).toBe(true);
   });
 });
 

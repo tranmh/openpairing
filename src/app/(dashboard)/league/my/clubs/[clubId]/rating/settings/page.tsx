@@ -1,3 +1,5 @@
+import { loadOpenJoinRequests } from "@/lib/clubs/join-requests";
+import { JoinRequests } from "@/components/league/club-area/join-requests";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
@@ -19,12 +21,23 @@ export default async function ClubRatingSettingsPage({ params }: { params: Promi
   const { clubId } = await params;
   const access = await clubPageAccess(clubId, "/rating/settings", true);
   const { config, members } = await loadClubRatings(clubId);
-  const [tournaments, addable] = await Promise.all([loadClubTournaments(clubId, members), loadAddableTournaments(access.userId)]);
+  const [tournaments, addable, requests] = await Promise.all([loadClubTournaments(clubId, members), loadAddableTournaments(access.userId), loadOpenJoinRequests(clubId)]);
   const t = await getTranslations("clubRating");
   const tt = await getTranslations("team");
+  const tj = await getTranslations("clubJoin");
   return (
     <ContentWrapper>
       <ClubHeader access={access} active="settings" />
+      {requests.length > 0 && (
+        <section className="bg-form-card" aria-labelledby="club-join-requests">
+          <h2 id="club-join-requests">{tj("title")}</h2>
+          <JoinRequests
+            clubId={clubId}
+            requests={requests.map(({ user, ...r }) => ({ ...r, name: user.name }))}
+            unlinked={members.filter((m) => m.active && m.userId === null).map(({ id, name }) => ({ id, name }))}
+          />
+        </section>
+      )}
       <section className="bg-form-card" aria-labelledby="club-rating-rules">
         <h2 id="club-rating-rules">{t("settings")}</h2>
         <RatingSettingsForm clubId={clubId} settings={config} />

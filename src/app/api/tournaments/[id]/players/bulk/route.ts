@@ -53,7 +53,7 @@ export const POST = route<Params>(
       await lockMissedRounds(tx, id, missedRounds.map((m) => m.roundNumber));
       // Under the Tournament row: an add or import at the same moment takes
       // its turn, no rank twice (FINDING-11).
-      const startRank = await nextStartingRank(tx, id);
+      const startRank = await nextStartingRank(tx, id, players.length);
 
       // PENDING rounds are placeholders from import / restore — exclude.
       const roundsExist = await tx.round.count({ where: { tournamentId: id, status: { not: "PENDING" } } });

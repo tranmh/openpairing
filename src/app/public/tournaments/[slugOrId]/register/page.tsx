@@ -1,3 +1,4 @@
+import { loadStageLinks } from "@/lib/follow-up/links";
 import type { Metadata } from "next";
 import { RegistrationSection } from "@/components/public/registration-section";
 import { getTranslations } from "next-intl/server";
@@ -55,7 +56,7 @@ export default async function RegisterPage({
     <>
       {Chrome}
       <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
-        {tournament.status === "COMPLETED" ? (
+        {tournament.status === "COMPLETED" && (await loadStageLinks(tournament.id)).every((s) => s.status === "COMPLETED") ? (
           <div className="bg-empty">
             <h3>{treg("registrationClosed")}</h3>
           </div>

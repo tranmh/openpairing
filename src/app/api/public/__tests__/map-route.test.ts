@@ -5,6 +5,9 @@ const mockCount = vi.fn();
 
 vi.mock("@/lib/db", () => ({
   db: {
+    // No further stages, no groups (src/lib/follow-up, swiss-groups).
+    tournamentFollowUp: { findUnique: async () => null, findFirst: async () => null, findMany: async () => [], count: async () => 0 },
+    stageGroup: { findMany: async () => [], count: async () => 0 },
     tournament: {
       findMany: (...a: unknown[]) => mockFindMany(...a),
       count: (...a: unknown[]) => mockCount(...a),
@@ -16,6 +19,7 @@ vi.mock("@/lib/db", () => ({
 vi.mock("@/lib/public/load-live", () => ({ loadLiveTournamentIds: async () => new Set() }));
 
 import { GET } from "../tournaments/map/route";
+import { wholeStatusWhere } from "@/lib/main-tournament/where";
 import { MAP_CAP } from "@/lib/landing/map-data";
 
 function url(qs: string): Request {
@@ -38,7 +42,7 @@ describe("GET /api/public/tournaments/map", () => {
     };
     expect(arg.where.latitude).toEqual({ not: null });
     expect(arg.where.longitude).toEqual({ not: null });
-    expect(arg.where.status).toEqual({ in: ["IN_PROGRESS"] });
+    expect(arg.where.AND).toEqual(wholeStatusWhere(["IN_PROGRESS"]));
     expect(arg.where.type).toEqual({ in: ["SWISS"] });
   });
 

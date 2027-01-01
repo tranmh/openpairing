@@ -26,6 +26,11 @@ export const removeMember = (clubId: string, memberId: string) => send(member(cl
 export const inviteMember = (clubId: string, memberId: string) => send<{ url: string; expiresAt: string }>(`${member(clubId, memberId)}/invite`, "POST");
 export const joinClub = (token: string) => send<{ clubId: string }>("/api/league/clubs/join", "POST", { token });
 
+export const askToJoin = (clubId: string, message: string) => send(`${club(clubId)}/join-requests`, "POST", { message });
+export const withdrawJoinRequest = (clubId: string) => send(`${club(clubId)}/join-requests`, "DELETE");
+export const decideJoinRequest = (clubId: string, requestId: string, body: { action: "accept" | "decline"; memberId?: string | null }) =>
+  send(`${club(clubId)}/join-requests/${seg(requestId)}/decision`, "POST", body);
+
 export const createClubEvent = (clubId: string, body: ClubEventValues) => send<{ id: string; name: string }>(`${club(clubId)}/tournaments`, "POST", body);
 export const addClubTournament = (clubId: string, tournamentId: string) => send(`${club(clubId)}/rating-tournaments`, "POST", { tournamentId });
 export const setTournamentCounts = (clubId: string, tournamentId: string, countsForRating: boolean) => send(tournament(clubId, tournamentId), "PATCH", { countsForRating });

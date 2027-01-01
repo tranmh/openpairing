@@ -75,6 +75,7 @@ export async function loadKnockoutProgressTable(
                 select: {
                   koBracketSlot: true,
                   koMatchNumber: true,
+                  gameWeight: true,
                   homeTeamId: true,
                   awayTeamId: true,
                   homeScore: true,
@@ -102,6 +103,7 @@ export async function loadKnockoutProgressTable(
                 select: {
                   koBracketSlot: true,
                   koMatchNumber: true,
+                  gameWeight: true,
                   whitePlayerId: true,
                   blackPlayerId: true,
                   result: true,

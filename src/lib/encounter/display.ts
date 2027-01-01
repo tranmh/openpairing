@@ -5,21 +5,24 @@
  * list shows its result as before.
  */
 import type { GameResult } from "@/generated/prisma/client";
-import { countGames, parseEncounterResults } from "./games";
+import { roundPoints } from "@/lib/match-format/sections";
+import { encounterGameFormats, parseEncounterResults, weighGames } from "./games";
 
-/** 2 → "2", 1.5 → "1½", 0.5 → "½". */
+/** 2 → "2", 1.5 → "1½", 0.5 → "½"; a weighted score that is no half stays a decimal number (2.25). */
 export function formatHalfPoints(points: number): string {
+  if (!Number.isInteger(points * 2)) return String(Math.round(points * 1000) / 1000);
   const whole = Math.floor(points);
   const half = points - whole >= 0.5 ? "½" : "";
   return whole === 0 && half ? half : `${whole}${half}`;
 }
 
-/** The score of the games entered so far, 1 / ½ / 0 per game; null without one. */
+/** The score of the games entered so far, 1 / ½ / 0 per game times its weight; null without one. */
 export function encounterScore(row: { encounterResults?: unknown }): { white: number; black: number } | null {
   const games = parseEncounterResults(row.encounterResults);
   if (!games?.some((g) => g !== "NOT_PLAYED")) return null;
-  const { won, drawn, lost } = countGames(games);
-  return { white: won + drawn / 2, black: lost + drawn / 2 };
+  const weights = encounterGameFormats(row.encounterResults).map((g) => g.gameWeight ?? 1);
+  const { won, drawn, lost } = weighGames(games, weights);
+  return { white: roundPoints(won + drawn / 2), black: roundPoints(lost + drawn / 2) };
 }
 
 /** "2 : 1", from the side of the row's white player; null for a row without single games. */

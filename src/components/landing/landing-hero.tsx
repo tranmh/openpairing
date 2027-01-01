@@ -1,8 +1,8 @@
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { getFormat } from "@/i18n/get-format";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { todayAsStoredDay } from "@/lib/public/live-status";
 import { Hero } from "@/components/board-grid/hero";
@@ -22,7 +22,7 @@ async function pickFeatured(now: Date) {
   const liveIds = await loadLiveTournamentIds(undefined, now);
   if (liveIds.size > 0) {
     const live = await db.tournament.findFirst({
-      where: { ...PUBLISHED_TOURNAMENT_WHERE, id: { in: [...liveIds] } },
+      where: { ...LISTED_TOURNAMENT_WHERE, id: { in: [...liveIds] } },
       orderBy: { players: { _count: "desc" } },
       select: featuredSelect(),
     });
@@ -30,21 +30,21 @@ async function pickFeatured(now: Date) {
   }
 
   const upcoming = await db.tournament.findFirst({
-    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "SETUP", dateFrom: { gte: todayAsStoredDay(now) } },
+    where: { ...LISTED_TOURNAMENT_WHERE, status: "SETUP", dateFrom: { gte: todayAsStoredDay(now) } },
     orderBy: { dateFrom: "asc" },
     select: featuredSelect(),
   });
   if (upcoming) return { tournament: upcoming, kind: "upcoming" as const };
 
   const finished = await db.tournament.findFirst({
-    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "COMPLETED" },
+    where: { ...LISTED_TOURNAMENT_WHERE, ...ALL_STAGES_COMPLETED },
     orderBy: [{ dateTo: { sort: "desc", nulls: "last" } }, { updatedAt: "desc" }],
     select: featuredSelect(),
   });
   if (finished) return { tournament: finished, kind: "finished" as const };
 
   const running = await db.tournament.findFirst({
-    where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "IN_PROGRESS" },
+    where: { ...LISTED_TOURNAMENT_WHERE, status: "IN_PROGRESS" },
     orderBy: { updatedAt: "desc" },
     select: featuredSelect(),
   });
@@ -56,6 +56,7 @@ function featuredSelect() {
     id: true,
     name: true,
     type: true,
+    isMatch: true,
     status: true,
     location: true,
     dateFrom: true,
@@ -166,7 +167,7 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
         <>
           <div>
             <span className="l">{t("heroMetaSystem")}</span>
-            {tType(featured.type as "SWISS")}
+            {tType(featured.isMatch ? "MATCH" : (featured.type as "SWISS"))}
           </div>
           {featured.location && (
             <div>

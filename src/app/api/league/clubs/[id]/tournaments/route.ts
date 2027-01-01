@@ -27,7 +27,8 @@ export const POST = route<{ id: string }>("POST /api/league/clubs/[id]/tournamen
     clubName: club.name,
     createdById: user.id,
     values,
-    entrants: seededEntrants(config, ratings, values.timeControlType, entrants),
+    // A match keeps the order its players were chosen in: the first has the first place of the starting list.
+    entrants: values.match ? values.memberIds.map((memberId) => entrants.find((m) => m.id === memberId)!) : seededEntrants(config, ratings, values.timeControlType, entrants),
   });
   // As in POST /api/tournaments: a missing stage is made on first use.
   await getStageNameTranslator(request.headers)

@@ -1,3 +1,4 @@
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE } from "@/lib/main-tournament/where";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
@@ -31,7 +32,7 @@ export const GET = route(
   async () => {
     const [created, completedTournaments, completedRounds] = await Promise.all([
       db.tournament.findMany({
-        where: { ...PUBLISHED_TOURNAMENT_WHERE },
+        where: { ...LISTED_TOURNAMENT_WHERE },
         select: {
           id: true,
           name: true,
@@ -44,7 +45,7 @@ export const GET = route(
         take: SCAN,
       }),
       db.tournament.findMany({
-        where: { ...PUBLISHED_TOURNAMENT_WHERE, status: "COMPLETED" },
+        where: { ...LISTED_TOURNAMENT_WHERE, ...ALL_STAGES_COMPLETED },
         select: { id: true, name: true, publicSlug: true, updatedAt: true },
         orderBy: { updatedAt: "desc" },
         take: SCAN,

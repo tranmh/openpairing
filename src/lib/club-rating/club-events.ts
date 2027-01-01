@@ -8,6 +8,7 @@ const EVENT = {
   id: true,
   name: true,
   type: true,
+  isMatch: true,
   timeControlType: true,
   status: true,
   dateFrom: true,

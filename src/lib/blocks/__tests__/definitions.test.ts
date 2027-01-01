@@ -133,6 +133,7 @@ const EXPECTED_CLASS: Record<string, "i" | "ii"> = {
   KO_RESULT_RECALCULATE: "i",
   CHESS960_LOCKED: "ii",
   ENCOUNTER_SETTINGS_LOCKED: "ii",
+  ROUND_PHASES_LOCKED: "ii",
   // Online play: its settings while a game runs.
   ONLINE_SETTINGS_LOCKED: "ii",
   ROUNDS_BELOW_EXISTING: "ii",

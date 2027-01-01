@@ -6,11 +6,13 @@
  * are the sum of the rows shown, as the tournament scores a result, the round
  * under way included. Reads through `db`.
  */
-import type { GameResult, KoTiebreakStage } from "@/generated/prisma/client";
+import { roundWeight } from "@/lib/round-phases/phases";
+import type { GameResult, KoTiebreakStage, TimeControlType } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { ENCOUNTER_SELECT, encounterConfigOf, encounterConfigOfRound } from "@/lib/encounter/config";
-import { parseEncounterResults } from "@/lib/encounter/games";
+import { encounterGameFormats, parseEncounterResults } from "@/lib/encounter/games";
 import { isPairedColour } from "@/lib/encounter/single-games";
+import { roundPoints, weightOf } from "@/lib/match-format/sections";
 import { doubleElimLabels, type DoubleElimLabels } from "@/lib/knockout/round-label";
 import { mirrorResultForColorSwap } from "@/lib/pairing/color-swap";
 import { boardScoringResult } from "@/lib/pairing/team-score";
@@ -32,6 +34,10 @@ export interface PlayerCardGame {
   opponent: string | null;
   /** The opponent's rating at the start, as the tournament sorts by it; null = none. */
   opponentRating: number | null;
+  /** Its own format in a match of several (docs/plans/match-formats.md), else the tournament's; null for a bye. */
+  format: TimeControlType | null;
+  /** The factor its points count with; absent = 1. */
+  weight?: number;
   /** Null for a bye. */
   colour: "white" | "black" | null;
   /** The result from the player's side: "WHITE_WIN" = won. */
@@ -101,6 +107,7 @@ async function loadStageGames({ tournamentId, playerId, name }: PlayerStage, pub
       select: {
         id: true,
         type: true,
+        timeControlType: true,
         pairingsAccordingTo: true,
         sortingDisplay: true,
         koTotalRounds: true,
@@ -108,13 +115,14 @@ async function loadStageGames({ tournamentId, playerId, name }: PlayerStage, pub
         leagueLineups: true,
         leagueReleaseLineups: true,
         ...ENCOUNTER_SELECT,
+        roundPhases: true,
         _count: { select: { stages: true } },
       },
     }),
     db.pairing.findMany({ where: { ...mine, round: ofRound }, include: { whitePlayer: OPPONENT, blackPlayer: OPPONENT, round: ROUND } }),
     db.boardPairing.findMany({
       where: { ...mine, teamPairing: { round: ofRound } },
-      include: { whitePlayer: OPPONENT, blackPlayer: OPPONENT, teamPairing: { select: { awayTeamId: true, reportStatus: true, boardPairings: { select: { result: true } }, round: ROUND } } },
+      include: { whitePlayer: OPPONENT, blackPlayer: OPPONENT, teamPairing: { select: { awayTeamId: true, gameFormat: true, gameWeight: true, reportStatus: true, boardPairings: { select: { result: true } }, round: ROUND } } },
     }),
   ]);
   const boards = publicView
@@ -134,31 +142,43 @@ async function loadStageGames({ tournamentId, playerId, name }: PlayerStage, pub
   });
   const opponentOf = (o: Opponent) => ({ opponent: o?.name ?? null, opponentRating: (o && effectiveRating(o, tournament.sortingDisplay)) || null });
 
+  const matchOf = (p: (typeof pairings)[number]) => [p.round.koBracketType, p.round.koRoundIndex, ...[p.whitePlayerId, p.blackPlayerId].sort()].join(" ");
+  const sectioned = new Set(pairings.filter((p) => p.gameFormat).map(matchOf));
+
   for (const p of pairings) {
     const white = p.whitePlayerId === playerId;
     const encounter = encounterConfigOfRound(tournament, { ...p.round, stagePairingSystem: p.round.stage?.pairingSystem }) !== null;
-    const own = rowPoints(settings, { encounter }, p, white);
-    // A drawn Armageddon is 1 for Black, as the match counts it.
-    points += p.round.koTiebreakStage === "ARMAGEDDON" && p.result === "DRAW" && !white ? 1 : own;
+    const section = roundWeight(tournament, { ...p.round, stagePairingSystem: p.round.stage?.pairingSystem });
+    const own = rowPoints(settings, { encounter, ...section }, p, white);
+    const armageddon = p.round.koTiebreakStage === "ARMAGEDDON";
+    // A drawn Armageddon is 1 for Black, as the match counts it. A match of
+    // sections leaves it out of the score: it only names the winner.
+    if (!armageddon) points += own * weightOf(p);
+    else if (!sectioned.has(matchOf(p))) points += p.result === "DRAW" && !white ? 1 : own;
+    const format = (row: { gameFormat?: TimeControlType | null; gameWeight?: number | null }) => ({
+      format: p.blackPlayerId === null ? null : (row.gameFormat ?? (p.round.koTiebreakStage === "RAPID" ? "RAPID" : p.round.koTiebreakStage ? "BLITZ" : tournament.timeControlType)),
+      ...(weightOf(row) * (section.weight ?? 1) === 1 ? {} : { weight: weightOf(row) * (section.weight ?? 1) }),
+    });
     const base = { ...roundOf(p.round), board: p.boardNumber, ...opponentOf(white ? p.blackPlayer : p.whitePlayer) };
     const single = p.blackPlayerId === null ? null : parseEncounterResults(p.encounterResults);
     if (single) {
+      const formats = encounterGameFormats(p.encounterResults);
       single.forEach((result, i) => {
         // Stored from the row's white player's side; the colours alternate.
-        games.push({ ...base, id: `${p.id}-${i}`, n: i, colour: isPairedColour(i + 1) === white ? "white" : "black", result: fromOwnSide(result, white) });
+        games.push({ ...base, ...format(formats[i] ?? {}), id: `${p.id}-${i}`, n: i, colour: isPairedColour(i + 1) === white ? "white" : "black", result: fromOwnSide(result, white) });
       });
     } else {
-      games.push({ ...base, id: p.id, n: p.koMatchNumber ?? 1, colour: p.blackPlayerId === null ? null : white ? "white" : "black", result: fromOwnSide(p.result, white) });
+      games.push({ ...base, ...format(p), id: p.id, n: p.koMatchNumber ?? 1, colour: p.blackPlayerId === null ? null : white ? "white" : "black", result: fromOwnSide(p.result, white) });
     }
   }
   for (const b of boards) {
     const white = b.whitePlayerId === playerId;
     const result = boardScoringResult(b);
-    points += rowPoints(settings, {}, { ...b, result }, white);
-    games.push({ ...roundOf(b.teamPairing.round), id: b.id, n: 0, board: b.boardNumber, ...opponentOf(white ? b.blackPlayer : b.whitePlayer), colour: white ? "white" : "black", result: fromOwnSide(result, white) });
+    points += rowPoints(settings, {}, { ...b, result }, white) * weightOf(b.teamPairing);
+    games.push({ ...roundOf(b.teamPairing.round), format: b.teamPairing.gameFormat ?? tournament.timeControlType, id: b.id, n: 0, board: b.boardNumber, ...opponentOf(white ? b.blackPlayer : b.whitePlayer), colour: white ? "white" : "black", result: fromOwnSide(result, white) });
   }
   games.sort((x, y) => x.roundNumber - y.roundNumber || x.n - y.n);
-  return { points, games: games.map(({ n: _n, ...g }) => g) };
+  return { points: roundPoints(points), games: games.map(({ n: _n, ...g }) => g) };
 }
 
 function fromOwnSide(result: GameResult, white: boolean): GameResult {

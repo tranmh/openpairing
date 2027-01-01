@@ -8,8 +8,10 @@ import { getRoundRobinRoundCount } from "@/lib/pairing/round-robin";
 import { recommendedTiebreaksFor } from "@/lib/tiebreak/types";
 import { isRoundRobinSystem, isSwissSystem } from "@/lib/tournament-types";
 import type { ClubEventValues } from "@/lib/validations/club-rating";
+import { MATCH_PRESET } from "@/lib/match-format/preset";
 import { tournamentDefaults, tournamentFormSchema } from "@/lib/validations/tournament";
 import { toTournamentDbData } from "@/lib/validations/tournament-data";
+import { fideRatingTypeForTimeControl } from "@/lib/rating-lists/fide-fallback";
 import { rankMembers, type ClubRatings } from "./elo";
 import { scopeOf, type ClubRatingConfig } from "./settings";
 
@@ -59,6 +61,10 @@ export function createClubTournament(input: { clubId: string; clubName: string; 
       visibility: values.membersOnly ? "DRAFT" : "PUBLISHED",
       unratedHandling: "SORT_TO_END",
       koSeedingMethod: "MANUAL",
+      // The match's own format is that of its first section.
+      ...(values.match
+        ? { ...MATCH_PRESET, ...values.match, timeControlType: values.match.matchSections[0].format, timeControl: values.match.matchSections[0].timeControl, fideRatingType: fideRatingTypeForTimeControl(values.match.matchSections[0].format) }
+        : {}),
     }),
   );
   return db.$transaction(async (tx) => {

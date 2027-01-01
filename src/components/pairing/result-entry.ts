@@ -1,4 +1,5 @@
 import type { ApiResult } from "@/lib/client/api-fetch";
+import { parseEncounterResults } from "@/lib/encounter/games";
 
 /**
  * One result cell of a round: a game of an individual round (PairingsView)
@@ -20,10 +21,12 @@ export function parseCellId(cellId: string): { pairingId: string; game?: number 
 }
 
 /** The games of an encounter with one of them set (open games before it filled in). */
-function withGame(stored: unknown, game: number, result: string): string[] {
-  const games = Array.isArray(stored) ? [...(stored as string[])] : [];
+function withGame(stored: unknown, game: number, result: string): unknown[] {
+  const games = Array.isArray(stored) ? [...(stored as unknown[])] : [];
   while (games.length < game) games.push("NOT_PLAYED");
-  games[game - 1] = result;
+  const before = games[game - 1];
+  // A game of a section keeps its format and weight.
+  games[game - 1] = typeof before === "object" && before !== null ? { ...before, r: result } : result;
   return games;
 }
 
@@ -39,7 +42,7 @@ export function pairingResultCell<
       const { pairingId, game } = parseCellId(id);
       const pairing = data.pairings.find((p) => p.id === pairingId);
       if (!pairing || game === undefined) return pairing?.result;
-      return (pairing.encounterResults as string[] | null | undefined)?.[game - 1] ?? "NOT_PLAYED";
+      return parseEncounterResults(pairing.encounterResults)?.[game - 1] ?? "NOT_PLAYED";
     },
     set: (data, id, result) => {
       const { pairingId, game } = parseCellId(id);

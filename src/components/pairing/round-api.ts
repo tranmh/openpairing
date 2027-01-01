@@ -13,6 +13,7 @@
  * `fetch` per call.
  */
 import { apiFetch, type ApiErrorBody, type ApiFetchOptions, type ApiResult } from "@/lib/client/api-fetch";
+import type { MatchSection } from "@/lib/match-format/sections";
 import type { PairingDiff } from "./pairing-editor-logic";
 import type { RoundData } from "./pairing-types";
 import { roundsUrl, type GenerateRoundOptions } from "./sort-warning-actions";
@@ -405,13 +406,13 @@ export function resolveTiedMatch(
   });
 }
 
-/** Knockout view: the games per match of one bracket round. 409 `KO_GAMES_CONFIRM`: results exist, ask first. */
+/** The games per match of one bracket round, or the sections of its matches (round `encounter`: of a Swiss encounter). 409 `KO_GAMES_CONFIRM`: results exist, ask first. */
 export function putRoundGames(
   tournamentId: string,
-  body: { round: string; games: number; confirm?: boolean },
+  body: { round: string; games?: number; sections?: MatchSection[] | null; confirm?: boolean },
   fetchImpl?: FetchImpl,
-): Promise<ApiResult<{ koRoundGames: Record<string, number> }>> {
-  return apiFetch<{ koRoundGames: Record<string, number> }>(`/api/tournaments/${tournamentId}/knockout-games`, { method: "PUT", body, errorBody: "lenient", fetchImpl });
+): Promise<ApiResult<unknown>> {
+  return apiFetch<unknown>(`/api/tournaments/${tournamentId}/knockout-games`, { method: "PUT", body, errorBody: "lenient", fetchImpl });
 }
 
 /** Pairings page of a double elimination before round 1: who starts in the upper bracket; null = by the seeding. */

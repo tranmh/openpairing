@@ -1,5 +1,6 @@
 "use client";
 
+import { useGameFormat } from "@/components/match-format/game-format";
 import { useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,6 +26,7 @@ export function PrintView({ tournamentName, content }: { tournamentName: string;
   const tPrint = useTranslations("print");
   const tRoot = useTranslations();
   const locale = useLocale();
+  const formatLabel = useGameFormat();
   const format = useFormatter();
   const router = useRouter();
   const pathname = usePathname();
@@ -48,7 +50,7 @@ export function PrintView({ tournamentName, content }: { tournamentName: string;
           white: content.data.team ? tc("home") : tc("white"),
           black: content.data.team ? tc("away") : tc("black"),
           points: tc("score"),
-          result: tc("result"),
+          result: content.data.matches ? t("matchResult") : tc("result"),
           bye: tk("bye"),
           name: tc("name"),
           colour: content.data.team ? "" : tp("color"),
@@ -68,12 +70,12 @@ export function PrintView({ tournamentName, content }: { tournamentName: string;
           withdrawn: ts("withdrawn"),
           group,
         });
-  }, [content, sort, locale, tc, tk, tp, ts, tcl]);
+  }, [content, sort, locale, t, tc, tk, tp, ts, tcl]);
 
   const round = content.view === "pairings" && content.data.roundLabel ? renderStageRoundLabel(content.data.roundLabel, tRoot) : `${tc("round")} ${data.round}`;
   const subtitle =
     content.view === "pairings"
-      ? `${tk("viewPairings")} · ${round}`
+      ? `${[tk("viewPairings"), round, formatLabel(content.data.format ?? {})].filter(Boolean).join(" · ")}`
       : [`${tk("viewStandings")} ${tl("afterRoundShort", { round: data.round })}`, content.data.category].filter(Boolean).join(" · ");
 
   const open = (next: string) => {

@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -35,6 +36,8 @@ export default async function PublicPlayersPage({
   const { slugOrId } = await params;
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
+  // One list of entrants for all stages.
+  if (chrome.firstStagePath) redirect(`${chrome.firstStagePath}/players`);
 
   const tp = await getTranslations("player");
   const tc = await getTranslations("common");

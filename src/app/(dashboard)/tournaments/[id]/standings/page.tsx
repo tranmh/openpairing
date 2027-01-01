@@ -1,5 +1,8 @@
+import { roundPhasesOf } from "@/lib/round-phases/phases";
+import { PhaseTables } from "@/components/round-phases/phase-tables";
+import { PhaseOverallNote } from "@/components/round-phases/phase-ranges";
 import { PlayerName } from "@/components/pairing/player-card";
-import { LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
+import { GroupComparisons, LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
 import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,7 +19,7 @@ import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import type { WamStandingsResult } from "@/lib/wam/wam-calculator";
 import type { KoStandingsResult } from "@/lib/knockout/ko-calculator";
 import { calculateBoardPerformanceFromData } from "@/lib/tiebreak/board-performance";
-import { isKnockoutTournament, isRoundRobinSystem, isSystem, isTeamTournament } from "@/lib/tournament-types";
+import { isKnockoutTournament, canHaveStageGroups, isSystem, isTeamTournament } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneMarksByTeam, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import type { ZoneSlots } from "@/lib/league/zones";
@@ -428,6 +431,7 @@ export default async function StandingsPage({
       relegationPlayoff: true,
       leagueWithdrawnLast: true,
       rounds: true,
+      roundPhases: true,
       timeControlType: true,
       federation: true,
       registrationOpen: true,
@@ -515,6 +519,7 @@ export default async function StandingsPage({
           <h2 className="bg-h2">{ts("standings")}</h2>
           <SectionHelp text={th("standings.section")} />
           <LiveStageTable tournamentId={id} surface="dashboard" />
+          <GroupComparisons tournamentId={id} surface="dashboard" />
           {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
           <div className="bg-empty">
             <h3>{ts("noCompletedRounds")}</h3>
@@ -540,7 +545,7 @@ export default async function StandingsPage({
   // a round robin whose rounds carry a stage can be grouped; every other
   // tournament reads as before, without a stage query.
   const groupedStage =
-    isRoundRobinSystem(tournament.type) && tournament.roundsList.some((r) => r.stageId)
+    canHaveStageGroups(tournament.type) && tournament.roundsList.some((r) => r.stageId)
       ? await loadReportFirstStage(
           id,
           tournament.roundsList.map((r) => ({ roundNumber: r.roundNumber, status: "COMPLETED", stageId: r.stageId })),
@@ -657,7 +662,9 @@ export default async function StandingsPage({
         )}
 
       <LiveStageTable tournamentId={id} surface="dashboard" />
+      <GroupComparisons tournamentId={id} surface="dashboard" />
       {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
+      <PhaseOverallNote phases={roundPhasesOf(tournament)} />
       {loaded.category === "wam" ? (
         <WamStandingsView
           tournamentId={id}
@@ -707,6 +714,7 @@ export default async function StandingsPage({
           translations={individualTranslations}
         />
       )}
+      <PhaseTables tournament={tournament} round={selectedRound} groups={groups} group={wamView?.selected} />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { WHOLE_STATUS_SELECT } from "@/lib/main-tournament/where";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { getTranslations } from "next-intl/server";
 import { StatusBar } from "@/components/board-grid/status-bar";
 import { derivePlayerProfileKey } from "@/lib/profile/key";
 import { buildPageTitle } from "@/lib/metadata/page-title";
-import { partitionMyTournamentRows, summarizeMyTournaments } from "@/lib/profile/my-tournaments";
+import { foldMyStages, partitionMyTournamentRows, summarizeMyTournaments } from "@/lib/profile/my-tournaments";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export default async function MePage() {
   const tApi = await getTranslations("tournamentApi");
 
   // All Player rows linked to this User across every tournament.
-  const players = await db.player.findMany({
+  const rows = await db.player.findMany({
     where: { userId: session.user.id, ...ON_REAL_TOURNAMENT },
     include: {
       tournament: {
@@ -47,11 +48,14 @@ export default async function MePage() {
           status: true,
           dateFrom: true,
           eventId: true,
+          ...WHOLE_STATUS_SELECT,
+          followUpOf: { select: { main: { select: { id: true, name: true, status: true, ...WHOLE_STATUS_SELECT } } } },
         },
       },
     },
     orderBy: [{ tournament: { dateFrom: "desc" } }, { createdAt: "desc" }],
   });
+  const players = foldMyStages(rows, (p) => derivePlayerProfileKey(p) ?? p.name);
 
   // Group Player rows by player identity (derived profile key).
   type Group = {

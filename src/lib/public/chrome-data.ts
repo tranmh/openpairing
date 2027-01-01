@@ -3,6 +3,7 @@
  * the hero band, status pill and tabs stay consistent across tabs without
  * re-implementing the breadcrumb / owner-check logic five times.
  */
+import { loadStageLinks, publicStagePath } from "@/lib/follow-up/links";
 import { db } from "@/lib/db";
 import { hasPublishedGames } from "@/lib/score-sheets/store";
 import { auth } from "@/lib/auth";
@@ -15,7 +16,10 @@ import { inLeagueSeason } from "@/lib/league/season-fact";
 
 export async function loadChromeData(slugOrId: string) {
   const tournament = await resolvePublicTournament(slugOrId);
-  const basePath = `/public/tournaments/${tournament.publicSlug ?? tournament.id}`;
+  // One tournament in several stages: the name above is the tournament's, the address the stage's own.
+  const stages = await loadStageLinks(tournament.id);
+  const stage = stages.find((s) => s.id === tournament.id);
+  const basePath = stage ? publicStagePath(stage) : `/public/tournaments/${tournament.publicSlug ?? tournament.id}`;
 
   const session = await auth();
   // Owner, admins AND writing collaborators get the edit button — the old
@@ -73,7 +77,9 @@ export async function loadChromeData(slugOrId: string) {
     tournament.status === "IN_PROGRESS" && (await loadLiveTournamentIds([tournament.id])).has(tournament.id);
 
   return {
-    tournament: { ...tournament, live },
+    tournament: { ...tournament, ...(stage ? { name: stages[0].name } : {}), live },
+    /** A further stage: the page of the first one. */
+    firstStagePath: stage && stage.depth > 0 ? publicStagePath(stages[0]) : null,
     basePath,
     editHref,
     playerCount,
@@ -88,7 +94,7 @@ export async function loadChromeData(slugOrId: string) {
           // On the offline binary (an event checkout: a plain local event) the division's own fact (review m1).
           ...(inLeagueSeason({ event, remoteLeagueSeason: tournament.remoteLeagueSeason }) ? { leagueSeason: true } : {}),
           siblings: event.tournaments,
-          currentTournamentId: tournament.id,
+          currentTournamentId: stages[0]?.id ?? tournament.id,
         }
       : null,
   };

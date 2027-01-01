@@ -1,4 +1,6 @@
+import { readRoundPhases } from "@/lib/round-phases/phases";
 import { z } from "zod";
+import { readRoundSections, readSections } from "@/lib/match-format/sections";
 import {
   refineTournamentForm,
   tournamentFormObject,
@@ -46,6 +48,10 @@ export function storedTournamentFormValues(row: Record<string, unknown>): Record
   for (const key of FORM_KEYS) {
     const value = row[key];
     if (value === undefined) continue;
+    if (SECTION_COLUMNS[key]) {
+      out[key] = SECTION_COLUMNS[key](value);
+      continue;
+    }
     if (value instanceof Date) {
       out[key] = value.toISOString();
       continue;
@@ -55,6 +61,14 @@ export function storedTournamentFormValues(row: Record<string, unknown>): Record
   }
   return out;
 }
+
+/** Stored as JSON text, the form has them as a list / a map. */
+const SECTION_COLUMNS: Record<string, (value: unknown) => unknown> = {
+  matchSections: readSections,
+  encounterSections: readSections,
+  roundPhases: readRoundPhases,
+  koRoundSections: (value) => (value === null ? null : readRoundSections(value)),
+};
 
 type Issue = z.core.$ZodIssue;
 

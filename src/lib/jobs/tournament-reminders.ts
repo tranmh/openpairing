@@ -2,7 +2,7 @@ import { localeFormat } from "@/lib/locale-format";
 import { Cron } from "croner";
 import { db } from "@/lib/db";
 import { REAL_TOURNAMENT } from "@/lib/test-copy";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
+import { ALL_STAGES_COMPLETED, LISTED_TOURNAMENT_WHERE, MAIN_TOURNAMENT } from "@/lib/main-tournament/where";
 import { sendEmail } from "@/lib/email";
 import { isOptedOut, makeUnsubscribeUrl } from "@/lib/email/preferences";
 import { getEmailTranslations } from "@/lib/email/locale";
@@ -102,6 +102,7 @@ export async function runTournamentReminders(now: Date = new Date()): Promise<vo
         status: { in: ["SETUP", "IN_PROGRESS"] },
         // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) never mails.
         ...REAL_TOURNAMENT,
+        ...MAIN_TOURNAMENT,
       },
       include: {
         roundSchedules: { orderBy: { roundNumber: "asc" } },
@@ -256,17 +257,19 @@ export function runSurveyMails(now: Date = new Date()): Promise<CompletedMailsRu
 }
 
 async function mailFinished(job: string, only: Prisma.TournamentWhereInput, send: (tournamentId: string) => Promise<CompletedMailResult>, now: Date): Promise<CompletedMailsRun> {
+  // The end of the last stage is the end.
+  const since = new Date(now.getTime() - COMPLETED_MAIL_WINDOW_MS);
+  const until = new Date(now.getTime() - COMPLETED_MAIL_GRACE_MS);
   const tournaments = await db.tournament.findMany({
     where: {
-      status: "COMPLETED",
+      // The whole tournament, all its stages.
+      ...ALL_STAGES_COMPLETED,
       // Published only (its portal and reports are public), never a test copy
       // (docs/plans/arbiter-flexibility.md, Phase 6).
-      ...PUBLISHED_TOURNAMENT_WHERE,
+      ...LISTED_TOURNAMENT_WHERE,
       ...only,
-      completedAt: {
-        gte: new Date(now.getTime() - COMPLETED_MAIL_WINDOW_MS),
-        lte: new Date(now.getTime() - COMPLETED_MAIL_GRACE_MS),
-      },
+      AND: [{ OR: [{ completedAt: { gte: since } }, { stageLinks: { some: { target: { completedAt: { gte: since } } } } }] }, { stageLinks: { none: { target: { completedAt: { gt: until } } } } }],
+      completedAt: { lte: until },
     },
     select: { id: true },
   });

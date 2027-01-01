@@ -234,6 +234,9 @@ export const PAIRING_FIELDS = {
   isManual: copy,
   koBracketSlot: copy,
   koMatchNumber: copy,
+  gameFormat: copy,
+  gameTimeControl: copy,
+  gameWeight: copy,
   chess960Sp: copy,
   encounterResults: copyJson,
   createdAt: fresh,
@@ -252,6 +255,9 @@ export const TEAM_PAIRING_FIELDS = {
   matchNumber: copy,
   koBracketSlot: copy,
   koMatchNumber: copy,
+  gameFormat: copy,
+  gameTimeControl: copy,
+  gameWeight: copy,
   // Team leagues, Phase 3: date, venue (link and snapshot), host club,
   // postponement and remarks of the match, as in the original (a test copy
   // lives on the same server: the venue and club links stay valid).

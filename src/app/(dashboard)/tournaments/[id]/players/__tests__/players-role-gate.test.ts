@@ -83,7 +83,7 @@ describe("/tournaments/[id]/players page — access gate", () => {
       where: unknown;
       select: { _count: { select: { roundsList: { where: unknown } } } };
     };
-    expect(query.where).toEqual({ eventId: "e1", id: { not: "t1" } });
+    expect(query.where).toEqual({ eventId: "e1", id: { not: "t1" }, followUpOf: { is: null } });
     expect(query.select._count.select.roundsList.where).toEqual({ status: { not: "PENDING" } });
   });
 });

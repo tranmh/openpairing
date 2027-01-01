@@ -84,10 +84,11 @@ describe("stageConfigSchema", () => {
     ).toBe(false);
   });
 
-  test("Swiss stages cannot carry groupCount (groups are a round-robin concept)", () => {
+  test("team Swiss stages cannot carry groupCount; the individual Swiss can", () => {
     expect(
-      stageConfigSchema.safeParse({ pairingSystem: "SWISS", groupCount: 2 }).success,
+      stageConfigSchema.safeParse({ pairingSystem: "SWISS_TEAM", groupCount: 2 }).success,
     ).toBe(false);
+    expect(stageConfigSchema.safeParse({ pairingSystem: "SWISS", groupCount: 2, groupMode: "STRENGTH" }).success).toBe(true);
   });
 
   test("KNOCKOUT requires bracketFormat", () => {

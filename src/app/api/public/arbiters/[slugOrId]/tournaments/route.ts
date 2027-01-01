@@ -1,10 +1,11 @@
+import { LISTED_TOURNAMENT_WHERE, WHOLE_STATUS_SELECT, wholeStatus, wholeStatusWhere } from "@/lib/main-tournament/where";
+import { countByWholeStatus } from "@/lib/main-tournament/facets";
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
 import { resolveArbiterScope } from "@/lib/arbiter/scope";
 import { getArbiterTournamentWhere } from "@/lib/arbiter/aggregate";
-import { PUBLISHED_TOURNAMENT_WHERE } from "@/lib/public/published-filter";
 import { route } from "@/lib/api/route";
 
 const DEFAULT_PAGE_SIZE = 12;
@@ -57,7 +58,7 @@ export const GET = route<Params>(
     // Public arbiter profile shows only PUBLISHED tournaments (drafts stay
     // hidden even on the owning arbiter's public page).
     const arbiterWhere: Prisma.TournamentWhereInput = {
-      AND: [await getArbiterTournamentWhere(resolved.scope), PUBLISHED_TOURNAMENT_WHERE],
+      AND: [await getArbiterTournamentWhere(resolved.scope), LISTED_TOURNAMENT_WHERE],
     };
 
     const { searchParams } = new URL(request.url);
@@ -87,7 +88,7 @@ export const GET = route<Params>(
       ];
     }
     if (types.length > 0) filterWhere.type = { in: types };
-    if (statuses.length > 0) filterWhere.status = { in: statuses };
+    if (statuses.length > 0) filterWhere.AND = wholeStatusWhere(statuses);
     if (dateFrom || dateTo) {
       filterWhere.dateFrom = {};
       if (dateFrom)
@@ -116,7 +117,7 @@ export const GET = route<Params>(
         orderBy = { dateFrom: { sort: "desc", nulls: "last" } };
     }
 
-    const [items, total, byTypeRaw, byStatusRaw] = await Promise.all([
+    const [items, total, byTypeRaw, byStatus] = await Promise.all([
       db.tournament.findMany({
         where,
         orderBy,
@@ -127,6 +128,7 @@ export const GET = route<Params>(
           name: true,
           type: true,
           status: true,
+          ...WHOLE_STATUS_SELECT,
           location: true,
           latitude: true,
           longitude: true,
@@ -150,24 +152,18 @@ export const GET = route<Params>(
         where: { AND: [arbiterWhere, { ...filterWhere, type: undefined }] },
         _count: { _all: true },
       }),
-      db.tournament.groupBy({
-        by: ["status"],
-        where: { AND: [arbiterWhere, { ...filterWhere, status: undefined }] },
-        _count: { _all: true },
-      }),
+      countByWholeStatus({ AND: [arbiterWhere, { ...filterWhere, AND: undefined }] }),
     ]);
 
     const byType: Record<string, number> = {};
     for (const row of byTypeRaw) byType[row.type] = row._count._all;
-    const byStatus: Record<string, number> = {};
-    for (const row of byStatusRaw) byStatus[row.status] = row._count._all;
 
     return NextResponse.json({
       items: items.map((t) => ({
         id: t.id,
         name: t.name,
         type: t.type,
-        status: t.status,
+        status: wholeStatus(t),
         location: t.location,
         latitude: t.latitude,
         longitude: t.longitude,

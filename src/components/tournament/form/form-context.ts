@@ -52,6 +52,8 @@ const FIELD_TABS: Partial<Record<keyof TournamentFormValues, TournamentFormField
   encounterPointsDraw: "other",
   encounterPointsLoss: "other",
   encounterScoring: "other",
+  encounterSections: "other",
+  roundPhases: "other",
   pairingEngine: "other",
   pairingAlgorithm: "other",
   accelerationType: "other",

@@ -8,11 +8,38 @@
  * tournament" — A's portal shows active players only — so it is listed with
  * the past tournaments (its crosstable still shows the games played there).
  */
+import { wholeStatus } from "@/lib/main-tournament/where";
 import { findMovedOutRows, type EventPlayerRow } from "@/lib/event/moved-out";
 
 export type MyTournamentRow = Omit<EventPlayerRow, "eventId"> & {
   tournament: { id: string; name: string; status: string; eventId: string | null };
 };
+
+interface StageFacts {
+  followUpOf: { main: { id: string; name: string; status: string; stageLinks: { target: { status: string } }[] } } | null;
+  stageLinks: { target: { status: string } }[];
+}
+
+/**
+ * One row per tournament: of the stages a person came through, the last one
+ * reached stays (its portal shows the games to play), under the tournament's
+ * name and its state as a whole. `rows` keeps its order.
+ */
+export function foldMyStages<R extends { tournament: { id: string; name: string; status: string } & StageFacts }>(rows: readonly R[], sameEntrant: (row: R) => string): R[] {
+  const place = new Map<string, number>();
+  const out: R[] = [];
+  for (const row of rows) {
+    const main = row.tournament.followUpOf?.main ?? row.tournament;
+    const whole = { ...row, tournament: { ...row.tournament, name: main.name, status: wholeStatus(main) } };
+    const key = `${main.id}/${sameEntrant(row)}`;
+    const at = place.get(key);
+    if (at === undefined || main.stageLinks.length === 0) {
+      place.set(key, out.length);
+      out.push(whole);
+    } else if (row.tournament.followUpOf) out[at] = whole;
+  }
+  return out;
+}
 
 export interface MyTournamentsSummary {
   /** Distinct tournaments, moved-out rows not counted. */

@@ -75,6 +75,7 @@ export default async function ClubProfilePage({ params }: PageProps) {
 
   const t = await getTranslations("clubs");
   const tRankings = await getTranslations("rankings");
+  const tJoin = await getTranslations("clubJoin");
   const roster = (await loadClubRoster({
     clubKey: club.clubKey,
     name: club.name,
@@ -98,6 +99,10 @@ export default async function ClubProfilePage({ params }: PageProps) {
       </h1>
       <p style={{ color: "var(--bg-muted, #666)" }}>
         {[location, club.state, club.federation].filter(Boolean).join(" · ") || "—"}
+      </p>
+      {/* An official club comes from the rating lists: nobody runs it here. */}
+      <p className="print:hidden text-sm" style={{ color: "var(--bg-muted, #666)" }} data-testid="club-join-no-manager">
+        {tJoin("noManager")}
       </p>
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", margin: "20px 0" }}>

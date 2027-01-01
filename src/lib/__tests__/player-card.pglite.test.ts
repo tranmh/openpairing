@@ -35,7 +35,7 @@ const round = (tournamentId: string, roundNumber: number, games: { white: string
   db.round.create({
     data: { tournamentId, roundNumber, status: "COMPLETED", ...data, pairings: { create: games.map((g, i) => ({ boardNumber: i + 1, whitePlayerId: g.white, blackPlayerId: g.black, result: g.result })) } },
   });
-const link = (sourceId: string, targetId: string, entrants: Record<string, string>, position = 0) => db.tournamentFollowUp.create({ data: { sourceId, targetId, position, entrants } });
+const link = (sourceId: string, targetId: string, entrants: Record<string, string>, position = 0) => db.tournamentFollowUp.create({ data: { mainId: sourceId, number: position + 2, sourceId, targetId, position, entrants } });
 const t = ((key: string) => key) as never;
 
 describe("a group phase and its final", () => {

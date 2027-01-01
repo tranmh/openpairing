@@ -258,6 +258,11 @@ const KNOCKOUT_CREATION_DEFAULTS = {
   koTiebreakArmageddonWhiteTime: tournamentDefaults.koTiebreakArmageddonWhiteTime!,
   koTiebreakArmageddonBlackTime: tournamentDefaults.koTiebreakArmageddonBlackTime!,
   koPlayAllGames: tournamentDefaults.koPlayAllGames!,
+  // A 1-against-1 match is no other system: its settings go with it.
+  isMatch: false,
+  matchFirstWhite: "FIRST",
+  matchSections: null,
+  koRoundSections: null,
   koAllStartUpper: tournamentDefaults.koAllStartUpper!,
   koUpperStartCount: null,
   koLowerStartCount: null,

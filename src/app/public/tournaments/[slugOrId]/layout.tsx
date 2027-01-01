@@ -44,7 +44,7 @@ export async function generateMetadata({
     },
     description: [
       tournament.name,
-      (await getTranslations("tournamentType"))(tournament.type),
+      (await getTranslations("tournamentType"))(tournament.isMatch ? "MATCH" : tournament.type),
       (await getTranslations("count"))("rounds", { count: tournament.rounds }),
       format.dayRange(tournament.dateFrom, tournament.dateTo),
       tournament.location,

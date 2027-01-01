@@ -18,15 +18,15 @@ export interface DoubleTreeLayout extends TreeLayout {
   dividerY: number | null;
 }
 
-export function doubleTreeLayout(bracket: BracketView, { hidden, box }: { hidden?: ReadonlySet<string>; box: NonNullable<TreeOptions["box"]> }): DoubleTreeLayout {
-  const { boardWidth, columnGap, header, caption } = DIAGRAM;
+export function doubleTreeLayout(bracket: BracketView, { hidden, box, columnGap = DIAGRAM.columnGap }: { hidden?: ReadonlySet<string>; box: NonNullable<TreeOptions["box"]>; columnGap?: number }): DoubleTreeLayout {
+  const { boardWidth, header, caption } = DIAGRAM;
   const out: DoubleTreeLayout = { width: 0, height: 0, columns: [], lines: [], loserLines: [], headings: [], dividerY: null };
   // The boxes the grand final's lines start from: the last round on show of each bracket.
   const ends: PlacedMatch[] = [];
 
   for (const kind of ["WINNER", "LOSER"] as const) {
     const columns = bracket.sections.find((s) => s.kind === kind)?.columns ?? [];
-    const own = treeLayout(columns, { hidden, box });
+    const own = treeLayout(columns, { hidden, box, columnGap });
     if (own.columns.length === 0) continue;
     if (out.headings.length > 0) {
       out.dividerY = out.height + DIVIDE / 2;
@@ -57,7 +57,7 @@ export function doubleTreeLayout(bracket: BracketView, { hidden, box }: { hidden
       matches: column.matches.map((match, i) => ({ match, x, y: middle + i * (box.height + DIAGRAM.gap), boardRight: false })),
     };
     const to = placed.matches[0];
-    if (to) out.lines.push(...before.map((from) => joined(from, to, box)));
+    if (to) out.lines.push(...before.map((from) => joined(from, to, box, columnGap)));
     before = placed.matches;
     out.columns.push(placed);
     out.width = x + boardWidth + box.width;
@@ -67,8 +67,8 @@ export function doubleTreeLayout(bracket: BracketView, { hidden, box }: { hidden
 }
 
 /** From a box to the right, up or down right before the target, into its middle. */
-function joined(from: PlacedMatch, to: PlacedMatch, box: { width: number; height: number }): string {
-  const { boardWidth, columnGap } = DIAGRAM;
+function joined(from: PlacedMatch, to: PlacedMatch, box: { width: number; height: number }, columnGap: number): string {
+  const { boardWidth } = DIAGRAM;
   const toX = to.x + boardWidth - (to.match.board !== null ? boardWidth - 6 : 0);
   return `M${from.x + boardWidth + box.width} ${from.y + box.height / 2}H${to.x - columnGap / 2}V${to.y + box.height / 2}H${toX}`;
 }

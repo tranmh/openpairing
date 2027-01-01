@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import type { Prisma } from "@/generated/prisma/client";
-import { authed, isUniqueViolation, parseBody, pass, route } from "@/lib/api/route";
+import { authed, parseBody, pass, route } from "@/lib/api/route";
 import { getStageNameTranslator } from "@/lib/api/stage-name-translator";
 import { logAudit, userActor } from "@/lib/audit";
 import { requireConfigPermission, requireTournamentAccess } from "@/lib/auth-helpers";
@@ -26,7 +26,7 @@ export const GET = route<Params>("GET /api/tournaments/[id]/follow-ups", { ns: "
   return NextResponse.json(await loadFollowUps(id));
 });
 
-/** Add a stage: a tournament of its own, empty until the transfer. */
+/** Add a stage, empty until the transfer. */
 export const POST = route<Params>("POST /api/tournaments/[id]/follow-ups", { ns: "common", validation: INVALID }, async (request, { id }) => {
   const { permission, session } = authed(await requireTournamentAccess(id));
   pass(await requireConfigPermission(permission));
@@ -37,21 +37,14 @@ export const POST = route<Params>("POST /api/tournaments/[id]/follow-ups", { ns:
     return NextResponse.json({ error: t("otherKind") }, { status: 400 });
   }
   const { event, ...row } = source;
-  const write = (data: ReturnType<typeof followUpTournamentData>) =>
-    db.$transaction(async (tx) => {
-      const created = await createFollowUp(tx, row, data, event?.kind === "LEAGUE_SEASON" ? null : row.eventId);
+  const target = await db.$transaction(async (tx) => {
+      const created = await createFollowUp(tx, row, followUpTournamentData(row, input), event?.kind === "LEAGUE_SEASON" ? null : row.eventId);
       await logAudit(
         { tournamentId: id, actor: userActor(session), type: "TOURNAMENT_SETTINGS_UPDATED", entity: { type: "tournament", id }, meta: { action: "followUpCreated", stage: input.name } },
         tx,
       );
       return created;
     }, TOURNAMENT_WRITE_TX);
-  const data = followUpTournamentData(row, input);
-  // Two stages of one name: the second address gets a suffix.
-  const target = await write(data).catch((err: unknown) => {
-    if (!isUniqueViolation(err)) throw err;
-    return write({ ...data, publicSlug: `${data.publicSlug}-${crypto.randomUUID().slice(0, 6)}` });
-  });
   await ensureImplicitStage(target, undefined, defaultStageName(await getStageNameTranslator(request.headers)));
   return NextResponse.json({ id: target.id }, { status: 201 });
 });

@@ -60,13 +60,14 @@ const ROUND_COLUMNS = {
 
 const GAME_COLUMNS = {
   pairings: {
-    select: { koBracketSlot: true, koMatchNumber: true, whitePlayerId: true, blackPlayerId: true, result: true },
+    select: { koBracketSlot: true, koMatchNumber: true, gameWeight: true, whitePlayerId: true, blackPlayerId: true, result: true },
   },
   teamPairings: {
     orderBy: TEAM_MATCH_ORDER,
     select: {
       koBracketSlot: true,
       koMatchNumber: true,
+      gameWeight: true,
       homeTeamId: true,
       awayTeamId: true,
       homeScore: true,

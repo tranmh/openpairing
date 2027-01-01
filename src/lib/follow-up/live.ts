@@ -13,7 +13,8 @@ import { groupCountFromConfig, snakeGroupAssignment } from "@/lib/stages/groups"
 import { isKnockoutSystem, isRoundRobinSystem } from "@/lib/tournament-types";
 import { loadFollowUps, type FinalView, type FollowUpView } from "./load";
 import { previewFinal, type FinalPreview } from "./preview";
-import { assignByRules, type Assignment, type PlacedEntrant } from "./rules";
+import { compareGroups, type GroupComparison } from "./compare";
+import { assignByRules, inRule, type Assignment, type PlacedEntrant } from "./rules";
 
 const load = cache((tournamentId: string, publicView: boolean) => loadFollowUps(tournamentId, { publicView }));
 
@@ -50,7 +51,8 @@ export const loadPlaceMarks = cache(async (tournamentId: string, publicView: boo
   return {
     provisional,
     of: (id, place) => {
-      const way = provisional
+      // "The best of a place" depends on the other groups: only the whole table knows.
+      const way = provisional && !view.rules.some((r) => r.best && inRule(r, place))
         ? assignByRules([{ id, name: "", group: null, place, rank: place, withdrawn: withdrawn.has(id) }], view.rules, view.finals.map((f) => f.id)).get(id)
         : assigned.get(id);
       return { name: view.finals.find((f) => f.id === way?.targetId)?.name ?? null, bracket: way?.bracket ?? null };
@@ -66,6 +68,29 @@ export interface LiveTable {
   team: boolean;
   groups: string[];
   rows: (PlacedEntrant & { way: PlaceWay })[];
+}
+
+export interface ComparisonView extends Omit<GroupComparison, "targetId"> {
+  /** The stage the best go on to; empty: not published yet. */
+  target: string | null;
+  groups: string[];
+  provisional: boolean;
+}
+
+/** The tables "best runners-up" of a grouped stage with such a rule, as things stand; none after the transfer. */
+export async function loadGroupComparisons(tournamentId: string, publicView: boolean): Promise<ComparisonView[]> {
+  if ((await countFinals(tournamentId)) === 0) return [];
+  const view = await load(tournamentId, publicView);
+  if (!view || view.groups.length < 2) return [];
+  const provisional = !view.finals.some((f) => f.filledAt);
+  return compareGroups(view.entrants, view.rules, view.finals.map((f) => f.id)).map(({ targetId, ...c }) => ({
+    ...c,
+    // After the transfer: who really went on.
+    rows: provisional ? c.rows : c.rows.map((r) => ({ ...r, in: view.transferred[r.id]?.targetId === targetId, tied: false })),
+    target: view.finals.find((f) => f.id === targetId)?.name ?? null,
+    groups: view.groups,
+    provisional: provisional && !view.finished,
+  }));
 }
 
 /** The table of this moment with the ways on, while the stage is played. */

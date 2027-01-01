@@ -29,6 +29,10 @@ const tournamentRoute = await import("@/app/api/league/clubs/[id]/rating-tournam
 const clubsRoute = await import("@/app/api/league/clubs/route");
 const eventsRoute = await import("@/app/api/league/clubs/[id]/tournaments/route");
 const roundsRoute = await import("@/app/api/tournaments/[id]/rounds/route");
+const roundRoute = await import("@/app/api/tournaments/[id]/rounds/[roundNumber]/route");
+const { loadPublicBracket } = await import("@/lib/knockout/load-public-bracket");
+const { matchOfBracket } = await import("@/lib/knockout/match-view");
+const { loadClubRatings } = await import("@/lib/club-rating/load");
 const { loadClubEvent, loadClubEvents } = await import("@/lib/club-rating/club-events");
 const { aggregateTournaments, findPlayersForProfileKey } = await import("@/lib/profile/aggregate");
 const { checkPairingOrder } = await import("@/lib/pairing/preflight-sort-check");
@@ -386,6 +390,42 @@ describe("club area", () => {
       const paired = await roundsRoute.POST(req({}) as never, p({ id }));
       expect(paired.status, await paired.clone().text()).toBeLessThan(300);
     }
+  });
+
+  test("a 1-against-1 match between two members, played through and rated per format", async () => {
+    const club = await newClub();
+    const match = {
+      matchSections: [
+        { format: "RAPID", timeControl: "15+10", games: 1, weight: 2 },
+        { format: "BLITZ", timeControl: "3+2", games: 2, weight: 1 },
+      ],
+      matchFirstWhite: "SECOND",
+      koTiebreakPolicy: "DRAW",
+      koPlayAllGames: false,
+    };
+    as("admin");
+    const pair = [club.member.carl, club.member.anna];
+    // Exactly two members, and a match is a knockout.
+    expect((await create(club.id, { type: "KNOCKOUT", memberIds: Object.values(club.member), match })).status).toBe(400);
+    expect((await create(club.id, { type: "SWISS", memberIds: pair, match })).status).toBe(400);
+    const res = await create(club.id, { type: "KNOCKOUT", memberIds: pair, match });
+    expect(res.status).toBe(201);
+    const { id } = await res.json();
+    expect(await db.tournament.findUnique({ where: { id }, select: { isMatch: true, timeControlType: true, koTiebreakPolicy: true } })).toEqual({ isMatch: true, timeControlType: "RAPID", koTiebreakPolicy: "DRAW" });
+    expect((await roundsRoute.POST(req({}) as never, p({ id }))).status).toBe(201);
+    const games = () => db.pairing.findMany({ where: { round: { tournamentId: id } }, orderBy: { koMatchNumber: "asc" }, include: { whitePlayer: true } });
+    // The chosen order holds: Anna is the second player and has White first.
+    expect((await games()).map((g) => [g.whitePlayer.name, g.gameFormat])).toEqual([["anna", "RAPID"], ["carl", "BLITZ"], ["anna", "BLITZ"]]);
+    const results = (await games()).map((g, i) => ({ pairingId: g.id, result: ["WHITE_WIN", "WHITE_WIN", "DRAW"][i] }));
+    const entered = await roundRoute.PATCH(new Request("http://localhost/x", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ results }) }), p({ id, roundNumber: "1" }));
+    expect(entered.status, await entered.clone().text()).toBe(200);
+    const { bracket } = await loadPublicBracket(id);
+    expect(matchOfBracket(bracket)).toMatchObject({ totalA: expect.any(Number), status: "decided" });
+    expect([matchOfBracket(bracket)!.totalA, matchOfBracket(bracket)!.totalB].sort()).toEqual([1.5, 2.5]);
+    // Each game in the list of its own format.
+    const lists = (await loadClubRatings(club.id)).ratings;
+    expect(lists.get("RAPID")?.get(club.member.anna)?.games).toBe(1);
+    expect(lists.get("BLITZ")?.get(club.member.anna)?.games).toBe(2);
   });
 
   test("refusals: a member, a stranger to the club, too few players", async () => {

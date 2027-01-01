@@ -283,7 +283,8 @@
     "surveyAlready": "Người này đã trả lời.",
     "surveyNotYours": "Chỉ người tham gia giải mới có thể trả lời.",
     "surveyFixed": "Đã có câu trả lời. Không thể sửa câu hỏi nữa.",
-    "surveyTooFew": "Kết quả có từ {min} câu trả lời trở lên."
+    "surveyTooFew": "Kết quả có từ {min} câu trả lời trở lên.",
+    "registrationStageStarted": "Giai đoạn hai đã bắt đầu; không thể đăng ký nữa."
   },
   "errorPage": {
     "title": "Đã xảy ra lỗi",
@@ -859,7 +860,8 @@
     "swiss": "Hệ Thụy Sĩ",
     "roundRobin": "Vòng tròn",
     "swissTeams": "Hệ Thụy Sĩ đồng đội",
-    "rrTeams": "Vòng tròn đồng đội"
+    "rrTeams": "Vòng tròn đồng đội",
+    "MATCH": "Trận đấu 1 chọi 1"
   },
   "timeControlType": {
     "STANDARD": "Tiêu chuẩn",
@@ -2004,7 +2006,8 @@
     "waitlistHint": "Đã hết chỗ. Bạn có thể vào danh sách chờ; hiện đang chờ: {count}. Khi có chỗ trống, bạn tự động được nhận và sẽ có email.",
     "waitlistPlace": "Bạn đang ở danh sách chờ, vị trí {place}.",
     "joinWaitlist": "Vào danh sách chờ",
-    "promotionMailFailed": "Đã có chỗ, nhưng email đến {email} không gửi được. Vui lòng tự báo cho người đó."
+    "promotionMailFailed": "Đã có chỗ, nhưng email đến {email} không gửi được. Vui lòng tự báo cho người đó.",
+    "stageStartedHint": "Đã đóng đăng ký: giai đoạn tiếp theo của giải đã bắt đầu."
   },
   "profileClaim": {
     "pageTitle": "Xác nhận hồ sơ",
@@ -3301,7 +3304,30 @@
     "moverChip": {
       "label": "🔥 +{delta} / {days} ngày",
       "hint": "Hệ số tăng trong {days} ngày qua: {previous} → {current}. Đi tới bảng biến động lớn nhất."
-    }
+    },
+    "tabs": {
+      "label": "Các phần của hồ sơ",
+      "statistics": "Thống kê"
+    },
+    "placeColumn": "Hạng",
+    "pointsColumn": "Điểm",
+    "placeOf": "{place} trên {total}",
+    "placeInGroup": "{place} trên {total}, {group}",
+    "placeTeam": "Đội: {place} trên {total}",
+    "running": "vẫn đang diễn ra",
+    "gamesHint": "Tất cả ván đã xác nhận có ghi nước đi.",
+    "noGames": "Chưa có ván nào để xem lại.",
+    "noMatchingGames": "Không có ván nào khớp với bộ lọc.",
+    "all": "Tất cả",
+    "opponentFilter": "Đối thủ",
+    "colourFilter": "Màu quân",
+    "formatFilter": "Thể thức",
+    "resultColumn": "Kết quả",
+    "filter": "Lọc",
+    "resetFilter": "Đặt lại bộ lọc",
+    "replay": "Xem lại",
+    "backToList": "Về danh sách",
+    "allPgn": "{count, plural, one {# ván} other {# ván}} dạng PGN"
   },
   "playerCompare": {
     "title": "So sánh kỳ thủ",
@@ -3703,7 +3729,15 @@
     "koGamesTiebreakPlayed": "Đã chơi ván phân định. Không thể đổi số ván nữa.",
     "koGamesPlayed": "Một ván sau ván {games} đã có kết quả. Hãy xóa kết quả đó trước.",
     "koSplitNeedsTwoPerBracket": "Mỗi nhánh cần ít nhất hai người chơi để bắt đầu. Hãy đổi cách chia hoặc để tất cả bắt đầu ở nhánh trên.",
-    "bracketStartsLocked": "Cách chia đã cố định từ khi bốc thăm vòng 1."
+    "bracketStartsLocked": "Cách chia đã cố định từ khi bốc thăm vòng 1.",
+    "matchNeedsTwoPlayers": "Trận đấu 1 chọi 1 có đúng hai người chơi.",
+    "matchSectionsConfirm": "Trận này đã có kết quả. Các phần khác có thể làm đổi tỉ số và người thắng. Kết quả được giữ nguyên. Tiếp tục?",
+    "encounterSectionsCount": "Tổng số ván của các phần phải bằng số ván của một cặp đấu.",
+    "encounterSectionsPlayed": "Ván sẽ bị bỏ đã có kết quả.",
+    "noFormatGames": "Không có ván nào ở thể thức này cho tệp rating.",
+    "swissGroupMissing": "{count, plural, one {# người} other {# người}} chưa có nhóm: {names}. Hãy xếp họ ở trang “Giai đoạn”.",
+    "swissGroupTooSmall": "{group} có ít hơn hai người tham gia. Hãy đổi cách chia ở trang “Giai đoạn”.",
+    "roundPhasesLockedAfterRound1": "Đã có vòng đấu nên các phần có thể thức riêng đã cố định."
   },
   "stagesApi": {
     "arbiterMustResolve": "Những người ở ngưỡng đi tiếp bằng nhau về điểm và mọi hệ số phụ. Hãy chọn người đi tiếp thủ công.",
@@ -4656,9 +4690,9 @@
     "suggestedRounds": "Gợi ý: {rounds} vòng cho {players} người tham gia",
     "step": {
       "type": {
-        "label": "Loại",
-        "title": "Loại giải đấu",
-        "subtitle": "Chọn thể thức. Nó quyết định phần thiết lập còn lại."
+        "label": "Hệ thi đấu và giai đoạn",
+        "title": "Hệ thi đấu và giai đoạn",
+        "subtitle": "Chọn cách thi đấu. Giải đơn giản chỉ cần hệ thi đấu và số vòng."
       },
       "basics": {
         "label": "Cơ bản",
@@ -4671,14 +4705,19 @@
         "subtitle": "Cách sắp xếp các ván đấu."
       },
       "scoring": {
-        "label": "Tính điểm",
-        "title": "Tính điểm và hệ số",
-        "subtitle": "Điểm, cơ sở bốc thăm và hệ số."
+        "label": "Thể thức và trọng số",
+        "title": "Thể thức và trọng số",
+        "subtitle": "Thông thường mọi ván dùng một thể thức. Nếu cần, hãy bật nhiều thể thức ở đây."
       },
       "review": {
-        "label": "Xem lại",
-        "title": "Xem lại và tạo",
-        "subtitle": "Kiểm tra phần quan trọng rồi tạo giải đấu."
+        "label": "Tóm tắt",
+        "title": "Tóm tắt",
+        "subtitle": "Kiểm tra toàn bộ diễn biến và tạo giải."
+      },
+      "registration": {
+        "label": "Đăng ký",
+        "title": "Đăng ký",
+        "subtitle": "Quyết định người chơi có thể đăng ký trực tuyến hay không."
       }
     },
     "typeDesc": {
@@ -4688,9 +4727,62 @@
       "RR_TEAM": "Vòng tròn giữa các đội trên nhiều bàn.",
       "WAM": "Giải theo nhóm tính điểm trên nhiều bàn.",
       "KNOCKOUT": "Nhánh loại trực tiếp đơn hoặc kép cho kỳ thủ.",
-      "KNOCKOUT_TEAM": "Nhánh loại trực tiếp đơn giữa các đội."
+      "KNOCKOUT_TEAM": "Nhánh loại trực tiếp đơn giữa các đội.",
+      "MATCH": "Trận đấu giữa hai người qua nhiều ván, có thể ở nhiều thể thức."
     },
-    "moreStages": "Còn các giai đoạn tiếp theo, ví dụ chung kết sau vòng bảng. Bạn thiết lập sau khi tạo giải."
+    "saveDraft": "Lưu làm bản nháp",
+    "draftSaved": "Bản nháp đã lưu và không công khai. Hãy công bố trong cài đặt, mục “Hiển thị”.",
+    "restored": "Thông tin bạn nhập lần trước vẫn còn.",
+    "startOver": "Bắt đầu lại",
+    "advanced": "Cài đặt nâng cao",
+    "fixFirst": "Vui lòng sửa các mục được đánh dấu trước.",
+    "stagesPartly": "Giải đã được tạo nhưng không lưu được hết các giai đoạn. Vui lòng kiểm tra tại đây.",
+    "stages": {
+      "title": "Các giai đoạn tiếp",
+      "hint": "Sau giai đoạn đầu có thể có một hoặc nhiều chung kết, kể cả cùng lúc. Cài đặt của chúng, như thể thức riêng, được đổi ở trang “Giai đoạn” sau khi tạo giải.",
+      "add": "Thêm chung kết",
+      "defaultName": "Chung kết {letter}",
+      "groups": "Số nhóm ở giai đoạn đầu (1 = không chia nhóm)",
+      "remove": "Xóa {name}"
+    },
+    "flow": {
+      "title": "Diễn biến",
+      "first": "Giai đoạn đầu",
+      "only": "Giải đấu",
+      "groups": "{count} nhóm",
+      "advance": "Ai vào đây: {who}",
+      "places": "hạng {places}",
+      "placesInGroup": "hạng {places} của mỗi nhóm",
+      "best": "{count} người tốt nhất ở hạng {places}, so sánh mọi nhóm",
+      "fromPlace": "{from} đến hết",
+      "restOut": "Tất cả người khác bị loại sau giai đoạn đầu."
+    },
+    "registrationOff": "Không đăng ký trực tuyến",
+    "registrationOn": "Mở đăng ký trực tuyến",
+    "registrationUntil": "đến {date}",
+    "registrationMax": "tối đa {count}",
+    "error": {
+      "name": "Vui lòng đặt tên cho giải.",
+      "dateTo": "Ngày kết thúc trước ngày bắt đầu. Vui lòng đổi một trong hai ngày.",
+      "rounds": "Vui lòng nhập số vòng từ 1 đến 99.",
+      "boardCount": "Vui lòng nhập số nguyên từ 1 trở lên.",
+      "registrationDeadline": "Hạn đăng ký này không phải ngày hợp lệ.",
+      "registrationMaxPlayers": "Vui lòng nhập số nguyên từ 1 trở lên hoặc để trống.",
+      "federation": "Vui lòng nhập quốc gia bằng ba chữ cái, ví dụ GER.",
+      "points": "Vui lòng nhập số điểm từ 0 đến 1.",
+      "other": "Thông tin này không phù hợp. Vui lòng kiểm tra."
+    },
+    "issue": {
+      "stageName": "Mỗi chung kết cần có tên.",
+      "ruleRange": "Một quy tắc thiếu hạng, hoặc hạng thứ hai đứng trước hạng thứ nhất.",
+      "overlap": "Hạng {places} được gán cho hai chung kết. Mỗi hạng chỉ được xuất hiện một lần.",
+      "groupRange": "Có thể có từ 1 đến 26 nhóm.",
+      "stageUnused": "Chưa xác định ai vào “{stage}”. Hãy thêm quy tắc.",
+      "tooManyRounds": "Với {players} người mỗi bảng, có tối đa {max} vòng mà không lặp cặp đấu. Bạn đã lên {rounds}.",
+      "groupsTooSmall": "{players} người trong {groups} nhóm là quá ít: mỗi nhóm cần ít nhất hai người.",
+      "maxBelowPlaces": "Đăng ký giới hạn {max}, nhưng các quy tắc nêu {places} hạng.",
+      "deadlineAfterStart": "Hạn đăng ký sau ngày bắt đầu. Dù thế nào đăng ký cũng kết thúc ở lần xếp cặp đầu tiên."
+    }
   },
   "publicExport": {
     "export": "Xuất JSON",
@@ -5301,7 +5393,8 @@
       "TEAM_MOVE_STARTED": "{division} đã có một vòng đấu và lịch thi đấu của nó được tính {team}: một đội chỉ di chuyển giữa các bảng trước khi một trong hai đội có vòng đấu. Xóa các vòng đấu trước hoặc rút đội (SVW WTO § 8 (2)).",
       "TEAM_MOVE_OTHER_SEASON": "{target} không phải là giải đấu khác trong cùng một mùa giải (giải đấu đồng đội của mùa giải, không phải bản thử nghiệm): {team} không thể di chuyển đến đó.",
       "ENCOUNTER_SETTINGS_LOCKED": "Đã có vòng đấu, nên cài đặt nhiều ván mỗi vòng đã cố định.",
-      "KO_RESULT_RECALCULATE": "Một trận của vòng {roundNumber} có người thắng khác. Các trận đã đấu phụ thuộc vào trận này: {matches}"
+      "KO_RESULT_RECALCULATE": "Một trận của vòng {roundNumber} có người thắng khác. Các trận đã đấu phụ thuộc vào trận này: {matches}",
+      "ROUND_PHASES_LOCKED": "Đã có vòng đấu nên các phần có thể thức riêng đã cố định."
     },
     "consequence": {
       "TOURNAMENT_COMPLETED": "Giải đấu được mở lại và hiển thị là đang diễn ra, sau đó vòng tiếp theo được xếp cặp.",
@@ -7875,7 +7968,7 @@
     "withdrawalForfeit": "Bị mất do bị mất khi rút tiền (§ 8 (2))"
   },
   "encounter": {
-    "title": "Số ván mỗi vòng",
+    "title": "Nhiều ván mỗi cặp đấu",
     "games": "Số ván mỗi cuộc đối đầu",
     "gamesHelp": "1 = mỗi vòng một ván như thường lệ. Từ 2 đến {max}, hai đối thủ đấu nhiều ván với nhau trong mỗi vòng.",
     "mode": "Thể thức đối đầu",
@@ -7883,8 +7976,8 @@
     "mode_BEST_OF": "Thắng trước trong N ván: kết thúc ngay khi đã phân định",
     "drawsAllowed": "Cho phép hòa",
     "scoring": "Tính điểm trên bảng xếp hạng",
-    "scoring_GAMES": "Mỗi ván đều tính điểm",
-    "scoring_MATCH": "Chỉ kết quả chung cuộc tính điểm",
+    "scoring_GAMES": "Điểm ván: tính từng ván theo trọng số",
+    "scoring_MATCH": "Điểm trận: chỉ tính kết quả chung",
     "scoring_MATCH_THEN_GAME_DIFFERENCE": "Kết quả chung cuộc; bằng điểm thì xét hiệu số ván trước",
     "pointsWin": "Điểm thắng",
     "pointsDraw": "Điểm hòa",
@@ -7915,7 +8008,9 @@
     "withResults": "In cả kết quả đã nhập",
     "place": "Thứ hạng",
     "printSlips": "In phiếu bàn đấu",
-    "slipsNone": "Vòng này không có cặp đấu nào cho phiếu bàn đấu."
+    "slipsNone": "Vòng này không có cặp đấu nào cho phiếu bàn đấu.",
+    "matchResult": "Kết quả chung",
+    "matchSheet": "Phiếu trận đấu"
   },
   "clubRating": {
     "title": "Elo câu lạc bộ",
@@ -8036,12 +8131,12 @@
     "otherKind": "Sau giải đồng đội chỉ có thể là giải đồng đội, sau giải cá nhân chỉ có thể là giải cá nhân.",
     "notFinished": "Giai đoạn này chưa kết thúc. Bản xem trước hiển thị bảng xếp hạng hiện tại.",
     "changedMeanwhile": "Có thay đổi trong lúc đó. Vui lòng kiểm tra lại bản xem trước.",
-    "intro": "Thiết lập những gì diễn ra sau giải này, ví dụ Chung kết A và Chung kết B. Mỗi giai đoạn có cài đặt và cặp đấu riêng và có thể thay đổi cho đến khi bắt đầu.",
+    "intro": "Thêm những gì diễn ra sau giai đoạn này, ví dụ chung kết A và B. Tất cả giai đoạn thuộc cùng một giải và dùng chung một trang. Mỗi giai đoạn có cài đặt và cặp đấu riêng, có thể thay đổi cho đến khi bắt đầu.",
     "groupCount": "Số nhóm (1 = không chia nhóm)",
     "namePlaceholder": "Chung kết A",
     "addStage": "Thêm giai đoạn",
     "started": "Đã bắt đầu",
-    "deleteStage": "Giai đoạn sẽ bị xóa cùng các cài đặt.",
+    "deleteStage": "Giai đoạn bị xóa cùng cài đặt, các giai đoạn sau nó cũng vậy.",
     "rules": "Ai đi đâu",
     "rulesHint": "Chỉ nêu các thứ hạng đi tiếp. Tất cả những người khác bị loại. Nếu có bảng, tính thứ hạng trong từng bảng.",
     "placeFrom": "Hạng",
@@ -8062,7 +8157,36 @@
     "nextStage": "Giai đoạn tiếp theo",
     "expected": "Dự kiến tham gia",
     "expectedHint": "Giai đoạn này sẽ như vậy theo thứ hạng hiện tại của “{stage}”. Mỗi kết quả vẫn có thể thay đổi điều đó.",
-    "expectedFixed": "Danh sách tham gia đã chốt. Vòng 1 chưa được bốc cặp."
+    "expectedFixed": "Danh sách tham gia đã chốt. Vòng 1 chưa được bốc cặp.",
+    "firstStage": "Giai đoạn đầu",
+    "running": "đang diễn ra",
+    "finalTable": "Bảng chung cuộc",
+    "toEnd": "đến hết",
+    "onlyBest": "chỉ những người tốt nhất",
+    "all": "tất cả",
+    "bestHint": "Với “chỉ những người tốt nhất”, bạn so sánh một hạng giữa tất cả các nhóm, ví dụ 10 người nhì bảng tốt nhất. Có thể kết hợp các quy tắc.",
+    "comparisonHint": "So sánh tỷ lệ điểm đạt được trên điểm tối đa, sau đó đến hệ số phụ. Số suất ở giai đoạn tiếp theo: {count}.",
+    "pointsOfPossible": "Điểm / tối đa",
+    "notComparable": "Không tính vì không so sánh được giữa các nhóm: {tiebreaks}",
+    "drawHint": "Bằng nhau ở các suất cuối. Hãy bốc thăm, hoặc chỉ định bên dưới người đi tiếp sau trận phân định.",
+    "drawLots": "Bốc thăm",
+    "bestOfPlace1": "Nhất bảng tốt nhất",
+    "bestOfPlace2": "Nhì bảng tốt nhất",
+    "bestOfPlace3": "Ba bảng tốt nhất",
+    "bestOfPlaces": "Tốt nhất ở hạng {places}",
+    "finalTableHint": "Tất cả người tham gia với hạng trong toàn giải: trước hết là các chung kết theo thứ tự hạng tranh chấp, sau đó là những người bị loại ở giai đoạn đầu.",
+    "pointsThere": "Điểm ở đó",
+    "groupMode": "Cách chia",
+    "groupModes": {
+      "STRENGTH": "Theo hệ số (người mạnh ở nhóm A)",
+      "MIXED": "Trộn đều, sức ngang nhau",
+      "MANUAL": "Bằng tay"
+    },
+    "swissGroupsHint": "Mỗi nhóm được xếp cặp riêng và có bảng riêng. Các nhóm cố định từ lần xếp cặp đầu tiên; trước đó cách chia theo danh sách người tham gia. Chuyển ai đó sẽ thành chia bằng tay.",
+    "groupOpen": "{count, plural, one {# người} other {# người}} chưa có nhóm. Có thể xếp cặp vòng 1 khi mọi người đều có nhóm.",
+    "groupTooSmall": "Quá ít người tham gia: {groups}. Mỗi nhóm cần ít nhất hai người.",
+    "groupTooFewForRounds": "{groups}: quá ít đối thủ cho {rounds} vòng. Hãy lên ít vòng hơn hoặc nhóm lớn hơn.",
+    "withoutGroup": "Chưa có nhóm"
   },
   "waitlist": {
     "title": "Danh sách chờ",
@@ -8523,5 +8647,108 @@
     "answer": "Câu trả lời",
     "count": "Số lượng",
     "export": "Tải về dạng CSV"
+  },
+  "matchFormat": {
+    "STANDARD": "Tiêu chuẩn",
+    "RAPID": "Cờ nhanh",
+    "BLITZ": "Cờ chớp",
+    "title": "Trận đấu 1 chọi 1",
+    "hint": "Các phần được chơi theo thứ tự này. Màu quân luân phiên trong cả trận.",
+    "several": "Nhiều thể thức trong một trận",
+    "section": "Phần {n}",
+    "format": "Thể thức",
+    "games": "Ván cờ",
+    "weight": "Hệ số",
+    "weightHelp": "Hệ số nhân với mỗi điểm ván trong trận đấu. Luôn nhập kết quả bình thường.",
+    "add": "Thêm phần",
+    "remove": "Xóa phần {n}",
+    "unreadable": "Không đọc được thời gian thi đấu. Hãy viết ví dụ 15+10.",
+    "otherFormat": "{minutes} phút mỗi người được tính là {format}, không phải thể thức đã chọn.",
+    "tooShort": "{minutes} phút mỗi người là quá ngắn, kể cả với cờ chớp. Các ván như vậy không được tính rating.",
+    "firstWhite": "Quân trắng ở ván 1",
+    "first": "Số 1 trong danh sách xuất phát",
+    "second": "Số 2 trong danh sách xuất phát",
+    "draw": "Bốc thăm",
+    "level": "Khi bằng điểm",
+    "levelDraw": "Trận đấu kết thúc hòa",
+    "drawn": "Hòa",
+    "wins": "{name} thắng",
+    "afterTiebreak": "{name} thắng sau loạt ván phụ",
+    "oneFormat": "Chỉ một thể thức",
+    "edit": "Thể thức",
+    "encounterTitle": "Thể thức các ván trong một cặp đấu",
+    "allFormats": "Tất cả thể thức",
+    "files": "Tệp rating theo thể thức",
+    "filesIntro": "Mỗi tệp chỉ gồm các ván của một thể thức, với kết quả không nhân hệ số và rating của thể thức đó. Không gồm ván bỏ cuộc, Armageddon và ván phụ.",
+    "noFiles": "Chưa có ván nào cho tệp rating.",
+    "download": "Tải xuống",
+    "unrated": "Chưa có rating FIDE ở thể thức này: {names}. FIDE chỉ tính rating khi cả hai người chơi đều có.",
+    "waiver": "Đã xin miễn trừ của FIDE",
+    "waiverHelp": "Số ván chơi sau khi trận đã ngã ngũ: {count}. FIDE chỉ tính nếu đã xin trước. Nếu không đánh dấu, các ván này không có trong tệp.",
+    "zip": "Tất cả dạng ZIP",
+    "start": "Bắt đầu trận đấu",
+    "finish": "Kết thúc trận đấu",
+    "nextGame": "Chuyển sang ván phụ",
+    "player": "Người chơi {n}",
+    "rounds": "Vòng",
+    "fair": "Tự động công bằng",
+    "fairHelp": "Khi đó mỗi thể thức có sức nặng như nhau: số ván nhiều nhất của một thể thức ({most}) chia cho số ván của thể thức đó. Sau đó bạn có thể chỉnh giá trị.",
+    "fairApplied": "Đã áp dụng"
+  },
+  "roundPhases": {
+    "title": "Các phần có thể thức riêng",
+    "several": "Chơi các vòng theo nhiều thể thức",
+    "hint": "Các phần nối tiếp nhau, ví dụ 5 vòng cờ nhanh rồi 5 vòng cờ chớp. Mỗi phần có bảng riêng. Trong bảng tổng, điểm của phần được nhân với trọng số, và chỉ bảng này quyết định ai đi tiếp.",
+    "lastSection": "Phần cuối kéo dài đến hết, kể cả khi chơi nhiều vòng hơn số ghi ở đây.",
+    "pairing": "Xếp cặp từ phần thứ hai",
+    "pairing_overall": "Theo bảng tổng",
+    "pairing_restart": "Mỗi phần bắt đầu từ không",
+    "pairingHelp": "Trong cả hai trường hợp, những người đã gặp nhau không bị xếp cặp lại khi vẫn còn cặp khác.",
+    "lockedHint": "Đã có vòng đấu nên các phần đã cố định.",
+    "issue_rounds": "Các phần có nhiều vòng hơn giải. Hãy tăng số vòng hoặc rút ngắn một phần.",
+    "issue_encounter": "Các phần có thể thức riêng không kết hợp được với nhiều ván mỗi cặp đấu. Hãy đặt thể thức của cặp đấu ở đó.",
+    "issue_fideMode": "Chế độ FIDE có một mức thời gian cho mọi vòng.",
+    "issue_acceleration": "Các phần có thể thức riêng không kết hợp được với xếp cặp tăng tốc.",
+    "issue_onlinePlay": "Chơi trực tuyến có một mức thời gian cho mọi vòng và không kết hợp được với các phần.",
+    "range": "Vòng {from}–{to}",
+    "rangeOne": "Vòng {from}",
+    "overall": "Bảng tổng",
+    "tables": "Bảng của các phần",
+    "tablesHint": "Mỗi bảng này chỉ tính các vòng trong phần của nó, không có trọng số. Chỉ bảng tổng quyết định ai đi tiếp.",
+    "overallHint": "Bảng tổng với điểm có trọng số: {formats}."
+  },
+  "clubJoin": {
+    "request": "Xin gia nhập",
+    "message": "Lời nhắn cho câu lạc bộ (tùy chọn)",
+    "sent": "Đã gửi yêu cầu",
+    "sentAt": "Gửi ngày {date}. Bạn sẽ nhận được thông báo ngay khi câu lạc bộ quyết định.",
+    "withdraw": "Rút yêu cầu",
+    "member": "Bạn là thành viên của câu lạc bộ này.",
+    "declined": "Yêu cầu gần nhất của bạn đã bị từ chối. Bạn có thể gửi lại.",
+    "signIn": "Đăng nhập để xin gia nhập",
+    "noManager": "Câu lạc bộ này chưa có người phụ trách ở đây nên bạn chưa thể xin gia nhập.",
+    "title": "Yêu cầu gia nhập",
+    "open": "{count, plural, one {# yêu cầu gia nhập đang mở} other {# yêu cầu gia nhập đang mở}}",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "asMember": "Nhận làm",
+    "newMember": "Thành viên mới",
+    "errors": {
+      "closed": "Yêu cầu này không còn mở. Nó đã được rút hoặc đã có quyết định.",
+      "pending": "Bạn đã gửi yêu cầu cho câu lạc bộ này.",
+      "member": "Bạn đã là thành viên của câu lạc bộ này.",
+      "tooMany": "Bạn đã gửi nhiều yêu cầu trong thời gian ngắn. Vui lòng thử lại sau.",
+      "memberTaken": "Thành viên này đã liên kết với một tài khoản. Vui lòng chọn người khác."
+    },
+    "mail": {
+      "requestSubject": "{name} muốn gia nhập {club}",
+      "requestBody": "Chấp nhận hoặc từ chối yêu cầu trong phần quản lý thành viên của câu lạc bộ.",
+      "requestButton": "Xem yêu cầu",
+      "acceptedSubject": "Bạn đã là thành viên của {club}",
+      "acceptedBody": "{club} đã chấp nhận yêu cầu gia nhập của bạn.",
+      "acceptedButton": "Đến câu lạc bộ",
+      "declinedSubject": "Yêu cầu gia nhập {club} của bạn",
+      "declinedBody": "{club} đã từ chối yêu cầu gia nhập của bạn."
+    }
   }
 }

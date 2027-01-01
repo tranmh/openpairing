@@ -1,5 +1,6 @@
 import type { NextResponse } from "next/server";
 import type { BlockInstance } from "@/lib/blocks/response";
+import { stampPlan } from "@/lib/match-format/stamp";
 import { isSystem } from "@/lib/tournament-types";
 import { answeredBlock } from "./block-answer";
 import type { RoundGenerationContext } from "./context";
@@ -29,13 +30,15 @@ import { persistWamRounds, planWamRounds } from "./wam";
  * guard makes it the only remaining system. A hand-made round (`?manual=1`)
  * is one generator for every system (manual.ts).
  *
+ * Every game of a match of several formats gets its section (match-format/stamp.ts).
+ *
  * The finished plan gets its boards last (seat-plan.ts): one per knockout
  * match, the players' fixed boards respected, the match for third place beside
  * the final. The prelude always loads `fixedBoards`; a context without them keeps
  * the generator's own numbers.
  */
 export async function planRoundGeneration(ctx: RoundGenerationContext): Promise<PlanResult> {
-  const planned = await planByStageSystem(ctx);
+  const planned = stampPlan(await planByStageSystem(ctx), ctx.tournament, ctx.activeStage.pairingSystem);
   return ctx.checkOnly || !ctx.fixedBoards ? planned : seatPlanned(planned, ctx.fixedBoards, { tournamentId: ctx.id, stageId: ctx.activeStage?.id, tournament: ctx.tournament });
 }
 
