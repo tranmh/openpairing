@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAuth, canManageTournaments } from "@/lib/auth-helpers";
+import { requireAuth, isAdminTier } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import type { RatingListType } from "@/generated/prisma/client";
 import { fideImportSchema, columnMappingSchema } from "@/lib/validations/rating-list";
@@ -61,7 +61,8 @@ export const POST = route(
     // fingerprint, which the route() 500 cannot express.
     try {
       const { user } = authed(await requireAuth());
-      if (!canManageTournaments(user.role)) {
+      // Shared by every tournament, and the source of the official clubs: administrators only.
+      if (!isAdminTier(user.role)) {
         return errorResponse(403, tApi("forbidden"), {
           route: "POST /api/rating-lists",
           userId: user.id,

@@ -227,6 +227,8 @@ export function CollaboratorsConfig({ tournamentId }: CollaboratorsConfigProps) 
             </Select>
           </div>
 
+          <p className="text-xs text-muted-foreground">{t("searchArbitersHint")}</p>
+
           {/* Search results dropdown */}
           {searchQuery.length >= 2 && (
             <div className="space-y-2">

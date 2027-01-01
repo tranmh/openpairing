@@ -66,7 +66,7 @@ export function ReadinessPanel({
   return (
     <div className="print:hidden" data-testid="readiness-panel" style={{ display: "grid", gap: 8 }}>
       {showPairedAs && (
-        <p data-testid="readiness-paired-as" style={{ fontSize: 13, color: "var(--bg-muted)" }}>
+        <p data-testid="readiness-paired-as" style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
           {t("panel.pairedAs", { system: readiness.pairingSystemLabel ?? "" })}
         </p>
       )}
@@ -74,9 +74,9 @@ export function ReadinessPanel({
         <section
           className="bg-panel warn"
           aria-labelledby="readiness-panel-title"
-          style={{ padding: "10px 14px", fontSize: 13 }}
+          style={{ padding: "10px 14px", fontSize: "0.8125rem" }}
         >
-          <h3 id="readiness-panel-title" style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
+          <h3 id="readiness-panel-title" style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: 6 }}>
             {t("panel.title")}
           </h3>
           <ul style={{ display: "grid", gap: 10, listStyle: "none", padding: 0, margin: 0 }}>
@@ -84,10 +84,10 @@ export function ReadinessPanel({
               <li key={block.code} data-testid={`readiness-block-${block.code}`}>
                 <p>{block.reason}</p>
                 {block.detail && (
-                  <p style={{ fontSize: 12, color: "var(--bg-muted)", whiteSpace: "pre-wrap" }}>{block.detail}</p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", whiteSpace: "pre-wrap" }}>{block.detail}</p>
                 )}
                 {block.overridable && block.consequence && (
-                  <p style={{ fontSize: 12, marginTop: 2 }}>
+                  <p style={{ fontSize: "0.75rem", marginTop: 2 }}>
                     {t("panel.canAccept")} {block.consequence}
                   </p>
                 )}
@@ -102,9 +102,9 @@ export function ReadinessPanel({
           className="bg-panel warn"
           aria-labelledby="readiness-notices-title"
           data-testid="readiness-notices"
-          style={{ padding: "10px 14px", fontSize: 13 }}
+          style={{ padding: "10px 14px", fontSize: "0.8125rem" }}
         >
-          <h3 id="readiness-notices-title" style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
+          <h3 id="readiness-notices-title" style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: 6 }}>
             {t("panel.noticesTitle")}
           </h3>
           <ul style={{ display: "grid", gap: 10, listStyle: "none", padding: 0, margin: 0 }}>

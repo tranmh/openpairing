@@ -31,6 +31,8 @@ import type { KnockoutContext } from "./knockout";
 import { planDoubleElimRound } from "./knockout-double-elim";
 import { planSplitStart, splitOrder } from "./knockout-split-start";
 import { startsSplit } from "@/lib/knockout/split-start";
+import { planGroupBrackets, planNextGroupRound } from "./knockout-groups";
+import { groupsToPair } from "./wam";
 import { persistGeneratedRound } from "./persist-round";
 import {
   makePlan,
@@ -99,6 +101,7 @@ export async function planIndividualKnockoutRound(
       ratingNationalAtStart: true,
       ratingInternationalAtStart: true,
       startingRank: true,
+      group: true,
     },
   });
   if (players.length < 2) {
@@ -157,6 +160,13 @@ export async function planIndividualKnockoutRound(
     // ... via `generateBracketFromPlayerIds`, whose array order is the
     // seeding). Otherwise: today's tournament-level seeding method over the
     // whole active field (RANDOM is drawn here, so a preview shows the draw).
+    if (ctx.groupKnockout) {
+      const grouped = groupsToPair(ctx, players);
+      if ("refusal" in grouped) return grouped.refusal;
+      // By rating, per group.
+      const seeds = seedKoPlayers(koPlayers, "BY_RATING").map((p) => p.playerId);
+      return planGroupBrackets(ctx, grouped.groups.map((g) => seeds.filter((pid) => g.playerIds.includes(pid))));
+    }
     const orderedPlayerIds = stageSeeded
       ? stageOrderedPlayerIds
       : seedKoPlayers(
@@ -169,7 +179,7 @@ export async function planIndividualKnockoutRound(
     // Double elimination with a split start: both brackets open side by side.
     if (isDoubleElim && startsSplit(tournament)) {
       const chosen = await db.player.findMany({ where: { tournamentId: id, active: true }, select: { id: true, koBracket: true } });
-      return planSplitStart(ctx, splitOrder(chosen, orderedPlayerIds, stageSeeded ? null : koPlayers, tournament.koSeedingMethod));
+      return planSplitStart(ctx, splitOrder(chosen, orderedPlayerIds, stageSeeded ? null : koPlayers, tournament.koSeedingMethod, tournament.koUpperStartCount ?? null));
     }
     const bracketSlots = generateBracketFromPlayerIds(orderedPlayerIds);
     const { playableSlots, byeAdvancers } = resolveByes(bracketSlots);
@@ -409,6 +419,24 @@ export async function planIndividualKnockoutRound(
     });
     if (layout) return refused(blockAnswer(layout, id, ctx.t));
 
+    if (ctx.groupKnockout) {
+      const active = (pid: string) => (activeIds.has(pid) ? pid : null);
+      const winners = new Map(advanced.winnersBySlot.map((w) => [w.slotNumber, w.winnerId]));
+      return planNextGroupRound(ctx, {
+        roundIndex: prevRound.koRoundIndex ?? 0,
+        through: [
+          ...byePairings.map((bp) => ({ slot: bp.koBracketSlot!, playerId: active(bp.whitePlayerId) })),
+          ...advanced.winnersBySlot.map((w) => ({ slot: w.slotNumber, playerId: active(w.winnerId) })),
+        ],
+        losers: matchResults.flatMap((m) => {
+          const winner = winners.get(m.slotNumber);
+          return winner === undefined ? [] : [{ slot: m.slotNumber, playerId: active(winner === m.playerAId ? m.playerBId : m.playerAId) }];
+        }),
+        history: koOpponentHistory,
+        openThirdPlace: () => planThirdPlaceTiebreak(ctx, activeIds),
+      });
+    }
+
     const { losers } = advanced;
 
     // Merge match winners with bye advancers into a unified next round
@@ -610,7 +638,7 @@ export async function persistIndividualKnockoutRound(
       // Stage mirror (step M): KO stages keep `rounds = 0` (derived from the
       // bracket — koTotalRounds lives on the tournament), so only the status
       // flips.
-      tournamentStep: { kind: "start", alsoSet: { koTotalRounds } },
+      tournamentStep: { kind: "start", alsoSet: { koTotalRounds, ...(ctx.groupKnockout ? { rounds: koTotalRounds } : {}) } },
       // Difference to verify (entropy round 2): no withdrawn re-check — accepted: round 1 is covered by markStageActive's roundOneSeatsAny, a later round has only a millisecond window.
       recheckWithdrawn: "none",
       // As every later bracket round: "open" skips a round created COMPLETED

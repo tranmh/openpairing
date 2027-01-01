@@ -61,7 +61,7 @@ export function SeasonPanel({ season, divisions, previousSeason, nextSeason }: P
               {t("ligenplan.nextSeason", { name: nextSeason.name })} →
             </Link>
           )}
-          <Link href="/league/clubs" className="hover:underline">
+          <Link href="/public/clubs?view=groups" className="hover:underline">
             {t("ligenplan.clubsLink")}
           </Link>
           {divisions.length > 0 && (

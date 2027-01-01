@@ -127,7 +127,7 @@ export const contentDe: HelpContent = {
         {
           title: "Selbstanmeldung",
           content:
-            "Wenn der Turnierleiter die Online-Anmeldung aktiviert hat, können Sie sich direkt über die öffentliche Turnierseite anmelden. Geben Sie Ihren Namen, Verein und ggf. Ihre FIDE-ID oder DWZ-Kennnummer ein.",
+            "Bei den meisten Turnieren steht das Anmeldeformular direkt auf der öffentlichen Turnierseite; der Turnierleiter kann es ausschalten. Mit Konto sind Name, Verein und FIDE-ID vorausgefüllt, die Bestätigung geht an die E-Mail-Adresse Ihres Kontos, und über 'Anderen Spieler anmelden' melden Sie weitere Personen an. Ohne Konto ist eine E-Mail-Adresse Pflicht; die Bestätigung enthält einen persönlichen Link, über den Sie die Anmeldung ändern oder zurückziehen. Beides geht bis zum Anmeldeschluss, längstens bis zum Turnierstart. E-Mail-Adressen sind nie öffentlich sichtbar.",
         },
         {
           title: "DSB-Spielersuche",
@@ -177,7 +177,7 @@ export const contentDe: HelpContent = {
         {
           title: "Kind in eigenes Konto entlassen",
           content:
-            "Sobald ein Kind alt genug ist, kann es per Split-Flow aus dem Eltern-/Trainerkonto in ein eigenes PLAYER-Konto übernommen werden. Alle Spieler-Datensätze und das öffentliche Profil wandern mit; ein Audit-Log dokumentiert den Übergang.",
+            "Sobald ein Kind alt genug ist, kann es per Split-Flow aus dem Eltern-/Trainerkonto in ein eigenes Konto übernommen werden. Alle Spieler-Datensätze und das öffentliche Profil wandern mit; ein Audit-Log dokumentiert den Übergang.",
           badges: ["Split"],
         },
       ],
@@ -365,7 +365,7 @@ export const contentDe: HelpContent = {
         {
           title: "Vorrunde und Endrunde in einem Turnier",
           content:
-            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — Sie müssen also nicht zwischen zwei Turnierseiten wechseln.",
+            "Manche Turniere laufen in mehreren Stufen: zuerst eine Vorrunde (Schweizer System oder Gruppen-Rundenturniere), danach eine Endrunde im K.-o.-System oder eine Platzierungsrunde. Es bleibt trotzdem ein einziges Turnier mit einer einzigen öffentlichen Adresse — Sie müssen also nicht zwischen zwei Turnierseiten wechseln. Nach einer Gruppenphase können auch mehrere Endrunden gleichzeitig laufen, zum Beispiel Endrunde A und Endrunde B. Jede hat dann ihre eigene Seite; eine Leiste oben auf der Turnierseite führt zu den anderen Stufen.",
           badges: ["1 Turnier", "mehrere Stufen"],
         },
         {
@@ -473,7 +473,7 @@ export const contentDe: HelpContent = {
         {
           title: "WAM-Turniere",
           content:
-            "Beim WAM (Wiener Ausgleichs-Modus) werden Spieler in Gruppen aufgeteilt, die intern als Rundenturnier gespielt werden. Es gibt eine Tabelle pro Gruppe. Manche WAM-Turniere haben eine anschließende K.-o.-Phase mit den Gruppensiegern.",
+            "Beim WAM (Wiener Ausgleichs-Modus) werden Spieler in Gruppen aufgeteilt. In den Gruppen spielt jeder gegen jeden, oder jede Gruppe spielt ein kleines K.-o.-Turnier. Es gibt eine Tabelle pro Gruppe. Manche WAM-Turniere haben eine anschließende K.-o.-Phase mit den Gruppensiegern.",
           badges: ["WAM"],
         },
         {
@@ -717,7 +717,7 @@ export const contentDe: HelpContent = {
         {
           title: "Runden anlegen & Auslosen",
           content:
-            "Erstellen Sie neue Runden und lassen Sie die Paarungen automatisch vom Auslosungsmodul generieren. Die Auslosung berücksichtigt Punkte, Farbverteilung und Regelvorgaben.",
+            "Erstellen Sie neue Runden und lassen Sie die Paarungen automatisch vom Auslosungsmodul generieren. Die Auslosung berücksichtigt Punkte, Farbverteilung und Regelvorgaben. Ein Rundenturnier kann beliebig viele Durchläufe haben; die Einstellungen zeigen, wie viele Runden das ergibt. 'Tischzettel drucken' druckt je Paarung einen Zettel zum Ausschneiden, mit einer Zeile je Partie für das Ergebnis.",
         },
         {
           title: "Ergebnisse eintragen",
@@ -844,13 +844,13 @@ export const contentDe: HelpContent = {
         {
           title: "Online-Anmeldungen verwalten",
           content:
-            "Unter 'Registrations' sehen Sie alle eingegangenen Online-Anmeldungen. Sie können sie einzeln oder per Sammelaktion genehmigen oder ablehnen.",
+            "Unter 'Registrations' sehen Sie alle eingegangenen Online-Anmeldungen und wer sie eingetragen hat. Sie können sie einzeln oder per Sammelaktion genehmigen oder ablehnen. Ein Hinweis steht dort, wenn eine FIDE-ID nicht geprüft werden konnte oder der Name leicht von der FIDE-Liste abweicht.",
           badges: ["Approve", "Reject", "Bulk"],
         },
         {
           title: "Anmeldung aktivieren/deaktivieren",
           content:
-            "Im Turnier-Setup können Sie die Online-Anmeldung ein- und ausschalten. Sobald aktiviert, erscheint der Registrierungslink auf der öffentlichen Turnierseite.",
+            "Bei neuen Turnieren ist die Selbstanmeldung eingeschaltet; das Formular steht direkt auf der öffentlichen Turnierseite. In den Einstellungen unter 'Self-Service' schalten Sie sie aus, setzen eine Höchstzahl an Spielern und legen Pflichtangaben fest: gültige FIDE-ID, Verein, Geburtsjahr, Föderation. Eine verlangte FIDE-ID muss in der importierten FIDE-Liste stehen und zum Namen passen. Sie selbst können Spieler auch ohne diese Angaben eintragen. Sobald das Turnier läuft, ist die Selbstanmeldung geschlossen.",
         },
       ],
     },
@@ -892,7 +892,7 @@ export const contentDe: HelpContent = {
         {
           title: "Statistiken",
           content:
-            "Turnierstatistiken mit Übersicht über Ergebnisverteilung, Wertungsentwicklung und weitere Kennzahlen.",
+            "Turnierstatistiken mit Übersicht über Ergebnisverteilung, Wertungsentwicklung und weitere Kennzahlen. Ein Klick auf einen Spielernamen öffnet dessen Statistik mit Siegen, Remis, Niederlagen, Farben, Gegnerschnitt, Performance und allen Partien. Bei mehrstufigen Turnieren zählen alle Stufen zusammen.",
         },
         {
           title: "Eigene Berichtslayouts",
@@ -999,23 +999,23 @@ export const contentDe: HelpContent = {
         {
           title: "Gruppen zuweisen",
           content:
-            "Im WAM-Modus teilen Sie die Spielerschar zunächst in Gruppen auf. Im 'Gruppen zuweisen'-Dialog stehen Schlangen-Verteilung (Serpentine), sequentielle Zuweisung und Zufallsverteilung zur Wahl. Die Gruppengrößen werden automatisch ausgeglichen.",
+            "Unter 'Gruppen einteilen' legen Sie die Gruppengröße fest (Standard 4). Geht die Zahl nicht auf, weichen nur die letzten Gruppen ab: 22 Spieler ergeben 4, 4, 4, 4, 3, 3. Gruppe 1 ist die stärkste. Spieler desselben Vereins werden getrennt, wenn dafür niemand um mehr als eine Gruppe wechseln muss; was sich nicht vermeiden lässt, ist markiert. Die Vorschau zeigt jeden Wechsel, und Sie können Spieler vor dem Speichern von Hand verschieben. Mit dem Elo-Boost stufen Sie einen Spieler für die Einteilung höher ein, etwa bei veralteter Wertungszahl. Er ändert keine angezeigte Zahl und ist nur für die Turnierleitung sichtbar.",
           badges: ["Serpentine", "Sequenziell", "Zufällig"],
         },
         {
           title: "Ablauf",
           content:
-            "Ein WAM läuft in Phasen: Gruppen zuweisen → Rundenturniere in den Gruppen (der ganze Spielplan auf einmal) → optional eine K.-o.-Stufe → Endrang. Die K.-o.-Phase ist eine eigene Stufe mit eigenen Paarungen, Ergebnissen und eigenem Tabellen-Reiter.",
+            "Ein WAM läuft in Phasen: Gruppen zuweisen → Gruppenrunden → optional eine K.-o.-Stufe → Endrang. In den Einstellungen wählen Sie die Spielform der Gruppen: Rundenturnier (der ganze Spielplan auf einmal) oder K.-o. in Gruppen (ein kleiner Baum je Gruppe, Runde für Runde). Nach der ersten Auslosung steht die Spielform fest. Die anschließende K.-o.-Phase ist eine eigene Stufe mit eigenen Paarungen, Ergebnissen und eigenem Tabellen-Reiter.",
         },
         {
           title: "Gruppen-Tabelle",
           content:
-            "Jede Gruppe hat eine eigene Tabelle mit Punkten und Feinwertungen. Auf der öffentlichen Turnierseite werden alle Gruppen-Tabellen nebeneinander dargestellt; die Endrangliste fügt sie nach den festgelegten Regeln zusammen.",
+            "Jede Gruppe hat eine eigene Tabelle mit Punkten und Feinwertungen. Auf der öffentlichen Turnierseite werden alle Gruppen-Tabellen nebeneinander dargestellt; die Endrangliste fügt sie nach den festgelegten Regeln zusammen. Über Paarungen, Rangliste und Kreuztabelle wählen Sie eine Gruppe oder alle. Die Wahl bleibt beim Wechsel der Seite erhalten und steht in der Adresse, Sie können den Link also weitergeben. 'Gruppenzettel' druckt je Gruppe eine A4-Seite mit leerer Kreuztabelle und den Paarungen nach Runden, auf Wunsch mit den bisherigen Ergebnissen.",
         },
         {
           title: "K.-o.-Phase im WAM",
           content:
-            "Sind die Gruppenrunden gespielt, wandeln Sie das WAM in der Übersicht in ein K.-o.-Turnier um; noch nicht gespielte Gruppenrunden werden nach Ihrer Bestätigung gelöscht. Aus jeder Gruppe kommen gleich viele Spieler weiter (höchstens so viele, wie die kleinste Gruppe aktive Spieler hat), die Gruppensieger zuerst und über die Gruppen hinweg gesetzt: Bei zwei Gruppen spielt A1 gegen B2 und B1 gegen A2. Bei einer geraden Gruppenzahl treffen in der ersten K.-o.-Runde nie zwei Spieler derselben Gruppe aufeinander, bei einer ungeraden kann das vorkommen. Das Bracket wird wie jedes K.-o.-Turnier gepaart (einfaches oder doppeltes K.-o.); die übrigen Spieler stehen in der Endrangliste nach ihrem Gruppenplatz.",
+            "Sind die Gruppenrunden gespielt, wandeln Sie das WAM in der Übersicht in ein K.-o.-Turnier um; noch nicht gespielte Gruppenrunden werden nach Ihrer Bestätigung gelöscht. Aus jeder Gruppe kommen gleich viele Spieler weiter (höchstens so viele, wie die kleinste Gruppe aktive Spieler hat), die Gruppensieger zuerst und über die Gruppen hinweg gesetzt: Bei zwei Gruppen spielt A1 gegen B2 und B1 gegen A2. Bei einer geraden Gruppenzahl treffen in der ersten K.-o.-Runde nie zwei Spieler derselben Gruppe aufeinander, bei einer ungeraden kann das vorkommen. Das Bracket wird wie jedes K.-o.-Turnier gepaart (einfaches oder doppeltes K.-o.); die übrigen Spieler stehen in der Endrangliste nach ihrem Gruppenplatz. Sollen mehrere Endrunden folgen, nehmen Sie stattdessen den Reiter 'Stufen'.",
         },
       ],
     },
@@ -1190,19 +1190,19 @@ export const contentDe: HelpContent = {
         {
           title: "Pipeline im Assistenten anlegen",
           content:
-            "Im Turnier-Assistenten steht auf dem Format-Schritt die Karte 'Mehrstufig'. Danach erscheint der Stufen-Builder: pro Stufe eine Karte mit Bezeichnung, System, Rundenzahl und aufklappbaren Einstellungen, per Drag-and-drop sortierbar. Jede Karte außer der letzten trägt einen Übergangsstreifen, die letzte das Abzeichen 'Endstand'.",
-          badges: ["Assistent", "Drag-and-drop"],
+            "Setzen Sie im ersten Schritt des Assistenten den Haken bei den weiteren Stufen. Nach dem Erstellen öffnet sich der Reiter 'Stufen'; er lässt sich auch bei jedem anderen Turnier nutzen. Dort legen Sie beliebig viele Endrunden an, jede mit eigenem Namen und Format. Jede Endrunde ist ein eigenes, verknüpftes Turnier: Rundenzahl, Partien pro Begegnung, Bedenkzeit und Feinwertung stellen Sie in ihren Einstellungen ein, bis ihre erste Runde existiert, und Sie veröffentlichen sie einzeln. Unter 'Wer kommt wohin' ordnen Sie jeden Platz einer Endrunde zu oder lassen ihn ausscheiden, bei Gruppen zählt der Platz in jeder Gruppe. Lücken und Überschneidungen werden gemeldet. Ist die Vorrunde beendet, prüfen Sie die Vorschau, verschieben bei Bedarf jemanden von Hand und klicken auf 'Teilnehmer übernehmen'. Plätze, die Sie nicht nennen, scheiden aus. Während die Vorrunde läuft, zeigt eine Vorschau, wer nach dem jetzigen Stand in welche Endrunde käme.",
+          badges: ["Assistent"],
         },
         {
           title: "Vorlagen",
           content:
-            "Drei Vorlagen füllen den Builder mit einem Klick: 'Vorrunde + Endrunde' (Schweizer System als Qualifikation, danach K.o.), 'Gruppen + K.o.' (Rundenturniere in Gruppen, die Gruppenbesten ziehen ins K.o. ein) und 'Platzierungsturnier' (Schweizer System, danach ein Bracket, das jeden Platz ausspielt). Nach dem Übernehmen bleibt alles änderbar.",
+            "Die Pipeline innerhalb eines einzigen Turniers legen Sie nur noch über die API oder den MCP-Zugang an, bestehende laufen unverändert weiter. Dafür gibt es drei Vorlagen: 'Vorrunde + Endrunde' (Schweizer System als Qualifikation, danach K.o.), 'Gruppen + K.o.' (Rundenturniere in Gruppen, die Gruppenbesten ziehen ins K.o. ein) und 'Platzierungsturnier' (Schweizer System, danach ein Bracket, das jeden Platz ausspielt).",
           badges: ["3 Vorlagen"],
         },
         {
           title: "Vorschlagsassistent",
           content:
-            "Tragen Sie die erwartete Teilnehmer- oder Mannschaftszahl ein — optional zusätzlich die verfügbaren Runden als Budget —, schlägt der Assistent passende Aufteilungen vor, z. B. 'x Runden Schweizer System, dann K.o. mit den Top n'. 'Übernehmen' baut daraus die Stufen, 'Ausblenden' verwirft den Vorschlag.",
+            "Zu einer erwarteten Teilnehmer- oder Mannschaftszahl, optional mit den verfügbaren Runden als Budget, schlagen API und MCP-Zugang passende Aufteilungen vor, z. B. 'x Runden Schweizer System, dann K.o. mit den Top n'.",
         },
         {
           title: "Systeme pro Stufe",
@@ -1219,7 +1219,7 @@ export const contentDe: HelpContent = {
         {
           title: "Pipeline nur vor der ersten Runde änderbar",
           content:
-            "Stufen lassen sich anlegen, umsortieren und löschen, solange das Turnier in der Einrichtung ist und noch keine Runde erzeugt wurde; danach ist die Pipeline gesperrt. Das Paarungssystem einer bestehenden Stufe ist grundsätzlich unveränderlich, und die letzte verbleibende Stufe kann nicht gelöscht werden. Der Builder prüft die Pipeline laufend und markiert Fehler direkt an der betroffenen Karte.",
+            "Stufen lassen sich anlegen, umsortieren und löschen, solange das Turnier in der Einrichtung ist und noch keine Runde erzeugt wurde; danach ist die Pipeline gesperrt. Das Paarungssystem einer bestehenden Stufe ist grundsätzlich unveränderlich, und die letzte verbleibende Stufe kann nicht gelöscht werden.",
           badges: ["Setup-Sperre"],
         },
       ],
@@ -1277,7 +1277,7 @@ export const contentDe: HelpContent = {
         {
           title: "Einfaches und doppeltes K.-o.-System",
           content:
-            "Unter 'K.O.-Einstellungen' wählen Sie das Turnierformat: 'Einfache K.O.-Runde' oder 'Doppelte K.O.-Runde'. Im Doppel-K.o. wechselt ein Verlierer aus dem Upper Bracket in das Lower Bracket und scheidet erst mit der nächsten Niederlage aus; beide Brackets werden gleichzeitig gespielt, und Verlierer werden so verteilt, dass Wiederholungen möglichst spät vorkommen. Ist 'Alle starten im Upper Bracket' ausgeschaltet, startet die schlechter gesetzte Hälfte direkt im Lower Bracket; die Aufteilung ändern Sie vor Runde 1 auf der Paarungsseite. Für Mannschafts-K.-o. ist Doppel-K.o. noch nicht verfügbar — die Einstellung lässt sich zwar speichern, das Erzeugen von Runde 1 wird dann aber abgelehnt.",
+            "Unter 'K.O.-Einstellungen' wählen Sie das Turnierformat: 'Einfache K.O.-Runde' oder 'Doppelte K.O.-Runde'. Im Doppel-K.o. wechselt ein Verlierer aus dem Upper Bracket in das Lower Bracket und scheidet erst mit der nächsten Niederlage aus; beide Brackets werden gleichzeitig gespielt, und Verlierer werden so verteilt, dass Wiederholungen möglichst spät vorkommen. Ist 'Alle starten im Upper Bracket' ausgeschaltet, starten die schlechter Gesetzten direkt im Lower Bracket. Sie geben an, wie viele oben und wie viele unten beginnen (zum Beispiel 4 und 8); ohne Zahlen ist es je die Hälfte. Freilose und die Aufteilung sehen und ändern Sie vor Runde 1 auf der Paarungsseite. Für Mannschafts-K.-o. ist Doppel-K.o. noch nicht verfügbar — die Einstellung lässt sich zwar speichern, das Erzeugen von Runde 1 wird dann aber abgelehnt.",
           badges: ["Single", "Double", "Team: nur Single"],
         },
         {
@@ -1368,7 +1368,7 @@ export const contentDe: HelpContent = {
         {
           title: "Geführter Assistent",
           content:
-            "Neue Turniere legen Sie unter /tournaments/new in fünf Schritten an: Typ, Grunddaten, Format & Runden, Wertung & Rating, Prüfen & erstellen. Wählen Sie auf dem Typ-Schritt die Karte 'Mehrstufig', kommt der Schritt 'Stufen-Pipeline' dazu. Der Prüfen-Schritt zeigt genau das, was gespeichert wird.",
+            "Neue Turniere legen Sie unter /tournaments/new in fünf Schritten an: Typ, Grunddaten, Format & Runden, Wertung & Rating, Prüfen & erstellen. Mit dem Haken für weitere Stufen auf dem Typ-Schritt kommen Sie nach dem Erstellen direkt zum Reiter 'Stufen'. Der Prüfen-Schritt zeigt genau das, was gespeichert wird.",
           badges: ["5 Schritte"],
         },
         {
@@ -1530,12 +1530,6 @@ export const contentDe: HelpContent = {
       title: "Weitere Werkzeuge im Turnieralltag",
       items: [
         {
-          title: "Fremde Turniere lesen",
-          content:
-            "Als Schiedsrichter sehen Sie alle Turniere der Plattform lesend — Übersicht, Spieler, Mannschaften, Paarungen, Tabelle, Berichte und die Einstellungen als reine Ansicht, dazu die Datenexporte TRF, DWZ und Excel. Nicht sichtbar sind Bereiche mit personenbezogenen oder heiklen Daten: Verlauf, Mitarbeiterliste, Sicherungen, Anmeldungen, Check-Ins, Medien und Streitfälle. Ändern dürfen Sie nichts — dafür braucht es Eigentum oder eine Mitarbeit.",
-          badges: ["Nur lesen"],
-        },
-        {
           title: "Check-In-Dashboard & QR",
           content:
             "Ist der Check-In aktiviert, zählt das Dashboard eingecheckte, ausstehende und gesamte Spieler und zeigt die Methode je Eintrag. Mit 'QR-Code scannen' checken Sie Spieler über die Kamera ein (die Codes sind signiert und werden serverseitig geprüft). 'Abwesende inaktiv setzen' markiert alle nicht eingecheckten Spieler auf einen Schlag als inaktiv, sodass sie nicht gepaart werden.",
@@ -1598,14 +1592,14 @@ export const contentDe: HelpContent = {
         {
           title: "Zugriff über /admin",
           content:
-            "Benutzer mit der Rolle ADMIN oder SUPER_ADMIN sehen unter /admin einen eigenen Bereich mit drei Tabs: Jobs, System und Benutzer. ARBITER, PLAYER und VIEWER werden dort hin nicht eingelassen und auf /tournaments (bzw. /me bei PLAYER) umgeleitet.",
+            "Benutzer mit der Rolle ADMIN oder SUPER_ADMIN sehen unter /admin einen eigenen Bereich mit drei Tabs: Jobs, System und Benutzer. Alle anderen Konten werden auf /tournaments umgeleitet.",
           badges: ["ADMIN", "SUPER_ADMIN"],
         },
         {
           title: "Rollen & Berechtigungen",
           content:
-            "Fünf Rollen — vom niedrigsten zum höchsten Zugriff: VIEWER (reserviert für eine kommende, schiedsrichter-freigegebene Nur-Lesen-Rolle; im aktuellen Release noch nicht vergebbar). PLAYER (eigene Spielerdaten + Lesezugriff; kann mehrere Spielerprofile betreuen, z. B. Kinder oder Trainees). ARBITER (eigene Turniere + freigegebene Mitarbeit). ADMIN (alle Turniere/Events/Wertungslisten, Benutzerverwaltung für Nicht-Admin-Rollen). SUPER_ADMIN (zusätzlich Beförderung in den Admin-Bereich, Zugriff auf /api/admin/system und destruktive Jobs wie Backup-Purge). Nur ein vorhandener SUPER_ADMIN kann jemanden zum ADMIN oder SUPER_ADMIN befördern.",
-          badges: ["VIEWER", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"],
+            "Ein Konto für alles: Jedes Konto kann mitspielen und eigene Turniere anlegen. Die Rechte gelten je Turnier: Wer es anlegt, ist die Turnierleitung und kann weitere Konten als Schiedsrichter hinzufügen; nur diese ändern Ergebnisse und Paarungen. Darüber stehen zwei Verwaltungsrollen: ADMIN (alle Turniere/Events/Wertungslisten, Benutzerverwaltung für Konten ohne Adminrechte) und SUPER_ADMIN (zusätzlich Beförderung in den Admin-Bereich, Zugriff auf /api/admin/system und destruktive Jobs wie Backup-Purge). Nur ein vorhandener SUPER_ADMIN kann jemanden zum ADMIN oder SUPER_ADMIN befördern.",
+          badges: ["ADMIN", "SUPER_ADMIN"],
         },
       ],
     },
@@ -1644,7 +1638,7 @@ export const contentDe: HelpContent = {
         {
           title: "Rolle ändern",
           content:
-            "Per Klick ändern Sie die Rolle eines Benutzers. Der initiale System-Admin (Bootstrap-Konto) ist gegen versehentliche Herabstufung geschützt — er kann nicht zu ARBITER oder PLAYER degradiert werden.",
+            "Per Klick ändern Sie die Rolle eines Benutzers. Der initiale System-Admin (Bootstrap-Konto) ist gegen versehentliche Herabstufung geschützt — er behält seine Adminrechte.",
           badges: ["Bootstrap-Schutz"],
         },
         {
@@ -2092,7 +2086,7 @@ export const contentEn: HelpContent = {
         {
           title: "Self-Registration",
           content:
-            "If the tournament director has enabled online registration, you can sign up directly via the public tournament page. Enter your name, club, and optionally your FIDE ID or national rating number.",
+            "Most tournaments show the registration form directly on the public tournament page; the organiser can switch it off. With an account, name, club and FIDE ID are filled in for you, the confirmation goes to your account's e-mail address, and 'Register another player' lets you enter further people. Without an account an e-mail address is required; the confirmation holds a personal link to change or withdraw the registration. Both work until registration closes, at the latest until the tournament starts. E-mail addresses are never shown publicly.",
         },
         {
           title: "DSB Player Search",
@@ -2122,9 +2116,9 @@ export const contentEn: HelpContent = {
             "In the portal, you can see your pairings, results, and current standing. Stay up to date throughout the tournament.",
         },
         {
-          title: "Player Account (PLAYER)",
+          title: "Player Account",
           content:
-            "Registering for a tournament automatically creates a passwordless PLAYER account for you. Sign in at /login with a magic link to your email — no password and no separate sign-up step.",
+            "Registering for a tournament automatically creates a passwordless account for you. Sign in at /login with a magic link to your email — no password and no separate sign-up step.",
           badges: ["Passwordless"],
         },
         {
@@ -2142,7 +2136,7 @@ export const contentEn: HelpContent = {
         {
           title: "Graduate a Child Into Their Own Account",
           content:
-            "Once a kid is old enough, the split flow moves them out of the parent/trainer account into their own PLAYER account. All player records and the public profile transfer; an audit log records the move.",
+            "Once a kid is old enough, the split flow moves them out of the parent/trainer account into their own account. All player records and the public profile transfer; an audit log records the move.",
           badges: ["Split"],
         },
       ],
@@ -2330,7 +2324,7 @@ export const contentEn: HelpContent = {
         {
           title: "Qualifier and final in one tournament",
           content:
-            "Some tournaments run in several stages: first a qualifier (Swiss or round-robin groups), then a final stage as a knockout or a placement bracket. It still remains a single tournament with a single public address — you never have to switch between two tournament pages.",
+            "Some tournaments run in several stages: first a qualifier (Swiss or round-robin groups), then a final stage as a knockout or a placement bracket. It still remains a single tournament with a single public address — you never have to switch between two tournament pages. After a group stage several finals can also run at the same time, for example final A and final B. Each then has a page of its own; a bar at the top of the tournament page leads to the other stages.",
           badges: ["1 tournament", "several stages"],
         },
         {
@@ -2438,7 +2432,7 @@ export const contentEn: HelpContent = {
         {
           title: "WAM Tournaments",
           content:
-            "WAM (Viennese Equalizing Mode) splits players into groups that play round-robin among themselves. Each group has its own standings table. Some WAM events follow up with a knockout phase between the group winners.",
+            "WAM (Viennese Equalizing Mode) splits players into groups. Inside a group everybody plays everybody, or each group plays a small knockout. Each group has its own standings table. Some WAM events follow up with a knockout phase between the group winners.",
           badges: ["WAM"],
         },
         {
@@ -2682,7 +2676,7 @@ export const contentEn: HelpContent = {
         {
           title: "Creating Rounds & Generating Pairings",
           content:
-            "Create new rounds and let the pairing engine generate pairings automatically. The engine considers points, color allocation, and rule requirements.",
+            "Create new rounds and let the pairing engine generate pairings automatically. The engine considers points, color allocation, and rule requirements. A round robin can have any number of cycles; the settings show the resulting number of rounds. 'Print board slips' prints one slip per game to cut out, with a line per game for the result.",
         },
         {
           title: "Entering Results",
@@ -2809,13 +2803,13 @@ export const contentEn: HelpContent = {
         {
           title: "Managing Online Registrations",
           content:
-            "Under 'Registrations', you can see all incoming online registrations. You can approve or reject them individually or in bulk.",
+            "Under 'Registrations', you can see all incoming online registrations and who entered them. You can approve or reject them individually or in bulk. A note appears when a FIDE ID could not be checked or the name differs slightly from the FIDE list.",
           badges: ["Approve", "Reject", "Bulk"],
         },
         {
           title: "Enabling/Disabling Registration",
           content:
-            "In the tournament setup, you can toggle online registration on and off. Once enabled, the registration link appears on the public tournament page.",
+            "New tournaments start with self-registration switched on; the form stands directly on the public tournament page. In the settings under 'Self-Service' you switch it off, set a maximum number of players and choose the required information: valid FIDE ID, club, year of birth, federation. A required FIDE ID must be in the imported FIDE list and match the name. You can still add players without this information yourself. Once the tournament runs, self-registration is closed.",
         },
       ],
     },
@@ -2857,7 +2851,7 @@ export const contentEn: HelpContent = {
         {
           title: "Statistics",
           content:
-            "Tournament statistics with an overview of result distribution, rating development, and other metrics.",
+            "Tournament statistics with an overview of result distribution, rating development, and other metrics. Clicking a player's name opens their statistics with wins, draws, losses, colours, average opponent, performance and all games. In a tournament with several stages all stages count together.",
         },
         {
           title: "Custom Report Layouts",
@@ -2964,23 +2958,23 @@ export const contentEn: HelpContent = {
         {
           title: "Group Assignment",
           content:
-            "In WAM mode you first split the field into groups. The 'Assign Groups' dialog offers serpentine, sequential, and random distribution. Group sizes are balanced automatically.",
+            "Under 'Assign Groups' you set the group size (4 by default). If the numbers do not work out, only the last groups differ: 22 players make 4, 4, 4, 4, 3, 3. Group 1 is the strongest. Players of the same club are kept apart if nobody has to move by more than one group; what cannot be avoided is marked. The preview shows every move, and you can move players by hand before saving. The rating boost places a player higher for the draw, for example when a rating is out of date. It changes no displayed rating, and only the tournament directors see it.",
           badges: ["Serpentine", "Sequential", "Random"],
         },
         {
           title: "Phases",
           content:
-            "A WAM runs in phases: group assignment → round robins inside the groups (the whole schedule at once) → optionally a knockout stage → final ranking. The knockout is a stage of its own, with its own pairings, results and standings tab.",
+            "A WAM runs in phases: group assignment → group rounds → optionally a knockout stage → final ranking. In the settings you choose the game form of the groups: round robin (the whole schedule at once) or knockout in groups (a small bracket per group, round by round). The game form is fixed after the first pairing. The knockout that follows is a stage of its own, with its own pairings, results and standings tab.",
         },
         {
           title: "Group Standings",
           content:
-            "Every group has its own standings table with points and tiebreaks. The public tournament page renders all group tables side by side, and the final ranking merges them by the configured rules.",
+            "Every group has its own standings table with points and tiebreaks. The public tournament page renders all group tables side by side, and the final ranking merges them by the configured rules. Above pairings, standings and crosstable you choose one group or all. The choice is kept when you change the page and is part of the address, so you can share the link. 'Group sheets' prints one A4 page per group with an empty crosstable and the pairings by round, with the results so far if you want.",
         },
         {
           title: "Knockout Phase in WAM",
           content:
-            "Once the group rounds are played, convert the WAM to Knockout on the overview; group rounds not played yet are deleted after you confirm. The same number of players advance from each group (at most the active players of the smallest group), group winners first and seeded across the groups: with two groups A1 meets B2 and B1 meets A2. With an even number of groups no two players of one group meet in the first knockout round; with an odd number they can. The bracket is paired like any knockout (single or double elimination); the players left out are ranked by their group place in the final ranking.",
+            "Once the group rounds are played, convert the WAM to Knockout on the overview; group rounds not played yet are deleted after you confirm. The same number of players advance from each group (at most the active players of the smallest group), group winners first and seeded across the groups: with two groups A1 meets B2 and B1 meets A2. With an even number of groups no two players of one group meet in the first knockout round; with an odd number they can. The bracket is paired like any knockout (single or double elimination); the players left out are ranked by their group place in the final ranking. If several finals are to follow, use the 'Stages' tab instead.",
         },
       ],
     },
@@ -3155,19 +3149,19 @@ export const contentEn: HelpContent = {
         {
           title: "Authoring the pipeline in the wizard",
           content:
-            "The wizard's type step offers a 'Multi-stage' card. The stage builder then appears: one card per stage with name, system, number of rounds and a collapsible config block, reorderable by drag and drop. Every card except the last carries a transition strip; the last one is badged as the final ranking.",
-          badges: ["Wizard", "Drag and drop"],
+            "On the wizard's first step, tick the box for further stages. After creating the tournament the 'Stages' tab opens; every other tournament has it too. There you set up any number of finals, each with its own name and format. Each final is a linked tournament of its own: you set rounds, games per match, time control and tiebreaks in its settings until its first round exists, and you publish it separately. Under 'Who goes where' you assign every place to a final or let it be eliminated; with groups the place counts in each group. Gaps and overlaps are reported. Once the qualifier is finished, check the preview, move someone by hand if needed, and click 'Transfer participants'. Places you do not name are eliminated. While the preliminary stage runs, a preview shows who would go to which final as things stand.",
+          badges: ["Wizard"],
         },
         {
           title: "Templates",
           content:
-            "Three templates fill the builder in one click: 'Qualifier + final' (Swiss as a qualifier, then a knockout), 'Groups + knockout' (round-robin groups, the group leaders advance into a knockout) and 'Placement tournament' (Swiss, then a bracket that plays out every place). Everything stays editable afterwards.",
+            "The pipeline inside a single tournament is now set up only through the API or the MCP access; existing ones keep running unchanged. There are three templates for it: 'Qualifier + final' (Swiss as a qualifier, then a knockout), 'Groups + knockout' (round-robin groups, the group leaders advance into a knockout) and 'Placement tournament' (Swiss, then a bracket that plays out every place).",
           badges: ["3 templates"],
         },
         {
           title: "Suggestion assistant",
           content:
-            "Enter the expected number of players or teams — optionally the available rounds as a budget — and the assistant proposes matching splits, e.g. 'x Swiss rounds, then a knockout with the top n'. 'Apply' turns the suggestion into stages; 'Dismiss' discards it.",
+            "For an expected number of players or teams, optionally with the available rounds as a budget, the API and the MCP access propose matching splits, e.g. 'x Swiss rounds, then a knockout with the top n'.",
         },
         {
           title: "Systems per stage",
@@ -3184,7 +3178,7 @@ export const contentEn: HelpContent = {
         {
           title: "The pipeline is locked once round 1 exists",
           content:
-            "Stages can be created, reordered and deleted while the tournament is in setup and no round has been generated; after that the pipeline is locked. A stage's pairing system is immutable in any case, and the last remaining stage cannot be deleted. The builder validates continuously and flags problems on the card that causes them.",
+            "Stages can be created, reordered and deleted while the tournament is in setup and no round has been generated; after that the pipeline is locked. A stage's pairing system is immutable in any case, and the last remaining stage cannot be deleted.",
           badges: ["Setup lock"],
         },
       ],
@@ -3242,7 +3236,7 @@ export const contentEn: HelpContent = {
         {
           title: "Single and double elimination",
           content:
-            "Under 'Knockout Settings' you choose the bracket format: single or double elimination. In double elimination a loser moves from the upper to the lower bracket and is out after the next defeat; both brackets are played at the same time, and losers are spread so that rematches come as late as possible. With 'Everyone starts in the upper bracket' off, the lower seeded half starts directly in the lower bracket; you change the split on the pairings page before round 1. Double elimination is not yet available for team knockouts — the setting can be saved, but generating round 1 is then rejected.",
+            "Under 'Knockout Settings' you choose the bracket format: single or double elimination. In double elimination a loser moves from the upper to the lower bracket and is out after the next defeat; both brackets are played at the same time, and losers are spread so that rematches come as late as possible. With 'Everyone starts in the upper bracket' off, the lower seeded players start directly in the lower bracket. You say how many start above and below (for example 4 and 8); without numbers it is half and half. You see the byes and change the split on the pairings page before round 1. Double elimination is not yet available for team knockouts — the setting can be saved, but generating round 1 is then rejected.",
           badges: ["Single", "Double", "Team: single only"],
         },
         {
@@ -3333,7 +3327,7 @@ export const contentEn: HelpContent = {
         {
           title: "Guided wizard",
           content:
-            "New tournaments are created at /tournaments/new in five steps: type, basics, format & rounds, scoring & rating, review & create. Picking the 'Multi-stage' card on the type step adds the stage-pipeline step. The review step shows exactly what will be saved.",
+            "New tournaments are created at /tournaments/new in five steps: type, basics, format & rounds, scoring & rating, review & create. With the box for further stages ticked on the type step, you land on the 'Stages' tab after creating the tournament. The review step shows exactly what will be saved.",
           badges: ["5 steps"],
         },
         {
@@ -3495,12 +3489,6 @@ export const contentEn: HelpContent = {
       title: "More Tools for Tournament Day",
       items: [
         {
-          title: "Reading other arbiters' tournaments",
-          content:
-            "As an arbiter you can read every tournament on the platform — overview, players, teams, pairings, standings, reports and the settings as a view-only surface, plus the TRF, DWZ and Excel data exports. Areas with personal or sensitive data stay hidden: activity log, collaborator list, backups, registrations, check-ins, media and disputes. You cannot change anything — that requires ownership or a collaboration.",
-          badges: ["Read-only"],
-        },
-        {
           title: "Check-in dashboard & QR",
           content:
             "When check-in is enabled, the dashboard counts checked-in, pending and total players and shows the method per entry. 'Scan QR code' checks players in through the camera (the codes are signed and verified server-side). 'Mark absentees inactive' flags every player who has not checked in as inactive in one go, so they are not paired.",
@@ -3563,14 +3551,14 @@ export const contentEn: HelpContent = {
         {
           title: "Access via /admin",
           content:
-            "Users with the ADMIN or SUPER_ADMIN role get a dedicated section under /admin with three tabs: Jobs, System, and Users. ARBITER, PLAYER, and VIEWER roles cannot enter and are redirected to /tournaments (or /me for PLAYER).",
+            "Users with the ADMIN or SUPER_ADMIN role get a dedicated section under /admin with three tabs: Jobs, System, and Users. All other accounts are redirected to /tournaments.",
           badges: ["ADMIN", "SUPER_ADMIN"],
         },
         {
           title: "Roles & permissions",
           content:
-            "Five roles, lowest to highest access: VIEWER (reserved for a future arbiter-granted read-only role; cannot be assigned in this release). PLAYER (own player data + read access; can hold multiple linked player rows on behalf of children or trainees). ARBITER (own tournaments + accepted collaborations). ADMIN (all tournaments/events/rating-lists, user management for non-admin-tier roles). SUPER_ADMIN (everything above, plus promoting others into the admin tier, access to /api/admin/system, and destructive jobs like backup-purge). Only an existing SUPER_ADMIN can grant ADMIN or SUPER_ADMIN.",
-          badges: ["VIEWER", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"],
+            "One account for everything: every account can play and create its own tournaments. Rights apply per tournament: whoever creates it directs it and can add other accounts as arbiters; only they change results and pairings. Above that are two administration roles: ADMIN (all tournaments/events/rating-lists, user management for accounts without admin rights) and SUPER_ADMIN (everything above, plus promoting others into the admin tier, access to /api/admin/system, and destructive jobs like backup-purge). Only an existing SUPER_ADMIN can grant ADMIN or SUPER_ADMIN.",
+          badges: ["ADMIN", "SUPER_ADMIN"],
         },
       ],
     },
@@ -3609,7 +3597,7 @@ export const contentEn: HelpContent = {
         {
           title: "Change Role",
           content:
-            "A click changes a user's role. The bootstrap system admin is protected against accidental demotion — it cannot be downgraded to ARBITER or PLAYER.",
+            "A click changes a user's role. The bootstrap system admin is protected against accidental demotion — it keeps its admin rights.",
           badges: ["Bootstrap protection"],
         },
         {

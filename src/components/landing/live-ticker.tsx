@@ -58,7 +58,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
             alignItems: "center",
             gap: 8,
             flexShrink: 0,
-            fontSize: 12,
+            fontSize: "0.75rem",
             fontWeight: 700,
             letterSpacing: ".06em",
             textTransform: "uppercase",
@@ -97,7 +97,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
               >
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: "0.75rem",
                     fontWeight: 600,
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -109,7 +109,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
                 </span>
                 <span
                   style={{
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted-on-dark)",
                     flexShrink: 0,
                   }}
@@ -122,7 +122,7 @@ export function LiveTicker({ initial }: { initial: LiveStanding[] }) {
                   display: "flex",
                   gap: 12,
                   marginTop: 4,
-                  fontSize: 11,
+                  fontSize: "0.6875rem",
                 }}
               >
                 {it.top3.map((r, i) => (

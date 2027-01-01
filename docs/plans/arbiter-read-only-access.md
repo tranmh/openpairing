@@ -1,5 +1,7 @@
 # Arbiter read-only access to all tournaments
 
+> **Superseded in part by [one-account.md](one-account.md):** nobody but its creator, its collaborators and admins sees a tournament's dashboard any more. The guards stay.
+
 > **Status: SHIPPED.** Every ARBITER can view every tournament in the
 > system read-only — the full dashboard detail (players, pairings,
 > standings, reports, settings) with all edit controls hidden and all

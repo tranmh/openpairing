@@ -9,7 +9,6 @@ describe("roundsAreManual", () => {
   it("is true for the types whose round count the arbiter sets", () => {
     expect(roundsAreManual("SWISS")).toBe(true);
     expect(roundsAreManual("SWISS_TEAM")).toBe(true);
-    expect(roundsAreManual("WAM")).toBe(true);
   });
 
   it("is false for round-robin and knockout (rounds derived from players)", () => {
@@ -17,6 +16,8 @@ describe("roundsAreManual", () => {
     expect(roundsAreManual("RR_TEAM")).toBe(false);
     expect(roundsAreManual("KNOCKOUT")).toBe(false);
     expect(roundsAreManual("KNOCKOUT_TEAM")).toBe(false);
+    // The group size and the game format decide a WAM's rounds.
+    expect(roundsAreManual("WAM")).toBe(false);
   });
 });
 
@@ -58,7 +59,6 @@ describe("suggestRounds", () => {
   it("suggests for manual-round types", () => {
     expect(suggestRounds("SWISS", 32)).toBe(7);
     expect(suggestRounds("SWISS_TEAM", 8)).toBe(5);
-    expect(suggestRounds("WAM", 16)).toBe(6);
   });
 
   it("returns null for types that derive rounds from the player list", () => {
@@ -66,5 +66,6 @@ describe("suggestRounds", () => {
     expect(suggestRounds("RR_TEAM", 10)).toBeNull();
     expect(suggestRounds("KNOCKOUT", 16)).toBeNull();
     expect(suggestRounds("KNOCKOUT_TEAM", 16)).toBeNull();
+    expect(suggestRounds("WAM", 16)).toBeNull();
   });
 });

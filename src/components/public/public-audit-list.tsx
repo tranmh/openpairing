@@ -164,7 +164,7 @@ export function PublicAuditList({
           border: "1px solid var(--bg-err)",
           color: "var(--bg-err)",
           padding: "12px 16px",
-          fontSize: 13,
+          fontSize: "0.8125rem",
         }}
       >
         {error}
@@ -206,7 +206,7 @@ export function PublicAuditList({
               <span
                 style={{
                   fontFamily: "var(--bg-mono)",
-                  fontSize: 11,
+                  fontSize: "0.6875rem",
                   color: "var(--bg-muted)",
                 }}
               >
@@ -216,7 +216,7 @@ export function PublicAuditList({
                 <div style={{ fontWeight: 500 }}>{tEvents(ev.type)}</div>
                 <div
                   style={{
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted)",
                     marginTop: 2,
                   }}

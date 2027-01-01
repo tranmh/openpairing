@@ -162,7 +162,7 @@ export default async function DisputesPage({ params }: PageProps) {
                 >
                   <span
                     style={{
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".14em",
                       textTransform: "uppercase",
                       color: "var(--bg-muted)",
@@ -174,10 +174,10 @@ export default async function DisputesPage({ params }: PageProps) {
                     {d.status}
                   </Tag>
                 </div>
-                <h3 style={{ margin: "4px 0 10px", fontSize: 16 }}>
+                <h3 style={{ margin: "4px 0 10px", fontSize: "1rem" }}>
                   {white} vs {black ?? "(BYE)"}
                 </h3>
-                <dl style={{ fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+                <dl style={{ fontSize: "0.8125rem", lineHeight: 1.6, margin: 0 }}>
                   <div>
                     <strong>{t("raisedBy")}:</strong> {d.raisedBy?.name ?? t("raisedByTeamOfficial")}
                   </div>

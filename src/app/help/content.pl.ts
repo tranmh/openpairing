@@ -118,7 +118,7 @@ export const contentPl: HelpContent = {
           "content": "W portalu widzisz swoje kojarzenia, wyniki i aktualne miejsce w klasyfikacji. Bądź na bieżąco przez cały turniej."
         },
         {
-          "title": "Konto zawodnika (PLAYER)",
+          "title": "Konto zawodnika",
           "content": "Rejestracja na turniej automatycznie tworzy bezpasmowe konto PLAYER dla Ciebie. Zaloguj się przy / logowaniu z magicznym linkiem do e-maila - bez hasła i bez osobnego logowania.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentPl: HelpContent = {
           "title": "Tworzenie sekwencji etapów w kreatorze",
           "content": "Krok typu kreatora oferuje kartę „Wielostopniową”. Następnie pojawia się kreator scen: jedna karta na etap z nazwą, systemem, liczbą rund i składanym blokiem konfiguracyjnym, którego kolejność można zmieniać metodą przeciągania i upuszczania. Każda karta z wyjątkiem ostatniej zawiera pasek przejściowy; ostatni jest oznaczony jako ranking końcowy.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentPl: HelpContent = {
       "title": "Więcej narzędzi na dzień turnieju",
       "items": [
         {
-          "title": "Podgląd turniejów innych sędziów",
-          "content": "Jako sędzia możesz przeglądać każdy turniej na platformie — przegląd, zawodników, drużyny, kojarzenia, klasyfikację, raporty i ustawienia w trybie tylko do odczytu, a także eksporty danych TRF, DWZ i Excel. Obszary z danymi osobowymi lub wrażliwymi pozostają ukryte: dziennik aktywności, lista współpracowników, kopie zapasowe, zgłoszenia, potwierdzenia obecności, media i sprzeciwy. Nie możesz niczego zmienić — wymaga to bycia właścicielem lub współpracownikiem.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Panel potwierdzania obecności i QR",
           "content": "Gdy potwierdzanie obecności jest włączone, panel zlicza zawodników obecnych, oczekujących i wszystkich oraz pokazuje metodę przy każdym wpisie. „Skanuj kod QR” potwierdza obecność zawodników za pomocą kamery (kody są podpisane i weryfikowane po stronie serwera). „Oznacz nieobecnych jako nieaktywnych” jednym ruchem oznacza jako nieaktywnych wszystkich zawodników, którzy nie potwierdzili obecności, więc nie zostaną skojarzeni.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentPl: HelpContent = {
           "title": "Role i uprawnienia",
           "content": "Pięć ról, od najniższego do najwyższego dostępu: VIEWER (zarezerwowana dla przyszłej roli tylko do odczytu nadawanej przez sędziego; w tej wersji nie można jej przypisać). PLAYER (własne dane zawodnika + dostęp do odczytu; może mieć wiele powiązanych rekordów zawodników w imieniu dzieci lub podopiecznych). ARBITER (własne turnieje + przyjęte współprace). ADMIN (wszystkie turnieje/wydarzenia/listy rankingowe, zarządzanie użytkownikami z rolami poniżej poziomu administratora). SUPER_ADMIN (wszystko powyżej oraz nadawanie innym ról administratora, dostęp do /api/admin/system i zadania destrukcyjne, takie jak backup-purge). Tylko istniejący SUPER_ADMIN może nadać rolę ADMIN lub SUPER_ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

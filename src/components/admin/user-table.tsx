@@ -14,6 +14,8 @@ import {
   canResetPassword,
   type AssignableRole,
 } from "@/lib/admin/user-management-ui";
+import { ACCOUNT_ROLE, isAdminTier } from "@/lib/roles";
+import { roleLabelKey } from "@/components/nav/role-config";
 import { UserTokensDialog } from "./user-tokens-dialog";
 
 type Role = AssignableRole;
@@ -29,7 +31,6 @@ interface UserRow {
 
 function roleTagVariant(role: string): string {
   if (role === "ADMIN" || role === "SUPER_ADMIN") return "ok";
-  if (role === "ARBITER") return "muted";
   return "muted";
 }
 
@@ -43,6 +44,7 @@ export function UserTable({
   users: UserRow[];
 }) {
   const t = useTranslations("admin");
+  const tNav = useTranslations("nav");
   const router = useRouter();
   const [users, setUsers] = useState(initial);
   const [creating, setCreating] = useState(false);
@@ -189,20 +191,20 @@ export function UserTable({
                   </td>
                   <td
                     className="num"
-                    style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                    style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   >
                     {u.email}
                   </td>
                   <td>
                     {!canChangeRole(currentUserRole, target) ? (
                       <span className={`bg-tag ${roleTagVariant(u.role)}`}>
-                        {u.role}
+                        {tNav(roleLabelKey(u.role))}
                       </span>
                     ) : (
                       <select
                         className="bg-select"
                         style={{ width: 140, padding: "5px 8px" }}
-                        value={u.role}
+                        value={isAdminTier(u.role) ? u.role : ACCOUNT_ROLE}
                         aria-label={`${t("colRole")}: ${u.name}`}
                         onChange={(e) =>
                           changeRole(u.id, e.target.value as Role)
@@ -210,7 +212,7 @@ export function UserTable({
                       >
                         {assignableRoles(currentUserRole).map((role) => (
                           <option key={role} value={role}>
-                            {role}
+                            {tNav(roleLabelKey(role))}
                           </option>
                         ))}
                       </select>
@@ -313,9 +315,10 @@ function CreateUserDialog({
   onCreated: (info: { user: string; pwd: string }) => void;
 }) {
   const t = useTranslations("admin");
+  const tNav = useTranslations("nav");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
-  const [role, setRole] = useState<Role>("PLAYER");
+  const [role, setRole] = useState<Role>("ARBITER");
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async () => {
@@ -393,7 +396,7 @@ function CreateUserDialog({
           >
             {assignableRoles(callerRole).map((r) => (
               <option key={r} value={r}>
-                {r}
+                {tNav(roleLabelKey(r))}
               </option>
             ))}
           </select>
@@ -448,7 +451,7 @@ function TempPasswordDialog({
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             marginBottom: 10,
           }}
         >
@@ -458,7 +461,7 @@ function TempPasswordDialog({
           style={{
             display: "block",
             fontFamily: "var(--bg-mono)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             background: "var(--bg-bg2)",
             padding: "8px 12px",
             userSelect: "all",
@@ -510,7 +513,7 @@ function FallbackResetLinkDialog({
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             marginBottom: 10,
           }}
         >
@@ -520,7 +523,7 @@ function FallbackResetLinkDialog({
           style={{
             display: "block",
             fontFamily: "var(--bg-mono)",
-            fontSize: 12,
+            fontSize: "0.75rem",
             background: "var(--bg-bg2)",
             padding: "8px 12px",
             userSelect: "all",

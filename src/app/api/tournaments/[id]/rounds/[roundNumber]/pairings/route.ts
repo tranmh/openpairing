@@ -36,6 +36,7 @@ import { isSystem, isTeamSystem } from "@/lib/tournament-types";
 import { isEditableStatus, roundNotPairedBlock } from "@/lib/pairing/locked-games";
 import { loadRoundPairings, writeRoundStatus } from "@/lib/results/apply";
 import { individualRoundStatusAfterEntry } from "@/lib/results/round-status";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 import { isBracketRound, loadStagePairingSystem } from "@/lib/results/round-system";
 import { syncTournamentStatus } from "@/lib/tournament-status";
 import { authed, blocked, exit, parseRoundNumber, readJson, route, validate } from "@/lib/api/route";
@@ -82,9 +83,14 @@ export const PATCH = route<Params>(
         fideMode: true,
         ...KO_GAMES_SELECT,
         pointsForBye: true,
+        wamGameForm: true,
         ...ENCOUNTER_SELECT,
       },
     });
+    // The slot says which group a match belongs to; the editor would number it anew.
+    if (round.koBracketType !== null && isGroupKnockout(tournament)) {
+      return NextResponse.json({ error: tApi("manualRoundNotSupported") }, { status: 400 });
+    }
 
     // The mirror of the team editor's teamPairingsTeamTournamentOnly: a team
     // round's games are boards of its team matches (team-pairings PATCH).

@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { expandEncounter } from "@/lib/encounter/single-games";
 import { buildKoRoundLabel, doubleElimLabels } from "@/lib/knockout";
 import type { KoTranslator } from "@/lib/knockout/ranking";
+import { loadStageLinks } from "@/lib/follow-up/links";
 import { publicBoardsOf } from "@/lib/league/held-results";
 import { upsetsOf, type Upset, type UpsetGame } from "./upsets";
 
@@ -21,11 +22,25 @@ const PLAYER = {
   },
 } as const;
 
-/** `t`: the texts of `knockout`, for the names of a bracket's rounds. */
+/**
+ * The upsets of all stages of the event together (the published ones for
+ * `publicView`), each round named with its stage. `t`: the texts of
+ * `knockout`, for the names of a bracket's rounds.
+ */
 export async function loadUpsets(tournamentId: string, t: KoTranslator, { publicView = false } = {}): Promise<Upset[]> {
+  const stages = await loadStageLinks(tournamentId, publicView);
+  const own = stages.length > 0 ? stages : [{ id: tournamentId, name: null }];
+  const [tournament, ...games] = await Promise.all([
+    db.tournament.findUniqueOrThrow({ where: { id: tournamentId }, select: { sortingDisplay: true } }),
+    ...own.map((s, i) => loadGames(s.id, i, s.name, t, publicView)),
+  ]);
+  return upsetsOf(games.flat(), tournament.sortingDisplay.startsWith("INT") ? "ELO" : "DWZ");
+}
+
+async function loadGames(tournamentId: string, order: number, stage: string | null, t: KoTranslator, publicView: boolean): Promise<UpsetGame[]> {
   const DECIDED = { in: ["WHITE_WIN", "BLACK_WIN"] as ("WHITE_WIN" | "BLACK_WIN")[] };
   const [tournament, rounds] = await Promise.all([
-    db.tournament.findUniqueOrThrow({ where: { id: tournamentId }, select: { sortingDisplay: true, koTotalRounds: true, koBracketFormat: true } }),
+    db.tournament.findUniqueOrThrow({ where: { id: tournamentId }, select: { koTotalRounds: true, koBracketFormat: true } }),
     db.round.findMany({
       where: { tournamentId, status: { not: "PENDING" } },
       orderBy: { roundNumber: "asc" },
@@ -54,13 +69,17 @@ export async function loadUpsets(tournamentId: string, t: KoTranslator, { public
   const label = new Map(
     rounds.map((r) => [r.roundNumber, r.koBracketType ? buildKoRoundLabel(r, tournament.koTotalRounds ?? (r.koRoundIndex ?? 0) + 1, t, doubleElimLabels(tournament)) : String(r.roundNumber)]),
   );
-  const games: UpsetGame[] = [
+  const named = (n: number) => (stage === null ? label.get(n)! : `${stage}: ${label.get(n)!}`);
+  // Equal differences: the earlier stage first.
+  const at = (n: number) => order * 1000 + n;
+  return [
     ...rounds.flatMap((r) =>
       r.pairings.flatMap((p) =>
         expandEncounter(p).map((g, i) => ({
           id: `${p.id}-${i}`,
-          roundNumber: r.roundNumber,
-          round: label.get(r.roundNumber)!,
+          tournamentId,
+          roundNumber: at(r.roundNumber),
+          round: named(r.roundNumber),
           board: p.boardNumber,
           result: g.result,
           white: g.whitePlayer,
@@ -68,7 +87,6 @@ export async function loadUpsets(tournamentId: string, t: KoTranslator, { public
         })),
       ),
     ),
-    ...shown.map((b) => ({ id: b.id, roundNumber: b.roundNumber, round: label.get(b.roundNumber)!, board: b.boardNumber, result: b.result, white: b.whitePlayer, black: b.blackPlayer })),
+    ...shown.map((b) => ({ id: b.id, tournamentId, roundNumber: at(b.roundNumber), round: named(b.roundNumber), board: b.boardNumber, result: b.result, white: b.whitePlayer, black: b.blackPlayer })),
   ];
-  return upsetsOf(games, tournament.sortingDisplay.startsWith("INT") ? "ELO" : "DWZ");
 }

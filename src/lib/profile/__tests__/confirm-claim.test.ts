@@ -156,7 +156,7 @@ describe("confirmProfileClaim", () => {
         where: { email: verified.email },
         create: expect.objectContaining({
           email: verified.email,
-          role: "PLAYER",
+          role: "ARBITER",
           passwordHash: null,
         }),
         update: {},

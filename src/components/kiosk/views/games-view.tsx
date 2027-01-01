@@ -16,11 +16,11 @@ const NAME_ROW: React.CSSProperties = {
   alignItems: "baseline",
   justifyContent: "space-between",
   gap: 12,
-  fontSize: 18,
+  fontSize: "1.125rem",
 };
 
 const CLOCK: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: "0.875rem",
   color: "var(--bg-muted)",
 };
 
@@ -32,7 +32,7 @@ export function KioskGamesView({ snapshot }: { snapshot: BroadcastSnapshot }) {
   const t = useTranslations("kiosk");
 
   if (snapshot.games.length === 0) {
-    return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noLiveGames")}</p>;
+    return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noLiveGames")}</p>;
   }
 
   const latestRound = Math.max(...snapshot.games.map((g) => g.roundNumber));
@@ -49,7 +49,7 @@ export function KioskGamesView({ snapshot }: { snapshot: BroadcastSnapshot }) {
     <div data-testid="kiosk-games">
       <div
         style={{
-          fontSize: 13,
+          fontSize: "0.8125rem",
           letterSpacing: ".06em",
           color: "var(--bg-muted)",
           marginBottom: 12,
@@ -70,7 +70,7 @@ export function KioskGamesView({ snapshot }: { snapshot: BroadcastSnapshot }) {
         {games.map((game) => (
           <li key={game.id} style={CARD}>
             <div style={{ ...NAME_ROW, marginBottom: 8 }}>
-              <span style={{ fontFamily: "var(--bg-mono)", fontSize: 12, color: "var(--bg-muted)" }}>
+              <span style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem", color: "var(--bg-muted)" }}>
                 {game.venueBoard ?? "—"}
               </span>
               {game.status === "LIVE" ? (

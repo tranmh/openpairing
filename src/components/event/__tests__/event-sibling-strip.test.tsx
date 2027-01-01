@@ -157,8 +157,8 @@ describe("DashboardEventStrip", () => {
     expect(html).toContain('title="publicNav.eventBreadcrumb"');
   });
 
-  it("a non-manage role never gets the editor link, even as the event's creator", async () => {
-    mockAuth.mockResolvedValue({ user: { id: "owner", role: "PLAYER" } });
+  it("an unknown role never gets the editor link, even as the event's creator", async () => {
+    mockAuth.mockResolvedValue({ user: { id: "owner", role: "UNKNOWN" } });
     mockGetTournamentAccess.mockResolvedValue(null);
     expect(hrefs(await render())[0]).toBe("/public/events/summer");
   });

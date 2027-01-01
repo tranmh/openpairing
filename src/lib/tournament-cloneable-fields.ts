@@ -84,9 +84,8 @@ export const TOURNAMENT_CLONEABLE_FIELDS = [
   "disputeWindowMinutes",
   "entryFeeAmount",
   "defaultFeeStatus",
-  // A setting, not registration lifecycle: the duplicate starts with
-  // registrationOpen=false anyway, so carrying the captain-registration
-  // preference over is safe (mirrors checkInEnabled).
+  // A setting, not registration lifecycle: the captain-registration
+  // preference is carried over (mirrors checkInEnabled).
   "allowTeamRegistration",
   "checkInEnabled",
   "resultEntryMode",
@@ -122,6 +121,16 @@ export const TOURNAMENT_CLONEABLE_FIELDS = [
   "koRoundGames",
   "koPlayAllGames",
   "koAllStartUpper",
+  "wamGameForm",
+  // Self-registration: what it must state and how many players fit.
+  "registrationRequiredFields",
+  "registrationMaxPlayers",
+  "entryFeeTiers",
+  "organizerAddress",
+  "postalCode",
+  "accommodations",
+  "koUpperStartCount",
+  "koLowerStartCount",
   "koArmageddonBidding",
   "koArmageddonMaxSeconds",
   "unratedHandling",
@@ -190,7 +199,7 @@ export const TOURNAMENT_NON_CLONEABLE_FIELDS: Record<string, string> = {
   publicSlug: "must be unique — each surface derives its own",
   databaseKey: "external identity of the source tournament",
   fideEventCode: "FIDE registration identifies ONE event; a copy is a new one",
-  registrationOpen: "registration lifecycle — duplicates start closed",
+  registrationOpen: "registration lifecycle — each surface sets its own (a plain duplicate starts open, like any new tournament)",
   registrationToken: "secret; regenerated per tournament",
   registrationDeadline: "registration lifecycle, tied to the original dates",
   isInviteOnly: "registration lifecycle — duplicates start public",
@@ -199,6 +208,7 @@ export const TOURNAMENT_NON_CLONEABLE_FIELDS: Record<string, string> = {
   fideModeRevokedAt: "belongs to the original's revocation, not the copy",
   rrHostPlayerId: "player-row FK; remapped/cleared by each surface",
   chess960Sp: "a copied tournament draws a fresh starting position",
+  koDropTogether: "how a double elimination was begun: a new bracket follows the current rule (a copy with rounds and the backup carry it separately)",
   koTotalRounds: "derived at bracket generation (backup carries it separately)",
   broadcastRevision: "runtime counter",
   heroImageUrl: "media lifecycle is external to the JSON backup/copy",

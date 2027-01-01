@@ -140,12 +140,9 @@ function shortContext(ctx: Record<string, unknown>): string {
   return "";
 }
 
-export type NewUserRole = "ARBITER" | "PLAYER";
-
 export interface NewUserEmailInput {
   name: string;
   email: string;
-  role: NewUserRole;
   totalUsers: number;
   registeredAt: Date;
 }
@@ -156,20 +153,15 @@ export async function newUserEmail(input: NewUserEmailInput): Promise<string> {
   const env = process.env.NODE_ENV ?? "unknown";
   const host = process.env.HOSTNAME || process.env.HOST || "unknown";
 
-  const isArbiter = input.role === "ARBITER";
-  const badgeLabel = isArbiter ? "NEW ARBITER" : "NEW PLAYER";
-  const greetingKey = isArbiter ? "newArbiterGreeting" : "newPlayerGreeting";
-  const totalsKey = isArbiter ? "newArbiterTotalUsers" : "newPlayerTotalUsers";
-
   return `<div style="${baseStyle}">
-    <p><span style="${infoBadgeStyle}">${badgeLabel}</span></p>
-    <h2 style="margin:8px 0 4px 0;">${escapeHtml(t(greetingKey))}</h2>
+    <p><span style="${infoBadgeStyle}">NEW ACCOUNT</span></p>
+    <h2 style="margin:8px 0 4px 0;">${escapeHtml(t("newUserGreeting"))}</h2>
     <p style="color:#6b7280;font-size:13px;margin:0 0 16px 0;">${escapeHtml(ts)} · env=${escapeHtml(env)} · host=${escapeHtml(host)}</p>
-    <p><strong>${escapeHtml(t("newArbiterDetailsLabel"))}</strong></p>
-    <pre style="${codeBlockStyle}">${escapeHtml(`name:  ${input.name}\nemail: ${input.email}\nrole:  ${input.role}\nwhen:  ${ts}\nusers: ${input.totalUsers}`)}</pre>
-    <p style="color:#166534;font-weight:600;">${escapeHtml(t(totalsKey, { count: input.totalUsers }))}</p>
+    <p><strong>${escapeHtml(t("newUserDetailsLabel"))}</strong></p>
+    <pre style="${codeBlockStyle}">${escapeHtml(`name:  ${input.name}\nemail: ${input.email}\nwhen:  ${ts}\nusers: ${input.totalUsers}`)}</pre>
+    <p style="color:#166534;font-weight:600;">${escapeHtml(t("newUserTotal", { count: input.totalUsers }))}</p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
-    <p style="color:#6b7280;font-size:12px;">${escapeHtml(t("newArbiterFooter"))}</p>
+    <p style="color:#6b7280;font-size:12px;">${escapeHtml(t("newUserFooter"))}</p>
   </div>`;
 }
 

@@ -213,7 +213,7 @@ export function LayoutConfigSheet({
           name: name.trim(),
           reportType,
           columns: defaultCols,
-          fontSize: 12,
+          fontSize: "0.75rem",
           fontFamily: "sans-serif",
           linesPerPage: 40,
           isDefault: true,

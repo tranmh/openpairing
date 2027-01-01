@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { ClubKindBadge } from "@/components/clubs/club-kind-badge";
 import { canManageTournaments, checkOwnership, loadClubRatingAccess } from "@/lib/auth-helpers";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { ClubForm } from "@/components/league/club-form";
@@ -46,6 +47,7 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
   const rating = await loadClubRatingAccess(club.id, { id: session.user.id, role });
   const canUseRating = rating !== null && (rating.isAdmin || rating.member !== null);
   const t = await getTranslations("league");
+  const tClubs = await getTranslations("clubs");
   const tr = await getTranslations("clubRating");
   const tc = await getTranslations("captain");
   const tApi = await getTranslations("leagueApi");
@@ -53,11 +55,13 @@ export default async function LeagueClubPage({ params }: { params: Promise<{ id:
   return (
     <ContentWrapper>
       <p className="mb-2 text-sm">
-        <Link href="/league/clubs" className="hover:underline">
-          ← {t("clubs.title")}
+        <Link href="/public/clubs?view=groups" className="hover:underline">
+          ← {tClubs("viewGroups")}
         </Link>
       </p>
-      <h1 className={canUseRating ? "mb-2 text-2xl font-bold" : "mb-6 text-2xl font-bold"}>{club.name}</h1>
+      <h1 className={canUseRating ? "mb-2 text-2xl font-bold" : "mb-6 text-2xl font-bold"}>
+        {club.name} <ClubKindBadge kind="group" />
+      </h1>
       {canUseRating && (
         <p className="mb-6 text-sm">
           <Link href={`/league/my/clubs/${club.id}/tournaments`} className="hover:underline" data-testid="club-area-link">

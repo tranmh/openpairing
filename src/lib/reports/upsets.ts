@@ -16,6 +16,8 @@ export interface UpsetPlayer {
 
 export interface UpsetGame {
   id: string;
+  /** The tournament of the two player rows: one of the stages. */
+  tournamentId?: string;
   /** Sort key of equal differences: the round, then the board. */
   roundNumber: number;
   round: string;
@@ -31,8 +33,9 @@ export interface Upset {
   id: string;
   round: string;
   kind: RatingKind;
-  winner: { name: string; rating: number; white: boolean };
-  loser: { name: string; rating: number };
+  tournamentId?: string;
+  winner: { id: string; name: string; rating: number; white: boolean };
+  loser: { id: string; name: string; rating: number };
   /** The stored result, White first. */
   result: string;
   difference: number;
@@ -62,9 +65,10 @@ export function upsetsOf(games: readonly UpsetGame[], first: RatingKind = "DWZ")
         upset: {
           id: g.id,
           round: g.round,
+          tournamentId: g.tournamentId,
           kind,
-          winner: { name: winner.name, rating: ratingOf(winner, kind), white: whiteWon },
-          loser: { name: loser.name, rating: ratingOf(loser, kind) },
+          winner: { id: winner.id, name: winner.name, rating: ratingOf(winner, kind), white: whiteWon },
+          loser: { id: loser.id, name: loser.name, rating: ratingOf(loser, kind) },
           result: g.result,
           difference,
         } satisfies Upset,

@@ -3,7 +3,7 @@
  * (tournament-*.characterization.test.ts).
  *
  * Users: u1 ARBITER (creator of t1), u2 ARBITER (foreign: read-only),
- * u3 PLAYER (no manage tier), u4 ARBITER (OPERATIONS collaborator),
+ * u3 a role the app does not know, u4 ARBITER (OPERATIONS collaborator),
  * u5 ARBITER (FULL collaborator), u6 ADMIN.
  */
 import { world, type Row } from "./harness";
@@ -30,7 +30,7 @@ export function seedUsers(): void {
   world.seed("user", [
     { id: "u1", role: "ARBITER", email: "u1@x.test", name: "Owner" },
     { id: "u2", role: "ARBITER", email: "u2@x.test", name: "Foreign" },
-    { id: "u3", role: "PLAYER", email: "u3@x.test", name: "Player" },
+    { id: "u3", role: "UNKNOWN", email: "u3@x.test", name: "Player" },
     { id: "u4", role: "ARBITER", email: "u4@x.test", name: "Ops" },
     { id: "u5", role: "ARBITER", email: "u5@x.test", name: "Full" },
     { id: "u6", role: "ADMIN", email: "u6@x.test", name: "Admin" },

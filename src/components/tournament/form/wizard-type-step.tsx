@@ -11,17 +11,23 @@ export function WizardTypeStep({
   mode,
   selectType,
   selectMultiStage,
+  moreStages,
+  setMoreStages,
 }: {
   type: TournamentFormValues["type"];
   mode: "classic" | "multiStage";
   selectType: (typ: (typeof TOURNAMENT_TYPES)[number]) => void;
   selectMultiStage: () => void;
+  /** Leads to the "Stages" page once the tournament exists. */
+  moreStages: boolean;
+  setMoreStages: (on: boolean) => void;
 }) {
   const tw = useTranslations("wizard");
   const tType = useTranslations("tournamentType");
   const tStages = useTranslations("stages");
 
   return (
+    <>
     <div style={{ display: "grid", gap: 8, gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))" }}>
       {TOURNAMENT_TYPES.map((typ) => (
         <button
@@ -44,7 +50,7 @@ export function WizardTypeStep({
           <span style={{ fontWeight: 600 }}>{tType(typ)}</span>
           {/* On the selected (dark) card the subtitle takes the card's light
               text colour: the muted grey failed AA (altbach-day FINDING-39). */}
-          <span style={{ fontSize: 11, color: type === typ ? "inherit" : "var(--bg-muted)" }}>
+          <span style={{ fontSize: "0.6875rem", color: type === typ ? "inherit" : "var(--bg-muted)" }}>
             {tw(`typeDesc.${typ}`)}
           </span>
         </button>
@@ -69,11 +75,16 @@ export function WizardTypeStep({
           }}
         >
           <span style={{ fontWeight: 600 }}>{tStages("wizard.modeCard")}</span>
-          <span style={{ fontSize: 11, color: mode === "multiStage" ? "inherit" : "var(--bg-muted)" }}>
+          <span style={{ fontSize: "0.6875rem", color: mode === "multiStage" ? "inherit" : "var(--bg-muted)" }}>
             {tStages("wizard.modeCardDesc")}
           </span>
         </button>
       )}
     </div>
+    <label style={{ display: "flex", alignItems: "flex-start", gap: 8, marginTop: 16, cursor: "pointer" }}>
+      <input type="checkbox" checked={moreStages} onChange={(e) => setMoreStages(e.target.checked)} style={{ marginTop: 3 }} />
+      {tw("moreStages")}
+    </label>
+    </>
   );
 }

@@ -13,6 +13,7 @@ import { PublicTournamentChrome } from "../public-tournament-chrome";
 vi.mock("@/lib/db", () => ({
   db: {
     tournamentImage: { findFirst: async () => null, count: async () => 0 },
+    hallPlan: { findUnique: async () => null },
     stage: { count: async () => 0 },
   },
 }));

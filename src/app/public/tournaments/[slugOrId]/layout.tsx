@@ -1,3 +1,4 @@
+import { PlayerCardScope } from "@/components/pairing/player-card";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
@@ -18,6 +19,7 @@ import { buildTournamentJsonLd } from "@/lib/public/tournament-jsonld";
 import { getServerBaseUrl } from "@/lib/url/server-base-url";
 import { getPushConfig } from "@/lib/push/config";
 import { isTeamTournament } from "@/lib/tournament-types";
+import { StageBar } from "@/components/follow-up/stage-bar";
 import { NotifyButton, type NotifyButtonProps } from "@/components/public/push/notify-button";
 
 export async function generateMetadata({
@@ -115,6 +117,7 @@ export default async function PublicTournamentLayout({
         {dateRange && <p className="text-xs">{dateRange}</p>}
         <PrintBanner liveUrl={liveUrlForBanner} />
       </div>
+      <StageBar tournamentId={tournament.id} surface="public" />
       <div className="mx-auto max-w-6xl px-4 pt-3 pb-1 print:hidden flex flex-wrap justify-end gap-2">
         {notify && (
           // useSearchParams (`?follow=`) needs a Suspense boundary.
@@ -130,14 +133,16 @@ export default async function PublicTournamentLayout({
         so the active tab survives a hard refresh without relying on the
         client-side `usePathname()` we used to need before the redesign.
       */}
-      <div className="print:max-w-none print:px-0 print:py-0">{children}</div>
+      <div className="print:max-w-none print:px-0 print:py-0">
+        <PlayerCardScope tournamentId={tournament.id} publicSlug={tournament.publicSlug ?? tournament.id}>{children}</PlayerCardScope>
+      </div>
       <footer
         className="print:hidden"
         style={{
           borderTop: "1px solid var(--bg-rule)",
           padding: "16px 32px",
           color: "var(--bg-muted)",
-          fontSize: 12,
+          fontSize: "0.75rem",
           textAlign: "center",
           background: "var(--bg-bg)",
         }}

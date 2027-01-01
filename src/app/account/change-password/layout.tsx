@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Navbar } from "@/components/nav/navbar";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,5 +13,10 @@ export default function ChangePasswordLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <Navbar />
+      {children}
+    </>
+  );
 }

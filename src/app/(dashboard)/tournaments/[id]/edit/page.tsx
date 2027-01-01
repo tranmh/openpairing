@@ -1,3 +1,4 @@
+import { requiredFields } from "@/lib/registration/requirements";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
@@ -141,6 +142,13 @@ export default async function EditTournamentPage({
       registrationOpen: true,
       isInviteOnly: true,
       allowTeamRegistration: true,
+      registrationRequiredFields: true,
+      entryFeeAmount: true,
+      entryFeeTiers: true,
+      organizerAddress: true,
+      postalCode: true,
+      accommodations: true,
+      registrationMaxPlayers: true,
       isSchoolTournament: true,
       registrationDeadline: true,
       checkInEnabled: true,
@@ -153,6 +161,7 @@ export default async function EditTournamentPage({
       autoBackup: true,
       rrSortOrder: true,
       rrMode: true,
+      replays: true,
       rrHostPlayerId: true,
       koBracketFormat: true,
       koGrandFinalMode: true,
@@ -166,6 +175,9 @@ export default async function EditTournamentPage({
       koTiebreakArmageddonBlackTime: true,
       koPlayAllGames: true,
       koAllStartUpper: true,
+      wamGameForm: true,
+      koUpperStartCount: true,
+      koLowerStartCount: true,
       koArmageddonBidding: true,
       koArmageddonMaxSeconds: true,
       unratedHandling: true,
@@ -306,6 +318,13 @@ export default async function EditTournamentPage({
     registrationOpen: tournament.registrationOpen,
     isInviteOnly: tournament.isInviteOnly,
     allowTeamRegistration: tournament.allowTeamRegistration,
+    registrationRequiredFields: requiredFields(tournament.registrationRequiredFields),
+    registrationMaxPlayers: tournament.registrationMaxPlayers,
+    entryFeeAmount: tournament.entryFeeAmount === null ? null : Number(tournament.entryFeeAmount),
+    entryFeeTiers: tournament.entryFeeTiers,
+    organizerAddress: tournament.organizerAddress,
+    postalCode: tournament.postalCode,
+    accommodations: tournament.accommodations,
     isSchoolTournament: tournament.isSchoolTournament,
     registrationDeadline: tournament.registrationDeadline
       ?.toISOString()
@@ -326,6 +345,7 @@ export default async function EditTournamentPage({
     autoBackup: tournament.autoBackup,
     rrSortOrder: tournament.rrSortOrder,
     rrMode: tournament.rrMode,
+    replays: tournament.replays,
     rrHostPlayerId: tournament.rrHostPlayerId || undefined,
     koBracketFormat: tournament.koBracketFormat || undefined,
     koGrandFinalMode: tournament.koGrandFinalMode || undefined,
@@ -339,6 +359,9 @@ export default async function EditTournamentPage({
     koTiebreakArmageddonBlackTime: tournament.koTiebreakArmageddonBlackTime,
     koPlayAllGames: tournament.koPlayAllGames,
     koAllStartUpper: tournament.koAllStartUpper,
+    wamGameForm: tournament.wamGameForm,
+    koUpperStartCount: tournament.koUpperStartCount,
+    koLowerStartCount: tournament.koLowerStartCount,
     koArmageddonBidding: tournament.koArmageddonBidding,
     koArmageddonMaxSeconds: tournament.koArmageddonMaxSeconds,
     // A team system stored with an option it does not have (team double
@@ -408,6 +431,7 @@ export default async function EditTournamentPage({
           fideModeStatus={tournament.fideMode}
           fideModeRevokedAt={tournament.fideModeRevokedAt?.toISOString() ?? null}
           hasGeneratedRounds={tournament._count.roundsList > 0}
+          entrantCount={isTeam ? tournament._count.teams : tournament._count.players}
           stages={tournament.stages ?? []}
           knockoutStageSystem={knockoutStageSystem}
           hasBracketRounds={hasBracketRounds}

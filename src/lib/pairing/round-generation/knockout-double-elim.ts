@@ -256,7 +256,7 @@ export async function planDoubleElimRound(
   // What the bracket rows alone do not say: who withdrew (not paired again,
   // FINDING-07) and who had a loser-bracket bye already (FINDING-06).
   const splitStart = startsSplit(tournament);
-  const dispatchOptions = await loadDoubleElimDispatchOptions(id, splitStart);
+  const dispatchOptions = await loadDoubleElimDispatchOptions(id, splitStart, tournament.koDropTogether);
 
   // The loser bracket's own first round is gone (deleted alone): it comes back
   // before anything else, else its starters would be out without a game.
@@ -516,7 +516,7 @@ export async function planDoubleElimRound(
  * game (a dropper with only bye rows there is still waiting), for
  * `planDoubleElimRounds` (`loserBracketHistory`).
  */
-async function loadDoubleElimDispatchOptions(tournamentId: string, splitStart: boolean): Promise<DoubleElimDispatchOptions> {
+async function loadDoubleElimDispatchOptions(tournamentId: string, splitStart: boolean, dropTogether: boolean): Promise<DoubleElimDispatchOptions> {
   const [withdrawnRows, loserRows] = await Promise.all([
     db.player.findMany({ where: { tournamentId, active: false }, select: { id: true } }),
     db.pairing.findMany({
@@ -524,11 +524,12 @@ async function loadDoubleElimDispatchOptions(tournamentId: string, splitStart: b
       select: { whitePlayerId: true, blackPlayerId: true, round: { select: { roundNumber: true } } },
     }),
   ]);
-  const { loserByeCounts, loserBracketPlayers } = loserBracketHistory(
+  const history = loserBracketHistory(
     loserRows.map((row) => ({ roundNumber: row.round.roundNumber, white: row.whitePlayerId, black: row.blackPlayerId })),
     splitStart,
+    dropTogether,
   );
-  return { withdrawn: new Set(withdrawnRows.map((p) => p.id)), loserByeCounts, loserBracketPlayers, splitStart };
+  return { withdrawn: new Set(withdrawnRows.map((p) => p.id)), ...history, splitStart, dropTogether };
 }
 
 /**

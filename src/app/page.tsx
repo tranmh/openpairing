@@ -53,13 +53,14 @@ export default async function HomePage({
   return (
     <div className="bg">
       <JsonLd data={buildWebsiteJsonLd({ url: getServerBaseUrl(), description: t("intro") })} />
-      <Navbar variant="public" />
+      <Navbar />
       <LandingIntro />
       <LandingHero totalTournaments={stats.totalTournaments} />
       <LiveTicker initial={live} />
       <LandingStats stats={stats} timeseries={timeseries} />
       <div className="bg-2col">
-        <div className="main">
+        {/* The target of the top bar's "Tournaments". */}
+        <div className="main" id="tournaments">
           <SavedRow />
           <LandingExplorer initial={initialList} />
         </div>

@@ -90,7 +90,7 @@ test.describe("REST with Bearer tokens", () => {
     }
   });
 
-  test("a token inherits the owner's role (foreign arbiter is read-only)", async ({
+  test("a token has its owner's rights (someone else's tournament is closed)", async ({
     roleFactory,
   }) => {
     const owner = await roleFactory("ARBITER");
@@ -101,7 +101,7 @@ test.describe("REST with Bearer tokens", () => {
         scope: "READ_WRITE",
         allowDestructive: true,
       });
-      expect((await bearerRequest(token, "GET", `/api/tournaments/${t.id}`)).status).toBe(200);
+      expect((await bearerRequest(token, "GET", `/api/tournaments/${t.id}`)).status).toBe(403);
       const write = await bearerRequest(token, "POST", `/api/tournaments/${t.id}/players`, {
         body: { name: "Intruder", ratingNational: 1500, ratingInternational: 0 },
       });
@@ -112,13 +112,11 @@ test.describe("REST with Bearer tokens", () => {
     }
   });
 
-  test("PLAYER token cannot reach arbiter surfaces", async ({ roleFactory }) => {
+  test("a token without an admin account cannot reach admin surfaces", async ({ roleFactory }) => {
     const p = await roleFactory("PLAYER");
     try {
       const { token } = await mintApiToken(p.driver, { scope: "READ_WRITE" });
-      const res = await bearerRequest(token, "POST", "/api/tournaments", {
-        body: new TournamentBuilder().swiss().withRounds(3).build(),
-      });
+      const res = await bearerRequest(token, "GET", "/api/admin/users");
       expect(res.status).toBe(403);
     } finally {
       await deleteUserCascade(p.email);

@@ -14,8 +14,7 @@ vi.mock("next-intl/server", () => ({
 }));
 vi.mock("@/lib/auth-helpers", () => ({
   requireAuth: vi.fn(),
-  canManageTournaments: (role: string) =>
-    role === "ADMIN" || role === "SUPER_ADMIN" || role === "ARBITER",
+  isAdminTier: (role: string) => role === "ADMIN" || role === "SUPER_ADMIN",
 }));
 vi.mock("@/lib/api-error", () => ({
   errorResponse: (status: number, message: string) => Response.json({ error: message }, { status }),
@@ -50,7 +49,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mockRequireAuth.mockResolvedValue({
     session: {} as never,
-    user: { id: "u1", role: "ARBITER", email: "u@x", name: "U" } as never,
+    user: { id: "u1", role: "ADMIN", email: "u@x", name: "U" } as never,
   });
 });
 

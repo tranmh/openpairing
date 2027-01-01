@@ -35,7 +35,7 @@ export default async function ExpertNewTournamentPage() {
         subtitle={t("createTournamentSubtitle")}
       />
       <div style={{ padding: "24px 32px", maxWidth: 1100 }}>
-        <p style={{ marginBottom: 16, fontSize: 13 }}>
+        <p style={{ marginBottom: 16, fontSize: "0.8125rem" }}>
           <Link
             href="/tournaments/new"
             className="underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"

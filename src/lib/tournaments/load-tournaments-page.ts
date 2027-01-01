@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { isAdminTier } from "@/lib/roles";
+import { REAL_TOURNAMENT } from "@/lib/test-copy";
 import type { Prisma } from "@/generated/prisma/client";
 import {
   TOURNAMENTS_PAGE_SIZE,
@@ -14,7 +15,12 @@ import {
  */
 export { TOURNAMENTS_PAGE_SIZE, TOURNAMENTS_PAGE_SIZE_MAX };
 
-export type TournamentListScope = "mine" | "all";
+/**
+ * `mine`: the tournaments the account runs (created, or invited as an
+ * arbiter); `playing`: the ones it plays in; `all`: every tournament, admin
+ * tier only.
+ */
+export type TournamentListScope = "mine" | "playing" | "all";
 
 interface LoadArgs {
   role: string | undefined;
@@ -49,16 +55,22 @@ export async function loadTournamentsPage({
   const take = clampPageSize(pageSize);
 
   const adminTier = isAdminTier(role ?? "");
-  // ARBITER may browse every tournament read-only; the admin tier already
-  // sees everything. PLAYER/VIEWER can never widen their scope via the
-  // query param.
-  const canSeeAll = adminTier || role === "ARBITER";
+  // Nobody else can widen their scope via the query param.
+  const canSeeAll = adminTier;
 
   const mineWhere: Prisma.TournamentWhereInput = {
     OR: [
       { createdById: userId },
       { collaborators: { some: { userId } } },
     ],
+  };
+
+  // Rows linked to the account: its own registrations and those it made for
+  // others (a child, a trainee). A draft has no page a player could open.
+  const playingWhere: Prisma.TournamentWhereInput = {
+    ...REAL_TOURNAMENT,
+    visibility: { not: "DRAFT" },
+    players: { some: { userId } },
   };
 
   const search = q?.trim();
@@ -72,36 +84,38 @@ export async function loadTournamentsPage({
     return Object.keys(base).length === 0 ? nameWhere : { AND: [base, nameWhere] };
   };
 
-  const effectiveScope: TournamentListScope = canSeeAll
-    ? (scope ?? (adminTier ? "all" : "mine"))
-    : "mine";
-  const where: Prisma.TournamentWhereInput = withSearch(
-    effectiveScope === "all" ? {} : mineWhere,
-  );
-
-  const [items, mineCount, allCount] = await Promise.all([
-    db.tournament.findMany({
-      where,
-      orderBy: [
-        { dateFrom: { sort: "desc", nulls: "last" } },
-        { createdAt: "desc" },
-      ],
-      skip: (safePage - 1) * take,
-      take,
-      include: {
-        _count: { select: { players: true } },
-        createdBy: { select: { name: true } },
-        collaborators: {
-          where: { userId },
-          select: { permission: true },
-        },
-      },
-    }),
+  const [mineCount, playingCount, allCount] = await Promise.all([
     db.tournament.count({ where: withSearch(mineWhere) }),
+    db.tournament.count({ where: withSearch(playingWhere) }),
     canSeeAll ? db.tournament.count({ where: withSearch({}) }) : Promise.resolve(0),
   ]);
+  // No scope asked for: who only plays starts with the tournaments they play in.
+  const asked = scope ?? (mineCount === 0 && playingCount > 0 ? "playing" : "mine");
+  const effectiveScope: TournamentListScope = asked === "all" && !canSeeAll ? "mine" : asked;
+  const where: Prisma.TournamentWhereInput = withSearch(
+    effectiveScope === "all" ? {} : effectiveScope === "playing" ? playingWhere : mineWhere,
+  );
 
-  const total = effectiveScope === "all" ? allCount : mineCount;
+  const items = await db.tournament.findMany({
+    where,
+    orderBy: [
+      { dateFrom: { sort: "desc", nulls: "last" } },
+      { createdAt: "desc" },
+    ],
+    skip: (safePage - 1) * take,
+    take,
+    include: {
+      _count: { select: { players: true } },
+      createdBy: { select: { name: true } },
+      collaborators: {
+        where: { userId },
+        select: { permission: true },
+      },
+      players: { where: { userId }, select: { id: true, name: true }, orderBy: { name: "asc" } },
+    },
+  });
+
+  const total = { all: allCount, playing: playingCount, mine: mineCount }[effectiveScope];
 
   return {
     items,
@@ -111,6 +125,7 @@ export async function loadTournamentsPage({
     scope: effectiveScope,
     canSeeAll,
     mineCount,
+    playingCount,
     allCount: canSeeAll ? allCount : mineCount,
   };
 }

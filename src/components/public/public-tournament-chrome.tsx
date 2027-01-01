@@ -1,6 +1,8 @@
+import { hasHallPlan } from "@/lib/hall/public-hall";
 import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { getFormat } from "@/i18n/get-format";
+import { GroupLink } from "@/components/wam/group-link";
 import { Tag } from "@/components/board-grid/tag";
 import { isLeagueDivisionType, isTeamTournament } from "@/lib/tournament-types";
 import { fideFlavor } from "@/lib/public/fide-flavor";
@@ -8,6 +10,8 @@ import { dashboardSubpathForPublicTab } from "@/lib/url/public-url";
 import { db } from "@/lib/db";
 import { imageFilePath } from "@/lib/images/service";
 import { getPublicTabs, type PublicTabKey } from "@/lib/public/public-tabs";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { loadPlannedRounds } from "@/lib/load-planned-rounds";
 import { hasKnockoutBracket } from "@/lib/stages/public-surface";
 import {
   loadPublicSiblingFlags,
@@ -36,6 +40,7 @@ interface ChromeProps {
     registrationOpen: boolean;
     federation: string | null;
     ratedFide: boolean;
+    ratedNational?: boolean;
     fideRatingType: string;
     chess960?: boolean;
     /** Description bodies — drive whether the Beschreibung tab is shown. */
@@ -45,6 +50,8 @@ interface ChromeProps {
     heroImageUrl?: string | null;
     /** The offline binary: a checked-out division's season fact (team leagues, Phase 6 review m1). */
     remoteLeagueSeason?: boolean | null;
+    /** WAM groups that play a knockout have trees instead of the crosstable. */
+    wamGameForm?: string | null;
   };
   /** The paired round being played (1-indexed), else the last completed one. */
   currentRound?: number;
@@ -171,8 +178,11 @@ export async function PublicTournamentChrome({
     registrationOpen: tournament.registrationOpen,
     hasBroadcastGames,
     hasPhotos,
+    hasHallPlan: await hasHallPlan(tournament.id),
+    ...(tournament.ratedNational ? { ratedNational: true } : {}),
     hasDescription,
     hasKnockoutStage,
+    groupKnockout: isGroupKnockout(tournament),
     ...(leagueDivision ? { leagueDivision } : {}),
   }).map((tab) => ({
     key: tab.key,
@@ -195,7 +205,7 @@ export async function PublicTournamentChrome({
 
   const fieldLine = [
     ...(playerCount == null ? [] : [tCount("players", { count: playerCount })]),
-    tCount("rounds", { count: tournament.rounds }),
+    tCount("rounds", { count: (tournament.status === "SETUP" ? (await loadPlannedRounds(tournament.id))?.rounds : undefined) ?? tournament.rounds }),
   ].join(" · ");
 
   return (
@@ -236,7 +246,7 @@ export async function PublicTournamentChrome({
                 marginTop: 8,
               }}
             >
-              <h1 style={{ flex: 1, minWidth: "min(320px, 100%)", fontSize: 34, margin: 0 }}>
+              <h1 style={{ flex: 1, minWidth: "min(320px, 100%)", fontSize: "2.125rem", margin: 0 }}>
                 {tournament.name}
               </h1>
               {tournament.status === "IN_PROGRESS" ? (
@@ -340,7 +350,7 @@ export async function PublicTournamentChrome({
           style={{ display: "flex", gap: 0, width: "100%" }}
         >
           {tabs.map((tab) => (
-            <Link
+            <GroupLink
               key={tab.key}
               href={tab.href}
               className={`t ${tab.key === activeTab ? "on" : ""}`}
@@ -349,7 +359,7 @@ export async function PublicTournamentChrome({
               aria-current={tab.key === activeTab ? "page" : undefined}
             >
               {tab.label}
-            </Link>
+            </GroupLink>
           ))}
         </div>
       </div>

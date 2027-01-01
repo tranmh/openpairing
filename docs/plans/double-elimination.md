@@ -4,7 +4,7 @@ Extends the existing double elimination (`koBracketFormat = DOUBLE_ELIMINATION`)
 
 ## Settings
 
-- `koAllStartUpper` (default true, migration `20261231120000_double_elimination_split_start`: one column with a constant default, no rewrite of existing rows; rollback: drop the column). Off: the better seeded half starts in the upper bracket, the other half in the lower one, out at its first loss. The director may change the split before round 1 (`PUT …/bracket-starts`, stored in `Player.koBracket`; NULL = by the seeding). At least two players per bracket.
+- `koAllStartUpper` (default true, migration `20261231120000_double_elimination_split_start`: one column with a constant default, no rewrite of existing rows; rollback: drop the column). Off: the better seeded start in the upper bracket, the others in the lower one, out at their first loss. The director may change the split before round 1 (`PUT …/bracket-starts`, stored in `Player.koBracket`; NULL = by the seeding). `koUpperStartCount` / `koLowerStartCount` (migration `20270101120000_follow_up_stages_wam_boost`, NULL = half and half) say how many start where, e.g. 4 and 8; the byes this gives are shown before round 1. At least two players per bracket.
 - `koGrandFinalMode`: `SINGLE_FINAL` = one match, `BRACKET_RESET` = a second match when the player from the lower bracket wins the first.
 - Both are locked once a round exists (`settings-locks.ts`).
 

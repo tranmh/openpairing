@@ -28,8 +28,9 @@ export default async function ProjectorPage({ params }: { params: Promise<{ slug
   const published = await db.tournament.findFirst({ where: { id: tournament.id, ...PUBLISHED_TOURNAMENT_WHERE }, select: { id: true } });
   if (!published && !(await getTournamentAccess(tournament.id))) {
     const session = await auth();
-    if (!session?.user?.id) redirect(`/login?callbackUrl=${encodeURIComponent(`/projector/${slugOrId}`)}`);
+    if (!session?.user?.id) redirect(`/login?next=${encodeURIComponent(`/projector/${slugOrId}`)}`);
     notFound();
   }
-  return <Projector initial={await getPairingsSnapshot(tournament.id)} snapshotUrl={`/api/${published ? "public/" : ""}tournaments/${tournament.id}/snapshot/pairings`} />;
+  const api = `/api/${published ? "public/" : ""}tournaments/${tournament.id}`;
+  return <Projector initial={await getPairingsSnapshot(tournament.id)} snapshotUrl={`${api}/snapshot/pairings`} clockUrl={`${api}/clock`} />;
 }

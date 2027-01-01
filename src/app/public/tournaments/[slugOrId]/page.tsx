@@ -1,9 +1,14 @@
+import { ExpectedStageField, LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
 import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { loadScoreStandings } from "@/lib/standings/score-standings";
 import { loadBracketRanks, rankRowsByBracket } from "@/lib/standings/bracket-ranks";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { GroupTrees } from "@/components/wam/group-trees";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { loadWamGroupView, inGroupOnShow, wamGroupView } from "@/lib/wam/group-view";
 import { calculateWamStandings } from "@/lib/wam/wam-calculator";
 import { isKnockoutTournament, isTeamTournament, isTeamContext, isSystem, isBracketSystem, isKnockoutSystem } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
@@ -22,7 +27,10 @@ import {
 } from "@/components/dwz/rating-preview-cell";
 import { sanitize } from "@/lib/description/sanitize";
 import { loadChromeData } from "@/lib/public/chrome-data";
+import { Accommodations } from "@/components/public/accommodations";
+import { RegistrationSection } from "@/components/public/registration-section";
 import { PublicBracketSection } from "@/components/public/public-bracket-section";
+import { SurveyCard } from "@/components/survey/survey-card";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { RoundChips } from "@/components/board-grid/round-chips";
 import { fideFlavor, ratingPreviewLabelKey, type FideFlavor } from "@/lib/public/fide-flavor";
@@ -66,14 +74,18 @@ export default async function PublicStandingsPage({
     view?: string;
     category?: string;
     stage?: string;
+    group?: string;
+    invite?: string;
   }>;
 }) {
   const { slugOrId } = await params;
   const {
+    group: groupParam,
     round: roundParam,
     view: viewParam,
     category: categoryRaw,
     stage: stageParam,
+    invite,
   } = await searchParams;
 
   const chrome = await loadChromeData(slugOrId);
@@ -152,6 +164,8 @@ export default async function PublicStandingsPage({
           hasBroadcastGames={chrome.hasBroadcastGames}
         />
         <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
+          <SurveyCard tournament={tournament} />
+          {!onDescription && <RegistrationSection tournament={tournament} invite={invite} />}
           {onDescription ? <TournamentDescription tournament={tournament} /> : <PublicBracketSection tournamentId={tournament.id} />}
           <div style={{ marginTop: 24 }}>
             <TournamentInfo tournament={tournament} />
@@ -171,6 +185,7 @@ export default async function PublicStandingsPage({
   // A stage decides its own table's flavour; `tournament.type` is pinned to stage
   // 0's system and would send a KNOCKOUT stage through the Swiss table.
   const isWam = selectedStage ? isSystem(selectedStage.pairingSystem, "WAM") : isWamType;
+  const groupKnockout = isGroupKnockout(tournament, selectedStage?.pairingSystem);
   const isTeam = isTeamContext(tournament, selectedStage);
   const isBracketStage = selectedStage
     ? isBracketSystem(selectedStage.pairingSystem)
@@ -202,13 +217,21 @@ export default async function PublicStandingsPage({
             <TournamentDescription tournament={tournament} />
           ) : (
             <>
+              <SurveyCard tournament={tournament} />
+              <RegistrationSection tournament={tournament} invite={invite} />
               <h2 className="bg-h2" style={{ marginBottom: 14 }}>
                 {ts("standings")}
               </h2>
               {stageTabStrip}
-              <div className="bg-empty">
-                <h3>{ts("noCompletedRounds")}</h3>
-              </div>
+              <LiveStageTable tournamentId={tournament.id} surface="public" />
+              <ExpectedStageField tournamentId={tournament.id} surface="public" />
+              {groupKnockout ? (
+                <WamTrees tournamentId={tournament.id} group={groupParam} />
+              ) : (
+                <div className="bg-empty">
+                  <h3>{ts("noCompletedRounds")}</h3>
+                </div>
+              )}
             </>
           )}
           <TournamentInfo tournament={tournament} />
@@ -257,6 +280,8 @@ export default async function PublicStandingsPage({
           <TournamentDescription tournament={tournament} />
         ) : (
           <>
+            <SurveyCard tournament={tournament} />
+            <RegistrationSection tournament={tournament} invite={invite} />
             <div
               style={{
                 display: "flex",
@@ -280,6 +305,7 @@ export default async function PublicStandingsPage({
             </div>
 
             {stageTabStrip}
+            <LiveStageTable tournamentId={tournament.id} surface="public" />
 
             {!isWam && !showFinalRanking && !isBracketStage && completedRounds.length > 0 && (
               <div className="print:hidden" data-testid="round-selector" style={{ marginBottom: 16 }}>
@@ -348,8 +374,13 @@ export default async function PublicStandingsPage({
                   ),
                 )}
               </>
+            ) : groupKnockout ? (
+              <>
+                <WamTrees tournamentId={tournament.id} group={groupParam} />
+                <WamStandingsTable tournamentId={tournament.id} basePath={basePath} flavor={fideFlavor(tournament)} group={groupParam} bar={false} />
+              </>
             ) : isWam ? (
-              <WamStandingsTable tournamentId={tournament.id} basePath={basePath} flavor={fideFlavor(tournament)} />
+              <WamStandingsTable tournamentId={tournament.id} basePath={basePath} flavor={fideFlavor(tournament)} group={groupParam} />
             ) : isTeam ? (
               <TeamStandingsTable
                 tournamentId={tournament.id}
@@ -453,6 +484,7 @@ async function TournamentInfo({
     ratedNational: boolean;
     rounds: number;
     remarks: string | null;
+    accommodations: string | null;
   };
 }) {
   const tt = await getTranslations("tournament");
@@ -460,6 +492,7 @@ async function TournamentInfo({
   const tc = await getTranslations("common");
 
   return (
+    <>
     <div
       style={{
         background: "var(--bg-surface)",
@@ -472,7 +505,7 @@ async function TournamentInfo({
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
           gap: "6px 24px",
-          fontSize: 12,
+          fontSize: "0.75rem",
         }}
       >
         {tournament.organizer && (
@@ -534,7 +567,7 @@ async function TournamentInfo({
                 paddingLeft: 12,
                 background: "var(--bg-bg2)",
                 padding: "10px 12px",
-                fontSize: 12,
+                fontSize: "0.75rem",
               }}
             >
               {displayLines.map((line, i) => (
@@ -547,6 +580,8 @@ async function TournamentInfo({
         })()
       )}
     </div>
+    <Accommodations text={tournament.accommodations} />
+    </>
   );
 }
 
@@ -645,7 +680,7 @@ async function StageBracketStandingsTable({
       data-testid="stage-bracket-standings"
     >
       {!payload.decided && (
-        <p className="bg-panel" style={{ fontSize: 12, margin: 0, padding: 8 }}>
+        <p className="bg-panel" style={{ fontSize: "0.75rem", margin: 0, padding: 8 }}>
           {tStages("tabs.bracketInProgress")}
         </p>
       )}
@@ -833,13 +868,14 @@ async function IndividualStandingsTable({
                   <span
                     style={{
                       marginLeft: 8,
-                      fontSize: 11,
+                      fontSize: "0.6875rem",
                       color: "var(--bg-muted)",
                     }}
                   >
                     ({ts("withdrawn")})
                   </span>
                 )}
+                <StageMark surface="public" tournamentId={tournamentId} entrantId={row.playerId} place={standings.rows.findIndex((r) => r.playerId === row.playerId) + 1} />
               </td>
               <td className="num right" style={{ color: "var(--bg-muted)" }}>
                 {row.rating}
@@ -872,16 +908,34 @@ async function IndividualStandingsTable({
   return <GroupBlock label={heading}>{table}</GroupBlock>;
 }
 
+/** The groups that play a knockout: the choice of group and the trees. */
+async function WamTrees({ tournamentId, group }: { tournamentId: string; group?: string }) {
+  const view = await loadWamGroupView(tournamentId, group);
+  return (
+    <>
+      <WamGroupBar view={view} />
+      <GroupTrees tournamentId={tournamentId} group={view.selected} />
+    </>
+  );
+}
+
 async function WamStandingsTable({
   tournamentId,
   basePath,
   flavor,
+  group: groupParam,
+  bar = true,
 }: {
   tournamentId: string;
   basePath: string;
   flavor: FideFlavor;
+  /** `?group=` */
+  group?: string;
+  /** The choice of group stands above already. */
+  bar?: boolean;
 }) {
   const result = await calculateWamStandings(tournamentId);
+  const view = wamGroupView(result.groups.map((g) => ({ group: g.groupName })), groupParam);
   const ts = await getTranslations("standings");
   const tc = await getTranslations("common");
   const tT = await getTranslations("tournament");
@@ -892,7 +946,8 @@ async function WamStandingsTable({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      {result.groups.map((group) => {
+      {bar && <WamGroupBar view={view} />}
+      {inGroupOnShow(result.groups, view, (g) => g.groupName).map((group) => {
         const showDwz = anyPlayerHasRatingPreview(group.standings.rows);
         return (
           <div key={group.groupName}>
@@ -947,13 +1002,14 @@ async function WamStandingsTable({
                           <span
                             style={{
                               marginLeft: 8,
-                              fontSize: 11,
+                              fontSize: "0.6875rem",
                               color: "var(--bg-muted)",
                             }}
                           >
                             ({ts("withdrawn")})
                           </span>
                         )}
+                        <StageMark surface="public" tournamentId={tournamentId} entrantId={row.playerId} place={idx + 1} />
                       </td>
                       <td className="num right" style={{ color: "var(--bg-muted)" }}>
                         {row.rating}
@@ -1074,10 +1130,11 @@ async function TeamStandingsTable({
               <td style={{ fontWeight: 600, whiteSpace: "nowrap" }}>
                 {row.name}
                 {row.withdrawn && (
-                  <span style={{ marginLeft: 8, fontSize: 11, color: "var(--bg-muted)" }}>
+                  <span style={{ marginLeft: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
                     ({ts("withdrawn")})
                   </span>
                 )}
+                <StageMark surface="public" tournamentId={tournamentId} entrantId={row.teamId} place={idx + 1} />
               </td>
               <td className="num right" style={{ color: "var(--bg-muted)" }}>
                 {row.averageRating}

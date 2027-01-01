@@ -58,7 +58,7 @@ export default async function PublicEventLayout({
           borderTop: "1px solid var(--bg-rule)",
           padding: "16px 32px",
           textAlign: "center",
-          fontSize: 12,
+          fontSize: "0.75rem",
           color: "var(--bg-muted)",
           letterSpacing: ".04em",
         }}

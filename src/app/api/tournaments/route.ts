@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { checkSeasonPlayoffs, divisionParentRefusal } from "@/lib/league/division-settings";
 import { leagueDefaultCreateData } from "@/lib/league/league-defaults";
-import { isLeagueDivisionType } from "@/lib/tournament-types";
+import { isLeagueDivisionType, isSystem } from "@/lib/tournament-types";
+import { wamRounds } from "@/lib/planned-rounds";
+import { wamGroupSize } from "@/lib/wam/group-size-solver";
 import { foreignKeyViolationOn } from "@/lib/db-errors";
 import { db } from "@/lib/db";
 import {
@@ -25,15 +27,14 @@ import { authed, exit, isUniqueViolation, parseBody, pass, route, validate } fro
 import { checkFideModeTransition } from "@/lib/tournament-settings/fide-mode-rules";
 
 /**
- * GET /api/tournaments — paginated tournament list for the manage tiers
- * (ARBITER / ADMIN / SUPER_ADMIN, same gate as POST). Shares
+ * GET /api/tournaments — paginated tournament list of the signed-in account
+ * (same gate as POST). Shares
  * `loadTournamentsPage` with the dashboard so scope rules can't drift:
- * `scope=all` lists every tournament for ARBITER (read-only) and the admin
+ * `scope=all` lists every tournament for the admin
  * tier; `mine` (default) lists own + collaborations.
  *
  * `access` per row mirrors checkTournamentPermission: OWNER (admin tier or
- * creator), the collaborator permission, or READ_ONLY for a foreign
- * arbiter's view of the `all` scope.
+ * creator) or the collaborator permission.
  */
 export const GET = route(
   "GET /api/tournaments",
@@ -86,7 +87,7 @@ export const GET = route(
       access:
         adminTier || t.createdById === user.id
           ? "OWNER"
-          : (t.collaborators[0]?.permission ?? "READ_ONLY"),
+          : t.collaborators[0]?.permission,
     }));
 
     return NextResponse.json({
@@ -183,6 +184,11 @@ export const POST = route(
         data: {
           ...data,
           ...(leagueDefaults?.data ?? {}),
+          // A WAM's rounds follow from its group size and game format.
+          ...(isSystem(validated.type, "WAM") ? { rounds: wamRounds(validated, wamGroupSize(validated.boardCount)) } : {}),
+          // Players may register themselves unless the caller says otherwise;
+          // a league division takes its teams from the clubs.
+          registrationOpen: eventKind === "LEAGUE_SEASON" ? false : (data.registrationOpen ?? true),
           createdById: user.id,
         } as typeof data & { createdById: string },
       })

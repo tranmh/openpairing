@@ -13,7 +13,7 @@ describe("round count per tournament type", () => {
   it.each([
     ["SWISS", true],
     ["SWISS_TEAM", true],
-    ["WAM", true],
+    ["WAM", false],
     ["ROUND_ROBIN", false],
     ["RR_TEAM", false],
     ["KNOCKOUT", false],
@@ -24,7 +24,7 @@ describe("round count per tournament type", () => {
   });
 
   it("every type is classified", () => {
-    expect(TOURNAMENT_TYPES.filter((t) => roundsAreManual(t))).toHaveLength(3);
+    expect(TOURNAMENT_TYPES.filter((t) => roundsAreManual(t))).toHaveLength(2);
   });
 
   it.each([

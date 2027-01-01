@@ -118,7 +118,7 @@ export const contentVi: HelpContent = {
           "content": "Trong cánh cổng, bạn có thể thấy sự kết hợp, kết quả, và hiện tại. Theo dõi suốt giải đấu."
         },
         {
-          "title": "Tài khoản kỳ thủ (PLAYER)",
+          "title": "Tài khoản kỳ thủ",
           "content": "Đăng ký cho một giải đấu tự động tạo ra một tài khoản không có mật khẩu cho bạn. Ký tên vào /login với liên kết ma thuật đến email của bạn — không mật khẩu và không có bước đăng nhập riêng.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentVi: HelpContent = {
           "title": "Tạo chuỗi giai đoạn trong trình hướng dẫn",
           "content": "Bước loại của trình hướng dẫn cung cấp thẻ 'Nhiều giai đoạn'. Sau đó, trình tạo giai đoạn sẽ xuất hiện: một thẻ cho mỗi giai đoạn có tên, hệ thống, số vòng và khối cấu hình có thể thu gọn, có thể sắp xếp lại bằng cách kéo và thả. Mọi thẻ ngoại trừ thẻ cuối cùng đều có một dải chuyển tiếp; cái cuối cùng được gắn huy hiệu là thứ hạng cuối cùng.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentVi: HelpContent = {
       "title": "Thêm công cụ cho ngày giải đấu",
       "items": [
         {
-          "title": "Xem giải đấu của trọng tài khác",
-          "content": "Với tư cách là trọng tài, bạn có thể đọc mọi giải đấu trên nền tảng — tổng quan, kỳ thủ, đội, cặp đấu, bảng xếp hạng, báo cáo và cài đặt dưới dạng bề mặt chỉ xem, cùng với xuất dữ liệu TRF, DWZ và Excel. Các khu vực có dữ liệu cá nhân hoặc nhạy cảm được ẩn: nhật ký hoạt động, danh sách cộng tác viên, bản sao lưu, đăng ký, đăng ký, phương tiện và tranh chấp. Bạn không thể thay đổi bất cứ điều gì - điều đó đòi hỏi quyền sở hữu hoặc sự hợp tác.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Bảng điểm danh và QR",
           "content": "Khi tính năng đăng ký được bật, bảng điều khiển sẽ tính số kỳ thủ đã đăng ký, đang chờ xử lý và tổng số kỳ thủ, đồng thời hiển thị phương pháp cho mỗi mục nhập. 'Quét mã QR' kiểm tra kỳ thủ thông qua camera (mã được ký và xác minh phía máy chủ). 'Đánh dấu những người vắng mặt không hoạt động' gắn cờ mọi kỳ thủ chưa đăng ký là không hoạt động trong một lần, vì vậy họ không được ghép nối.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentVi: HelpContent = {
           "title": "Vai trò và quyền hạn",
           "content": "Năm vai trò, thấp nhất để truy cập cao nhất: lookER (phục vụ cho một vai trò chỉ đọc trong tương lai; không thể được chỉ định trong bản phát hành này). PLAYER (dữ liệu kỳ thủ chủ + đọc; có thể giữ hàng đa liên kết với nhau thay mặt trẻ em hoặc tập sự). ARBITER (trước kia là giải đấu + hợp tác). ADMIN (tất cả các giải đấu/thời gian/thời gian, quản lý người dùng cho các vai trò không phải là tối ưu). SUPS ADMIN (tất cả mọi thứ trên, cộng với việc khuyến khích những người khác vào bộ điều khiển, truy cập vào /api/admin/ System, và những công việc phá hủy như dự phòng). Chỉ có một SORDMIN có sẵn mới có thể cung cấp ADMIN hoặc SUPADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

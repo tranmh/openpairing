@@ -72,7 +72,7 @@ export function MagicLinkRequest({ slugOrId }: MagicLinkRequestProps) {
         <p
           style={{
             color: "var(--bg-ink2)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.55,
             marginBottom: 14,
           }}
@@ -110,7 +110,7 @@ export function MagicLinkRequest({ slugOrId }: MagicLinkRequestProps) {
       <p
         style={{
           color: "var(--bg-muted)",
-          fontSize: 12,
+          fontSize: "0.75rem",
           marginTop: 10,
           marginBottom: 14,
           lineHeight: 1.55,

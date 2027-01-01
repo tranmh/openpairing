@@ -60,6 +60,8 @@ interface PairingsViewProps {
   rrHostPlayerId?: string;
   players?: { id: string; name: string; startingRank: number }[];
   playerGroups?: Record<string, string>;
+  /** WAM: only this group's games are listed (`?group=`). */
+  group?: string | null;
   scheduleMap?: Record<number, string>;
   /**
    * Whether the viewer may reopen a COMPLETED round to correct a result.
@@ -142,6 +144,7 @@ export function PairingsView({
   rrHostPlayerId,
   players = [],
   playerGroups,
+  group = null,
   scheduleMap,
   canReopenRound = false,
   canChangeSortCriterion = false,
@@ -442,7 +445,7 @@ export function PairingsView({
         !isLatestRound && (
           <div
             className="bg-panel warn print:hidden"
-            style={{ padding: "8px 16px", fontSize: 13 }}
+            style={{ padding: "8px 16px", fontSize: "0.8125rem" }}
           >
             {t("laterRoundsAffectedWarning")}
           </div>
@@ -476,7 +479,7 @@ export function PairingsView({
         ) : (
           <>
           {encounterConfig && (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)", marginBottom: 8 }}>{tEncounter("entryHint")}</p>
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginBottom: 8 }}>{tEncounter("entryHint")}</p>
           )}
           {!readOnly && roundData.status !== "COMPLETED" && (
             <BoardNotices rows={roundData.pairings} fixedBoards={fixedBoards} onMove={handleMoveBoard} />
@@ -485,7 +488,7 @@ export function PairingsView({
           <PairingsTable
             onMoveBoard={readOnly || roundData.status === "COMPLETED" ? undefined : handleMoveBoard}
             encounter={encounterConfig}
-            pairings={roundData.pairings}
+            pairings={group ? roundData.pairings.filter((p) => playerGroups?.[p.whitePlayer.id] === group) : roundData.pairings}
             status={roundData.status}
             sortingDisplay={sortingDisplay}
             playerGroups={playerGroups}

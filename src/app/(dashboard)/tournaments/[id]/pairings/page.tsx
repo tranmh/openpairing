@@ -1,3 +1,4 @@
+import { ExpectedStageField } from "@/components/follow-up/stage-outlook";
 import { fixedBoardsOf } from "@/lib/pairing/boards";
 import type { Metadata } from "next";
 import { SimulationScope } from "@/components/pairing/fill-random-button";
@@ -10,6 +11,16 @@ import { notFound } from "next/navigation";
 import { getTournamentAccess } from "@/lib/tournament-access";
 import { PairingsView } from "@/components/pairing/pairings-view";
 import { SectionHelp } from "@/components/ui/section-help";
+import { PlannedRoundsNote } from "@/components/tournament/planned-rounds-note";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { loadWamGroupView } from "@/lib/wam/group-view";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { groupWamPlayers } from "@/lib/wam/group-order";
+import { loadGroupTrees } from "@/lib/wam/load-group-trees";
+import { ClockPanel } from "@/components/hall/clock-panel";
+import { PlayerReports, ReportPanel } from "@/components/player-reports/reports";
+import { clockRound } from "@/lib/hall/clock-store";
+import { graceOf } from "@/lib/hall/clock";
 import { HallLinks } from "@/components/hall/hall-links";
 import { SwtMirrorBar } from "@/components/tournament/swt-mirror-bar";
 import { overwriteSupportsType } from "@/lib/ingest/overwrite-plan";
@@ -18,7 +29,6 @@ import { KnockoutView } from "@/components/pairing/knockout-view";
 import { KoStartSplit } from "@/components/pairing/ko-start-split";
 import { loadStartSplit } from "@/lib/knockout/load-start-split";
 import { startsSplit } from "@/lib/knockout/split-start";
-import { PlayerCardScope } from "@/components/pairing/player-card";
 import { loadBiddingGames } from "@/lib/knockout/armageddon-bids";
 import type { KoGamesConfig } from "@/lib/knockout/round-games";
 import { SeedingEditor } from "@/components/pairing/seeding-editor";
@@ -78,11 +88,11 @@ export default async function PairingsPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ round?: string; stage?: string }>;
+  searchParams?: Promise<{ round?: string; stage?: string; group?: string }>;
 }) {
   const { id } = await params;
   await requireTournamentPage(id);
-  const { stage: stageParam } = (await searchParams) ?? {};
+  const { stage: stageParam, group: groupParam } = (await searchParams) ?? {};
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -107,7 +117,7 @@ export default async function PairingsPage({
       },
       roundSchedules: {
         orderBy: { roundNumber: "asc" },
-        select: { roundNumber: true, dateTime: true },
+        select: { roundNumber: true, dateTime: true, graceMinutes: true },
       },
       _count: { select: { players: true, teams: true } },
       // Team leagues (Phase 3 review finding 12): match facts only in a division of a league season.
@@ -189,10 +199,11 @@ export default async function PairingsPage({
   // the bracket instead of the Swiss list. Single-stage tournaments go through
   // `pairingViewForTournamentType`, which reproduces the page's original ternary
   // chain for all seven types.
-  const viewKind = selectedStageSystem
+  const groupKnockout = isGroupKnockout(tournament, selectedStageSystem);
+  const viewKind = groupKnockout ? "BRACKET" : selectedStageSystem
     ? pairingViewForStage(selectedStageSystem)
     : pairingViewForTournamentType(tournament.type);
-  const bracketKind = selectedStageSystem
+  const bracketKind = groupKnockout ? "individual" : selectedStageSystem
     ? bracketEntrantKind(selectedStageSystem)
     : isSystem(tournament.type, "KNOCKOUT")
       ? "individual"
@@ -231,6 +242,12 @@ export default async function PairingsPage({
         )
       : undefined;
 
+  const wamView = playerGroups ? await loadWamGroupView(id, groupParam) : null;
+  // Withdrawn players keep their place in the group's tree.
+  const groupFields = groupKnockout
+    ? groupWamPlayers(await db.player.findMany({ where: { tournamentId: id, group: { not: null } }, select: { id: true, group: true } })).map((g) => ({ label: g.label, playerIds: g.members.map((m) => m.id) }))
+    : [];
+
   const koRules: KoGamesConfig = {
     koGamesPerMatch: tournament.koGamesPerMatch,
     koRoundGames: tournament.koRoundGames,
@@ -240,7 +257,7 @@ export default async function PairingsPage({
   const bidding = await loadBiddingGames(tournament.id);
   // Double elimination with a split start: the split is changed here until round 1 is paired.
   const bracketStarts =
-    !readOnly && (access?.canAccessConfig ?? false) && !pipeline.multiStage && bracketKind === "individual" && startsSplit(tournament) && rounds.every((r) => r.status === "PENDING")
+    !readOnly && (access?.canAccessConfig ?? false) && !pipeline.multiStage && !groupKnockout && bracketKind === "individual" && startsSplit(tournament) && rounds.every((r) => r.status === "PENDING")
       ? await loadStartSplit(tournament.id)
       : null;
   const fixedBoards = Object.fromEntries(fixedBoardsOf(tournament.players));
@@ -433,7 +450,7 @@ export default async function PairingsPage({
   const practice = isPracticeTournament(tournament);
   const canSimulate = canSimulateRounds(tournament, viewer?.role);
 
-  return (
+  const page = (
     <div>
       <TournamentHero
         id={tournament.id}
@@ -464,6 +481,20 @@ export default async function PairingsPage({
           )}
         </div>
         <SectionHelp text={th("pairings.section")} />
+        {!readOnly && tournament.status !== "COMPLETED" && (
+          <ClockPanel
+            tournamentId={tournament.id}
+            current={await clockRound(tournament.id)}
+            rows={Array.from({ length: Math.max(tournament.rounds, await clockRound(tournament.id), ...tournament.roundsList.map((r) => r.roundNumber)) }, (_, i) => ({
+              round: i + 1,
+              startsAt: tournament.roundSchedules.find((s) => s.roundNumber === i + 1)?.dateTime.toISOString() ?? null,
+              graceMinutes: graceOf(tournament.roundSchedules, i + 1),
+            }))}
+          />
+        )}
+        {!readOnly && <ReportPanel />}
+        <PlannedRoundsNote tournamentId={tournament.id} />
+        {rounds.every((r) => r.status === "PENDING") && <ExpectedStageField tournamentId={tournament.id} surface="dashboard" />}
         {/* A mirror of a SwissChess file: the next update is one click away
             (above all three pairing views; config permission, like the API). */}
         {!readOnly &&
@@ -492,7 +523,7 @@ export default async function PairingsPage({
           <p
             data-testid="stage-transition-hint"
             className="bg-panel warn"
-            style={{ fontSize: 12, margin: 0, padding: 8 }}
+            style={{ fontSize: "0.75rem", margin: 0, padding: 8 }}
           >
             {tStages("transition.ctaHint")}
           </p>
@@ -501,6 +532,7 @@ export default async function PairingsPage({
         <SeedingEditor
           tournamentId={tournament.id}
           readOnly={readOnly}
+          splitStart={startsSplit(tournament)}
           initialPlayers={tournament.players.map((p) => ({
             id: p.id,
             name: p.name,
@@ -516,21 +548,27 @@ export default async function PairingsPage({
           }
         />
       )}
-      {bracketStarts && <KoStartSplit tournamentId={tournament.id} upper={bracketStarts.upper} lower={bracketStarts.lower} />}
-      <PlayerCardScope tournamentId={tournament.id}>
+      {bracketStarts && <KoStartSplit tournamentId={tournament.id} {...bracketStarts} />}
       <SimulationScope real={!practice}>
+      {groupKnockout && wamView && <WamGroupBar view={wamView} tournamentId={tournament.id} knockout />}
       {viewKind === "BRACKET" && bracketKind === "individual" ? (
         <KnockoutView
+          groups={
+            groupKnockout
+              ? { fields: groupFields, selected: wamView?.selected ?? null, pending: rounds.every((r) => r.status === "PENDING") ? (await loadGroupTrees(id)).trees : [] }
+              : undefined
+          }
           tournamentId={tournament.id}
           initialRounds={rounds}
           initialPairings={koPairings}
           isTeam={false}
           persistedKoTotalRounds={tournament.koTotalRounds}
-          activeEntrantCount={koActiveEntrantCount}
+          activeEntrantCount={groupKnockout ? Math.max(0, ...groupFields.map((g) => g.playerIds.length)) : koActiveEntrantCount}
           koRules={koRules}
           grandFinalMode={tournament.koGrandFinalMode}
-          doubleElimination={tournament.koBracketFormat === "DOUBLE_ELIMINATION"}
-          splitStart={startsSplit(tournament)}
+          dropTogether={tournament.koDropTogether}
+          doubleElimination={!groupKnockout && tournament.koBracketFormat === "DOUBLE_ELIMINATION"}
+          splitStart={!groupKnockout && startsSplit(tournament)}
           thirdPlaceMatch={tournament.koThirdPlaceMatch}
           fixedBoards={fixedBoards}
           bidding={bidding}
@@ -553,6 +591,7 @@ export default async function PairingsPage({
           activeEntrantCount={koActiveEntrantCount}
           koRules={koRules}
           grandFinalMode={tournament.koGrandFinalMode}
+          dropTogether={tournament.koDropTogether}
           readOnly={readOnly}
           isTestCopy={canSimulate}
           canChangeSortCriterion={canChangeSortCriterion}
@@ -606,6 +645,8 @@ export default async function PairingsPage({
           rrMode={(tournament as { rrMode?: string }).rrMode ?? "standard"}
         />
       ) : (
+        <>
+        {wamView && <WamGroupBar view={wamView} tournamentId={tournament.id} />}
         <PairingsView
           tournamentId={tournament.id}
           tournamentType={tournament.type}
@@ -633,11 +674,13 @@ export default async function PairingsPage({
           roundLabels={roundLabels}
           generationSuppressed={generationSuppressed}
           stageRoundBudget={stageRoundBudget}
+          group={wamView?.selected}
         />
+        </>
       )}
       </SimulationScope>
-      </PlayerCardScope>
       </div>
     </div>
   );
+  return readOnly ? page : <PlayerReports tournamentId={tournament.id}>{page}</PlayerReports>;
 }

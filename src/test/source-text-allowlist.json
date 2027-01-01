@@ -37,7 +37,6 @@
   "src/components/landing/__tests__/landing-map-behavior.test.ts",
   "src/components/landing/__tests__/map-ssr-guard.test.ts",
   "src/components/landing/__tests__/saved-row-behavior.test.ts",
-  "src/components/nav/__tests__/mobile-nav-auth-branch.test.ts",
   "src/components/pairing/__tests__/forbidden-pairs-dialog.test.ts",
   "src/components/pairing/__tests__/seeding-editor-rating-and-sort.test.ts",
   "src/components/print/__tests__/dashboard-print-row.test.ts",

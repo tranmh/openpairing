@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { ExpectedStageField, LiveStageTable } from "@/components/follow-up/stage-outlook";
 import { FinalPlaces } from "@/components/knockout/final-places";
 import { loadPublicBracket } from "@/lib/knockout/load-public-bracket";
 import { ArmageddonBidSection } from "./armageddon-bid-section";
@@ -7,7 +8,7 @@ import { PublicBracket } from "./public-bracket";
 
 /** The bracket to look at only, kept current by itself: the bracket page and a knockout's landing page. */
 export async function PublicBracketSection({ tournamentId }: { tournamentId: string }) {
-  const { bracket, places } = await loadPublicBracket(tournamentId);
+  const { bracket, places, team } = await loadPublicBracket(tournamentId);
   const t = await getTranslations("pairing");
   return (
     <>
@@ -16,17 +17,19 @@ export async function PublicBracketSection({ tournamentId }: { tournamentId: str
         {t("bracketView")}
       </h2>
       <PageRefresher />
+      <LiveStageTable tournamentId={tournamentId} surface="public" />
+      {bracket.sections.length === 0 && <ExpectedStageField tournamentId={tournamentId} surface="public" />}
       {bracket.sections.length === 0 ? (
         <div className="bg-empty">
           <h3>{t("noPairings")}</h3>
         </div>
       ) : (
-        <PublicBracket bracket={bracket} tournamentId={tournamentId} />
+        <PublicBracket bracket={bracket} tournamentId={tournamentId} players={!team} />
       )}
       {/* Under the tree, which stays on show after the end. */}
       {places && (
         <div style={{ marginTop: 28 }}>
-          <FinalPlaces places={places} />
+          <FinalPlaces places={places} players={!team} />
         </div>
       )}
     </>

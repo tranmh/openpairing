@@ -2,7 +2,7 @@ import type {
   TournamentType, TournamentStatus, TimeControlType, SortingDisplay,
   ColorForHome, PairingsAccordingTo, PairingAlgorithm, Chess960Mode,
   RatingListType, PairingEngineType, FeeStatus, ResultEntryMode,
-  WamKoSeedingMethod, WamKoBracketMode, KoTiebreakPolicy, UnratedHandling,
+  WamGameForm, WamKoSeedingMethod, WamKoBracketMode, KoTiebreakPolicy, UnratedHandling,
   TournamentVisibility, EncounterMode, EncounterScoring, Prisma,
 } from "@/generated/prisma/client";
 import { ENCOUNTER_DEFAULTS } from "@/lib/encounter/config";
@@ -85,7 +85,7 @@ export const TOURNAMENT_CHILD_MODELS = [
   // and what it does not, model by model: BACKUP_MODELS (src/lib/backup-fields.ts).
 ] as const;
 
-export function buildTournamentData(t: BackupRecord) {
+export function buildTournamentData(t: BackupRecord, rounds: unknown = []) {
   // Hand-written (unlike the export, which spreads cloneTournamentFields)
   // because every field needs a legacy-backup default: older backup files
   // simply don't carry the newer columns. The drift test in
@@ -185,6 +185,15 @@ export function buildTournamentData(t: BackupRecord) {
     koSeedingMethod: t.koSeedingMethod ?? null,
     koThirdPlaceMatch: (t.koThirdPlaceMatch ?? false) as boolean,
     koTotalRounds: (t.koTotalRounds ?? null) as number | null,
+    // Not in an older backup: a bracket begun then goes on as it began.
+    koDropTogether: (t.koDropTogether ?? !(Array.isArray(rounds) && rounds.some((r: BackupRecord) => r?.koBracketType))) as boolean,
+    wamGameForm: (t.wamGameForm ?? "ROUND_ROBIN") as WamGameForm,
+    registrationRequiredFields: (t.registrationRequiredFields ?? []) as string[],
+    registrationMaxPlayers: (t.registrationMaxPlayers ?? null) as number | null,
+    entryFeeTiers: (t.entryFeeTiers ?? null) as string | null,
+    organizerAddress: (t.organizerAddress ?? null) as string | null,
+    postalCode: (t.postalCode ?? null) as string | null,
+    accommodations: (t.accommodations ?? null) as string | null,
     koTiebreakPolicy: (t.koTiebreakPolicy ?? "MANUAL") as KoTiebreakPolicy,
     koTiebreakRapidTime: (t.koTiebreakRapidTime ?? "15+10") as string,
     koTiebreakBlitzTime: (t.koTiebreakBlitzTime ?? "5+3") as string,
@@ -193,6 +202,8 @@ export function buildTournamentData(t: BackupRecord) {
     ...(t.koRoundGames ? { koRoundGames: t.koRoundGames as Prisma.InputJsonValue } : {}),
     koPlayAllGames: (t.koPlayAllGames ?? false) as boolean,
     koAllStartUpper: (t.koAllStartUpper ?? true) as boolean,
+    koUpperStartCount: (t.koUpperStartCount ?? null) as number | null,
+    koLowerStartCount: (t.koLowerStartCount ?? null) as number | null,
     koArmageddonBidding: (t.koArmageddonBidding ?? false) as boolean,
     koArmageddonMaxSeconds: (t.koArmageddonMaxSeconds ?? 300) as number,
     unratedHandling: (t.unratedHandling ?? "ESTIMATE_REQUIRED") as UnratedHandling,
@@ -367,7 +378,8 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
     where: { id: tournamentId },
     include: {
       subgroups: { orderBy: [{ createdAt: "asc" }, { name: "asc" }] },
-      players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }, { id: "asc" }] },
+      // The WAM boost is left out of whole-row reads (src/lib/db.ts); a backup carries it.
+      players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }, { id: "asc" }], omit: { wamRatingBoost: false } },
       teams: {
         orderBy: { startingRank: "asc" },
         // The squad snapshot is left out of whole-row Team reads (the global
@@ -457,6 +469,7 @@ export async function buildBackupJson(tournamentId: string, options: BuildBackup
       name: tournament.name,
       status: tournament.status,
       koTotalRounds: tournament.koTotalRounds,
+      koDropTogether: tournament.koDropTogether,
       chess960Sp: tournament.chess960Sp,
       // A test copy's backup imports as a test copy again (Phase 6); the
       // link to the original does not travel.

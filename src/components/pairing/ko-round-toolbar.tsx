@@ -228,10 +228,10 @@ export function KoSidePicker({
       style={{ padding: "10px 14px", display: "grid", gap: 8 }}
       data-testid="ko-side-picker"
     >
-      <p id="ko-side-picker-title" style={{ fontSize: 13, fontWeight: 600 }}>
+      <p id="ko-side-picker-title" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>
         {t("manualRound.pickSide")}
       </p>
-      <p style={{ fontSize: 12, color: "var(--bg-muted)" }}>{t("manualRound.pickSideHint")}</p>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }}>{t("manualRound.pickSideHint")}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         <button type="button" className="bg-btn ghost sm" onClick={() => void onPick("WINNER")}>
           {t("manualRound.winnerSide")}

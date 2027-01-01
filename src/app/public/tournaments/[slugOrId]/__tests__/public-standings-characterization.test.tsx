@@ -18,9 +18,12 @@ import { isKnockoutTournament } from "@/lib/tournament-types";
  * multi-stage pipeline (default / each stage / scoped stage / final tab).
  */
 
+vi.mock("@/components/survey/survey-card", () => ({ SurveyCard: () => null }));
 vi.mock("@/lib/db", async () => ({
   db: (await import("@/test/report-page-harness")).fakeDb,
 }));
+// The registration has its own tests.
+vi.mock("@/components/public/registration-section", () => ({ RegistrationSection: () => null }));
 vi.mock("@/components/public/public-bracket-section", () => ({ PublicBracketSection: () => <p>the bracket</p> }));
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => {

@@ -16,10 +16,13 @@ import en from "../../../../messages/en.json";
  * src/app/public/tournaments/[slugOrId]/__tests__/description-view.test.tsx.
  */
 
+// The planned rounds of a tournament in setup: not under test here.
+vi.mock("@/lib/load-planned-rounds", () => ({ loadPlannedRounds: async () => null }));
 vi.mock("@/lib/db", () => ({
   db: {
     tournamentImage: { findFirst: async () => null, count: async () => 0 },
     // hasKnockoutBracket: no knockout stage.
+    hallPlan: { findUnique: async () => null },
     stage: { count: async () => 0 },
   },
 }));

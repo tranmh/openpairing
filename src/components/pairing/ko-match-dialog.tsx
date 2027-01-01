@@ -52,7 +52,7 @@ export function KoMatchDialog({
             {match.cells.length > 0 && <MatchTable match={match} />}
             {armageddon && actions?.swapArmageddon && !list.bidding?.(armageddon.pairingId) && (
               <fieldset style={{ border: "1px solid var(--bg-rule)", padding: "8px 12px" }}>
-                <legend style={{ fontSize: 13, fontWeight: 600, padding: "0 4px" }}>{t("entry.armageddonWhite")}</legend>
+                <legend style={{ fontSize: "0.8125rem", fontWeight: 600, padding: "0 4px" }}>{t("entry.armageddonWhite")}</legend>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {[match.a, match.b].map((side, i) => {
                     const hasWhite = armageddon.aIsWhite === (i === 0);
@@ -71,7 +71,7 @@ export function KoMatchDialog({
                     );
                   })}
                 </div>
-                <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 6 }}>{t("entry.armageddonHint")}</p>
+                <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 6 }}>{t("entry.armageddonHint")}</p>
               </fieldset>
             )}
             <KoMatchList matches={[match]} {...list} />

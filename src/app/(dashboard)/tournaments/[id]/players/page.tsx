@@ -4,11 +4,13 @@ import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PlayerTable } from "@/components/tournament/player-table";
+import { WamGroupDialog } from "@/components/tournament/wam-group-dialog";
+import { PlannedRoundsNote } from "@/components/tournament/planned-rounds-note";
 import { SectionHelp } from "@/components/ui/section-help";
 import { DashboardPrintRow } from "@/components/print/dashboard-print-row";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
-import { isTeamTournament } from "@/lib/tournament-types";
+import { isSystem, isTeamTournament } from "@/lib/tournament-types";
 import { getTournamentAccess } from "@/lib/tournament-access";
 import { dashboardPlayerRows } from "@/lib/player-read-only";
 import { effectiveAgeClassCutoff } from "@/lib/category/age-class";
@@ -179,6 +181,10 @@ export default async function PlayersPage({
           </span>
         </h2>
         <SectionHelp text={th("players.section")} />
+        {isSystem(tournament.type, "WAM") && !readOnly && (
+          <WamGroupDialog tournamentId={tournament.id} playerCount={activeCount} started={tournament.status !== "SETUP"} prominent />
+        )}
+        <PlannedRoundsNote tournamentId={tournament.id} />
         <PlayerTable
           tournamentId={tournament.id}
           tournamentType={tournament.type}

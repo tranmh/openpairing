@@ -32,7 +32,7 @@ function ActivitySection({ items }: { items: ActivityItem[] }) {
       <h2 className="bg-h3">{t("activityTitle")}</h2>
       <div style={{ marginTop: 6 }}>
         {items.length === 0 ? (
-          <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: 12 }}>
+          <p style={{ padding: "16px 0", color: "var(--bg-muted)", fontSize: "0.75rem" }}>
             {t("activityEmpty")}
           </p>
         ) : (
@@ -142,7 +142,7 @@ function NewTournamentCta() {
         </Link>
         <p
           style={{
-            fontSize: 11,
+            fontSize: "0.6875rem",
             color: "var(--bg-muted)",
             marginTop: 10,
             lineHeight: 1.5,

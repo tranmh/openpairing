@@ -69,7 +69,7 @@ function SectionCards({
           <h3
             style={{
               margin: "0 0 12px",
-              fontSize: 18,
+              fontSize: "1.125rem",
               fontWeight: 600,
               letterSpacing: "-.01em",
             }}
@@ -91,7 +91,7 @@ function SectionCards({
                   <div
                     style={{
                       fontFamily: "var(--bg-mono)",
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".16em",
                       textTransform: "uppercase",
                       color: "var(--bg-accent)",
@@ -103,7 +103,7 @@ function SectionCards({
                   <h4
                     style={{
                       margin: "0 0 8px",
-                      fontSize: 15,
+                      fontSize: "0.9375rem",
                       fontWeight: 600,
                       lineHeight: 1.3,
                       display: "flex",
@@ -122,7 +122,7 @@ function SectionCards({
                   <p
                     style={{
                       color: "var(--bg-ink2)",
-                      fontSize: 13,
+                      fontSize: "0.8125rem",
                       lineHeight: 1.55,
                       margin: 0,
                       // Long URLs / flags in the prose (e.g. /public/kiosk/…
@@ -150,7 +150,7 @@ function SectionCards({
                         display: "inline-block",
                         marginTop: 10,
                         color: "var(--bg-accent)",
-                        fontSize: 13,
+                        fontSize: "0.8125rem",
                       }}
                     >
                       {item.href.label}
@@ -200,7 +200,7 @@ export function HelpPage({
           style={{
             color: "var(--bg-muted)",
             marginTop: 8,
-            fontSize: 14,
+            fontSize: "0.875rem",
             maxWidth: 720,
           }}
         >
@@ -213,7 +213,7 @@ export function HelpPage({
 
       {searching ? (
         <div role="region" aria-label={labels.search}>
-          {found.length === 0 && <p style={{ fontSize: 14 }}>{labels.noResults}</p>}
+          {found.length === 0 && <p style={{ fontSize: "0.875rem" }}>{labels.noResults}</p>}
           {found.map((group) => (
             <div key={group.audience} style={{ marginBottom: 32 }}>
               <h2 className="bg-h2" style={{ marginBottom: 20 }}>

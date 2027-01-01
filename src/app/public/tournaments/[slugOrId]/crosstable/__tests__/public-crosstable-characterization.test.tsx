@@ -49,6 +49,9 @@ vi.mock("next-intl", async () => {
     NextIntlClientProvider: ({ children }: { children: unknown }) => children,
   };
 });
+vi.mock("@/lib/wam/wam-calculator", async () => ({
+  calculateWamStandings: (await import("@/test/report-page-harness")).fakeCalculators.calculateWamStandings,
+}));
 vi.mock("@/lib/tiebreak/calculator", async () => ({
   calculateStandings: (await import("@/test/report-page-harness")).fakeCalculators.calculateStandings,
 }));

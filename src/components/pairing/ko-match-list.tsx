@@ -240,7 +240,7 @@ export function KoMatchList({
         })}
       </div>
       {correcting !== null && (
-        <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 6 }}>{tk("entry.correctHint")}</p>
+        <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 6 }}>{tk("entry.correctHint")}</p>
       )}
     </QuickResults>
   );

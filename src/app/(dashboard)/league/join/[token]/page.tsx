@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JoinClubPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const session = await auth();
-  if (!session?.user?.id) redirect(`/login?callbackUrl=${encodeURIComponent(`/league/join/${token}`)}`);
+  if (!session?.user?.id) redirect(`/login?next=${encodeURIComponent(`/league/join/${token}`)}`);
   const member = await db.clubMember.findFirst({
     where: { inviteTokenHash: leagueInviteTokenHash(token), active: true, inviteExpiresAt: { gt: new Date() } },
     select: { name: true, club: { select: { name: true } } },

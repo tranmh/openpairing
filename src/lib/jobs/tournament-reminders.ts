@@ -7,9 +7,10 @@ import { sendEmail } from "@/lib/email";
 import { isOptedOut, makeUnsubscribeUrl } from "@/lib/email/preferences";
 import { getEmailTranslations } from "@/lib/email/locale";
 import { escapeHtml } from "@/lib/email-templates";
-import type { ReminderKind } from "@/generated/prisma/client";
+import type { Prisma, ReminderKind } from "@/generated/prisma/client";
 import { getServerBaseUrl } from "@/lib/url/server-base-url";
-import { notifyTournamentCompleted } from "@/lib/notify/tournament-completed";
+import { sendSurveyMails } from "@/lib/survey/mail";
+import { notifyTournamentCompleted, type CompletedMailResult } from "@/lib/notify/tournament-completed";
 import { groupByNormalizedEmail } from "@/lib/notify/recipient-groups";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { notifyAdmin } from "@/lib/notify/notify-admin";
@@ -55,7 +56,7 @@ function alertCronFailed(job: string, error: unknown): void {
 
 /**
  * Daily nightly cron at 06:00 Europe/Berlin — bundles per-registrant reminders
- * (T-7 days and T-1 day), then the tournament-completed mails. Idempotent via
+ * (T-7 days and T-1 day), then the tournament-completed mails and the surveys. Idempotent via
  * ReminderSent. A run that throws, or whose every attempted send failed,
  * alerts an admin once.
  */
@@ -74,6 +75,12 @@ export function startTournamentRemindersCron(): void {
     } catch (error) {
       console.error("[TournamentCompleted] Cron failed:", error);
       alertCronFailed("tournament-completed mails", error);
+    }
+    try {
+      await runSurveyMails();
+    } catch (error) {
+      console.error("[Survey] Cron failed:", error);
+      alertCronFailed("survey mails", error);
     }
   });
 
@@ -239,13 +246,23 @@ export interface CompletedMailsRun {
  * the transport refused is not recorded and is tried again by the next run
  * while the tournament is in the window.
  */
-export async function runTournamentCompletedMails(now: Date = new Date()): Promise<CompletedMailsRun> {
+export function runTournamentCompletedMails(now: Date = new Date()): Promise<CompletedMailsRun> {
+  return mailFinished("tournament-completed mails", {}, notifyTournamentCompleted, now);
+}
+
+/** The survey of a finished tournament, in the same days after its end. */
+export function runSurveyMails(now: Date = new Date()): Promise<CompletedMailsRun> {
+  return mailFinished("survey mails", { survey: { isNot: null } }, sendSurveyMails, now);
+}
+
+async function mailFinished(job: string, only: Prisma.TournamentWhereInput, send: (tournamentId: string) => Promise<CompletedMailResult>, now: Date): Promise<CompletedMailsRun> {
   const tournaments = await db.tournament.findMany({
     where: {
       status: "COMPLETED",
       // Published only (its portal and reports are public), never a test copy
       // (docs/plans/arbiter-flexibility.md, Phase 6).
       ...PUBLISHED_TOURNAMENT_WHERE,
+      ...only,
       completedAt: {
         gte: new Date(now.getTime() - COMPLETED_MAIL_WINDOW_MS),
         lte: new Date(now.getTime() - COMPLETED_MAIL_GRACE_MS),
@@ -257,15 +274,15 @@ export async function runTournamentCompletedMails(now: Date = new Date()): Promi
   const run: CompletedMailsRun = { tournaments: tournaments.length, sent: 0, skipped: 0, failed: 0 };
   for (const { id } of tournaments) {
     try {
-      const r = await notifyTournamentCompleted(id);
+      const r = await send(id);
       run.sent += r.sent;
       run.skipped += r.skipped;
       run.failed += r.failed;
     } catch (error) {
-      console.error(`[TournamentCompleted] tournament ${id} failed:`, error);
+      console.error(`[TournamentCompleted] ${job}: tournament ${id} failed:`, error);
       run.failed++;
     }
   }
-  await alertIfEverySendFailed("tournament-completed mails", run);
+  await alertIfEverySendFailed(job, run);
   return run;
 }

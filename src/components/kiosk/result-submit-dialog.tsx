@@ -184,7 +184,7 @@ function KioskResultSubmitDialogContent({
         </button>
         <h2
           id={titleId}
-          style={{ fontSize: 28, fontWeight: 600, margin: "0 0 16px", letterSpacing: "-.02em" }}
+          style={{ fontSize: "1.75rem", fontWeight: 600, margin: "0 0 16px", letterSpacing: "-.02em" }}
         >
           {t("submitResultTitle")}
         </h2>
@@ -192,7 +192,7 @@ function KioskResultSubmitDialogContent({
         {state.step === "search" && state.loadError && (
           <p
             role="alert"
-            style={{ color: "var(--bg-err)", fontSize: 16, marginBottom: 8 }}
+            style={{ color: "var(--bg-err)", fontSize: "1rem", marginBottom: 8 }}
           >
             {t("loadError")}
           </p>
@@ -200,7 +200,7 @@ function KioskResultSubmitDialogContent({
 
         {showSearch && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <p style={{ color: "var(--bg-muted)", fontSize: 16, margin: 0 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "1rem", margin: 0 }}>
               {t("submitSearchPrompt")}
             </p>
             <input
@@ -211,7 +211,7 @@ function KioskResultSubmitDialogContent({
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchPlaceholder")}
               className="bg-input"
-              style={{ fontSize: 20, padding: "12px 14px" }}
+              style={{ fontSize: "1.25rem", padding: "12px 14px" }}
             />
             {state.step === "loading" ? (
               <p style={{ color: "var(--bg-muted)" }}>…</p>
@@ -246,7 +246,7 @@ function KioskResultSubmitDialogContent({
                         width: "100%",
                         padding: "12px 16px",
                         textAlign: "left",
-                        fontSize: 18,
+                        fontSize: "1.125rem",
                         background: "transparent",
                         border: 0,
                         cursor: "pointer",
@@ -261,7 +261,7 @@ function KioskResultSubmitDialogContent({
                         className="mono"
                         style={{
                           marginLeft: 12,
-                          fontSize: 13,
+                          fontSize: "0.8125rem",
                           color: "var(--bg-muted)",
                           letterSpacing: ".04em",
                         }}
@@ -281,28 +281,28 @@ function KioskResultSubmitDialogContent({
 
         {state.step === "pickResult" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <p style={{ color: "var(--bg-muted)", fontSize: 16, margin: 0 }}>{t("pickResultPrompt")}</p>
+            <p style={{ color: "var(--bg-muted)", fontSize: "1rem", margin: 0 }}>{t("pickResultPrompt")}</p>
             <div
               style={{
                 border: "1px solid var(--bg-rule)",
                 background: "var(--bg-bg2)",
                 padding: 18,
-                fontSize: 20,
+                fontSize: "1.25rem",
               }}
             >
               <div>
-                <span className="mono" style={{ color: "var(--bg-muted)", marginRight: 8, fontSize: 13 }}>
+                <span className="mono" style={{ color: "var(--bg-muted)", marginRight: 8, fontSize: "0.8125rem" }}>
                   {t("white")}:
                 </span>
                 {state.pairing.whitePlayer.name}
               </div>
               <div style={{ marginTop: 4 }}>
-                <span className="mono" style={{ color: "var(--bg-muted)", marginRight: 8, fontSize: 13 }}>
+                <span className="mono" style={{ color: "var(--bg-muted)", marginRight: 8, fontSize: "0.8125rem" }}>
                   {t("black")}:
                 </span>
                 {state.pairing.blackPlayer.name}
               </div>
-              <div style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: 10 }}>
+              <div style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginTop: 10 }}>
                 {t("youAre")}{" "}
                 {state.playerId === state.pairing.whitePlayer.id
                   ? t("white")
@@ -349,11 +349,11 @@ function KioskResultSubmitDialogContent({
         )}
 
         {state.step === "submitting" && (
-          <p style={{ fontSize: 22 }}>{t("submitting")}</p>
+          <p style={{ fontSize: "1.375rem" }}>{t("submitting")}</p>
         )}
 
         {state.step === "done" && (
-          <p style={{ fontSize: 22, color: "var(--bg-ok)", fontWeight: 600 }}>
+          <p style={{ fontSize: "1.375rem", color: "var(--bg-ok)", fontWeight: 600 }}>
             {t("submitPending")}
           </p>
         )}

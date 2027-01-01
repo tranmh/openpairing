@@ -1,3 +1,4 @@
+import { PlayerName } from "@/components/pairing/player-card";
 import { loadLeagueTableNotes } from "@/lib/league/penalties";
 import { TranslatedDeductionMark, TranslatedLeagueTableNotes } from "@/components/league/translated-table-notes";
 import type { Metadata } from "next";
@@ -14,8 +15,15 @@ import {
 import { formatTeamCrosstableResult, teamCrosstableHasStruck } from "@/lib/reports/crosstable";
 import { teamProgressHasStruck } from "@/lib/reports/progress";
 import { StruckLegend, StruckText, TeamCrosstableResults } from "@/components/reports/struck-result";
-import { isKnockoutTournament, isTeamTournament, isTeamSystem, isBracketSystem } from "@/lib/tournament-types";
+import { isKnockoutTournament, isRoundRobinSystem, isSystem, isTeamTournament, isTeamSystem, isBracketSystem } from "@/lib/tournament-types";
 import Link from "next/link";
+import { db } from "@/lib/db";
+import { loadGroupStandings } from "@/lib/reports/group-standings";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { GroupTrees } from "@/components/wam/group-trees";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { loadWamGroupScopes } from "@/lib/wam/group-scopes";
+import { loadWamGroupView, inGroupOnShow, wamGroupView } from "@/lib/wam/group-view";
 import {
   loadProgressTable,
   loadTeamProgressTable,
@@ -75,10 +83,10 @@ export default async function PublicCrosstablePage({
   searchParams,
 }: {
   params: Promise<{ slugOrId: string }>;
-  searchParams?: Promise<{ stage?: string; view?: string }>;
+  searchParams?: Promise<{ stage?: string; view?: string; group?: string }>;
 }) {
   const { slugOrId } = await params;
-  const { stage: stageParam, view: viewParam } = (await searchParams) ?? {};
+  const { stage: stageParam, view: viewParam, group: groupParam } = (await searchParams) ?? {};
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
   const crosstablePath = `${basePath}/crosstable`;
@@ -137,14 +145,14 @@ export default async function PublicCrosstablePage({
       style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}
     >
       <Link
-        href={withQuery(crosstablePath, { stage: stageKey })}
+        href={withQuery(crosstablePath, { stage: stageKey, group: groupParam })}
         aria-current={showProgress ? undefined : "page"}
         className={`bg-chip ${showProgress ? "" : "on"}`}
       >
         {tr("crosstable")}
       </Link>
       <Link
-        href={withQuery(crosstablePath, { stage: stageKey, view: "progress" })}
+        href={withQuery(crosstablePath, { stage: stageKey, view: "progress", group: groupParam })}
         aria-current={showProgress ? "page" : undefined}
         className={`bg-chip ${showProgress ? "on" : ""}`}
       >
@@ -162,7 +170,7 @@ export default async function PublicCrosstablePage({
 
   const ChromeBar = (
     <PublicTournamentChrome
-      activeTab="crosstable"
+      activeTab={isGroupKnockout(tournament) ? "bracket" : "crosstable"}
       basePath={basePath}
       tournament={tournament}
       currentRound={chrome.currentRound}
@@ -175,7 +183,26 @@ export default async function PublicCrosstablePage({
     />
   );
 
-  if (completedRounds.length === 0 || (isBracketStage && !showProgress)) {
+  // The groups of a WAM play a knockout each: their trees instead of tables.
+  if (isGroupKnockout(tournament, selectedStage?.pairingSystem)) {
+    const view = await loadWamGroupView(tournament.id, groupParam);
+    return (
+      <>
+        {ChromeBar}
+        <div className="mx-auto max-w-6xl" style={{ padding: "24px 32px" }}>
+          {stageTabStrip}
+          <WamGroupBar view={view} />
+          <GroupTrees tournamentId={tournament.id} group={view.selected} />
+        </div>
+      </>
+    );
+  }
+
+  // A round robin's table is there before its first round: everybody, with
+  // empty fields (docs/plans/live-preview-group-knockout-slips-stats.md, 3).
+  const system = selectedStage?.pairingSystem ?? tournament.type;
+  const emptyTable = !showProgress && (isRoundRobinSystem(system) || isSystem(system, "WAM"));
+  if ((completedRounds.length === 0 && !emptyTable) || (isBracketStage && !showProgress)) {
     return (
       <>
         {ChromeBar}
@@ -198,7 +225,7 @@ export default async function PublicCrosstablePage({
     );
   }
 
-  const lastRound = completedRounds[completedRounds.length - 1].roundNumber;
+  const lastRound = completedRounds.at(-1)?.roundNumber ?? 0;
 
   // Same scoping rules as the standings page (`resolvePublicStageScope`): one
   // table per StageGroup of a grouped stage (open issues A12), a stage past
@@ -213,8 +240,14 @@ export default async function PublicCrosstablePage({
         : null;
   const stageScope: StandingsScope | undefined =
     resolvedScope?.variant === "single" ? resolvedScope.scope : undefined;
-  const groupScopes =
-    resolvedScope?.variant === "grouped"
+  // A WAM's groups are its players' labels, a table each like in the reports.
+  const isWam = isSystem(selectedStage?.pairingSystem ?? tournament.type, "WAM");
+  const wamStageId = isWam ? (selectedStage?.id ?? (await loadImplicitStageId(tournament.id))) : null;
+  const wamScopes = isWam && (wamStageId || completedRounds.length === 0) ? await loadWamGroupScopes(tournament.id, wamStageId) : null;
+  const wamView = wamScopes ? wamGroupView(wamScopes.map((g) => ({ group: g.label })), groupParam) : null;
+  const groupScopes = wamScopes
+    ? inGroupOnShow(wamScopes, wamView, (g) => g.label)
+    : resolvedScope?.variant === "grouped"
       ? resolvedScope.groups.map(({ group, scope }) => ({ id: group.id, label: group.label, scope }))
       : [];
 
@@ -225,6 +258,7 @@ export default async function PublicCrosstablePage({
         <style>{`@media print { @page { size: A4 landscape; } }`}</style>
         {stageTabStrip}
         {viewToggle}
+        {wamView && <WamGroupBar view={wamView} />}
         {groupScopes.length > 0 ? (
           // A grouped stage: one table per group, in StageGroup.index order,
           // each headed (and named) by the group's label.
@@ -305,6 +339,11 @@ export default async function PublicCrosstablePage({
   );
 }
 
+/** The one stage of a single-stage tournament (none: rounds without a stage). */
+async function loadImplicitStageId(tournamentId: string): Promise<string | null> {
+  return (await db.stage.findFirst({ where: { tournamentId }, orderBy: { index: "asc" }, select: { id: true } }))?.id ?? null;
+}
+
 async function IndividualCrosstable({
   tournamentId,
   system,
@@ -332,7 +371,10 @@ async function IndividualCrosstable({
   group?: string;
   groupId?: string;
 }) {
-  const scoreStandings = await loadScoreStandings(tournamentId, false, round, scope);
+  const scoreStandings =
+    group && scope && isSystem(system, "WAM")
+      ? await loadGroupStandings(tournamentId, system, { label: group, scope }, round)
+      : await loadScoreStandings(tournamentId, false, round, scope);
   const standings = await rankStandingsByBracket(scoreStandings, tournamentId, system, { stageId, upToRound: round });
   const roundPairings = await loadCrosstableRounds(tournamentId, { upToRound: round, stageId });
 
@@ -356,7 +398,7 @@ async function IndividualCrosstable({
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }} {...labelledBy(groupId)}>
+        <table className="bg-table" style={{ fontSize: "0.75rem" }} {...labelledBy(groupId)}>
           <thead>
             <tr>
               <th className="rank">#</th>
@@ -375,7 +417,7 @@ async function IndividualCrosstable({
             {rows.map((row) => (
               <tr key={row.playerId}>
                 <td className="num">{row.rank}</td>
-                <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}>{row.name}</td>
+                <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}><PlayerName id={row.playerId} name={row.name} /></td>
                 <td className="num right" style={{ color: "var(--bg-muted)" }}>
                   {row.rating}
                 </td>
@@ -455,7 +497,7 @@ async function TeamCrosstable({
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }} {...labelledBy(groupId)}>
+        <table className="bg-table" style={{ fontSize: "0.75rem" }} {...labelledBy(groupId)}>
           <thead>
             <tr>
               <th className="rank">#</th>
@@ -516,7 +558,7 @@ function groupHeadingId(groupId: string): string {
  * its count; the page prints the table's title once above the groups.
  * `break-after: avoid` keeps the heading with its table when printed.
  */
-function GroupHeading({
+async function GroupHeading({
   group,
   groupId,
   children,
@@ -525,9 +567,11 @@ function GroupHeading({
   groupId: string;
   children: React.ReactNode;
 }) {
+  // A WAM's groups are bare numbers; other stages name theirs in full.
+  const tp = await getTranslations("player");
   return (
     <h3 className="bg-h3" id={groupHeadingId(groupId)} style={{ marginBottom: 8, breakAfter: "avoid" }}>
-      {group} <span className="count">{children}</span>
+      {/^\d+$/.test(group) ? `${tp("group")} ${group}` : group} <span className="count">{children}</span>
     </h3>
   );
 }
@@ -554,7 +598,7 @@ function ProgressCellView({
       <span style={{ display: "block" }}>
         <StruckText text={text || " "} struck={struck} label={struckLabel} />
       </span>
-      <span style={{ display: "block", fontSize: 10, color: "var(--bg-muted)" }}>{running}</span>
+      <span style={{ display: "block", fontSize: "0.625rem", color: "var(--bg-muted)" }}>{running}</span>
     </>
   );
 }
@@ -595,7 +639,7 @@ async function IndividualProgress({
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }} data-testid="progress-table" {...labelledBy(groupId)}>
+        <table className="bg-table" style={{ fontSize: "0.75rem" }} data-testid="progress-table" {...labelledBy(groupId)}>
           <thead>
             <tr>
               <th scope="col" className="rank">{tr("progressColRank")}</th>
@@ -639,7 +683,7 @@ async function IndividualProgress({
           </tbody>
         </table>
       </div>
-      <p style={{ marginTop: 8, fontSize: 11, color: "var(--bg-muted)" }}>
+      <p style={{ marginTop: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
         {tr("progressLegend", colors)}
       </p>
     </>
@@ -681,7 +725,7 @@ async function TeamProgress({
         </h2>
       )}
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }} data-testid="progress-table" {...labelledBy(groupId)}>
+        <table className="bg-table" style={{ fontSize: "0.75rem" }} data-testid="progress-table" {...labelledBy(groupId)}>
           <thead>
             <tr>
               <th scope="col" className="rank">{tr("progressColRank")}</th>
@@ -732,7 +776,7 @@ async function TeamProgress({
           </tbody>
         </table>
       </div>
-      <p style={{ marginTop: 8, fontSize: 11, color: "var(--bg-muted)" }}>
+      <p style={{ marginTop: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
         {tr("progressTeamLegend")}
       </p>
       <StruckLegend show={teamProgressHasStruck(table)} text={tr("struckLegend")} />
@@ -782,7 +826,7 @@ async function KnockoutProgress({
         </span>
       </h2>
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }} data-testid="knockout-progress-table">
+        <table className="bg-table" style={{ fontSize: "0.75rem" }} data-testid="knockout-progress-table">
           <thead>
             <tr>
               <th scope="col" className="rank">#</th>
@@ -826,7 +870,7 @@ async function KnockoutProgress({
           </tbody>
         </table>
       </div>
-      <p style={{ marginTop: 8, fontSize: 11, color: "var(--bg-muted)" }}>
+      <p style={{ marginTop: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
         {table.team ? tr("progressKoTeamLegend") : tr("progressKoLegend", { white: labels.white, black: labels.black })}
       </p>
     </>

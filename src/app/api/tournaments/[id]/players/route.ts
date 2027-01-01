@@ -1,3 +1,4 @@
+import { deleteSheetsOf } from "@/lib/score-sheets/store";
 import { isTeamSystem } from "@/lib/tournament-types";
 import { NextResponse } from "next/server";
 import { deletePlayerInLineupBlock, lineupRoundsNaming } from "@/lib/league/lineup-delete";
@@ -100,6 +101,7 @@ export const DELETE = route<Params>(
       }, TOURNAMENT_WRITE_TX);
     }
 
+    if (result.count > 0) await deleteSheetsOf(id, "all");
     return NextResponse.json({ count: result.count });
   },
 );

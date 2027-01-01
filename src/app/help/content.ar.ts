@@ -118,7 +118,7 @@ export const contentAr: HelpContent = {
           "content": "في البوّابة، يمكنك رؤية أزواجك، نتائجك، والترتيب الحالي. ابقوا حتى الآن في جميع أنحاء البطولة"
         },
         {
-          "title": "حساب اللاعب (PLAYER)",
+          "title": "حساب اللاعب",
           "content": "التسجيل من أجل البطولة يخلق تلقائياً حساباً بلا كلمة سر لك وقّعْ في / login مَع a وصلة سحرية إلى بريدِكَ الإلكتروني - لا كلمة سرّ ولا أيّ خطوة توقيع منفصلة.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentAr: HelpContent = {
           "title": "إعداد تسلسل المراحل في المعالج",
           "content": "توفر خطوة الكتابة الخاصة بالمعالج بطاقة \"متعددة المراحل\". يظهر بعد ذلك منشئ المرحلة: بطاقة واحدة لكل مرحلة تحتوي على الاسم والنظام وعدد الجولات وكتلة تكوين قابلة للطي، ويمكن إعادة ترتيبها عن طريق السحب والإسقاط. كل بطاقة باستثناء الأخيرة تحمل شريطًا انتقاليًا؛ تم وضع شارة على الأخير باعتباره الترتيب النهائي.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentAr: HelpContent = {
       "title": "المزيد من الأدوات ليوم البطولة",
       "items": [
         {
-          "title": "الاطلاع على بطولات الحكام الآخرين",
-          "content": "باعتبارك حكمًا، يمكنك قراءة كل دورة على المنصة - النظرة العامة واللاعبين والفرق والأزواج والترتيب والتقارير والإعدادات كسطح للعرض فقط، بالإضافة إلى تصدير بيانات TRF وDWZ وExcel. تظل المناطق التي تحتوي على بيانات شخصية أو حساسة مخفية: سجل الأنشطة، وقائمة المتعاونين، والنسخ الاحتياطية، والتسجيلات، وعمليات تسجيل الوصول، والوسائط، والنزاعات. لا يمكنك تغيير أي شيء يتطلب الملكية أو التعاون.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "لوحة تسجيل الحضور وQR",
           "content": "عند تمكين تسجيل الوصول، تقوم لوحة المعلومات بإحصاء عدد اللاعبين المسجلين والمعلقين وإجمالي اللاعبين وتعرض الطريقة لكل إدخال. يقوم \"مسح رمز الاستجابة السريعة\" بالتحقق من وصول اللاعبين من خلال الكاميرا (يتم توقيع الرموز والتحقق منها من جانب الخادم). تعمل ميزة \"وضع علامة على الغائبين غير نشطين\" على وضع علامة على كل لاعب لم يسجل وصوله باعتباره غير نشط دفعة واحدة، لذلك لا يتم إقرانهم.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentAr: HelpContent = {
           "title": "الأدوار والصلاحيات",
           "content": "Five roles, lowest to highest access: VIEWER (reserved for a future arbiter-granted read-only role; cannot be assigned in this release). PLAYER (own players data + read access; can hold multiple linked players rows on behalf of children or trainees). ARBITER (own tournaments + accepted collaborations). ADMIN (all tournaments/events/rating-lists, user management for non-admin-tier roles). SUPER ADMIN (everything above, plus promoting others into the admin tier, access to /api/admin/system, and destructive jobs like supportive-purge). ولا يمكن منح أي ديمين أو السوبر - ADMIN إلا السوبر الحالي.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

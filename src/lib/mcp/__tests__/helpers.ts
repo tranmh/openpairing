@@ -71,7 +71,8 @@ function token(overrides: Partial<McpAuthInfo>): McpAuthInfo {
 /** Token fixtures covering every rung of the B1 tier ladder. */
 export const TOKENS = {
   none: null,
-  player: token({ tokenId: "tok_player", userId: "u_player", role: "PLAYER", scope: "READ_WRITE" }),
+  // Below the `read` tier: only a role the app does not know (every account may run tournaments).
+  player: token({ tokenId: "tok_player", userId: "u_player", role: "UNKNOWN" as never, scope: "READ_WRITE" }),
   arbiterRead: token({ tokenId: "tok_ar", userId: "u_arbiter", role: "ARBITER", scope: "READ" }),
   arbiterWrite: token({ tokenId: "tok_aw", userId: "u_arbiter", role: "ARBITER", scope: "READ_WRITE" }),
   arbiterDestructive: token({

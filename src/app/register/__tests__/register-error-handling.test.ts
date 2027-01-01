@@ -50,27 +50,21 @@ describe("/register — account created but immediate sign-in fails", () => {
   });
 });
 
+it("asks for as many characters as the server (8)", () => {
+  expect(SRC).toMatch(/MIN_PASSWORD_LENGTH = 8;/);
+});
+
 describe("/register — client-side field constraints (framework-enforced)", () => {
   it("name and email are required inputs", () => {
     expect(SRC).toMatch(/id="name"[\s\S]{0,80}required/);
     expect(SRC).toMatch(/id="email"[\s\S]{0,80}type="email"[\s\S]{0,40}required/);
   });
 
-  it("password is required with a 6-character minimum", () => {
-    expect(SRC).toMatch(/id="password"[\s\S]{0,120}minLength=\{6\}/);
+  it("password is required with the 8 characters the server asks for", () => {
+    expect(SRC).toMatch(/id="password"[\s\S]{0,120}minLength=\{MIN_PASSWORD_LENGTH\}/);
   });
 
   it("the submit button is disabled while a request is in flight (prevents double-submit)", () => {
     expect(SRC).toMatch(/disabled=\{loading\}/);
-  });
-});
-
-describe("/register — role selection defaults and payload", () => {
-  it("defaults to the PLAYER role", () => {
-    expect(SRC).toMatch(/useState<["']PLAYER["'] \| ["']ARBITER["']>\(["']PLAYER["']\)/);
-  });
-
-  it("sends the selected role in the registration request body", () => {
-    expect(SRC).toMatch(/body:\s*\{\s*name,\s*email,\s*password,\s*role\s*\}/);
   });
 });

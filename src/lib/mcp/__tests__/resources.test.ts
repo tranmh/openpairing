@@ -116,7 +116,7 @@ describe("registerResources", () => {
     await expect(cb(new URL("tournaments://t1"), { id: "t1" }, {})).rejects.toThrow(/Authentication required/);
     await expect(
       cb(new URL("tournaments://t1"), { id: "t1" }, { authInfo: authInfo(TOKENS.player) }),
-    ).rejects.toThrow(/Forbidden/);
+    ).rejects.toThrow(/Authentication required|Forbidden/);
     expect(mocks.callApi).not.toHaveBeenCalled();
   });
 

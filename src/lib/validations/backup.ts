@@ -50,6 +50,14 @@ const koTournamentFields = {
   koSeedingMethod: z.enum(["BY_RATING", "RANDOM", "MANUAL"]).nullable().optional(),
   koThirdPlaceMatch: z.boolean().nullable().optional(),
   koTotalRounds: z.number().int().nullable().optional(),
+  koDropTogether: z.boolean().optional(),
+  wamGameForm: z.enum(["ROUND_ROBIN", "KNOCKOUT"]).optional(),
+  registrationRequiredFields: z.array(z.string().max(40)).max(20).optional(),
+  registrationMaxPlayers: z.number().int().nullable().optional(),
+  entryFeeTiers: z.string().max(8000).nullable().optional(),
+  organizerAddress: z.string().max(500).nullable().optional(),
+  postalCode: z.string().max(10).nullable().optional(),
+  accommodations: z.string().max(20_000).nullable().optional(),
   koTiebreakPolicy: z.enum(["MANUAL", "ARMAGEDDON", "BLITZ_ARMAGEDDON", "FIDE_FULL"]).nullable().optional(),
   koTiebreakRapidTime: z.string().nullable().optional(),
   koTiebreakBlitzTime: z.string().nullable().optional(),
@@ -58,6 +66,8 @@ const koTournamentFields = {
   koRoundGames: koRoundGamesSchema.nullable().optional(),
   koPlayAllGames: z.boolean().nullable().optional(),
   koAllStartUpper: z.boolean().nullable().optional(),
+  koUpperStartCount: z.number().int().nullable().optional(),
+  koLowerStartCount: z.number().int().nullable().optional(),
   koArmageddonBidding: z.boolean().nullable().optional(),
   koArmageddonMaxSeconds: z.number().int().nullable().optional(),
 };
@@ -231,7 +241,7 @@ const prizeConfigSchema = z.object({
   amount: z.number(),
 }).passthrough();
 
-const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED"] as const;
+const REGISTRATION_STATUSES = ["PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "WAITLISTED"] as const;
 
 const excludedRoundSchema = z.object({
   playerRank: z.number().int().nullable(),
@@ -343,7 +353,7 @@ export const backupSchema = z.object({
     withdrawnAt: z.union([z.string(), z.date()]).nullable().optional(),
     withdrawnReason: z.string().nullable().optional(),
     profileConsent: z.enum(["NONE", "OPT_IN", "OPT_OUT"]).optional(),
-    entryFeeStatus: z.enum(["WAIVED", "PAID", "UNPAID"]).optional(),
+    entryFeeStatus: z.enum(["WAIVED", "PAID", "UNPAID", "REFUNDED"]).optional(),
   }).passthrough()),
   // Swiss subgroups, by name (absent in older backups).
   subgroups: z.array(z.object({ name: z.string() }).passthrough()).optional(),

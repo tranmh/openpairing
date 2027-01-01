@@ -80,7 +80,7 @@ export function ApiTokensTable({ tokens, emptyText, onRevoke, revokingId }: ApiT
                     </span>
                   ) : null}
                 </td>
-                <td style={{ fontFamily: "var(--bg-mono)", fontSize: 12, whiteSpace: "nowrap" }} dir="ltr">
+                <td style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem", whiteSpace: "nowrap" }} dir="ltr">
                   {tok.prefix}…
                 </td>
                 <td style={{ whiteSpace: "nowrap" }}>{t(scopeLabelKey(tok.scope))}</td>

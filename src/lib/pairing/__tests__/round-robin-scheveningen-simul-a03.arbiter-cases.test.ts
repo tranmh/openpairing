@@ -149,7 +149,6 @@ describe("Scheveningen: round count and refusals", () => {
     [3, 0, 1],
     [-1, 3, 1],
     [3, 3, 0],
-    [3, 3, 5],
     [3, 3, 2.5],
   ])("A=%i, B=%i, cycles %s: refused", (a, b, cycles) => {
     expect(() => generateScheveningenSchedule(a, b, cycles)).toThrow();
@@ -194,7 +193,6 @@ describe("simultaneous exhibition: the host against everybody", () => {
     [0, 1],
     [-2, 1],
     [3, 0],
-    [3, 5],
     [3, 1.5],
   ])("%i opponents, cycles %s: refused", (k, cycles) => {
     expect(() => generateSimulSchedule(k, cycles)).toThrow();

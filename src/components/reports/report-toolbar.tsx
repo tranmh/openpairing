@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { hrefWithGroup } from "@/lib/wam/group-href";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,7 @@ export function ReportToolbar({
     if (def?.roundSpecific && completedRounds.length > 0) {
       params.set("round", String(currentRound ?? completedRounds[completedRounds.length - 1]));
     }
-    router.push(`/tournaments/${tournamentId}/reports?${params.toString()}`);
+    router.push(hrefWithGroup(`/tournaments/${tournamentId}/reports?${params.toString()}`, searchParams.get("group")));
   }
 
   function handleDownloadExcel() {
@@ -123,7 +124,7 @@ export function ReportToolbar({
     const params = new URLSearchParams();
     params.set("type", currentType);
     params.set("algorithm", parseOfficialDwzAlgorithm(newAlgorithm));
-    router.push(`/tournaments/${tournamentId}/reports?${params.toString()}`);
+    router.push(hrefWithGroup(`/tournaments/${tournamentId}/reports?${params.toString()}`, searchParams.get("group")));
   }
 
   function handleRoundChange(newRound: string | null) {
@@ -131,7 +132,7 @@ export function ReportToolbar({
     const params = new URLSearchParams();
     params.set("type", currentType);
     params.set("round", newRound);
-    router.push(`/tournaments/${tournamentId}/reports?${params.toString()}`);
+    router.push(hrefWithGroup(`/tournaments/${tournamentId}/reports?${params.toString()}`, searchParams.get("group")));
   }
 
   return (

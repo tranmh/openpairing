@@ -271,7 +271,7 @@ export default async function PublicArbiterPage({
             : t("discovery.tournamentsHeading")}
         </h2>
         {total === 0 ? (
-          <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
             {t("discovery.noTournamentsYet")}
           </p>
         ) : (

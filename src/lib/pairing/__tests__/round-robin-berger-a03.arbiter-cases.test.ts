@@ -398,7 +398,7 @@ describe("round counts and input checks an arbiter can hit", () => {
     expect(() => generateRoundRobinSchedule(n)).toThrow();
   });
 
-  it.each([0, 5, -1, 1.5, Number.NaN])("cycles %s: refused", (cycles) => {
+  it.each([0, -1, 1.5, Number.NaN])("cycles %s: refused", (cycles) => {
     expect(() => generateRoundRobinSchedule(6, cycles)).toThrow();
     expect(() => getRoundRobinRoundCount(6, cycles)).toThrow();
   });

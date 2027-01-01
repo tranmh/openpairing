@@ -12,8 +12,8 @@ function makePlayers(count: number, ratingStart = 2000): WamPlayer[] {
     id: `p${i + 1}`,
     name: `Player ${i + 1}`,
     rating: ratingStart - i * 50,
-    club: `Club ${(i % 3) + 1}`,
-    jokerPoints: 0,
+    club: `Club ${i + 1}`,
+    boost: 0,
   }));
 }
 
@@ -23,22 +23,22 @@ function makePlayersWithClub(
   return specs.map((s) => ({
     ...s,
     name: s.id,
-    jokerPoints: 0,
+    boost: 0,
   }));
 }
 
 describe("calculateEffectiveRating", () => {
-  it("adds joker points to rating", () => {
-    expect(calculateEffectiveRating(1500, 100)).toBe(1600);
+  it("adds the boost to the rating", () => {
+    expect(calculateEffectiveRating({ rating: 1500, boost: 100 })).toBe(1600);
   });
 
-  it("returns rating when joker is 0", () => {
-    expect(calculateEffectiveRating(1800, 0)).toBe(1800);
+  it("returns rating when boost is 0", () => {
+    expect(calculateEffectiveRating({ rating: 1800, boost: 0 })).toBe(1800);
   });
 
-  it("works with any joker value", () => {
-    expect(calculateEffectiveRating(1200, 150)).toBe(1350);
-    expect(calculateEffectiveRating(1200, 200)).toBe(1400);
+  it("works with any boost value", () => {
+    expect(calculateEffectiveRating({ rating: 1200, boost: 150 })).toBe(1350);
+    expect(calculateEffectiveRating({ rating: 1200, boost: 200 })).toBe(1400);
   });
 });
 
@@ -49,10 +49,9 @@ describe("assignPlayersToGroups", () => {
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
 
       expect(result).toHaveLength(2);
-      expect(result[0].groupName).toBe("A");
-      expect(result[0].targetSize).toBe(4);
+      expect(result[0].groupName).toBe("1");
       expect(result[0].playerIds).toEqual(["p1", "p2", "p3", "p4"]);
-      expect(result[1].groupName).toBe("B");
+      expect(result[1].groupName).toBe("2");
       expect(result[1].playerIds).toEqual(["p5", "p6", "p7", "p8"]);
     });
 
@@ -66,15 +65,11 @@ describe("assignPlayersToGroups", () => {
       expect(result[2].playerIds).toEqual(["p9", "p10", "p11", "p12"]);
     });
 
-    it("mixed group sizes: 10 players → [6, 4]", () => {
+    it("mixed group sizes: 10 players → [4, 3, 3]", () => {
       const players = makePlayers(10);
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
 
-      expect(result).toHaveLength(2);
-      expect(result[0].targetSize).toBe(6);
-      expect(result[0].playerIds).toHaveLength(6);
-      expect(result[1].targetSize).toBe(4);
-      expect(result[1].playerIds).toHaveLength(4);
+      expect(result.map((g) => g.playerIds.length)).toEqual([4, 3, 3]);
     });
   });
 
@@ -150,31 +145,31 @@ describe("assignPlayersToGroups", () => {
     });
   });
 
-  describe("joker points affect sorting", () => {
-    it("player with joker moves up in seeding", () => {
+  describe("boost affect sorting", () => {
+    it("player with boost moves up in seeding", () => {
       const players: WamPlayer[] = [
-        { id: "strong", name: "Strong", rating: 2000, club: "A", jokerPoints: 0 },
-        { id: "weak-joker", name: "Weak+Joker", rating: 1700, club: "B", jokerPoints: 150 },
-        { id: "medium1", name: "Medium1", rating: 1900, club: "C", jokerPoints: 0 },
-        { id: "medium2", name: "Medium2", rating: 1800, club: "D", jokerPoints: 0 },
-        { id: "low1", name: "Low1", rating: 1600, club: "E", jokerPoints: 0 },
-        { id: "low2", name: "Low2", rating: 1500, club: "F", jokerPoints: 0 },
-        { id: "low3", name: "Low3", rating: 1400, club: "G", jokerPoints: 0 },
-        { id: "low4", name: "Low4", rating: 1300, club: "H", jokerPoints: 0 },
+        { id: "strong", name: "Strong", rating: 2000, club: "A", boost: 0 },
+        { id: "weak-boost", name: "Weak+Boost", rating: 1700, club: "B", boost: 150 },
+        { id: "medium1", name: "Medium1", rating: 1900, club: "C", boost: 0 },
+        { id: "medium2", name: "Medium2", rating: 1800, club: "D", boost: 0 },
+        { id: "low1", name: "Low1", rating: 1600, club: "E", boost: 0 },
+        { id: "low2", name: "Low2", rating: 1500, club: "F", boost: 0 },
+        { id: "low3", name: "Low3", rating: 1400, club: "G", boost: 0 },
+        { id: "low4", name: "Low4", rating: 1300, club: "H", boost: 0 },
       ];
-      // Effective ratings: strong=2000, medium1=1900, weak-joker=1850, medium2=1800, ...
+      // Effective ratings: strong=2000, medium1=1900, weak-boost=1850, medium2=1800, ...
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
 
-      // weak-joker (eff 1850) should be in group A (top 4 by effective rating)
-      expect(result[0].playerIds).toContain("weak-joker");
+      // weak-boost (eff 1850) should be in group A (top 4 by effective rating)
+      expect(result[0].playerIds).toContain("weak-boost");
     });
 
-    it("joker can make lowest-rated player top seed", () => {
+    it("boost can make lowest-rated player top seed", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 1500, club: "A", jokerPoints: 600 },
-        { id: "p2", name: "P2", rating: 2000, club: "B", jokerPoints: 0 },
-        { id: "p3", name: "P3", rating: 1900, club: "C", jokerPoints: 0 },
-        { id: "p4", name: "P4", rating: 1800, club: "D", jokerPoints: 0 },
+        { id: "p1", name: "P1", rating: 1500, club: "A", boost: 600 },
+        { id: "p2", name: "P2", rating: 2000, club: "B", boost: 0 },
+        { id: "p3", name: "P3", rating: 1900, club: "C", boost: 0 },
+        { id: "p4", name: "P4", rating: 1800, club: "D", boost: 0 },
       ];
       // p1 effective: 2100, p2: 2000, p3: 1900, p4: 1800
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
@@ -184,9 +179,9 @@ describe("assignPlayersToGroups", () => {
 
     it("equal effective ratings preserve original relative order", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 1800, club: "A", jokerPoints: 200 },
-        { id: "p2", name: "P2", rating: 2000, club: "B", jokerPoints: 0 },
-        { id: "p3", name: "P3", rating: 1700, club: "C", jokerPoints: 0 },
+        { id: "p1", name: "P1", rating: 1800, club: "A", boost: 200 },
+        { id: "p2", name: "P2", rating: 2000, club: "B", boost: 0 },
+        { id: "p3", name: "P3", rating: 1700, club: "C", boost: 0 },
       ];
       // p1 eff: 2000, p2 eff: 2000, p3: 1700
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
@@ -194,32 +189,32 @@ describe("assignPlayersToGroups", () => {
       expect(result[0].playerIds).toHaveLength(3);
     });
 
-    it("all players with same joker fall back to rating order", () => {
+    it("all players with same boost fall back to rating order", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 1600, club: "A", jokerPoints: 50 },
-        { id: "p2", name: "P2", rating: 2000, club: "B", jokerPoints: 50 },
-        { id: "p3", name: "P3", rating: 1800, club: "C", jokerPoints: 50 },
-        { id: "p4", name: "P4", rating: 1400, club: "D", jokerPoints: 50 },
-        { id: "p5", name: "P5", rating: 1900, club: "E", jokerPoints: 50 },
-        { id: "p6", name: "P6", rating: 1700, club: "F", jokerPoints: 50 },
-        { id: "p7", name: "P7", rating: 1500, club: "G", jokerPoints: 50 },
-        { id: "p8", name: "P8", rating: 1300, club: "H", jokerPoints: 50 },
+        { id: "p1", name: "P1", rating: 1600, club: "A", boost: 50 },
+        { id: "p2", name: "P2", rating: 2000, club: "B", boost: 50 },
+        { id: "p3", name: "P3", rating: 1800, club: "C", boost: 50 },
+        { id: "p4", name: "P4", rating: 1400, club: "D", boost: 50 },
+        { id: "p5", name: "P5", rating: 1900, club: "E", boost: 50 },
+        { id: "p6", name: "P6", rating: 1700, club: "F", boost: 50 },
+        { id: "p7", name: "P7", rating: 1500, club: "G", boost: 50 },
+        { id: "p8", name: "P8", rating: 1300, club: "H", boost: 50 },
       ];
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
       // Group A should have top 4 by rating: p2(2050), p5(1950), p3(1850), p6(1750)
       expect(result[0].playerIds).toEqual(["p2", "p5", "p3", "p6"]);
     });
 
-    it("joker affects serpentine seeding order", () => {
+    it("boost affects serpentine seeding order", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 2000, club: "A", jokerPoints: 0 },
-        { id: "p2", name: "P2", rating: 1500, club: "B", jokerPoints: 400 },
-        { id: "p3", name: "P3", rating: 1800, club: "C", jokerPoints: 0 },
-        { id: "p4", name: "P4", rating: 1700, club: "D", jokerPoints: 0 },
-        { id: "p5", name: "P5", rating: 1600, club: "E", jokerPoints: 0 },
-        { id: "p6", name: "P6", rating: 1400, club: "F", jokerPoints: 0 },
-        { id: "p7", name: "P7", rating: 1300, club: "G", jokerPoints: 0 },
-        { id: "p8", name: "P8", rating: 1200, club: "H", jokerPoints: 0 },
+        { id: "p1", name: "P1", rating: 2000, club: "A", boost: 0 },
+        { id: "p2", name: "P2", rating: 1500, club: "B", boost: 400 },
+        { id: "p3", name: "P3", rating: 1800, club: "C", boost: 0 },
+        { id: "p4", name: "P4", rating: 1700, club: "D", boost: 0 },
+        { id: "p5", name: "P5", rating: 1600, club: "E", boost: 0 },
+        { id: "p6", name: "P6", rating: 1400, club: "F", boost: 0 },
+        { id: "p7", name: "P7", rating: 1300, club: "G", boost: 0 },
+        { id: "p8", name: "P8", rating: 1200, club: "H", boost: 0 },
       ];
       // Effective: p1=2000, p2=1900, p3=1800, p4=1700, p5=1600, p6=1400, p7=1300, p8=1200
       // Serpentine 2 groups of 4: 1→A, 2→B, 3→B, 4→A, 5→A, 6→B, 7→B, 8→A
@@ -230,9 +225,9 @@ describe("assignPlayersToGroups", () => {
       expect(result[1].playerIds).toContain("p2");
     });
 
-    it("joker 0 for all players behaves like no joker", () => {
-      const withJoker = makePlayers(8);
-      const result = assignPlayersToGroups(withJoker, 4, "SEQUENTIAL");
+    it("boost 0 for all players behaves like no boost", () => {
+      const withBoost = makePlayers(8);
+      const result = assignPlayersToGroups(withBoost, 4, "SEQUENTIAL");
       // Should be sorted purely by rating
       expect(result[0].playerIds).toEqual(["p1", "p2", "p3", "p4"]);
       expect(result[1].playerIds).toEqual(["p5", "p6", "p7", "p8"]);
@@ -240,39 +235,21 @@ describe("assignPlayersToGroups", () => {
   });
 
   describe("group naming", () => {
-    it("names groups A, B, C, ...", () => {
+    it("names groups 1, 2, 3, ...", () => {
       const players = makePlayers(24);
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
 
       expect(result.map((g) => g.groupName)).toEqual([
-        "A", "B", "C", "D", "E", "F",
+        "1", "2", "3", "4", "5", "6",
       ]);
     });
   });
 
   describe("serpentine with mixed group sizes", () => {
-    it("10 players, sizes [6, 4]: respects target sizes", () => {
-      const players = makePlayers(10);
-      const result = assignPlayersToGroups(players, 4, "SERPENTINE");
-
-      expect(result).toHaveLength(2);
-      expect(result[0].targetSize).toBe(6);
-      expect(result[0].playerIds).toHaveLength(6);
-      expect(result[1].targetSize).toBe(4);
-      expect(result[1].playerIds).toHaveLength(4);
-    });
-
-    it("14 players, sizes [6, 4, 4]: respects target sizes", () => {
-      const players = makePlayers(14);
-      const result = assignPlayersToGroups(players, 4, "SERPENTINE");
-
-      expect(result).toHaveLength(3);
-      expect(result[0].targetSize).toBe(6);
-      expect(result[0].playerIds).toHaveLength(6);
-      expect(result[1].targetSize).toBe(4);
-      expect(result[1].playerIds).toHaveLength(4);
-      expect(result[2].targetSize).toBe(4);
-      expect(result[2].playerIds).toHaveLength(4);
+    it("10 and 14 players: the groups keep their sizes", () => {
+      const sizes = (n: number) => assignPlayersToGroups(makePlayers(n), 4, "SERPENTINE").map((g) => g.playerIds.length);
+      expect(sizes(10)).toEqual([4, 3, 3]);
+      expect(sizes(14)).toEqual([4, 4, 3, 3]);
     });
 
     it("all players are assigned exactly once", () => {
@@ -305,31 +282,31 @@ describe("assignPlayersToGroups", () => {
     });
   });
 
-  describe("joker points acceptance", () => {
-    it("accepts arbitrary joker values", () => {
+  describe("boost acceptance", () => {
+    it("accepts arbitrary boost values", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 2000, club: "A", jokerPoints: 0 },
-        { id: "p2", name: "P2", rating: 1900, club: "B", jokerPoints: 25 },
-        { id: "p3", name: "P3", rating: 1800, club: "C", jokerPoints: 75 },
-        { id: "p4", name: "P4", rating: 1700, club: "D", jokerPoints: 200 },
+        { id: "p1", name: "P1", rating: 2000, club: "A", boost: 0 },
+        { id: "p2", name: "P2", rating: 1900, club: "B", boost: 25 },
+        { id: "p3", name: "P3", rating: 1800, club: "C", boost: 75 },
+        { id: "p4", name: "P4", rating: 1700, club: "D", boost: 200 },
       ];
       expect(() => assignPlayersToGroups(players, 4, "SEQUENTIAL")).not.toThrow();
     });
 
-    it("accepts fractional joker values", () => {
+    it("accepts fractional boost values", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 2000, club: "A", jokerPoints: 33.5 },
-        { id: "p2", name: "P2", rating: 1900, club: "B", jokerPoints: 0 },
-        { id: "p3", name: "P3", rating: 1800, club: "C", jokerPoints: 0 },
+        { id: "p1", name: "P1", rating: 2000, club: "A", boost: 33.5 },
+        { id: "p2", name: "P2", rating: 1900, club: "B", boost: 0 },
+        { id: "p3", name: "P3", rating: 1800, club: "C", boost: 0 },
       ];
       expect(() => assignPlayersToGroups(players, 4, "SEQUENTIAL")).not.toThrow();
     });
 
-    it("accepts very large joker values", () => {
+    it("accepts very large boost values", () => {
       const players: WamPlayer[] = [
-        { id: "p1", name: "P1", rating: 1000, club: "A", jokerPoints: 1000 },
-        { id: "p2", name: "P2", rating: 1900, club: "B", jokerPoints: 0 },
-        { id: "p3", name: "P3", rating: 1800, club: "C", jokerPoints: 0 },
+        { id: "p1", name: "P1", rating: 1000, club: "A", boost: 1000 },
+        { id: "p2", name: "P2", rating: 1900, club: "B", boost: 0 },
+        { id: "p3", name: "P3", rating: 1800, club: "C", boost: 0 },
       ];
       const result = assignPlayersToGroups(players, 4, "SEQUENTIAL");
       // p1 effective 2000 > p2 1900 > p3 1800
@@ -368,7 +345,6 @@ describe("detectClubConflicts", () => {
     const groups: GroupAssignment[] = [
       {
         groupName: "A",
-        targetSize: 4,
         playerIds: ["p1", "p2", "p3", "p4"],
       },
     ];
@@ -390,7 +366,6 @@ describe("detectClubConflicts", () => {
     const groups: GroupAssignment[] = [
       {
         groupName: "A",
-        targetSize: 4,
         playerIds: ["p1", "p2", "p3", "p4"],
       },
     ];
@@ -406,8 +381,8 @@ describe("detectClubConflicts", () => {
 
   it("detects conflicts in multiple groups", () => {
     const groups: GroupAssignment[] = [
-      { groupName: "A", targetSize: 4, playerIds: ["p1", "p2", "p3", "p4"] },
-      { groupName: "B", targetSize: 4, playerIds: ["p5", "p6", "p7", "p8"] },
+      { groupName: "A", playerIds: ["p1", "p2", "p3", "p4"] },
+      { groupName: "B", playerIds: ["p5", "p6", "p7", "p8"] },
     ];
     const players = makePlayersWithClub([
       { id: "p1", rating: 2000, club: "Same" },
@@ -428,13 +403,13 @@ describe("detectClubConflicts", () => {
 
   it("handles players with no club (null/empty)", () => {
     const groups: GroupAssignment[] = [
-      { groupName: "A", targetSize: 4, playerIds: ["p1", "p2", "p3", "p4"] },
+      { groupName: "A", playerIds: ["p1", "p2", "p3", "p4"] },
     ];
     const players: WamPlayer[] = [
-      { id: "p1", name: "P1", rating: 2000, club: "", jokerPoints: 0 },
-      { id: "p2", name: "P2", rating: 1900, club: "", jokerPoints: 0 },
-      { id: "p3", name: "P3", rating: 1800, club: "Club", jokerPoints: 0 },
-      { id: "p4", name: "P4", rating: 1700, club: "Club", jokerPoints: 0 },
+      { id: "p1", name: "P1", rating: 2000, club: "", boost: 0 },
+      { id: "p2", name: "P2", rating: 1900, club: "", boost: 0 },
+      { id: "p3", name: "P3", rating: 1800, club: "Club", boost: 0 },
+      { id: "p4", name: "P4", rating: 1700, club: "Club", boost: 0 },
     ];
 
     const conflicts = detectClubConflicts(groups, players);
@@ -445,8 +420,8 @@ describe("detectClubConflicts", () => {
 
   it("all players from same club → all groups flagged", () => {
     const groups: GroupAssignment[] = [
-      { groupName: "A", targetSize: 4, playerIds: ["p1", "p2", "p3", "p4"] },
-      { groupName: "B", targetSize: 4, playerIds: ["p5", "p6", "p7", "p8"] },
+      { groupName: "A", playerIds: ["p1", "p2", "p3", "p4"] },
+      { groupName: "B", playerIds: ["p5", "p6", "p7", "p8"] },
     ];
     const players = makePlayersWithClub(
       Array.from({ length: 8 }, (_, i) => ({

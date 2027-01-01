@@ -6,7 +6,7 @@ import { ArrowLeftRight } from "lucide-react";
 import { buildKoRoundLabel } from "@/lib/knockout";
 import { roundKeyOf, treeSections } from "@/lib/knockout/diagram-layout";
 import type { BracketView, MatchView } from "@/lib/knockout/match-view";
-import { BracketDiagram, DoubleBracketDiagram } from "./bracket-diagram";
+import { BracketDiagram, DoubleBracketDiagram, PlayerSides } from "./bracket-diagram";
 
 /** How this browser looks at one bracket: the rounds left out, the halves changed over. */
 interface TreeView {
@@ -73,9 +73,12 @@ export function BracketTree({
   bracket,
   tournamentId,
   onSelect,
+  players = false,
 }: {
   bracket: BracketView;
   tournamentId: string;
+  /** The sides are players of this tournament: their names open their statistics. */
+  players?: boolean;
   onSelect?: (match: MatchView) => void;
 }) {
   const t = useTranslations("knockout");
@@ -104,7 +107,7 @@ export function BracketTree({
   const twoSided = trees.some((tree) => tree.twoSided);
 
   return (
-    <>
+    <PlayerSides.Provider value={players}>
       {(rounds.length > 1 || twoSided) && (
         <div className="ko-tree-tools print:hidden">
           {rounds.length > 1 && (
@@ -156,6 +159,6 @@ export function BracketTree({
           />
         </section>
       ))}
-    </>
+    </PlayerSides.Provider>
   );
 }

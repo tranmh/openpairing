@@ -1245,8 +1245,7 @@ export const contentCa: HelpContent = {
           "title": "Creació de la canalització a l'assistent",
           "content": "El pas de tipus de l'assistent ofereix una targeta 'Multietapa'. Aleshores apareix el creador d'etapes: una targeta per etapa amb nom, sistema, nombre de rondes i un bloc de configuració plegable, que es poden reordenar arrossegant. Totes les targetes excepte l'última porten una franja de transició; l'última porta la insígnia de classificació final.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentCa: HelpContent = {
       "title": "Més eines per al Dia del Torneig",
       "items": [
         {
-          "title": "Lectura de tornejos d'altres àrbitres",
-          "content": "Com a àrbitre, podeu llegir tots els tornejos a la plataforma: visió general, jugadors, equips, aparellaments, classificacions, informes i la configuració com a superfície només de visualització, a més de les exportacions de dades TRF, DWZ i Excel. Les àrees amb dades personals o sensibles romanen amagades: registre d'activitats, llista de col·laboradors, còpies de seguretat, registres, registres, mitjans i disputes. No pots canviar res, això requereix la propietat o la col·laboració.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Tauler de registre d'entrada & QR",
           "content": "Quan el registre d'arribada està activat, el tauler compta els jugadors registrats, pendents i totals i mostra el mètode de cada registre. 'Escaneja el codi QR' registra els jugadors amb la càmera (els codis estan signats i es verifiquen al servidor). 'Marca els absents com a inactius' marca d'un sol cop com a inactius tots els jugadors que no han registrat l'arribada, de manera que no s'aparellen.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentCa: HelpContent = {
           "title": "Rols i permisos",
           "content": "Cinc rols, de menys a més accés: VIEWER (reservat per a un futur rol de només lectura atorgat per l'àrbitre; no es pot assignar en aquesta versió). PLAYER (dades pròpies de jugador + accés de lectura; pot tenir diverses fitxes de jugador vinculades en nom d'infants o alumnes). ARBITER (tornejos propis + col·laboracions acceptades). ADMIN (tots els tornejos/esdeveniments/llistes de puntuació, gestió d'usuaris dels rols que no són d'administració). SUPER_ADMIN (tot l'anterior, a més de promoure altres usuaris al nivell d'administració, accés a /api/admin/system i tasques destructives com backup-purge). Només un SUPER_ADMIN existent pot atorgar ADMIN o SUPER_ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

@@ -39,7 +39,7 @@ export function MapCanvas({ points }: { points: MapTournament[] }) {
       />
       <MarkerClusterGroup chunkedLoading>
         {points.map((p) => (
-          <Marker key={p.id} position={[p.lat, p.lng]} icon={iconFor(p)}>
+          <Marker key={p.id} title={p.name} position={[p.lat, p.lng]} icon={iconFor(p)}>
             <Popup>
               <strong>{p.name}</strong>
               <br />

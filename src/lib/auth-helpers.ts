@@ -6,16 +6,16 @@ import { resolveApiSession, type ResolvedApiToken } from "@/lib/api-token/sessio
 import type { UserRole } from "@/generated/prisma/enums";
 import { checkoutGuardResponse, eventCheckoutGuardResponse, localSyncGuardResponse, type CheckoutColumns } from "@/lib/offline/checkout-guard";
 import { isTeamSystem } from "@/lib/tournament-types";
-import { isLineupDivision } from "@/lib/league/lineup-mode";
 
 export type PermissionLevel = "OWNER" | "FULL" | "OPERATIONS";
 
 /**
- * Read-tier access level. Strict superset of PermissionLevel: "READ_ONLY" is
- * what a foreign ARBITER gets on a tournament they neither own nor
- * collaborate on. Deliberately NOT part of PermissionLevel, so a READ_ONLY
- * value can never reach the mutation gates
- * (requireConfigPermission / requireOwnerPermission) without a type error.
+ * Read-tier access level. Strict superset of PermissionLevel. No account gets
+ * "READ_ONLY" any more: it was the arbiters' view of every foreign tournament
+ * (docs/plans/one-account.md). The value stays, so that the reading surfaces
+ * keep failing closed. Deliberately NOT part of PermissionLevel: it can never
+ * reach the mutation gates (requireConfigPermission / requireOwnerPermission)
+ * without a type error.
  */
 export type TournamentReadAccess = PermissionLevel | "READ_ONLY";
 
@@ -102,34 +102,19 @@ export function permissionFromParts(
   return collaboratorPermission;
 }
 
-/**
- * The columns the read tier needs of a tournament besides its owner: a
- * league-mode division is closed to the foreign-arbiter tier (see
- * `readAccessFromPermission`).
- */
-export const READ_ACCESS_TOURNAMENT_SELECT = { createdById: true, type: true, leagueLineups: true } as const;
-export type ReadAccessTournament = { type?: string; leagueLineups?: boolean | null };
+/** The columns the read tier needs of a tournament. */
+export const READ_ACCESS_TOURNAMENT_SELECT = { createdById: true } as const;
 
 /**
- * Pure read-tier rule on top of a permission: a foreign ARBITER is READ_ONLY
- * — except on a league-mode division (team leagues, final review B2). Any
- * account can register as ARBITER, and a captain of one team holding such an
- * account would read the other team's lineup before submitting his own, the
- * captain results held back until approval, the director's internal remarks
- * and the squad players materialised from a one-sided lineup. A foreign
- * arbiter sees such a division through its public pages only; a collaborator
- * the director invited keeps his permission.
+ * Pure read-tier rule on top of a permission: the tournament's owner, its
+ * collaborators and the admin tier read its dashboard, nobody else. Everyone
+ * else has its public pages.
  */
 export function readAccessFromPermission(
   role: string,
   permission: PermissionLevel | null,
-  tournament: ReadAccessTournament = {},
 ): TournamentReadAccess | null {
-  if (!canManageTournaments(role)) return null;
-  if (permission) return permission;
-  if (role !== "ARBITER") return null;
-  if (tournament.type !== undefined && isLineupDivision({ type: tournament.type, leagueLineups: tournament.leagueLineups })) return null;
-  return "READ_ONLY";
+  return canManageTournaments(role) ? permission : null;
 }
 
 /**
@@ -157,10 +142,8 @@ export async function checkTournamentPermission(
 }
 
 /**
- * Read-tier check: like checkTournamentPermission, but a foreign ARBITER
- * (no ownership, no collaborator row) gets "READ_ONLY" instead of null —
- * every arbiter may view every tournament. PLAYER/VIEWER/unknown roles
- * still get null.
+ * Read-tier check of the GET routes and dashboard pages: who may read a
+ * tournament's dashboard (`readAccessFromPermission`).
  *
  * NEVER use this (or its API wrapper requireTournamentReadAccess) to
  * authorize a mutation — mutating routes keep requireTournamentAccess.
@@ -170,13 +153,11 @@ export async function checkTournamentReadAccess(
   userId: string,
   tournamentId: string,
   tournamentCreatedById: string,
-  tournament: ReadAccessTournament = {},
 ): Promise<TournamentReadAccess | null> {
-  if (!canManageTournaments(role)) return null;
-  const permission = await checkTournamentPermission(
-    role, userId, tournamentId, tournamentCreatedById,
+  return readAccessFromPermission(
+    role,
+    await checkTournamentPermission(role, userId, tournamentId, tournamentCreatedById),
   );
-  return readAccessFromPermission(role, permission, tournament);
 }
 
 /**
@@ -257,24 +238,20 @@ export async function requireSuperAdmin() {
 }
 
 /**
- * Authorize an API route that may be called by an ARBITER, ADMIN, or
- * SUPER_ADMIN. Used for global tournament-management actions that exist
+ * Authorize an API route open to every signed-in account that may run
+ * tournaments (`canManageTournaments`: all of them). Used for global tournament-management actions that exist
  * outside a single tournament's ownership scope (e.g. POST /api/tournaments
  * to create a new tournament). Inside an existing tournament, prefer
  * requireTournamentAccess which also enforces collaborator/owner rules.
  *
- * Allow-list semantics (default-deny): any role that is not in the allow
- * list — including PLAYER, VIEWER, and any future/stale role string — is
- * rejected with 403. The previous default-allow check
- * (`if role === "PLAYER" return 403`) silently let VIEWER through when the
- * role was added later.
+ * Default-deny: an unknown role string is rejected with 403.
  */
 export async function requireArbiterOrAdmin() {
   const authResult = await requireAuth();
   if ("error" in authResult) return { error: authResult.error };
 
   const { role } = authResult.user;
-  if (role !== "ARBITER" && role !== "ADMIN" && role !== "SUPER_ADMIN") {
+  if (!canManageTournaments(role)) {
     const te = await getTranslations("apiError");
     return { error: NextResponse.json({ error: te("forbidden") }, { status: 403 }) };
   }
@@ -288,7 +265,7 @@ export async function requireArbiterOrAdmin() {
  *
  * MUTATION GUARD — never grant READ_ONLY here. Every POST/PUT/PATCH/DELETE
  * handler treats a non-error return as authorization to write, so this
- * function must keep returning a 403 for foreign arbiters. Read access for
+ * function must keep returning a 403 for foreign accounts. Read access for
  * GET handlers lives in requireTournamentReadAccess below; do not "unify"
  * the two.
  *
@@ -367,8 +344,8 @@ export async function requireTournamentAccess(
 
 /**
  * Authorization check for GET-only tournament API routes. Mirrors
- * requireTournamentAccess (401 stale-JWT, 403 non-manage roles, 404 missing
- * tournament) but grants foreign arbiters "READ_ONLY" instead of a 403.
+ * requireTournamentAccess (401 stale-JWT, 403 without a grant on this
+ * tournament, 404 missing tournament), without the checkout lock of a write.
  *
  * The success shape deliberately uses `access` (TournamentReadAccess), not
  * `permission` (PermissionLevel): a mutating handler accidentally switched to
@@ -402,7 +379,7 @@ export async function requireTournamentReadAccess(tournamentId: string): Promise
   }
 
   const access = await checkTournamentReadAccess(
-    user.role, session.user.id, tournamentId, tournament.createdById, tournament,
+    user.role, session.user.id, tournamentId, tournament.createdById,
   );
 
   if (!access) {
@@ -813,9 +790,6 @@ export async function assertEventAttachable(
   const checkedOut = checkoutGuardResponse(eventId, event);
   if (checkedOut) return (await checkedOut) ?? null;
   if (role === "ADMIN" || role === "SUPER_ADMIN") return null;
-  // VIEWER/PLAYER (or any non-manage role) cannot attach even if the
-  // event happens to be tied to their userId — they couldn't have
-  // created it in the first place.
   if (!canManageTournaments(role)) {
     return NextResponse.json(
       { error: te("eventNotOwned") },

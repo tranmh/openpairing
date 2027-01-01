@@ -52,7 +52,6 @@ export const POST = route<Params>(
       );
     }
 
-    // Verify the user exists and is an ARBITER or ADMIN
     const user = await db.user.findUnique({
       where: { id: userId },
       select: { id: true, role: true, name: true, email: true },
@@ -62,9 +61,7 @@ export const POST = route<Params>(
       return NextResponse.json({ error: tApi("userNotFound") }, { status: 404 });
     }
 
-    // A collaborator below the manage tier could never pass
-    // requireTournamentAccess anyway — reject at add time so the owner
-    // gets a clear error instead of a dead collaborator row.
+    // Any account can be an arbiter here; only an unknown role is refused.
     if (!canManageTournaments(user.role)) {
       return NextResponse.json(
         { error: tApi("onlyArbitersAsCollaborators") },

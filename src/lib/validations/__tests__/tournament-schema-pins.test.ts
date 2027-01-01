@@ -186,9 +186,9 @@ describe("tournamentFormSchema — numeric and slug boundaries", () => {
     ).toBe(false);
   });
 
-  it("replays 1..4 (Scheveningen/RR)", () => {
-    expect(tournamentFormSchema.safeParse({ ...base, replays: 4 }).success).toBe(true);
-    expect(tournamentFormSchema.safeParse({ ...base, replays: 5 }).success).toBe(false);
+  it("replays: any whole number from 1 (technical bound 1000)", () => {
+    expect(tournamentFormSchema.safeParse({ ...base, replays: 10 }).success).toBe(true);
+    expect(tournamentFormSchema.safeParse({ ...base, replays: 1001 }).success).toBe(false);
     expect(tournamentFormSchema.safeParse({ ...base, replays: 0 }).success).toBe(false);
   });
 
@@ -231,7 +231,7 @@ describe("tournamentDefaults", () => {
     expect(tournamentDefaults.koTiebreakPolicy).toBe("BLITZ_ARMAGEDDON");
     expect(tournamentDefaults.unratedHandling).toBe("ESTIMATE_REQUIRED");
     expect(tournamentDefaults.autoBackup).toBe(true);
-    expect(tournamentDefaults.registrationOpen).toBe(false);
+    expect(tournamentDefaults.registrationOpen).toBe(true);
   });
 
   it("prizeSplitMethod accepts all three methods (batch 09 deferral closed)", () => {

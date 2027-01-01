@@ -136,7 +136,7 @@ describe("role gate (real requireArbiterOrAdmin)", () => {
     expect(res.body).toEqual({ error: "unauthorized" });
   });
 
-  test.each(["PLAYER", "VIEWER"])("%s → 403 forbidden, nothing created", async (role) => {
+  test.each(["UNKNOWN"])("%s → 403 forbidden, nothing created", async (role) => {
     loginAs(role);
     const res = await callPost(VALID_BODY);
     expect(res.status).toBe(403);

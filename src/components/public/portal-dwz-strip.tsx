@@ -30,7 +30,7 @@ export function PortalDwzStrip({ ratingOld, ratingNew, delta, isProvisional, rou
           style={{ color: "var(--bg-muted)" }}
         />
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 13, fontWeight: 500 }}>{t("currentRating")}</div>
+          <div style={{ fontSize: "0.8125rem", fontWeight: 500 }}>{t("currentRating")}</div>
           <div
             style={{
               display: "flex",
@@ -41,13 +41,13 @@ export function PortalDwzStrip({ ratingOld, ratingNew, delta, isProvisional, rou
           >
             <span
               className="mono"
-              style={{ fontSize: 18 }}
+              style={{ fontSize: "1.125rem" }}
             >
               {ratingOld} → {ratingNew}
             </span>
             <span
               style={{
-                fontSize: 15,
+                fontSize: "0.9375rem",
                 fontWeight: 600,
                 color,
               }}
@@ -60,7 +60,7 @@ export function PortalDwzStrip({ ratingOld, ratingNew, delta, isProvisional, rou
             <div
               style={{
                 marginTop: 6,
-                fontSize: 11,
+                fontSize: "0.6875rem",
                 color: "var(--bg-muted)",
               }}
             >

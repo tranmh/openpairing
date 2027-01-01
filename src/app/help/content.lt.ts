@@ -118,7 +118,7 @@ export const contentLt: HelpContent = {
           "content": "Portale matote savo poras, rezultatus ir dabartinę vietą turnyrinėje lentelėje. Būkite informuoti viso turnyro metu."
         },
         {
-          "title": "Žaidėjo paskyra (PLAYER)",
+          "title": "Žaidėjo paskyra",
           "content": "Registruojant turnyro automatiškai sukuria bevertį PLAYER sąskaitą jums. Prisijungti / prisijungti su magija nuoroda į savo el. laišką - be slaptažodžio ir be atskiro ženklinimo žingsnis.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentLt: HelpContent = {
           "title": "Etapų sekos kūrimas vedlyje",
           "content": "Vedlio tipo žingsnis siūlo „daugiapakopę“ kortelę. Tada pasirodo scenos kūrėjas: viena kortelė kiekviename etape su pavadinimu, sistema, raundų skaičiumi ir sulankstomu konfigūracijos bloku, kurį galima pertvarkyti vilkdami ir numesdami. Kiekviena kortelė, išskyrus paskutinę, turi pereinamąją juostelę; paskutinis pažymėtas kaip galutinis reitingas.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentLt: HelpContent = {
       "title": "Daugiau įrankių turnyro dienai",
       "items": [
         {
-          "title": "Kitų teisėjų turnyrų peržiūra",
-          "content": "Kaip arbitras galite skaityti kiekvieną platformoje esantį turnyrą – apžvalgą, žaidėjus, komandas, poras, turnyrines lenteles, ataskaitas ir nustatymus kaip tik peržiūros paviršių, taip pat TRF, DWZ ir Excel duomenų eksportavimą. Sritys su asmeniniais arba neskelbtinais duomenimis lieka paslėptos: veiklos žurnalas, bendradarbių sąrašas, atsarginės kopijos, registracija, registracija, žiniasklaida ir ginčai. Nieko pakeisti negalite – tam reikia nuosavybės ar bendradarbiavimo.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Atvykimo patvirtinimo skydelis ir QR",
           "content": "Kai registracija įjungta, prietaisų skydelyje skaičiuojami užsiregistravę, laukiantys žaidėjai ir bendras žaidėjų skaičius bei rodomas kiekvieno įrašo metodas. „Nuskaityti QR kodą“ tikrina žaidėjus per kamerą (kodai pasirašomi ir patvirtinami serverio pusėje). „Pažymėti neatvykusius neaktyvius“ pažymi kiekvieną žaidėją, kuris neužsiregistravo, kaip neaktyvų iš karto, todėl jie nėra suporuoti.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentLt: HelpContent = {
           "title": "Vaidmenys ir leidimai",
           "content": "Penki vaidmenys, žemiausias iki aukščiausio: VIEWER (rezervuota būsimam vienašališkam vaidmeniui; negali būti paskirtas šiame leidime). PLAYER (nuosavi žaidėjo duomenys + skaityti prieigą; gali turėti keletą susijusių žaidėjo eilutes vaikų ar stažuotojų vardu). ARBITER (nuosavi turnyrai + pripažintas bendradarbiavimas). ADMIN (visi turnyrai / renginiai / reitingai, vartotojų valdymas ne-adminedier vaidmenis). SUPER _ ADMIN (viskas aukščiau, plius skatinti kitus į admin pakopos, prieiga / api / admin / sistema, ir destruktyvus darbas, pavyzdžiui, backup-purge). Tik esamas SUPER _ ADMIN gali suteikti ADMIN arba SUPER _ ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

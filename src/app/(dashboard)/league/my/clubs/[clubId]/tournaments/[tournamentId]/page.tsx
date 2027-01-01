@@ -34,7 +34,7 @@ export default async function ClubTournamentPage({ params, searchParams }: { par
   const [snapshot, standings, manage] = await Promise.all([
     event.held ? null : getPairingsSnapshot(tournamentId, wanted, { everyStage: true }),
     event.held || isKnockoutTournament(event.type) ? null : loadPrintStandings(tournamentId),
-    checkTournamentReadAccess(access.role, access.userId, tournamentId, event.createdById, event),
+    checkTournamentReadAccess(access.role, access.userId, tournamentId, event.createdById),
   ]);
   const tc = await getTranslations("common");
   const tk = await getTranslations("kiosk");

@@ -10,7 +10,7 @@ import { safeRedirectPath } from "@/lib/url/post-login";
 import { route } from "@/lib/api/route";
 
 /**
- * Phase C: passwordless PLAYER auth — verify a USER_AUTH magic link, mint a
+ * Phase C: passwordless sign-in — verify a USER_AUTH magic link, mint a
  * NextAuth-compatible JWT, set the session cookie, and redirect to /me.
  *
  * The JWT is encoded with `next-auth/jwt`'s `encode()` so it's
@@ -40,7 +40,7 @@ export const GET = route(
 
     const user = await db.user.findUnique({
       where: { email: verified.email },
-      select: { id: true, email: true, name: true, role: true },
+      select: { id: true, email: true, name: true, role: true, mustChangePassword: true },
     });
     if (!user) {
       // Token was valid but the User has been deleted — treat as expired.
@@ -57,6 +57,7 @@ export const GET = route(
         email: user.email,
         name: user.name,
         role: user.role,
+        mustChangePassword: user.mustChangePassword,
       });
     } catch (err) {
       return errorResponse(500, ta("serverNotConfigured"), {

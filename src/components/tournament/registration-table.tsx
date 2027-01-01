@@ -19,6 +19,12 @@ interface Registration {
   playerData: Record<string, unknown>;
   rejectionNote: string | null;
   createdAt: string;
+  /** The mail about a place that came up: FAILED = the player does not know yet. */
+  promotionMail?: string | null;
+  /** NAME_DIFFERS or UNCHECKED: for the arbiter to look at. */
+  fideCheck?: string | null;
+  /** The account that made the registration. */
+  registeredBy?: { name: string } | null;
   player: { id: string; name: string; startingRank: number } | null;
 }
 
@@ -33,9 +39,13 @@ const statusTagVariant: Record<string, string> = {
   PENDING: "warn",
   APPROVED: "ok",
   REJECTED: "err",
+  WITHDRAWN: "muted",
+  WAITLISTED: "warn",
 };
 
-type FilterStatus = "ALL" | "PENDING" | "APPROVED" | "REJECTED";
+const STATUS_KEY = { ALL: "filterAll", PENDING: "pending", APPROVED: "approved", REJECTED: "rejected", WITHDRAWN: "withdrawn", WAITLISTED: "waitlisted" } as const;
+
+type FilterStatus = keyof typeof STATUS_KEY;
 
 export function RegistrationTable({
   registrations,
@@ -128,12 +138,14 @@ export function RegistrationTable({
     }
   }
 
-  const filters: FilterStatus[] = ["ALL", "PENDING", "APPROVED", "REJECTED"];
+  const filters: FilterStatus[] = ["ALL", "PENDING", "APPROVED", "REJECTED", "WITHDRAWN", "WAITLISTED"];
   const counts = {
     ALL: registrations.length,
     PENDING: registrations.filter((r) => r.status === "PENDING").length,
     APPROVED: registrations.filter((r) => r.status === "APPROVED").length,
     REJECTED: registrations.filter((r) => r.status === "REJECTED").length,
+    WITHDRAWN: registrations.filter((r) => r.status === "WITHDRAWN").length,
+    WAITLISTED: registrations.filter((r) => r.status === "WAITLISTED").length,
   };
 
   return (
@@ -150,7 +162,7 @@ export function RegistrationTable({
             className={`bg-chip${filter === f ? " on" : ""}`}
             onClick={() => setFilter(f)}
           >
-            {f} <span className="n">{counts[f]}</span>
+            {t(STATUS_KEY[f])} <span className="n">{counts[f]}</span>
           </button>
         ))}
         <HelpHint text={th("registrations.filter")} />
@@ -167,7 +179,7 @@ export function RegistrationTable({
             padding: "8px 14px",
           }}
         >
-          <span style={{ fontSize: 12 }}>
+          <span style={{ fontSize: "0.75rem" }}>
             {tc("selected", { count: selected.size })}
           </span>
           <HelpHint text={th("registrations.bulkApprove")} />
@@ -234,6 +246,19 @@ export function RegistrationTable({
                 </td>
                 <td style={{ fontWeight: 500, whiteSpace: "nowrap" }}>
                   {reg.playerData.name as string}
+                  {(reg.fideCheck === "NAME_DIFFERS" || reg.fideCheck === "UNCHECKED") && (
+                    <div data-testid="fide-check" style={{ fontWeight: 400, fontSize: "0.6875rem", whiteSpace: "normal", color: "var(--bg-err)" }}>
+                      {t("fideCheck")} {reg.playerData.fideId as string}: {t(reg.fideCheck === "UNCHECKED" ? "fideUnchecked" : "fideNameDiffers")}
+                    </div>
+                  )}
+                  {(reg.promotionMail === "FAILED" || reg.promotionMail === "PENDING") && (
+                    <div data-testid="promotion-mail" style={{ fontWeight: 400, fontSize: "0.6875rem", whiteSpace: "normal", color: "var(--bg-err)" }}>
+                      {t("promotionMailFailed", { email: reg.email })}
+                    </div>
+                  )}
+                  {reg.registeredBy && reg.registeredBy.name !== reg.playerData.name && (
+                    <div style={{ fontWeight: 400, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>{t("registeredByName", { name: reg.registeredBy.name })}</div>
+                  )}
                 </td>
                 <td
                   className="hidden md:table-cell print:table-cell"
@@ -250,7 +275,7 @@ export function RegistrationTable({
                 {isSchoolTournament && <td>{(reg.playerData.klassenstufe as string) || "—"}</td>}
                 <td className="center">
                   <span className={`bg-tag ${statusTagVariant[reg.status] ?? "muted"}`}>
-                    {reg.status}
+                    {t(STATUS_KEY[reg.status as FilterStatus])}
                   </span>
                 </td>
                 <td
@@ -260,9 +285,9 @@ export function RegistrationTable({
                   {format.date(reg.createdAt)}
                 </td>
                 <td className="right print:hidden">
-                  {reg.status === "PENDING" && (
+                  {(reg.status === "PENDING" || reg.status === "WAITLISTED") && (
                     <div style={{ display: "inline-flex", gap: 4 }}>
-                      <button
+                      {reg.status === "PENDING" && <button
                         type="button"
                         className="bg-btn acc sm"
                         disabled={loading}
@@ -270,7 +295,7 @@ export function RegistrationTable({
                         aria-label={tc("approve")}
                       >
                         <Check className="h-3 w-3" />
-                      </button>
+                      </button>}
                       <button
                         type="button"
                         className="bg-btn danger sm"

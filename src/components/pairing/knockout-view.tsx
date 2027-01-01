@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import type { ApiResult } from "@/lib/client/api-fetch";
 import { buildKoRoundLabel, resolveKoTotalRounds } from "@/lib/knockout";
 import { knockoutFinalTable } from "@/lib/knockout/final-table";
-import { bracketView, matchViews, supersededGames } from "@/lib/knockout/match-view";
+import { bracketView, matchViews, supersededGames, type MatchView } from "@/lib/knockout/match-view";
+import { groupTrees, type GroupTree } from "@/lib/wam/group-bracket";
 import { koGamesOfRound, type KoGamesConfig } from "@/lib/knockout/round-games";
 import type { BiddingGame } from "@/lib/knockout/armageddon-bids";
 import { FinalPlaces } from "@/components/knockout/final-places";
@@ -98,6 +99,8 @@ interface KnockoutViewProps {
   koRules?: KoGamesConfig;
   /** `tournament.koGrandFinalMode` (the final table). */
   grandFinalMode?: "SINGLE_FINAL" | "BRACKET_RESET" | null;
+  /** `tournament.koDropTogether` */
+  dropTogether?: boolean;
   /** The Armageddon games whose colours are bid for, by pairing id; empty while bidding is off. */
   bidding?: Readonly<Record<string, BiddingGame>>;
   /**
@@ -144,6 +147,8 @@ interface KnockoutViewProps {
   splitStart?: boolean;
   /** `tournament.koThirdPlaceMatch`: the bracket shows its box from the start. */
   thirdPlaceMatch?: boolean;
+  /** A WAM whose groups play a knockout each: a tree per group. `pending`: the trees before the first round is paired. */
+  groups?: { fields: readonly { label: string; playerIds: readonly string[] }[]; selected: string | null; pending: readonly GroupTree[] };
   /** Player id → fixed board (individual brackets). */
   fixedBoards?: FixedBoardMap;
   /**
@@ -152,6 +157,9 @@ interface KnockoutViewProps {
    */
   isTestCopy?: boolean;
 }
+
+/** A match of the group: one of its players sits in it. */
+const isOfGroup = (m: MatchView, group: { playerIds: readonly string[] }) => [m.a?.id, m.b?.id].some((id) => id !== undefined && group.playerIds.includes(id));
 
 export function KnockoutView({
   tournamentId,
@@ -162,6 +170,7 @@ export function KnockoutView({
   activeEntrantCount = 0,
   koRules = { koGamesPerMatch: 1 },
   grandFinalMode = null,
+  dropTogether = false,
   bidding = {},
   teamResultEntry,
   chess960 = null,
@@ -173,12 +182,14 @@ export function KnockoutView({
   doubleElimination = false,
   splitStart = false,
   thirdPlaceMatch = false,
+  groups,
   fixedBoards = {},
   isTestCopy = false,
 }: KnockoutViewProps) {
   const t = useTranslations("pairing");
   const tk = useTranslations("knockout");
   const tf = useTranslations("fideMode");
+  const tp = useTranslations("player");
   const router = useRouter();
   // Rounds are never edited locally, so they're read straight from the prop
   // (always fresh after router.refresh()).
@@ -486,8 +497,13 @@ export function KnockoutView({
   // One view of the matches for the bracket, the dialog and the round list
   // (src/lib/knockout/match-view.ts), from the results as shown here.
   const matchRounds = koMatchRounds(rounds, (roundId) => pairingsMap.get(roundId) ?? []);
-  const bracket = bracketView(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch, playAll });
-  const places = knockoutFinalTable(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch });
+  const bracket = bracketView(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch, dropTogether, playAll });
+  const trees = groups
+    ? (matchRounds.length === 0 ? groups.pending : groupTrees(matchRounds, groups.fields, { koThirdPlaceMatch: thirdPlaceMatch, koPlayAllGames: playAll ?? false })).filter(
+        (tree) => groups.selected === null || tree.label === groups.selected,
+      )
+    : null;
+  const places = trees ? null : knockoutFinalTable(matchRounds, { koTotalRounds: totalKoRounds, doubleElimination, grandFinalMode, thirdPlaceMatch, dropTogether });
   // A round and its tiebreak sub-rounds are one tab, the final and the match
   // for third place too. A team round keeps its
   // own: its boards are entered round by round in the embedded view.
@@ -516,21 +532,26 @@ export function KnockoutView({
     bracket.double
       ? (bracket.sections.flatMap((s) => s.columns).find((c) => c.roundNumbers.includes(chain[0].roundNumber))?.matches ?? [])
       : matchViews(chain, { playAll });
-  const roundMatches = selectedRound
+  const selectedGroup = groups?.fields.find((g) => g.label === groups.selected);
+  const roundMatchesOfAll = selectedRound
     ? isTeam
       ? matchViews(matchChainOf(matchRounds, selectedRound.roundNumber), { playAll })
       : tabOf(selectedRound.roundNumber).flatMap((chain) => matchesOfRound(chain))
     : [];
-  // Double elimination: which bracket a match belongs to.
-  const roundGroups =
-    selectedRound && bracket.double && !isTeam
+  const roundMatches = selectedGroup ? roundMatchesOfAll.filter((m) => isOfGroup(m, selectedGroup)) : roundMatchesOfAll;
+  // Double elimination: which bracket a match belongs to. Group brackets: the group.
+  const roundGroups = trees
+    ? groups!.fields.map((g) => ({ label: `${tp("group")} ${g.label}`, first: roundMatches.find((m) => isOfGroup(m, g))?.key }))
+    : selectedRound && bracket.double && !isTeam
       ? tabOf(selectedRound.roundNumber).map((chain) => ({ label: labelOf(chain[0]), first: matchesOfRound(chain)[0]?.key }))
       : undefined;
   const [openMatchKey, setOpenMatchKey] = useState<string | null>(null);
   const openMatch =
     openMatchKey === null
       ? null
-      : (bracket.sections.flatMap((s) => s.columns.flatMap((c) => c.matches)).find((m) => m.key === openMatchKey) ?? null);
+      : (trees ?? [{ label: "", bracket }])
+          .flatMap((tree) => tree.bracket.sections.flatMap((s) => s.columns.flatMap((c) => c.matches)).map((m) => ({ key: tree.label + m.key, match: m })))
+          .find((m) => m.key === openMatchKey)?.match ?? null;
   const roundStatus = (roundNumber: number) => rounds.find((r) => r.roundNumber === roundNumber)?.status;
   const moveTable = (roundNumber: number, pairingId: string, board: number) =>
     saveGame(() => moveBoard(tournamentId, roundNumber, pairingId, board), t("board.failed"));
@@ -688,13 +709,13 @@ export function KnockoutView({
       ? upcomingMatches(bracket)
       : null;
   // A round made by hand: whenever every block it meets can be accepted.
-  const canCreateManual = manualRoundAllowed(readiness, canGenerateNext);
+  const canCreateManual = !groups && manualRoundAllowed(readiness, canGenerateNext);
   // The match editor works on a PAIRED round of players (teams: the embedded
   // team view), and on a round under way — its matches with a result stay
   // locked (final review of docs/plans/arbiter-flexibility.md, finding 5).
   // Not a tiebreak sub-round: its games belong to the parent match's slot.
   const editableRounds =
-    readOnly || isTeam || editor.open
+    readOnly || isTeam || groups || editor.open
       ? []
       : headRounds.filter((r) => (r.status === "PAIRED" || r.status === "IN_PROGRESS") && !r.koTiebreakStage);
 
@@ -841,8 +862,23 @@ export function KnockoutView({
       {/* View-switcher tabs styled as Board Grid tabs */}
       <KoViewTabs view={view} onViewChange={setView} />
 
-      {view === "bracket" && (
+      {view === "bracket" &&
+        trees?.map((tree) => (
+          <section key={tree.label} data-testid="group-tree">
+            <h3 className="bg-h3" style={{ marginBottom: 8 }}>
+              {tp("group")} {tree.label}
+            </h3>
+            <KoBracketPanel players bracket={tree.bracket} tournamentId={tournamentId} onSelect={matchRounds.length === 0 ? undefined : (match) => setOpenMatchKey(tree.label + match.key)} />
+            {tree.places && (
+              <div className="bg-form-card ko-panel" style={{ marginTop: 8, marginBottom: 0 }}>
+                <FinalPlaces places={tree.places} players />
+              </div>
+            )}
+          </section>
+        ))}
+      {view === "bracket" && !trees && (
         <KoBracketPanel
+          players={!isTeam}
           bracket={bracket}
           tournamentId={tournamentId}
           onSelect={(match) => {
@@ -916,7 +952,7 @@ export function KnockoutView({
       {/* Under the bracket: the tree stays the first thing to see, also after the end. */}
       {places && (
         <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
-          <FinalPlaces places={places} />
+          <FinalPlaces places={places} players={!isTeam} />
         </div>
       )}
     </div>

@@ -67,12 +67,12 @@ export function TeamRoundTabs({
               </Badge>
             </span>
             {roundSystems[r.roundNumber] && (
-              <span className="text-[10px] opacity-80" data-testid="round-pairing-system">
+              <span className="text-[0.625rem] opacity-80" data-testid="round-pairing-system">
                 {tType(roundSystems[r.roundNumber])}
               </span>
             )}
             {scheduleMap?.[r.roundNumber] && (
-              <span className="text-[10px] font-normal opacity-70">
+              <span className="text-[0.625rem] font-normal opacity-70">
                 {format.instantDayMonth(scheduleMap[r.roundNumber])}
               </span>
             )}

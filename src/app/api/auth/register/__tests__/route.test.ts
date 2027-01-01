@@ -12,7 +12,7 @@ vi.mock("next/server", () => ({
 vi.mock("@/lib/db", () => ({
   db: {
     user: {
-      findUnique: vi.fn(),
+      findFirst: vi.fn(),
       create: vi.fn(),
       count: vi.fn(),
     },
@@ -38,7 +38,7 @@ vi.mock("@/lib/rate-limit", () => ({
 import { db } from "@/lib/db";
 import { notifyUserRegistered } from "@/lib/notify/notify-user-registered";
 
-const mockFindUnique = vi.mocked(db.user.findUnique);
+const mockFindFirst = vi.mocked(db.user.findFirst);
 const mockCreate = vi.mocked(db.user.create);
 const mockCount = vi.mocked(db.user.count);
 const mockNotify = vi.mocked(notifyUserRegistered);
@@ -48,7 +48,7 @@ const env = process.env as Record<string, string | undefined>;
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mockFindUnique.mockResolvedValue(null);
+  mockFindFirst.mockResolvedValue(null);
   mockCreate.mockResolvedValue({ id: "u-1" } as never);
   mockCount.mockResolvedValue(7);
   mockConsume.mockResolvedValue({ allowed: true, retryAfterMs: 0 });
@@ -94,99 +94,31 @@ describe("POST /api/auth/register", () => {
     expect(mockNotify).toHaveBeenCalledWith({
       name: "Alice",
       email: "alice@example.com",
-      role: "PLAYER",
       totalUsers: 7,
     });
   });
 
-  test("defaults to PLAYER role when `role` is omitted from the request body", async () => {
+  test.each([undefined, "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN", "SUPERUSER"])(
+    "one kind of account: a role in the body (%s) is ignored",
+    async (role) => {
+      const { POST } = await import("../route");
+      const res = (await POST(
+        fakeRequest({ body: { name: "Eve", email: "eve@example.com", password: "Pass1234", role } }),
+      )) as unknown as { status: number };
+      expect(res.status).toBe(201);
+      expect(mockCreate.mock.calls[0]?.[0].data.role).toBe("ARBITER");
+    },
+  );
+
+  test("stores the address in lower case and finds an existing account in any spelling", async () => {
     const { POST } = await import("../route");
-    await POST(
-      fakeRequest({
-        body: { name: "Eve", email: "eve@example.com", password: "Pass1234" },
-      }),
-    );
-
-    expect(mockCreate).toHaveBeenCalledTimes(1);
-    const createArgs = mockCreate.mock.calls[0]?.[0] as { data: { role?: string } };
-    expect(createArgs.data.role).toBe("PLAYER");
-  });
-
-  test("persists role=PLAYER when explicitly submitted", async () => {
-    const { POST } = await import("../route");
-    await POST(
-      fakeRequest({
-        body: {
-          name: "Phil Player",
-          email: "phil@example.com",
-          password: "Pass1234",
-          role: "PLAYER",
-        },
-      }),
-    );
-    const createArgs = mockCreate.mock.calls[0]?.[0] as { data: { role?: string } };
-    expect(createArgs.data.role).toBe("PLAYER");
-    expect(mockNotify).toHaveBeenCalledWith(
-      expect.objectContaining({ role: "PLAYER" }),
-    );
-  });
-
-  test("persists role=ARBITER when explicitly submitted", async () => {
-    const { POST } = await import("../route");
-    await POST(
-      fakeRequest({
-        body: {
-          name: "Anna Arbiter",
-          email: "anna@example.com",
-          password: "Pass1234",
-          role: "ARBITER",
-        },
-      }),
-    );
-    const createArgs = mockCreate.mock.calls[0]?.[0] as { data: { role?: string } };
-    expect(createArgs.data.role).toBe("ARBITER");
-    expect(mockNotify).toHaveBeenCalledWith(
-      expect.objectContaining({ role: "ARBITER" }),
-    );
-  });
-
-  test("rejects ADMIN with 400 — anonymous registrants must not self-grant admin", async () => {
-    const { POST } = await import("../route");
-    const res = (await POST(
-      fakeRequest({
-        body: {
-          name: "Evil",
-          email: "evil@example.com",
-          password: "Pass1234",
-          role: "ADMIN",
-        },
-      }),
-    )) as unknown as { status: number };
-
-    expect(res.status).toBe(400);
-    expect(mockCreate).not.toHaveBeenCalled();
-    expect(mockNotify).not.toHaveBeenCalled();
-  });
-
-  test("rejects a garbage role string with 400", async () => {
-    const { POST } = await import("../route");
-    const res = (await POST(
-      fakeRequest({
-        body: {
-          name: "Garbage",
-          email: "g@example.com",
-          password: "Pass1234",
-          role: "SUPERUSER",
-        },
-      }),
-    )) as unknown as { status: number };
-
-    expect(res.status).toBe(400);
-    expect(mockCreate).not.toHaveBeenCalled();
+    await POST(fakeRequest({ body: { name: "Eve", email: " Eve@Example.com ", password: "Pass1234" } }));
+    expect(mockCreate.mock.calls[0]?.[0].data.email).toBe("eve@example.com");
+    expect(mockFindFirst.mock.calls[0]?.[0]?.where).toEqual({ email: { equals: "eve@example.com", mode: "insensitive" } });
   });
 
   test("returns 409 and does NOT notify when email already exists", async () => {
-    mockFindUnique.mockResolvedValueOnce({ id: "existing" } as never);
+    mockFindFirst.mockResolvedValueOnce({ id: "existing" } as never);
     const { POST } = await import("../route");
     const res = (await POST(
       fakeRequest({
@@ -253,10 +185,10 @@ describe("POST /api/auth/register", () => {
   });
 
   test("returns 409 (not 500) when create loses a unique-email race (P2002)", async () => {
-    // Concurrent same-email signups: both pass the findUnique pre-check,
+    // Concurrent same-email signups: both pass the pre-check,
     // one create wins, the loser throws P2002. Must map to the same 409
     // the pre-check returns — never an uncaught 500.
-    mockFindUnique.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce(null);
     mockCreate.mockRejectedValueOnce({ code: "P2002" });
 
     const { POST } = await import("../route");
@@ -271,7 +203,7 @@ describe("POST /api/auth/register", () => {
   });
 
   test("non-unique-violation create errors become a 500, not a 409 (no blanket swallow)", async () => {
-    mockFindUnique.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce(null);
     mockCreate.mockRejectedValueOnce(new Error("connection lost"));
     vi.spyOn(console, "error").mockImplementation(() => {});
 

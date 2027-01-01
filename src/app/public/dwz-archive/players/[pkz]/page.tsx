@@ -66,7 +66,7 @@ export default async function DwzArchivePlayerPage({ params }: PageProps) {
           style={{
             marginLeft: 10,
             padding: "1px 6px",
-            fontSize: 12,
+            fontSize: "0.75rem",
             fontWeight: 400,
             border: "1px solid var(--bg-rule2, #999)",
             color: "var(--bg-muted, #555)",

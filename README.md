@@ -30,17 +30,11 @@ This repository is a snapshot mirror: development happens in a private repositor
 - **Interfaces**: a REST API with personal API tokens and an [MCP server](docs/mcp-endpoint.md) at `/api/mcp`.
 - **Languages**: 31 locales; German is the default.
 
-### Roles
+### Accounts and rights
 
-| Role | Access |
-|---|---|
-| `VIEWER` | Reserved, not used yet |
-| `PLAYER` | Own player records; one account can hold several profiles (parents, trainers) |
-| `ARBITER` | Own tournaments and accepted collaborations; read-only view of other tournaments, except league divisions |
-| `ADMIN` | All tournaments, and management of users below the admin roles |
-| `SUPER_ADMIN` | Everything `ADMIN` can do, plus promoting admins and the system administration |
+There is one kind of account: everyone can play and run their own tournaments. Rights apply per tournament: its creator directs it and can add other accounts as arbiters; nobody else can change it. `ADMIN` (all tournaments, user management) and `SUPER_ADMIN` (additionally promoting admins and the system administration) come on top.
 
-Details: [docs/plans/role-separation.md](docs/plans/role-separation.md).
+Details: [docs/plans/one-account.md](docs/plans/one-account.md).
 
 ### Kiosk mode
 
@@ -53,6 +47,17 @@ Open `/public/kiosk/<slug>/setup` (no login) to configure a full-screen display 
 - Java, only for the JaVaFo engine
 
 `npm run install-bbp` downloads a prebuilt bbpPairings binary; upstream provides them for Linux and Windows on x86.
+
+## Trying it out locally, without Docker
+
+```bash
+npm ci
+npx prisma generate
+npm run install-bbp           # pairing program, into bin/
+npm run dev:local             # http://localhost:3000
+```
+
+This starts the app in development mode on its own embedded database in `.local-dev/`, with test accounts. No mail is sent: links appear in the terminal. Sign in as `leitung@test.local`, `schiedsrichter@test.local`, `anna@test.local` or `admin@test.local`, password `Testtest123!`.
 
 ## Development set-up
 

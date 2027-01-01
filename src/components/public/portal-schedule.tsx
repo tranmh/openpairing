@@ -34,7 +34,7 @@ export function PortalSchedule({ schedule, locale }: Props) {
         <CalendarDays className="h-5 w-5" aria-hidden="true" />
         {t("title")}
       </h2>
-      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: 13 }}>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: "0.8125rem" }}>
         {schedule.map((s, idx) => {
           const d = new Date(s.dateTime);
           return (

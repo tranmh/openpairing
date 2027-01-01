@@ -26,6 +26,7 @@ downloads
 # re-sync the production admin's password to the developer's local one at
 # every start.
 admin.yml
+.local-dev
 *.pem
 backups
 storage

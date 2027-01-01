@@ -86,11 +86,14 @@ export const PUT = route<Params>(
       });
       for (const s of validated.schedules) {
         const dateTime = new Date(s.dateTime);
-        if (kept.get(s.roundNumber) === dateTime.getTime()) continue;
+        // The form knows minutes; a round started by the clock (seconds) keeps its start.
+        const old = kept.get(s.roundNumber);
+        if (old !== undefined && Math.floor(old / 60_000) * 60_000 === dateTime.getTime()) continue;
+        if (old === dateTime.getTime()) continue;
         await tx.roundSchedule.upsert({
           where: { tournamentId_roundNumber: { tournamentId: id, roundNumber: s.roundNumber } },
           create: { tournamentId: id, roundNumber: s.roundNumber, dateTime },
-          update: { dateTime },
+          update: { dateTime, pausedAt: null },
         });
       }
       await logAudit(

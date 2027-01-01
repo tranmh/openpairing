@@ -14,7 +14,7 @@ export default async function ImpressumPage() {
 
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <article
         style={{
           maxWidth: 780,
@@ -22,7 +22,7 @@ export default async function ImpressumPage() {
           padding: "40px 32px 64px",
         }}
       >
-        <h1 className="bg-h1" style={{ fontSize: 32 }}>
+        <h1 className="bg-h1" style={{ fontSize: "2rem" }}>
           {t("title")}
         </h1>
 
@@ -52,7 +52,7 @@ export default async function ImpressumPage() {
         </h2>
         <address
           style={{
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.7,
             fontStyle: "normal",
           }}
@@ -71,7 +71,7 @@ export default async function ImpressumPage() {
         </h2>
         <div
           style={{
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.7,
           }}
         >
@@ -95,35 +95,35 @@ export default async function ImpressumPage() {
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("responsibleHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t("responsibleNote")}
         </p>
 
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("liabilityHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t("liabilityContent")}
         </p>
 
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("linksHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t("linksContent")}
         </p>
 
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("copyrightHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t("copyrightContent")}
         </p>
 
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("disputeHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t.rich("disputeContent", {
             a: (chunks) => (
               <a
@@ -144,7 +144,7 @@ export default async function ImpressumPage() {
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("licenseHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t.rich("licenseContent", {
             source: SOURCE_CODE_LABEL,
             a: (chunks) => (
@@ -166,7 +166,7 @@ export default async function ImpressumPage() {
         <h2 className="bg-h3" style={{ margin: "28px 0 12px" }}>
           {t("softwareLiabilityHeading")}
         </h2>
-        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: 13, margin: 0 }}>
+        <p style={{ color: "var(--bg-ink2)", lineHeight: 1.6, fontSize: "0.8125rem", margin: 0 }}>
           {t("softwareLiabilityContent")}
         </p>
       </article>

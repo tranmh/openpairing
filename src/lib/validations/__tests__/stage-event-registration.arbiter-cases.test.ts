@@ -86,7 +86,8 @@ describe("stage create / update / builder", () => {
   it.each([
     [{ rounds: 0 }, true], // derived
     [{ rounds: 99 }, true],
-    [{ rounds: 100 }, false],
+    [{ rounds: 100 }, true], // a round robin of many cycles
+    [{ rounds: 10_000 }, false],
     [{ rounds: -1 }, false],
     [{ name: "   " }, false],
     [{ name: "x".repeat(200) }, true],

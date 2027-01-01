@@ -1,6 +1,10 @@
 import { z } from "zod";
+import { ACCOUNT_ROLE } from "@/lib/roles";
 
-/** Every assignable user role (mirrors the Prisma `UserRole` enum). */
+/**
+ * The roles a client may name. PLAYER and VIEWER are former names of the
+ * ordinary account (docs/plans/one-account.md): accepted, stored as ARBITER.
+ */
 export const ADMIN_ASSIGNABLE_ROLES = [
   "ADMIN",
   "ARBITER",
@@ -8,6 +12,11 @@ export const ADMIN_ASSIGNABLE_ROLES = [
   "SUPER_ADMIN",
   "VIEWER",
 ] as const;
+
+/** The role as stored: the former names of the ordinary account become ACCOUNT_ROLE. */
+export function storedRole(role: (typeof ADMIN_ASSIGNABLE_ROLES)[number]) {
+  return role === "PLAYER" || role === "VIEWER" ? ACCOUNT_ROLE : role;
+}
 
 /**
  * Body for `POST /api/admin/users` (MCP `create_user`). Granting an

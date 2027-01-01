@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { GameResult } from "@/generated/prisma/client";
 import type { DwzHistoryPayload } from "@/lib/dwz/loader";
+import type { PlayerCard } from "@/lib/player-card";
+import { PlayerCardBody } from "@/components/pairing/player-card-body";
 import { firstDwzNeedsPoints, needsMoreFirstDwzGames } from "@/lib/dwz/calculator";
 import { RatingPreviewCell } from "./rating-preview-cell";
 import {
@@ -42,10 +44,13 @@ function resultLabel(
 
 export async function PlayerDetailView({
   payload,
+  card,
   backHref,
   headerAction,
 }: {
   payload: DwzHistoryPayload;
+  /** The player's figures and games over all stages. */
+  card?: PlayerCard | null;
   backHref: string;
   /** Extra control beside the back link (the public page's "Notify me" bell). */
   headerAction?: React.ReactNode;
@@ -172,6 +177,13 @@ export async function PlayerDetailView({
           />
         </div>
       </div>
+
+      {card && (
+        <section className="space-y-3" data-testid="player-statistics">
+          <h2 className="text-lg font-semibold">{(await getTranslations("playerCard"))("title")}</h2>
+          <PlayerCardBody card={card} />
+        </section>
+      )}
 
       {chartSections.filter(Boolean)}
 

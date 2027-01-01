@@ -61,7 +61,8 @@ export async function planKnockoutRound(ctx: RoundGenerationContext): Promise<Pl
   const { id, tournament, activeStage, stageSystem, isMultiStage, nextRoundNumber } = ctx;
 
   const isTeamKo = isSystem(stageSystem, "KNOCKOUT_TEAM");
-  const isDoubleElim = tournament.koBracketFormat === "DOUBLE_ELIMINATION";
+  // A group plays single elimination.
+  const isDoubleElim = !ctx.groupKnockout && tournament.koBracketFormat === "DOUBLE_ELIMINATION";
 
   if (isTeamKo && isDoubleElim) {
     // The prelude answers it first (explainGenerationBlockers); kept for a

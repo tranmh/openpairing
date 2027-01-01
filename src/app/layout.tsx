@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
@@ -14,6 +15,7 @@ import {
   BRAND_TITLE_TEMPLATE,
   BRAND_TITLE_DEFAULT,
 } from "@/lib/metadata/page-title";
+import { readingAttributes, SYSTEM_CONTRAST_SCRIPT } from "@/lib/reading";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -72,6 +74,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const store = await cookies();
 
   // Self-hosted Umami analytics (cookie-less; docs/plans/traffic-analytics.md).
   // Read at request time on the server — deliberately NOT NEXT_PUBLIC_*: the
@@ -86,9 +89,13 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
+      {...readingAttributes((name) => store.get(name)?.value)}
+      // The script below may set the contrast before React starts.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: SYSTEM_CONTRAST_SCRIPT }} />
         <NextIntlClientProvider messages={messages}>
           <ImpersonationBanner />
           {/* `<main>` provides the page-level landmark every accessibility

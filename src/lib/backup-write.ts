@@ -355,6 +355,7 @@ export function planBackupRows(
   // Registrations: the player / team they became (null while pending).
   for (const raw of asArray(data.registrations)) {
     const row: Row = { ...columns(raw, REGISTRATION_BACKUP_FIELDS), id: makeId(raw), tournamentId, playerId: player(raw.playerRank) ?? null };
+    if (typeof row.registeredByUserId === "string" && !ctx.existingUserIds.has(row.registeredByUserId)) row.registeredByUserId = null;
     if (!ctx.sameTournament && "playerData" in row) row.playerData = withoutUserLink(row.playerData);
     plan.registration.push(row);
   }
@@ -585,8 +586,8 @@ export async function existingUserIds(
   if (!sameTournament) return new Set();
   const ids = [
     ...new Set(
-      asArray(data.players)
-        .map((p) => p.userId)
+      [...asArray(data.players).map((p) => p.userId), ...asArray(data.registrations).map((r) => r.registeredByUserId)]
+
         .filter((id): id is string => typeof id === "string"),
     ),
   ];

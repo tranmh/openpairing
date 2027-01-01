@@ -21,6 +21,7 @@ export interface FinalTableOptions {
   doubleElimination: boolean;
   grandFinalMode?: "SINGLE_FINAL" | "BRACKET_RESET" | null;
   thirdPlaceMatch: boolean;
+  dropTogether?: boolean;
 }
 
 /** The places, best first; null while a match is open or still to come. */

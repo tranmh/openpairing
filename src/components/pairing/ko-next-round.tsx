@@ -32,7 +32,7 @@ export function KoNextRound({
       <div style={{ flex: "1 1 240px" }}>
         <p style={{ fontWeight: 600, margin: 0 }}>{t("next.title")}</p>
         {matches.length > 0 && (
-          <p style={{ fontSize: 13, color: "var(--bg-muted)", margin: "2px 0 0" }}>
+          <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", margin: "2px 0 0" }}>
             {matches.map((m) => `${m.a} – ${m.b}`).join(" · ")}
           </p>
         )}

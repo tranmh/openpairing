@@ -1,3 +1,4 @@
+import { loadPlayerCard } from "@/lib/player-card";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -59,18 +60,21 @@ export default async function PublicPlayerDetailPage({
 
   const basePath = `/public/tournaments/${tournament.publicSlug ?? tournament.id}`;
   return (
-    <PlayerDetailView
-      payload={payload}
-      backHref={basePath}
-      headerAction={
-        pushEnabled() ? (
-          <FollowPlayerLink
-            playerPagePath={`${basePath}/players/${playerId}`}
-            playerId={playerId}
-            playerName={payload.player.name}
-          />
-        ) : undefined
-      }
-    />
+    <div className="mx-auto w-full max-w-6xl" style={{ padding: "24px 32px" }}>
+      <PlayerDetailView
+        payload={payload}
+        card={await loadPlayerCard(tournament.id, playerId, { publicView: true })}
+        backHref={basePath}
+        headerAction={
+          pushEnabled() ? (
+            <FollowPlayerLink
+              playerPagePath={`${basePath}/players/${playerId}`}
+              playerId={playerId}
+              playerName={payload.player.name}
+            />
+          ) : undefined
+        }
+      />
+    </div>
   );
 }

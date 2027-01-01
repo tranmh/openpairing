@@ -118,7 +118,7 @@ export const contentIt: HelpContent = {
           "content": "Nel portale, è possibile vedere i vostri abbinamenti, risultati e classifica attuale. Resta aggiornato in tutto il torneo."
         },
         {
-          "title": "Account giocatore (PLAYER)",
+          "title": "Account giocatore",
           "content": "Registrarsi per un torneo crea automaticamente un account PLAYER senza password per te. Accedi a /login con un link magico alla tua e-mail: nessuna password e nessun passaggio di iscrizione separato.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentIt: HelpContent = {
           "title": "Creare la sequenza di fasi nella procedura guidata",
           "content": "Il passaggio di tipo della procedura guidata offre una scheda \"A più fasi\". Viene quindi visualizzato il generatore di livelli: una carta per livello con nome, sistema, numero di turni e un blocco di configurazione comprimibile, riordinabile tramite trascinamento. Ogni carta tranne l'ultima porta una striscia di transizione; l'ultimo viene targato come classifica finale.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentIt: HelpContent = {
       "title": "Altri strumenti per il giorno del torneo",
       "items": [
         {
-          "title": "Consultare i tornei di altri arbitri",
-          "content": "In qualità di arbitro puoi leggere ogni torneo sulla piattaforma: panoramica, giocatori, squadre, abbinamenti, classifiche, report e impostazioni come superficie di sola visualizzazione, oltre alle esportazioni di dati TRF, DWZ ed Excel. Le aree con dati personali o sensibili rimangono nascoste: registro attività, elenco collaboratori, backup, registrazioni, check-in, media e controversie. Non puoi cambiare nulla, ciò richiede proprietà o collaborazione.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Pannello di check-in e QR",
           "content": "Quando il check-in è abilitato, la dashboard conta i giocatori registrati, in sospeso e totali e mostra il metodo per voce. \"Scansiona codice QR\" controlla i giocatori attraverso la fotocamera (i codici sono firmati e verificati lato server). 'Segna gli assenti come inattivi' contrassegna tutti i giocatori che non hanno effettuato il check-in come inattivi in ​​una volta sola, quindi non vengono abbinati.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentIt: HelpContent = {
           "title": "Ruoli e permessi",
           "content": "Cinque ruoli, il più basso al più alto accesso: VIEWER (riservato per un futuro ruolo di sola lettura arbitro-granted; non può essere assegnato in questa versione). PLAYER (dati del giocatore + accesso di lettura; può contenere più righe di giocatore collegate per conto di bambini o tirocinanti). ARBITER (campioni propri + collaborazioni accettate). ADMIN (tutti i tornei/events/rating-list, gestione utente per ruoli non-admin-tier). SUPER ADMIN (tutto sopra, oltre a promuovere altri nel livello di amministrazione, l'accesso a /api/admin/system, e lavori distruttivi come il backup-purge). Solo una SUPER ADMIN esistente può concedere ADMIN o SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

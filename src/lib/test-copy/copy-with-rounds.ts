@@ -36,7 +36,7 @@ type Tx = Prisma.TransactionClient;
 
 const SOURCE_INCLUDE = {
   subgroups: { orderBy: { createdAt: "asc" } },
-  players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }] },
+  players: { orderBy: [{ startingRank: "asc" }, { createdAt: "asc" }], omit: { wamRatingBoost: false } },
   teams: {
     orderBy: { startingRank: "asc" },
     // The squad snapshot (left out of whole-row reads, src/lib/db.ts) is copied.

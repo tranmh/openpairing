@@ -1,11 +1,14 @@
 import { db } from "@/lib/db";
+import { LIVE_ROUND_STATUS, liveRounds } from "@/lib/standings/live-rounds";
 import { calculateWamGroupStandings } from "./standings";
 import { getRoundCount } from "./pairing";
 import type { StandingsResult } from "@/lib/tiebreak/types";
 import { SCHEDULED_ROUND_INCLUDE, toCreditRound } from "@/lib/tiebreak/withdrawal-cutoffs";
 import { unplayedCreditCutoffs } from "@/lib/tiebreak/withdrawal";
-import { isBracketSystem } from "@/lib/tournament-types";
+import { isBracketSystem, isSystem } from "@/lib/tournament-types";
 import { groupWamPlayers } from "@/lib/wam/group-order";
+import { isGroupKnockout } from "./game-form";
+import { groupKnockoutStandings } from "./group-knockout-standings";
 
 export interface WamGroupStandingsEntry {
   groupName: string;
@@ -59,8 +62,10 @@ export function isWamGroupRound(round: {
   pairingSystem?: string | null;
   wamPhase?: string | null;
   stage?: { pairingSystem: string } | null;
-}): boolean {
+}, groupKnockout = false): boolean {
   if (round.wamPhase && round.wamPhase !== "GROUP") return false;
+  // The groups play a knockout each (`wam/game-form.ts`): bracket rounds of the WAM stage itself.
+  if (groupKnockout && round.stage && isSystem(round.stage.pairingSystem, "WAM")) return true;
   const system = round.pairingSystem ?? round.stage?.pairingSystem ?? null;
   return !isBracketSystem(system);
 }
@@ -68,6 +73,8 @@ export function isWamGroupRound(round: {
 export interface WamStandingsOptions {
   /** Fold the group rounds up to this round number only (stage standings "after round n"). */
   upToRound?: number;
+  /** With the results of rounds not completed yet (`standings/live-rounds.ts`). */
+  live?: boolean;
 }
 
 export async function calculateWamStandings(
@@ -78,6 +85,8 @@ export async function calculateWamStandings(
     where: { id: tournamentId },
     select: {
       pointsForBye: true,
+      type: true,
+      wamGameForm: true,
     },
   });
   if (!tournament) throw new Error("Tournament not found");
@@ -104,8 +113,8 @@ export async function calculateWamStandings(
   const tiebreakTypes = tiebreakConfigs.map((c) => c.tiebreakType);
 
   // Load completed rounds with pairings
-  const dbRounds = await db.round.findMany({
-    where: { tournamentId, status: "COMPLETED" },
+  const readRounds = await db.round.findMany({
+    where: { tournamentId, status: options.live ? LIVE_ROUND_STATUS : "COMPLETED" },
     orderBy: { roundNumber: "asc" },
     include: {
       ...SCHEDULED_ROUND_INCLUDE,
@@ -114,12 +123,21 @@ export async function calculateWamStandings(
           whitePlayerId: true,
           blackPlayerId: true,
           result: true,
+          koBracketSlot: true,
+          koMatchNumber: true,
         },
       },
     },
   });
 
-  const groupRounds = dbRounds.filter(isWamGroupRound).map((r) => ({
+  const dbRounds = options.live ? liveRounds(readRounds) : readRounds;
+
+  if (isGroupKnockout(tournament)) {
+    const bracket = dbRounds.filter((r) => isWamGroupRound(r, true) && (options.upToRound === undefined || r.roundNumber <= options.upToRound));
+    return groupKnockoutStandings(dbPlayers, bracket);
+  }
+
+  const groupRounds = dbRounds.filter((r) => isWamGroupRound(r)).map((r) => ({
     roundNumber: r.roundNumber,
     // A group-phase round is scheduled: a withdrawn player keeps rows after the
     // withdrawal, whose byes / forfeits credit nothing (tiebreak/withdrawal.ts).

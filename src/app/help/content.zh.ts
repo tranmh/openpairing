@@ -1245,8 +1245,7 @@ export const contentZh: HelpContent = {
           "title": "在向导中编排阶段流程",
           "content": "向导的类型步骤提供了“多阶段”卡。然后，阶段构建器出现：每个阶段一张卡，包含名称、系统、轮数和可折叠的配置块，可通过拖放重新排序。除最后一张卡外，每张卡都带有过渡条；最后一项被标记为最终排名。",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentZh: HelpContent = {
       "title": "比赛日的更多工具",
       "items": [
         {
-          "title": "查看其他裁判的比赛",
-          "content": "作为裁判，您可以阅读平台上的每场比赛 — 概述、选手、队伍、配对、排名、报告和设置（仅查看界面），以及 TRF、DWZ 和 Excel 数据导出。包含个人或敏感数据的区域保持隐藏：活动日志、协作者列表、备份、注册、签到、媒体和争议。你无法改变任何事情——这需要所有权或合作。",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "报到面板与二维码",
           "content": "启用签到后，仪表板会计算签到、待处理和总棋手数量，并显示每个条目的方法。 “扫描二维码”通过摄像头检查棋手（代码在服务器端进行签名和验证）。 “将缺席者标记为不活跃”会将所有未签到的棋手一次性标记为不活跃，因此他们不会配对。",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentZh: HelpContent = {
           "title": "角色与权限",
           "content": "五个角色,最低到最高访问:VIEWER(保留给未来的裁判授予的只读角色;不能在本版中分配). PLAYER(拥有棋手数据+读取权限;可以代表儿童或受训者持有多个链接的棋手行). ARBITER(拥有锦标赛+接受合作). ADMIN(所有比赛/活动/等级分名单,非Admin级角色的用户管理). SUPER ADMIN(上面的一切,加上推动他人进入管理层,进入/api/admin/系统,以及备份-清洗等破坏性工作). 只有现有的SUPER ADMIN才能授予ADMIN或SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

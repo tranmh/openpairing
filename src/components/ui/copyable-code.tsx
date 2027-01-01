@@ -72,7 +72,7 @@ export function CopyableCode({
         flex: 1,
         minWidth: 0,
         margin: 0,
-        fontSize: 12,
+        fontSize: "0.75rem",
         background: "var(--bg-bg2)",
         color: "var(--bg-ink)",
         padding: "8px 12px",

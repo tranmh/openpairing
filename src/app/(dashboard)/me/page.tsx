@@ -99,7 +99,6 @@ export default async function MePage() {
   const { totalTournaments, activeTournamentsCount, movedTo } = summarizeMyTournaments(players);
 
   const displayName = session.user.name ?? session.user.email ?? "";
-  const role = (session.user as { role?: string }).role ?? "";
 
   return (
     <div className="bg">
@@ -116,19 +115,19 @@ export default async function MePage() {
       >
         <div
           className="bg-avatar lg"
-          style={{ width: 54, height: 54, fontSize: 20 }}
+          style={{ width: 54, height: 54, fontSize: "1.25rem" }}
           aria-hidden="true"
         >
           {initials(displayName)}
         </div>
         <div>
-          <h1 className="bg-h1" style={{ fontSize: 30 }}>
+          <h1 className="bg-h1" style={{ fontSize: "1.875rem" }}>
             {displayName}
           </h1>
           <div
             style={{
               color: "var(--bg-muted)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
               marginTop: 4,
               display: "flex",
               alignItems: "center",
@@ -137,7 +136,6 @@ export default async function MePage() {
             }}
           >
             {session.user.email}
-            {role && <span className="bg-tag muted">{role}</span>}
           </div>
         </div>
         <span style={{ flex: 1 }} />
@@ -169,7 +167,7 @@ export default async function MePage() {
           >
             <div
               style={{
-                fontSize: 10,
+                fontSize: "0.625rem",
                 color: "var(--bg-muted)",
                 letterSpacing: ".14em",
                 textTransform: "uppercase",
@@ -178,7 +176,7 @@ export default async function MePage() {
             >
               {k}
             </div>
-            <div style={{ fontSize: 28, fontWeight: 600 }}>{v}</div>
+            <div style={{ fontSize: "1.75rem", fontWeight: 600 }}>{v}</div>
           </div>
         ))}
       </div>
@@ -276,7 +274,7 @@ function PlayerCard({ group, claimedByKey, movedTo, tCommon, tApi, t }: GroupArg
           flexWrap: "wrap",
         }}
       >
-        <h3 style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>{group.name}</h3>
+        <h3 style={{ fontSize: "1rem", fontWeight: 600, margin: 0 }}>{group.name}</h3>
         {group.fideId && <span className="bg-tag muted">FIDE {group.fideId}</span>}
       </div>
 
@@ -348,7 +346,7 @@ function PlayerCard({ group, claimedByKey, movedTo, tCommon, tApi, t }: GroupArg
           <summary
             style={{
               cursor: "pointer",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -363,7 +361,7 @@ function PlayerCard({ group, claimedByKey, movedTo, tCommon, tApi, t }: GroupArg
                 <span className="k" style={{ color: "var(--bg-ink2)" }}>
                   {p.tournament.name}
                   {movedTo.has(p.id) && (
-                    <span style={{ color: "var(--bg-muted)", fontSize: 12, marginLeft: 8 }}>
+                    <span style={{ color: "var(--bg-muted)", fontSize: "0.75rem", marginLeft: 8 }}>
                       {tApi("playerMovedReason", { name: movedTo.get(p.id) ?? "" })}
                     </span>
                   )}

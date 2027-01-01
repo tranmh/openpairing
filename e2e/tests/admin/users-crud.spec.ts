@@ -109,7 +109,8 @@ adminTest.describe("admin users — create", () => {
         expect(res.status()).toBe(201);
         const body = await res.json();
         expect(body.user.email).toBe(email);
-        expect(body.user.role).toBe(role);
+        // One kind of account: former roles are stored as it.
+        expect(body.user.role).toBe("ARBITER");
         expect(typeof body.tempPassword).toBe("string");
         expect(body.tempPassword.length).toBeGreaterThanOrEqual(12);
       } finally {

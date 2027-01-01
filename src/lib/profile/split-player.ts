@@ -25,11 +25,9 @@ export type CallerRole = "PLAYER" | "ARBITER" | "ADMIN" | "SUPER_ADMIN";
 const isAdminCaller = (role: CallerRole) =>
   role === "ADMIN" || role === "SUPER_ADMIN";
 
-// Staff accounts (manage tier) must never become split targets: the split
-// would graft Player rows onto an ARBITER/ADMIN/SUPER_ADMIN account and mail
-// it a player magic link.
-const isStaffRole = (role: string) =>
-  role === "ARBITER" || role === "ADMIN" || role === "SUPER_ADMIN";
+// Admin accounts must never become split targets: the split would graft
+// Player rows onto them and mail them a sign-in link.
+const isStaffRole = (role: string) => role === "ADMIN" || role === "SUPER_ADMIN";
 
 export interface SplitPlayerInput {
   callerUserId: string;
@@ -155,7 +153,7 @@ export async function splitPlayer(input: SplitPlayerInput): Promise<SplitPlayerR
     return { ok: false, error: "target_email_is_staff" };
   }
 
-  // Find-or-create the target User (PLAYER, passwordless / unknowable hash).
+  // Find-or-create the target User (passwordless).
   const targetUser = await findOrCreatePlayerUser(newEmail, input.newName);
 
   const targetPlayerIds = matching.map((p) => p.id);

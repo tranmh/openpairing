@@ -16,9 +16,14 @@ export interface NewRegistration {
   tournamentId: string;
   /** The team of a team registration. */
   team?: string;
-  players: readonly { name: string; club?: string }[];
+  /** `fideCheck`: NAME_DIFFERS and UNCHECKED are for the arbiter to look at. */
+  players: readonly { name: string; club?: string; fideCheck?: string | null }[];
+  /** An entry changed or withdrawn by whoever made it; absent: a new one. */
+  change?: "update" | "withdraw";
   at: Date;
 }
+
+const SUBJECT = { new: "email.registrationNoticeSubject", update: "email.registrationChangedSubject", withdraw: "email.registrationWithdrawnSubject" } as const;
 
 export async function notifyNewRegistration(registration: NewRegistration): Promise<void> {
   try {
@@ -34,9 +39,12 @@ export async function notifyNewRegistration(registration: NewRegistration): Prom
       [t("tournament.tournament"), tournament.name],
       ...(registration.team ? [[t("team.team"), registration.team] as [string, string]] : []),
       [t("player.players"), names.join(", ")],
+      ...registration.players
+        .filter((p) => p.fideCheck === "NAME_DIFFERS" || p.fideCheck === "UNCHECKED")
+        .map((p) => [t("registration.fideCheck"), `${p.name}: ${t(p.fideCheck === "UNCHECKED" ? "registration.fideUnchecked" : "registration.fideNameDiffers")}`] as [string, string]),
       [t("admin.auditColTime"), localeFormat(defaultLocale).dateTime(registration.at)],
     ];
-    const subject = t("email.registrationNoticeSubject", { name: registration.team ?? registration.players[0]?.name ?? "", tournament: tournament.name });
+    const subject = t(SUBJECT[registration.change ?? "new"], { name: registration.team ?? registration.players[0]?.name ?? "", tournament: tournament.name });
     const link = `${getServerBaseUrl()}/tournaments/${registration.tournamentId}/registrations`;
     await sendEmail({
       to: tournament.createdBy.email,

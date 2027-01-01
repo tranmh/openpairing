@@ -347,30 +347,14 @@ test.describe("Dashboard sibling switcher", () => {
     await expect(page.getByTestId("event-breadcrumb")).toHaveCount(0);
   });
 
-  test("foreign arbiter (read-only): public event link, sibling opens", async ({
+  test("another account: the event's tournaments are closed in the dashboard", async ({
     page,
     driver,
   }) => {
-    // Owner (API session) builds the event; the browser is a second arbiter.
     const fx = await setupEventWithSiblings(driver);
     await loginBrowserAsArbiter(page);
-
     await page.goto(`${BASE_URL}/tournaments/${fx.trnA.id}/pairings`);
-    const strip = page.getByTestId("event-breadcrumb");
-    await expect(strip).toBeVisible();
-    await expect(strip.getByTestId("event-breadcrumb-link")).toHaveAttribute(
-      "href",
-      `/public/events/${fx.eventSlug}`,
-    );
-    await page.waitForLoadState("networkidle");
-
-    await Promise.all([
-      page.waitForURL(new RegExp(`/tournaments/${fx.trnB.id}/pairings$`), {
-        timeout: 15_000,
-      }),
-      strip.getByRole("link", { name: /UI Section B/ }).click(),
-    ]);
-    await expect(page.locator("h1", { hasText: /UI Section B/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/public\/tournaments\//);
   });
 });
 

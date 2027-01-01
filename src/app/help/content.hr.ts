@@ -118,7 +118,7 @@ export const contentHr: HelpContent = {
           "content": "Na portalu možete vidjeti svoje parove, rezultate i trenutni poredak. Budite u tijeku tijekom turnira."
         },
         {
-          "title": "Račun igrača (PLAYER)",
+          "title": "Račun igrača",
           "content": "Registracijom za turnir automatski se za vas stvara PLAYER račun bez lozinke. Prijavite se na /login čarobnom vezom na svoju e-poštu — bez lozinke i zasebnog koraka prijave.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentHr: HelpContent = {
           "title": "Izrada faza u čarobnjaku",
           "content": "Korak tipa čarobnjaka nudi karticu 'Multi-stage'. Tada se pojavljuje graditelj faze: jedna kartica po fazi s imenom, sustavom, brojem rundi i sklopivim konfiguracijskim blokom, koji se može preuređivati povlačenjem i ispuštanjem. Svaka karta osim posljednje nosi prijelaznu traku; posljednji je označen kao konačni poredak.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentHr: HelpContent = {
       "title": "Više alata za dan turnira",
       "items": [
         {
-          "title": "Čitanje turnira ostalih sudaca",
-          "content": "Kao sudac možete čitati svaki turnir na platformi — pregled, igrače, timove, parove, poredak, izvješća i postavke kao površinu samo za pregled, plus TRF, DWZ i izvoz podataka u Excel. Područja s osobnim ili osjetljivim podacima ostaju skrivena: dnevnik aktivnosti, popis suradnika, sigurnosne kopije, registracije, prijave, mediji i sporovi. Ne možete ništa promijeniti - to zahtijeva vlasništvo ili suradnju.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Potvrda dolaska & QR",
           "content": "Kada je prijava omogućena, nadzorna ploča broji prijavljene, na čekanju i ukupan broj igrača te prikazuje metodu po unosu. 'Skeniraj QR kod' provjerava igrače putem kamere (kodovi su potpisani i potvrđeni na strani poslužitelja). 'Označi odsutne kao neaktivne' označava svakog igrača koji se nije prijavio kao neaktivnog odjednom, tako da nisu upareni.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentHr: HelpContent = {
           "title": "Uloge & dopuštenja",
           "content": "Pet uloga, od najnižeg do najvišeg pristupa: VIEWER (rezervirano za buduću ulogu samo za čitanje koju dodjeljuje sudac; ne može se dodijeliti u ovom izdanju). IGRAČ (vlastiti podaci igrača + pristup čitanju; može držati više povezanih redova igrača u ime djece ili polaznika). SUDAC (vlastiti turniri + prihvaćene suradnje). ADMIN (svi turniri/događaji/liste rejtinga, upravljanje korisnicima za uloge koje nisu administratorske razine). SUPER_ADMIN (sve iznad, plus promicanje drugih u administratorsku razinu, pristup /api/admin/system i destruktivni poslovi kao što je backup-purge). Samo postojeći SUPER_ADMIN može dodijeliti ADMIN ili SUPER_ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

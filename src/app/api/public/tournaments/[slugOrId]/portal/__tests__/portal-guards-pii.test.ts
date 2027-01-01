@@ -24,6 +24,7 @@ const mockRoundFindFirst = vi.fn();
 const mockRoundFindMany = vi.fn();
 const mockPairingFindMany = vi.fn();
 
+vi.mock("@/lib/fees/load", () => ({ loadOwnFees: async () => new Map() }));
 vi.mock("@/lib/db", () => ({
   db: {
     registration: { findMany: (...a: unknown[]) => mockRegistrationFindMany(...a) },

@@ -71,11 +71,11 @@ function BidGame({ slugOrId, game, onChange }: { slugOrId: string; game: MyBiddi
               ? t("bid.youBlack", { time: clockText(game.outcome.blackSeconds) })
               : t("bid.youWhite", { time: clockText(game.maxSeconds), black: clockText(game.outcome.blackSeconds) })}
           </p>
-          {game.outcome.byLot && <p style={{ margin: "4px 0 0", fontSize: 13 }}>{t("bid.lot")}</p>}
+          {game.outcome.byLot && <p style={{ margin: "4px 0 0", fontSize: "0.8125rem" }}>{t("bid.lot")}</p>}
         </div>
       ) : (
         <>
-          <p style={{ margin: 0, fontSize: 13 }}>{t("bid.rule", { max: clockText(game.maxSeconds) })}</p>
+          <p style={{ margin: 0, fontSize: "0.8125rem" }}>{t("bid.rule", { max: clockText(game.maxSeconds) })}</p>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "end", gap: 10 }}>
             <div>
               <label htmlFor={id} className="bg-label">
@@ -87,8 +87,8 @@ function BidGame({ slugOrId, game, onChange }: { slugOrId: string; game: MyBiddi
               {game.myBid === null ? t("bid.send") : t("bid.change")}
             </button>
           </div>
-          {!valid && <p role="alert" style={{ margin: 0, fontSize: 13 }}>{t("bid.range", { max: clockText(game.maxSeconds) })}</p>}
-          <p role="status" style={{ margin: 0, fontSize: 13, color: "var(--bg-muted)" }}>
+          {!valid && <p role="alert" style={{ margin: 0, fontSize: "0.8125rem" }}>{t("bid.range", { max: clockText(game.maxSeconds) })}</p>}
+          <p role="status" style={{ margin: 0, fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
             {game.myBid !== null && `${t("bid.mine", { time: clockText(game.myBid) })} `}
             {game.opponentHasBid ? t("bid.opponentReady") : t("bid.waiting")}
           </p>

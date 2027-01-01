@@ -77,6 +77,14 @@ export interface DoubleElimDispatchOptions {
    * one round ahead, loser round i takes in the losers of winner round i - 1.
    */
   splitStart?: boolean;
+  /**
+   * Everybody who lost in the same winner round enters the loser bracket in
+   * the same round (`Tournament.koDropTogether`). Off: a bracket begun before
+   * this rule, where droppers enter one by one as survivors need opponents.
+   */
+  dropTogether?: boolean;
+  /** `dropTogether`: per player the loser round they first appeared in; one value per group of droppers. */
+  loserDropGroups?: ReadonlyMap<string, number>;
 }
 
 /**
@@ -97,6 +105,11 @@ export interface DoubleElimDispatchOptions {
  * dropper waits with a bye row ("major" round); otherwise the survivors in
  * slot order meet as many droppers, the longest waiting first, and the rest
  * wait ("minor" round); with no survivors yet the droppers meet each other.
+ * With `dropTogether` a group of droppers (the losers of one winner round)
+ * enters whole: it waits until the survivors are no more than its players,
+ * then survivor i meets dropper i, the droppers left over meet each other and
+ * an odd one rests. Later groups wait behind it.
+ *
  * So the loser of the winner-bracket final waits for the last loser-bracket
  * survivor and plays them in the loser-bracket final. An odd field gives the
  * bye to the player with the fewest loser-bracket byes so far.
@@ -187,7 +200,13 @@ export function planDoubleElimRounds(
   const toSlots = (ids: readonly (string | null)[]): KoBracketSlot[] =>
     ids.map((playerId, i) => ({ slotNumber: i + 1, playerId, seed: 0 }));
   let loserRoundSlots: KoBracketSlot[];
-  if (loserSurvivors.length > droppers.length) {
+  if (options.dropTogether && loserSurvivors.length > 0) {
+    loserRoundSlots = dropTogetherSlots(loserSurvivors, droppers, options);
+  } else if (options.dropTogether && prevLoser) {
+    // Every survivor withdrew: the waiting group meets among itself, and only it.
+    const [entering, waiting] = nextGroup(droppers, options.loserDropGroups);
+    loserRoundSlots = renumber([...padTrailingBye(byeLast(toSlots(entering), options.loserByeCounts)), ...waiting.flatMap((id) => toSlots([id, null]))]);
+  } else if (loserSurvivors.length > droppers.length) {
     // Major round: the survivors play each other, every dropper waits (a bye
     // row each, so the stateless next dispatch still sees them).
     const major = padTrailingBye(byeLast(toSlots(loserSurvivors), options.loserByeCounts));
@@ -343,6 +362,26 @@ export function planDoubleElimRounds(
   };
 }
 
+/** The droppers who entered the wait first (one winner round's losers), and the others. */
+function nextGroup(droppers: readonly string[], groups: ReadonlyMap<string, number> | undefined): [string[], string[]] {
+  // Fresh losers have no loser round yet: the last group.
+  const groupOf = (id: string) => groups?.get(id) ?? Infinity;
+  const first = Math.min(...droppers.map(groupOf));
+  return [droppers.filter((id) => groupOf(id) === first), droppers.filter((id) => groupOf(id) !== first)];
+}
+
+/** The next loser round when a group of droppers enters whole (`dropTogether`). */
+function dropTogetherSlots(survivors: readonly string[], droppers: readonly string[], options: DoubleElimDispatchOptions): KoBracketSlot[] {
+  const slots = (ids: readonly (string | null)[]): KoBracketSlot[] => ids.map((playerId, i) => ({ slotNumber: i + 1, playerId, seed: 0 }));
+  const wait = (ids: readonly string[]) => ids.flatMap((id) => slots([id, null]));
+  const [entering, waiting] = nextGroup(droppers, options.loserDropGroups);
+  if (survivors.length > entering.length) {
+    return renumber([...padTrailingBye(byeLast(slots(survivors), options.loserByeCounts)), ...wait(droppers)]);
+  }
+  const met = survivors.flatMap((id, i) => [id, entering[i]]);
+  return renumber([...padTrailingBye(slots([...met, ...entering.slice(survivors.length)])), ...wait(waiting)]);
+}
+
 /**
  * Where the losers of a winner-bracket round (by its index, slot order) enter
  * the loser bracket, so that two players who met in the winner bracket meet
@@ -387,20 +426,31 @@ function byeLast(slots: KoBracketSlot[], byeCounts: ReadonlyMap<string, number> 
  * Who played a loser-bracket game, and each player's loser-bracket rests (a
  * bye row after their first loser-bracket game: an odd field's bye), from the
  * rows of every LOSER round. A bye row before the first game is a dropper
- * waiting for an opponent of their level, not a rest.
+ * waiting for an opponent of their level, not a rest. With `dropTogether` a
+ * whole group (the players who first appear in the same loser round) has
+ * entered once one of it plays, the first round's group at once.
  */
 export function loserBracketHistory(
   rows: readonly { roundNumber: number; white: string; black: string | null }[],
   /** Split start: a bye of the first loser round is a starter's rest (nobody waits there). */
   splitStart = false,
-): { loserByeCounts: Map<string, number>; loserBracketPlayers: Set<string> } {
+  dropTogether = false,
+): { loserByeCounts: Map<string, number>; loserBracketPlayers: Set<string>; loserDropGroups: Map<string, number> } {
   const loserByeCounts = new Map<string, number>();
   const loserBracketPlayers = new Set<string>();
+  const loserDropGroups = new Map<string, number>();
   const byRound = new Map<number, (typeof rows)[number][]>();
   for (const row of rows) byRound.set(row.roundNumber, [...(byRound.get(row.roundNumber) ?? []), row]);
   for (const roundNumber of [...byRound.keys()].sort((a, b) => a - b)) {
     const roundRows = byRound.get(roundNumber)!;
-    if (splitStart && loserBracketPlayers.size === 0) for (const row of roundRows) loserBracketPlayers.add(row.white);
+    if (dropTogether) {
+      enterGroups(
+        roundRows.map((row) => [row.white, row.black]),
+        roundNumber,
+        loserDropGroups,
+        loserBracketPlayers,
+      );
+    } else if (splitStart && loserBracketPlayers.size === 0) for (const row of roundRows) loserBracketPlayers.add(row.white);
     for (const row of roundRows) {
       if (row.black === null && loserBracketPlayers.has(row.white)) {
         loserByeCounts.set(row.white, (loserByeCounts.get(row.white) ?? 0) + 1);
@@ -408,7 +458,19 @@ export function loserBracketHistory(
     }
     for (const row of roundRows) if (row.black !== null) loserBracketPlayers.add(row.white).add(row.black);
   }
-  return { loserByeCounts, loserBracketPlayers };
+  return { loserByeCounts, loserBracketPlayers, loserDropGroups };
+}
+
+/**
+ * `dropTogether`: read one loser round's rows into the groups (first
+ * appearance) and the players who have entered. The first round's group enters
+ * at once, a later one in the round its first member plays in.
+ */
+export function enterGroups(rows: readonly (readonly [string | null, string | null])[], round: number, groups: Map<string, number>, entered: Set<string>): void {
+  const first = groups.size === 0;
+  for (const row of rows) for (const id of row) if (id !== null && !groups.has(id)) groups.set(id, round);
+  const playing = new Set(rows.filter(([a, b]) => a !== null && b !== null).flatMap((row) => row.map((id) => groups.get(id!)!)));
+  for (const [id, group] of groups) if (first || playing.has(group)) entered.add(id);
 }
 
 function renumber(slots: KoBracketSlot[]): KoBracketSlot[] {

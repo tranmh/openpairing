@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { bootstrapAdmin, readAdminYml } from "@/lib/bootstrap-admin";
 import { consumeRateLimit, resetRateLimit } from "@/lib/rate-limit";
 import { cookiesSecure, sessionCookieName } from "@/lib/cookie-policy";
+import { emailEquals } from "@/lib/email/address";
 import { lanSignInAttemptAllowed, lanSignInRoleAllowed } from "@/lib/offline/lan-sign-in";
 
 // Persisted rate limit: max 10 login attempts per ip+email per 15 minutes.
@@ -67,9 +68,10 @@ export const authConfig: NextAuthConfig = {
           return null;
         }
 
-        let user = await db.user.findUnique({
-          where: { email },
-        });
+        // As typed first; then in any case (an address stored with capitals).
+        let user =
+          (await db.user.findUnique({ where: { email } })) ??
+          (await db.user.findFirst({ where: { email: emailEquals(email) }, orderBy: { createdAt: "asc" } }));
 
         if (!user) {
           // Self-heal the system admin: if admin.yml exists and names this
@@ -89,7 +91,7 @@ export const authConfig: NextAuthConfig = {
           if (!user) return null;
         }
 
-        // Phase C: PLAYER Users have `passwordHash = null` and authenticate
+        // Phase C: accounts made by a registration have `passwordHash = null` and authenticate
         // exclusively via the USER_AUTH magic-link path (see /api/auth/email-link).
         // Reject credentials sign-in for them.
         if (user.passwordHash === null) {

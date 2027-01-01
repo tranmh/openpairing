@@ -11,7 +11,7 @@ import { renderDom, screen, toast, waitFor, within } from "@/test/dom";
 import { fakeApi, json, type FakeApi } from "@/test/fake-api";
 
 const URL = "/api/tournaments/t1/bracket-starts";
-const people = (...names: string[]) => names.map((name) => ({ id: name.toLowerCase(), name }));
+const people = (...names: string[]) => names.map((name) => ({ id: name.toLowerCase(), name, bye: false }));
 let api: FakeApi;
 beforeEach(() => {
   api = fakeApi();
@@ -20,7 +20,7 @@ beforeEach(() => {
 describe("KoStartSplit", () => {
   it("moves a player down, resets to the seeding, and keeps two in a bracket", async () => {
     api.on("PUT", URL, json(200, { ok: true }));
-    const { user } = renderDom(<KoStartSplit tournamentId="t1" upper={people("Anna", "Ben", "Cara")} lower={people("Dirk", "Eva")} />);
+    const { user } = renderDom(<KoStartSplit tournamentId="t1" upper={people("Anna", "Ben", "Cara")} lower={people("Dirk", "Eva")} planned={{ upper: null, lower: null }} />);
     const button = (side: string, name: string) => within(screen.getByTestId(`ko-start-${side}`)).getByRole("button", { name: new RegExp(name) }) as HTMLButtonElement;
     expect(button("lower", "Dirk").disabled).toBe(true);
     await user.click(button("upper", "Cara"));
@@ -33,7 +33,7 @@ describe("KoStartSplit", () => {
 
   it("shows why a move was refused", async () => {
     api.on("PUT", URL, json(409, { error: "locked" }));
-    const { user } = renderDom(<KoStartSplit tournamentId="t1" upper={people("Anna", "Ben", "Cara")} lower={people("Dirk", "Eva")} />);
+    const { user } = renderDom(<KoStartSplit tournamentId="t1" upper={people("Anna", "Ben", "Cara")} lower={people("Dirk", "Eva")} planned={{ upper: null, lower: null }} />);
     await user.click(within(screen.getByTestId("ko-start-upper")).getAllByRole("button")[0]);
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("locked"));
   });

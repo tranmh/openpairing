@@ -20,7 +20,7 @@ export interface ManualResolutionEntry {
  * Returns null if the input doesn't conform — caller treats null as "no
  * manual resolutions stored", same as if the column were null.
  */
-function parseResolutions(raw: unknown): ManualResolutionEntry[] | null {
+export function parseResolutions(raw: unknown): ManualResolutionEntry[] | null {
   if (!Array.isArray(raw)) return null;
   const out: ManualResolutionEntry[] = [];
   for (const e of raw) {

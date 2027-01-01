@@ -34,7 +34,7 @@ describe("/events list page — role gating", () => {
     expect(JSON.stringify(links[0].props.children)).toContain("event.createNew");
   });
 
-  it.each(["PLAYER", "VIEWER", undefined])("%s does not", async (role) => {
+  it.each(["UNKNOWN", undefined])("%s does not", async (role) => {
     expect(await createLinks(role)).toHaveLength(0);
   });
 

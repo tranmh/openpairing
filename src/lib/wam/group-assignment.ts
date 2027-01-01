@@ -1,4 +1,5 @@
-import { solveGroupSizes } from "./group-size-solver";
+import { solveGroupSizes, WAM_MIN_PLAYERS } from "./group-size-solver";
+import { clubKey, separateClubs } from "./separate-clubs";
 import { shuffled } from "@/lib/shuffle";
 
 export interface WamPlayer {
@@ -6,13 +7,21 @@ export interface WamPlayer {
   name: string;
   rating: number;
   club: string;
-  jokerPoints: number;
+  /** `Player.wamRatingBoost`: counts for the draw only, never shown elsewhere. */
+  boost: number;
 }
 
 export interface GroupAssignment {
   groupName: string;
-  targetSize: number;
   playerIds: string[];
+}
+
+/** A player the club rule moved out of the group their rating gave them. */
+export interface GroupMove {
+  playerId: string;
+  /** Index of the group by rating alone. */
+  from: number;
+  to: number;
 }
 
 export interface ClubConflict {
@@ -21,73 +30,75 @@ export interface ClubConflict {
   playerNames: string[];
 }
 
-export function calculateEffectiveRating(
-  rating: number,
-  jokerPoints: number
-): number {
-  return rating + jokerPoints;
+/** The rating the draw sorts by. */
+export function calculateEffectiveRating(player: Pick<WamPlayer, "rating" | "boost">): number {
+  return player.rating + player.boost;
 }
 
-/**
- * The name of the `index`-th (0-based) of `groupCount` drawn groups: "A" to
- * "Z" for up to 26 groups; beyond that every group is numbered "1" to
- * `groupCount` (RISK-012: the 27th letter-group was "[", then "\\", … "a",
- * persisted to `Player.group`, and `compareWamGroupNames` sorted those before
- * or between the letters, so the tables, the cut and the cross-group seeding
- * listed the groups out of draw order). Numbers keep the draw order under the
- * WAM group order (numbers as numbers).
- */
-export function wamGroupLabel(index: number, groupCount: number): string {
-  return groupCount <= 26 ? String.fromCharCode(65 + index) : String(index + 1);
+/** The name of the `index`-th (0-based) drawn group: "1" is the strongest. */
+export function wamGroupLabel(index: number): string {
+  return String(index + 1);
 }
 
+const byStrength = (a: WamPlayer, b: WamPlayer) => calculateEffectiveRating(b) - calculateEffectiveRating(a);
+
 /**
- * Assign players to WAM groups using the specified method.
- * Players are sorted by effective rating (descending) before assignment.
+ * Deal the players into groups, strongest first. SEQUENTIAL fills the groups
+ * from the top and then keeps clubs apart (`separateClubs`); SERPENTINE and
+ * RANDOM make groups of about the same strength, where "one group up or down"
+ * has no meaning, and leave the clubs alone.
  */
 export function assignPlayersToGroups(
   players: WamPlayer[],
-  defaultGroupSize: number,
+  groupSize: number,
   method: "SEQUENTIAL" | "SERPENTINE" | "RANDOM"
 ): GroupAssignment[] {
-  if (players.length < 3) {
-    throw new Error("WAM requires at least 3 players");
-  }
+  return drawGroups(players, groupSize, method).groups;
+}
 
-  const groupSizes = solveGroupSizes(players.length, defaultGroupSize);
-
-  // Sort players by effective rating descending
-  const sorted = [...players].sort(
-    (a, b) =>
-      calculateEffectiveRating(b.rating, b.jokerPoints) -
-      calculateEffectiveRating(a.rating, a.jokerPoints)
-  );
-
-  const playersToAssign =
-    method === "RANDOM" ? shuffled(sorted) : sorted;
-
-  const groups: GroupAssignment[] = groupSizes.map((size, i) => ({
-    groupName: wamGroupLabel(i, groupSizes.length),
-    targetSize: size,
-    playerIds: [],
-  }));
+export function drawGroups(
+  players: readonly WamPlayer[],
+  groupSize: number,
+  method: "SEQUENTIAL" | "SERPENTINE" | "RANDOM",
+): { groups: GroupAssignment[]; moves: GroupMove[] } {
+  if (players.length < WAM_MIN_PLAYERS) throw new Error("WAM requires at least 3 players");
+  const sorted = [...players].sort(byStrength);
+  const seats: Seats[] = solveGroupSizes(players.length, groupSize).map((size) => ({ size, playerIds: [] }));
+  const named = (groups: readonly (readonly string[])[]) => groups.map((ids, i) => ({ groupName: wamGroupLabel(i), playerIds: [...ids] }));
 
   if (method === "SERPENTINE") {
-    assignSerpentine(playersToAssign, groups);
-  } else {
-    assignSequential(playersToAssign, groups);
+    assignSerpentine(sorted, seats);
+    return { groups: named(seats.map((s) => s.playerIds)), moves: [] };
   }
+  assignSequential(method === "RANDOM" ? shuffled(sorted) : sorted, seats);
+  const byRating = seats.map((s) => s.playerIds);
+  if (method === "RANDOM") return { groups: named(byRating), moves: [] };
 
-  return groups;
+  const separated = separateClubs(byRating, players.map((p) => ({ id: p.id, rating: calculateEffectiveRating(p), club: p.club })));
+  const from = new Map(byRating.flatMap((ids, g) => ids.map((id) => [id, g] as const)));
+  const moves = separated.flatMap((ids, to) => ids.filter((id) => from.get(id) !== to).map((playerId) => ({ playerId, from: from.get(playerId)!, to })));
+  return { groups: named(separated), moves };
+}
+
+/** The group index (0-based) the rating alone gives each player: what the preview marks moves against. */
+export function groupIndexByRating(players: readonly WamPlayer[], groupSize: number): Map<string, number> {
+  const seats: Seats[] = solveGroupSizes(players.length, groupSize).map((size) => ({ size, playerIds: [] }));
+  assignSequential([...players].sort(byStrength), seats);
+  return new Map(seats.flatMap((s, g) => s.playerIds.map((id) => [id, g] as const)));
+}
+
+interface Seats {
+  size: number;
+  playerIds: string[];
 }
 
 function assignSequential(
   players: WamPlayer[],
-  groups: GroupAssignment[]
+  groups: Seats[]
 ): void {
   let playerIdx = 0;
   for (const group of groups) {
-    for (let i = 0; i < group.targetSize && playerIdx < players.length; i++) {
+    for (let i = 0; i < group.size && playerIdx < players.length; i++) {
       group.playerIds.push(players[playerIdx].id);
       playerIdx++;
     }
@@ -96,7 +107,7 @@ function assignSequential(
 
 function assignSerpentine(
   players: WamPlayer[],
-  groups: GroupAssignment[]
+  groups: Seats[]
 ): void {
   const numGroups = groups.length;
   let playerIdx = 0;
@@ -112,7 +123,7 @@ function assignSerpentine(
 
     for (const gi of indices) {
       if (playerIdx >= players.length) break;
-      if (groups[gi].playerIds.length >= groups[gi].targetSize) continue;
+      if (groups[gi].playerIds.length >= groups[gi].size) continue;
       groups[gi].playerIds.push(players[playerIdx].id);
       playerIdx++;
     }
@@ -126,27 +137,25 @@ function assignSerpentine(
  */
 export function detectClubConflicts(
   groups: GroupAssignment[],
-  players: WamPlayer[]
+  players: Pick<WamPlayer, "id" | "name" | "club">[]
 ): ClubConflict[] {
   const playerMap = new Map(players.map((p) => [p.id, p]));
   const conflicts: ClubConflict[] = [];
 
   for (const group of groups) {
-    const clubMembers = new Map<string, string[]>();
+    const clubMembers = new Map<string, { club: string; names: string[] }>();
 
     for (const playerId of group.playerIds) {
       const player = playerMap.get(playerId);
-      if (!player || !player.club) continue;
+      const key = clubKey(player?.club);
+      if (!player || key === "") continue;
 
-      const existing = clubMembers.get(player.club);
-      if (existing) {
-        existing.push(player.name);
-      } else {
-        clubMembers.set(player.club, [player.name]);
-      }
+      const existing = clubMembers.get(key);
+      if (existing) existing.names.push(player.name);
+      else clubMembers.set(key, { club: player.club, names: [player.name] });
     }
 
-    for (const [club, names] of clubMembers) {
+    for (const { club, names } of clubMembers.values()) {
       if (names.length >= 2) {
         conflicts.push({
           groupName: group.groupName,

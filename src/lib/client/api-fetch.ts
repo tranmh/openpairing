@@ -67,6 +67,8 @@ export interface ApiFetchOptions {
    */
   headers?: Record<string, string>;
   signal?: AbortSignal;
+  /** The request outlives the page being closed or reloaded (`fetch`'s `keepalive`). */
+  keepalive?: boolean;
   cache?: RequestCache;
   /**
    * How a non-2xx body is read:
@@ -98,7 +100,7 @@ function hasContentType(headers: Record<string, string>): boolean {
  * would call `fetch(url)` with a single argument.
  */
 function buildInit(options: ApiFetchOptions): RequestInit | undefined {
-  const { method, body, rawBody, headers, cache, signal } = options;
+  const { method, body, rawBody, headers, cache, signal, keepalive } = options;
   if (body !== undefined && rawBody !== undefined) {
     throw new TypeError("apiFetch: pass either `body` (JSON) or `rawBody`, not both");
   }
@@ -117,6 +119,7 @@ function buildInit(options: ApiFetchOptions): RequestInit | undefined {
   }
   if (cache !== undefined) init.cache = cache;
   if (signal !== undefined) init.signal = signal;
+  if (keepalive !== undefined) init.keepalive = keepalive;
   return Object.keys(init).length > 0 ? init : undefined;
 }
 

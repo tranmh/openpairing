@@ -62,24 +62,15 @@ describe("GET /api/tournaments/[id] (requireTournamentReadAccess)", () => {
     expect(((await get()).body as Body).registrationToken).toBe("secret-token");
   });
 
-  test("a foreign arbiter (READ_ONLY): no registration token, the creator's name only, players stripped", async () => {
+  test("an account without a grant: 403, nothing of the tournament", async () => {
     setup();
     session.userId = "u2";
     const res = await get();
-    const body = res.body as Body;
-    expect(res.status).toBe(200);
-    expect(body).not.toHaveProperty("registrationToken");
-    expect(body.createdBy).toEqual({ name: "Owner" });
-    for (const p of body.players) {
-      expect(p).not.toHaveProperty("email");
-      expect(p).not.toHaveProperty("claimCode");
-      expect(p).not.toHaveProperty("staffRemark");
-      expect(p).not.toHaveProperty("registeredBy");
-    }
-    expect(res).toMatchSnapshot();
+    expect(res.status).toBe(403);
+    expect(JSON.stringify(res.body)).not.toContain("Owner");
   });
 
-  test("a PLAYER: 403; anonymous: 401; an unknown tournament: 404", async () => {
+  test("an unknown role: 403; anonymous: 401; an unknown tournament: 404", async () => {
     setup();
     session.userId = "u3";
     expect(await get()).toMatchSnapshot();
@@ -171,7 +162,7 @@ describe("DELETE /api/tournaments/[id] (requireTournamentAccess + requireOwnerPe
     ["u5", "a FULL collaborator", 403],
     ["u4", "an OPERATIONS collaborator", 403],
     ["u2", "a foreign arbiter", 403],
-    ["u3", "a PLAYER", 403],
+    ["u3", "an unknown role", 403],
     [null, "anonymous", 401],
   ])("%s (%s): %s, nothing written", async (user, _who, status) => {
     seedTournament();

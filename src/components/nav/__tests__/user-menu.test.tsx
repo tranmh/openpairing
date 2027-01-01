@@ -22,7 +22,7 @@ vi.mock("@/app/(dashboard)/actions/sign-out", () => ({ signOutAction: vi.fn() })
 import { UserMenu } from "../user-menu";
 
 function triggerLabel(userName: string): string | null {
-  const html = renderToStaticMarkup(<UserMenu userName={userName} userRole="ARBITER" />);
+  const html = renderToStaticMarkup(<UserMenu userName={userName} userRole="ARBITER" links={[]} />);
   const button = html.match(/<button\b[^>]*>/)?.[0];
   expect(button, "the trigger renders a <button>").toBeDefined();
   const label = button!.match(/\saria-label="([^"]*)"/)?.[1];

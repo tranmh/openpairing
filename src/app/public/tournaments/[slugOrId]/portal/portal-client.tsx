@@ -10,11 +10,13 @@ import { PortalPlayerSwitcher } from "@/components/public/portal-player-switcher
 import { PortalDwzStrip } from "@/components/public/portal-dwz-strip";
 import { PortalSchedule } from "@/components/public/portal-schedule";
 import { PortalPrizes } from "@/components/public/portal-prizes";
+import type { ReceiptLink } from "@/lib/fees/load";
+import type { FeeQuote } from "@/lib/fees/tiers";
 import { PortalFeeStatus } from "@/components/public/portal-fee-status";
 import { PortalOnboarding } from "@/components/public/portal-onboarding";
 import { PortalRulesReaccept } from "@/components/public/portal-rules-reaccept";
 import { PortalByes } from "@/components/public/portal-byes";
-import { PortalWithdraw } from "@/components/public/portal-withdraw";
+import { MyRound } from "@/components/player-reports/my-round";
 import { PortalPhotoUpload } from "@/components/public/portal-photo-upload";
 import { PortalHighlightToast } from "@/components/public/portal-highlight-toast";
 import { PortalReportCard, type PortalReport } from "@/components/public/portal-report-card";
@@ -71,6 +73,8 @@ interface PortalData {
     name: string;
     checkIn: { id: string; method: string; checkedAt: string } | null;
     entryFeeStatus: FeeStatus;
+    fee?: FeeQuote | null;
+    receipts?: ReceiptLink[];
     acceptedRulesVersion: string | null;
     firstPortalVisitAt: string | null;
     withdrawnAt: string | null;
@@ -138,6 +142,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
   const tc = useTranslations("common");
   const treg = useTranslations("registration");
   const tci = useTranslations("checkIn");
+  const tround = useTranslations("myRound");
   const tslip = useTranslations("accessSlip");
   const locale = useLocale();
   const [portalData, setPortalData] = useState<PortalData | null>(null);
@@ -222,7 +227,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
         <div>
           <h2
             style={{
-              fontSize: 24,
+              fontSize: "1.5rem",
               fontWeight: 600,
               letterSpacing: "-0.02em",
               margin: 0,
@@ -234,14 +239,14 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
             style={{
               marginTop: 6,
               color: "var(--bg-muted)",
-              fontSize: 14,
+              fontSize: "0.875rem",
             }}
           >
             {tp("enterEmail")}
           </p>
         </div>
         <MagicLinkRequest slugOrId={slugOrId} />
-        <p style={{ fontSize: 13, color: "var(--bg-ink2)", margin: 0 }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)", margin: 0 }}>
           {tslip("haveSlip")}{" "}
           <Link href={`/public/tournaments/${slugOrId}/portal/access`} className="underline" data-testid="portal-slip-link">
             {tslip("enterCode")}
@@ -279,7 +284,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       <div>
         <h2
           style={{
-            fontSize: 24,
+            fontSize: "1.5rem",
             fontWeight: 600,
             letterSpacing: "-0.02em",
             margin: 0,
@@ -290,7 +295,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             marginTop: 4,
           }}
         >
@@ -341,6 +346,11 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           onChange={setActiveAndPersist}
         />
       )}
+
+      {/* The current round: board, delay, cancelling the game, leaving — none once the tournament is finished */}
+      {tournament.status !== "COMPLETED" && <MyRound slugOrId={slugOrId} only={activePlayerId} onWithdrawn={fetchPortal} />}
+
+      {tournament.status === "COMPLETED" && players.length > 0 && <Link href={`/public/tournaments/${slugOrId}/score-sheet`} className="bg-btn ghost" style={{ alignSelf: "flex-start" }}>{tround("scoreSheet")}</Link>}
 
       {/* Online play: the running game ("play now") and the stored games */}
       <PortalOnlineGames slugOrId={slugOrId} />
@@ -407,7 +417,8 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       {activePlayer && (
         <PortalFeeStatus
           status={activePlayer.entryFeeStatus}
-          amount={tournament.entryFeeAmount}
+          amount={activePlayer.fee ? activePlayer.fee.amount : tournament.entryFeeAmount}
+          receipts={(activePlayer.receipts ?? []).map((r) => ({ ...r, href: `/api/public/tournaments/${slugOrId}/receipts/${r.id}` }))}
           currency={tournament.prizeCurrency}
         />
       )}
@@ -485,16 +496,6 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
       {/* Personal reports of a finished tournament (the completion mail links here) */}
       <PortalReportCard reports={portalData.reports ?? []} />
 
-      {/* Withdrawal action — none once the tournament is finished */}
-      {!bySlip && activePlayer && tournament.status !== "COMPLETED" && (
-        <PortalWithdraw
-          slugOrId={slugOrId}
-          playerId={activePlayer.id}
-          withdrawnAt={activePlayer.withdrawnAt}
-          onWithdrawn={fetchPortal}
-        />
-      )}
-
       {/* Photo contribution — any authenticated portal player may add photos
           (held for arbiter approval before appearing publicly). */}
       {!bySlip && <PortalPhotoUpload slugOrId={slugOrId} />}
@@ -541,7 +542,7 @@ export function PortalClient({ slugOrId, tournamentName }: PortalClientProps) {
           <h2 style={{ marginBottom: 8 }}>{tp("claimCta.title")}</h2>
           <p
             style={{
-              fontSize: 13,
+              fontSize: "0.8125rem",
               color: "var(--bg-muted)",
               lineHeight: 1.55,
               margin: 0,

@@ -1,19 +1,9 @@
 /**
- * Role-aware UI landing pages and nav visibility.
- *
- * Source-of-truth for the role→destination mapping:
- *   - src/app/login/page.tsx:55-68   (login redirect by role)
- *   - src/app/register/page.tsx:58-77 (signup redirect by role)
- *   - src/components/nav/nav-links.ts (nav-link visibility)
- *   - src/app/(dashboard)/tournaments/new/page.tsx (URL-direct gate)
+ * Where signing up and in leads, and who has the admin entry
+ * (src/components/nav/nav-links.ts `accountLinks`).
  *
  * Default locale is German (NEXT_LOCALE cookie), so visible strings come
- * from messages/de.json:
- *   - "Turniere" (Tournaments)
- *   - "Veranstaltungen" (Events)
- *   - "Wertungslisten" (Rating Lists)
- *   - "Admin"
- *   - "Neues Turnier" (New Tournament)
+ * from messages/de.json.
  *
  * All tests skip under the API driver — UI assertions need a real DOM.
  */
@@ -39,125 +29,34 @@ test.describe("Role-aware UI landings + nav visibility", () => {
     await resetRateLimitsByPrefix("register:");
   });
 
-  test("PLAYER signs up → lands on /me, no arbiter nav, no New Tournament", async ({
-    page,
-  }) => {
+  test("signing up needs no choice of a role: one account, may create a tournament", async ({ page }) => {
     const unique = uniqueId();
-    const email = `player-${unique}@test.local`;
-    const name = `Player ${unique}`;
-    const password = "Test123!";
-
-    try {
-      // ── Sign up via UI ──
-      await page.goto("/register");
-      await page.locator("#name").fill(name);
-      await page.locator("#email").fill(email);
-      await page.locator("#password").fill(password);
-      // PLAYER is the default-selected radio; no need to click.
-      await page.locator('button[type="submit"]').click();
-
-      // ── PLAYER post-signup landing — should be /me, NOT /tournaments. ──
-      await page.waitForURL(/\/me$/, { timeout: 15_000 });
-      expect(page.url()).toMatch(/\/me$/);
-
-      // Nav must NOT contain Events / Rating Lists / Admin.
-      // Use exact-match role=link queries to avoid matching badges or other
-      // controls that happen to share the same text.
-      await expect(
-        page.getByRole("link", { name: /^Veranstaltungen$/ }),
-      ).toHaveCount(0);
-      await expect(
-        page.getByRole("link", { name: /^Wertungslisten$/ }),
-      ).toHaveCount(0);
-      await expect(
-        page.getByRole("link", { name: /^Admin$/ }),
-      ).toHaveCount(0);
-
-      // Tournaments page must NOT show "Neues Turnier" (New Tournament).
-      await page.goto("/tournaments");
-      await expect(
-        page.getByRole("button", { name: /^(Neues Turnier|New Tournament)$/ }),
-      ).toHaveCount(0);
-    } finally {
-      await deleteUserCascade(email);
-    }
-  });
-
-  test("ARBITER signs up → lands on /tournaments, has New Tournament button", async ({
-    page,
-  }) => {
-    const unique = uniqueId();
-    const email = `arbiter-ui-${unique}@test.local`;
-    const name = `Arbiter ${unique}`;
-    const password = "Test123!";
-
+    const email = `account-${unique}@test.local`;
     try {
       await page.goto("/register");
-      await page.locator("#name").fill(name);
+      await expect(page.locator('input[type="radio"]')).toHaveCount(0);
+      await page.locator("#name").fill(`Account ${unique}`);
       await page.locator("#email").fill(email);
-      await page.locator("#password").fill(password);
-      // Click ARBITER radio — the only non-default choice.
-      await page.locator('input[value="ARBITER"]').click();
+      await page.locator("#password").fill("Test123!");
       await page.locator('button[type="submit"]').click();
-
       await page.waitForURL(/\/tournaments$/, { timeout: 15_000 });
-      expect(page.url()).toMatch(/\/tournaments$/);
 
-      // New Tournament button (link with button child).
-      await expect(
-        page.getByRole("button", { name: /^(Neues Turnier|New Tournament)$/ }),
-      ).toBeVisible();
-
-      // /tournaments/new should render the form (no redirect).
       await page.goto("/tournaments/new");
-      await page.waitForURL(/\/tournaments\/new$/, { timeout: 10_000 });
-      // Heading "Turnier erstellen" (Create Tournament).
-      await expect(
-        page.getByRole("heading", { name: /Turnier erstellen|Create Tournament/ }),
-      ).toBeVisible();
+      await expect(page).toHaveURL(/\/tournaments\/new$/);
+      await expect(page.getByRole("heading", { name: /Turnier erstellen|Create Tournament/ })).toBeVisible();
+
+      // The account menu has no admin entry; the page sends it away.
+      await page.getByRole("button", { name: new RegExp(`Account ${unique}`) }).click();
+      await expect(page.getByRole("menuitem", { name: /^Meine Turniere$/ })).toBeVisible();
+      await expect(page.getByRole("menuitem", { name: /^Admin$/ })).toHaveCount(0);
+      await page.goto("/admin");
+      await expect(page).not.toHaveURL(/\/admin/);
     } finally {
       await deleteUserCascade(email);
     }
   });
 
-  test("PLAYER navigating to /tournaments/new is redirected to /tournaments", async ({
-    page,
-  }) => {
-    // Seed the PLAYER directly. The previous two specs in this file
-    // already cover signup-via-form (with the rate-limit spoof inside
-    // the ApiDriver); here we only care about the page-level role gate,
-    // so a direct DB insert + real /login form is the lowest-flake path.
-    // Public /register from a browser doesn't carry X-Forwarded-For
-    // overrides, so chaining several UI signups against the same dev
-    // server can trip the 5-per-15min per-IP rate limit.
-    const unique = uniqueId();
-    const email = `player-redir-${unique}@test.local`;
-    const name = `Player ${unique}`;
-    const password = "Test123!";
-
-    try {
-      await createUserDirectly({ email, name, password, role: "PLAYER" });
-
-      await page.goto("/login");
-      await page
-        .getByRole("tab", { name: /^(Passwort|Password)$/ })
-        .click();
-      await page.locator("#email").fill(email);
-      await page.locator("#password").fill(password);
-      await page.locator('button[type="submit"]').click();
-      await page.waitForURL(/\/me$/, { timeout: 15_000 });
-
-      // Drive the redirect: a fresh GET to /tournaments/new must land us
-      // on /tournaments per the page-level role gate.
-      await page.goto("/tournaments/new");
-      await page.waitForURL(/\/tournaments$/, { timeout: 10_000 });
-      expect(page.url()).toMatch(/\/tournaments$/);
-    } finally {
-      await deleteUserCascade(email);
-    }
-  });
-
-  test("plain ADMIN sees /admin link; SUPER_ADMIN sees it too", async ({
+  test("ADMIN and SUPER_ADMIN have the admin entry in the account menu", async ({
     page,
   }) => {
     // Each admin-tier user is created via direct DB insert (signup rejects)
@@ -165,9 +64,6 @@ test.describe("Role-aware UI landings + nav visibility", () => {
     const adminEmail = `admin-ui-${uniqueId()}@test.local`;
     const saEmail = `sa-ui-${uniqueId()}@test.local`;
     const password = "Test123!";
-    // A 1280 px laptop: the admin dashboard header keeps its work links
-    // (incl. Admin) inline and the secondary ones under "More"
-    // (src/components/nav/nav-links.ts, inline-nav.ts).
     await page.setViewportSize({ width: 1280, height: 900 });
 
     try {
@@ -194,9 +90,8 @@ test.describe("Role-aware UI landings + nav visibility", () => {
       await page.locator('button[type="submit"]').click();
       // ADMIN lands on /admin per the login redirect logic.
       await page.waitForURL(/\/admin/, { timeout: 15_000 });
-      await expect(
-        page.getByRole("link", { name: /^Admin$/ }).first(),
-      ).toBeVisible();
+      await page.locator("header.bg-top").getByRole("button", { name: /Admin UI|SA UI/ }).click();
+      await expect(page.getByRole("menuitem", { name: /^Admin$/ })).toBeVisible();
 
       // ── SUPER_ADMIN — sign out then sign back in. ──
       // Use the API to clear the session cookie without dragging in the
@@ -213,12 +108,9 @@ test.describe("Role-aware UI landings + nav visibility", () => {
       await page.locator('button[type="submit"]').click();
       // SUPER_ADMIN is treated like ADMIN by the login redirect logic.
       await page.waitForURL(/\/(admin|tournaments)/, { timeout: 15_000 });
-      // The Admin link must still be visible — getDashboardLinks treats
-      // SUPER_ADMIN like ADMIN for nav purposes.
       await page.goto("/tournaments");
-      await expect(
-        page.getByRole("link", { name: /^Admin$/ }).first(),
-      ).toBeVisible();
+      await page.locator("header.bg-top").getByRole("button", { name: /Admin UI|SA UI/ }).click();
+      await expect(page.getByRole("menuitem", { name: /^Admin$/ })).toBeVisible();
 
       // Click through to /admin — the layout role gate must admit
       // SUPER_ADMIN (previously redirected to /tournaments because of a

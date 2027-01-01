@@ -367,7 +367,7 @@ describe("grouped round robin: several groups side by side", () => {
     ).toThrow(StageError);
   });
 
-  test.each([0, 5, 1.5])("cycles = %s is refused", (cycles) => {
+  test.each([0, 1.5])("cycles = %s is refused", (cycles) => {
     expect(() => buildGroupedRoundRobinSchedule([{ groupIndex: 0, entrantIds: ids("a", 4) }], cycles)).toThrow();
   });
 });
@@ -379,7 +379,7 @@ describe("stageCyclesFromConfig", () => {
     [{ doubleRound: "true" }, 1, 1],
     [{}, 2, 2],
     [{}, 4, 4],
-    [{}, 5, 1],
+    [{}, 5, 5],
     [{}, 0, 1],
     [{}, 2.5, 1],
     [null, 3, 3],

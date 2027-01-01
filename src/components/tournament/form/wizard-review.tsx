@@ -1,5 +1,6 @@
 "use client";
 
+import { wamGroupSize } from "@/lib/wam/group-size-solver";
 import { useTranslations } from "next-intl";
 import type { TournamentFormValues } from "@/lib/validations/tournament";
 import {
@@ -8,6 +9,7 @@ import {
   isRoundRobinSystem,
   isSystem,
 } from "@/lib/tournament-types";
+import { GROUP_KNOCKOUT_FORM } from "@/lib/wam/game-form";
 
 /** Read-only summary shown on the final step. */
 export function Review({
@@ -39,9 +41,15 @@ export function Review({
     rows.push({ label: t("dateFrom"), value: [data.dateFrom, data.dateTo].filter(Boolean).join(" – ") });
   }
   if (isTeam || isWam) {
-    rows.push({ label: isWam ? t("wamGroupSize") : t("numberOfBoards"), value: String(data.boardCount ?? 1) });
+    rows.push({ label: isWam ? t("wamGroupSize") : t("numberOfBoards"), value: String(isWam ? wamGroupSize(data.boardCount) : (data.boardCount ?? 1)) });
   }
-  if (!isKnockout && !isRoundRobinSystem(data.type)) {
+  if (isWam) {
+    rows.push({ label: t("wamGameForm"), value: t(data.wamGameForm === GROUP_KNOCKOUT_FORM ? "wamFormKnockout" : "wamFormRoundRobin") });
+  }
+  if (isRoundRobinSystem(data.type) && data.rrMode !== "manual") {
+    rows.push({ label: t("cycles"), value: String(data.replays ?? 1) });
+  }
+  if (!isKnockout && !isWam && !isRoundRobinSystem(data.type)) {
     rows.push({ label: t("roundsLabel"), value: String(data.rounds) });
   }
   if (isKnockout) {
@@ -63,13 +71,13 @@ export function Review({
       <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 24px", margin: 0 }}>
         {rows.map((r) => (
           <div key={r.label} style={{ display: "contents" }}>
-            <dt style={{ color: "var(--bg-muted)", fontSize: 13 }}>{r.label}</dt>
+            <dt style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>{r.label}</dt>
             <dd style={{ margin: 0, fontWeight: 500 }}>{r.value}</dd>
           </div>
         ))}
       </dl>
-      <p style={{ marginTop: 16, fontSize: 13, color: "var(--bg-muted)" }}>{tw("reviewNote")}</p>
-      <p style={{ marginTop: 6, fontSize: 13, color: "var(--bg-muted)" }}>{tw("defaultTiebreaksNote")}</p>
+      <p style={{ marginTop: 16, fontSize: "0.8125rem", color: "var(--bg-muted)" }}>{tw("reviewNote")}</p>
+      <p style={{ marginTop: 6, fontSize: "0.8125rem", color: "var(--bg-muted)" }}>{tw("defaultTiebreaksNote")}</p>
     </>
   );
 }

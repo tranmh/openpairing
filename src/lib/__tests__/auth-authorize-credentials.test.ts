@@ -20,6 +20,7 @@ vi.mock("@/lib/db", () => ({
   db: {
     user: {
       findUnique: vi.fn(),
+      findFirst: vi.fn(),
     },
   },
 }));
@@ -49,6 +50,7 @@ import { authConfig } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 const mockFindUnique = vi.mocked(db.user.findUnique);
+const mockFindFirst = vi.mocked(db.user.findFirst);
 
 type Authorize = (
   credentials: Record<string, unknown>,
@@ -80,6 +82,7 @@ beforeEach(() => {
   mockConsume.mockResolvedValue({ allowed: true, retryAfterMs: 0 });
   mockReadAdminYml.mockReturnValue(null);
   mockFindUnique.mockResolvedValue(USER as never);
+  mockFindFirst.mockResolvedValue(null);
   mockCompare.mockResolvedValue(true);
 });
 
@@ -126,6 +129,19 @@ describe("authorize — success shape", () => {
       role: "SUPER_ADMIN",
       mustChangePassword: true,
     });
+  });
+});
+
+describe("authorize — the spelling of the address", () => {
+  it("finds an account stored in another spelling, but prefers the exact one", async () => {
+    mockFindUnique.mockResolvedValueOnce(null);
+    mockFindFirst.mockResolvedValueOnce({ ...USER, email: "Alice@Example.com" } as never);
+    const authorize = getAuthorize();
+    expect(await authorize({ email: "alice@example.com", password: "pw" }, fakeRequest())).toMatchObject({ id: "u-1" });
+
+    mockFindFirst.mockClear();
+    await authorize({ email: "alice@example.com", password: "pw" }, fakeRequest());
+    expect(mockFindFirst).not.toHaveBeenCalled();
   });
 });
 

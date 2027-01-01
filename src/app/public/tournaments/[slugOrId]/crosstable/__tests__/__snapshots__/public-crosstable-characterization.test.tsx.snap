@@ -2,7 +2,7 @@
 
 exports[`KNOCKOUT > ?view=progress 1`] = `
 {
-  "bytes": 4921,
+  "bytes": 4977,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -14,13 +14,13 @@ exports[`KNOCKOUT > ?view=progress 1`] = `
     "db.round.findMany({"roundNumber":{"lte":2},"tournamentId":"t1"}) #7318b1edae0f",
     "db.player.findMany({"tournamentId":"t1"}) #3752564b14e5",
   ],
-  "sha256": "b00a056ab384a94c87e2fcbba873375e1c7499f4d609fcb20837b28865b2ad64",
+  "sha256": "44d7c1cc93fc6831731cb0ee5c84e3d210170e4285437d1ec3f81632c052fcfa",
 }
 `;
 
 exports[`KNOCKOUT > crosstable 1`] = `
 {
-  "bytes": 4181,
+  "bytes": 4184,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -31,7 +31,7 @@ exports[`KNOCKOUT > crosstable 1`] = `
     "db.player.findMany({"tournamentId":"t1"}) #3752564b14e5",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #7403100a4103",
   ],
-  "sha256": "eb6388fe4934ff9d4432d52ed412efd57ba5e6144a29054dd79585b49f41ed83",
+  "sha256": "0d89c8cef26206e66dc8d7d568c08f73cecf73ba32eddc3cd5f797e18bff1588",
 }
 `;
 
@@ -49,7 +49,7 @@ exports[`KNOCKOUT > no completed round: empty state 1`] = `
 
 exports[`KNOCKOUT_TEAM > ?view=progress 1`] = `
 {
-  "bytes": 3678,
+  "bytes": 3718,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -62,13 +62,13 @@ exports[`KNOCKOUT_TEAM > ?view=progress 1`] = `
     "db.round.findMany({"roundNumber":{"lte":2},"tournamentId":"t1"}) #0ec54cf1c069",
     "db.team.findMany({"tournamentId":"t1"}) #3752564b14e5",
   ],
-  "sha256": "3c59fd2b18f5e038b637b0da71d9608a9783a6aefa898a1c68003cc1364cf4b2",
+  "sha256": "e58015fd76315a926ef2c8874ae6374295c6642c3389e268d4bb21cfdddefd28",
 }
 `;
 
 exports[`KNOCKOUT_TEAM > crosstable 1`] = `
 {
-  "bytes": 2665,
+  "bytes": 2668,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -81,7 +81,7 @@ exports[`KNOCKOUT_TEAM > crosstable 1`] = `
     "db.tournament.findUnique({"id":"t1"}) #31ba24ed9a0c",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #c2e69376b0aa",
   ],
-  "sha256": "a7495c3c8bf8f139750797ddfa17421b77963d017c1bb031526931351a0796de",
+  "sha256": "f62766714e1ca4dfd024d66631de1bfa438ed4b7af3e20725177a8a1c1c6abba",
 }
 `;
 
@@ -100,7 +100,7 @@ exports[`KNOCKOUT_TEAM > no completed round: empty state 1`] = `
 
 exports[`ROUND_ROBIN > ?view=progress 1`] = `
 {
-  "bytes": 5002,
+  "bytes": 5058,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -109,13 +109,13 @@ exports[`ROUND_ROBIN > ?view=progress 1`] = `
     "db.stageGroup.findMany({"stageId":"s0"}) #e657d6a90f79",
     "loadProgressTable("t1", {"upToRound":2})",
   ],
-  "sha256": "332e7a4abd1c7041e72440212170865c0bb5e24097bf07b6401cd0bada9e2d83",
+  "sha256": "ecfc3324fcf67a87fac7d42fc542c96e227d5edd14fca0032ce3abda1c713bf7",
 }
 `;
 
 exports[`ROUND_ROBIN > crosstable 1`] = `
 {
-  "bytes": 4181,
+  "bytes": 4184,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -125,25 +125,29 @@ exports[`ROUND_ROBIN > crosstable 1`] = `
     "calculateStandings("t1", 2)",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #7403100a4103",
   ],
-  "sha256": "0cfe2bdd0db3e7364e23bc10b6b72cbc9e712ef94113b579773c396e983dfe61",
+  "sha256": "45acedd010a558896088315c4a50fecf50e47378e9aea40d9221c494cc4a61b7",
 }
 `;
 
 exports[`ROUND_ROBIN > no completed round: empty state 1`] = `
 {
-  "bytes": 518,
+  "bytes": 4170,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
+    "db.stage.findMany({"tournamentId":"t1"}) #a1d67277515b",
+    "db.stageGroup.findMany({"stageId":"s0"}) #e657d6a90f79",
+    "calculateStandings("t1", 0)",
+    "db.round.findMany({"roundNumber":{"lte":0},"status":"COMPLETED","tournamentId":"t1"}) #00182c048fff",
   ],
-  "sha256": "e1e9d35ecaa652966b30845a58df0ffc2dfbaad68d04c6e17b56417a4b44bc4b",
+  "sha256": "96942b6fa74034c0fdaa389ef5c9a9612e8a7f5ee6852915e06408cec83631aa",
 }
 `;
 
 exports[`RR_TEAM > ?view=progress 1`] = `
 {
-  "bytes": 3950,
+  "bytes": 3990,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -153,13 +157,13 @@ exports[`RR_TEAM > ?view=progress 1`] = `
     "db.stageGroup.findMany({"stageId":"s0"}) #e657d6a90f79",
     "loadTeamProgressTable("t1", {"publicView":true,"upToRound":2})",
   ],
-  "sha256": "3cbb55dce68dd8acea7280f7fc4abf6d2bac1a3581ec783048b713572af739d3",
+  "sha256": "e6056906d39ffc590761cd0b1f8d474c4efbf69150a86a81a1e04104b0152495",
 }
 `;
 
 exports[`RR_TEAM > crosstable 1`] = `
 {
-  "bytes": 2665,
+  "bytes": 2668,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -171,39 +175,44 @@ exports[`RR_TEAM > crosstable 1`] = `
     "db.tournament.findUnique({"id":"t1"}) #31ba24ed9a0c",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #c2e69376b0aa",
   ],
-  "sha256": "acbe217d60b3c2a863bb1aa03c6689cc8a03399ce6e7f0fe757a63c289a0b575",
+  "sha256": "ef430f9a481d6f31b0e28d6fd32b32eba26d47e7de604221553f35bf18c3e502",
 }
 `;
 
 exports[`RR_TEAM > no completed round: empty state 1`] = `
 {
-  "bytes": 518,
+  "bytes": 2628,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.tournament.findUnique({"id":"t1"}) #9fb0e3a912fe",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
+    "db.stage.findMany({"tournamentId":"t1"}) #a1d67277515b",
+    "db.stageGroup.findMany({"stageId":"s0"}) #e657d6a90f79",
+    "calculateTeamStandings("t1", 0)",
+    "db.tournament.findUnique({"id":"t1"}) #31ba24ed9a0c",
+    "db.round.findMany({"roundNumber":{"lte":0},"status":"COMPLETED","tournamentId":"t1"}) #1a0456e2be56",
   ],
-  "sha256": "d154729451a81f752f3d5bce18d2a6076254d7f7a6ffb89aecdfc3f0c8525f25",
+  "sha256": "4e819194ff58f72f24f9b33eecc04c75a85ceb1cfce63faeef2c0f7561544321",
 }
 `;
 
 exports[`SWISS > ?view=progress 1`] = `
 {
-  "bytes": 5002,
+  "bytes": 5058,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
     "loadProgressTable("t1", {"upToRound":2})",
   ],
-  "sha256": "332e7a4abd1c7041e72440212170865c0bb5e24097bf07b6401cd0bada9e2d83",
+  "sha256": "ecfc3324fcf67a87fac7d42fc542c96e227d5edd14fca0032ce3abda1c713bf7",
 }
 `;
 
 exports[`SWISS > crosstable 1`] = `
 {
-  "bytes": 4181,
+  "bytes": 4184,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -211,7 +220,7 @@ exports[`SWISS > crosstable 1`] = `
     "calculateStandings("t1", 2)",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #7403100a4103",
   ],
-  "sha256": "0cfe2bdd0db3e7364e23bc10b6b72cbc9e712ef94113b579773c396e983dfe61",
+  "sha256": "45acedd010a558896088315c4a50fecf50e47378e9aea40d9221c494cc4a61b7",
 }
 `;
 
@@ -229,7 +238,7 @@ exports[`SWISS > no completed round: empty state 1`] = `
 
 exports[`SWISS_TEAM > ?view=progress 1`] = `
 {
-  "bytes": 3950,
+  "bytes": 3990,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -237,13 +246,13 @@ exports[`SWISS_TEAM > ?view=progress 1`] = `
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
     "loadTeamProgressTable("t1", {"publicView":true,"upToRound":2})",
   ],
-  "sha256": "3cbb55dce68dd8acea7280f7fc4abf6d2bac1a3581ec783048b713572af739d3",
+  "sha256": "e6056906d39ffc590761cd0b1f8d474c4efbf69150a86a81a1e04104b0152495",
 }
 `;
 
 exports[`SWISS_TEAM > crosstable 1`] = `
 {
-  "bytes": 2665,
+  "bytes": 2668,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -253,7 +262,7 @@ exports[`SWISS_TEAM > crosstable 1`] = `
     "db.tournament.findUnique({"id":"t1"}) #31ba24ed9a0c",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #c2e69376b0aa",
   ],
-  "sha256": "acbe217d60b3c2a863bb1aa03c6689cc8a03399ce6e7f0fe757a63c289a0b575",
+  "sha256": "ef430f9a481d6f31b0e28d6fd32b32eba26d47e7de604221553f35bf18c3e502",
 }
 `;
 
@@ -272,40 +281,53 @@ exports[`SWISS_TEAM > no completed round: empty state 1`] = `
 
 exports[`WAM > ?view=progress 1`] = `
 {
-  "bytes": 5002,
+  "bytes": 6739,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
-    "loadProgressTable("t1", {"upToRound":2})",
+    "db.stage.findFirst({"tournamentId":"t1"}) #a18f451d898d",
+    "db.player.findMany({"tournamentId":"t1"}) #88e7839166b0",
+    "loadProgressTable("t1", {"scope":{"entrantIds":["p1","p2","p3"],"stageId":"s0"},"upToRound":2})",
+    "loadProgressTable("t1", {"scope":{"entrantIds":["p4","p5","p6"],"stageId":"s0"},"upToRound":2})",
   ],
-  "sha256": "332e7a4abd1c7041e72440212170865c0bb5e24097bf07b6401cd0bada9e2d83",
+  "sha256": "c0d44e35bf121b4591cc59a6cfaf19551f8f6ef3918794c1a80746c893f63892",
 }
 `;
 
 exports[`WAM > crosstable 1`] = `
 {
-  "bytes": 4181,
+  "bytes": 4936,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
-    "calculateStandings("t1", 2)",
+    "db.stage.findFirst({"tournamentId":"t1"}) #a18f451d898d",
+    "db.player.findMany({"tournamentId":"t1"}) #88e7839166b0",
+    "calculateWamStandings("t1", {"upToRound":2})",
+    "calculateWamStandings("t1", {"upToRound":2})",
+    "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #7403100a4103",
     "db.round.findMany({"roundNumber":{"lte":2},"status":"COMPLETED","tournamentId":"t1"}) #7403100a4103",
   ],
-  "sha256": "0cfe2bdd0db3e7364e23bc10b6b72cbc9e712ef94113b579773c396e983dfe61",
+  "sha256": "9c727f60b6b7461f87d159b26a878c1e5bcac4049929de6d8df984d661aeca1a",
 }
 `;
 
 exports[`WAM > no completed round: empty state 1`] = `
 {
-  "bytes": 518,
+  "bytes": 4926,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
     "db.round.findMany({"status":"COMPLETED","tournamentId":"t1"}) #eb9031b1e6b5",
+    "db.stage.findFirst({"tournamentId":"t1"}) #a18f451d898d",
+    "db.player.findMany({"tournamentId":"t1"}) #88e7839166b0",
+    "calculateWamStandings("t1", {"upToRound":0})",
+    "calculateWamStandings("t1", {"upToRound":0})",
+    "db.round.findMany({"roundNumber":{"lte":0},"status":"COMPLETED","tournamentId":"t1"}) #00182c048fff",
+    "db.round.findMany({"roundNumber":{"lte":0},"status":"COMPLETED","tournamentId":"t1"}) #00182c048fff",
   ],
-  "sha256": "e1e9d35ecaa652966b30845a58df0ffc2dfbaad68d04c6e17b56417a4b44bc4b",
+  "sha256": "2884beceffb91409942cc694baeb57515b4bb8f8aa36d483c17fddaf1927c97d",
 }
 `;
 
@@ -323,7 +345,7 @@ exports[`multi-stage pipeline > ?stage=final is not a crosstable tab 1`] = `
 
 exports[`multi-stage pipeline > ?stage=s0 (index 0, unscoped) 1`] = `
 {
-  "bytes": 4808,
+  "bytes": 4811,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -332,13 +354,13 @@ exports[`multi-stage pipeline > ?stage=s0 (index 0, unscoped) 1`] = `
     "calculateStandings("t1", 2)",
     "db.round.findMany({"roundNumber":{"lte":2},"stageId":"s0","status":"COMPLETED","tournamentId":"t1"}) #8d4a748617a2",
   ],
-  "sha256": "b8749e8f8e71c1e5e1cd8e93f8c053d5336554dcc9afe0e2181d2f71ec1a5f72",
+  "sha256": "716cdddfadb98df2812be9db15156bde862bf385b062babf8ec22206234eef10",
 }
 `;
 
 exports[`multi-stage pipeline > ?stage=s1 (index 1, scoped roster) 1`] = `
 {
-  "bytes": 3628,
+  "bytes": 3631,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -348,13 +370,13 @@ exports[`multi-stage pipeline > ?stage=s1 (index 1, scoped roster) 1`] = `
     "calculateStandings("t1", 3, {"entrantIds":["p1","p2","p3","p4"],"stageId":"s1"})",
     "db.round.findMany({"roundNumber":{"lte":3},"stageId":"s1","status":"COMPLETED","tournamentId":"t1"}) #808e87084c9f",
   ],
-  "sha256": "16a34163769954283227672e5266de21e3de962e2a4741fb37f48bee2378417c",
+  "sha256": "7e71c09595fa2ca4ff23c500f050fd812bc6fccda65d0b7c6d9a4589e16daa5a",
 }
 `;
 
 exports[`multi-stage pipeline > ?stage=s1&view=progress 1`] = `
 {
-  "bytes": 3781,
+  "bytes": 3805,
   "calls": [
     "loadChromeData("char-open")",
     "db.stage.findMany({"tournamentId":"t1"}) #5c49bd63c9e0",
@@ -363,7 +385,7 @@ exports[`multi-stage pipeline > ?stage=s1&view=progress 1`] = `
     "db.stageSlot.findMany({"stageId":"s1"}) #23f262dd7203",
     "loadProgressTable("t1", {"scope":{"entrantIds":["p1","p2","p3","p4"],"stageId":"s1"},"upToRound":3})",
   ],
-  "sha256": "d74c0a01ef1e232eb514155c0e76e6c7af584085ccd5fa3a4b1eb9addbd69321",
+  "sha256": "4c44021c388fbbbe7e0a94bbee9e23eaf8ecaa4050330568f271de85863971f3",
 }
 `;
 

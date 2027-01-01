@@ -83,16 +83,10 @@ test.describe("admin can access tournaments owned by other users", () => {
     await promoteToArbiter(stranger);
     await strangerDriver.login(stranger, "Test123!");
 
-    // Since the arbiter read-only feature, a stranger arbiter may READ the
-    // tournament (200, secrets stripped) but must NOT edit it.
     const strangerRead = await strangerSession.ctx.request.get(
       `${BASE_URL}/api/tournaments/${tour.id}`,
     );
-    expect(strangerRead.status()).toBe(200);
-    const strangerBody = (await strangerRead.json()) as {
-      registrationToken?: unknown;
-    };
-    expect(strangerBody.registrationToken).toBeUndefined();
+    expect(strangerRead.status()).toBe(403);
 
     const strangerPatch = await strangerSession.ctx.request.put(
       `${BASE_URL}/api/tournaments/${tour.id}`,

@@ -43,8 +43,8 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
     } else {
       // A safe ?next= wins; otherwise redirect by role. Fetch the
       // freshly-minted session so we know which dashboard to land on.
-      // ADMIN → /admin, ARBITER → /tournaments, PLAYER → /me. Falls back to
-      // /tournaments on any session-fetch error (matches the legacy default).
+      // Administrators → /admin, everyone else (and on any session-fetch
+      // error) → /tournaments.
       let role: string | undefined;
       try {
         const sessionRes = await apiFetch<{ user?: { role?: string } } | null>("/api/auth/session", {
@@ -103,7 +103,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
       <div
         style={{
           color: "var(--bg-muted)",
-          fontSize: 13,
+          fontSize: "0.8125rem",
           marginBottom: 18,
         }}
       >
@@ -160,7 +160,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             style={{
               display: "block",
               color: "var(--bg-muted)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               marginTop: 6,
               marginBottom: 16,
             }}
@@ -168,12 +168,12 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             {t("magicLinkHint")}
           </small>
           {error && (
-            <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {error}
             </p>
           )}
           {info && (
-            <p style={{ color: "var(--bg-accent-hi)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-accent-hi)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {info}
             </p>
           )}
@@ -216,7 +216,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
               textAlign: "right",
               marginTop: 8,
               marginBottom: 12,
-              fontSize: 12,
+              fontSize: "0.75rem",
             }}
           >
             <a
@@ -227,7 +227,7 @@ export function LoginForm({ next }: { next?: string | null } = {}) {
             </a>
           </div>
           {error && (
-            <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+            <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
               {error}
             </p>
           )}

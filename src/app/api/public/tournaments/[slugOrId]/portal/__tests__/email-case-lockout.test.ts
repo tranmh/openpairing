@@ -51,6 +51,7 @@ const mockPlayerFindMany = vi.fn(
   },
 );
 
+vi.mock("@/lib/fees/load", () => ({ loadOwnFees: async () => new Map() }));
 vi.mock("@/lib/db", () => ({
   db: {
     registration: { findMany: vi.fn(async () => []) },

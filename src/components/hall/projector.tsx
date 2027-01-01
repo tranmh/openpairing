@@ -7,6 +7,8 @@ import { COLUMN_GAP_EM, fixedEm, projectorLayout } from "@/lib/hall/projector-la
 import { projectorRows } from "@/lib/hall/projector-rows";
 import type { KioskPairingsSnapshot } from "@/lib/kiosk/types";
 import { renderStageRoundLabel } from "@/lib/stages/round-label";
+import { ClockFace } from "./clock-face";
+import { useRoundClock } from "./use-round-clock";
 
 const POLL_MS = 5_000;
 /** Failed polls in a row before the screen says that it may be out of date. */
@@ -17,6 +19,10 @@ const THEMES = {
   dark: { background: "#000000", color: "#ffffff", rule: "#4a4a4a", band: "#262626" },
 } as const;
 type Theme = keyof typeof THEMES;
+/** The round clock: beside the pairings, alone on the screen, or not at all. */
+const CLOCK_KEY = "openpairing.projector.clock";
+const CLOCK_MODES = ["small", "full", "off"] as const;
+type ClockMode = (typeof CLOCK_MODES)[number];
 const FONT = "Arial, Helvetica, sans-serif";
 
 /** The names' widths in em, in the font of the page. */
@@ -32,16 +38,19 @@ function measure(names: string[]): number[] {
  * (`projectorLayout`), read again every few seconds. Nothing to edit; the
  * two display switches show while the mouse moves.
  */
-export function Projector({ initial, snapshotUrl }: { initial: KioskPairingsSnapshot; snapshotUrl: string }) {
+export function Projector({ initial, snapshotUrl, clockUrl }: { initial: KioskPairingsSnapshot; snapshotUrl: string; clockUrl: string }) {
   const t = useTranslations("hall");
   const tc = useTranslations("common");
   const tk = useTranslations("kiosk");
+  const tClock = useTranslations("clock");
   const tRoot = useTranslations();
   const locale = useLocale();
   const [snapshot, setSnapshot] = useState(initial);
   const [failures, setFailures] = useState(0);
   const [theme, setTheme] = useState<Theme>("light");
   const [controls, setControls] = useState(true);
+  const [clockMode, setClockMode] = useState<ClockMode>("small");
+  const { clock, now } = useRoundClock(clockUrl);
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const area = useRef<HTMLDivElement>(null);
 
@@ -70,6 +79,8 @@ export function Projector({ initial, snapshotUrl }: { initial: KioskPairingsSnap
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the stored choice is known in the browser only
       if (localStorage.getItem(THEME_KEY) === "dark") setTheme("dark");
+      const stored = CLOCK_MODES.find((m) => m === localStorage.getItem(CLOCK_KEY));
+      if (stored) setClockMode(stored);
     } catch {
       // No storage: the light design.
     }
@@ -122,6 +133,15 @@ export function Projector({ initial, snapshotUrl }: { initial: KioskPairingsSnap
       // The choice then lasts until the window is closed.
     }
   };
+  const nextClockMode = CLOCK_MODES[(CLOCK_MODES.indexOf(clockMode) + 1) % CLOCK_MODES.length];
+  const switchClock = () => {
+    setClockMode(nextClockMode);
+    try {
+      localStorage.setItem(CLOCK_KEY, nextClockMode);
+    } catch {
+      // As the design.
+    }
+  };
   const cut: React.CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 };
   const button: React.CSSProperties = { border: `1px solid ${colours.color}`, background: colours.background, color: colours.color, padding: "4px 12px", fontSize: 14 };
 
@@ -138,6 +158,7 @@ export function Projector({ initial, snapshotUrl }: { initial: KioskPairingsSnap
             ⚠ {t("connectionLost")}
           </span>
         )}
+        {clock && now !== null && clockMode === "small" && <ClockFace clock={clock} now={now} />}
         <span style={{ whiteSpace: "nowrap" }}>{round}</span>
       </header>
       <div ref={area} style={{ flex: 1, minHeight: 0, minWidth: 0, borderTop: `2px solid ${colours.color}`, position: "relative" }}>
@@ -180,10 +201,16 @@ export function Projector({ initial, snapshotUrl }: { initial: KioskPairingsSnap
           </div>
         )}
       </div>
+      {clock && now !== null && clockMode === "full" && <ClockFace clock={clock} now={now} full />}
       <div
         data-testid="projector-controls"
         style={{ position: "absolute", insetInlineEnd: "1.4vw", bottom: "1.4vh", display: "flex", gap: 8, opacity: controls ? 1 : 0, pointerEvents: controls ? "auto" : "none", transition: "opacity 0.2s" }}
       >
+        {clock && (
+          <button type="button" style={button} onClick={switchClock} data-testid="projector-clock">
+            {tClock(`mode.${nextClockMode}`)}
+          </button>
+        )}
         <button type="button" style={button} onClick={toggleTheme}>
           {t(theme === "light" ? "dark" : "light")}
         </button>

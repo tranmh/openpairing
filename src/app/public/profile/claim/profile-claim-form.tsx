@@ -208,7 +208,7 @@ export function ProfileClaimForm({ initialKey, initialMode }: Props) {
           <p
             style={{
               color: "var(--bg-muted)",
-              fontSize: 12,
+              fontSize: "0.75rem",
               marginTop: 14,
             }}
             role="status"

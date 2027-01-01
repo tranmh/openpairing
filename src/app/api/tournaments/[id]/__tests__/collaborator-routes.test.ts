@@ -147,7 +147,7 @@ describe("POST /collaborators", () => {
     expect(writes()).toBe(0);
   });
 
-  it.each(["PLAYER", "VIEWER"])("refuses a %s (below the manage tier)", async (role) => {
+  it.each(["UNKNOWN"])("refuses an unknown role (%s)", async (role) => {
     db.user.findUnique.mockResolvedValue({ id: "u2", role, name: "P", email: "p@x" });
     const res = await post({ userId: "u2", permission: "FULL" });
     expect(res.status).toBe(400);

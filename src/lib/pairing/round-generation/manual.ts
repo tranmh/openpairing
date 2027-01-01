@@ -43,6 +43,9 @@ import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
  *   the side the arbiter picks, `?bracket=WINNER|LOSER`). The editor's order
  *   numbers its slots, so the normal advancement reads its winners.
  *
+ * - WAM whose groups play a knockout: none. A match belongs to its group by
+ *   its slot, which the editor would number anew.
+ *
  * A PENDING placeholder for the round number (backup restore, a bye request)
  * is reused, locked first, so its exclusions survive.
  */
@@ -55,6 +58,7 @@ export async function generateManualRound(ctx: RoundGenerationContext): Promise<
 /** The hand-made round's plan: the round row's columns and, for Swiss, its bye rows. Reads only. */
 export async function planManualRound(ctx: RoundGenerationContext): Promise<PlanResult> {
   const { stageSystem } = ctx;
+  if (ctx.groupKnockout) return refused(NextResponse.json({ error: ctx.t.tApi("manualRoundNotSupported") }, { status: 400 }));
   if (isSystem(stageSystem, "SWISS")) return planManualSwissRound(ctx);
   if (isSystem(stageSystem, "KNOCKOUT", "KNOCKOUT_TEAM")) return planManualKnockoutRound(ctx);
   if (isSystem(stageSystem, "ROUND_ROBIN", "WAM", "SWISS_TEAM", "RR_TEAM")) {

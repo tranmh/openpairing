@@ -13,7 +13,7 @@ import {
 
 export type DashboardAccess = {
   access: TournamentReadAccess;
-  /** Foreign ARBITER viewing someone else's tournament: hide every edit control. */
+  /** A viewer without write access: hide every edit control. No account gets this at present. */
   readOnly: boolean;
   /** OWNER or FULL: may touch configuration (settings, backups). */
   canAccessConfig: boolean;
@@ -26,7 +26,7 @@ export type DashboardAccess = {
  * Wrapped in React cache() so layout, page, and TournamentHero share one
  * auth() + tournament lookup per request instead of re-deriving permission
  * independently. Returns null when there is no session, the tournament does
- * not exist, or the role has no dashboard access at all (PLAYER/VIEWER) —
+ * not exist, or the account holds no grant on it —
  * callers redirect to the public view in that case.
  *
  * Read tier only: never use this to authorize a mutation. API routes keep
@@ -63,7 +63,6 @@ export const getTournamentAccess = cache(
       session.user.id,
       tournamentId,
       tournament.createdById,
-      tournament,
     );
     if (!access) return null;
 
@@ -138,7 +137,7 @@ export async function getTournamentAccessBatch(
       t.createdById,
       byTournament.get(t.id) ?? null,
     );
-    const access = readAccessFromPermission(role, permission, t);
+    const access = readAccessFromPermission(role, permission);
     result.set(t.id, access ? toDashboardAccess(access, userId) : null);
   }
   return result;

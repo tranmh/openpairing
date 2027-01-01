@@ -7,13 +7,14 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { apiFetch } from "@/lib/client/api-fetch";
 
+const MIN_PASSWORD_LENGTH = 8;
+
 export default function RegisterPage() {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [role, setRole] = useState<"PLAYER" | "ARBITER">("PLAYER");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -25,9 +26,16 @@ export default function RegisterPage() {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
 
+    // The server asks for the same (register/route.ts); said here before the request.
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(t("passwordTooShort"));
+      setLoading(false);
+      return;
+    }
+
     const res = await apiFetch("/api/auth/register", {
       method: "POST",
-      body: { name, email, password, role },
+      body: { name, email, password },
       parse: "none",
       errorBody: "strict",
     });
@@ -50,28 +58,6 @@ export default function RegisterPage() {
       return;
     }
 
-    // Role-aware landing — mirror /login. Fresh PLAYER accounts go to /me
-    // (their own dashboard), ADMIN/SUPER_ADMIN to /admin, ARBITER and any
-    // unknown fallthrough to /tournaments.
-    try {
-      const sessionRes = await apiFetch<{ user?: { role?: string } } | null>("/api/auth/session", {
-        errorBody: "skip",
-      });
-      if (sessionRes.ok) {
-        const session = sessionRes.data;
-        const role = session?.user?.role;
-        if (role === "PLAYER") {
-          router.push("/me");
-          return;
-        }
-        if (role === "ADMIN" || role === "SUPER_ADMIN") {
-          router.push("/admin");
-          return;
-        }
-      }
-    } catch {
-      // fall through to default
-    }
     router.push("/tournaments");
   }
 
@@ -90,7 +76,7 @@ export default function RegisterPage() {
           <div
             style={{
               color: "var(--bg-muted)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
               marginBottom: 18,
             }}
           >
@@ -119,92 +105,17 @@ export default function RegisterPage() {
                 name="password"
                 type="password"
                 required
-                minLength={6}
+                minLength={MIN_PASSWORD_LENGTH}
+                aria-describedby="password-hint"
                 className="bg-input"
               />
+              <p id="password-hint" style={{ color: "var(--bg-muted)", fontSize: "0.75rem", margin: "4px 0 0" }}>
+                {t("passwordTooShort")}
+              </p>
             </div>
 
-            <fieldset style={{ border: 0, padding: 0, margin: 0, marginBottom: 18 }}>
-              <legend className="bg-label" style={{ marginBottom: 8 }}>
-                {t("roleLabel")}
-              </legend>
-              <p
-                style={{
-                  color: "var(--bg-muted)",
-                  fontSize: 11,
-                  marginTop: 0,
-                  marginBottom: 10,
-                  lineHeight: 1.5,
-                }}
-              >
-                {t("roleHelp")}
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <label
-                  style={{
-                    display: "flex",
-                    gap: 10,
-                    padding: 12,
-                    border:
-                      role === "PLAYER"
-                        ? "2px solid var(--bg-accent)"
-                        : "1px solid var(--bg-rule2)",
-                    background:
-                      role === "PLAYER" ? "var(--bg-accent-lo)" : "var(--bg-surface)",
-                    cursor: "pointer",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="role"
-                    value="PLAYER"
-                    checked={role === "PLAYER"}
-                    onChange={() => setRole("PLAYER")}
-                    style={{ marginTop: 3 }}
-                  />
-                  <span style={{ fontSize: 13 }}>
-                    <b>{t("rolePlayer")}</b>
-                    <div style={{ color: "var(--bg-muted)", fontSize: 12, marginTop: 2 }}>
-                      {t("rolePlayerDescription")}
-                    </div>
-                  </span>
-                </label>
-                <label
-                  style={{
-                    display: "flex",
-                    gap: 10,
-                    padding: 12,
-                    border:
-                      role === "ARBITER"
-                        ? "2px solid var(--bg-accent)"
-                        : "1px solid var(--bg-rule2)",
-                    background:
-                      role === "ARBITER" ? "var(--bg-accent-lo)" : "var(--bg-surface)",
-                    cursor: "pointer",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="role"
-                    value="ARBITER"
-                    checked={role === "ARBITER"}
-                    onChange={() => setRole("ARBITER")}
-                    style={{ marginTop: 3 }}
-                  />
-                  <span style={{ fontSize: 13 }}>
-                    <b>{t("roleArbiter")}</b>
-                    <div style={{ color: "var(--bg-muted)", fontSize: 12, marginTop: 2 }}>
-                      {t("roleArbiterDescription")}
-                    </div>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-
             {error && (
-              <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 12 }}>
+              <p role="alert" style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 12 }}>
                 {error}
               </p>
             )}
@@ -220,7 +131,7 @@ export default function RegisterPage() {
               style={{
                 textAlign: "center",
                 marginTop: 12,
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 color: "var(--bg-muted)",
               }}
             >

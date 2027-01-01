@@ -23,7 +23,7 @@ interface StartOrder {
 
 /**
  * Who starts in which bracket, each in its seeding order. The better seeded
- * half starts above — by rating also where the draw is random: then only the
+ * start above, as many as `upperCount` says (null: half) — by rating also where the draw is random: then only the
  * places inside each bracket are drawn. `koPlayers` null: the seeding came
  * from the stage before and is taken as it is.
  */
@@ -32,11 +32,12 @@ export function splitOrder(
   orderedIds: readonly string[],
   koPlayers: KoStandalonePlayer[] | null,
   method: KoSeedingMethod | null,
+  upperCount: number | null,
 ): StartOrder {
   const random = koPlayers !== null && method === "RANDOM";
   const byId = new Map(players.map((p) => [p.id, p]));
   const seeded = (random ? seedKoPlayers(koPlayers, "BY_RATING").map((p) => p.playerId) : orderedIds).map((id) => byId.get(id)!);
-  const { upper, lower } = splitStart(seeded);
+  const { upper, lower } = splitStart(seeded, upperCount);
   const place = new Map(orderedIds.map((id, i) => [id, i]));
   const inOrder = (half: SplitPlayer[]) => half.map((p) => p.id).sort((a, b) => place.get(a)! - place.get(b)!);
   return { upper: inOrder(upper), lower: inOrder(lower) };

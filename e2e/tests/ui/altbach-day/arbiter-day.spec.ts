@@ -412,7 +412,7 @@ test.describe.serial("Altbach day in the browser: SSGT grades 3-7", () => {
 
   test("1 · the wizard creates the tournament; settings put it into the event as a school tournament", async () => {
     test.setTimeout(360_000);
-    const stepTitle = (title: string) => page.locator(".bg-form-card h4", { hasText: new RegExp(`^${title}$`) });
+    const stepTitle = (title: string) => page.locator(".bg-form-card :is(h2, h3, h4)", { hasText: new RegExp(`^${title}$`) });
     const next = () => page.getByRole("button", { name: "Next", exact: true }).click();
 
     await test.step("open the wizard, pick Swiss system", async () => {

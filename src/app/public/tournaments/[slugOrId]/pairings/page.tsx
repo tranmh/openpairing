@@ -1,4 +1,12 @@
+import { MyRound } from "@/components/player-reports/my-round";
+import { PlayerName } from "@/components/pairing/player-card";
+import { ExpectedStageField } from "@/components/follow-up/stage-outlook";
+import { compareWamGroupNames } from "@/lib/wam/group-order";
 import type { Metadata } from "next";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { groupWamPlayers } from "@/lib/wam/group-order";
+import { hrefWithGroup } from "@/lib/wam/group-href";
+import { loadWamGroupView } from "@/lib/wam/group-view";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { lineupNamesPublicFor, type LineupDivisionRow } from "@/lib/league/public-lineup-players";
@@ -75,10 +83,10 @@ export default async function PublicPairingsPage({
   searchParams,
 }: {
   params: Promise<{ slugOrId: string }>;
-  searchParams: Promise<{ round?: string; stage?: string }>;
+  searchParams: Promise<{ round?: string; stage?: string; group?: string }>;
 }) {
   const { slugOrId } = await params;
-  const { round: roundParam, stage: stageParam } = await searchParams;
+  const { round: roundParam, stage: stageParam, group: groupParam } = await searchParams;
 
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
@@ -158,6 +166,9 @@ export default async function PublicPairingsPage({
           <div className="bg-empty">
             <h3>{tpa("noPairings")}</h3>
           </div>
+          <div style={{ marginTop: 20 }}>
+            <ExpectedStageField tournamentId={tournament.id} surface="public" />
+          </div>
         </div>
       </>
     );
@@ -213,11 +224,15 @@ export default async function PublicPairingsPage({
     ? isSystem(selectedStage.pairingSystem, "WAM")
     : isSystem(tournament.type, "WAM");
 
+  const wamView = stageIsWam ? await loadWamGroupView(tournament.id, groupParam) : null;
+
+  const wamList = koRound && wamView ? await loadGroupMatches(tournament.id, koRound.matches, wamView.selected) : null;
+
   let boardCount = 0;
   if (selectedRoundRecord) {
     boardCount = stageIsTeam
       ? await db.teamPairing.count({ where: { roundId: selectedRoundRecord.id } })
-      : await db.pairing.count({ where: { roundId: selectedRoundRecord.id } });
+      : await db.pairing.count({ where: { roundId: selectedRoundRecord.id, ...(wamView?.selected ? { whitePlayer: { group: wamView.selected } } : {}) } });
   }
 
   return (
@@ -235,6 +250,7 @@ export default async function PublicPairingsPage({
         hasBroadcastGames={chrome.hasBroadcastGames}
       />
       <div className="mx-auto max-w-6xl" style={{ padding: "24px 32px" }}>
+        {tournament.status !== "COMPLETED" && <MyRound slugOrId={tournament.publicSlug ?? tournament.id} />}
         <div
           style={{
             display: "flex",
@@ -257,7 +273,7 @@ export default async function PublicPairingsPage({
                   {tc("round")} {selectedRound}
                 </>
               )}{" "}
-              · {koRound ? tCount("matches", { count: koRound.matches.length }) : tCount(stageIsTeam ? "matches" : "boards", { count: boardCount })}
+              · {koRound ? tCount("matches", { count: (wamList ?? koRound).matches.length }) : tCount(stageIsTeam ? "matches" : "boards", { count: boardCount })}
             </span>
           </h2>
           {/* Team leagues, Phase 3: every match with its date and venue, per team with a calendar. */}
@@ -275,6 +291,8 @@ export default async function PublicPairingsPage({
             data-testid="stage-pairings-tabs"
           />
         )}
+
+        {wamView && <WamGroupBar view={wamView} />}
 
         <div className="print:hidden" data-testid="round-selector" style={{ marginBottom: 18 }}>
           {koRound ? (
@@ -296,9 +314,7 @@ export default async function PublicPairingsPage({
             played={playedThrough}
             current={selectedRound}
             hrefFor={(r) =>
-              selectedStage
-                ? `${pairingsPath}?stage=${selectedStage.id}&round=${r}`
-                : `${pairingsPath}?round=${r}`
+              hrefWithGroup(selectedStage ? `${pairingsPath}?stage=${selectedStage.id}&round=${r}` : `${pairingsPath}?round=${r}`, wamView?.selected)
             }
             {...(selectedStage
               ? {
@@ -328,8 +344,8 @@ export default async function PublicPairingsPage({
           <ArmageddonBidSection tournamentId={tournament.id} />
           <KoRoundBlocks
             tournamentId={tournament.id}
-            matches={koRound.matches}
-            groups={koRound.groups}
+            matches={wamList?.matches ?? koRound.matches}
+            groups={wamList?.groups ?? koRound.groups}
             showChess960Sp={tournament.chess960 && tournament.chess960Mode === "GAME"}
             gamesPath={`${basePath}/games`}
           />
@@ -345,6 +361,7 @@ export default async function PublicPairingsPage({
           />
         ) : stageIsWam ? (
           <WamPairingsTable
+            group={wamView?.selected}
             roundId={selectedRoundRecord.id}
             tournamentId={tournament.id}
             showChess960Sp={tournament.chess960 && tournament.chess960Mode === "GAME"}
@@ -413,6 +430,20 @@ async function loadKoRounds(tournamentId: string, stageId?: string) {
     if (r !== final) return [r];
     return [{ ...r, roundNumbers: [...r.roundNumbers, ...third.roundNumbers], matches: [...r.matches, ...third.matches], label: `${r.label} / ${third.label}` }];
   });
+}
+
+/** WAM groups with a knockout each: the matches by group, or those of the group on show. */
+async function loadGroupMatches(tournamentId: string, matches: MatchView[], group: string | null) {
+  const [tp, players] = await Promise.all([
+    getTranslations("player"),
+    db.player.findMany({ where: { tournamentId, ...(group ? { group } : { group: { not: null } }) }, select: { id: true, group: true } }),
+  ]);
+  const groups = groupWamPlayers(players).map((g) => ({ label: `${tp("group")} ${g.label}`, ids: new Set(g.members.map((m) => m.id)) }));
+  const of = (m: MatchView, ids: ReadonlySet<string>) => [m.a?.id, m.b?.id].some((id) => id !== undefined && ids.has(id));
+  return {
+    matches: matches.filter((m) => groups.some((g) => of(m, g.ids))),
+    groups: groups.map((g) => ({ label: g.label, first: matches.find((m) => of(m, g.ids))?.key })),
+  };
 }
 
 /** A knockout round to look at only, kept current by itself. */
@@ -572,7 +603,7 @@ async function IndividualPairingsTable({
                   </span>
                 )}
               </td>
-              <td className="cell-white" data-label={tc("white")} style={{ fontWeight: 500 }}>{p.whitePlayer.name}</td>
+              <td className="cell-white" data-label={tc("white")} style={{ fontWeight: 500 }}><PlayerName id={p.whitePlayer.id} name={p.whitePlayer.name} /></td>
               <td className="num right cell-wrat" style={{ color: "var(--bg-muted)" }}>
                 {p.whitePlayer.ratingInternational ||
                   p.whitePlayer.ratingNational ||
@@ -606,7 +637,7 @@ async function IndividualPairingsTable({
                   </span>
                 )}
               </td>
-              <td className="cell-black" data-label={tc("black")} style={{ fontWeight: 500 }}>{p.blackPlayer?.name ?? "—"}</td>
+              <td className="cell-black" data-label={tc("black")} style={{ fontWeight: 500 }}>{p.blackPlayer ? <PlayerName id={p.blackPlayer.id} name={p.blackPlayer.name} /> : "—"}</td>
             </tr>
           ))}
         </tbody>
@@ -616,17 +647,20 @@ async function IndividualPairingsTable({
 }
 
 async function WamPairingsTable({
+  group,
   roundId,
   showChess960Sp = false,
   gamesPath,
 }: {
+  /** Only this group's games; null: all groups. */
+  group?: string | null;
   roundId: string;
   tournamentId: string;
   showChess960Sp?: boolean;
   gamesPath: string;
 }) {
   const pairings = await db.pairing.findMany({
-    where: { roundId },
+    where: { roundId, ...(group ? { whitePlayer: { group } } : {}) },
     orderBy: [{ boardNumber: "asc" }, { koMatchNumber: "asc" }],
     include: {
       whitePlayer: { select: { id: true, name: true, group: true, ratingNational: true, ratingInternational: true } },
@@ -646,7 +680,7 @@ async function WamPairingsTable({
     list.push(p);
     grouped.set(group, list);
   }
-  const sortedGroups = Array.from(grouped.entries()).sort(([a], [b]) => a.localeCompare(b));
+  const sortedGroups = Array.from(grouped.entries()).sort(([a], [b]) => compareWamGroupNames(a, b));
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -679,7 +713,7 @@ async function WamPairingsTable({
                         </span>
                       )}
                     </td>
-                    <td className="cell-white" data-label={tc("white")} style={{ fontWeight: 500 }}>{p.whitePlayer.name}</td>
+                    <td className="cell-white" data-label={tc("white")} style={{ fontWeight: 500 }}><PlayerName id={p.whitePlayer.id} name={p.whitePlayer.name} /></td>
                     <td className="num center cell-result" style={{ fontWeight: 600 }}>
                       {p.blackPlayerId ? formatPairingResult(p) : tpa("bye").toUpperCase()}
                       {gameByPairing.has(p.id) && (
@@ -693,7 +727,7 @@ async function WamPairingsTable({
                         </span>
                       )}
                     </td>
-                    <td className="cell-black" data-label={tc("black")} style={{ fontWeight: 500 }}>{p.blackPlayer?.name ?? "—"}</td>
+                    <td className="cell-black" data-label={tc("black")} style={{ fontWeight: 500 }}>{p.blackPlayer ? <PlayerName id={p.blackPlayer.id} name={p.blackPlayer.name} /> : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -741,8 +775,8 @@ async function TeamPairingsTable({
       boardPairings: {
         orderBy: { boardNumber: "asc" },
         include: {
-          whitePlayer: { select: { name: true } },
-          blackPlayer: { select: { name: true } },
+          whitePlayer: { select: { id: true, name: true } },
+          blackPlayer: { select: { id: true, name: true } },
         },
       },
     },
@@ -788,7 +822,7 @@ async function TeamPairingsTable({
             }}
           >
             <span>{tp.homeTeam.name}</span>
-            <span style={{ fontFamily: "var(--bg-mono)", fontSize: 18 }}>
+            <span style={{ fontFamily: "var(--bg-mono)", fontSize: "1.125rem" }}>
               {format.score(tp.homeScore)}
               {" — "}
               {tp.awayTeam
@@ -800,17 +834,17 @@ async function TeamPairingsTable({
             </span>
           </div>
           {tp.struck && (
-            <div style={{ padding: "4px 18px", fontSize: 12, color: "var(--bg-muted)" }} data-testid="match-struck">
+            <div style={{ padding: "4px 18px", fontSize: "0.75rem", color: "var(--bg-muted)" }} data-testid="match-struck">
               {tpa("matchStruck")}
             </div>
           )}
           {!tp.named && tp.boardPairings.length > 0 && (
-            <div style={{ padding: "4px 18px", fontSize: 12, color: "var(--bg-muted)" }} data-testid="lineups-not-public">
+            <div style={{ padding: "4px 18px", fontSize: "0.75rem", color: "var(--bg-muted)" }} data-testid="lineups-not-public">
               {tpa("lineupsNotPublic")}
             </div>
           )}
           {(tp.marks.report || tp.marks.official) && (
-            <div style={{ padding: "4px 18px", fontSize: 12, color: "var(--bg-muted)" }} data-testid="match-report-mark">
+            <div style={{ padding: "4px 18px", fontSize: "0.75rem", color: "var(--bg-muted)" }} data-testid="match-report-mark">
               {tp.marks.report === "held" && tpa("resultAwaitingApproval")}
               {tp.marks.report === "unconfirmed" && tpa("resultUnconfirmed")}
               {tp.marks.report && tp.marks.official && " · "}
@@ -829,7 +863,7 @@ async function TeamPairingsTable({
             ) : null;
           })()}
           {tp.boardPairings.length > 0 && (
-            <table className="bg-table bg-table-pairings" style={{ fontSize: 13 }}>
+            <table className="bg-table bg-table-pairings" style={{ fontSize: "0.8125rem" }}>
               <tbody>
                 {tp.boardPairings.map((bp) => (
                   <tr key={bp.id}>
@@ -841,12 +875,12 @@ async function TeamPairingsTable({
                         </span>
                       )}
                     </td>
-                    <td className="cell-white" data-label={tc("white")}>{tp.named ? bp.whitePlayer.name : "—"}</td>
+                    <td className="cell-white" data-label={tc("white")}>{tp.named ? <PlayerName id={bp.whitePlayer.id} name={bp.whitePlayer.name} /> : "—"}</td>
                     <td className="num center cell-result" style={{ fontWeight: 600, width: 80 }}>
                       {/* A board without a black player in a match is lost by forfeit (its result); only a team bye says BYE. */}
                       {bp.blackPlayerId || tp.awayTeamId ? formatResult(bp.result) : tpa("bye").toUpperCase()}
                       {tp.marks.official && bp.officialResult && bp.officialResult !== bp.result && (
-                        <span style={{ display: "block", fontSize: 11, fontWeight: 400, color: "var(--bg-muted)" }} data-testid="board-official-score">
+                        <span style={{ display: "block", fontSize: "0.6875rem", fontWeight: 400, color: "var(--bg-muted)" }} data-testid="board-official-score">
                           {tpa("officialScoreBoard", { result: formatResult(bp.officialResult) })}
                         </span>
                       )}
@@ -861,7 +895,7 @@ async function TeamPairingsTable({
                         </span>
                       )}
                     </td>
-                    <td className="cell-black" data-label={tc("black")} style={{ textAlign: "right" }}>{tp.named ? (bp.blackPlayer?.name ?? "—") : "—"}</td>
+                    <td className="cell-black" data-label={tc("black")} style={{ textAlign: "right" }}>{tp.named && bp.blackPlayer ? <PlayerName id={bp.blackPlayer.id} name={bp.blackPlayer.name} /> : "—"}</td>
                   </tr>
                 ))}
               </tbody>

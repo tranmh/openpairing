@@ -14,7 +14,7 @@ import { uniqueId } from "../../../helpers/unique-id";
 import { dumpForParity, openPage, pinEnglish, recordMutations, toCaptured, type CapturedRequest } from "./parity-helpers";
 
 function stepTitle(page: Page, title: string) {
-  return page.locator(".bg-form-card h4", { hasText: new RegExp(`^${title}$`) });
+  return page.locator(".bg-form-card :is(h2, h3, h4)", { hasText: new RegExp(`^${title}$`) });
 }
 
 const next = (page: Page) => page.getByRole("button", { name: "Next", exact: true }).click();
@@ -200,67 +200,19 @@ test.describe("Refactor parity — tournament wizard", () => {
     expect(mutations).toEqual([]);
     await expect(stepTitle(page, "Review & create")).toBeVisible();
   });
-
-  test("multi-stage preset: Next on the scoring step shows the review, create posts once", async ({ arbiter, page }) => {
-    void arbiter; // the fixture registers and logs in the arbiter
-    const name = `Parity Pipeline Wizard ${uniqueId()}`;
-    const mutations = recordMutations(page);
-    await openWizard(page);
-    await page.getByRole("button", { name: /^Multi-stage/ }).click();
-    await expect(page.getByRole("button", { name: /^Multi-stage/ })).toHaveAttribute("aria-pressed", "true");
-    await next(page);
-    await page.locator("#name").fill(name);
-    await next(page);
-
-    await expect(stepTitle(page, "Stage pipeline")).toBeVisible();
-    await page.getByRole("button", { name: /^Qualifier \+ final round/ }).click();
-    // `exact`: "Rounds" also matches the suggestion panel's "Available rounds".
-    await page.getByLabel("Rounds", { exact: true }).first().fill("2");
-    await page.getByLabel("Qualifiers").fill("4");
-    await next(page);
-
-    await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
-    expect(mutations).toEqual([]);
-    const req = await nextFromScoringAndCreate(page, mutations);
-    const body = req.body as Record<string, unknown>;
-    // Tournament.rounds is the pipeline's sum: 2 Swiss rounds + a 4-slot bracket (2).
-    expect(body).toMatchObject({ name, type: "SWISS", rounds: 4 });
-    await waitForCreatedTournament(page);
-
-    // The preset's stages are named in the arbiter's locale (English here), not
-    // in German: stage 0 is PATCHed onto the implicit stage, stage 1 POSTed.
-    const stageWrites = () =>
-      mutations
-        .filter((m) => /^\/api\/tournaments\/[^/]+\/stages(\/[^/]+)?$/.test(m.path))
-        .map((m) => `${m.method} ${(m.body as { name?: string } | undefined)?.name}`);
-    await expect.poll(stageWrites).toEqual(["PATCH Qualifier", "POST Knockout stage"]);
-  });
 });
 
 /** The wizard paths the double-click and Enter tests walk. */
 type WizardPath = {
   label: string;
   card: RegExp;
-  /** Fills what the format / pipeline step needs to be valid. */
+  /** Fills what the format step needs to be valid. */
   format?: (page: Page) => Promise<void>;
-  multiStage?: boolean;
 };
 
 const INDIVIDUAL: WizardPath = { label: "SWISS", card: /^Swiss System(?! for Teams)/ };
 const TEAM: WizardPath = { label: "SWISS_TEAM", card: /^Swiss System for Teams/ };
-const MULTI_STAGE: WizardPath = {
-  label: "multi-stage preset",
-  card: /^Multi-stage/,
-  multiStage: true,
-  format: async (page) => {
-    await page.getByRole("button", { name: /^Qualifier \+ final round/ }).click();
-    // `exact`: "Rounds" also matches the suggestion panel's "Available rounds".
-    await page.getByLabel("Rounds", { exact: true }).first().fill("2");
-    await page.getByLabel("Qualifiers").fill("4");
-  },
-};
-
-/** Type → Basics → Format/Pipeline → Scoring, with Next clicked once per step. */
+/** Type → Basics → Format → Scoring, with Next clicked once per step. */
 async function reachScoring(page: Page, path: WizardPath, name: string) {
   await openWizard(page);
   await page.getByRole("button", { name: path.card }).click();
@@ -269,7 +221,7 @@ async function reachScoring(page: Page, path: WizardPath, name: string) {
   await expect(stepTitle(page, "Basics")).toBeVisible();
   await page.locator("#name").fill(name);
   await next(page);
-  await expect(stepTitle(page, path.multiStage ? "Stage pipeline" : "Format & rounds")).toBeVisible();
+  await expect(stepTitle(page, "Format & rounds")).toBeVisible();
   await path.format?.(page);
   await next(page);
   await expect(stepTitle(page, "Scoring & rating")).toBeVisible();
@@ -317,7 +269,7 @@ test.describe("Refactor parity — tournament wizard: double-click and keyboard"
       await createButton(page).focus();
       await page.keyboard.press("Enter");
     }],
-    [MULTI_STAGE, "Space", async (page) => {
+    [INDIVIDUAL, "Space", async (page) => {
       await createButton(page).focus();
       await page.keyboard.press("Space");
     }],
@@ -390,8 +342,8 @@ const KNOCKOUT: WizardPath = { label: "KNOCKOUT", card: /^Knockout(?! for Teams)
 const RR_TEAM: WizardPath = { label: "RR_TEAM", card: /^Round Robin for Teams/ };
 const KNOCKOUT_TEAM: WizardPath = { label: "KNOCKOUT_TEAM", card: /^Knockout for Teams/ };
 
-/** All seven tournament types plus the multi-stage preset. */
-const ALL_PATHS = [INDIVIDUAL, ROUND_ROBIN, WAM, KNOCKOUT, TEAM, RR_TEAM, KNOCKOUT_TEAM, MULTI_STAGE];
+/** All seven tournament types. */
+const ALL_PATHS = [INDIVIDUAL, ROUND_ROBIN, WAM, KNOCKOUT, TEAM, RR_TEAM, KNOCKOUT_TEAM];
 
 /**
  * The text-like inputs (the ones Enter can implicitly submit from) a user can
@@ -416,7 +368,7 @@ async function walkSteps(page: Page, path: WizardPath, onStep: (title: string) =
   await openWizard(page);
   await page.getByRole("button", { name: path.card }).click();
   await expect(page.getByRole("button", { name: path.card })).toHaveAttribute("aria-pressed", "true");
-  const titles = ["Tournament type", "Basics", path.multiStage ? "Stage pipeline" : "Format & rounds", "Scoring & rating"];
+  const titles = ["Tournament type", "Basics", "Format & rounds", "Scoring & rating"];
   for (const [index, title] of titles.entries()) {
     await expect(stepTitle(page, title)).toBeVisible();
     if (title === "Basics") await page.locator("#name").fill(`Parity Enter ${uniqueId()}`);

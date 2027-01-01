@@ -35,7 +35,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("notifyUserRegistered: the runtime setting notify.adminEnabled", () => {
-  const input = { name: "N", email: "n@example.com", role: "ARBITER" as const, totalUsers: 3 };
+  const input = { name: "N", email: "n@example.com", totalUsers: 3 };
 
   test("the setting OFF silences the mail although the environment leaves it on", async () => {
     mockSettingRead.mockResolvedValue({ value: "false" } as never);
@@ -58,7 +58,6 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "Alice Arbiter",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 12,
     });
     expect(mockSendEmail).toHaveBeenCalledTimes(1);
@@ -71,7 +70,6 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "Alice",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 1,
     });
     expect(mockSendEmail).not.toHaveBeenCalled();
@@ -84,7 +82,6 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "Alice",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 1,
     });
     expect(mockSendEmail.mock.calls[0][0].to).toBe("ops@example.com");
@@ -95,74 +92,29 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "Alice",
       email: "alice@example.com",
-      role: "PLAYER",
       totalUsers: 1,
     });
     expect(mockSendEmail).not.toHaveBeenCalled();
   });
 
-  test("ARBITER subject references the newArbiterSubject i18n key", async () => {
-    await notifyUserRegistered({
-      name: "Anna",
-      email: "anna@example.com",
-      role: "ARBITER",
-      totalUsers: 1,
-    });
-    const subject = mockSendEmail.mock.calls[0][0].subject;
+  test("one kind of account: one subject, badge and greeting", async () => {
+    await notifyUserRegistered({ name: "Anna", email: "anna@example.com", totalUsers: 42 });
+    const { subject, html } = mockSendEmail.mock.calls[0][0];
     expect(subject).toContain("[OpenPairing]");
-    expect(subject).toContain("notifications.newArbiterSubject");
+    expect(subject).toContain("notifications.newUserSubject");
+    expect(html).toContain("newUserGreeting");
+    expect(html).not.toMatch(/ARBITER|PLAYER/);
   });
 
-  test("PLAYER subject references the newPlayerSubject i18n key (no longer mislabels as arbiter)", async () => {
-    await notifyUserRegistered({
-      name: "Phil",
-      email: "phil@example.com",
-      role: "PLAYER",
-      totalUsers: 1,
-    });
-    const subject = mockSendEmail.mock.calls[0][0].subject;
-    expect(subject).toContain("[OpenPairing]");
-    expect(subject).toContain("notifications.newPlayerSubject");
-    expect(subject).not.toContain("newArbiterSubject");
-  });
-
-  test("ARBITER body uses ARBITER badge and greeting", async () => {
-    await notifyUserRegistered({
-      name: "Anna",
-      email: "anna@example.com",
-      role: "ARBITER",
-      totalUsers: 42,
-    });
-    const html = mockSendEmail.mock.calls[0][0].html;
-    expect(html).toContain("NEW ARBITER");
-    expect(html).toContain("newArbiterGreeting");
-    expect(html).not.toContain("NEW PLAYER");
-  });
-
-  test("PLAYER body uses PLAYER badge and greeting", async () => {
-    await notifyUserRegistered({
-      name: "Phil",
-      email: "phil@example.com",
-      role: "PLAYER",
-      totalUsers: 42,
-    });
-    const html = mockSendEmail.mock.calls[0][0].html;
-    expect(html).toContain("NEW PLAYER");
-    expect(html).toContain("newPlayerGreeting");
-    expect(html).not.toContain("NEW ARBITER");
-  });
-
-  test("HTML body contains the user's name, email, role, and total user count", async () => {
+  test("HTML body contains the user's name, email and total user count", async () => {
     await notifyUserRegistered({
       name: "Alice",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 42,
     });
     const html = mockSendEmail.mock.calls[0][0].html;
     expect(html).toContain("Alice");
     expect(html).toContain("alice@example.com");
-    expect(html).toContain("ARBITER");
     expect(html).toContain("42");
   });
 
@@ -170,7 +122,6 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "<script>alert(1)</script>",
       email: "evil@example.com",
-      role: "PLAYER",
       totalUsers: 1,
     });
     const html = mockSendEmail.mock.calls[0][0].html;
@@ -184,7 +135,6 @@ describe("notifyUserRegistered", () => {
       notifyUserRegistered({
         name: "Alice",
         email: "alice@example.com",
-        role: "PLAYER",
         totalUsers: 1,
       }),
     ).resolves.toBeUndefined();
@@ -195,7 +145,6 @@ describe("notifyUserRegistered", () => {
     await notifyUserRegistered({
       name: "Alice",
       email: "alice@example.com",
-      role: "ARBITER",
       totalUsers: 1,
       registeredAt: when,
     });

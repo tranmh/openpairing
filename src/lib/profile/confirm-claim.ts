@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { ACCOUNT_ROLE } from "@/lib/roles";
 import { fireBadgeSyncForProfile } from "@/lib/badges/fire";
 
 export type ConfirmProfileClaimResult =
@@ -40,7 +41,7 @@ export async function confirmProfileClaim(verified: {
     create: {
       email,
       name: email.split("@")[0],
-      role: "PLAYER",
+      role: ACCOUNT_ROLE,
       // Phase C: passwordless — User logs in via /api/auth/email-link.
       passwordHash: null,
     },

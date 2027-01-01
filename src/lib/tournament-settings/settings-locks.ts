@@ -28,6 +28,7 @@ import type { TournamentFormValues } from "@/lib/validations/tournament";
 import { testCopyNotPublicBlock } from "@/lib/test-copy";
 import { ENCOUNTER_DEFAULTS, ENCOUNTER_FIELDS, type EncounterColumns } from "@/lib/encounter/config";
 import { isKnockoutSystem } from "@/lib/tournament-types";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 
 /**
  * Every `tournamentApi` key this module hands to the route: the bare 400 key
@@ -66,10 +67,12 @@ export function changesKoBracketShape(
   current: Pick<Tournament, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod"> & {
     koRoundGames?: unknown;
     koAllStartUpper?: boolean;
+    koUpperStartCount?: number | null;
+    koLowerStartCount?: number | null;
     koGrandFinalMode?: string | null;
   },
   next: Pick<TournamentFormValues, "koGamesPerMatch" | "koBracketFormat" | "koSeedingMethod" | "koRoundGames"> &
-    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koGrandFinalMode">>,
+    Partial<Pick<TournamentFormValues, "koAllStartUpper" | "koUpperStartCount" | "koLowerStartCount" | "koGrandFinalMode">>,
 ): boolean {
   return (
     (next.koGamesPerMatch !== undefined && next.koGamesPerMatch !== current.koGamesPerMatch) ||
@@ -77,6 +80,8 @@ export function changesKoBracketShape(
     (next.koSeedingMethod !== undefined && next.koSeedingMethod !== current.koSeedingMethod) ||
     // Double elimination: who starts where and whether the grand final may be played twice.
     (next.koAllStartUpper !== undefined && next.koAllStartUpper !== (current.koAllStartUpper ?? true)) ||
+    (next.koUpperStartCount !== undefined && next.koUpperStartCount !== (current.koUpperStartCount ?? null)) ||
+    (next.koLowerStartCount !== undefined && next.koLowerStartCount !== (current.koLowerStartCount ?? null)) ||
     (current.koBracketFormat === "DOUBLE_ELIMINATION" &&
       next.koGrandFinalMode !== undefined &&
       (next.koGrandFinalMode ?? "SINGLE_FINAL") !== (current.koGrandFinalMode ?? "SINGLE_FINAL")) ||
@@ -159,6 +164,7 @@ export type SettingsLockCurrent = Pick<
   | "eventId"
   | "koGamesPerMatch"
   | "koBracketFormat"
+  | "wamGameForm"
   | "koSeedingMethod"
   | "chess960"
   | "chess960Mode"
@@ -176,6 +182,7 @@ export type SettingsLockNext = Pick<
   | "rounds"
   | "koGamesPerMatch"
   | "koBracketFormat"
+  | "wamGameForm"
   | "koSeedingMethod"
   | "chess960"
   | "chess960Mode"
@@ -289,8 +296,10 @@ export function checkSettingsLocks(
   // generated yet, so editing them carries no historical-data risk.
   // A knockout type: any round. Every other type: a round of an appended
   // bracket stage (review finding 5), by the round's stage system.
-  const hasBracketRounds = isKnockoutSystem(next.type) ? hasRounds : (facts.bracketRoundCount ?? 0) > 0;
-  if (changesKoBracketShape(current, next) && isKoBracketShapeLocked(hasRounds, hasBracketRounds)) {
+  const hasBracketRounds = isKnockoutSystem(next.type) || isGroupKnockout({ type: next.type, wamGameForm: next.wamGameForm ?? current.wamGameForm }) ? hasRounds : (facts.bracketRoundCount ?? 0) > 0;
+  // How the groups of a WAM play: the rounds were paired for it.
+  const changesGameForm = next.wamGameForm !== undefined && next.wamGameForm !== (current.wamGameForm ?? "ROUND_ROBIN");
+  if ((changesKoBracketShape(current, next) && isKoBracketShapeLocked(hasRounds, hasBracketRounds)) || (changesGameForm && hasRounds)) {
     // Explained (final review): reset (every round goes) or a copy.
     return { code: "KO_BRACKET_LOCKED", error: { ns: "tournamentApi", key: "knockoutConfigLockedAfterRound1" } };
   }

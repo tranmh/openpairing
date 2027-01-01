@@ -5,6 +5,7 @@ import { FideImport } from "./fide-import";
 import { NationalImport } from "./national-import";
 import { RatingListTable } from "./rating-list-table";
 import { useTranslations } from "next-intl";
+import { isAdminTier } from "@/lib/roles";
 import { apiFetch } from "@/lib/client/api-fetch";
 
 interface RatingListItem {
@@ -24,11 +25,8 @@ export function RatingListTabs({ userRole }: RatingListTabsProps) {
   const [lists, setLists] = useState<RatingListItem[]>([]);
   const [activeTab, setActiveTab] = useState<"fide" | "national">("fide");
 
-  // Only ARBITER / ADMIN / SUPER_ADMIN see the import tabs. PLAYER and
-  // VIEWER still get the read-only table below — the rating lists
-  // themselves are not private.
-  const canManage =
-    userRole === "ARBITER" || userRole === "ADMIN" || userRole === "SUPER_ADMIN";
+  // Only administrators import; everyone reads the table below.
+  const canManage = isAdminTier(userRole);
 
   const refresh = useCallback(async () => {
     const res = await apiFetch<RatingListItem[]>("/api/rating-lists", { errorBody: "skip" });

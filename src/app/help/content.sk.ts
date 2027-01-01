@@ -118,7 +118,7 @@ export const contentSk: HelpContent = {
           "content": "Na portáli môžete vidieť vaše dvojice, výsledky a aktuálne postavenie. Zostaňte aktuálne počas celého turnaja."
         },
         {
-          "title": "Účet hráča (PLAYER)",
+          "title": "Účet hráča",
           "content": "Registrácia na turnaj automaticky vytvorí bez hesla účet PLAYER. Prihláste sa na / prihláste sa s magickým odkazom na váš e-mail",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentSk: HelpContent = {
           "title": "Zostavenie postupnosti fáz v sprievodcovi",
           "content": "Typový krok sprievodcu ponúka „Viacstupňovú“ kartu. Potom sa objaví tvorca štádia: jedna karta na štádium s názvom, systémom, počtom kôl a skladacím konfiguračným blokom, ktorý možno zmeniť presunutím. Každá karta okrem poslednej nesie prechodový pásik; posledný je označený ako konečné poradie.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentSk: HelpContent = {
       "title": "Ďalšie nástroje pre deň turnaja",
       "items": [
         {
-          "title": "Prezeranie turnajov iných rozhodcov",
-          "content": "Ako rozhodca si môžete prečítať každý turnaj na platforme – prehľad, hráčov, tímy, páry, poradie, správy a nastavenia ako plochu určenú len na zobrazenie, plus exporty údajov TRF, DWZ a Excel. Oblasti s osobnými alebo citlivými údajmi zostanú skryté: denník aktivít, zoznam spolupracovníkov, zálohy, registrácie, nahlásenia, médiá a spory. Nemôžete nič zmeniť – to si vyžaduje vlastníctvo alebo spoluprácu.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Prehľad prezentácie a QR",
           "content": "Keď je check-in povolený, informačný panel počíta prihlásených, čakajúcich a celkový počet hráčov a zobrazuje metódu pre každý záznam. „Naskenovať QR kód“ kontroluje hráčov cez kameru (kódy sú podpísané a overené na strane servera). „Označiť neprítomných ako neaktívnych“ označí každého hráča, ktorý sa neprihlásil, ako neaktívneho naraz, takže nie sú spárovaní.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentSk: HelpContent = {
           "title": "Roly a oprávnenia",
           "content": "Päť rolí, najnižší až najvyšší prístup: VIEWER (vyhradený pre budúcu úlohu čítaného len rozhodcu; nemôže byť pridelený v tomto vydaní). PLAYER (vlastné údaje hráča + prístup k čítaniu; môže držať viac prepojených riadkov hráča v mene detí alebo stážistov). ARBITER (vlastné turnaje + akceptovaná spolupráca). ADMIN (všetky turnaje/podujatia/ratingové zoznamy, správa používateľov pre roly, ktoré nie sú admin-tier). SUPER ADMIN (všetko vyššie, plus podpora ostatných do úrovne admin, prístup k /api/admin/systém, a deštruktívne práce, ako je záložný-purger). Iba existujúci SUPER ADMIN môže udeliť ADMIN alebo SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

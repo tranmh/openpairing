@@ -21,7 +21,7 @@ export async function DivisionProgressView({ table }: { table: Awaited<ReturnTyp
         {tr("progressTable")}
       </h2>
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 12 }}>
+        <table className="bg-table" style={{ fontSize: "0.75rem" }}>
           <thead>
             <tr>
               <th scope="col" className="rank">{tr("progressColRank")}</th>
@@ -51,7 +51,7 @@ export async function DivisionProgressView({ table }: { table: Awaited<ReturnTyp
                     <span style={{ display: "block" }}>
                       <StruckText text={formatTeamProgressCell(cell) || " "} struck={cell.struck} label={tr("struckResult")} />
                     </span>
-                    <span style={{ display: "block", fontSize: 10, color: "var(--bg-muted)" }}>
+                    <span style={{ display: "block", fontSize: "0.625rem", color: "var(--bg-muted)" }}>
                       {formatProgressPoints(cell.cumulativeMatchPoints)}
                     </span>
                   </td>
@@ -67,7 +67,7 @@ export async function DivisionProgressView({ table }: { table: Awaited<ReturnTyp
           </tbody>
         </table>
       </div>
-      <p style={{ marginTop: 8, fontSize: 11, color: "var(--bg-muted)" }}>{tr("progressTeamLegend")}</p>
+      <p style={{ marginTop: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>{tr("progressTeamLegend")}</p>
       <StruckLegend show={teamProgressHasStruck(table)} text={tr("struckLegend")} />
     </section>
   );

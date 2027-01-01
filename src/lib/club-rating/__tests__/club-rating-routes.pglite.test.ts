@@ -388,20 +388,20 @@ describe("club area", () => {
     }
   });
 
-  test("refusals: a member, a club admin without the arbiter role, a stranger to the club, too few players", async () => {
+  test("refusals: a member, a stranger to the club, too few players", async () => {
     const club = await newClub();
     const memberIds = Object.values(club.member);
     as("anna");
     expect((await create(club.id, { memberIds })).status).toBe(403);
     await db.clubOfficial.create({ data: { clubId: club.id, userId: users.anna.id, role: "CLUB_ADMIN" } });
-    const refused = await create(club.id, { memberIds });
-    expect([refused.status, (await refused.json()).code]).toEqual([403, "needsArbiter"]);
+    // An admin of the club: any account may run a tournament.
+    expect((await create(club.id, { memberIds })).status).toBe(201);
     as("admin");
     const other = await newClub();
     as("admin");
     expect((await create(club.id, { memberIds: [memberIds[0], other.member.anna] })).status).toBe(404);
     expect((await create(club.id, { memberIds: [memberIds[0]] })).status).toBe(400);
     expect((await create(club.id, { memberIds, dateTo: "2026-01-04" })).status).toBe(400);
-    expect(await db.clubTournament.count({ where: { clubId: club.id } })).toBe(0);
+    expect(await db.clubTournament.count({ where: { clubId: club.id } })).toBe(1);
   });
 });

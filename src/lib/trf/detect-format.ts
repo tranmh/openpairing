@@ -1,8 +1,6 @@
 import type { Tournament as TrfTournament } from "@echecs/trf";
 import { TournamentType } from "@/generated/prisma/client";
 
-/** Cycles a round robin can have (OpenPairing plays 1..4). */
-const MAX_CYCLES = 4;
 
 export interface FormatDetection {
   type: "SWISS" | "ROUND_ROBIN";
@@ -41,7 +39,7 @@ function meetings(trf: TrfTournament): Map<string, number> | null {
 }
 
 /**
- * The games form a complete round robin of `k` cycles (1..4): every pair of
+ * The games form a complete round robin of `k` cycles: every pair of
  * the field met exactly `k` times.
  */
 function completeCycles(trf: TrfTournament): number | null {
@@ -51,7 +49,7 @@ function completeCycles(trf: TrfTournament): number | null {
   const pairs = (n * (n - 1)) / 2;
   if (count.size !== pairs) return null;
   const k = count.values().next().value ?? 0;
-  if (k < 1 || k > MAX_CYCLES) return null;
+  if (k < 1) return null;
   for (const c of count.values()) if (c !== k) return null;
   return k;
 }
@@ -59,7 +57,7 @@ function completeCycles(trf: TrfTournament): number | null {
 /**
  * Swiss or round robin. An explicit tournament-type line (092) decides.
  * Otherwise the games decide: everybody met everybody the same number of
- * times (1..4 cycles) → ROUND_ROBIN; else SWISS. A file whose round count is
+ * times → ROUND_ROBIN; else SWISS. A file whose round count is
  * that of a round robin of its field but whose games are no complete round
  * robin (a round robin in progress, a withdrawal, or a Swiss with as many
  * rounds) is imported as Swiss with the reason in `doubt` (decision D8).
@@ -78,7 +76,7 @@ export function detectTournamentFormatWithReason(trf: TrfTournament): FormatDete
 
   const singleRR = n % 2 === 0 ? n - 1 : n;
   const declared = trf.rounds;
-  const rrLike = declared > 0 && declared % singleRR === 0 && declared / singleRR <= MAX_CYCLES;
+  const rrLike = declared > 0 && declared % singleRR === 0;
   if (rrLike) {
     return {
       type: TournamentType.SWISS,

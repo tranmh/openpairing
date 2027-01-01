@@ -103,7 +103,7 @@ export function FillRandomButton({ tournamentId, roundNumber, alongside = [], on
             <DialogTitle>{t("fill.title", { roundNumber })}</DialogTitle>
             <DialogDescription>{t("fill.description")}</DialogDescription>
           </DialogHeader>
-          <div className="space-y-3" style={{ fontSize: 13 }}>
+          <div className="space-y-3" style={{ fontSize: "0.8125rem" }}>
             {real && (
               <p role="alert" className="bg-alert warn" data-testid="fill-random-real">
                 {t("fill.realWarning")}

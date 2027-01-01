@@ -94,7 +94,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
             display: "flex",
             gap: 10,
             alignItems: "center",
-            fontSize: 13,
+            fontSize: "0.8125rem",
           }}
         >
           <input

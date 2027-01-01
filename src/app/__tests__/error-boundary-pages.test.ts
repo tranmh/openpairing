@@ -87,8 +87,8 @@ describe("not-found.tsx — 404 catch-all page", () => {
     );
   });
 
-  it("renders the public Navbar so a lost visitor keeps site navigation", () => {
-    expect(notFoundSrc).toMatch(/<Navbar\s+variant=["']public["']\s*\/>/);
+  it("renders the Navbar so a lost visitor keeps site navigation", () => {
+    expect(notFoundSrc).toMatch(/<Navbar\s*\/>/);
   });
 
   it("offers a way home via next/link", () => {

@@ -8,7 +8,7 @@ const ITEM: React.CSSProperties = {
   border: "1px solid var(--bg-rule)",
   background: "var(--bg-surface)",
   padding: "18px 20px",
-  fontSize: 22,
+  fontSize: "1.375rem",
   display: "flex",
   alignItems: "baseline",
   justifyContent: "space-between",
@@ -16,7 +16,7 @@ const ITEM: React.CSSProperties = {
 };
 
 const META: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: "0.8125rem",
   letterSpacing: ".06em",
   color: "var(--bg-muted)",
   marginRight: 10,
@@ -30,7 +30,7 @@ export function KioskLatestResultsView({
   const t = useTranslations("kiosk");
 
   if (snapshot.entries.length === 0) {
-    return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noResultsYet")}</p>;
+    return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noResultsYet")}</p>;
   }
 
   return (

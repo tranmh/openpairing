@@ -15,6 +15,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
  *    "standings" otherwise; the separate StandingsSubTabs strip is gone.
  */
 
+vi.mock("@/components/survey/survey-card", () => ({ SurveyCard: () => null }));
 vi.mock("@/lib/db", async () => ({ db: (await import("@/test/server-page")).createDbStub() }));
 vi.mock("next/navigation", async () => (await import("@/test/server-page")).nextNavigationMock());
 const loadChromeData = vi.fn();

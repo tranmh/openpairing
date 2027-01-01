@@ -136,14 +136,13 @@ test.describe("Online play — arbiter controls", () => {
     expect((await arbiterOverview(driver, t.id)).games).toHaveLength(2);
   });
 
-  test("a foreign arbiter may read the online tab but not control a game", async ({ driver, arbiterFactory }) => {
+  test("another account can neither read the online tab nor control a game", async ({ driver, arbiterFactory }) => {
     const { t, boards } = await started(driver);
     const foreign = await arbiterFactory();
     const read = await foreign.driver.rawRequest("GET", `/api/tournaments/${t.id}/online`);
-    expect(read.status).toBe(200);
-    expect((read.body as { games: unknown[] }).games).toHaveLength(2);
+    expect(read.status).toBe(403);
     const pgn = await foreign.driver.rawRequest("GET", `/api/tournaments/${t.id}/online/games/${boards[0].gameId}/pgn`);
-    expect(pgn.status).toBe(200);
+    expect(pgn.status).toBe(403);
     const patch = await control(foreign.driver, t.id, boards[0].gameId, { action: "pause" });
     expect(patch.status).toBe(403);
     const start = await startRound(foreign.driver, t.id, 1);

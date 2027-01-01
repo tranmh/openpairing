@@ -126,7 +126,7 @@ export function RoundToolbar({
               return (
                 <span
                   className="num"
-                  style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                  style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   title={format.dateTime(summary.createdAt)}
                 >
                   {t("pairedAt", { time })}

@@ -5,9 +5,11 @@ import { resolvePublicTournamentForApi } from "@/lib/public/resolve-public-tourn
 import { isRunOnSite, RUN_ON_SITE_CODE } from "@/lib/public/run-on-site";
 import { getPortalEmail } from "@/lib/portal-auth";
 import { db } from "@/lib/db";
-import { logAudit, portalActor } from "@/lib/audit";
+import { portalActor } from "@/lib/audit";
 import { parseBody, route } from "@/lib/api/route";
 import { emailEquals } from "@/lib/email/address";
+import { withdrawPlayer } from "@/lib/player-reports/store";
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 
 const schema = z.object({
   playerId: z.string().min(1),
@@ -55,33 +57,9 @@ export const POST = route<Params>(
     if (!player) return NextResponse.json({ error: t("playerNotFound") }, { status: 404 });
     if (player.withdrawnAt) return NextResponse.json({ error: t("alreadyWithdrawn") }, { status: 409 });
 
-    // `active: false` is what the pairing engines read — `withdrawnAt` alone
-    // left the player in every following round. Same audit event as the
-    // arbiter's withdraw (PATCH players/[playerId]), with a portal actor.
-    await db.$transaction(async (tx) => {
-      await tx.player.update({
-        where: { id: player.id },
-        data: {
-          withdrawnAt: new Date(),
-          withdrawnReason: body.reason ?? null,
-          active: false,
-        },
-      });
-      await logAudit(
-        {
-          tournamentId: tournament.id,
-          actor: portalActor(email),
-          type: "PLAYER_WITHDRAWN",
-          entity: { type: "player", id: player.id },
-          before: { active: player.active },
-          after: { active: false },
-          // No withdrawal reason: PLAYER_WITHDRAWN is public-visible, and the
-          // reason (often health) stays on the Player row only.
-          meta: { name: player.name, source: "portal" },
-        },
-        tx,
-      );
-    });
+    // Out of every following round; the arbiter sees it at the running game.
+    await withdrawPlayer(tournament.id, player.id, body.reason, portalActor(email));
+    await fillFreedPlaces(tournament.id);
     return NextResponse.json({ ok: true });
   },
 );

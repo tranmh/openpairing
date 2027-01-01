@@ -29,7 +29,7 @@ export function PortalReportCard({ reports }: Props) {
         <FileText className="h-5 w-5" aria-hidden="true" />
         {t("title")}
       </h2>
-      <p style={{ fontSize: 13, color: "var(--bg-muted)", lineHeight: 1.55, margin: "0 0 12px" }}>{t("hint")}</p>
+      <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", lineHeight: 1.55, margin: "0 0 12px" }}>{t("hint")}</p>
       <ul style={{ display: "flex", flexDirection: "column", gap: 8, listStyle: "none", margin: 0, padding: 0 }}>
         {reports.map((r) => (
           <li

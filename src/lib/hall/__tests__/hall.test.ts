@@ -1,3 +1,4 @@
+import { slipHeight, slipSheets, slipsOf, type SlipRow } from "../slips";
 import { paginate } from "../paginate";
 import { byBoard, byName, type PrintPairing } from "../print-pairings";
 import { fixedEm, nameEm, projectorLayout, ROW_EM } from "../projector-layout";
@@ -94,5 +95,27 @@ describe("projectorRows", () => {
     const match = (result: string, extra = {}) => ({ id: "m", homeTeam: { id: "h", name: "H" }, awayTeam: { id: "a", name: "A" }, homeScore: 1.5, awayScore: 0.5, boards: [board(result)], ...extra });
     const team = { ...snapshot([]), variant: "team", teamPairings: [match("NOT_PLAYED"), match("DRAW"), match("DRAW", { report: "held" })] } as unknown as KioskPairingsSnapshot;
     expect(projectorRows(team, ",", (g) => g).map((r) => r.kind === "pairing" && r.result)).toEqual([null, "1,5:0,5", null]);
+  });
+});
+
+describe("board slips", () => {
+  const side = (id: string) => ({ id, name: id });
+  const row = (board: number, white: string, black: string | null, more: Partial<SlipRow> = {}): SlipRow => ({ board, white: side(white), black: black ? side(black) : null, games: 1, group: null, ...more });
+
+  test("an encounter of four games: a line each, colours alternating", () => {
+    expect(slipsOf([row(1, "A", "B", { games: 4 })])).toEqual([{ board: 1, group: null, left: side("A"), right: side("B"), colours: ["WHITE", "BLACK", "WHITE", "BLACK"] }]);
+  });
+  test("the games of a knockout match share a slip; a bye has none", () => {
+    const slips = slipsOf([row(1, "A", "B"), row(2, "B", "A"), row(3, "C", "D"), row(4, "E", null)]);
+    expect(slips.map((s) => [s.board, s.left.id, s.colours])).toEqual([[1, "A", ["WHITE", "BLACK"]], [3, "C", ["WHITE"]]]);
+  });
+  test("the home player stands on the left, with the black pieces too", () => {
+    expect(slipsOf([row(2, "guest", "home", { blackLeft: true })])[0]).toMatchObject({ left: side("home"), right: side("guest"), colours: ["BLACK"] });
+  });
+  test("no slip is cut", () => {
+    const slips = slipsOf(Array.from({ length: 9 }, (_, i) => row(i + 1, `w${i}`, `b${i}`)));
+    const sheets = slipSheets(slips, 276);
+    expect(sheets.flat()).toHaveLength(9);
+    for (const sheet of sheets) expect(sheet.reduce((sum, s) => sum + slipHeight(s), 0)).toBeLessThanOrEqual(276);
   });
 });

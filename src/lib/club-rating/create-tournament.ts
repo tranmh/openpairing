@@ -47,6 +47,8 @@ export function createClubTournament(input: { clubId: string; clubName: string; 
   const data = toTournamentDbData(
     tournamentFormSchema.parse({
       ...tournamentDefaults,
+      // The field comes from the club's members.
+      registrationOpen: false,
       name: values.name,
       type: values.type,
       timeControlType: values.timeControlType,

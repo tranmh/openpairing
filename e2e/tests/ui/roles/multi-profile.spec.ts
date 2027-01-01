@@ -94,12 +94,13 @@ mergedTest.describe("PLAYER /me — multi-profile view", () => {
         await page.locator("#email").fill(player.email);
         await page.locator("#password").fill("Test123!");
         await page.locator('button[type="submit"]').click();
-        await page.waitForURL(/\/me$/, { timeout: 15_000 });
+        await page.waitForURL(/\/tournaments$/, { timeout: 15_000 });
+        await page.goto("/me");
 
-        // Heading "Spieler in deiner Obhut (2)"
+        // Heading "Spieler in Ihrer Obhut (2)"
         await expect(
           page.getByRole("heading", {
-            name: /Spieler in deiner Obhut|Players in your care/,
+            name: /Spieler in Ihrer Obhut|Players in your care/,
           }),
         ).toBeVisible();
 

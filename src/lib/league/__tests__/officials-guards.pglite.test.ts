@@ -12,7 +12,7 @@
  *   club's admin, a foreign arbiter or a captain; the team's officials see
  *   the names, never the addresses;
  * - an invitation: hashed at rest, single use, expiring, revocable; accepting
- *   creates a player account or links the signed-in one;
+ *   creates an account or links the signed-in one;
  * - API tokens: granting / revoking is destructive, accepting cookie-only.
  */
 import { mkdtempSync, rmSync } from "node:fs";
@@ -135,7 +135,7 @@ describe("requireTeamOfficialAccess", () => {
 });
 
 describe("requireClubOfficialAccess", () => {
-  test("own club yes; another club no; the manage tier reads only with allowManagers", async () => {
+  test("own club yes; another club no; every account reads with allowManagers, and only reads", async () => {
     as("adminA");
     expect(status(await requireClubOfficialAccess(clubs.A))).toBe(200);
     expect(status(await requireClubOfficialAccess(clubs.B))).toBe(403);
@@ -145,7 +145,7 @@ describe("requireClubOfficialAccess", () => {
     const reader = await requireClubOfficialAccess(clubs.A, { allowManagers: true });
     expect(reader).toMatchObject({ via: "reader" });
     as("capA");
-    expect(status(await requireClubOfficialAccess(clubs.A, { allowManagers: true }))).toBe(403);
+    expect(await requireClubOfficialAccess(clubs.A, { allowManagers: true })).toMatchObject({ via: "reader" });
     as("director");
     expect(await requireClubOfficialAccess(clubs.A, { allowOwner: true })).toMatchObject({ via: "owner" });
   });
@@ -189,7 +189,7 @@ describe("inviting team officials", () => {
     expect(full.officials[0].email).toBe("capa@example.org");
   });
 
-  test("accepting creates a player account: single use", async () => {
+  test("accepting creates an account: single use", async () => {
     const token = lastToken();
     as(null);
     const missing = await acceptRoute.POST(req("POST", { token }));
@@ -199,7 +199,7 @@ describe("inviting team officials", () => {
     expect(ok.status).toBe(200);
     expect((await json(ok)).created).toBe(true);
     const user = await db.user.findFirstOrThrow({ where: { email: "new-b@example.org" } });
-    expect(user.role).toBe("PLAYER");
+    expect(user.role).toBe("ARBITER");
     expect(await db.teamOfficial.count({ where: { userId: user.id, teamId: teams.B, role: "MAIL_RECIPIENT" } })).toBe(1);
     const again = await acceptRoute.POST(req("POST", { token, account: { name: "X", email: "new-b@example.org", password: "correct horse" } }));
     expect(again.status).toBe(410);

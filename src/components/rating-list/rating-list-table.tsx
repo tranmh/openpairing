@@ -117,7 +117,7 @@ export function RatingListTable({
     <div>
       {deleteError && (
         <p
-          style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 10 }}
+          style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 10 }}
         >
           {deleteError}
         </p>
@@ -162,31 +162,33 @@ export function RatingListTable({
                       {resyncing === list.type ? "…" : `↻ ${tc("resync")}`}
                     </button>
                   )}
-                  <AlertDialog>
-                    <AlertDialogTrigger
-                      className="bg-btn ghost sm"
-                      style={{ marginLeft: 6, color: "var(--bg-err)" }}
-                    >
-                      {tc("delete")}
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>{t("deleteList")}</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          {t("deleteListConfirm")}
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>{tc("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction
-                          disabled={deleting === list.id}
-                          onClick={() => handleDelete(list.id)}
-                        >
-                          {deleting === list.id ? t("deleting") : tc("delete")}
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  {isAdmin && (
+                    <AlertDialog>
+                      <AlertDialogTrigger
+                        className="bg-btn ghost sm"
+                        style={{ marginLeft: 6, color: "var(--bg-err)" }}
+                      >
+                        {tc("delete")}
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>{t("deleteList")}</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {t("deleteListConfirm")}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>{tc("cancel")}</AlertDialogCancel>
+                          <AlertDialogAction
+                            disabled={deleting === list.id}
+                            onClick={() => handleDelete(list.id)}
+                          >
+                            {deleting === list.id ? t("deleting") : tc("delete")}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
                 </td>
               </tr>
             ))}

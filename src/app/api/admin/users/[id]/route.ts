@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { serializableWithRetry } from "@/lib/db-transaction";
 import { logAdminAudit } from "@/lib/audit/admin-log";
-import { adminUserPatchSchema as patchSchema } from "@/lib/validations/admin-user";
+import { adminUserPatchSchema as patchSchema, storedRole } from "@/lib/validations/admin-user";
 import { authed, parseBody, route } from "@/lib/api/route";
 
 // Roles in the "admin tier" — only SUPER_ADMIN may move a user into or
@@ -24,11 +24,12 @@ export const PATCH = route<Params>(
     const t = await getTranslations("apiError");
     const caller = authed(await requireAdmin()).user;
 
-    const { role, name } = await parseBody(request, patchSchema, {
+    const { role: askedRole, name } = await parseBody(request, patchSchema, {
       ns: "apiError",
       key: "validationFailed",
     });
 
+    const role = askedRole && storedRole(askedRole);
     if (!role && !name) {
       return NextResponse.json({ error: t("nothingToUpdate") }, { status: 400 });
     }

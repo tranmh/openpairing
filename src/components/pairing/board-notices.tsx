@@ -24,7 +24,7 @@ export function BoardNotices({
   const notices = boardNotices(rows, new Map(Object.entries(fixedBoards)));
   if (notices.length === 0) return null;
   return (
-    <ul className="bg-panel warn print:hidden" style={{ padding: "8px 16px", fontSize: 13, margin: 0, listStyle: "none", display: "grid", gap: 6 }}>
+    <ul className="bg-panel warn print:hidden" style={{ padding: "8px 16px", fontSize: "0.8125rem", margin: 0, listStyle: "none", display: "grid", gap: 6 }}>
       {notices.map((n) => (
         <li key={n.pairingId} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
           <span>

@@ -33,7 +33,7 @@ describe("(dashboard)/events/new/page.tsx — role gate", () => {
     expect(findElements(rendered(await visitAs(role)), EventForm)).toHaveLength(1);
   });
 
-  it.each(["PLAYER", "VIEWER", "", undefined])("role %j is redirected to /tournaments, like /tournaments/new", async (role) => {
+  it.each(["UNKNOWN", "", undefined])("role %j is redirected to /tournaments, like /tournaments/new", async (role) => {
     expect(await visitAs(role)).toEqual({ redirect: "/tournaments" });
   });
 });

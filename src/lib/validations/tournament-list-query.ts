@@ -9,8 +9,8 @@ export const TOURNAMENTS_PAGE_SIZE_MAX = 60;
  * Query schema for `GET /api/tournaments` (MCP `list_tournaments`).
  *
  * - `scope` defaults to `mine`; `all` widens to every tournament only for
- *   roles the loader allows (ARBITER read-only, admin tier) and silently
- *   falls back to `mine` otherwise — same rule as the dashboard tabs.
+ *   the admin tier and silently falls back to `mine` otherwise — same rule
+ *   as the dashboard tabs.
  * - `pageSize` is capped at TOURNAMENTS_PAGE_SIZE_MAX (paginate, never raise
  *   the cap).
  * - `q` is a case-insensitive substring match on the tournament name.

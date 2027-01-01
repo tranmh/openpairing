@@ -1,3 +1,4 @@
+import { loadOwnFees } from "@/lib/fees/load";
 import { NextResponse } from "next/server";
 import { resolvePublicTournamentForApi } from "@/lib/public/resolve-public-tournament";
 import { getPortalEmail } from "@/lib/portal-auth";
@@ -40,6 +41,7 @@ export const GET = route<Params>(
     const registrations = email
       ? await db.registration.findMany({
           where: { email: emailEquals(email), tournamentId: tournament.id },
+          omit: { manageTokenHash: true, promotionTokenHash: true },
           orderBy: { createdAt: "desc" },
         })
       : [];
@@ -86,6 +88,7 @@ export const GET = route<Params>(
     });
 
     const playerIds = players.map((p) => p.id);
+    const fees = await loadOwnFees(playerIds, tournament);
 
     const currentRound = await db.round.findFirst({
       where: {
@@ -223,7 +226,12 @@ export const GET = route<Params>(
       email: email ?? null,
       access: identity.kind,
       registrations,
-      players,
+      players: players.map((p) => ({
+        ...p,
+        fee: fees.get(p.id)?.fee ?? null,
+        // A slip speaks for one player at the board, not for their money.
+        receipts: identity.kind === "slip" ? [] : (fees.get(p.id)?.receipts ?? []),
+      })),
       currentRound: currentRound
         ? { id: currentRound.id, roundNumber: currentRound.roundNumber, status: currentRound.status,
             // Several games per pairing: entered by the arbiter only.

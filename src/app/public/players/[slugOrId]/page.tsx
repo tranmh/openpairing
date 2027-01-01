@@ -364,7 +364,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
           style={{
             width: 80,
             height: 80,
-            fontSize: 28,
+            fontSize: "1.75rem",
             background: "var(--bg-dark)",
           }}
           aria-hidden="true"
@@ -375,7 +375,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
           <h1
             style={{
               margin: 0,
-              fontSize: 28,
+              fontSize: "1.75rem",
               letterSpacing: "-.02em",
               fontWeight: 600,
               lineHeight: 1.1,
@@ -396,7 +396,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
               <span className="bg-tag">{resolved.entry.title}</span>
             )}
             {resolved.entry?.club && (
-              <span style={{ color: "var(--bg-ink2)", fontSize: 13 }}>
+              <span style={{ color: "var(--bg-ink2)", fontSize: "0.8125rem" }}>
                 {resolved.entry.club}
               </span>
             )}
@@ -499,7 +499,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
               style={{
                 marginTop: 10,
                 color: "var(--bg-ink2)",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 lineHeight: 1.55,
                 maxWidth: 720,
               }}
@@ -530,7 +530,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
           >
             <div
               style={{
-                fontSize: 10,
+                fontSize: "0.625rem",
                 color: "var(--bg-muted)",
                 letterSpacing: ".14em",
                 textTransform: "uppercase",
@@ -541,7 +541,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
             </div>
             <div
               style={{
-                fontSize: 28,
+                fontSize: "1.75rem",
                 fontWeight: 600,
                 letterSpacing: "-.02em",
                 fontVariantNumeric: "tabular-nums",
@@ -557,7 +557,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
       {isUnclaimed && (
         <div style={{ padding: "16px 32px" }}>
           <div className="bg-form-card" style={{ marginBottom: 0 }}>
-            <p style={{ margin: 0, fontSize: 13 }}>
+            <p style={{ margin: 0, fontSize: "0.8125rem" }}>
               {t("stubBanner")}{" "}
               {/* One such URL per player page: no href for crawlers (see UncrawledLink). */}
               <ClaimProfileLink profileKey={profileKey}>{t("claimCta")}</ClaimProfileLink>
@@ -631,7 +631,7 @@ export default async function PlayerProfilePage({ params }: PageProps) {
           <span className="count">{tournamentCount}</span>
         </h2>
         {tournaments.length === 0 ? (
-          <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
             {t("noHistory")}
           </p>
         ) : (
@@ -660,14 +660,14 @@ export default async function PlayerProfilePage({ params }: PageProps) {
                         {trn.tournamentName}
                       </Link>
                       {trn.movedTo && (
-                        <div style={{ color: "var(--bg-muted)", fontSize: 12, fontWeight: 400 }}>
+                        <div style={{ color: "var(--bg-muted)", fontSize: "0.75rem", fontWeight: 400 }}>
                           {tApi("playerMovedReason", { name: trn.movedTo.tournamentName })}
                         </div>
                       )}
                     </td>
                     <td
                       className="num"
-                      style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                      style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                     >
                       {trn.tournamentDate
                         ? local.day(trn.tournamentDate)

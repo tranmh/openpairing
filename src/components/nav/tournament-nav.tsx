@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { GroupLink } from "@/components/wam/group-link";
 import { activeNavHref } from "./active-path";
 import { getTournamentTabs } from "@/lib/nav/tournament-tabs";
 
@@ -18,6 +18,8 @@ interface TournamentNavProps {
   readOnly?: boolean;
   /** Online play is on: shows the Online tab. */
   onlinePlay?: boolean;
+  /** The tournament has an entry fee: the Fees tab. */
+  entryFees?: boolean;
   /** @deprecated Now rendered by the per-page TournamentHero. */
   publicSlug?: string | null;
 }
@@ -35,6 +37,7 @@ export function TournamentNav({
   canAccessConfig = true,
   readOnly = false,
   onlinePlay = false,
+  entryFees = false,
 }: TournamentNavProps) {
   const t = useTranslations("tournamentNav");
   const ta = useTranslations("a11y");
@@ -48,6 +51,7 @@ export function TournamentNav({
     canAccessConfig,
     readOnly,
     onlinePlay,
+    entryFees,
   });
   // The overview tab's href (the base path) prefixes every other tab: only
   // the most specific match is the current tab.
@@ -68,7 +72,7 @@ export function TournamentNav({
         const help = t.has(helpKey) ? t(helpKey) : undefined;
 
         return (
-          <Link
+          <GroupLink
             key={tab.path}
             href={href}
             role="tab"
@@ -79,7 +83,7 @@ export function TournamentNav({
             className={`t ${isActive ? "on" : ""}`}
           >
             {t(tab.labelKey)}
-          </Link>
+          </GroupLink>
         );
       })}
     </div>

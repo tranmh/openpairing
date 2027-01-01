@@ -140,7 +140,7 @@ export function TeamRegistrationTable({
                         <span
                           style={{
                             display: "block",
-                            fontSize: 11,
+                            fontSize: "0.6875rem",
                             fontWeight: 400,
                             color: "var(--bg-muted)",
                           }}
@@ -196,7 +196,7 @@ export function TeamRegistrationTable({
                   <tr key={`${reg.id}-roster`}>
                     <td className="print:hidden"></td>
                     <td colSpan={6} style={{ padding: "8px 14px" }}>
-                      <table className="bg-table" style={{ fontSize: 12 }}>
+                      <table className="bg-table" style={{ fontSize: "0.75rem" }}>
                         <thead>
                           <tr>
                             <th style={{ width: 60 }}>{t("board")}</th>
@@ -223,7 +223,7 @@ export function TeamRegistrationTable({
                         </tbody>
                       </table>
                       {reg.status === "REJECTED" && reg.rejectionNote && (
-                        <p style={{ margin: "8px 0 0", fontSize: 12, color: "var(--bg-err)" }}>
+                        <p style={{ margin: "8px 0 0", fontSize: "0.75rem", color: "var(--bg-err)" }}>
                           {reg.rejectionNote}
                         </p>
                       )}

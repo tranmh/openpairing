@@ -14,7 +14,8 @@
  * A group's `id` is its label (labels are unique per tournament); its scope
  * is its players on the stage's rounds. The tables themselves come from the
  * WAM calculator (`src/lib/reports/group-standings.ts`); the scope serves the
- * reports that read rounds (crosstable, progress).
+ * reports that read rounds (crosstable, progress). `stageId` null: before
+ * round 1, when no stage exists yet.
  */
 import { db } from "@/lib/db";
 import type { StandingsScope } from "@/lib/tiebreak/types";
@@ -27,7 +28,7 @@ export interface WamGroupScope {
   scope: StandingsScope;
 }
 
-export async function loadWamGroupScopes(tournamentId: string, stageId: string): Promise<WamGroupScope[] | null> {
+export async function loadWamGroupScopes(tournamentId: string, stageId: string | null): Promise<WamGroupScope[] | null> {
   const players = await db.player.findMany({
     where: { tournamentId },
     orderBy: { startingRank: "asc" },
@@ -39,6 +40,6 @@ export async function loadWamGroupScopes(tournamentId: string, stageId: string):
     id: label,
     index,
     label,
-    scope: { stageId, entrantIds: members.map((p) => p.id) },
+    scope: { ...(stageId ? { stageId } : {}), entrantIds: members.map((p) => p.id) },
   }));
 }

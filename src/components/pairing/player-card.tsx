@@ -1,29 +1,32 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { IdCard } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { buildKoRoundLabel } from "@/lib/knockout";
-import { getResultLabel } from "@/lib/pairing/result-display";
 import type { PlayerCard } from "@/lib/player-card";
 import { useFormat } from "@/i18n/use-format";
+import { ReportMarks } from "@/components/player-reports/reports";
+import { PlayerCardBody } from "./player-card-body";
 import { loadPlayerCard } from "./round-api";
 
-const OpenCard = createContext<((playerId: string) => void) | null>(null);
+/** `of`: the tournament of the player row, where a page lists players of several stages. */
+const OpenCard = createContext<((playerId: string, of?: string) => void) | null>(null);
 
 /**
- * Around the pairing views: a click on a name opens the player's card beside
- * the entry (over it on a phone). Nothing of the page behind it changes.
+ * Around the pages of a tournament (both layouts): a click on a name opens the
+ * player's statistics beside the page (over it on a phone). Nothing of the
+ * page behind it changes. `publicSlug`: the public pages, with what they may show.
  */
-export function PlayerCardScope({ tournamentId, children }: { tournamentId: string; children: ReactNode }) {
-  const [playerId, setPlayerId] = useState<string | null>(null);
+export function PlayerCardScope({ tournamentId, publicSlug, children }: { tournamentId: string; publicSlug?: string; children: ReactNode }) {
+  const [shown, setShown] = useState<{ playerId: string; of?: string } | null>(null);
+  const open = useCallback((playerId: string, of?: string) => setShown({ playerId, of }), []);
   return (
-    <OpenCard.Provider value={setPlayerId}>
+    <OpenCard.Provider value={open}>
       {children}
-      <Sheet open={playerId !== null} onOpenChange={(open) => !open && setPlayerId(null)}>
-        <SheetContent className="player-card w-full overflow-y-auto p-5 sm:max-w-md data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-          {playerId !== null && <Card key={playerId} tournamentId={tournamentId} playerId={playerId} />}
+      <Sheet open={shown !== null} onOpenChange={(open) => !open && setShown(null)}>
+        <SheetContent className="player-card w-full overflow-y-auto p-5 sm:max-w-xl data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
+          {shown !== null && <Card key={shown.playerId} tournamentId={shown.of ?? tournamentId} publicSlug={publicSlug && (shown.of ?? publicSlug)} playerId={shown.playerId} />}
         </SheetContent>
       </Sheet>
     </OpenCard.Provider>
@@ -31,14 +34,17 @@ export function PlayerCardScope({ tournamentId, children }: { tournamentId: stri
 }
 
 /** A player's name; inside a `PlayerCardScope` a button that opens the card, elsewhere just the name. */
-export function PlayerName({ id, name }: { id: string | undefined; name: string }) {
+export function PlayerName({ id, name, of }: { id: string | undefined; name: string; of?: string }) {
   const open = useContext(OpenCard);
   const t = useTranslations("playerCard");
   if (!open || !id) return <>{name}</>;
   return (
-    <button type="button" className="player-name" title={`${t("title")}: ${name}`} onClick={() => open(id)}>
-      {name}
-    </button>
+    <>
+      <button type="button" className="player-name" title={`${t("title")}: ${name}`} onClick={() => open(id, of)}>
+        {name}
+      </button>
+      <ReportMarks playerId={id} />
+    </>
   );
 }
 
@@ -54,24 +60,21 @@ export function PlayerCardButton({ id, name }: { id: string; name: string }) {
   );
 }
 
-function Card({ tournamentId, playerId }: { tournamentId: string; playerId: string }) {
+function Card({ tournamentId, publicSlug, playerId }: { tournamentId: string; publicSlug?: string; playerId: string }) {
   const t = useTranslations("playerCard");
   const tt = useTranslations("team");
-  const tpl = useTranslations("player");
-  const tk = useTranslations("knockout");
   const tc = useTranslations("common");
-  const tp = useTranslations("pairing");
   const format = useFormat();
   const [card, setCard] = useState<PlayerCard | "failed" | null>(null);
   useEffect(() => {
     let gone = false;
-    loadPlayerCard(tournamentId, playerId)
+    loadPlayerCard(publicSlug ? { publicSlug } : { tournamentId }, playerId)
       .then((res) => !gone && setCard(res.ok ? res.data.card : "failed"))
       .catch(() => !gone && setCard("failed"));
     return () => {
       gone = true;
     };
-  }, [tournamentId, playerId]);
+  }, [tournamentId, publicSlug, playerId]);
 
   if (card === null || card === "failed") {
     return (
@@ -101,41 +104,7 @@ function Card({ tournamentId, playerId }: { tournamentId: string; playerId: stri
           </div>
         ))}
       </dl>
-      {card.games.length === 0 ? (
-        <p style={{ color: "var(--bg-muted)" }}>{t("noGames")}</p>
-      ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table className="bg-table" style={{ width: "100%" }}>
-            <thead>
-              <tr>
-                <th scope="col">{tc("round")}</th>
-                <th scope="col">{tp("bd")}</th>
-                <th scope="col">{tpl("opponent")}</th>
-                <th scope="col">{tpl("color")}</th>
-                <th scope="col" className="center">{tc("result")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {card.games.map((g) => (
-                <tr key={g.id}>
-                  <td>{g.bracket ? buildKoRoundLabel(g.bracket, card.koTotalRounds ?? (g.bracket.koRoundIndex ?? 0) + 1, tk, card.double) : g.roundNumber}</td>
-                  <td className="num">{g.colour === null ? "–" : g.board}</td>
-                  <td style={{ overflowWrap: "anywhere" }}>{g.opponent ?? (g.colour === null ? tp("byeParens") : "–")}</td>
-                  <td>{g.colour === null ? "–" : g.colour === "white" ? tc("white") : tc("black")}</td>
-                  <td className="num center" style={{ whiteSpace: "nowrap" }}>{ownResult(g)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <PlayerCardBody card={card} />
     </>
   );
-}
-
-/** The result from the player's side; a drawn Armageddon counts 1 for Black and ½ for White. */
-function ownResult(g: PlayerCard["games"][number]): string {
-  if (g.result === "NOT_PLAYED") return "–";
-  if (g.result === "DRAW" && g.bracket?.koTiebreakStage === "ARMAGEDDON") return g.colour === "white" ? "½ - 1" : "1 - ½";
-  return getResultLabel(g.result);
 }

@@ -139,7 +139,7 @@ function SortableItem({
             />
             {t("berlinAllMatches")}
           </label>
-          <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{t("berlinAllMatchesHelp")}</p>
+          <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">{t("berlinAllMatchesHelp")}</p>
         </div>
       )}
 
@@ -160,7 +160,7 @@ function SortableItem({
               }
               className="h-8"
             />
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("cutBestHelp")}
             </p>
           </div>
@@ -179,7 +179,7 @@ function SortableItem({
               }
               className="h-8"
             />
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("cutWorstHelp")}
             </p>
           </div>
@@ -200,7 +200,7 @@ function SortableItem({
               <option value="own_score">{t("ownScore")}</option>
               <option value="fixed">{t("fixedValue")}</option>
             </select>
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+            <p className="mt-1 text-[0.6875rem] leading-snug text-muted-foreground">
               {t("unplayedAsHelp")}
             </p>
           </div>

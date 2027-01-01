@@ -66,7 +66,7 @@ const de: OfflineGuide = {
       id: "verbinden",
       title: "Mit openpairing.org verbinden, Turniere offline nehmen, hochladen",
       paragraphs: [
-        "Unter Offline & Sync: Adresse des Servers und einen persönlichen API-Token eintragen (auf openpairing.org unter Konto → API-Tokens erstellen, Recht „Lesen und Schreiben“). Der Token muss zu einem Schiedsrichterkonto gehören. Danach listet die Seite Ihre Turniere und Veranstaltungen auf dem Server.",
+        "Unter Offline & Sync: Adresse des Servers und einen persönlichen API-Token eintragen (auf openpairing.org unter Konto → API-Tokens erstellen, Recht „Lesen und Schreiben“). Danach listet die Seite Ihre Turniere und Veranstaltungen auf dem Server.",
         "„Offline nehmen“ holt ein Turnier (oder eine ganze Veranstaltung) auf den Laptop und sperrt es auf dem Server für Änderungen — so kann nichts doppelt bearbeitet werden. Auf dem Laptop wird gespielt; „Hochladen“ schickt den Stand zum Server (das Turnier bleibt offline), „Einchecken“ schickt ihn und gibt das Turnier auf dem Server wieder frei. Solange eine Verbindung besteht, lädt der Laptop Änderungen auch von selbst hoch.",
         "Ein Turnier, das offline angelegt wurde, lädt „Als neues Turnier hochladen“ auf den Server.",
       ],
@@ -76,7 +76,7 @@ const de: OfflineGuide = {
       title: "Wertungslisten",
       paragraphs: [
         "Ist der Laptop verbunden, lädt Offline & Sync → Wertungslisten die DWZ- und FIDE-Listen vom Server herunter (geprüft, fortsetzbar). Danach funktionieren Spielersuche und Wertungsübernahme auch ohne Internet.",
-        "Wertungslisten gibt openpairing.org nur an ein Schiedsrichterkonto (Schiedsrichter oder Administrator) heraus — wie alles andere, was der Laptop mit dem Server tut. Ein Spielerkonto bekommt sie nicht; die Seite sagt das dann ausdrücklich.",
+        "Wertungslisten gibt openpairing.org an jedes angemeldete Konto heraus. Ohne gültigen Token bekommt der Laptop sie nicht.",
       ],
     },
     {
@@ -166,7 +166,7 @@ const en: OfflineGuide = {
       id: "connect",
       title: "Connect to openpairing.org, take tournaments offline, upload",
       paragraphs: [
-        "On Offline & Sync: enter the server's address and a personal API token (on openpairing.org under Account → API tokens, right \"read and write\"). The token must belong to an arbiter account. The page then lists your tournaments and events on the server.",
+        "On Offline & Sync: enter the server's address and a personal API token (on openpairing.org under Account → API tokens, right \"read and write\"). The page then lists your tournaments and events on the server.",
         "\"Take offline\" brings a tournament (or a whole event) to the laptop and locks it on the server against changes — nothing can be edited twice. You play on the laptop; \"Upload\" sends the state to the server (the tournament stays offline), \"Check in\" sends it and releases the tournament on the server. While connected, the laptop also uploads changes by itself.",
         "A tournament created offline goes to the server with \"Upload as a new tournament\".",
       ],
@@ -176,7 +176,7 @@ const en: OfflineGuide = {
       title: "Rating lists",
       paragraphs: [
         "With the laptop connected, Offline & Sync → Rating lists downloads the DWZ and FIDE lists from the server (verified, resumable). Player search and rating updates then work without the internet.",
-        "openpairing.org hands rating lists only to an arbiter account (arbiter or administrator) — like everything else the laptop does with the server. A player account does not get them; the page then says so.",
+        "openpairing.org hands rating lists to every signed-in account. Without a valid token the laptop does not get them.",
       ],
     },
     {

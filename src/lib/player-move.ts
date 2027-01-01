@@ -190,6 +190,11 @@ export interface MovablePlayer {
   acceptedRulesVersion: string | null;
   acceptedPrivacyVersion: string | null;
   entryFeeStatus: string;
+  /** What the fee is, why, and how it was paid: it moves with the person. */
+  feeAmount: { toString(): string } | null;
+  feeTier: unknown;
+  feeMethod: string | null;
+  feePaidAt: Date | null;
   registeredBy: unknown;
 }
 
@@ -222,6 +227,10 @@ export const COPIED_PLAYER_FIELDS = [
   "acceptedRulesVersion",
   "acceptedPrivacyVersion",
   "entryFeeStatus",
+  "feeAmount",
+  "feeTier",
+  "feeMethod",
+  "feePaidAt",
   "registeredBy",
 ] as const satisfies readonly (keyof MovablePlayer)[];
 
@@ -247,6 +256,7 @@ export function buildCopiedPlayerData(
   for (const field of COPIED_PLAYER_FIELDS) data[field] = source[field] ?? null;
   // A JSON column: null would need Prisma.JsonNull; absent is the column default.
   if (data.registeredBy === null) delete data.registeredBy;
+  if (data.feeTier === null) delete data.feeTier;
   return {
     ...data,
     tournamentId: opts.destinationTournamentId,

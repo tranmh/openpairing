@@ -32,6 +32,7 @@ export async function countCompletedStageRounds(
 export async function lastCompletedStageRoundNumber(
   ctx: StageContext,
 ): Promise<number | undefined> {
+  if (ctx.live) return undefined;
   const last = await ctx.db.round.findFirst({
     where: {
       tournamentId: ctx.tournament.id,

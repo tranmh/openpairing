@@ -245,7 +245,7 @@ export function BackupList({
               <tbody>
                 {backups.map((backup) => (
                   <tr key={backup.id}>
-                    <td className="mono" style={{ fontSize: 12 }}>
+                    <td className="mono" style={{ fontSize: "0.75rem" }}>
                       {format.dateTime(backup.createdAt)}
                     </td>
                     <td>{formatTrigger(backup.trigger)}</td>

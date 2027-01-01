@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { loadPublishedGames } from "@/lib/score-sheets/store";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
 import { route } from "@/lib/api/route";
 
@@ -30,7 +31,11 @@ export const GET = route<Params>(LABEL, { ns: "common" }, async (request, { slug
     select: { pgn: true },
   });
 
-  const body = games.map((g) => g.pgn.trimEnd()).join("\n\n") + (games.length > 0 ? "\n" : "");
+  // The games the players confirmed from their score sheets; `?sheet=` is one of them.
+  const sheet = url.searchParams.get("sheet");
+  const confirmed = (await loadPublishedGames(tournament.id, roundFilter ?? undefined)).filter((g) => !sheet || g.id === sheet);
+  const all = [...(sheet ? [] : games), ...confirmed];
+  const body = all.map((g) => g.pgn.trimEnd()).join("\n\n") + (all.length > 0 ? "\n" : "");
   const slug = tournament.publicSlug ?? tournament.id;
   const filename = roundFilter ? `${slug}-round-${roundFilter}.pgn` : `${slug}.pgn`;
 

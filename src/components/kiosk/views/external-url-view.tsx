@@ -27,7 +27,7 @@ export function KioskExternalUrlView({ url }: { url: string }) {
           justifyContent: "space-between",
           alignItems: "baseline",
           padding: "10px 16px",
-          fontSize: 13,
+          fontSize: "0.8125rem",
           letterSpacing: ".06em",
           color: "var(--bg-muted)",
           background: "var(--bg-bg2)",

@@ -86,7 +86,7 @@ export function PercentileMapChart({ rows, type }: Props) {
                 position: "insideBottom",
                 offset: -10,
                 fill: "var(--bg-muted)",
-                fontSize: 11,
+                fontSize: "0.6875rem",
               }}
             />
             <YAxis
@@ -100,13 +100,13 @@ export function PercentileMapChart({ rows, type }: Props) {
                 angle: -90,
                 position: "insideLeft",
                 fill: "var(--bg-muted)",
-                fontSize: 11,
+                fontSize: "0.6875rem",
                 style: { textAnchor: "middle" },
               }}
             />
             <Tooltip content={<FanTooltip typeLabel={typeLabel} num={num} t={t} />} />
             <Legend
-              wrapperStyle={{ fontSize: 11 }}
+              wrapperStyle={{ fontSize: "0.6875rem" }}
               formatter={(value) => (
                 <span style={{ color: "var(--bg-ink2)" }}>{String(value)}</span>
               )}
@@ -204,7 +204,7 @@ function FanTooltip({
         background: "var(--bg-surface)",
         border: "1px solid var(--bg-rule2)",
         borderRadius: 0,
-        fontSize: 11,
+        fontSize: "0.6875rem",
         padding: "6px 8px",
       }}
     >

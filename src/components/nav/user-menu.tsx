@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { CircleUserRound, ChevronDown, KeyRound, Users } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { signOutAction } from "@/app/(dashboard)/actions/sign-out";
 import {
   DropdownMenu,
@@ -15,21 +15,27 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { roleLabelKey, roleVariant } from "./role-config";
+import { isAdminTier } from "@/lib/roles";
+import { navLabelPath, type AccountLink } from "./nav-links";
+import { roleLabelKey } from "./role-config";
 
 interface UserMenuProps {
   userName: string;
   userRole: string;
-  /**
-   * Team leagues, Phase 5: the "My teams" entry (captain and club accounts).
-   * Hosted only — the captain pages are online-only.
-   */
-  leagueLink?: boolean;
+  /** The account's pages (nav-links.ts `accountLinks`). */
+  links: AccountLink[];
 }
 
-export function UserMenu({ userName, userRole, leagueLink = false }: UserMenuProps) {
+/** Up to two initials, "?" without a name. */
+export function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const picked = parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts;
+  return picked.map((p) => [...p][0].toUpperCase()).join("") || "?";
+}
+
+export function UserMenu({ userName, userRole, links }: UserMenuProps) {
   const t = useTranslations("nav");
-  const tApiTokens = useTranslations("apiTokens");
+  const tRoot = useTranslations();
   const displayName = userName.trim();
   // Names the control AND the person; a blank display name must not leave the
   // icon-only trigger (below lg) unnamed.
@@ -41,44 +47,35 @@ export function UserMenu({ userName, userRole, leagueLink = false }: UserMenuPro
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          // Below lg the name span is hidden and the trigger is icon-only;
-          // the aria-label keeps it named (axe button-name).
-          <Button variant="ghost" size="sm" className="gap-1.5" aria-label={triggerLabel} />
+          // Below lg the name span is hidden and the trigger is the picture
+          // alone; the aria-label keeps it named (axe button-name).
+          <Button variant="ghost" size="sm" className="gap-1.5" aria-label={triggerLabel} data-testid="account-menu" />
         }
       >
-        <CircleUserRound className="size-4" />
+        <span
+          aria-hidden="true"
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-[0.625rem] font-semibold"
+        >
+          {initialsOf(displayName)}
+        </span>
         {/* Name from lg: between sm and lg the hamburger, language switcher
             and a 10rem name overflowed the header (641-768 px). */}
         <span className="hidden max-w-40 truncate lg:block">{userName}</span>
         <ChevronDown className="size-3 opacity-70" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8}>
+      <DropdownMenuContent align="end" sideOffset={8} className="w-max min-w-48">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex flex-col gap-1 font-normal">
             <span className="font-medium">{userName}</span>
-            <Badge variant={roleVariant[userRole] ?? "outline"} className="w-fit">
-              {t(roleLabelKey[userRole] ?? "roleViewer")}
-            </Badge>
+            {isAdminTier(userRole) && <Badge className="w-fit">{t(roleLabelKey(userRole))}</Badge>}
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          render={<Link href="/account/tokens" />}
-        >
-          <KeyRound className="size-4" aria-hidden="true" />
-          {tApiTokens("title")}
-        </DropdownMenuItem>
-        {leagueLink && (
-          <DropdownMenuItem render={<Link href="/league/my" />}>
-            <Users className="size-4" aria-hidden="true" />
-            {t("myLeague")}
+        {links.map((link) => (
+          <DropdownMenuItem key={link.href} render={<Link href={link.href} />}>
+            {tRoot(navLabelPath(link.labelKey))}
           </DropdownMenuItem>
-        )}
-        <DropdownMenuItem
-          render={<Link href="/help" />}
-        >
-          {t("help")}
-        </DropdownMenuItem>
+        ))}
         <DropdownMenuSeparator />
         <form action={signOutAction}>
           <DropdownMenuItem

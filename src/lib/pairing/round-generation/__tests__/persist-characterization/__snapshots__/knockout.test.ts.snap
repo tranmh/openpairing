@@ -33,7 +33,7 @@ exports[`knockout-individual.ts persist > knockout: advance to the final 1`] = `
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":1,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -99,7 +99,7 @@ exports[`knockout-individual.ts persist > knockout: advance to the final and the
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":1,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -132,7 +132,7 @@ exports[`knockout-individual.ts persist > knockout: decided bracket completes th
   },
   "chess960Transaction": [],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":2,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",
@@ -184,7 +184,7 @@ exports[`knockout-individual.ts persist > knockout: first round forced over an u
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.$transaction:begin",
     "tx.round.deleteMany {"where":{"roundNumber":1,"status":"PENDING","tournamentId":"t1"}}",
@@ -246,7 +246,7 @@ exports[`knockout-individual.ts persist > knockout: first round from SETUP (a by
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.$transaction:begin",
     "tx.round.deleteMany {"where":{"roundNumber":1,"status":"PENDING","tournamentId":"t1"}}",
@@ -306,7 +306,7 @@ exports[`knockout-individual.ts persist > knockout: tiebreak sub-round for a dra
     "db.$transaction:commit",
   ],
   "log": [
-    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
+    "db.player.findMany {"orderBy":{"startingRank":"asc"},"select":["group","id","name","ratingInternational","ratingInternationalAtStart","ratingNational","ratingNationalAtStart","startingRank","title"],"where":{"active":true,"tournamentId":"t1"}}",
     "db.pairing.findMany {"select":["blackPlayerId","whitePlayerId"],"where":{"blackPlayerId":{"not":null},"round":{"tournamentId":"t1"}}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"desc"},"where":{"koBracketType":"WINNER","status":"COMPLETED","tournamentId":"t1"}}",
     "db.round.findFirst {"include":["pairings"],"orderBy":{"roundNumber":"asc"},"where":{"koParentRoundNumber":1,"koTiebreakStage":{"not":null},"status":"COMPLETED","tournamentId":"t1"}}",

@@ -1,9 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
-  dashboardLinks,
+  accountLinks,
+  barLinks,
   footerLinks,
-  publicLinks,
-  getDashboardLinks,
   navLabelPath,
   splitNavLinks,
 } from "../nav-links";
@@ -27,108 +26,52 @@ function resolveLabel(bundle: unknown, labelKey: string): unknown {
 }
 
 describe("nav-links", () => {
-  describe("dashboardLinks", () => {
-    it("all labelKeys resolve to a string in en.json", () => {
-      for (const link of dashboardLinks) {
+  describe("barLinks", () => {
+    it("all labelKeys resolve to a string in en.json and de.json", () => {
+      for (const link of barLinks) {
         expect(resolveLabel(en, link.labelKey), link.labelKey).toBeTypeOf("string");
-      }
-    });
-
-    it("all labelKeys resolve to a string in de.json", () => {
-      for (const link of dashboardLinks) {
         expect(resolveLabel(de, link.labelKey), link.labelKey).toBeTypeOf("string");
       }
     });
 
-    it("all hrefs start with /", () => {
-      for (const link of dashboardLinks) {
-        expect(link.href).toMatch(/^\//);
-      }
+    it("has no duplicate hrefs or labels, no trailing slashes", () => {
+      expect(new Set(barLinks.map((l) => l.href)).size).toBe(barLinks.length);
+      expect(new Set(barLinks.map((l) => l.labelKey)).size).toBe(barLinks.length);
+      for (const link of barLinks) expect(link.href).toMatch(/^\/.*[^/]$/);
     });
 
-    it("includes tournaments, ratingLists, and help", () => {
-      const keys = dashboardLinks.map((l) => l.labelKey);
-      expect(keys).toContain("tournaments");
-      expect(keys).toContain("ratingLists");
-      expect(keys).toContain("help");
-    });
-
-    it("has no duplicate hrefs", () => {
-      const hrefs = dashboardLinks.map((l) => l.href);
-      expect(new Set(hrefs).size).toBe(hrefs.length);
-    });
-
-    it("has no duplicate labelKeys", () => {
-      const keys = dashboardLinks.map((l) => l.labelKey);
-      expect(new Set(keys).size).toBe(keys.length);
-    });
-
-    it("hrefs do not have trailing slashes", () => {
-      for (const link of dashboardLinks) {
-        if (link.href !== "/") {
-          expect(link.href).not.toMatch(/\/$/);
-        }
-      }
+    it("leads to pages a signed-out visitor can open: the bar is the same for everyone", () => {
+      for (const link of barLinks) expect(link.href).toMatch(/^\/(public\/|help$|#)/);
     });
   });
 
-  describe("publicLinks", () => {
-    it("all labelKeys resolve to a string in en.json", () => {
-      for (const link of publicLinks) {
+  describe("accountLinks", () => {
+    const hrefs = (role: string, clubs = true) => accountLinks({ role, clubs }).map((l) => l.href);
+    const OWN = ["/me", "/tournaments", "/league/my", "/account/settings"];
+
+    it("is the same for every ordinary account, whatever role it once had", () => {
+      for (const role of ["ARBITER", "PLAYER", "VIEWER", ""]) expect(hrefs(role), role).toEqual(OWN);
+    });
+
+    it("adds the administration for administrators only", () => {
+      for (const role of ["ADMIN", "SUPER_ADMIN"]) expect(hrefs(role)).toEqual([...OWN, "/admin"]);
+    });
+
+    it("leaves the clubs out in the offline version", () => {
+      expect(hrefs("ARBITER", false)).toEqual(["/me", "/tournaments", "/account/settings"]);
+    });
+
+    it("all labels resolve in en.json and de.json", () => {
+      for (const link of accountLinks({ role: "ADMIN", clubs: true })) {
         expect(resolveLabel(en, link.labelKey), link.labelKey).toBeTypeOf("string");
-      }
-    });
-
-    it("all labelKeys resolve to a string in de.json", () => {
-      for (const link of publicLinks) {
         expect(resolveLabel(de, link.labelKey), link.labelKey).toBeTypeOf("string");
-      }
-    });
-
-    it("all hrefs start with /", () => {
-      for (const link of publicLinks) {
-        expect(link.href).toMatch(/^\//);
-      }
-    });
-
-    it("includes help", () => {
-      const keys = publicLinks.map((l) => l.labelKey);
-      expect(keys).toContain("help");
-    });
-
-    it("has no duplicate hrefs", () => {
-      const hrefs = publicLinks.map((l) => l.href);
-      expect(new Set(hrefs).size).toBe(hrefs.length);
-    });
-
-    it("shares the help link with dashboardLinks", () => {
-      // The public nav also carries its own directory pages (clubs / players /
-      // stats) which live under /public/* and have no dashboard equivalent, so
-      // public is no longer a strict subset of dashboard. The common entry
-      // points (e.g. help) must still appear in both.
-      const dashHrefs = new Set(dashboardLinks.map((l) => l.href));
-      const help = publicLinks.find((l) => l.labelKey === "help");
-      expect(help && dashHrefs.has(help.href)).toBe(true);
-    });
-
-    it("public-only links point at public routes", () => {
-      const dashHrefs = new Set(dashboardLinks.map((l) => l.href));
-      for (const link of publicLinks) {
-        if (!dashHrefs.has(link.href)) {
-          expect(link.href).toMatch(/^\/public\//);
-        }
       }
     });
   });
 
   describe("rankings directory link", () => {
-    it("appears in BOTH the public and the dashboard block", () => {
-      for (const links of [publicLinks, dashboardLinks]) {
-        const entry = links.find((l) => l.href === "/public/players/rankings");
-        expect(entry).toBeDefined();
-        // Label reuses the existing rankings title — no new nav.* key.
-        expect(entry!.labelKey).toBe("rankings.presets.default");
-      }
+    it("reuses the existing rankings title", () => {
+      expect(barLinks.find((l) => l.href === "/public/players/rankings")?.labelKey).toBe("rankings.presets.default");
     });
 
     it("its dotted labelKey resolves outside the nav namespace", () => {
@@ -207,14 +150,9 @@ describe("nav-links", () => {
       }
     });
 
-    it("does not duplicate dashboardLinks or publicLinks entries", () => {
-      const navHrefs = new Set([
-        ...dashboardLinks.map((l) => l.href),
-        ...publicLinks.map((l) => l.href),
-      ]);
-      for (const link of footerLinks) {
-        expect(navHrefs.has(link.href)).toBe(false);
-      }
+    it("does not duplicate entries of the bar", () => {
+      const navHrefs = new Set(barLinks.map((l) => l.href));
+      for (const link of footerLinks) expect(navHrefs.has(link.href)).toBe(false);
     });
   });
 
@@ -227,34 +165,10 @@ describe("nav-links", () => {
       "/public/players/milestones",
     ];
 
-    it("every header link declares its group explicitly", () => {
-      for (const link of [...dashboardLinks, ...publicLinks]) {
-        expect(["primary", "more"], `${link.href} group`).toContain(link.group);
-      }
-    });
-
-    it.each([
-      ["SUPER_ADMIN", ["/tournaments", "/events", "/rating-lists", "/admin"]],
-      ["ADMIN", ["/tournaments", "/events", "/rating-lists", "/admin"]],
-      ["ARBITER", ["/tournaments", "/events", "/rating-lists"]],
-      ["PLAYER", ["/tournaments"]],
-      ["VIEWER", ["/tournaments"]],
-    ])("dashboard %s: work links inline, directory + analytics + help under More", (role, primary) => {
-      const { primary: p, more } = splitNavLinks(getDashboardLinks(role));
-      expect(hrefs(p)).toEqual(primary);
-      expect(hrefs(more)).toEqual([
-        // The league club directory: the manage tier only.
-        ...(primary.includes("/events") ? ["/league/clubs"] : []),
-        "/public/players",
-        "/public/players/rankings",
-        ...ANALYTICS,
-        "/help",
-      ]);
-    });
-
-    it("public header: discovery links + help inline, analytics + stats under More", () => {
-      const { primary, more } = splitNavLinks(publicLinks);
+    it("tournaments, clubs, players, rankings and help inline; analytics + stats under More", () => {
+      const { primary, more } = splitNavLinks(barLinks);
       expect(hrefs(primary)).toEqual([
+        "/#tournaments",
         "/public/clubs",
         "/public/players",
         "/public/players/rankings",
@@ -264,80 +178,8 @@ describe("nav-links", () => {
     });
 
     it("splits without losing, duplicating or reordering a link (the mobile sheet shows them all)", () => {
-      for (const links of [publicLinks, ...["PLAYER", "ARBITER", "ADMIN"].map(getDashboardLinks)]) {
-        const { primary, more } = splitNavLinks(links);
-        expect([...primary, ...more].sort((a, b) => links.indexOf(a) - links.indexOf(b))).toEqual(links);
-        expect(primary.length + more.length).toBe(links.length);
-        for (const l of primary) expect(more).not.toContain(l);
-      }
-    });
-  });
-
-  describe("getDashboardLinks(role)", () => {
-    // Each cell answers "should this role see this href?".
-    const matrix: Array<{ role: string; visible: string[]; hidden: string[] }> = [
-      {
-        role: "ARBITER",
-        visible: ["/tournaments", "/events", "/rating-lists", "/league/clubs", "/help"],
-        hidden: ["/admin"],
-      },
-      {
-        role: "ADMIN",
-        visible: ["/tournaments", "/events", "/rating-lists", "/admin", "/help"],
-        hidden: [],
-      },
-      {
-        role: "SUPER_ADMIN",
-        visible: ["/tournaments", "/events", "/rating-lists", "/admin", "/help"],
-        hidden: [],
-      },
-      {
-        role: "PLAYER",
-        // PLAYER sees Tournaments (read-only listing) and Help only.
-        visible: ["/tournaments", "/help"],
-        hidden: ["/events", "/rating-lists", "/league/clubs", "/admin"],
-      },
-      {
-        role: "VIEWER",
-        // VIEWER mirrors PLAYER (stub) — the read-only flow is deferred.
-        visible: ["/tournaments", "/help"],
-        hidden: ["/events", "/rating-lists", "/league/clubs", "/admin"],
-      },
-      {
-        role: "",
-        // Unknown / stale role → least-privilege.
-        visible: ["/tournaments", "/help"],
-        hidden: ["/events", "/rating-lists", "/league/clubs", "/admin"],
-      },
-    ];
-
-    for (const cell of matrix) {
-      it(`role=${cell.role || "<empty>"} shows the expected links`, () => {
-        const links = getDashboardLinks(cell.role);
-        const hrefs = links.map((l) => l.href);
-        for (const v of cell.visible) {
-          expect(hrefs, `${cell.role} should see ${v}`).toContain(v);
-        }
-        for (const h of cell.hidden) {
-          expect(hrefs, `${cell.role} should NOT see ${h}`).not.toContain(h);
-        }
-      });
-    }
-
-    it("returns NavLink objects (not strings)", () => {
-      const links = getDashboardLinks("ARBITER");
-      for (const l of links) {
-        expect(l).toHaveProperty("href");
-        expect(l).toHaveProperty("labelKey");
-      }
-    });
-
-    it("never includes a link with adminOnly=true for non-admin roles", () => {
-      for (const role of ["ARBITER", "PLAYER", "VIEWER"]) {
-        const links = getDashboardLinks(role);
-        const admin = links.find((l) => l.adminOnly);
-        expect(admin, `role ${role} should not see admin-only links`).toBeUndefined();
-      }
+      const { primary, more } = splitNavLinks(barLinks);
+      expect([...primary, ...more].sort((a, b) => barLinks.indexOf(a) - barLinks.indexOf(b))).toEqual([...barLinks]);
     });
   });
 });

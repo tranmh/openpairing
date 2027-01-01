@@ -20,6 +20,10 @@ const PII_FIELDS = [
   "nationalId",
   "fideId",
   "pkz",
+  // Money matters are between the player and the organiser.
+  "entryFeeStatus",
+  "feeAmount",
+  "feeMethod",
   // Not PII but staff-only: the tournament staff's internal note
   // (docs/plans/jonas-swt-overwrite-remarks-age-class.md). The public remark
   // is public anyway and stays.

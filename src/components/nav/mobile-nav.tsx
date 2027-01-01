@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
+import { isAdminTier } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { activeNavHref } from "./active-path";
 import { BrandMark, BrandWordmark } from "./brand-mark";
-import { navLabelPath, type NavLink } from "./nav-links";
+import { barLinks, navLabelPath, type AccountLink } from "./nav-links";
+import { ReadingSwitches } from "./reading-switches";
 import { roleLabelKey } from "./role-config";
 import { signOutAction } from "@/app/(dashboard)/actions/sign-out";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -23,18 +25,12 @@ import {
 } from "@/components/ui/sheet";
 
 interface MobileNavProps {
-  links: NavLink[];
-  isAuthenticated: boolean;
-  userName?: string;
-  userRole?: string;
+  /** The signed-in account with its pages (nav-links.ts `accountLinks`); null: signed out. */
+  account: { name: string; role: string; links: AccountLink[] } | null;
 }
 
-export function MobileNav({
-  links,
-  isAuthenticated,
-  userName,
-  userRole,
-}: MobileNavProps) {
+/** The top bar on a small screen: the same entries (`barLinks`) in a sheet. */
+export function MobileNav({ account }: MobileNavProps) {
   const t = useTranslations("nav");
   const ta = useTranslations("a11y");
   // Root-scoped resolver for link labels borrowed from other namespaces
@@ -42,7 +38,7 @@ export function MobileNav({
   const tRoot = useTranslations();
   const pathname = usePathname() ?? "";
   // One highlighted link: the most specific match among all of them.
-  const activeHref = activeNavHref(pathname, links.map((link) => link.href));
+  const activeHref = activeNavHref(pathname, barLinks);
   const [open, setOpen] = useState(false);
   const closeSheet = useCallback(() => setOpen(false), []);
 
@@ -58,10 +54,10 @@ export function MobileNav({
         <Menu className="size-5" />
         <span className="sr-only">{t("openMenu")}</span>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 p-0">
+      <SheetContent side="left" className="w-72 overflow-y-auto p-0">
         <SheetHeader className="border-b px-4 py-3">
           <SheetTitle>
-            <Link href={isAuthenticated ? "/tournaments" : "/"} onClick={closeSheet} className="inline-flex items-center gap-2 font-bold">
+            <Link href="/" onClick={closeSheet} className="inline-flex items-center gap-2 font-bold">
               <BrandMark tile className="size-7 shrink-0" />
               <BrandWordmark themed />
             </Link>
@@ -70,7 +66,7 @@ export function MobileNav({
 
         <nav aria-label={ta("mainNav")} className="flex flex-1 flex-col">
           <div className="flex flex-col gap-0.5 p-2">
-            {links.map((link) => {
+            {barLinks.map((link) => {
               const isActive = link.href === activeHref;
               return (
                 <Link
@@ -97,16 +93,29 @@ export function MobileNav({
                   the dark .bg-top header), so use the panel tone — the default
                   dark tone forces white text and is invisible here. */}
               <LanguageSwitcher tone="panel" />
+              <ReadingSwitches className="mt-3" />
             </div>
-            {isAuthenticated && userName ? (
+            {account ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">{userName}</span>
-                  {userRole && (
+                  <span className="text-sm font-medium">{account.name}</span>
+                  {isAdminTier(account.role) && (
                     <Badge variant="secondary" className="text-xs">
-                      {t(roleLabelKey[userRole] ?? "roleViewer")}
+                      {t(roleLabelKey(account.role))}
                     </Badge>
                   )}
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  {account.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={closeSheet}
+                      className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                    >
+                      {tRoot(navLabelPath(link.labelKey))}
+                    </Link>
+                  ))}
                 </div>
                 <form action={signOutAction}>
                   <Button variant="outline" size="sm" type="submit" className="w-full">

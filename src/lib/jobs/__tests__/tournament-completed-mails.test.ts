@@ -42,6 +42,8 @@ const { dbMock, sendEmailMock, sentRows, cronCallbacks } = vi.hoisted(() => {
 vi.mock("@/lib/db", () => ({ db: dbMock }));
 // The REAL sendEmail runs; only the SMTP transport is a double (sendMail),
 // so a failed send looks as in production: sendEmail resolves { ok: false }.
+// The survey has its own test (src/lib/survey).
+vi.mock("@/lib/survey/mail", () => ({ sendSurveyMails: async () => ({ sent: 0, skipped: 0, failed: 0 }) }));
 vi.mock("nodemailer", () => ({
   default: { createTransport: () => ({ sendMail: sendEmailMock }) },
 }));
@@ -167,8 +169,8 @@ describe("the daily cron", () => {
     expect(cronCallbacks).toHaveLength(1);
     dbMock.tournament.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
     await cronCallbacks[0]();
-    // Two reminder windows, then the completed-mail selection.
-    expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(3);
+    // Two reminder windows, the completed-mail selection, the surveys.
+    expect(dbMock.tournament.findMany).toHaveBeenCalledTimes(4);
     expect(dbMock.tournament.findMany.mock.calls[2][0].where.status).toBe("COMPLETED");
     expect(sendEmailMock).toHaveBeenCalledTimes(1);
   });

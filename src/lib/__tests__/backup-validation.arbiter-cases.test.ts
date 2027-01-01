@@ -163,7 +163,7 @@ describe("players", () => {
     ["startingRank as a string", { startingRank: "1", name: "A" }],
     ["active as 'yes'", { startingRank: 1, name: "A", active: "yes" }],
     ["unknown profile consent", { startingRank: 1, name: "A", profileConsent: "MAYBE" }],
-    ["unknown entry fee status", { startingRank: 1, name: "A", entryFeeStatus: "REFUNDED" }],
+    ["unknown entry fee status", { startingRank: 1, name: "A", entryFeeStatus: "MAYBE" }],
     ["withdrawal time as a number", { startingRank: 1, name: "A", withdrawnAt: 1700000000 }],
     ["userId as a number", { startingRank: 1, name: "A", userId: 7 }],
   ])("%s is refused", (_label, p) => {

@@ -85,6 +85,8 @@ function TeamClubBody({
 }) {
   const t = useTranslations("league");
   const tc = useTranslations("common");
+  // The clubs to choose from are the ones created in the app.
+  const tClubs = useTranslations("clubs");
   const ids = useId();
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<ClubOption[]>([]);
@@ -168,7 +170,7 @@ function TeamClubBody({
             {shown.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
-                {c.zps ? ` (${c.zps})` : ""}
+                {c.zps ? ` (${c.zps})` : ""} – {tClubs("badgeGroup")}
               </option>
             ))}
           </select>
@@ -216,7 +218,7 @@ function TeamClubBody({
               {shownSecond.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
-                  {c.zps ? ` (${c.zps})` : ""}
+                  {c.zps ? ` (${c.zps})` : ""} – {tClubs("badgeGroup")}
                 </option>
               ))}
             </select>

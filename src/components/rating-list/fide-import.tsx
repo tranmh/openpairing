@@ -100,7 +100,7 @@ export function FideImport({ onImported }: FideImportProps) {
             alignItems: "center",
             gap: 8,
             color: "var(--bg-muted)",
-            fontSize: 13,
+            fontSize: "0.8125rem",
             flexWrap: "wrap",
           }}
         >
@@ -136,7 +136,7 @@ export function FideImport({ onImported }: FideImportProps) {
       />
 
       {error && (
-        <p style={{ color: "var(--bg-err)", marginTop: 10, fontSize: 13 }}>
+        <p style={{ color: "var(--bg-err)", marginTop: 10, fontSize: "0.8125rem" }}>
           {error}
         </p>
       )}

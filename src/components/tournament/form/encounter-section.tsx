@@ -38,7 +38,7 @@ export function EncounterSection({
     <div style={{ paddingTop: 14, marginBottom: 18, borderTop: "1px solid var(--bg-rule)" }}>
       <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>{tEncounter("title")}</h3>
       {locked && (
-        <p className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: 13, marginBottom: 12 }}>
+        <p className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: "0.8125rem", marginBottom: 12 }}>
           {tEncounter("lockedHint")}
         </p>
       )}

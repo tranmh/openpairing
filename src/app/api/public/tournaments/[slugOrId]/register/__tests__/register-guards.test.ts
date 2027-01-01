@@ -33,6 +33,10 @@ vi.mock("@/lib/db", () => ({
 }));
 
 const mockResolve = vi.fn();
+// Signed out; no limits here (src/lib/registration/__tests__/self-registration.pglite.test.ts has both).
+vi.mock("@/lib/auth", () => ({ auth: async () => null }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true, mailboxMayTry: async () => true }));
+vi.mock("@/lib/rounds/lock", () => ({ lockTournamentRow: async () => null }));
 vi.mock("@/lib/public/resolve-public-tournament", () => ({
   resolvePublicTournamentForApi: (...args: unknown[]) => mockResolve(...args),
 }));
@@ -87,6 +91,8 @@ function makeTx() {
   let seq = 0;
   return {
     registration: {
+      count: async () => 0,
+      aggregate: async () => ({ _max: { waitlistPosition: null } }),
       create: vi.fn(async (args: { data: unknown }) => ({
         id: `reg-${++seq}`,
         status: "PENDING",
@@ -95,6 +101,7 @@ function makeTx() {
       findMany: vi.fn(async (): Promise<unknown[]> => []),
     },
     player: { findMany: vi.fn(async (): Promise<unknown[]> => []) },
+    tournament: { findUnique: async () => mockResolve() },
   };
 }
 
@@ -105,6 +112,7 @@ function tournamentRow(overrides: Record<string, unknown> = {}) {
     id: "tournament-A",
     name: "Open A",
     publicSlug: "open-a",
+    status: "SETUP",
     registrationOpen: true,
     registrationDeadline: null,
     rulesVersion: null,
@@ -221,13 +229,13 @@ describe("POST /register — gate ladder", () => {
     expect(res.status).toBe(201);
   });
 
-  it("401s magicLinkRequired without a portal cookie — no User row is auto-created", async () => {
+  it("400s registrationEmailRequired without an account, a portal cookie and an address — no User row is auto-created", async () => {
     mockGetPortalEmail.mockResolvedValue(null);
 
     const res = await callRoute(validPlayer);
 
-    expect(res.status).toBe(401);
-    expect(res.body.error).toBe("magicLinkRequired");
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("registrationEmailRequired");
     expect(mockFindOrCreatePlayerUser).not.toHaveBeenCalled();
     expect(mockTransaction).not.toHaveBeenCalled();
   });

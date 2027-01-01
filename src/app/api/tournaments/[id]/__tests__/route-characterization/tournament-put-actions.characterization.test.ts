@@ -59,7 +59,7 @@ describe("PUT guards (requireTournamentAccess → requireConfigPermission)", () 
     expect(res.status).toBe(403);
   });
 
-  test("a PLAYER: 403; anonymous: 401", async () => {
+  test("an unknown role: 403; anonymous: 401", async () => {
     seedTournament();
     session.userId = "u3";
     expect((await put({ name: "X" })).status).toBe(403);

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
+import { WaitlistPanel, type WaitlistHistoryEntry } from "@/components/tournament/waitlist-panel";
+import { countEntrants, mayChangeRegistration } from "@/lib/registration/state";
+import { entrantName, loadWaiting } from "@/lib/registration/waitlist";
 import { RegistrationTable } from "@/components/tournament/registration-table";
 import { TeamRegistrationTable } from "@/components/tournament/team-registration-table";
 import { SectionHelp } from "@/components/ui/section-help";
@@ -49,7 +52,9 @@ export default async function RegistrationsPage({
     include: {
       registrations: {
         orderBy: { createdAt: "desc" },
+        omit: { manageTokenHash: true, promotionTokenHash: true },
         include: {
+          registeredBy: { select: { name: true } },
           player: { select: { id: true, name: true, startingRank: true } },
         },
       },
@@ -70,7 +75,11 @@ export default async function RegistrationsPage({
   const access = await getTournamentAccess(id);
   if (access?.readOnly) redirect(`/tournaments/${id}`);
 
-  const registrations = tournament.registrations.map((r) => ({
+  const queue = await loadWaiting(db, id);
+  const [history, entrants] = await Promise.all([db.waitlistEvent.findMany({ where: { tournamentId: id }, orderBy: { createdAt: "desc" }, take: 500 }), countEntrants(db, tournament)]);
+  const free = tournament.registrationMaxPlayers === null ? queue.length : Math.max(0, tournament.registrationMaxPlayers - entrants);
+
+  const registrations = tournament.registrations.map(({ feeAmount: _feeAmount, feeTier: _feeTier, ...r }) => ({
     ...r,
     playerData: r.playerData as Record<string, unknown>,
     createdAt: r.createdAt.toISOString(),
@@ -129,6 +138,15 @@ export default async function RegistrationsPage({
               isSchoolTournament={tournament.isSchoolTournament}
             />
           </>
+        )}
+        {(queue.length > 0 || history.length > 0) && (
+          <WaitlistPanel
+            tournamentId={id}
+            entries={queue.map((r) => ({ id: r.id, name: entrantName(r), club: (r.playerData as { club?: string }).club ?? null }))}
+            history={history.map((h) => ({ id: h.id, name: h.name, kind: h.kind as WaitlistHistoryEntry["kind"], actor: h.actor, at: h.createdAt.toISOString() }))}
+            free={free}
+            automatic={mayChangeRegistration(tournament)}
+          />
         )}
         <h2 className="bg-h2">
           {t("registrations")}{" "}

@@ -16,6 +16,7 @@ import { DwzExportButton } from "@/components/tournament/dwz-export-button";
 import { TrfExportButton } from "@/components/tournament/trf-export-button";
 import { SwtExportButton } from "@/components/tournament/swt-export-button";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
+import { tournamentPoint } from "@/lib/geo/postal-codes";
 import { SectionHelp } from "@/components/ui/section-help";
 import { TournamentStatusControl } from "@/components/tournament/tournament-status-control";
 import { NotifyCompletedButton } from "@/components/tournament/notify-completed-button";
@@ -158,6 +159,11 @@ export default async function TournamentDetailPage({
 
       <div className="px-4 py-6 sm:px-6 lg:px-8">
         <SectionHelp text={th("overview.section")} />
+        {!readOnly && tournament.status !== "COMPLETED" && tournamentPoint(tournament) === null && (
+          <p className="bg-panel" data-testid="place-missing" style={{ margin: "0 0 16px", padding: "10px 14px", fontSize: "0.8125rem" }}>
+            {t("placeMissing")} <Link href={`/tournaments/${tournament.id}/edit`} style={{ textDecoration: "underline" }}>{tc("edit")}</Link>
+          </p>
+        )}
         {/* Empty/setup get-started — design's ArbSetupEmpty. Shown when the
             tournament is in SETUP and has no players yet (or teams for team
             types). Players land here straight after creation. */}
@@ -168,7 +174,7 @@ export default async function TournamentDetailPage({
             : tournament._count.players === 0) && (
             <div style={{ display: "flex", justifyContent: "center", padding: "32px 0 40px" }}>
               <div className="bg-form-card" style={{ maxWidth: 560, textAlign: "center" }}>
-                <h3 style={{ fontSize: 22, marginTop: 0 }}>{t("getStartedTitle")}</h3>
+                <h3 style={{ fontSize: "1.375rem", marginTop: 0 }}>{t("getStartedTitle")}</h3>
                 <p style={{ color: "var(--bg-muted)", lineHeight: 1.6 }}>
                   {t("getStartedBody")}
                 </p>
@@ -203,7 +209,7 @@ export default async function TournamentDetailPage({
                   </Link>
                 </div>
                 <hr style={{ margin: "24px 0", border: 0, borderTop: "1px solid var(--bg-rule)" }} />
-                <div style={{ fontFamily: "var(--bg-mono)", fontSize: 11, color: "var(--bg-muted)" }}>
+                <div style={{ fontFamily: "var(--bg-mono)", fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
                   {t("getStartedHint")}
                 </div>
               </div>
@@ -247,11 +253,11 @@ export default async function TournamentDetailPage({
                   hasGroups={tournament.players.length > 0}
                 />
               )}
-              {isSystem(tournament.type, "WAM") && tournament.status === "SETUP" && (
+              {isSystem(tournament.type, "WAM") && (
                 <WamGroupDialog
                   tournamentId={tournament.id}
                   playerCount={tournament._count.players}
-                  defaultGroupSize={tournament.boardCount}
+                  started={tournament.status !== "SETUP"}
                 />
               )}
             </>
@@ -349,7 +355,7 @@ export default async function TournamentDetailPage({
               padding: "12px 16px",
               borderLeft: "4px solid var(--bg-warn)",
               background: "var(--bg-surface)",
-              fontSize: 14,
+              fontSize: "0.875rem",
             }}
           >
             {t("overdueHint", { date: format.day(tournament.dateTo) })}
@@ -405,7 +411,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -414,7 +420,7 @@ export default async function TournamentDetailPage({
               >
                 {isTeam ? tTeam("teams") : tPlayer("players")}
               </div>
-              <div style={{ fontSize: 26, fontWeight: 600 }}>
+              <div style={{ fontSize: "1.625rem", fontWeight: 600 }}>
                 {isTeam ? tournament._count.teams : tournament._count.players}
               </div>
             </div>
@@ -423,7 +429,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -432,7 +438,7 @@ export default async function TournamentDetailPage({
               >
                 {tc("rounds")}
               </div>
-              <div style={{ fontSize: 26, fontWeight: 600 }}>
+              <div style={{ fontSize: "1.625rem", fontWeight: 600 }}>
                 {/* A bracket's tiebreaks and its match for third place are rounds of their own. */}
                 {Math.min(completedRounds, tournament.rounds)} / {tournament.rounds}
               </div>
@@ -460,7 +466,7 @@ export default async function TournamentDetailPage({
                 <div
                   style={{
                     marginTop: 6,
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted)",
                   }}
                 >
@@ -474,7 +480,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -483,14 +489,14 @@ export default async function TournamentDetailPage({
               >
                 {t("timeControl")}
               </div>
-              <div style={{ fontSize: 18, fontWeight: 600 }}>
+              <div style={{ fontSize: "1.125rem", fontWeight: 600 }}>
                 {tTimeControl(tournament.timeControlType)}
               </div>
               {tournament.timeControl && (
                 <div
                   style={{
                     marginTop: 2,
-                    fontSize: 12,
+                    fontSize: "0.75rem",
                     color: "var(--bg-muted)",
                   }}
                 >
@@ -503,7 +509,7 @@ export default async function TournamentDetailPage({
             <div className="bg-panel-pad">
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: "0.625rem",
                   color: "var(--bg-muted)",
                   letterSpacing: ".14em",
                   textTransform: "uppercase",
@@ -512,7 +518,7 @@ export default async function TournamentDetailPage({
               >
                 {t("location")}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 600 }}>
+              <div style={{ fontSize: "1rem", fontWeight: 600 }}>
                 {tournament.location || "—"}
               </div>
             </div>
@@ -648,7 +654,7 @@ function NavTile({
     >
       <div
         style={{
-          fontSize: 10,
+          fontSize: "0.625rem",
           letterSpacing: ".14em",
           textTransform: "uppercase",
           color: "var(--bg-accent)",
@@ -657,7 +663,7 @@ function NavTile({
       >
         {kicker}
       </div>
-      <div style={{ fontSize: 13, color: "var(--bg-ink2)" }}>{description} →</div>
+      <div style={{ fontSize: "0.8125rem", color: "var(--bg-ink2)" }}>{description} →</div>
     </Link>
   );
 }

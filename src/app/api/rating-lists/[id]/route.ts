@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAuth, canManageTournaments } from "@/lib/auth-helpers";
+import { requireAdmin } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import { authed, route } from "@/lib/api/route";
@@ -12,10 +12,8 @@ export const DELETE = route<Params>(
   async (_request, { id }) => {
     const tApi = await getTranslations("apiError");
 
-    const { user } = authed(await requireAuth());
-    if (!canManageTournaments(user.role)) {
-      return NextResponse.json({ error: tApi("forbidden") }, { status: 403 });
-    }
+    // Rating lists are shared by every tournament and feed the club directory: administrators only.
+    authed(await requireAdmin());
 
     const ratingList = await db.ratingList.findUnique({ where: { id } });
     if (!ratingList) {

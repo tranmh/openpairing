@@ -72,7 +72,7 @@ export async function LandingStats({ stats, timeseries }: LandingStatsProps) {
           >
             <div
               style={{
-                fontSize: 10,
+                fontSize: "0.625rem",
                 letterSpacing: ".18em",
                 textTransform: "uppercase",
                 color: "#9a9384",
@@ -97,7 +97,7 @@ export async function LandingStats({ stats, timeseries }: LandingStatsProps) {
               {tile.subtitle && (
                 <div
                   style={{
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-accent-on-dark)",
                     marginTop: 4,
                   }}

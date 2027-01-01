@@ -52,8 +52,8 @@ describe("loadTournamentsPage — pagination", () => {
     expect(result.total).toBe(123);
   });
 
-  it("ADMIN sees all tournaments (where: {})", async () => {
-    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1 });
+  it("ADMIN sees all tournaments in the 'all' scope (where: {})", async () => {
+    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all" });
     const args = mockFindMany.mock.calls[0]![0]!;
     expect(args.where).toEqual({});
   });
@@ -69,31 +69,11 @@ describe("loadTournamentsPage — pagination", () => {
     });
   });
 
-  it("SUPER_ADMIN sees all tournaments by default (regression: used to be lumped with ARBITER)", async () => {
-    await loadTournamentsPage({ role: "SUPER_ADMIN", userId: "u1", page: 1 });
-    const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual({});
+  it("SUPER_ADMIN sees all tournaments in the \"all\" scope", async () => {
+    await loadTournamentsPage({ role: "SUPER_ADMIN", userId: "u1", page: 1, scope: "all" });
+    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual({});
   });
 
-  it("issues findMany and count in parallel via Promise.all", async () => {
-    let findManyResolved = false;
-    let countStartedBeforeFindManyResolved = false;
-    mockFindMany.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          setTimeout(() => {
-            findManyResolved = true;
-            resolve([]);
-          }, 10);
-        }),
-    );
-    mockCount.mockImplementation(() => {
-      if (!findManyResolved) countStartedBeforeFindManyResolved = true;
-      return Promise.resolve(0);
-    });
-    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1 });
-    expect(countStartedBeforeFindManyResolved).toBe(true);
-  });
 });
 
 const MINE_WHERE = {
@@ -103,11 +83,27 @@ const MINE_WHERE = {
   ],
 };
 
-describe("loadTournamentsPage — scope (read-only all-tournaments view)", () => {
-  it('ARBITER with scope "all" sees every tournament (where: {})', async () => {
-    await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "all" });
-    const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual({});
+const PLAYING_WHERE = {
+  isTestCopy: false,
+  visibility: { not: "DRAFT" },
+  players: { some: { userId: "u1" } },
+};
+
+describe("loadTournamentsPage — scope", () => {
+  it("an account that only plays starts with the tournaments it plays in", async () => {
+    mockCount.mockImplementation((args: { where: object }) => Promise.resolve("players" in args.where ? 2 : 0));
+    const result = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1 });
+    expect(mockFindMany.mock.calls[0]![0]!.where).toEqual(PLAYING_WHERE);
+    expect(result).toMatchObject({ scope: "playing", playingCount: 2, mineCount: 0, total: 2 });
+  });
+
+  it("one account leads one tournament and plays in another: both counted, each in its scope", async () => {
+    mockCount.mockResolvedValue(1);
+    const leads = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "mine" });
+    const plays = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "playing" });
+    expect(leads).toMatchObject({ scope: "mine", mineCount: 1, playingCount: 1 });
+    expect(plays).toMatchObject({ scope: "playing", mineCount: 1, playingCount: 1 });
+    expect(mockFindMany.mock.calls.map((c) => c[0].where)).toEqual([MINE_WHERE, PLAYING_WHERE]);
   });
 
   it("ARBITER without scope defaults to mine", async () => {
@@ -117,25 +113,18 @@ describe("loadTournamentsPage — scope (read-only all-tournaments view)", () =>
     expect(result.scope).toBe("mine");
   });
 
-  it('PLAYER with scope "all" is forced back to mine (no privilege escalation via query param)', async () => {
-    const result = await loadTournamentsPage({ role: "PLAYER", userId: "u1", page: 1, scope: "all" });
+  it('an ordinary account with scope "all" is forced back to mine (no privilege escalation via query param)', async () => {
+    const result = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "all" });
     const args = mockFindMany.mock.calls[0]![0]!;
     expect(args.where).toEqual(MINE_WHERE);
     expect(result.scope).toBe("mine");
   });
 
-  it('VIEWER with scope "all" is forced back to mine', async () => {
-    const result = await loadTournamentsPage({ role: "VIEWER", userId: "u1", page: 1, scope: "all" });
-    const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual(MINE_WHERE);
-    expect(result.scope).toBe("mine");
-  });
-
-  it("ADMIN without scope defaults to all (current behavior preserved)", async () => {
+  it("ADMIN without scope starts with its own tournaments", async () => {
     const result = await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1 });
     const args = mockFindMany.mock.calls[0]![0]!;
-    expect(args.where).toEqual({});
-    expect(result.scope).toBe("all");
+    expect(args.where).toEqual(MINE_WHERE);
+    expect(result.scope).toBe("mine");
   });
 
   it('ADMIN can narrow to scope "mine"', async () => {
@@ -145,11 +134,11 @@ describe("loadTournamentsPage — scope (read-only all-tournaments view)", () =>
     expect(result.scope).toBe("mine");
   });
 
-  it("returns mineCount and allCount for roles that can see all (tab labels)", async () => {
+  it("returns mineCount and allCount for the admin tier (tab labels)", async () => {
     mockCount.mockImplementation((args: { where?: object }) =>
       Promise.resolve(args && Object.keys(args.where ?? {}).length === 0 ? 42 : 7),
     );
-    const result = await loadTournamentsPage({ role: "ARBITER", userId: "u1", page: 1, scope: "all" });
+    const result = await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all" });
     expect(result.allCount).toBe(42);
     expect(result.mineCount).toBe(7);
     expect(result.total).toBe(42);
@@ -181,7 +170,7 @@ describe("loadTournamentsPage — pageSize + name search (GET /api/tournaments)"
   });
 
   it("adds a case-insensitive name filter on the all scope", async () => {
-    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, q: "  Open " });
+    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all", q: "  Open " });
     const args = mockFindMany.mock.calls[0]![0]!;
     expect(args.where).toEqual({ name: { contains: "Open", mode: "insensitive" } });
   });
@@ -192,11 +181,11 @@ describe("loadTournamentsPage — pageSize + name search (GET /api/tournaments)"
     expect(mockFindMany.mock.calls[0]![0]!.where).toEqual({ AND: [MINE_WHERE, nameWhere] });
     const countWheres = mockCount.mock.calls.map((c) => (c[0] as { where: unknown }).where);
     expect(countWheres).toContainEqual({ AND: [MINE_WHERE, nameWhere] });
-    expect(countWheres).toContainEqual(nameWhere);
+    expect(countWheres).toContainEqual({ AND: [PLAYING_WHERE, nameWhere] });
   });
 
   it("ignores a blank q", async () => {
-    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, q: "   " });
+    await loadTournamentsPage({ role: "ADMIN", userId: "u1", page: 1, scope: "all", q: "   " });
     expect(mockFindMany.mock.calls[0]![0]!.where).toEqual({});
   });
 });

@@ -32,7 +32,7 @@ describe("(dashboard)/tournaments/new/expert/page.tsx — role gate", () => {
     expect(findElement(rendered(await visitAs(role)), TournamentForm).props.mode).toBe("create");
   });
 
-  it.each(["PLAYER", "VIEWER", "", undefined])("role %j is redirected to /tournaments", async (role) => {
+  it.each(["UNKNOWN", "", undefined])("role %j is redirected to /tournaments", async (role) => {
     expect(await visitAs(role)).toEqual({ redirect: "/tournaments" });
   });
 

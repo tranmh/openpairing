@@ -47,7 +47,6 @@ const REPEAT_ALLOWLIST: Record<string, string> = {
   // "Stel … in in de toernooiinstellingen" — separable verb particle 'in' + preposition 'in'.
   "nl:pairing.preflightBlanketDefaultNotConfigured": "Dutch grammar: verb particle 'in' + preposition 'in'",
   // "Seorang pemain baru baru saja mendaftar" — 'baru' (new) + 'baru saja' (just).
-  "id:notifications.newPlayerGreeting": "Indonesian: adjective 'baru' (new) followed by adverb 'baru saja' (just)",
   // "Hamı hamı ilə" — "everyone with everyone", the idiom for all-play-all.
   "az:wizard.typeDesc.ROUND_ROBIN": "Azerbaijani idiom 'hamı hamı ilə' = everyone against everyone",
   "az:wizard.typeDesc.RR_TEAM": "Azerbaijani idiom 'hamı hamı ilə' = everyone against everyone",

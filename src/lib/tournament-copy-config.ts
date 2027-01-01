@@ -37,7 +37,7 @@ export interface TournamentConfigSource {
     fontFamily: string;
     linesPerPage: number;
   }[];
-  roundSchedules: { roundNumber: number; dateTime: Date }[];
+  roundSchedules: { roundNumber: number; dateTime: Date; graceMinutes?: number | null }[];
   forbiddenPairs: { player1Id: string; player2Id: string }[];
   prizeConfigs: { place: number; amount: Prisma.PrizeConfigCreateManyInput["amount"] }[];
 }
@@ -120,6 +120,7 @@ export async function copyTournamentConfigRows(
         tournamentId,
         roundNumber: s.roundNumber,
         dateTime: s.dateTime,
+        graceMinutes: s.graceMinutes,
       })),
     });
   }

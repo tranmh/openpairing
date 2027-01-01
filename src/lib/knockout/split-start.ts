@@ -1,11 +1,12 @@
 /**
  * Double elimination with "everybody starts in the upper bracket" off
  * (`Tournament.koAllStartUpper`, docs/plans/double-elimination.md): the better
- * half of the seeding starts in the upper (winner) bracket, the other half in
- * the lower (loser) bracket, where the first loss is the last one. The
- * director may move players before the start (`Player.koBracket`). Pure,
- * browser-safe.
+ * seeded start in the upper (winner) bracket, the others in the lower (loser)
+ * bracket, where the first loss is the last one. How many start above is set
+ * (`koUpperStartCount`; null: half of the field). The director may move
+ * players before the start (`Player.koBracket`). Pure, browser-safe.
  */
+import { nextPowerOf2 } from "./bracket";
 import type { BracketRound } from "./bracket-ranking";
 
 /** Each bracket needs a match to start with. */
@@ -23,12 +24,27 @@ export function startsSplit(tournament: { koBracketFormat?: string | null; koAll
 }
 
 /**
- * Who starts where, both in the order of the seeding given. Players without a
- * choice of the director fill the upper bracket up to its half (an odd field:
- * one more there), the better seeded first.
+ * How many start in the upper bracket: the number set, else half of the field
+ * (an odd field: one more above). Players missing or left over are the lower
+ * bracket's; each bracket keeps two.
  */
-export function splitStart<P extends { id: string; koBracket?: string | null }>(seeded: readonly P[]): { upper: P[]; lower: P[] } {
-  const target = Math.ceil(seeded.length / 2);
+export function upperStartCount(entrants: number, set: number | null | undefined): number {
+  if (set == null) return Math.ceil(entrants / 2);
+  return Math.max(MIN_PER_BRACKET, Math.min(set, entrants - MIN_PER_BRACKET));
+}
+
+/** The best seeded of a bracket's first round who have no opponent there. */
+export function firstRoundByes<P>(seeded: readonly P[]): P[] {
+  return seeded.slice(0, nextPowerOf2(seeded.length) - seeded.length);
+}
+
+/**
+ * Who starts where, both in the order of the seeding given. Players without a
+ * choice of the director fill the upper bracket up to its number
+ * (`upperStartCount`), the better seeded first.
+ */
+export function splitStart<P extends { id: string; koBracket?: string | null }>(seeded: readonly P[], upperCount: number | null = null): { upper: P[]; lower: P[] } {
+  const target = upperStartCount(seeded.length, upperCount);
   let free = target - seeded.filter((p) => readStartBracket(p.koBracket) === "WINNER").length;
   const upperIds = new Set(
     seeded.flatMap((p) => {

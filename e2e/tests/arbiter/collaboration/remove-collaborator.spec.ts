@@ -7,8 +7,7 @@ import { getUserIdByEmail } from "../../../helpers/db-admin";
  *
  * Verifies:
  *   1. Owner can DELETE /collaborators/[collaboratorId].
- *   2. After removal, the second arbiter loses WRITE access (mutations →
- *      403). Reads stay 200 via the arbiter read-only tier.
+ *   2. After removal, the second arbiter loses all access (403).
  *   3. A collaborator can self-remove via DELETE.
  *   4. A non-owner cannot remove a different collaborator (403).
  */
@@ -45,13 +44,12 @@ test.describe("Collaboration — remove collaborator", () => {
     );
     expect(delRes.status).toBe(200);
 
-    // Post-removal: writes are blocked immediately (reads stay 200 via the
-    // arbiter read-only tier).
+    // Post-removal: closed immediately, reads and writes.
     const afterGet = await second.driver.rawRequest(
       "GET",
       `/api/tournaments/${t.id}`,
     );
-    expect(afterGet.status).toBe(200);
+    expect(afterGet.status).toBe(403);
     const afterPut = await second.driver.rawRequest(
       "PUT",
       `/api/tournaments/${t.id}`,
@@ -80,7 +78,7 @@ test.describe("Collaboration — remove collaborator", () => {
     );
     expect(selfRemove.status).toBe(200);
 
-    // Write access is gone; read access remains (arbiter read-only tier).
+    // Access is gone.
     const afterPut = await second.driver.rawRequest(
       "PUT",
       `/api/tournaments/${t.id}`,

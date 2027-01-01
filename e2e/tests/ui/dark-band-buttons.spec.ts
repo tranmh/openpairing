@@ -13,7 +13,6 @@ import sharp from "sharp";
  *
  * Covers:
  *   - "Bearbeiten" pill in the public tournament hero (owner view).
- *   - "Verwalten" toggle in the public navbar (authenticated view).
  *   - Landing-hero "View Pairings" ghost button.
  *
  * Asserts (1) the computed text color resolves to the cream foreground —
@@ -78,32 +77,6 @@ test.describe("Dark-band button contrast (UI)", () => {
         `edit-pill-${vp.name}.png`,
         { maxDiffPixelRatio: 0.05 },
       );
-    });
-
-    test(`navbar "Verwalten" toggle is readable on dark band (${vp.name})`, async ({
-      driver,
-      page,
-    }) => {
-      const tournament = await driver.createTournament(
-        new TournamentBuilder().swiss().withRounds(3).withPublicSlug().build(),
-      );
-
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto(`/public/tournaments/${tournament.publicSlug}`);
-
-      const toggle = page.getByRole("link", { name: /verwalten|manage/i });
-      // The toggle is an icon-only link named by its aria-label. Its wrapper
-      // is `hidden md:flex`, so below md (768 px) it is not rendered visibly
-      // at all; the mobile cell's visibility expectation cannot hold there.
-      await expect(toggle).toBeVisible();
-
-      const color = await toggle.evaluate(
-        (el) => window.getComputedStyle(el).color,
-      );
-      expect(
-        CREAM_RGBS.has(color),
-        `Manage toggle text color resolved to ${color}; expected cream foreground.`,
-      ).toBe(true);
     });
   }
 

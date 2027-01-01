@@ -76,12 +76,12 @@ test.describe("F-B3: unnamed controls", () => {
   test.skip(process.env.E2E_DRIVER !== "ui", "UI test requires E2E_DRIVER=ui");
   test.beforeEach(async ({ context, baseURL }) => pinEnglish(context, baseURL));
 
-  test("F-B3: the wizard's format step and the multi-stage builder name every control", async ({ driver, page }) => {
+  test("F-B3: the wizard's format step names every control", async ({ driver, page }) => {
     // The `driver` fixture signs the arbiter in on this page.
     void driver;
     test.setTimeout(480_000);
     const hits: Hit[] = [];
-    const stepTitle = (title: string) => page.locator(".bg-form-card h4", { hasText: new RegExp(`^${title}$`) });
+    const stepTitle = (title: string) => page.locator(".bg-form-card :is(h2, h3, h4)", { hasText: new RegExp(`^${title}$`) });
     const next = () => page.getByRole("button", { name: "Next", exact: true }).click();
 
     async function toFormat(type: RegExp) {
@@ -111,33 +111,6 @@ test.describe("F-B3: unnamed controls", () => {
         await audit(page, "wizard format: knockout, double elimination", hits);
       }
     }
-
-    // Multi-stage: every stage system the builder offers, expanded.
-    await visit(page, "/tournaments/new");
-    await expect(stepTitle("Tournament type")).toBeVisible({ timeout: FIRST_LOAD_TIMEOUT });
-    await page.getByRole("button", { name: /^Multi-stage/ }).click();
-    await next();
-    await page.locator("#name").fill("F-B3 pipeline");
-    await next();
-    await expect(stepTitle("Stage pipeline")).toBeVisible();
-    const collapsed = page.getByRole("button", { name: "Settings", expanded: false });
-    while ((await collapsed.count()) > 0) await collapsed.first().click();
-    await audit(page, "wizard stages: preset pipeline expanded", hits);
-    const second = page.locator('li[aria-label="Stage 2"]');
-    const systemSelect = second.getByRole("combobox", { name: "System" });
-    const options = await (async () => {
-      await systemSelect.click();
-      const names = await page.getByRole("listbox").getByRole("option").allInnerTexts();
-      await page.keyboard.press("Escape");
-      return names.map((n) => n.trim()).filter(Boolean);
-    })();
-    for (const option of options) {
-      await systemSelect.click();
-      await page.getByRole("listbox").getByRole("option", { name: option, exact: true }).click();
-      const toggle = second.getByRole("button", { name: "Settings", expanded: false });
-      if (await toggle.count()) await toggle.click();
-      await audit(page, `wizard stages: second stage ${option}`, hits);
-    }
     report(hits);
   });
 
@@ -155,7 +128,6 @@ test.describe("F-B3: unnamed controls", () => {
       isSchoolTournament: true,
     });
     await driver.addPlayersBulk(t.id, sortedPlayers(8));
-    await driver.generateRound(t.id);
     const colleague = await arbiterFactory();
     await driver.rawRequest("POST", `/api/tournaments/${t.id}/collaborators`, {
       userId: await getUserIdByEmail(colleague.email),
@@ -165,6 +137,8 @@ test.describe("F-B3: unnamed controls", () => {
     // A pending registration, so the registrations page shows its row checkbox (F-C1).
     await portalDriver.authenticateAsPlayer(slug, uniqueEmail("names-reg"), t.id);
     await portalDriver.submitRegistration(slug, { name: "Paula Pupil", klassenstufe: "5a" });
+    // Round 1 closes the self-registration, so it comes after it.
+    await driver.generateRound(t.id);
 
     for (const tab of [
       "general",

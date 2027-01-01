@@ -304,10 +304,15 @@ async function reusePlaceholder(
   }
   const round = await tx.round.update({
     where: { id: placeholderId },
-    data: { status: "PAIRED", stageId: activeStage.id, pairingSystem: activeStage.pairingSystem, ...planned.fields },
+    data: { status: "PAIRED", stageId: activeStage.id, pairingSystem: roundSystem(ctx), ...planned.fields },
   });
   await writePlannedRows(tx, round.id, planned);
   return round;
+}
+
+/** The system stamped on the rounds: the stage's, a knockout for WAM groups that play one. */
+function roundSystem(ctx: RoundGenerationContext) {
+  return ctx.groupKnockout ? "KNOCKOUT" : ctx.activeStage.pairingSystem;
 }
 
 /** Step T. */
@@ -354,7 +359,7 @@ export async function persistGeneratedRound<L = undefined>(
   options: PersistRoundOptions<L>,
 ): Promise<PersistRoundResult<L>> {
   const { id, session, tournament, activeStage, nextRoundNumber } = ctx;
-  const where = { tournamentId: id, stageId: activeStage.id, pairingSystem: activeStage.pairingSystem };
+  const where = { tournamentId: id, stageId: activeStage.id, pairingSystem: roundSystem(ctx) };
   const placeholder = options.placeholder;
 
   const rounds = await db.$transaction(async (tx) => {

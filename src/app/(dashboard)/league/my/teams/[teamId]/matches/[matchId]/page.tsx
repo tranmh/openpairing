@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CaptainMatchPage({ params }: { params: Promise<{ teamId: string; matchId: string }> }) {
   const { teamId, matchId } = await params;
   const session = await auth();
-  if (!session?.user?.id) redirect(`/login?callbackUrl=/league/my/teams/${teamId}/matches/${matchId}`);
+  if (!session?.user?.id) redirect(`/login?next=/league/my/teams/${teamId}/matches/${matchId}`);
   await requireCurrentLeagueSession();
   const roles = (await db.teamOfficial.findMany({ where: { userId: session.user.id, teamId }, select: { role: true } })).map((r) => r.role);
   if (roles.length === 0) notFound();

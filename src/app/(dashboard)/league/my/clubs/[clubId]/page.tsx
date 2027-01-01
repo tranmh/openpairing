@@ -31,7 +31,7 @@ export default async function ClubAdminPage({ params, searchParams }: { params: 
   const { clubId } = await params;
   const { season } = await searchParams;
   const session = await auth();
-  if (!session?.user?.id) redirect(`/login?callbackUrl=/league/my/clubs/${clubId}`);
+  if (!session?.user?.id) redirect(`/login?next=/league/my/clubs/${clubId}`);
   await requireCurrentLeagueSession();
   const officialClubIds = await loadOfficialClubIds(session.user.id);
   if (!officialClubIds.has(clubId)) notFound();

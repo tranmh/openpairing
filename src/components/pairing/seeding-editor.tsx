@@ -46,6 +46,8 @@ interface SeedingEditorProps {
    * to false so any caller that omits it keeps full controls.
    */
   readOnly?: boolean;
+  /** Double elimination with a split start: the brackets' own list below shows round 1. */
+  splitStart?: boolean;
 }
 
 function sortBySeed(players: SeedingEditorPlayer[]): SeedingEditorPlayer[] {
@@ -57,6 +59,7 @@ export function SeedingEditor({
   initialPlayers,
   ratingPreference = "FIDE",
   readOnly = false,
+  splitStart = false,
 }: SeedingEditorProps) {
   const t = useTranslations("knockout.seeding");
   const tc = useTranslations("common");
@@ -198,7 +201,7 @@ export function SeedingEditor({
             </SortableContext>
           </DndContext>
 
-          <div className="border rounded-md p-3 bg-muted/30">
+          {!splitStart && <div className="border rounded-md p-3 bg-muted/30">
             <h3 className="text-sm font-medium mb-2">{t("preview")}</h3>
             <ul className="space-y-2 text-sm">
               {previewPairs.map((pair, i) => (
@@ -217,7 +220,7 @@ export function SeedingEditor({
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </CardContent>
     </Card>

@@ -118,7 +118,7 @@ export const contentFi: HelpContent = {
           "content": "Portaalissa näet parit, tulokset ja nykyisen seisonnan. Pysy ajan tasalla koko turnauksen ajan."
         },
         {
-          "title": "Pelaajatili (PLAYER)",
+          "title": "Pelaajatili",
           "content": "Rekisteröityminen turnaukseen luo automaattisesti salasanattoman Player tilin sinulle. Kirjaudu sisään /login kanssa taikalinkki sähköpostiisi Ei salasanaa ja ei erillistä ilmoittautumisvaihetta.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentFi: HelpContent = {
           "title": "Vaiheketjun luominen ohjatussa toiminnossa",
           "content": "Ohjatun toiminnon tyyppivaihe tarjoaa \"Monivaiheisen\" kortin. Sen jälkeen näkyviin tulee vaiheen rakentaja: yksi kortti per vaihe, jossa on nimi, järjestelmä, kierrosten määrä ja kokoontaitettava konfigurointilohko, joka voidaan järjestää uudelleen vetämällä ja pudottamalla. Jokaisessa kortissa paitsi viimeisessä on siirtymänauha; viimeinen on merkitty lopulliseksi sijoitukseksi.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentFi: HelpContent = {
       "title": "Lisää työkaluja turnauspäivään",
       "items": [
         {
-          "title": "Muiden tuomareiden turnausten tarkastelu",
-          "content": "Välimiehenä voit lukea kaikki turnaukset alustalla – yleiskatsaukset, pelaajat, joukkueet, parit, sijoitukset, raportit ja asetukset vain katselualueena sekä TRF-, DWZ- ja Excel-tietojen vienti. Henkilökohtaisia ​​tai arkaluonteisia tietoja sisältävät alueet pysyvät piilossa: toimintaloki, yhteistyökumppaneiden luettelo, varmuuskopiot, rekisteröinnit, sisäänkirjautumiset, media ja kiistat. Et voi muuttaa mitään – se vaatii omistajuutta tai yhteistyötä.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Paikalle ilmoittautumisen kojelauta ja QR",
           "content": "Kun sisäänkirjautuminen on käytössä, kojelauta laskee sisäänkirjautuneet, odottavat pelaajat ja pelaajat yhteensä ja näyttää menetelmän sisääntuloa kohden. \"Skannaa QR-koodi\" tarkistaa pelaajat sisään kameran kautta (koodit allekirjoitetaan ja vahvistetaan palvelinpuolella). \"Merkitse poissaolevat ei-aktiivisiksi\" merkitsee jokaisen pelaajan, joka ei ole kirjautunut sisään, inaktiiviseksi kerralla, joten heitä ei yhdistetä.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentFi: HelpContent = {
           "title": "Roolit ja oikeudet",
           "content": "Viisi roolia, alin ja korkein pääsy: VIEWER (varattu tulevaa tuomarin myöntämää luku-yksinomaista roolia varten; ei voida antaa tässä julkaisussa). PLAYER (omat pelaajatiedot + luku; voi pitää useita toisiinsa liittyviä pelaaja rivit puolesta lasten tai harjoittelijoiden). ARBITER (omat turnaukset + hyväksytyt yhteistyöt). ADMIN (kaikki turnaukset/tapahtumat/rating-lists, käyttäjähallinta ei-admin-tier rooleja). SUPER ADMIN (kaikki edellä, plus edistää muita admin taso, pääsy /api/admin/system, ja tuhoisia työpaikkoja, kuten varmuuskopiointi-Purge). Vain nykyinen SUPER ADMIN voi myöntää ADMIN tai SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

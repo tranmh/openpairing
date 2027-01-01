@@ -53,7 +53,7 @@ export function CompareChart({ nameA, nameB, typeLabel, points }: Props) {
       <h3 className="bg-h3" style={{ marginBottom: 4 }}>
         {t("title", { type: typeLabel })}
       </h3>
-      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: 12 }}>
+      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: "0.75rem" }}>
         {t("caption")}
       </p>
 
@@ -90,11 +90,11 @@ export function CompareChart({ nameA, nameB, typeLabel, points }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontSize: 11,
+                fontSize: "0.6875rem",
               }}
             />
             <Legend
-              wrapperStyle={{ fontSize: 11 }}
+              wrapperStyle={{ fontSize: "0.6875rem" }}
               formatter={(value) => (
                 <span style={{ color: "var(--bg-ink2)" }}>{String(value)}</span>
               )}
@@ -137,7 +137,7 @@ export function CompareChart({ nameA, nameB, typeLabel, points }: Props) {
         <tbody>
           {data.map((p, i) => (
             <tr key={`${p.t}-${i}`}>
-              <td style={{ color: "var(--bg-muted)", fontSize: 12 }}>{p.label}</td>
+              <td style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>{p.label}</td>
               <td className="num right">{p.a ?? "—"}</td>
               <td className="num right">{p.b ?? "—"}</td>
             </tr>

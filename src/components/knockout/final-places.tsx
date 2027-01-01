@@ -1,8 +1,9 @@
+import { PlayerName } from "@/components/pairing/player-card";
 import { useTranslations } from "next-intl";
 import { placeText, type FinalPlace } from "@/lib/knockout/final-table";
 
 /** The final table of a finished bracket, the first three set off. No hooks but the texts (see MatchTable). */
-export function FinalPlaces({ places }: { places: readonly FinalPlace[] }) {
+export function FinalPlaces({ places, players = false }: { places: readonly FinalPlace[]; players?: boolean }) {
   const t = useTranslations("knockout");
   const tp = useTranslations("prize");
   const tk = useTranslations("kiosk");
@@ -22,7 +23,7 @@ export function FinalPlaces({ places }: { places: readonly FinalPlace[] }) {
           {places.map((p) => (
             <tr key={p.id} className={p.from <= 3 ? `top p${p.from}` : undefined}>
               <td className="num">{placeText(p)}</td>
-              <td>{p.name}</td>
+              <td><PlayerName id={players ? p.id : undefined} name={p.name} /></td>
             </tr>
           ))}
         </tbody>

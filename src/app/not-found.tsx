@@ -8,7 +8,7 @@ export default async function NotFound() {
 
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <div
         style={{
           display: "flex",
@@ -34,13 +34,13 @@ export default async function NotFound() {
         >
           <Compass size={28} aria-hidden="true" />
         </div>
-        <h1 className="bg-h1" style={{ fontSize: 32 }}>
+        <h1 className="bg-h1" style={{ fontSize: "2rem" }}>
           {t("notFoundTitle")}
         </h1>
         <p
           style={{
             color: "var(--bg-muted)",
-            fontSize: 14,
+            fontSize: "0.875rem",
             margin: 0,
             maxWidth: 420,
           }}

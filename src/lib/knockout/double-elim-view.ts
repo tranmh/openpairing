@@ -11,7 +11,7 @@
  * out: they appear in the match they wait for.
  */
 import { lowerStarters } from "./split-start";
-import { planDoubleElimRounds, type PrevDoubleElimRound } from "./round-dispatch";
+import { enterGroups, planDoubleElimRounds, type PrevDoubleElimRound } from "./round-dispatch";
 import type { KoBracketSlot } from "./types";
 import type { BracketRound } from "./bracket-ranking";
 import type { BracketColumn, MatchOrigin, MatchView, MatchViewSide } from "./match-view";
@@ -37,6 +37,8 @@ export function doubleElimColumns(
   paired: { winner: BracketColumn[]; loser: BracketColumn[]; grandFinal: BracketColumn[] },
   rounds: readonly BracketRound[],
   grandFinalMode: "SINGLE_FINAL" | "BRACKET_RESET" | null,
+  /** `Tournament.koDropTogether` */
+  dropTogether = false,
 ): DoubleElimColumns {
   const seats = new Map<MatchView, Seats>();
   const places = new Map<string, MatchOrigin>();
@@ -77,9 +79,12 @@ export function doubleElimColumns(
   const history = () => {
     const loserByeCounts = new Map<string, number>();
     const loserBracketPlayers = new Set<string>();
+    const loserDropGroups = new Map<string, number>();
     for (const column of loser) {
       const rows = column.matches.map((m) => ({ ...seats.get(m)!, bye: m.bye }));
-      if (splitStart && column === loser[0]) for (const r of rows) for (const id of [r.a, r.b]) if (id !== null) loserBracketPlayers.add(id);
+      if (dropTogether) {
+        enter(column, loserDropGroups, loserBracketPlayers);
+      } else if (splitStart && column === loser[0]) for (const r of rows) for (const id of [r.a, r.b]) if (id !== null) loserBracketPlayers.add(id);
       for (const r of rows) if (r.bye && loserBracketPlayers.has(r.winner)) loserByeCounts.set(r.winner, (loserByeCounts.get(r.winner) ?? 0) + 1);
       for (const r of rows) {
         if (r.bye) continue;
@@ -88,7 +93,18 @@ export function doubleElimColumns(
         if (r.winner !== r.a && r.winner !== r.b) loserByeCounts.set(r.winner, Math.min(...rests));
       }
     }
-    return { loserByeCounts, loserBracketPlayers };
+    return { loserByeCounts, loserBracketPlayers, loserDropGroups };
+  };
+
+  /** `enterGroups` with winners not known yet: each belongs to the group of the match it comes from. */
+  const enter = (column: BracketColumn, groups: Map<string, number>, entered: Set<string>) => {
+    const rows = column.matches.map((m) => seats.get(m)!);
+    enterGroups(rows.map((r) => [r.a, r.b]), column.koRoundIndex, groups, entered);
+    column.matches.forEach((m, i) => {
+      if (m.bye) return;
+      groups.set(rows[i].winner, groups.get(rows[i].a!)!);
+      entered.add(rows[i].winner);
+    });
   };
 
   const side = (id: string | null) => (id === null ? null : (sides.get(id) ?? null));
@@ -114,7 +130,7 @@ export function doubleElimColumns(
     // The loser bracket may be a round behind (its round was deleted): it catches up first.
     const feeder = (l?.koRoundIndex ?? -1) + 1 - (splitStart ? 1 : 0);
     const behind = feeder < w.koRoundIndex ? winner.find((c) => c.koRoundIndex === feeder) : undefined;
-    const plan = planDoubleElimRounds(read("WINNER", behind ?? w), l && read("LOSER", l), { ...history(), splitStart });
+    const plan = planDoubleElimRounds(read("WINNER", behind ?? w), l && read("LOSER", l), { ...history(), splitStart, dropTogether });
     if (plan.grandFinal) {
       grandFinal.push(columnOf("GRAND_FINAL", 0, plan.rounds[0].slots));
       complete = true;
@@ -129,8 +145,14 @@ export function doubleElimColumns(
   if (reset) grandFinal.push(reset);
 
   // Waiting droppers are no matches of the round they wait in.
+  const entered = new Set<string>();
+  const groups = new Map<string, number>();
+  const rests = loser.map((c) => {
+    if (dropTogether) enter(c, groups, entered);
+    return new Set(entered);
+  });
   const shown = loser
-    .map((c, i) => ({ ...c, matches: c.matches.filter((m) => !m.bye || (splitStart && i === 0) || hasPlayed(seats.get(m)!.winner, loser.slice(0, i), seats)) }))
+    .map((c, i) => ({ ...c, matches: c.matches.filter((m) => !m.bye || (dropTogether ? rests[i].has(seats.get(m)!.winner) : (splitStart && i === 0) || hasPlayed(seats.get(m)!.winner, loser.slice(0, i), seats))) }))
     .filter((c) => c.matches.length > 0);
   // A match is named by its place on the drawing, the only one of its round not at all.
   for (const column of [...winner, ...shown]) {

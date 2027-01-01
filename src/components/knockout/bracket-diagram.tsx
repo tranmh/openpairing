@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
+import { PlayerName } from "@/components/pairing/player-card";
 import { useTranslations } from "next-intl";
 import { buildKoRoundLabel } from "@/lib/knockout";
 import { BOX_TABLE, DIAGRAM, boxSize, gameWidth, treeLayout, type TreeLayout, type TreeOptions } from "@/lib/knockout/diagram-layout";
@@ -6,6 +7,15 @@ import { doubleTreeLayout } from "@/lib/knockout/double-elim-layout";
 import type { BracketSection, BracketView, MatchCell, MatchOrigin, MatchView, MatchViewSide } from "@/lib/knockout/match-view";
 import { columnHeads, headText, outcome } from "./match-table";
 import { halves } from "./points";
+
+/** Whether the sides are players of the tournament, whose names open their statistics (teams and places still open: no). */
+export const PlayerSides = createContext(false);
+
+/**
+ * On paper no name is cut (group sheets): the font size, in points, at which a
+ * name fits a field of this size in pixels. null = on screen, one line.
+ */
+export const FitNames = createContext<((name: string, width: number, height: number) => number) | null>(null);
 
 /**
  * One section of a bracket as a tree: the rounds as columns, each match a box
@@ -155,14 +165,16 @@ function Box({ match, originText, onSelect }: { match: MatchView; originText?: (
   );
   if (onSelect && match.a && match.b && match.roundNumber !== null) {
     return (
-      <button
-        type="button"
-        className={className}
-        onClick={() => onSelect(match)}
-        aria-label={`${match.a.name} – ${match.b.name}${match.totalA !== null ? `, ${halves(match.totalA)} : ${halves(match.totalB)}` : ""}`}
-      >
+      <div className={className}>
+        {/* The whole box opens the match; the names in it lie above the button. */}
+        <button
+          type="button"
+          className="ko-tree-hit"
+          onClick={() => onSelect(match)}
+          aria-label={`${match.a.name} – ${match.b.name}${match.totalA !== null ? `, ${halves(match.totalA)} : ${halves(match.totalB)}` : ""}`}
+        />
         {rows}
-      </button>
+      </div>
     );
   }
   return <div className={className}>{rows}</div>;
@@ -204,11 +216,15 @@ function Side({
   const t = useTranslations("knockout");
   const tp = useTranslations("pairing");
   const tr = useTranslations("reports");
+  const players = useContext(PlayerSides);
+  const fit = useContext(FitNames);
+  // The padding of the box and, without a table, the score beside the name.
+  const width = cells ? BOX_TABLE.name - 14 : DIAGRAM.boxWidth - (score === null ? 18 : 44);
   const won = side !== null && side.id === match.winnerId;
   return (
     <span className={`ko-tree-side${cells ? " table" : ""}${won ? " won" : ""}${match.winnerId !== null && !won ? " out" : ""}`}>
-      <span className={side || !from ? "ko-tree-name" : "ko-tree-name from"} title={side?.name ?? from}>
-        {side?.name ?? from ?? (bye ? t("seeding.byeLabel") : "\u00a0")}
+      <span className={side || !from ? "ko-tree-name" : "ko-tree-name from"} title={side?.name ?? from} style={fit && side ? { fontSize: `${fit(side.name, width, DIAGRAM.boxHeight / 2 - 3)}pt` } : undefined}>
+        {side ? <PlayerName id={players ? side.id : undefined} name={side.name} /> : from ?? (bye ? t("seeding.byeLabel") : "\u00a0")}
       </span>
       {cells?.map(({ cell, points, white }) => (
         <span key={cell.pairingId} className={`ko-game ${white ? "white" : "black"} ${outcome(points)}`} style={{ width: gameWidth(cell.stage) }}>

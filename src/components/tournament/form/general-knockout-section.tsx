@@ -5,8 +5,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { TournamentFormValues } from "@/lib/validations/tournament";
 import { supportsDoubleElimination } from "@/lib/team/system-options";
 import { isSystem } from "@/lib/tournament-types";
+import { GROUP_KNOCKOUT_FORM } from "@/lib/wam/game-form";
 import type { TournamentFormSectionProps } from "./form-context";
 import { help } from "./field-helpers";
+import { KoStartFields } from "./ko-start-fields";
 import { ClockField } from "./clock-field";
 import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
 
@@ -34,12 +36,15 @@ export function GeneralKnockoutSection({
   setValue,
   register,
   isKnockout,
+  isWam,
   tournamentType,
   koBracketLocked = false,
   knockoutStageSystem = null,
 }: TournamentFormSectionProps & { koBracketLocked?: boolean; knockoutStageSystem?: string | null }) {
   const t = useTranslations("tournament");
-  const bracketSystem = isKnockout ? tournamentType : knockoutStageSystem;
+  // The groups of a WAM may play a knockout each: single elimination, by rating.
+  const groups = isWam && values.wamGameForm === GROUP_KNOCKOUT_FORM;
+  const bracketSystem = isKnockout ? tournamentType : groups ? "KNOCKOUT" : knockoutStageSystem;
   // KNOCKOUT_TEAM is single elimination only (altbach-day FINDING-17).
   const doubleOffered = supportsDoubleElimination(bracketSystem);
   // A team bracket plays its tiebreaks as team matches (src/lib/knockout/team-tiebreak.ts).
@@ -55,17 +60,19 @@ export function GeneralKnockoutSection({
           KNOCKOUT_TEAM hits the same branch but only offers single
           elimination (the schema refuses double elimination for it,
           src/lib/team/system-options.ts). */}
-      {bracketSystem && (isKnockout || knockoutStageSystem !== null) && (
+      {bracketSystem && (isKnockout || groups || knockoutStageSystem !== null) && (
         <div style={{ paddingTop: 14, borderTop: "1px solid var(--bg-rule)" }}>
           <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>
             {t("knockoutSettings")}
           </h3>
           {koBracketLocked && (
-            <p className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: 13, marginBottom: 12 }}>
+            <p className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: "0.8125rem", marginBottom: 12 }}>
               {t("koBracketLockedHint")}
             </p>
           )}
           <div className="bg-grid-2" style={{ marginBottom: 14 }}>
+            {!groups && (
+            <>
             <div className="bg-field">
               <label className="bg-label">{t("bracketFormat")}</label>
               <Select
@@ -103,6 +110,8 @@ export function GeneralKnockoutSection({
                 </SelectContent>
               </Select>
             </div>
+            </>
+            )}
             <div className="bg-field">
               <label htmlFor="koGamesPerMatch" className="bg-label">{t("gamesPerMatch")}</label>
               <input
@@ -130,7 +139,7 @@ export function GeneralKnockoutSection({
               </div>
               {help(t("koPlayAllGamesHelp"))}
             </div>
-            {values.koBracketFormat === "SINGLE_ELIMINATION" && (
+            {(groups || values.koBracketFormat === "SINGLE_ELIMINATION") && (
               <div className="bg-field" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 24 }}>
                 <input
                   id="koThirdPlaceMatch"
@@ -143,22 +152,10 @@ export function GeneralKnockoutSection({
                 </label>
               </div>
             )}
-            {values.koBracketFormat === "DOUBLE_ELIMINATION" && (
+            {!groups && values.koBracketFormat === "DOUBLE_ELIMINATION" && (
               <>
               <div className="bg-field" style={{ gridColumn: "1 / -1" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <input
-                    id="koAllStartUpper"
-                    type="checkbox"
-                    checked={values.koAllStartUpper ?? true}
-                    disabled={koBracketLocked}
-                    onChange={(e) => setValue("koAllStartUpper", e.target.checked, { shouldDirty: true })}
-                  />
-                  <label htmlFor="koAllStartUpper" className="bg-label" style={{ marginBottom: 0 }}>
-                    {t("koAllStartUpper")}
-                  </label>
-                </div>
-                {help(t("koAllStartUpperHelp"))}
+                <KoStartFields values={values} setValue={setValue} disabled={koBracketLocked} />
               </div>
               <div className="bg-field" style={{ gridColumn: "1 / -1" }}>
                 <label className="bg-label">{t("grandFinalMode")}</label>

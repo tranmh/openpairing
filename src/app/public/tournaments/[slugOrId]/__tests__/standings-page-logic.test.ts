@@ -26,6 +26,7 @@ import type { ReactElement } from "react";
  */
 
 const mockLoadChromeData = vi.fn();
+vi.mock("@/components/survey/survey-card", () => ({ SurveyCard: () => null }));
 vi.mock("@/lib/public/chrome-data", () => ({
   loadChromeData: (...a: unknown[]) => mockLoadChromeData(...a),
 }));

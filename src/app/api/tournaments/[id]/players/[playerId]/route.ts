@@ -1,3 +1,4 @@
+import { deleteSheetsOf } from "@/lib/score-sheets/store";
 import { NextResponse } from "next/server";
 import { isLineupDivision } from "@/lib/league/lineup-mode";
 import { deletePlayerInLineupBlock, lineupRoundsNaming } from "@/lib/league/lineup-delete";
@@ -29,6 +30,7 @@ import { lockForPlayerDeletion, PLAYER_DELETION_ATTEMPTS } from "@/lib/rounds/pl
 import { assertFideModeAllows, revokeFideMode } from "@/lib/fide-mode";
 import { ackSearchParams, isAcknowledged, parseAcknowledgements } from "@/lib/blocks/acks";
 import { createAutoBackup } from "@/lib/backup";
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { activeElsewhereBlock, loadActiveElsewhere, type ActiveElsewhere } from "@/lib/event/active-elsewhere";
 import { noticePayload } from "@/lib/api/late-entry";
 import { fixedBoardOwner } from "@/lib/player-fixed-board";
@@ -347,6 +349,8 @@ export const PATCH = route<Params>(
       }
       return updated;
     });
+    // Before the start a withdrawn player frees a place.
+    if (body.active === false) await fillFreedPlaces(id);
 
     // Reinstated while a Swiss round is paired: the round was paired without
     // them. The answer says so (REINSTATED_OPEN_ROUND), as an add does for a
@@ -435,6 +439,8 @@ export const DELETE = route<Params>(
       });
     }
 
+    await deleteSheetsOf(id, [playerId]);
+    await fillFreedPlaces(id);
     return NextResponse.json({ success: true });
   },
 );

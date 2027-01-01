@@ -159,7 +159,7 @@ function ChipRow({ label, children }: { label: string; children: React.ReactNode
     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
       <span
         style={{
-          fontSize: 10,
+          fontSize: "0.625rem",
           letterSpacing: ".14em",
           textTransform: "uppercase",
           color: "var(--bg-muted)",

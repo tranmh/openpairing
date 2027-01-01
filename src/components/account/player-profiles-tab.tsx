@@ -68,7 +68,7 @@ export function PlayerProfilesTab({ profiles }: Props) {
     return (
       <div className="bg-form-card">
         <h2>{t("playerProfileSection")}</h2>
-        <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 12px" }}>
+        <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 12px" }}>
           {t("noPlayerProfiles")}
         </p>
         <Link href="/public/profile/claim" className="bg-btn link">
@@ -116,7 +116,7 @@ export function PlayerProfilesTab({ profiles }: Props) {
                   <div
                     style={{
                       fontFamily: "var(--bg-mono)",
-                      fontSize: 11,
+                      fontSize: "0.6875rem",
                       color: "var(--bg-muted)",
                       marginTop: 2,
                     }}

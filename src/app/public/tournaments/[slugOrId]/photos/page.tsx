@@ -46,7 +46,7 @@ export default async function PublicPhotosPage({
         hasBroadcastGames={chrome.hasBroadcastGames}
       />
       <div className="mx-auto max-w-6xl" style={{ padding: "24px 32px" }}>
-        <h2 style={{ fontSize: 22, margin: "0 0 16px" }}>{t("gallery")}</h2>
+        <h2 style={{ fontSize: "1.375rem", margin: "0 0 16px" }}>{t("gallery")}</h2>
         <PublicPhotoGallery photos={photos} />
       </div>
     </>

@@ -12,6 +12,7 @@ import { describe, test, expect, vi, beforeAll, afterAll } from "vitest";
  * entrant fits it.
  */
 
+vi.mock("@/components/survey/survey-card", () => ({ SurveyCard: () => null }));
 vi.mock("@/lib/db", async () => ({
   db: (await import("@/test/report-page-harness")).fakeDb,
 }));

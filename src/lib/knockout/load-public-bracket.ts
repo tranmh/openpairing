@@ -4,6 +4,7 @@
  * only as public as the public snapshot has them: a team result held back by
  * the director shows open. Reads through `db`.
  */
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { bracketStageOf } from "@/lib/kiosk/ko-bracket-snapshot";
 import { kioskTeamMatch } from "@/lib/kiosk/report-marks";
@@ -11,6 +12,7 @@ import { loadKioskStages } from "@/lib/kiosk/stage-pipeline";
 import { loadPublicResultView } from "@/lib/league/report-display-load";
 import { TEAM_MATCH_ORDER } from "@/lib/team/match-order";
 import { isSystem } from "@/lib/tournament-types";
+import { isGroupKnockout } from "@/lib/wam/game-form";
 import { knockoutFinalTable, type FinalPlace } from "./final-table";
 import { bracketView, type BracketView, type MatchViewGame, type MatchViewRound } from "./match-view";
 
@@ -41,27 +43,29 @@ export async function loadPublicBracket(tournamentId: string, stageId?: string):
   const [tournament, pipeline] = await Promise.all([
     db.tournament.findUniqueOrThrow({
       where: { id: tournamentId },
-      select: { type: true, koTotalRounds: true, koBracketFormat: true, koThirdPlaceMatch: true, koGrandFinalMode: true, koPlayAllGames: true },
+      select: { type: true, koTotalRounds: true, koBracketFormat: true, koThirdPlaceMatch: true, koGrandFinalMode: true, koPlayAllGames: true, koDropTogether: true, wamGameForm: true },
     }),
     loadKioskStages(tournamentId),
   ]);
   const stage = pipeline.stages.find((s) => s.id === stageId) ?? bracketStageOf(pipeline);
   const team = isSystem(stage?.pairingSystem ?? tournament.type, "KNOCKOUT_TEAM");
-  const rounds = await db.round.findMany({
-    where: { tournamentId, ...(stage ? { stageId: stage.id } : {}) },
-    orderBy: { roundNumber: "asc" },
-    select: ROUND,
-  });
-  const games = team ? await teamGames(tournamentId, rounds) : await playerGames(rounds.map((r) => r.id));
-  const view: MatchViewRound[] = rounds.map(({ id, ...round }) => ({ ...round, games: games.get(id) ?? [] }));
+  const view = await loadMatchRounds({ tournamentId, ...(stage ? { stageId: stage.id } : {}) }, team);
   const options = {
     koTotalRounds: tournament.koTotalRounds,
-    doubleElimination: tournament.koBracketFormat === "DOUBLE_ELIMINATION",
+    doubleElimination: tournament.koBracketFormat === "DOUBLE_ELIMINATION" && !isGroupKnockout(tournament, stage?.pairingSystem),
     grandFinalMode: tournament.koGrandFinalMode,
     thirdPlaceMatch: tournament.koThirdPlaceMatch,
     playAll: tournament.koPlayAllGames,
+    dropTogether: tournament.koDropTogether,
   };
   return { team, bracket: bracketView(view, options), places: knockoutFinalTable(view, options) };
+}
+
+/** The rounds of a bracket with their games as `match-view.ts` reads them. */
+export async function loadMatchRounds(where: { tournamentId: string } & Prisma.RoundWhereInput, team: boolean): Promise<MatchViewRound[]> {
+  const rounds = await db.round.findMany({ where, orderBy: { roundNumber: "asc" }, select: ROUND });
+  const games = team ? await teamGames(where.tournamentId, rounds) : await playerGames(rounds.map((r) => r.id));
+  return rounds.map(({ id, ...round }) => ({ ...round, games: games.get(id) ?? [] }));
 }
 
 async function playerGames(roundIds: string[]): Promise<Map<string, MatchViewGame[]>> {

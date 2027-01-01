@@ -118,7 +118,7 @@ export const contentAz: HelpContent = {
           "content": "Portalda, cütlərinizi, nəticələri və cari dayanıqlarınızı görə bilərsiniz. Qeydiyyatdan keçmək."
         },
         {
-          "title": "Oyunçu hesabı (PLAYER)",
+          "title": "Oyunçu hesabı",
           "content": "Qeydiyyatdan keçirt » E-poçt ünvanı",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentAz: HelpContent = {
           "title": "Sehrbazda mərhələlər ardıcıllığının tərtibi",
           "content": "Sehrbazın növü addımı \"Çoxmərhələli\" kartı təklif edir. Sonra səhnə qurucusu görünür: adı, sistemi, raundların sayı və yıxılan konfiqurasiya bloku ilə hər mərhələ üçün bir kart, sürüklə və buraxmaqla yenidən sıralana bilər. Sonuncudan başqa hər bir kart keçid zolağı daşıyır; sonuncusu yekun reytinq kimi qeyd olunur.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentAz: HelpContent = {
       "title": "Turnir Günü üçün Əlavə Alətlər",
       "items": [
         {
-          "title": "Digər hakimlərin turnirlərinə baxış",
-          "content": "Arbitr olaraq siz platformada hər bir turniri oxuya bilərsiniz - icmal, oyunçular, komandalar, cütləşmələr, sıralamalar, hesabatlar və yalnız baxılan səth kimi parametrlər, üstəgəl TRF, DWZ və Excel məlumatlarının ixracı. Şəxsi və ya həssas məlumatların olduğu sahələr gizli qalır: fəaliyyət jurnalı, əməkdaş siyahısı, ehtiyat nüsxələr, qeydiyyatlar, qeydiyyat, media və mübahisələr. Siz heç nəyi dəyişə bilməzsiniz - bu, sahiblik və ya əməkdaşlıq tələb edir.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Gəliş qeydi paneli və QR",
           "content": "Qeydiyyat aktiv olduqda, tablosuna daxil olan, gözləyən və ümumi oyunçuları hesablayır və hər giriş üçün metodu göstərir. 'QR kodunu skan edin' oyunçuları kamera vasitəsilə yoxlayır (kodlar server tərəfində imzalanır və təsdiqlənir). \"Qeydiyyatdan keçənləri qeyri-aktiv olaraq qeyd et\" bir gedişdə qeydiyyatdan keçməmiş hər bir oyunçunu qeyri-aktiv olaraq qeyd edir, beləliklə, onlar qoşalaşmırlar.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentAz: HelpContent = {
           "title": "Rollar və icazələr",
           "content": "Beş rol, ən aşağıdan ən yüksək girişə doğru: VIEWER (gələcəkdə arbitrin verəcəyi yalnız oxuma rolu üçün ayrılıb; bu buraxılışda təyin edilə bilməz). PLAYER (öz oyunçu məlumatları + oxuma girişi; uşaqlar və ya şagirdlər adından bir neçə əlaqəli oyunçu qeydinə sahib ola bilər). ARBITER (öz turnirləri + qəbul edilmiş əməkdaşlıqlar). ADMIN (bütün turnirlər/tədbirlər/reytinq siyahıları, admin səviyyəsindən aşağı rollar üçün istifadəçi idarəetməsi). SUPER_ADMIN (yuxarıdakı hər şey, üstəlik başqalarını admin səviyyəsinə yüksəltmək, /api/admin/system-ə giriş və backup-purge kimi dağıdıcı işlər). ADMIN və ya SUPER_ADMIN rolunu yalnız mövcud SUPER_ADMIN verə bilər.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

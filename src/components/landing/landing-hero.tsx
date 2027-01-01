@@ -198,7 +198,7 @@ export async function LandingHero({ totalTournaments: _totalTournaments }: { tot
             <div style={{ marginRight: 18, marginBottom: 4 }}>
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: "0.6875rem",
                   color: "#a8a191",
                   letterSpacing: ".08em",
                   textTransform: "uppercase",

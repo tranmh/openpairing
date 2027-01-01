@@ -428,7 +428,8 @@ export function sendBid(
   return apiFetch<undefined>(`/api/tournaments/${tournamentId}/armageddon-bids`, { method: "PUT", body, parse: "none", errorBody: "lenient", fetchImpl });
 }
 
-/** All views: the card behind a player's name. */
-export function loadPlayerCard(tournamentId: string, playerId: string, fetchImpl?: FetchImpl): Promise<ApiResult<{ card: PlayerCard }>> {
-  return apiFetch<{ card: PlayerCard }>(`/api/tournaments/${tournamentId}/players/${playerId}/card`, { cache: "no-store", errorBody: "lenient", fetchImpl });
+/** The statistics behind a player's name, on the dashboard or on a public page. */
+export function loadPlayerCard(of: { tournamentId: string } | { publicSlug: string }, playerId: string, fetchImpl?: FetchImpl): Promise<ApiResult<{ card: PlayerCard }>> {
+  const base = "publicSlug" in of ? `/api/public/tournaments/${encodeURIComponent(of.publicSlug)}` : `/api/tournaments/${of.tournamentId}`;
+  return apiFetch<{ card: PlayerCard }>(`${base}/players/${playerId}/card`, { cache: "no-store", errorBody: "lenient", fetchImpl });
 }

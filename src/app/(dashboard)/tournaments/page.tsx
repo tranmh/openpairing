@@ -46,9 +46,7 @@ function parsePage(raw: string | string[] | undefined): number {
 function parseScope(
   raw: string | string[] | undefined,
 ): TournamentListScope | undefined {
-  // "mine" must parse too, or ADMIN/SUPER_ADMIN (whose default scope is
-  // "all") could never switch back to their own tournaments.
-  if (raw === "all" || raw === "mine") return raw;
+  if (raw === "all" || raw === "mine" || raw === "playing") return raw;
   return undefined;
 }
 
@@ -63,7 +61,8 @@ export default async function TournamentsPage({
   const t = await getTranslations("tournament");
   const tType = await getTranslations("tournamentType");
   const tc = await getTranslations("common");
-  const tLeague = await getTranslations("league");
+  const tNav = await getTranslations("nav");
+  const tMe = await getTranslations("me");
   const tp = await getTranslations("pagination");
   const tTestCopy = await getTranslations("testCopy");
   const format = await getFormat();
@@ -95,19 +94,23 @@ export default async function TournamentsPage({
     scope: effectiveScope,
     canSeeAll,
     mineCount,
+    playingCount,
     allCount,
   } = await loadTournamentsPage({
     role,
     userId: session.user.id,
     page,
-    scope: parseScope(sp.scope),
+    // The offline version is one laptop: its owner sees every tournament on it.
+    scope: parseScope(sp.scope) ?? (isOfflineProfile() && isAdminTier(role ?? "") ? "all" : undefined),
   });
   const totalPages = Math.max(1, Math.ceil(total / TOURNAMENTS_PAGE_SIZE));
   // Pagination must stay inside the active scope; tab switches reset to page 1.
-  const pageHref = (p: number) =>
-    canSeeAll
-      ? `/tournaments?scope=${effectiveScope}&page=${p}`
-      : `/tournaments?page=${p}`;
+  const pageHref = (p: number) => `/tournaments?scope=${effectiveScope}&page=${p}`;
+  const tabs = [
+    { scope: "playing", label: t("tabPlaying"), count: playingCount },
+    { scope: "mine", label: t("tabLeading"), count: mineCount },
+    ...(canSeeAll ? [{ scope: "all", label: t("tabAllTournaments"), count: allCount }] : []),
+  ];
 
   const tabClass = (active: boolean) =>
     `rounded-md px-3 py-1.5 font-medium transition-colors ${
@@ -122,8 +125,7 @@ export default async function TournamentsPage({
           ~700 px wide and widened the page to 876 px on a 375 px phone. */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">{t("tournaments")}</h1>
-          <p className="text-muted-foreground">{t("manageTournaments")}</p>
+          <h1 className="text-2xl font-bold">{t("tabMyTournaments")}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {canManage && (
@@ -135,11 +137,15 @@ export default async function TournamentsPage({
               <ImportBackupDialog />
             </>
           )}
-          {/* Clubs live on the hosted server only. */}
-          {!isOfflineProfile() && (
-            <Link href="/league/clubs/new" className={buttonVariants({ variant: "outline" })} data-testid="club-create">
-              {tLeague("clubs.create")}
-            </Link>
+          {canManage && (
+            <>
+              <Link href="/events" className={buttonVariants({ variant: "outline" })}>
+                {tNav("events")}
+              </Link>
+              <Link href="/rating-lists" className={buttonVariants({ variant: "outline" })}>
+                {tNav("ratingLists")}
+              </Link>
+            </>
           )}
           {canManage && (
             <Link href="/tournaments/new">
@@ -149,37 +155,38 @@ export default async function TournamentsPage({
         </div>
       </div>
 
-      {canSeeAll && (
-        <nav
-          aria-label={t("tournaments")}
-          className="mb-6 inline-flex items-center gap-1 rounded-lg border bg-muted p-1 text-sm"
-        >
+      <nav
+        aria-label={t("tabMyTournaments")}
+        className="mb-6 inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border bg-muted p-1 text-sm"
+      >
+        {tabs.map((tab) => (
           <Link
-            href="/tournaments?scope=mine"
-            aria-current={effectiveScope === "mine" ? "page" : undefined}
-            className={tabClass(effectiveScope === "mine")}
+            key={tab.scope}
+            href={`/tournaments?scope=${tab.scope}`}
+            aria-current={effectiveScope === tab.scope ? "page" : undefined}
+            className={tabClass(effectiveScope === tab.scope)}
           >
-            {t("tabMyTournaments")} ({mineCount})
+            {tab.label} ({tab.count})
           </Link>
-          <Link
-            href="/tournaments?scope=all"
-            aria-current={effectiveScope === "all" ? "page" : undefined}
-            className={tabClass(effectiveScope === "all")}
-          >
-            {t("tabAllTournaments")} ({allCount})
-          </Link>
-        </nav>
-      )}
+        ))}
+      </nav>
 
       {/* Offline binary only (renders nothing hosted): demo data — load on an
           empty list, remove once loaded (docs/plans/offline-single-binary.md, Phase 2c). */}
-      <DemoDataPanel isAdmin={isAdminTier(role ?? "")} listEmpty={total === 0} />
+      <DemoDataPanel isAdmin={isAdminTier(role ?? "")} listEmpty={effectiveScope !== "playing" && total === 0} />
 
       {total === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
-            <p className="mb-4 text-muted-foreground">{t("noTournaments")}</p>
-            {canManage && (
+            <p className="mb-4 text-muted-foreground">
+              {effectiveScope === "playing" ? tMe("noTournamentsYet") : t("noTournaments")}
+            </p>
+            {effectiveScope === "playing" && (
+              <Link href="/#tournaments" className={buttonVariants({ variant: "outline" })}>
+                {tMe("findTournaments")}
+              </Link>
+            )}
+            {canManage && effectiveScope !== "playing" && (
               <Link href="/tournaments/new">
                 <Button>{t("createFirst")}</Button>
               </Link>
@@ -190,7 +197,14 @@ export default async function TournamentsPage({
         <>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {tournaments.map((tournament) => (
-              <Link key={tournament.id} href={`/tournaments/${tournament.id}`}>
+              <Link
+                key={tournament.id}
+                href={
+                  effectiveScope === "playing"
+                    ? `/public/tournaments/${tournament.publicSlug ?? tournament.id}`
+                    : `/tournaments/${tournament.id}`
+                }
+              >
                 <Card className="cursor-pointer transition-shadow hover:shadow-md">
                   <CardHeader className="pb-2">
                     <div className="flex items-start justify-between">
@@ -231,6 +245,9 @@ export default async function TournamentsPage({
                       {tournament.dateFrom && (
                         <p>{format.day(tournament.dateFrom)}</p>
                       )}
+                      {effectiveScope === "playing" && (
+                        <p>{tournament.players.map((p) => p.name).join(", ")}</p>
+                      )}
                       <p className="text-xs">{tc("createdBy")} {tournament.createdBy.name}</p>
                       {tournament.collaborators.length > 0 && (
                         <Badge variant="outline" className="mt-1 text-xs">
@@ -239,14 +256,6 @@ export default async function TournamentsPage({
                             : t("collaboratorOperations")}
                         </Badge>
                       )}
-                      {effectiveScope === "all" &&
-                        role === "ARBITER" &&
-                        tournament.createdById !== session.user.id &&
-                        tournament.collaborators.length === 0 && (
-                          <Badge variant="outline" className="mt-1 text-xs">
-                            {t("readOnlyBadge")}
-                          </Badge>
-                        )}
                     </div>
                   </CardContent>
                 </Card>

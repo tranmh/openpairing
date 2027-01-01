@@ -68,7 +68,7 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
       <h3 className="bg-h3" style={{ marginBottom: 4 }}>
         {t("title")}
       </h3>
-      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: 12 }}>
+      <p style={{ margin: "0 0 12px", color: "var(--bg-muted)", fontSize: "0.75rem" }}>
         {birthYear !== null ? t("caption", { birthYear }) : t("captionNoYear")}
       </p>
 
@@ -105,11 +105,11 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
                 background: "var(--bg-surface)",
                 border: "1px solid var(--bg-rule2)",
                 borderRadius: 0,
-                fontSize: 11,
+                fontSize: "0.6875rem",
               }}
             />
             <Legend
-              wrapperStyle={{ fontSize: 11 }}
+              wrapperStyle={{ fontSize: "0.6875rem" }}
               formatter={(value) => (
                 <span style={{ color: "var(--bg-ink2)" }}>{String(value)}</span>
               )}
@@ -149,7 +149,7 @@ export function PercentileHistoryCard({ series, birthYear }: Props) {
         <tbody>
           {data.map((p, i) => (
             <tr key={`${p.label}-${i}`}>
-              <td style={{ color: "var(--bg-muted)", fontSize: 12 }}>
+              <td style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>
                 {p.label}
               </td>
               {activeTypes.map((type) => (

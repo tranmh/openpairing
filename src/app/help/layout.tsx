@@ -24,7 +24,7 @@ export default function HelpLayout({
 }) {
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <div
         style={{
           maxWidth: 1100,

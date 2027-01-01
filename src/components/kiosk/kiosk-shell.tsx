@@ -293,7 +293,7 @@ export function KioskShell({
               onClick={() => setActiveIndex(tab.i)}
               aria-current={tab.i === activeIndex ? "page" : undefined}
               className={tab.i === activeIndex ? "bg-btn acc" : "bg-btn ghost"}
-              style={{ fontSize: 14 }}
+              style={{ fontSize: "0.875rem" }}
             >
               {t(tab.labelKey)}
             </button>
@@ -318,7 +318,7 @@ function renderView(view: KioskView, snapshots: Record<string, unknown>) {
   const snap = snapshots[view.token];
   if (!snap) {
     return (
-      <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>…</p>
+      <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>…</p>
     );
   }
   if (!isKnownSnapshot(view, snap)) return <KioskReloadNotice />;
@@ -352,7 +352,7 @@ function KioskReloadNotice() {
     <p
       role="status"
       data-testid="kiosk-reload-notice"
-      style={{ fontSize: 22, color: "var(--bg-muted)" }}
+      style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}
     >
       {t("reloadNeeded")}
     </p>

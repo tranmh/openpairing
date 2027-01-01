@@ -111,7 +111,7 @@ export function ManualPairingEditor({
               className="bg-panel"
               style={{
                 padding: "8px 16px",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 marginBottom: 12,
                 borderTopColor: "var(--bg-accent)",
               }}
@@ -131,7 +131,7 @@ export function ManualPairingEditor({
                   className="bg-panel live"
                   style={{
                     padding: "8px 16px",
-                    fontSize: 13,
+                    fontSize: "0.8125rem",
                     marginBottom: 12,
                     display: "flex",
                     alignItems: "center",
@@ -252,7 +252,7 @@ export function ManualPairingEditor({
                                 <span
                                   title={t("lockedGame")}
                                   data-testid={`pairing-editor-locked-${index}`}
-                                  style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--bg-muted)", fontSize: 11 }}
+                                  style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--bg-muted)", fontSize: "0.6875rem" }}
                                 >
                                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                                   <span className="sr-only">{t("lockedGame")}</span>
@@ -273,7 +273,7 @@ export function ManualPairingEditor({
                                   <ArrowLeftRight className="h-4 w-4" />
                                 </button>
                               ) : (
-                                <span className="mono" style={{ color: "var(--bg-muted)", fontSize: 11 }}>
+                                <span className="mono" style={{ color: "var(--bg-muted)", fontSize: "0.6875rem" }}>
                                   {t("bye")}
                                 </span>
                               )}
@@ -296,7 +296,7 @@ export function ManualPairingEditor({
                                   style={{
                                     color: "var(--bg-accent)",
                                     textDecoration: "underline",
-                                    fontSize: 13,
+                                    fontSize: "0.8125rem",
                                   }}
                                 >
                                   {t("clickToAssign")}
@@ -314,7 +314,7 @@ export function ManualPairingEditor({
                                         style={{
                                           marginLeft: 8,
                                           color: "var(--bg-warn)",
-                                          fontSize: 12,
+                                          fontSize: "0.75rem",
                                           whiteSpace: "nowrap",
                                         }}
                                       >
@@ -366,7 +366,7 @@ export function ManualPairingEditor({
                                           alignItems: "center",
                                           justifyContent: "space-between",
                                           padding: "4px 8px",
-                                          fontSize: 12,
+                                          fontSize: "0.75rem",
                                           background: "transparent",
                                           border: 0,
                                           cursor: "pointer",

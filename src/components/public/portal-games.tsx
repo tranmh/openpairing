@@ -206,7 +206,7 @@ export function PortalGames({
               <div>
                 <span
                   style={{
-                    fontSize: 11,
+                    fontSize: "0.6875rem",
                     color: "var(--bg-muted)",
                     letterSpacing: ".06em",
                     textTransform: "uppercase",
@@ -225,7 +225,7 @@ export function PortalGames({
                 <span
                   className="mono"
                   style={{
-                    fontSize: 16,
+                    fontSize: "1rem",
                     fontWeight: 600,
                     padding: "4px 10px",
                     border: "1px solid var(--bg-rule2)",
@@ -247,7 +247,7 @@ export function PortalGames({
                     padding: 12,
                   }}
                 >
-                  <p style={{ fontSize: 13 }}>
+                  <p style={{ fontSize: "0.8125rem" }}>
                     {t("opponentClaims", {
                       result: resultLabels[opponentSubmission.claimedResult],
                     })}
@@ -279,7 +279,7 @@ export function PortalGames({
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <span>{t("yourSubmission")}</span>
@@ -308,13 +308,13 @@ export function PortalGames({
               )}
 
             {onlinePlay && !hasResult && !isBye && (
-              <p style={{ fontSize: 13, color: "var(--bg-muted)" }} data-testid="portal-online-result-note">
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="portal-online-result-note">
                 {t("onlineResultNote")}
               </p>
             )}
 
             {encounters && !hasResult && !isBye && (
-              <p style={{ fontSize: 13, color: "var(--bg-muted)" }} data-testid="portal-encounter-result-note">
+              <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="portal-encounter-result-note">
                 {t("encounterResultNote")}
                 {pairing.encounterResults != null && ` ${getPairingResultLabel(pairing)}`}
               </p>

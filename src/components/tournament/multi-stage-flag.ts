@@ -17,9 +17,14 @@
  * byte-identical, with `wizard-multi-stage.test.tsx` proving flag-on and flag-off
  * markup differ ONLY on the type step.
  *
+ * **`false` again** since further stages are tournaments of their own
+ * (docs/plans/follow-up-stages-and-wam-groups.md): the wizard's "more stages
+ * follow" checkbox leads to the "Stages" page instead. Pipelines created before
+ * keep working.
+ *
  * Deliberately a plain module constant, not a runtime/env flag: the plan's
  * decision 6 is "no runtime feature flag — protection by PR ordering". Keeping it
  * as a constant also lets a test mock it in either direction, which is how the
  * classic-flow pin above is expressed.
  */
-export const MULTI_STAGE_WIZARD_ENABLED = true;
+export const MULTI_STAGE_WIZARD_ENABLED = false;

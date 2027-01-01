@@ -80,7 +80,7 @@ export default async function EventsListPage({
                 return (
                   <div key={evt.id} className="bg-panel">
                     <div className="bg-panel-pad">
-                      <h3 style={{ margin: "0 0 4px", fontSize: 17 }}>
+                      <h3 style={{ margin: "0 0 4px", fontSize: "1.0625rem" }}>
                         <Link
                           href={`/events/${evt.id}/edit`}
                           style={{ color: "var(--bg-ink)", textDecoration: "none" }}
@@ -91,7 +91,7 @@ export default async function EventsListPage({
                       <div
                         style={{
                           color: "var(--bg-muted)",
-                          fontSize: 13,
+                          fontSize: "0.8125rem",
                           marginBottom: 14,
                         }}
                       >
@@ -103,7 +103,7 @@ export default async function EventsListPage({
                         style={{
                           display: "flex",
                           gap: 10,
-                          fontSize: 11,
+                          fontSize: "0.6875rem",
                         }}
                       >
                         <span className="bg-tag muted">
@@ -140,7 +140,7 @@ export default async function EventsListPage({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  fontSize: 13,
+                  fontSize: "0.8125rem",
                 }}
               >
                 <span style={{ color: "var(--bg-muted)" }}>

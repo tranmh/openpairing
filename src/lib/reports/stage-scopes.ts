@@ -254,8 +254,10 @@ export async function loadReportScoreStages(
   tournamentId: string,
   rounds: readonly ReportStageRound[],
   type?: TournamentType,
+  /** A grouped stage without a completed round counts as well (an empty crosstable). */
+  { unplayed = false }: { unplayed?: boolean } = {},
 ): Promise<ReportScoreStage[] | null> {
-  return loadReportStages(tournamentId, rounds, { brackets: false, type });
+  return loadReportStages(tournamentId, rounds, { brackets: false, type, unplayed });
 }
 
 /**
@@ -277,12 +279,12 @@ export async function loadReportProgressStages(
 async function loadReportStages(
   tournamentId: string,
   rounds: readonly ReportStageRound[],
-  { brackets, type }: { brackets: boolean; type?: TournamentType },
+  { brackets, type, unplayed = false }: { brackets: boolean; type?: TournamentType; unplayed?: boolean },
 ): Promise<ReportScoreStage[] | null> {
   if (mayBeGroupedStage(type, rounds)) {
     const grouped = await loadGroupedSingleStage(tournamentId, rounds);
     if (!grouped) return null;
-    return grouped.lastRound > 0 ? [grouped] : [];
+    return unplayed || grouped.lastRound > 0 ? [grouped] : [];
   }
   if (!spansSeveralStages(rounds)) return null;
 

@@ -237,12 +237,12 @@ export function NationalImport({ onImported }: NationalImportProps) {
             cursor: "pointer",
           }}
         >
-          <p style={{ fontSize: 13, fontWeight: 500, margin: 0 }}>
+          <p style={{ fontSize: "0.8125rem", fontWeight: 500, margin: 0 }}>
             {t("dragDrop")}
           </p>
           <p
             style={{
-              fontSize: 12,
+              fontSize: "0.75rem",
               color: "var(--bg-muted)",
               margin: "4px 0 0",
             }}
@@ -258,7 +258,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
           onChange={handleFileInput}
         />
         {error && (
-          <p style={{ color: "var(--bg-err)", marginTop: 10, fontSize: 13 }}>
+          <p style={{ color: "var(--bg-err)", marginTop: 10, fontSize: "0.8125rem" }}>
             {error}
           </p>
         )}
@@ -269,7 +269,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
   if (step === "importing") {
     return (
       <div style={{ padding: "24px 0", textAlign: "center" }}>
-        <span style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+        <span style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
           {t("importingFile", { fileName })}
         </span>
       </div>
@@ -283,7 +283,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
         <h2>{t("bsb281PreviewTitle", { fileName })}</h2>
 
         {bsb281Result.recordsSkipped > 0 && (
-          <p style={{ color: "var(--bg-warn)", fontSize: 12, marginBottom: 10 }}>
+          <p style={{ color: "var(--bg-warn)", fontSize: "0.75rem", marginBottom: 10 }}>
             {t("bsb281Skipped", { count: bsb281Result.recordsSkipped })}
           </p>
         )}
@@ -320,7 +320,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
         )}
 
         {error && (
-          <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 10 }}>
+          <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 10 }}>
             {error}
           </p>
         )}
@@ -355,7 +355,7 @@ export function NationalImport({ onImported }: NationalImportProps) {
             <span
               style={{
                 width: 180,
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 fontWeight: 500,
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -414,13 +414,13 @@ export function NationalImport({ onImported }: NationalImportProps) {
       )}
 
       {!isValid && (
-        <p style={{ color: "var(--bg-warn)", fontSize: 12, marginBottom: 10 }}>
+        <p style={{ color: "var(--bg-warn)", fontSize: "0.75rem", marginBottom: 10 }}>
           {t("nameAndRatingRequired")}
         </p>
       )}
 
       {error && (
-        <p style={{ color: "var(--bg-err)", fontSize: 13, marginBottom: 10 }}>
+        <p style={{ color: "var(--bg-err)", fontSize: "0.8125rem", marginBottom: 10 }}>
           {error}
         </p>
       )}

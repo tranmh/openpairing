@@ -29,12 +29,4 @@ describe("help link integration", () => {
     );
     expect(src).toContain('href="/help"');
   });
-
-  it("user menu contains a link to /help", () => {
-    const src = readFileSync(
-      join(process.cwd(), "src/components/nav/user-menu.tsx"),
-      "utf-8"
-    );
-    expect(src).toContain('href="/help"');
-  });
 });

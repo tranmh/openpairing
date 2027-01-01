@@ -12,7 +12,7 @@
  * executor so callers can run this inside a `$transaction` (bulk route) or
  * against the plain singleton (tests / call sites that don't need a tx).
  */
-import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import type { Prisma, FeeStatus, PrismaClient, Registration } from "@/generated/prisma/client";
 import {
   registrationFormSchema,
   type RegistrationFormValues,
@@ -53,6 +53,8 @@ export function parseRegistrationPlayerData(
  */
 export interface RegistrationEnvelope {
   userId: string | null;
+  /** The address was typed in, not proven: no account is linked by it. */
+  addressUnverified?: boolean;
   registrant: Record<string, unknown> | null;
   preferredLocale: string;
   acceptedRulesVersion: string | null;
@@ -75,6 +77,7 @@ export function readRegistrationEnvelope(
 
   return {
     userId,
+    ...(rawJson._addressUnverified === true ? { addressUnverified: true } : {}),
     registrant,
     preferredLocale,
     acceptedRulesVersion:
@@ -96,9 +99,10 @@ export async function resolveUserIdForRegistration(
   executor: Executor,
   envelopeUserId: string | null,
   email: string | null | undefined,
+  addressUnverified = false,
 ): Promise<string | null> {
   if (envelopeUserId) return envelopeUserId;
-  if (!email) return null;
+  if (!email || addressUnverified) return null;
 
   const matched = await executor.user.findUnique({
     where: { email: email.toLowerCase().trim() },
@@ -109,10 +113,12 @@ export async function resolveUserIdForRegistration(
 
 export interface PlayerCreateContext {
   tournamentId: string;
-  defaultFeeStatus: "WAIVED" | "PAID" | "UNPAID";
+  defaultFeeStatus: FeeStatus;
   startingRank: number;
   roundsExist: boolean;
   email: string | null | undefined;
+  /** The entry fee the registration fixed (src/lib/fees/tiers.ts). */
+  fee?: Pick<Registration, "feeAmount" | "feeTier"> | null;
 }
 
 /**
@@ -161,7 +167,9 @@ export function buildApprovedPlayerData(
     acceptedPrivacyVersion: envelope.acceptedPrivacyVersion,
     photoConsent: envelope.photoConsent,
     profileConsent: envelope.profileConsent ? "OPT_IN" : "NONE",
-    entryFeeStatus: ctx.defaultFeeStatus,
+    // Nothing to pay: nothing is open.
+    entryFeeStatus: ctx.fee?.feeAmount != null && Number(ctx.fee.feeAmount) === 0 ? "WAIVED" : ctx.defaultFeeStatus,
+    ...(ctx.fee?.feeAmount != null ? { feeAmount: ctx.fee.feeAmount, feeTier: ctx.fee.feeTier as Prisma.InputJsonValue } : {}),
   };
 }
 

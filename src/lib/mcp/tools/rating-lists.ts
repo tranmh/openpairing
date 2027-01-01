@@ -103,7 +103,7 @@ export const tools: ToolDefinition[] = [
     name: "import_fide_rating_list",
     title: "Import FIDE rating list",
     description:
-      "Download the current FIDE rating list (standard, rapid or blitz) from fide.com and import it, replacing the stored list of that type for the same period, then refresh the club directory. Slow (large download; may hit the 60 s MCP limit). Arbiter/admin only. Returns the stored list.",
+      "Download the current FIDE rating list (standard, rapid or blitz) from fide.com and import it, replacing the stored list of that type for the same period, then refresh the club directory. Slow (large download; may hit the 60 s MCP limit). Admin only. Returns the stored list.",
     group: "rating_lists",
     profile: "core",
     tier: "write",
@@ -117,7 +117,7 @@ export const tools: ToolDefinition[] = [
     name: "delete_rating_list",
     title: "Delete rating list",
     description:
-      "Permanently delete an imported rating list and all its entries (tournament players keep their copied ratings). Arbiter/admin only. Destructive: needs a token with allowDestructive.",
+      "Permanently delete an imported rating list and all its entries (tournament players keep their copied ratings). Admin only. Destructive: needs a token with allowDestructive.",
     group: "rating_lists",
     profile: "core",
     tier: "destructive",

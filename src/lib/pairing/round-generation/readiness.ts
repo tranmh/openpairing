@@ -79,7 +79,7 @@ export async function loadGenerationReadiness(
       tournamentId: tournament.id,
       stageId: facts.stage.activeStage.id,
       team: isSystem(facts.stage.stageSystem, "KNOCKOUT_TEAM"),
-      doubleElim: tournament.koBracketFormat === "DOUBLE_ELIMINATION",
+      doubleElim: !facts.stage.groupKnockout && tournament.koBracketFormat === "DOUBLE_ELIMINATION",
       koTotalRounds: tournament.koTotalRounds ?? null,
     });
     if (layout) blocks.push(layout);
@@ -102,7 +102,8 @@ export async function loadGenerationReadiness(
     pairingSystem: facts.state.stageSystem,
     blocks,
     manual: {
-      ready: facts.stage !== null && manualBlocks.every((b) => effectiveDefinition(b).overridable),
+      // A group's bracket is paired from its slots only.
+      ready: facts.stage !== null && !facts.stage.groupKnockout && manualBlocks.every((b) => effectiveDefinition(b).overridable),
       blocks: manualBlocks,
     },
     notices,

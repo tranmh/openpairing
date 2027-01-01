@@ -259,6 +259,8 @@ const KNOCKOUT_CREATION_DEFAULTS = {
   koTiebreakArmageddonBlackTime: tournamentDefaults.koTiebreakArmageddonBlackTime!,
   koPlayAllGames: tournamentDefaults.koPlayAllGames!,
   koAllStartUpper: tournamentDefaults.koAllStartUpper!,
+  koUpperStartCount: null,
+  koLowerStartCount: null,
   koArmageddonBidding: tournamentDefaults.koArmageddonBidding!,
   koArmageddonMaxSeconds: tournamentDefaults.koArmageddonMaxSeconds!,
   koTotalRounds: null,
@@ -275,6 +277,7 @@ const WAM_GROUP_SIZE_DEFAULT = { boardCount: 1 } satisfies Partial<Tournament>;
 /** WAM knockout-final settings (not in the settings form) back to column defaults. */
 const WAM_RESET = {
   ...WAM_GROUP_SIZE_DEFAULT,
+  wamGameForm: "ROUND_ROBIN",
   wamKoEnabled: false,
   wamKoGamesPerMatch: 1,
   wamKoQualifyCount: null,

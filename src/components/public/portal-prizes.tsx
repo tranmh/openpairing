@@ -35,7 +35,7 @@ export function PortalPrizes({ prizes, categoryPrizes = [], currency, earnedPlac
         <Trophy className="h-5 w-5" aria-hidden="true" />
         {t("title")}
       </h2>
-      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: 13 }}>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: "0.8125rem" }}>
         {prizes.map((p, idx) => {
           const isEarned = earnedPlace === p.place;
           return (

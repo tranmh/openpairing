@@ -169,14 +169,14 @@ export function PreviewBody({
   return (
     <div style={{ display: "grid", gap: 12 }} data-testid="round-preview-body">
       {preview.pairingSystemLabel && (
-        <p data-testid="round-preview-paired-as" style={{ fontSize: 13, color: "var(--bg-muted)" }}>
+        <p data-testid="round-preview-paired-as" style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }}>
           {tb("panel.pairedAs", { system: preview.pairingSystemLabel })}
         </p>
       )}
 
       {pending.length > 0 && (
-        <section className="bg-panel warn" style={{ padding: "10px 14px", fontSize: 13 }} aria-labelledby="round-preview-blocked">
-          <h3 id="round-preview-blocked" style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
+        <section className="bg-panel warn" style={{ padding: "10px 14px", fontSize: "0.8125rem" }} aria-labelledby="round-preview-blocked">
+          <h3 id="round-preview-blocked" style={{ fontSize: "0.875rem", fontWeight: 600, marginBottom: 6 }}>
             {t("preview.blocked")}
           </h3>
           <ul style={{ display: "grid", gap: 12, listStyle: "none", padding: 0, margin: 0 }}>
@@ -203,7 +203,7 @@ export function PreviewBody({
       )}
 
       {preview.refusal && (
-        <p role="alert" className="bg-panel warn" style={{ padding: "8px 14px", fontSize: 13 }} data-testid="round-preview-refusal">
+        <p role="alert" className="bg-panel warn" style={{ padding: "8px 14px", fontSize: "0.8125rem" }} data-testid="round-preview-refusal">
           {preview.refusal.error ?? t("preview.failed")}
         </p>
       )}
@@ -239,7 +239,7 @@ export function PreviewBody({
                 : t("preview.round", { round: round.roundNumber })}
             </h3>
             {byeCount(round) > 0 && (
-              <span style={{ fontSize: 12, color: "var(--bg-muted)" }} data-testid="round-preview-byes">
+              <span style={{ fontSize: "0.75rem", color: "var(--bg-muted)" }} data-testid="round-preview-byes">
                 {t("preview.byes", { count: byeCount(round) })}
               </span>
             )}
@@ -268,7 +268,7 @@ export function PreviewBody({
           </div>
 
           {isEmptyRound(round) ? (
-            <p style={{ fontSize: 13, color: "var(--bg-muted)" }} data-testid="round-preview-empty">
+            <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)" }} data-testid="round-preview-empty">
               {t("preview.emptyRound")}
             </p>
           ) : round.teamPairings.length > 0 ? (

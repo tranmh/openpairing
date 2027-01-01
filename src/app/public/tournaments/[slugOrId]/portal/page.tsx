@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PortalClient } from "./portal-client";
 import { loadChromeData } from "@/lib/public/chrome-data";
 import { ArmageddonBidSection } from "@/components/public/armageddon-bid-section";
+import { SurveyCard } from "@/components/survey/survey-card";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getPublicTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
@@ -48,6 +49,7 @@ export default async function PortalPage({
         hasBroadcastGames={chrome.hasBroadcastGames}
       />
       <div className="mx-auto max-w-6xl" style={{ padding: "24px 32px" }}>
+        <SurveyCard tournament={tournament} />
         <ArmageddonBidSection tournamentId={tournament.id} />
         <PortalClient
           slugOrId={tournament.publicSlug || tournament.id}

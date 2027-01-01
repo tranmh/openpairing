@@ -83,7 +83,7 @@ export function GeneralTimeControlSection({
             </SelectContent>
           </Select>
           {visibilityLocked && (
-            <p id="visibility-test-copy" className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: 13, marginTop: 6 }}>
+            <p id="visibility-test-copy" className="bg-panel warn" role="note" style={{ padding: "8px 12px", fontSize: "0.8125rem", marginTop: 6 }}>
               {tBlocks("reason.TEST_COPY_NOT_PUBLIC")}
             </p>
           )}

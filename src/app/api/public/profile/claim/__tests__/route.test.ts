@@ -262,7 +262,7 @@ describe("profile claim route — code mode, concurrent User-create race (Bug C)
     );
   });
 
-  it("still creates a fresh PLAYER user on the happy path (regression)", async () => {
+  it("still creates a fresh account on the happy path (regression)", async () => {
     mockUserFindUnique.mockResolvedValue(null);
     mockUserCreate.mockResolvedValue({
       id: "user-new",
@@ -281,7 +281,7 @@ describe("profile claim route — code mode, concurrent User-create race (Bug C)
       expect.objectContaining({
         data: expect.objectContaining({
           email: "owner@example.com",
-          role: "PLAYER",
+          role: "ARBITER",
           passwordHash: null,
         }),
       }),

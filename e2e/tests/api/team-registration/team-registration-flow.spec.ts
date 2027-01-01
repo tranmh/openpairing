@@ -266,7 +266,7 @@ test.describe("Team Registration — Gates", () => {
     expect(res.status).toBe(400);
   });
 
-  test("without magic-link auth → 401", async ({ driver, portalDriver }) => {
+  test("without magic-link auth → 401", async ({ driver, playwright, baseURL }) => {
     const slug = uniqueSlug("treg-noauth");
     const tournament = await driver.createTournament(
       TEAM_TYPE_BUILDERS[0].build(slug)
@@ -274,12 +274,11 @@ test.describe("Team Registration — Gates", () => {
     await driver.publishTournament(tournament.id, true);
 
     // No authenticateAsPlayer call — the portal cookie is missing.
-    const res = await portalDriver.rawRequest(
-      "POST",
-      `/api/public/tournaments/${slug}/register-team`,
-      teamSubmission("NoAuth")
-    );
-    expect(res.status).toBe(401);
+    // A visitor of their own: the drivers share the arbiter's session.
+    const visitor = await playwright.request.newContext({ baseURL });
+    const res = await visitor.post(`/api/public/tournaments/${slug}/register-team`, { data: teamSubmission("NoAuth") });
+    expect(res.status()).toBe(401);
+    await visitor.dispose();
   });
 
   test("privacy consent gate enforced server-side", async ({

@@ -3,11 +3,13 @@
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { REGISTRATION_FIELDS } from "@/lib/registration/requirements";
 import type { TournamentFormValues } from "@/lib/validations/tournament";
 import { InviteLinkPanel } from "../invite-link-panel";
 import { generateSlugForRegistration } from "../registration-slug";
 import type { TournamentFormSectionProps } from "./form-context";
 import { errMsg, help } from "./field-helpers";
+import { FeesSection } from "./fees-section";
 import { SelfServiceOnlineSection } from "./self-service-online-section";
 
 /** Self-service tab: registration, check-in, result entry, online play, backup. */
@@ -29,6 +31,8 @@ export function SelfServiceTab({
   onlineLocked?: boolean;
 }) {
   const tSelf = useTranslations("selfService");
+  const tPublic = useTranslations("publicRegistration");
+  const demanded = values.registrationRequiredFields ?? [];
 
   return (
     <div className="bg-form-card">
@@ -101,7 +105,7 @@ export function SelfServiceTab({
           />
         )}
         {values.isInviteOnly && mode === "create" && (
-          <p style={{ color: "var(--bg-muted)", fontSize: 11 }}>
+          <p style={{ color: "var(--bg-muted)", fontSize: "0.6875rem" }}>
             {tSelf("inviteOnlyHelp")}
           </p>
         )}
@@ -118,7 +122,42 @@ export function SelfServiceTab({
           {errMsg(errors.registrationDeadline?.message)}
           {help(tSelf("registrationDeadlineHelp"))}
         </div>
+        <div className="bg-field" style={{ marginTop: 10 }}>
+          <label htmlFor="registrationMaxPlayers" className="bg-label">
+            {tSelf("maxPlayers")}
+          </label>
+          <input
+            id="registrationMaxPlayers"
+            type="number"
+            min={1}
+            className="bg-input"
+            style={{ maxWidth: 160 }}
+            {...register("registrationMaxPlayers", { setValueAs: (v) => (v === "" || v == null ? null : Number(v)) })}
+          />
+          {errMsg(errors.registrationMaxPlayers?.message)}
+          {help(tSelf("maxPlayersHelp"))} {help(tSelf("waitlistHelp"))}
+        </div>
+        <fieldset style={{ border: 0, padding: 0, margin: "14px 0 0" }}>
+          <legend className="bg-label">{tSelf("requiredFields")}</legend>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px" }}>
+            {REGISTRATION_FIELDS.map((field) => (
+              <label key={field} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.8125rem" }}>
+                <input
+                  type="checkbox"
+                  data-testid={`require-${field}`}
+                  checked={demanded.includes(field)}
+                  onChange={(e) => setValue("registrationRequiredFields", REGISTRATION_FIELDS.filter((f) => (f === field ? e.target.checked : demanded.includes(f))))}
+                />
+                {tPublic(`fields.${field}`)}
+              </label>
+            ))}
+          </div>
+          {help(tSelf("requiredFieldsHelp"))}
+          {demanded.includes("FIDE_ID") && help(tSelf("fideIdHelp"))}
+        </fieldset>
       </div>
+
+      <FeesSection values={values} setValue={setValue} register={register} errors={errors} />
 
       <div style={{ marginBottom: 18 }}>
         <h3 className="bg-h3 acc" style={{ marginBottom: 12 }}>{tSelf("checkIn")}</h3>

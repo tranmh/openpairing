@@ -65,11 +65,11 @@ export function RatingHistoryChart({
           <XAxis
             dataKey="round"
             tickFormatter={(v) => `${t("round")} ${v}`}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: "0.75rem" }}
           />
           <YAxis
             domain={["dataMin - 10", "dataMax + 10"]}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: "0.75rem" }}
             width={48}
             allowDecimals={false}
           />

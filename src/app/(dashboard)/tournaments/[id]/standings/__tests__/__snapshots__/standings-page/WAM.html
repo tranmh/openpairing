@@ -18,7 +18,7 @@
 </span>
 <a href="/tournaments/t1" class="bg-btn ghost sm print:hidden">standings.backToTournament</a>
 </div>
-<p class="mt-1 mb-3 flex items-start gap-1.5 text-[13px] leading-relaxed text-[var(--bg-muted)] max-w-prose print:hidden" data-testid="section-help">
+<p class="mt-1 mb-3 flex items-start gap-1.5 text-[0.8125rem] leading-relaxed text-[var(--bg-muted)] max-w-prose print:hidden" data-testid="section-help">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info mt-0.5 size-3.5 shrink-0" aria-hidden="true">
 <circle cx="12" cy="12" r="10">
 </circle>
@@ -29,6 +29,26 @@
 </svg>
 <span>arbiterHelp.standings.section</span>
 </p>
+<div class="flex flex-wrap items-center gap-2 print:hidden" style="margin-bottom:14px" data-testid="wam-group-bar">
+<label class="flex items-center gap-2 text-sm font-medium">player.group<select class="bg-select" data-testid="wam-group-select">
+<option value="" selected="">player.allGroups</option>
+<option value="A">player.group<!-- --> <!-- -->A</option>
+<option value="B">player.group<!-- --> <!-- -->B</option>
+</select>
+</label>
+<a href="/tournaments/t1/pairings" class="bg-chip" style="font-size:0.8125rem;text-decoration:none">publicNav.pairings</a>
+<a href="/tournaments/t1/standings" class="bg-chip" style="font-size:0.8125rem;text-decoration:none">publicNav.standings</a>
+<a href="/tournaments/t1/reports?type=crosstable" class="bg-chip" style="font-size:0.8125rem;text-decoration:none">publicNav.crosstable</a>
+<a class="bg-btn ghost sm" href="/print/t1/groups" target="_blank" rel="noopener" data-testid="print-groups">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true">
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+</path>
+<path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6">
+</path>
+<rect x="6" y="14" width="12" height="8" rx="1">
+</rect>
+</svg> <!-- -->hall.groupSheets</a>
+</div>
 <div class="space-y-6">
 <div class="space-y-2">
 <h3 class="text-lg font-semibold">common.group<!-- --> <!-- -->A<!-- --> <span class="text-sm font-normal text-muted-foreground">(<!-- -->standings.groupRoundsHeader{&quot;completed&quot;:2,&quot;total&quot;:3}<!-- -->)</span>
@@ -52,7 +72,8 @@
 <tbody>
 <tr class="border-b">
 <td class="px-3 py-2">1</td>
-<td class="px-3 py-2 font-medium whitespace-nowrap">Alpha, Anna</td>
+<td class="px-3 py-2 font-medium whitespace-nowrap">Alpha, Anna<!-- -->
+</td>
 <td class="px-3 py-2 text-right tabular-nums">2105</td>
 <td class="px-3 py-2 text-right font-semibold">1.5</td>
 <td class="px-3 py-2 text-right">3.50</td>
@@ -60,7 +81,8 @@
 </tr>
 <tr class="border-b">
 <td class="px-3 py-2">2</td>
-<td class="px-3 py-2 font-medium whitespace-nowrap">Gamma, Gerd</td>
+<td class="px-3 py-2 font-medium whitespace-nowrap">Gamma, Gerd<!-- -->
+</td>
 <td class="px-3 py-2 text-right tabular-nums">1950</td>
 <td class="px-3 py-2 text-right font-semibold">1.5</td>
 <td class="px-3 py-2 text-right">3.50</td>
@@ -68,7 +90,8 @@
 </tr>
 <tr class="border-b">
 <td class="px-3 py-2">3</td>
-<td class="px-3 py-2 font-medium whitespace-nowrap">Beta, Bernd</td>
+<td class="px-3 py-2 font-medium whitespace-nowrap">Beta, Bernd<!-- -->
+</td>
 <td class="px-3 py-2 text-right tabular-nums">2010<span class="ml-1 text-xs text-muted-foreground" title="common.ratingCurrentTooltip">(<!-- -->2025<!-- -->)</span>
 </td>
 <td class="px-3 py-2 text-right font-semibold">0</td>
@@ -101,7 +124,8 @@
 <tbody>
 <tr class="border-b">
 <td class="px-3 py-2">1</td>
-<td class="px-3 py-2 font-medium whitespace-nowrap">Delta, Dora</td>
+<td class="px-3 py-2 font-medium whitespace-nowrap">Delta, Dora<!-- -->
+</td>
 <td class="px-3 py-2 text-right tabular-nums">1800</td>
 <td class="px-3 py-2 text-right font-semibold">1</td>
 <td class="px-3 py-2 text-right">2.50</td>
@@ -109,7 +133,8 @@
 </tr>
 <tr class="border-b">
 <td class="px-3 py-2">2</td>
-<td class="px-3 py-2 font-medium whitespace-nowrap">Epsilon, Emil</td>
+<td class="px-3 py-2 font-medium whitespace-nowrap">Epsilon, Emil<!-- -->
+</td>
 <td class="px-3 py-2 text-right tabular-nums">1700</td>
 <td class="px-3 py-2 text-right font-semibold">1</td>
 <td class="px-3 py-2 text-right">2.50</td>

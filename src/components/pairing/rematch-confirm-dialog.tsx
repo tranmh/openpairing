@@ -50,7 +50,7 @@ export function RematchConfirmDialog({
           <AlertDialogDescription>{t("rematchConfirmBody")}</AlertDialogDescription>
         </AlertDialogHeader>
         {pendingRematches && (
-          <ul style={{ margin: "0 0 4px", paddingLeft: 18, fontSize: 13 }}>
+          <ul style={{ margin: "0 0 4px", paddingLeft: 18, fontSize: "0.8125rem" }}>
             {pendingRematches.map((rm, i) => {
               const nameOf = (pid: string) =>
                 localPairings

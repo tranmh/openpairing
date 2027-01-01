@@ -1,17 +1,26 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 // GET /api/rating-lists had zero direct tests (only POST/DELETE role gates
-// were covered in manage-tier-gate.test.ts); DELETE /[id] was missing its
+// were covered in admin-gate.test.ts); DELETE /[id] was missing its
 // 404 edge.
 
 vi.mock("next-intl/server", () => ({
   getTranslations: vi.fn(async () => (key: string) => key),
 }));
-vi.mock("@/lib/auth-helpers", () => ({
-  requireAuth: vi.fn(),
-  canManageTournaments: (role: string) =>
-    role === "ADMIN" || role === "SUPER_ADMIN" || role === "ARBITER",
-}));
+vi.mock("@/lib/auth-helpers", () => {
+  const isAdminTier = (role: string) => role === "ADMIN" || role === "SUPER_ADMIN";
+  const requireAuth = vi.fn();
+  return {
+    isAdminTier,
+    requireAuth,
+    requireAdmin: async () => {
+      const result = await requireAuth();
+      return result.error || isAdminTier(result.user.role)
+        ? result
+        : { error: Response.json({ error: "forbidden" }, { status: 403 }) };
+    },
+  };
+});
 vi.mock("@/lib/api-error", () => ({
   errorResponse: (status: number, message: string) => Response.json({ error: message }, { status }),
 }));

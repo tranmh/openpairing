@@ -94,8 +94,8 @@ test.describe("plain ADMIN — admin surfaces", () => {
     await expect(superRow).toHaveCount(1);
     // Static role tag instead of a select.
     await expect(superRow.locator("select")).toHaveCount(0);
-    // exact: the row also contains the user's display name "SUPER_ADMIN <id>".
-    await expect(superRow.getByText("SUPER_ADMIN", { exact: true })).toBeVisible();
+    // The role as the account menu names it.
+    await expect(superRow.getByText("Super-Admin", { exact: true })).toBeVisible();
     // Impersonate / reset / delete disabled.
     const superRowButtons = superRow.getByRole("button");
     const buttonCount = await superRowButtons.count();
@@ -108,7 +108,7 @@ test.describe("plain ADMIN — admin surfaces", () => {
       .getByRole("button", { name: /Benutzer hinzufügen|Add user/ })
       .click();
     const dialogSelect = page.locator(".bg-form-card select");
-    await expect(dialogSelect.locator("option")).toHaveText(["ARBITER", "PLAYER"]);
+    await expect(dialogSelect.locator("option")).toHaveText([/^(Nutzer|User)$/]);
     await axeCheck(page, "ADMIN /admin/users (create dialog open)");
     await page.getByRole("button", { name: /Abbrechen|Cancel/ }).click();
     await snapViewports(page, "admin-users");
@@ -121,7 +121,7 @@ test.describe("SUPER_ADMIN — admin surfaces", () => {
     page,
   }) => {
     const su = await roleFactory("SUPER_ADMIN");
-    const target = await roleFactory("PLAYER");
+    const target = await roleFactory("ARBITER");
     await new UiDriver(page, BASE_URL).login(su.email, PASSWORD);
 
     // /admin/jobs — full tab set + destructive trigger.
@@ -140,11 +140,11 @@ test.describe("SUPER_ADMIN — admin surfaces", () => {
     await axeCheck(page, "SUPER_ADMIN /admin/system");
     await snapViewports(page, "super-admin-system");
 
-    // Change the PLAYER's role via the table select…
+    // Make the account an admin via the table select…
     await page.goto("/admin/users");
     const targetRow = page.getByRole("row").filter({ hasText: target.email });
-    await targetRow.locator("select").selectOption("ARBITER");
-    await expect(targetRow.locator("select")).toHaveValue("ARBITER", { timeout: 15_000 });
+    await targetRow.locator("select").selectOption("ADMIN");
+    await expect(targetRow.locator("select")).toHaveValue("ADMIN", { timeout: 15_000 });
     await axeCheck(page, "SUPER_ADMIN /admin/users");
 
     // …and verify the USER_ROLE_CHANGED row shows up in the audit log.
@@ -154,7 +154,7 @@ test.describe("SUPER_ADMIN — admin surfaces", () => {
       .filter({ hasText: target.email })
       .filter({ hasText: /Rolle geändert|Role changed/ });
     await expect(auditRow.first()).toBeVisible();
-    await expect(auditRow.first().getByText("PLAYER → ARBITER")).toBeVisible();
+    await expect(auditRow.first().getByText("ARBITER → ADMIN")).toBeVisible();
     await axeCheck(page, "SUPER_ADMIN /admin/audit");
     await snapViewports(page, "super-admin-audit");
 

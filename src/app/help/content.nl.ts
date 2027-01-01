@@ -118,7 +118,7 @@ export const contentNl: HelpContent = {
           "content": "In het portaal ziet u uw paringen, uitslagen en huidige plaats in de stand. Zo blijft u het hele toernooi op de hoogte."
         },
         {
-          "title": "Speleraccount (PLAYER)",
+          "title": "Speleraccount",
           "content": "Wie zich voor een toernooi inschrijft, krijgt automatisch een PLAYER-account zonder wachtwoord. Meld u aan op /login met een inloglink naar uw e-mailadres — geen wachtwoord en geen aparte registratiestap.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentNl: HelpContent = {
           "title": "De fasen opzetten in de wizard",
           "content": "De typestap van de wizard biedt een kaart 'Meerdere fasen'. Daarna verschijnt de fasenopbouw: één kaart per fase met naam, systeem, aantal ronden en een inklapbaar configuratieblok, te herschikken met slepen en neerzetten. Elke kaart behalve de laatste heeft een strook met de overgangsregel; de laatste is gemarkeerd als eindstand.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentNl: HelpContent = {
       "title": "Meer hulpmiddelen voor de toernooidag",
       "items": [
         {
-          "title": "Toernooien van andere arbiters lezen",
-          "content": "Als arbiter kun je elk toernooi op het platform lezen: overzicht, spelers, teams, paringen, standen, rapporten en de instellingen als alleen-lezen oppervlak, plus de TRF-, DWZ- en Excel-gegevensexports. Gebieden met persoonlijke of gevoelige gegevens blijven verborgen: activiteitenlogboek, samenwerkingslijst, back-ups, registraties, check-ins, media en geschillen. Je kunt niets veranderen; daarvoor is eigenaarschap of samenwerking nodig.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Incheckdashboard & QR",
           "content": "Als inchecken is ingeschakeld, telt het dashboard ingecheckte, nog verwachte en alle spelers en toont het per vermelding de methode. 'QR-code scannen' checkt spelers in via de camera (de codes zijn ondertekend en worden op de server gecontroleerd). 'Afwezigen op inactief zetten' markeert alle spelers die niet hebben ingecheckt in één keer als inactief, zodat ze niet worden ingedeeld.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentNl: HelpContent = {
           "title": "Rollen & rechten",
           "content": "Vijf rollen, van laagste naar hoogste toegang: VIEWER (gereserveerd voor een toekomstige alleen-lezenrol die arbiters toekennen; kan in deze versie niet worden toegewezen). PLAYER (eigen spelersgegevens + leestoegang; kan meerdere gekoppelde spelers beheren namens kinderen of pupillen). ARBITER (eigen toernooien + geaccepteerde samenwerkingen). ADMIN (alle toernooien/evenementen/ratinglijsten, gebruikersbeheer voor rollen onder het beheerdersniveau). SUPER_ADMIN (alles hierboven, plus anderen tot beheerder promoveren, toegang tot /api/admin/system en destructieve taken zoals backup-purge). Alleen een bestaande SUPER_ADMIN kan ADMIN of SUPER_ADMIN toekennen.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

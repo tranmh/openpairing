@@ -24,7 +24,8 @@ interface Game {
 }
 
 const side = (id: string) => ({ id, name: id, seed: 0 });
-const options = (reset = false) => ({ koTotalRounds: null, doubleElimination: true, thirdPlaceMatch: false, grandFinalMode: reset ? ("BRACKET_RESET" as const) : ("SINGLE_FINAL" as const) });
+let dropTogether = false;
+const options = (reset = false) => ({ dropTogether, koTotalRounds: null, doubleElimination: true, thirdPlaceMatch: false, grandFinalMode: reset ? ("BRACKET_RESET" as const) : ("SINGLE_FINAL" as const) });
 
 /** A bracket played with the generator's planner; `winner` picks each match. `seen` gets the rounds before every new step. */
 function tournament(upper: string[], lower: string[], winner: (a: string, b: string) => string, seen: (rounds: Rounds, planned: { bracketType: string; roundIndex: number; slots: KoBracketSlot[] }[]) => void = () => {}) {
@@ -59,7 +60,7 @@ function tournament(upper: string[], lower: string[], winner: (a: string, b: str
     play();
     if (rounds.at(-1)!.koBracketType === "GRAND_FINAL") return { start, rounds };
     const rows = rounds.filter((r) => r.koBracketType === "LOSER").flatMap((r) => r.games.map((g) => ({ roundNumber: r.roundNumber, white: g.white.id, black: g.black?.id ?? null })));
-    const plan = planDoubleElimRounds(last("WINNER")!, last("LOSER"), { ...loserBracketHistory(rows, split), splitStart: split });
+    const plan = planDoubleElimRounds(last("WINNER")!, last("LOSER"), { ...loserBracketHistory(rows, split, dropTogether), splitStart: split, dropTogether });
     seen(rounds, plan.rounds);
     for (const r of plan.rounds) pair(r.bracketType, r.roundIndex, r.slots);
   }
@@ -107,7 +108,9 @@ describe("the rounds to come", () => {
     expect(places.slice(6).sort()).toEqual(["7-8 F", "7-8 H"]);
   });
 
-  it("every size: what is drawn is what gets paired", () => {
+  it.each([false, true])("every size: what is drawn is what gets paired (losers enter together: %s)", (together) => {
+    dropTogether = together;
+    onTestFinished(() => void (dropTogether = false));
     let seed = 7;
     const random = (a: string, b: string) => {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -183,5 +186,53 @@ describe("the drawing", () => {
     const lowerOnly = doubleTreeLayout(view(8, 0), { hidden: new Set(["WINNER-0", "WINNER-1", "WINNER-2"]), box: boxSize([]) });
     expect(lowerOnly.dividerY).toBeNull();
     expect(lowerOnly.headings.map((h) => h.kind)).toEqual(["LOSER"]);
+  });
+});
+
+describe("losers of one upper round enter together", () => {
+  it("in the same lower round, whatever the size and the split; nobody plays twice at once or is lost", () => {
+    dropTogether = true;
+    onTestFinished(() => void (dropTogether = false));
+    let seed = 11;
+    const random = (a: string, b: string) => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return (seed >> 8) % 2 === 0 ? a : b;
+    };
+    for (let u = 2; u <= 33; u++) {
+      for (const l of [0, 2, 3, 5, Math.floor(u / 2), u, u + 3, 2 * u]) {
+        if (l === 1 || (l === 0 && u < 3)) continue;
+        const at = `${u} above, ${l} below`;
+        const { rounds } = tournament(names(u, "u"), l ? names(l, "l") : [], random);
+        const lower = rounds.filter((r) => r.koBracketType === "LOSER");
+        const rows = lower.flatMap((r) => r.games.map((g) => ({ roundNumber: r.roundNumber, white: g.white.id, black: g.black?.id ?? null })));
+        /** The lower round somebody first plays in, or rests in while others of the group play. */
+        const firstGame = (id: string) => rows.find((r) => r.black !== null && (r.white === id || r.black === id))?.roundNumber ?? Infinity;
+        const losses = new Map<string, number>();
+        for (const r of rounds) {
+          const ids = r.games.flatMap((g) => [g.white.id, ...(g.black ? [g.black.id] : [])]);
+          expect(new Set(ids).size, at).toBe(ids.length);
+          for (const g of r.games) if (g.black) { const lost = g.result === "WHITE_WIN" ? g.black.id : g.white.id; losses.set(lost, (losses.get(lost) ?? 0) + 1); }
+        }
+        const twice = [...losses.values()].filter((n) => n >= 2).length;
+        expect(twice, at).toBeGreaterThanOrEqual(u + l - 2 - l);
+        for (const w of rounds.filter((r) => r.koBracketType === "WINNER")) {
+          const lost = w.games.flatMap((g) => (g.black ? [g.result === "WHITE_WIN" ? g.black.id : g.white.id] : []));
+          const entries = lost.map(firstGame).sort((a, b) => a - b);
+          // At most one of an odd group rests in the round the others start in.
+          expect(entries.filter((n) => n !== entries[0]).length, `${at}, upper round ${w.koRoundIndex! + 1}: ${entries}`).toBeLessThanOrEqual(1);
+        }
+      }
+    }
+  });
+
+  it("three losers and one survivor: all three start in the next lower round", () => {
+    const loser = (slot: number, a: string, b: string) => ({ slotNumber: slot, playerAId: a, playerBId: b, playerAScore: 1, playerBScore: 0 });
+    const plan = planDoubleElimRounds(
+      { bracketType: "WINNER", roundIndex: 1, matchResults: [loser(1, "a", "x"), loser(2, "b", "y"), loser(3, "c", "z")], byeSlots: [] },
+      { bracketType: "LOSER", roundIndex: 0, matchResults: [loser(1, "s", "t")], byeSlots: [] },
+      { dropTogether: true, loserDropGroups: new Map([["s", 0], ["t", 0]]), loserBracketPlayers: new Set(["s", "t"]) },
+    );
+    const lower = plan.rounds.find((r) => r.bracketType === "LOSER")!;
+    expect(generateKoRoundPairings(lower.slots, 1).matches.map((m) => [m.whitePlayerId, m.blackPlayerId].sort())).toEqual([["s", "z"], ["x", "y"]]);
   });
 });

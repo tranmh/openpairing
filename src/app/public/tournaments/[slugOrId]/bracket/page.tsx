@@ -4,6 +4,10 @@ import { getTranslations } from "next-intl/server";
 import { loadChromeData } from "@/lib/public/chrome-data";
 import { PublicTournamentChrome } from "@/components/public/public-tournament-chrome";
 import { hasKnockoutBracket } from "@/lib/stages/public-surface";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { GroupTrees } from "@/components/wam/group-trees";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { loadWamGroupView } from "@/lib/wam/group-view";
 import { PublicBracketSection } from "@/components/public/public-bracket-section";
 import { buildPageTitle } from "@/lib/metadata/page-title";
 import { getPublicTournamentMeta, tournamentContexts } from "@/lib/metadata/tournament-meta";
@@ -36,14 +40,19 @@ export async function generateMetadata({
  */
 export default async function PublicBracketPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slugOrId: string }>;
+  searchParams?: Promise<{ group?: string }>;
 }) {
   const { slugOrId } = await params;
+  const { group } = (await searchParams) ?? {};
   const chrome = await loadChromeData(slugOrId);
   const { tournament, basePath } = chrome;
 
-  if (!(await hasKnockoutBracket(tournament))) {
+  // A later knockout stage has the page; else the groups of a WAM with a knockout each.
+  const ownBracket = await hasKnockoutBracket(tournament);
+  if (!ownBracket && !isGroupKnockout(tournament)) {
     // The bracket tab is only rendered for KNOCKOUT / KNOCKOUT_TEAM and for a
     // pipeline with a knockout stage (a Swiss → KO pipeline, or a conversion to
     // knockout mid-event — `type` stays stage 0's system); direct hits on this
@@ -51,6 +60,8 @@ export default async function PublicBracketPage({
     // bracket stage's rounds only.
     notFound();
   }
+
+  const view = ownBracket ? { groups: [], selected: null } : await loadWamGroupView(tournament.id, group);
 
   return (
     <>
@@ -67,7 +78,14 @@ export default async function PublicBracketPage({
         hasBroadcastGames={chrome.hasBroadcastGames}
       />
       <div className="mx-auto max-w-6xl px-3 py-6 sm:px-8">
-        <PublicBracketSection tournamentId={tournament.id} />
+        {ownBracket ? (
+          <PublicBracketSection tournamentId={tournament.id} />
+        ) : (
+          <>
+            <WamGroupBar view={view} />
+            <GroupTrees tournamentId={tournament.id} group={view.selected} />
+          </>
+        )}
       </div>
     </>
   );

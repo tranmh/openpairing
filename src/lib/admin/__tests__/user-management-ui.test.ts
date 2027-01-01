@@ -21,8 +21,8 @@ const systemAdmin = { role: "SUPER_ADMIN", isSystemAdmin: true, isSelf: false };
 const self = { role: "ADMIN", isSystemAdmin: false, isSelf: true };
 
 describe("assignableRoles", () => {
-  test("plain ADMIN can only assign the manage tier or lower (no admin tier)", () => {
-    expect(assignableRoles("ADMIN")).toEqual(["ARBITER", "PLAYER"]);
+  test("plain ADMIN can only assign the ordinary account (no admin tier)", () => {
+    expect(assignableRoles("ADMIN")).toEqual(["ARBITER"]);
   });
 
   test("SUPER_ADMIN can assign the full ladder including the admin tier", () => {
@@ -30,7 +30,6 @@ describe("assignableRoles", () => {
       "SUPER_ADMIN",
       "ADMIN",
       "ARBITER",
-      "PLAYER",
     ]);
   });
 

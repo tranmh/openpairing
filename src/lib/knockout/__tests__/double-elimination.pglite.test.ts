@@ -167,6 +167,22 @@ describe("a whole tournament", () => {
     expect((await places(id)).length).toBe(n);
   });
 
+  it("4 start above, 8 below: played to the end, no byes in the first round", async () => {
+    const id = await tournament(numbers(12), { koAllStartUpper: false, koUpperStartCount: 4, koLowerStartCount: 8 });
+    await pairNext(id);
+    const first = (await load(id)).filter((r) => (r.koRoundIndex ?? 0) === 0);
+    const seats = (type: string) => first.filter((r) => r.koBracketType === type).flatMap((r) => r.pairings.flatMap((g) => [Number(g.whitePlayer.name), Number(g.blackPlayer?.name)])).sort((a, b) => a - b);
+    expect(seats("WINNER")).toEqual([1, 2, 3, 4]);
+    expect(seats("LOSER")).toEqual([5, 6, 7, 8, 9, 10, 11, 12]);
+    await playAll(id, better);
+    const lost = await losses(id);
+    expect(lost.get("1")).toBeUndefined();
+    for (const name of numbers(12).slice(1)) expect(lost.get(name), name).toBe(Number(name) > 4 ? 1 : 2);
+    expect((await places(id)).length).toBe(12);
+    await pair(id);
+    expect((await db.tournament.findUniqueOrThrow({ where: { id } })).status).toBe("COMPLETED");
+  });
+
   it("the grand final again when the lower bracket's winner wins it: only with the rematch on", async () => {
     for (const mode of ["SINGLE_FINAL", "BRACKET_RESET"] as const) {
       const id = await tournament(numbers(4), { koGrandFinalMode: mode });

@@ -53,7 +53,7 @@ export default async function PublicLeagueTeamPage({ params }: { params: Promise
         <header data-testid="team-header">
           <h2 className="bg-h2">
             {page.team.name}
-            {page.team.withdrawn && <span className="text-muted-foreground" style={{ fontSize: 14, marginLeft: 8 }}>({ts("withdrawn")})</span>}
+            {page.team.withdrawn && <span className="text-muted-foreground" style={{ fontSize: "0.875rem", marginLeft: 8 }}>({ts("withdrawn")})</span>}
           </h2>
           {page.team.clubName && (
             <p className="text-sm">

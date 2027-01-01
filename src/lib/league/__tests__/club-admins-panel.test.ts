@@ -21,6 +21,6 @@ describe("clubAdminsPanelMode", () => {
 
   it("another organizer gets no panel", () => {
     expect(clubAdminsPanelMode({ ...base, role: "ARBITER", userId: "other" })).toBe("hidden");
-    expect(clubAdminsPanelMode({ ...base, role: "PLAYER", userId: "creator" })).toBe("hidden");
+    expect(clubAdminsPanelMode({ ...base, role: "UNKNOWN", userId: "creator" })).toBe("hidden");
   });
 });

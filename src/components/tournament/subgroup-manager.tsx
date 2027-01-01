@@ -245,7 +245,7 @@ export function SubgroupManager({
                     <span className="flex items-center gap-2 flex-1">
                       <input
                         className="bg-input flex-1"
-                        style={{ fontSize: 13, padding: "4px 8px" }}
+                        style={{ fontSize: "0.8125rem", padding: "4px 8px" }}
                         value={renameValue}
                         maxLength={50}
                         onChange={(e) => setRenameValue(e.target.value)}
@@ -367,7 +367,7 @@ export function SubgroupManager({
         <div className="border-t pt-4 flex items-center gap-2">
           <input
             className="bg-input flex-1"
-            style={{ fontSize: 13, padding: "6px 8px" }}
+            style={{ fontSize: "0.8125rem", padding: "6px 8px" }}
             placeholder={t("newSubgroupPlaceholder")}
             value={newName}
             maxLength={50}

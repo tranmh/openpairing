@@ -15,8 +15,7 @@ test.describe("Multi-Arbiter Collaboration", () => {
       new TournamentBuilder().swiss().withRounds(5).build()
     );
 
-    // Create second user (collaborator). Collaborators must be ARBITER+
-    // (PLAYER is rejected with 400 onlyArbitersAsCollaborators).
+    // Create second user (collaborator).
     const baseUrl = process.env.BASE_URL || "http://localhost:3000";
     const ctx = await playwright.request.newContext();
     try {
@@ -91,7 +90,6 @@ test.describe("Multi-Arbiter Collaboration", () => {
       const uid = uniqueId();
       const collabEmail = `${uid}@test.local`;
       await collab.registerUser(`Collab ${uid}`, collabEmail, "Test123!");
-      // Collaborators must be ARBITER+ (PLAYER is rejected at POST /collaborators).
       await promoteToArbiter(collabEmail);
       await collab.login(collabEmail, "Test123!");
 

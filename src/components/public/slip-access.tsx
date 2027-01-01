@@ -103,11 +103,11 @@ export function SlipAccess({ slugOrId }: { slugOrId: string }) {
         dir="ltr"
         required
       />
-      <p id="slip-code-help" style={{ color: "var(--bg-muted)", fontSize: 12, marginTop: 10, marginBottom: 14, lineHeight: 1.55 }}>
+      <p id="slip-code-help" style={{ color: "var(--bg-muted)", fontSize: "0.75rem", marginTop: 10, marginBottom: 14, lineHeight: 1.55 }}>
         {t("help")}
       </p>
       {error ? (
-        <p role="alert" data-testid="slip-access-error" style={{ color: "var(--bg-err, #b42318)", fontSize: 13, marginBottom: 12 }}>
+        <p role="alert" data-testid="slip-access-error" style={{ color: "var(--bg-err, #b42318)", fontSize: "0.8125rem", marginBottom: 12 }}>
           {error}
         </p>
       ) : null}

@@ -25,7 +25,7 @@ export function OfflineBadge() {
   return (
     <span className="relative w-0 shrink-0 self-stretch -ml-[22px] max-[641px]:-ml-[10px]" data-offline-badge="">
       <span
-        className="absolute right-0 top-full -mt-px whitespace-nowrap rounded-sm border border-white/70 px-1 text-[9px] font-semibold uppercase leading-[9px] tracking-wide text-white"
+        className="absolute right-0 top-full -mt-px whitespace-nowrap rounded-sm border border-white/70 px-1 text-[0.5625rem] font-semibold uppercase leading-[9px] tracking-wide text-white"
         title={t("badgeHint")}
       >
         {t("badge")}

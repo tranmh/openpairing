@@ -184,7 +184,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
               display: "flex",
               alignItems: "flex-start",
               gap: 8,
-              fontSize: 13,
+              fontSize: "0.8125rem",
               cursor: canBeDestructive ? "pointer" : "not-allowed",
               opacity: canBeDestructive ? 1 : 0.7,
             }}
@@ -242,7 +242,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
           >
             {isSubmitting ? t("creating") : t("createButton")}
           </button>
-          <small style={{ color: atLimit ? "var(--bg-err)" : "var(--bg-muted)", fontSize: 12 }}>
+          <small style={{ color: atLimit ? "var(--bg-err)" : "var(--bg-muted)", fontSize: "0.75rem" }}>
             {t("limitHint", { max: maxActive })}
           </small>
         </div>
@@ -280,7 +280,7 @@ export function ApiTokensManager({ initialTokens, maxActive }: ApiTokensManagerP
               borderInlineStart: "3px solid var(--bg-warn)",
               background: "var(--bg-bg2)",
               color: "var(--bg-ink)",
-              fontSize: 13,
+              fontSize: "0.8125rem",
             }}
           >
             {t("plaintextDialogWarning")}
@@ -333,10 +333,10 @@ function ScopeOption({
         {...inputProps}
       />
       <div>
-        <label htmlFor={id} style={{ fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+        <label htmlFor={id} style={{ fontSize: "0.8125rem", fontWeight: 500, cursor: "pointer" }}>
           {label}
         </label>
-        <div id={`${id}-help`} style={{ color: "var(--bg-muted)", fontSize: 12 }}>
+        <div id={`${id}-help`} style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}>
           {help}
         </div>
       </div>

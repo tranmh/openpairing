@@ -51,10 +51,10 @@ export async function EventHub({
         {event.organizer && (
           <div
             style={{
-              fontSize: 11,
+              fontSize: "0.6875rem",
               letterSpacing: ".16em",
               textTransform: "uppercase",
-              color: "#bdb6a3",
+              color: "var(--bg-soft-on-dark)",
             }}
           >
             {event.organizer}
@@ -62,7 +62,7 @@ export async function EventHub({
         )}
         <h1
           style={{
-            fontSize: 42,
+            fontSize: "2.625rem",
             margin: "6px 0 0",
             letterSpacing: "-.025em",
             lineHeight: 1.05,
@@ -145,7 +145,7 @@ export async function EventHub({
             </span>
           </h2>
           {sectionCount === 0 ? (
-            <p style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+            <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
               {t("public.empty")}
             </p>
           ) : (
@@ -198,7 +198,7 @@ export async function EventHub({
                         >
                           <span
                             style={{
-                              fontSize: 10,
+                              fontSize: "0.625rem",
                               letterSpacing: ".14em",
                               textTransform: "uppercase",
                               color: "var(--bg-accent)",
@@ -211,7 +211,7 @@ export async function EventHub({
                         <h3
                           style={{
                             margin: "0 0 4px",
-                            fontSize: 18,
+                            fontSize: "1.125rem",
                             fontWeight: 600,
                             letterSpacing: "-.01em",
                           }}
@@ -221,7 +221,7 @@ export async function EventHub({
                         <div
                           style={{
                             color: "var(--bg-muted)",
-                            fontSize: 13,
+                            fontSize: "0.8125rem",
                             marginBottom: 14,
                           }}
                         >
@@ -229,7 +229,7 @@ export async function EventHub({
                         </div>
                         <div
                           style={{
-                            fontSize: 11,
+                            fontSize: "0.6875rem",
                             color: "var(--bg-ink2)",
                             display: "flex",
                             justifyContent: "space-between",

@@ -24,10 +24,10 @@ export interface RoundRobinRound {
  * order 1, 4, 2, 5, 3).
  *
  * @param playerCount - Number of players (minimum 3)
- * @param cycles - Number of full cycles (1-4, default 1). Even cycles mirror colors;
+ * @param cycles - Number of full cycles (any whole number from 1, default 1). Even cycles mirror colors;
  *        every cycle but the last plays its last two rounds in reverse order
  *        (FIDE C.05 recommendation for a double round robin, extended to
- *        triple / quadruple ones; 4 players: the odd cycles): nobody gets
+ *        more cycles; 4 players: the odd cycles): nobody gets
  *        three same colours in a row.
  * @returns Array of rounds, each containing position-based pairings
  *          (home = White). Position 0 means "bye" (only appears when
@@ -41,8 +41,8 @@ export function generateRoundRobinSchedule(
   if (!Number.isInteger(playerCount) || playerCount < 3) {
     throw new Error("Round-robin requires at least 3 players");
   }
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
   if (options.returnLeg === "mirrored" && cycles !== 2) {
     throw new Error("A mirrored return leg needs exactly two cycles");
@@ -220,8 +220,8 @@ export function getScheveningenRoundCount(
   if (groupACount < 1 || groupBCount < 1) {
     throw new Error("Each group must have at least 1 player");
   }
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
   return Math.max(groupACount, groupBCount) * cycles;
 }
@@ -234,7 +234,7 @@ export function getScheveningenRoundCount(
  *
  * @param groupACount - Number of players in Group A (>=1)
  * @param groupBCount - Number of players in Group B (>=1)
- * @param cycles - Number of full cycles (1-4, default 1). Even cycles mirror colors.
+ * @param cycles - Number of full cycles (any whole number from 1, default 1). Even cycles mirror colors.
  */
 export function generateScheveningenSchedule(
   groupACount: number,
@@ -244,8 +244,8 @@ export function generateScheveningenSchedule(
   if (groupACount < 1 || groupBCount < 1) {
     throw new Error("Each group must have at least 1 player");
   }
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
 
   const a = groupACount;
@@ -313,8 +313,8 @@ export function generateScheveningenSchedule(
  * Trivially 1 round per cycle.
  */
 export function getSimulRoundCount(cycles: number = 1): number {
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
   return cycles;
 }
@@ -324,7 +324,7 @@ export function getSimulRoundCount(cycles: number = 1): number {
  * Host (position 1) plays White against all opponents in a single round.
  *
  * @param opponentCount - Number of opponents (>=1). Total players = opponentCount + 1.
- * @param cycles - Number of full cycles (1-4, default 1). Even cycles mirror colors.
+ * @param cycles - Number of full cycles (any whole number from 1, default 1). Even cycles mirror colors.
  */
 export function generateSimulSchedule(
   opponentCount: number,
@@ -333,8 +333,8 @@ export function generateSimulSchedule(
   if (opponentCount < 1) {
     throw new Error("Simultaneous requires at least 1 opponent");
   }
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
 
   const hostPos = 1;
@@ -376,8 +376,8 @@ export function getRoundRobinRoundCount(
   playerCount: number,
   cycles: number = 1
 ): number {
-  if (cycles < 1 || cycles > 4 || !Number.isInteger(cycles)) {
-    throw new Error("Cycles must be an integer between 1 and 4");
+  if (cycles < 1 || !Number.isInteger(cycles)) {
+    throw new Error("Cycles must be a whole number from 1");
   }
   const singleCycle =
     playerCount % 2 === 0 ? playerCount - 1 : playerCount;

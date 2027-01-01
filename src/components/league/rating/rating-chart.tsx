@@ -62,7 +62,7 @@ export function RatingChart({ points, title }: { points: ChartPoint[]; title: st
         setActive((i) => Math.min(last, Math.max(0, (i ?? last) + (e.key === "ArrowRight" ? 1 : -1))));
       }}
     >
-      <svg width={width} height={HEIGHT} aria-hidden="true" style={{ display: "block", fontSize: 11, fill: "var(--bg-muted)" }}>
+      <svg width={width} height={HEIGHT} aria-hidden="true" style={{ display: "block", fontSize: "0.6875rem", fill: "var(--bg-muted)" }}>
         {ticks.map((r) => (
           <g key={r}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(r)} y2={y(r)} stroke="var(--bg-rule)" />

@@ -118,7 +118,7 @@ export const contentId: HelpContent = {
           "content": "Di portal, Anda dapat melihat pasangan, hasil, dan posisi klasemen Anda. Tetap up to date seluruh turnamen."
         },
         {
-          "title": "Akun Pemain (PLAYER)",
+          "title": "Akun Pemain",
           "content": "Mendaftar turnamen secara otomatis menciptakan akun tanpa kata sandi untukmu. Masuk ke / login dengan link ajaib ke surel Anda - tidak ada kata sandi dan tidak ada langkah tanda-up terpisah.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentId: HelpContent = {
           "title": "Membuat alur di wizard",
           "content": "Langkah tipe penyihir menawarkan kartu 'Multi-tahap'. Penyusun tahap kemudian muncul: satu kartu per tahap dengan nama, sistem, jumlah babak dan blok konfigurasi yang dapat dilipat, dapat disusun ulang dengan drag dan drop. Setiap kartu kecuali kartu terakhir memiliki strip transisi; yang terakhir diberi lencana sebagai peringkat terakhir.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentId: HelpContent = {
       "title": "Lebih Banyak Alat untuk Hari Turnamen",
       "items": [
         {
-          "title": "Melihat turnamen wasit lain",
-          "content": "Sebagai wasit, Anda dapat membaca setiap turnamen di platform — ikhtisar, pemain, tim, pasangan, kedudukan, laporan, dan pengaturan sebagai tampilan hanya tampilan, ditambah ekspor data TRF, DWZ, dan Excel. Area dengan data pribadi atau sensitif tetap tersembunyi: log aktivitas, daftar kolaborator, pencadangan, registrasi, check-in, media, dan perselisihan. Anda tidak dapat mengubah apa pun — hal ini memerlukan kepemilikan atau kolaborasi.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Dasbor check-in & QR",
           "content": "Saat check-in diaktifkan, dasbor menghitung pemain yang check-in, tertunda, dan total serta menunjukkan metode per entri. 'Pindai kode QR' memeriksa pemain melalui kamera (kode ditandatangani dan diverifikasi di sisi server). 'Tandai orang yang tidak hadir sebagai tidak aktif' menandai setiap pemain yang belum melakukan check-in sebagai tidak aktif sekaligus, sehingga mereka tidak dipasangkan.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentId: HelpContent = {
           "title": "Peran & izin",
           "content": "Lima peran, terendah ke akses tertinggi: VIEWER (disediakan untuk calon wasit — diberikan peran hanya-baca; tidak dapat ditugaskan dalam rilis ini). PLAYER (data pemain sendiri + akses baca; dapat menyimpan beberapa baris pemain terkait atas nama anak-anak atau pelatihan). ARBITER (sendiri turnamen + diterima kolaborasi). ADMIN (semua turnamen / acara / daftar penggaris, manajemen pengguna untuk peran bukan-admin- tier). SUPER _ ADMIN (semuanya di atas, ditambah mempromosikan orang lain ke tingkat admin, akses ke / api / admin / system, dan pekerjaan destruktif seperti backup- pembersihan). Hanya SUPER _ ADMIN yang ada yang dapat mengabulkan ADMIN atau SUPER _ AMDMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

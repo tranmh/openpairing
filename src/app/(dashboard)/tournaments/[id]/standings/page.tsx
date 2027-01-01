@@ -1,3 +1,5 @@
+import { PlayerName } from "@/components/pairing/player-card";
+import { LiveStageTable, StageMark } from "@/components/follow-up/stage-outlook";
 import { TiebreakLabel } from "@/components/tournament/tiebreak-label";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,7 +16,7 @@ import type { TeamStandingsResult } from "@/lib/tiebreak/team-types";
 import type { WamStandingsResult } from "@/lib/wam/wam-calculator";
 import type { KoStandingsResult } from "@/lib/knockout/ko-calculator";
 import { calculateBoardPerformanceFromData } from "@/lib/tiebreak/board-performance";
-import { isKnockoutTournament, isRoundRobinSystem, isTeamTournament } from "@/lib/tournament-types";
+import { isKnockoutTournament, isRoundRobinSystem, isSystem, isTeamTournament } from "@/lib/tournament-types";
 import { showsDivisionZones } from "@/lib/league/zones";
 import { ZoneLegend, ZoneMarker, zoneMarksByTeam, zoneRowClass, type ZoneLabels } from "@/components/league/zone-marker";
 import type { ZoneSlots } from "@/lib/league/zones";
@@ -33,6 +35,9 @@ import {
 } from "@/components/dwz/rating-preview-cell";
 import { DashboardPrintRow } from "@/components/print/dashboard-print-row";
 import { SectionHelp } from "@/components/ui/section-help";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { inGroupOnShow, loadWamGroupView } from "@/lib/wam/group-view";
 import { HallLinks } from "@/components/hall/hall-links";
 import { TournamentHero } from "@/components/tournament/tournament-hero";
 import type { StatusKind } from "@/components/board-grid";
@@ -299,7 +304,7 @@ async function TeamStandingsView({
             </tr>
           </thead>
           <tbody>
-            {teamStandings.rows.map((row) => (
+            {teamStandings.rows.map((row, i) => (
               <tr key={row.teamId} className={withdrawnRowClass(`border-b ${zoneRowClass(zones.get(row.teamId))}`.trim(), row.withdrawn)}>
                 <td className="px-3 py-2">
                   {row.rank}
@@ -310,6 +315,7 @@ async function TeamStandingsView({
                   {row.withdrawn && (
                     <span className="ml-2 text-xs text-muted-foreground">({translations.withdrawn})</span>
                   )}
+                  <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.teamId} place={i + 1} />
                 </td>
                 <td className="px-3 py-2 text-right">{row.averageRating}</td>
                 <td className="px-3 py-2 text-right font-semibold">
@@ -399,14 +405,14 @@ export default async function StandingsPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ round?: string; category?: string }>;
+  searchParams: Promise<{ round?: string; category?: string; group?: string }>;
 }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
   const { id } = await params;
   await requireTournamentPage(id);
-  const { round: roundParam, category: categoryParam } = await searchParams;
+  const { round: roundParam, category: categoryParam, group: groupParam } = await searchParams;
 
   const tournament = await db.tournament.findUnique({
     where: { id },
@@ -499,6 +505,8 @@ export default async function StandingsPage({
     checkInEnabled: tournament.checkInEnabled,
   };
 
+  const wamView = isSystem(tournament.type, "WAM") ? await loadWamGroupView(id, groupParam) : null;
+
   if (completedRounds.length === 0) {
     return (
       <div>
@@ -506,6 +514,8 @@ export default async function StandingsPage({
         <div className="px-4 py-6 sm:px-6 lg:px-8 space-y-4">
           <h2 className="bg-h2">{ts("standings")}</h2>
           <SectionHelp text={th("standings.section")} />
+          <LiveStageTable tournamentId={id} surface="dashboard" />
+          {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
           <div className="bg-empty">
             <h3>{ts("noCompletedRounds")}</h3>
           </div>
@@ -641,14 +651,17 @@ export default async function StandingsPage({
         </div>
         <SectionHelp text={th("standings.section")} />
         {multiStage && (
-          <p className="bg-panel" style={{ fontSize: 12, padding: 8 }} data-testid="standings-first-stage-only">
+          <p className="bg-panel" style={{ fontSize: "0.75rem", padding: 8 }} data-testid="standings-first-stage-only">
             {ts("firstStageOnly")}
           </p>
         )}
 
+      <LiveStageTable tournamentId={id} surface="dashboard" />
+      {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
       {loaded.category === "wam" ? (
         <WamStandingsView
-          result={loaded.standings}
+          tournamentId={id}
+          result={{ ...loaded.standings, groups: inGroupOnShow(loaded.standings.groups, wamView, (g) => g.groupName) }}
           translations={{
             rank: individualTranslations.rank,
             name: individualTranslations.name,
@@ -854,6 +867,8 @@ async function IndividualStandingsView({
                     {row.name}
                   </Link>
                   {row.withdrawn && <span className="ml-2 text-xs text-muted-foreground">({translations.withdrawn})</span>}
+                  {/* The place in the whole table, also under a category filter. */}
+                  <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.playerId} place={standings.rows.findIndex((r) => r.playerId === row.playerId) + 1} />
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums">
                   {row.rating}
@@ -928,7 +943,7 @@ function KoStandingsView({
           {result.entries.map((entry) => (
             <tr key={entry.playerId} className="border-b">
               <td className="px-3 py-2">{entry.rank}</td>
-              <td className="px-3 py-2 font-medium whitespace-nowrap">{entry.playerName}</td>
+              <td className="px-3 py-2 font-medium whitespace-nowrap"><PlayerName id={entry.playerId} name={entry.playerName} /></td>
             </tr>
           ))}
         </tbody>
@@ -968,9 +983,11 @@ function KoTeamStandingsView({
 }
 
 async function WamStandingsView({
+  tournamentId,
   result,
   translations,
 }: {
+  tournamentId: string;
   result: WamStandingsResult;
   translations: {
     rank: string;
@@ -1030,12 +1047,13 @@ async function WamStandingsView({
                 </tr>
               </thead>
               <tbody>
-                {group.standings.rows.map((row) => (
+                {group.standings.rows.map((row, i) => (
                   <tr key={row.playerId} className={withdrawnRowClass("border-b", row.withdrawn)}>
                     <td className="px-3 py-2">{row.rank}</td>
                     <td className="px-3 py-2 font-medium whitespace-nowrap">
-                      {row.name}
+                      <PlayerName id={row.playerId} name={row.name} />
                       {row.withdrawn && <span className="ml-2 text-xs text-muted-foreground">({ts("withdrawn")})</span>}
+                      <StageMark surface="dashboard" tournamentId={tournamentId} entrantId={row.playerId} place={i + 1} />
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {row.rating}

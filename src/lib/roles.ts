@@ -11,16 +11,25 @@
  */
 
 /**
- * Does the role belong to the "manage tournaments" tier?
+ * The role of every ordinary account (docs/plans/one-account.md): one account
+ * plays in tournaments and runs its own. The stored value keeps its old name:
+ * installed offline apps and API clients read it. PLAYER and VIEWER are former
+ * values, no longer written (migration 20261231200000_one_account); a session
+ * issued before the migration may still carry them.
+ */
+export const ACCOUNT_ROLE = "ARBITER";
+
+const ACCOUNT_ROLES: ReadonlySet<string> = new Set([ACCOUNT_ROLE, "PLAYER", "VIEWER", "ADMIN", "SUPER_ADMIN"]);
+
+/**
+ * May the account create and run tournaments? Every account may. What it may
+ * do in one tournament comes from that tournament alone (its owner and
+ * collaborators, `requireTournamentAccess`), never from the account.
  *
- * Default-deny by design: an unknown or stale role string returns false.
- * VIEWER and PLAYER never manage; ARBITER, ADMIN, and SUPER_ADMIN do.
- *
- * Use this in API guards (`if (!canManageTournaments(role)) return 403`) and
- * in dashboard pages that show arbiter affordances.
+ * Default-deny: an unknown role string returns false.
  */
 export function canManageTournaments(role: string): boolean {
-  return role === "ADMIN" || role === "SUPER_ADMIN" || role === "ARBITER";
+  return ACCOUNT_ROLES.has(role);
 }
 
 /**

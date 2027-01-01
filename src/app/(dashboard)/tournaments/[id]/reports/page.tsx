@@ -28,7 +28,11 @@ export async function generateMetadata({
   };
 }
 import { isTeamTournament as _isTeamTournament } from "@/lib/tournament-types";
-import { isTeamTournament } from "@/lib/tournament-types";
+import { isSystem, isTeamTournament } from "@/lib/tournament-types";
+import { WamGroupBar } from "@/components/wam/group-bar";
+import { GroupTrees } from "@/components/wam/group-trees";
+import { isGroupKnockout } from "@/lib/wam/game-form";
+import { wamGroupView } from "@/lib/wam/group-view";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { parseLayoutColumns } from "@/lib/reports/layout";
 import { isCustomizable } from "@/lib/reports/column-defaults";
@@ -60,6 +64,7 @@ export default async function ReportsPage({
     bulk?: string;
     reports?: string;
     algorithm?: string;
+    group?: string;
   }>;
 }) {
   const session = await auth();
@@ -73,6 +78,7 @@ export default async function ReportsPage({
     bulk: bulkParam,
     reports: reportsParam,
     algorithm: algorithmParam,
+    group: groupParam,
   } = await searchParams;
 
   // The SUPER_ADMIN-only report (the DWZ engine test), by the database role.
@@ -159,6 +165,9 @@ export default async function ReportsPage({
   const isTeamReport = _isTeamTournament(tournament.type);
   const completedCount = completedRounds.length;
 
+  // WAM: the crosstable of one group (`?group=`), as in the pairings and the standings.
+  const wamView = isSystem(tournament.type, "WAM") && reportType === "crosstable" && bulkParam !== "true" ? wamGroupView(tournament.players, groupParam) : null;
+
   const ctx: ReportViewContext = {
     id,
     tournament,
@@ -169,6 +178,7 @@ export default async function ReportsPage({
     allPlayersForStats,
     viewerIsSuperAdmin,
     officialDwzAlgorithm: parseOfficialDwzAlgorithm(algorithmParam),
+    wamGroup: wamView?.selected ?? null,
   };
 
   return (
@@ -206,8 +216,11 @@ export default async function ReportsPage({
         leagueSeason={inLeagueSeason(tournament) || undefined}
       />
 
+      {wamView && <WamGroupBar view={wamView} tournamentId={id} knockout={isGroupKnockout(tournament)} />}
       {bulkParam === "true" && reportsParam ? (
         <BulkPrintContent reportsParam={reportsParam} ctx={ctx} />
+      ) : wamView && isGroupKnockout(tournament) ? (
+        <GroupTrees tournamentId={id} group={wamView.selected} />
       ) : (
         <>
           {getReportView(reportType)?.render(ctx, {

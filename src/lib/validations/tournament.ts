@@ -1,9 +1,12 @@
+import { isAccommodationsText } from "@/lib/accommodation/schema";
+import { isTiersText } from "@/lib/fees/tiers";
+import { REGISTRATION_FIELDS } from "@/lib/registration/requirements";
 import { z } from "zod";
 import { divisionLineupRulesSchema } from "./lineup-rules";
 import { isValidSquadRulesText } from "./league-squad-rules";
 import { contactEmail } from "./email";
 import { isEmptyOrParseableDateString, isEndBeforeStart } from "./date-string";
-import { isKnockoutSystem, isLeagueDivisionType, isSystem, isTeamSystem, TOURNAMENT_TYPES } from "@/lib/tournament-types";
+import { isKnockoutSystem, isLeagueDivisionType, isRoundRobinSystem, isSystem, isTeamSystem, TOURNAMENT_TYPES } from "@/lib/tournament-types";
 import { isValidTeamByeMatchPoints, matchPointValues, teamByeMatchPointChoices } from "@/lib/team/bye-points";
 import { rrModesFor, supportsDoubleElimination } from "@/lib/team/system-options";
 import { ROUND_ROBIN_LAST_ROUNDS, ROUND_ROBIN_RETURN_LEGS } from "@/lib/pairing/round-robin";
@@ -14,6 +17,7 @@ import { ENCOUNTER_DEFAULTS, ENCOUNTER_MODES, ENCOUNTER_SCORINGS, MAX_ENCOUNTER_
 import { ENCOUNTER_ISSUES, encounterIssues } from "@/lib/encounter/settings";
 import { ARMAGEDDON_SECONDS } from "@/lib/knockout/armageddon-bid";
 import { MAX_KO_GAMES, ROUND_GAMES_KEY } from "@/lib/knockout/round-games";
+import { MIN_PER_BRACKET } from "@/lib/knockout/split-start";
 
 // Date inputs arrive as strings (date / datetime-local inputs or API JSON) and
 // are converted with `new Date(...)` in toTournamentDbData. An unparseable
@@ -63,7 +67,14 @@ export const DIVISION_NUMBER_FIELDS = {
 /** Round key → games per match (src/lib/knockout/round-games.ts). */
 export const koRoundGamesSchema = z.record(z.string().regex(ROUND_GAMES_KEY), z.number().int().min(1).max(MAX_KO_GAMES));
 
+/** Players starting in one bracket of a double elimination; null = half of the field. */
+const startCountSchema = z.number().int().min(MIN_PER_BRACKET).max(500).nullable().optional();
+
 /** The points of a won / drawn / lost game or encounter, in half points. */
+/** Cycles of a round robin (`replays`) and the rounds they may make: technical bounds, no rule of the format. */
+export const MAX_CYCLES = 1000;
+const MAX_ROUND_ROBIN_ROUNDS = 1_000_000;
+
 const encounterPoints = z.number().min(0).max(99).multipleOf(0.5).optional();
 const leagueMatchPoints = z.number().min(-10).max(10).multipleOf(0.5).nullable().optional();
 
@@ -121,7 +132,8 @@ export const tournamentFormObject = z.object({
     .optional()
     .or(z.literal("")),
   location: z.string().optional(),
-  rounds: z.number().int().min(1).max(99),
+  // More than 99 only for a round robin, whose number follows from its cycles (superRefine).
+  rounds: z.number().int().min(1).max(MAX_ROUND_ROBIN_ROUNDS),
   boardCount: z.number().int().min(1).max(99).optional(),
   dateFrom: z
     .string()
@@ -166,7 +178,8 @@ export const tournamentFormObject = z.object({
   // default 0).
   matchPointsForBye: z.number().int().min(0).max(99).optional(),
   rrSortOrder: z.enum(["rank", "rating", "random"]).optional(),
-  replays: z.number().int().min(1).max(4).optional(),
+  // No limit of the format; the bound keeps one request from filling the database.
+  replays: z.number().int().min(1).max(MAX_CYCLES).optional(),
   rrMode: z.enum(["standard", "scheveningen", "simultaneous", "manual"]).optional(),
   rrHostPlayerId: z.string().optional(),
   // The public slug rule shared with the event (./slug.ts, D5.5). A stored
@@ -206,6 +219,17 @@ export const tournamentFormObject = z.object({
   prizeRounding: z.enum(PRIZE_ROUNDINGS).optional(),
   registrationOpen: z.boolean().optional(),
   isInviteOnly: z.boolean().optional(),
+  // What a self-registration must state, and how many players fit
+  // (docs/plans/self-registration-v2.md). The arbiter's own entry is free.
+  registrationRequiredFields: z.array(z.enum(REGISTRATION_FIELDS)).max(REGISTRATION_FIELDS.length).optional(),
+  registrationMaxPlayers: z.number().int().min(1).max(10000).nullable().optional(),
+  // Entry fees, the organiser's address of the receipts, the venue's postal
+  // code and the hotels (docs/plans/waitlist-fees-nearby-hotels.md).
+  entryFeeAmount: z.number().min(0).max(100_000).multipleOf(0.01).nullable().optional(),
+  entryFeeTiers: z.string().max(8000).refine(isTiersText, { message: "Invalid entry fees" }).nullable().optional(),
+  organizerAddress: z.string().max(500).nullable().optional(),
+  postalCode: z.string().regex(/^\d{5}$/, { message: "Postal code: five digits" }).nullable().optional(),
+  accommodations: z.string().max(20_000).refine(isAccommodationsText, { message: "Invalid hotels" }).nullable().optional(),
   // Team tournaments only: captains may submit whole teams via the public
   // register page. Server routes additionally require registrationOpen and a
   // team tournament type — see docs/plans/team-captain-registration.md.
@@ -258,8 +282,13 @@ export const tournamentFormObject = z.object({
   // Black in the Armageddon (docs/plans/knockout-live-tree.md).
   koRoundGames: koRoundGamesSchema.nullable().optional(),
   koPlayAllGames: z.boolean().optional(),
-  // Double elimination: false = half of the field starts in the lower bracket.
+  // Double elimination: false = part of the field starts in the lower bracket,
+  // as many as set below (both null: half and half).
   koAllStartUpper: z.boolean().optional(),
+  // WAM: a round robin or a small bracket in every group.
+  wamGameForm: z.enum(["ROUND_ROBIN", "KNOCKOUT"]).optional(),
+  koUpperStartCount: startCountSchema,
+  koLowerStartCount: startCountSchema,
   koArmageddonBidding: z.boolean().optional(),
   koArmageddonMaxSeconds: z.number().int().min(ARMAGEDDON_SECONDS.min).max(ARMAGEDDON_SECONDS.max).optional(),
   unratedHandling: z
@@ -532,6 +561,9 @@ export function refineTournamentForm(
       });
     }
   }
+  if (data.rounds > 99 && !isRoundRobinSystem(data.type)) {
+    ctx.addIssue({ code: "custom", path: ["rounds"], message: "Too big: expected number to be <=99" });
+  }
   // A mirrored return leg (Phase 3) is the second cycle of a double round robin.
   if (data.scheduleReturnLeg === "mirrored" && (data.replays ?? 1) !== 2) {
     ctx.addIssue({
@@ -680,7 +712,14 @@ export const tournamentDefaults: TournamentFormValues = {
   prizeSplitMethod: "HORT",
   prizeDoublePrizes: "NONE",
   prizeRounding: "CENT",
-  registrationOpen: false,
+  registrationOpen: true,
+  registrationRequiredFields: [],
+  registrationMaxPlayers: null,
+  entryFeeAmount: null,
+  entryFeeTiers: null,
+  organizerAddress: null,
+  postalCode: null,
+  accommodations: null,
   isInviteOnly: false,
   allowTeamRegistration: false,
   isSchoolTournament: false,
@@ -703,6 +742,9 @@ export const tournamentDefaults: TournamentFormValues = {
   koTiebreakArmageddonBlackTime: "4+0",
   koPlayAllGames: false,
   koAllStartUpper: true,
+  wamGameForm: "ROUND_ROBIN",
+  koUpperStartCount: null,
+  koLowerStartCount: null,
   koArmageddonBidding: false,
   koArmageddonMaxSeconds: 300,
   unratedHandling: "ESTIMATE_REQUIRED",

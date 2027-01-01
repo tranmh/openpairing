@@ -89,12 +89,12 @@ describe("MCP server via the SDK", () => {
   });
 
   it("forwards the caller's token", async () => {
-    const client = await connect("core", TOKENS.player);
+    const client = await connect("core", TOKENS.arbiterRead);
     const r = await client.callTool({ name: "get_my_profile", arguments: {} });
     expect(r.isError).toBeFalsy();
-    expect(callApi).toHaveBeenCalledWith(expect.objectContaining({ path: "/api/me/profile", auth: TOKENS.player }));
+    expect(callApi).toHaveBeenCalledWith(expect.objectContaining({ path: "/api/me/profile", auth: TOKENS.arbiterRead }));
     const who = await client.callTool({ name: "whoami", arguments: {} });
-    expect(JSON.parse(firstText(who))).toMatchObject({ role: "PLAYER", tokenId: "tok_player" });
+    expect(JSON.parse(firstText(who))).toMatchObject({ role: "ARBITER", tokenId: "tok_ar" });
   });
 
   it("maps a rate-limit hit to an error result", async () => {

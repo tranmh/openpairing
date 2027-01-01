@@ -1,5 +1,6 @@
 "use client";
 
+import { compareWamGroupNames } from "@/lib/wam/group-order";
 import { Tag } from "@/components/board-grid/tag";
 import {
   Select,
@@ -233,7 +234,7 @@ export function PairingsTable({
       list.push(pairing);
       grouped.set(group, list);
     }
-    const sortedGroups = Array.from(grouped.entries()).sort(([a], [b]) => a.localeCompare(b));
+    const sortedGroups = Array.from(grouped.entries()).sort(([a], [b]) => compareWamGroupNames(a, b));
 
     return (
       <div className="space-y-4">

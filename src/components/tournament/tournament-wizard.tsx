@@ -1,5 +1,6 @@
 "use client";
 
+import { wamGroupSize } from "@/lib/wam/group-size-solver";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -82,6 +83,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
    * classic value is reachable while `MULTI_STAGE_WIZARD_ENABLED` is false —
    * nothing renders the switch (Phase 9 does).
    */
+  const [moreStages, setMoreStages] = useState(false);
   const [mode, setMode] = useState<"classic" | "multiStage">("classic");
   const [stageDrafts, setStageDrafts] = useState<StageDraft[]>([]);
   const [stageIssues, setStageIssues] = useState<BuilderIssue[]>([]);
@@ -145,7 +147,9 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
     setType(typ);
     // Smart default: team events need a board count > 1 to be meaningful;
     // seed one the first time a team type is chosen (DB default is 1).
-    if (isTeamTournament(typ) && !watch("boardCount")) {
+    if (isSystem(typ, "WAM")) {
+      setValue("boardCount", wamGroupSize(watch("boardCount")));
+    } else if (isTeamTournament(typ) && !watch("boardCount")) {
       setValue("boardCount", 4);
     }
     // Team knockout is single-elimination only, a team round robin standard
@@ -288,7 +292,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
         }
       }
 
-      router.push(`/tournaments/${tournamentId}`);
+      router.push(`/tournaments/${tournamentId}${moreStages ? "/stages" : ""}`);
       router.refresh();
     } catch {
       setLoading(false);
@@ -314,7 +318,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
   }
 
   const errMsg = (msg?: string) =>
-    msg ? <p style={{ fontSize: 12, color: "var(--bg-err)" }}>{msg}</p> : null;
+    msg ? <p style={{ fontSize: "0.75rem", color: "var(--bg-err)" }}>{msg}</p> : null;
 
   const suggestion =
     typeof expected === "number" ? suggestRounds(type, expected) : null;
@@ -338,7 +342,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
         />
         <Link
           href="/tournaments/new/expert"
-          className="text-[13px] underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"
+          className="text-[0.8125rem] underline text-[var(--bg-muted)] hover:text-[var(--bg-ink)]"
         >
           {tw("expertMode")}
         </Link>
@@ -346,7 +350,7 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
 
       <div className="bg-form-card">
         <h2>{current.title}</h2>
-        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginTop: -4, marginBottom: 16 }}>
           {current.subtitle}
         </p>
 
@@ -357,6 +361,8 @@ export function TournamentWizard({ initialStep }: { initialStep?: StepKey }) {
             mode={mode}
             selectType={selectType}
             selectMultiStage={selectMultiStage}
+            moreStages={moreStages}
+            setMoreStages={setMoreStages}
           />
         )}
 

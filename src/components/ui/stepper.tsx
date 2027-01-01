@@ -48,7 +48,7 @@ export function Stepper({ steps, current, onStepClick, className }: StepperProps
         const indicator = (
           <span
             className={cn(
-              "flex size-6 shrink-0 items-center justify-center rounded-full border text-[12px] font-semibold transition-colors",
+              "flex size-6 shrink-0 items-center justify-center rounded-full border text-[0.75rem] font-semibold transition-colors",
               isActive
                 ? "border-[var(--bg-accent)] bg-[var(--bg-accent)] text-white"
                 : isComplete
@@ -63,7 +63,7 @@ export function Stepper({ steps, current, onStepClick, className }: StepperProps
         const label = (
           <span
             className={cn(
-              "text-[13px] whitespace-nowrap",
+              "text-[0.8125rem] whitespace-nowrap",
               isActive
                 ? "font-semibold text-[var(--bg-ink)]"
                 : "text-[var(--bg-muted)]",

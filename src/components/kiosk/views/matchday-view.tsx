@@ -18,7 +18,7 @@ import { renderStageRoundLabel } from "@/lib/stages/round-label";
 import { getScoreForBlack, getScoreForWhite } from "@/lib/tiebreak/score";
 import type { GameResult } from "@/generated/prisma/client";
 
-const HEAD_FS: React.CSSProperties = { fontSize: 12 };
+const HEAD_FS: React.CSSProperties = { fontSize: "0.75rem" };
 const BOARD_CELL: React.CSSProperties = { padding: "10px 14px" };
 const MUTED: React.CSSProperties = { color: "var(--bg-muted)" };
 
@@ -52,7 +52,7 @@ function PlayerCell({ player, empty }: { player: CardPlayer | null; empty: strin
     <span>
       {player.title && <span style={{ fontWeight: 600, marginRight: 6 }}>{player.title}</span>}
       {player.name}
-      {player.rating > 0 && <span style={{ ...MUTED, marginLeft: 8, fontSize: 15 }}>{player.rating}</span>}
+      {player.rating > 0 && <span style={{ ...MUTED, marginLeft: 8, fontSize: "0.9375rem" }}>{player.rating}</span>}
     </span>
   );
 }
@@ -74,7 +74,7 @@ function MatchDayCard({ card }: { card: MatchCard }) {
     >
       <h3
         id={headingId}
-        style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, fontSize: 22, fontWeight: 600, margin: "0 0 8px" }}
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, fontSize: "1.375rem", fontWeight: 600, margin: "0 0 8px" }}
       >
         <span>
           {card.home.name} <span style={{ ...MUTED, fontWeight: 400 }}>–</span> {card.away?.name ?? t("bye")}
@@ -84,7 +84,7 @@ function MatchDayCard({ card }: { card: MatchCard }) {
         </span>
       </h3>
       {(card.report || card.official) && (
-        <p style={{ fontSize: 16, margin: "0 0 8px" }} data-testid="kiosk-match-report-mark">
+        <p style={{ fontSize: "1rem", margin: "0 0 8px" }} data-testid="kiosk-match-report-mark">
           {card.report === "held" && t("resultAwaitingApproval")}
           {card.report === "unconfirmed" && t("resultUnconfirmed")}
           {card.report && card.official && " · "}
@@ -93,11 +93,11 @@ function MatchDayCard({ card }: { card: MatchCard }) {
       )}
       {/* League WTO port, phase 5 (SVW WTO § 8 (2)). */}
       {(card.struck || card.withdrawalForfeit) && (
-        <p style={{ fontSize: 16, margin: "0 0 8px" }} data-testid="kiosk-match-withdrawal">
+        <p style={{ fontSize: "1rem", margin: "0 0 8px" }} data-testid="kiosk-match-withdrawal">
           {card.struck ? t("matchStruck") : t("withdrawalForfeit")}
         </p>
       )}
-      <p data-testid="kiosk-match-facts" style={{ ...MUTED, fontSize: 15, margin: "0 0 10px" }}>
+      <p data-testid="kiosk-match-facts" style={{ ...MUTED, fontSize: "0.9375rem", margin: "0 0 10px" }}>
         {card.facts.at ? when(card.facts.at) : tm("noDate")}
         {card.facts.postponed && (
           <strong style={{ marginLeft: 10 }}>
@@ -112,22 +112,22 @@ function MatchDayCard({ card }: { card: MatchCard }) {
         )}
       </p>
       {card.facts.clubRemark && (
-        <p data-testid="kiosk-match-club-remark" style={{ fontSize: 15, margin: "0 0 10px" }}>
+        <p data-testid="kiosk-match-club-remark" style={{ fontSize: "0.9375rem", margin: "0 0 10px" }}>
           <span style={{ fontWeight: 600 }}>{t("clubRemark")}:</span> {card.facts.clubRemark}
         </p>
       )}
       {card.boards.length === 0 ? (
-        <p data-testid="kiosk-match-no-boards" style={{ ...MUTED, fontSize: 16, margin: 0 }}>
+        <p data-testid="kiosk-match-no-boards" style={{ ...MUTED, fontSize: "1rem", margin: 0 }}>
           {card.away ? t("lineupsPending") : t("bye")}
         </p>
       ) : (
         <>
           {!card.lineupsPublic && (
-            <p data-testid="kiosk-match-lineups-hidden" style={{ ...MUTED, fontSize: 15, margin: "0 0 8px" }}>
+            <p data-testid="kiosk-match-lineups-hidden" style={{ ...MUTED, fontSize: "0.9375rem", margin: "0 0 8px" }}>
               {t("lineupsNotPublic")}
             </p>
           )}
-          <table className="bg-table" style={{ fontSize: 18 }}>
+          <table className="bg-table" style={{ fontSize: "1.125rem" }}>
             <thead>
               <tr>
                 <th scope="col" style={{ ...HEAD_FS, width: 70 }}>{t("board")}</th>
@@ -155,10 +155,10 @@ function MatchDayCard({ card }: { card: MatchCard }) {
                         <>
                           {`${kioskPoints(b.homePoints)} : ${kioskPoints(b.awayPoints)}`}
                           {b.forfeit && (
-                            <span style={{ ...MUTED, display: "block", fontSize: 14, fontWeight: 400 }}>{t("forfeit")}</span>
+                            <span style={{ ...MUTED, display: "block", fontSize: "0.875rem", fontWeight: 400 }}>{t("forfeit")}</span>
                           )}
                           {played && (
-                            <span data-testid="kiosk-board-played" style={{ ...MUTED, display: "block", fontSize: 14, fontWeight: 400 }}>
+                            <span data-testid="kiosk-board-played" style={{ ...MUTED, display: "block", fontSize: "0.875rem", fontWeight: 400 }}>
                               {t("playedAs", { result: played })}
                             </span>
                           )}
@@ -183,13 +183,13 @@ export function KioskMatchDayView({ snapshot }: { snapshot: KioskMatchDaySnapsho
 
   if (snapshot.variant === "unsupported") {
     return (
-      <p data-testid="kiosk-matchday-unsupported" style={{ fontSize: 22, ...MUTED }}>
+      <p data-testid="kiosk-matchday-unsupported" style={{ fontSize: "1.375rem", ...MUTED }}>
         {t("matchDayUnsupported")}
       </p>
     );
   }
   if (snapshot.variant === "empty" || snapshot.matches.length === 0) {
-    return <p style={{ fontSize: 22, ...MUTED }}>{t("noPairingsYet")}</p>;
+    return <p style={{ fontSize: "1.375rem", ...MUTED }}>{t("noPairingsYet")}</p>;
   }
 
   const roundLabel = snapshot.stageRoundLabel
@@ -201,7 +201,7 @@ export function KioskMatchDayView({ snapshot }: { snapshot: KioskMatchDaySnapsho
 
   return (
     <div data-testid="kiosk-matchday" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <p style={{ fontSize: 14, ...MUTED, margin: 0, letterSpacing: ".08em" }}>
+      <p style={{ fontSize: "0.875rem", ...MUTED, margin: 0, letterSpacing: ".08em" }}>
         {roundLabel}
         {day && <> · {day}</>}
       </p>

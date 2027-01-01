@@ -72,7 +72,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, gap: 8, paddingInlineEnd: showStar ? 26 : 0 }}>
             <span
               style={{
-                fontSize: 10,
+                fontSize: "0.625rem",
                 letterSpacing: ".12em",
                 textTransform: "uppercase",
                 color: "var(--bg-accent)",
@@ -82,7 +82,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
             </span>
             <StatusBar status={tournament.status} live={tournament.live} />
           </div>
-          <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 600, lineHeight: 1.25 }}>
+          <h3 style={{ margin: "0 0 14px", fontSize: "0.9375rem", fontWeight: 600, lineHeight: 1.25 }}>
             {tournament.name}
           </h3>
           <div
@@ -90,7 +90,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: "10px 14px",
-              fontSize: 11,
+              fontSize: "0.6875rem",
               marginBottom: 14,
             }}
           >
@@ -106,7 +106,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
               alignItems: "center",
               paddingTop: 10,
               borderTop: "1px dashed var(--bg-rule)",
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".06em",
             }}
@@ -140,7 +140,7 @@ export function TournamentCard({ tournament, showStar = true }: TournamentCardPr
           style={{
             borderTop: "1px solid var(--bg-rule)",
             padding: "8px 24px",
-            fontSize: 11,
+            fontSize: "0.6875rem",
             color: "var(--bg-muted)",
           }}
         >
@@ -168,7 +168,7 @@ function Meta({ label, value }: { label: string; value: string }) {
       <div
         style={{
           color: "var(--bg-muted)",
-          fontSize: 9,
+          fontSize: "0.5625rem",
           letterSpacing: ".14em",
           textTransform: "uppercase",
           marginBottom: 3,

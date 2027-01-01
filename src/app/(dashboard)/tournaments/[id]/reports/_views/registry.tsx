@@ -144,8 +144,9 @@ export const REPORT_VIEWS: Record<ReportType, ReportViewDef> = {
 
   crosstable: {
     // A pipeline prints one table per score stage (src/lib/reports/stage-scopes.ts).
-    render: ({ id, tournament, tournamentInfo, isTeam }) => (
+    render: ({ id, tournament, tournamentInfo, isTeam, wamGroup }) => (
       <CrosstableView
+        group={wamGroup}
         tournament={tournamentInfo}
         tournamentId={id}
         isTeam={isTeam}

@@ -157,7 +157,7 @@ function CheckInStat({
       <div className="bg-panel-pad">
         <div
           style={{
-            fontSize: 10,
+            fontSize: "0.625rem",
             color: "var(--bg-muted)",
             letterSpacing: ".14em",
             textTransform: "uppercase",
@@ -165,7 +165,7 @@ function CheckInStat({
         >
           {label}
         </div>
-        <div style={{ fontSize: 30, fontWeight: 600, marginTop: 6 }}>{value}</div>
+        <div style={{ fontSize: "1.875rem", fontWeight: 600, marginTop: 6 }}>{value}</div>
       </div>
     </div>
   );

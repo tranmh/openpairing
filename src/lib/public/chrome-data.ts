@@ -4,6 +4,7 @@
  * re-implementing the breadcrumb / owner-check logic five times.
  */
 import { db } from "@/lib/db";
+import { hasPublishedGames } from "@/lib/score-sheets/store";
 import { auth } from "@/lib/auth";
 import { loadLiveTournamentIds } from "@/lib/public/load-live";
 import { resolvePublicTournament } from "@/lib/public/resolve-tournament";
@@ -62,11 +63,11 @@ export async function loadChromeData(slugOrId: string) {
           where: { tournamentId: tournament.id, status: "COMPLETED" },
         });
 
-  // Drives the Games tab — shown once any broadcast game exists.
+  // Drives the Games tab — shown once any broadcast game or a confirmed score sheet exists.
   const hasBroadcastGames =
     (await db.broadcastGame.count({
       where: { round: { tournamentId: tournament.id } },
-    })) > 0;
+    })) > 0 || (await hasPublishedGames(tournament.id));
 
   const live =
     tournament.status === "IN_PROGRESS" && (await loadLiveTournamentIds([tournament.id])).has(tournament.id);

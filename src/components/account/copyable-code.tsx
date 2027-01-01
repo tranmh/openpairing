@@ -27,7 +27,7 @@ export function McpConfigSnippet({ token }: { token?: string }) {
       <h2 id={titleId} style={{ margin: "0 0 6px" }}>
         {t("mcpConfigTitle")}
       </h2>
-      <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 8px" }}>
+      <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 8px" }}>
         {token ? t("mcpConfigHelpWithToken") : t("mcpConfigHelp")}
       </p>
       <CopyableCode value={snippet} copyLabel={t("copyConfig")} testId="mcp-config-snippet" multiline />

@@ -66,7 +66,7 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
         </span>
       </h2>
       <div style={{ border: "1px solid var(--bg-rule)", overflow: "auto" }}>
-        <table className="bg-table" style={{ fontSize: 13 }}>
+        <table className="bg-table" style={{ fontSize: "0.8125rem" }}>
           <thead>
             <tr>
               <th scope="col" className="rank">{ts("rank")}</th>
@@ -98,7 +98,7 @@ export async function DivisionTableView({ table, basePath }: { table: DivisionTa
                   <Link href={`${basePath}/teams/${row.teamId}`} className="hover:underline">
                     {row.name}
                   </Link>
-                  {row.withdrawn && <span style={{ marginLeft: 8, fontSize: 11, color: "var(--bg-muted)" }}>({ts("withdrawn")})</span>}
+                  {row.withdrawn && <span style={{ marginLeft: 8, fontSize: "0.6875rem", color: "var(--bg-muted)" }}>({ts("withdrawn")})</span>}
                 </th>
                 {table.crosstable &&
                   (row.cells ?? []).map((cell, c) => (

@@ -570,17 +570,8 @@ test.describe("DWZ Export — KO tiebreak rounds are excluded", () => {
       { pairingId: r1Real[1].id, result: "WHITE_WIN" },
     ]);
 
-    // Advancing creates an ARMAGEDDON tiebreak round for the tied match.
-    const res = await driver.rawRequest(
-      "POST",
-      `/api/tournaments/${tournament.id}/rounds`,
-    );
-    expect(res.status).toBe(201);
-    const body = res.body as {
-      roundNumber: number;
-      koTiebreakStage?: string | null;
-    };
-    expect(body.koTiebreakStage).toBe("ARMAGEDDON");
+    // The ARMAGEDDON tiebreak round of the tied match is created with the last result.
+    const body = { roundNumber: 2 };
 
     // Complete the tiebreak round (single Armageddon game, decisive).
     const tbRound = await driver.getRound(tournament.id, body.roundNumber);

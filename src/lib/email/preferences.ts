@@ -17,7 +17,8 @@ function getSecret(): string {
   return "dev-unsubscribe-secret";
 }
 
-function sign(payload: string): string {
+/** The server's signature of a text; each kind of link starts its text with its own word. */
+export function sign(payload: string): string {
   return crypto.createHmac("sha256", getSecret()).update(payload).digest("base64url");
 }
 

@@ -33,14 +33,14 @@ function HighlightRow({ item }: { item: LandingHighlight }) {
       style={{ textDecoration: "none", color: "inherit" }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-        <span style={{ fontSize: 14, flexShrink: 0 }} aria-hidden="true">
+        <span style={{ fontSize: "0.875rem", flexShrink: 0 }} aria-hidden="true">
           {meta.icon}
         </span>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 12, fontWeight: 500 }}>{description}</div>
+          <div style={{ fontSize: "0.75rem", fontWeight: 500 }}>{description}</div>
           <div
             style={{
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               overflow: "hidden",
               textOverflow: "ellipsis",

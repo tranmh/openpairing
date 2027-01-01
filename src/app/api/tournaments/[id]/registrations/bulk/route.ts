@@ -16,6 +16,7 @@ import { createAutoBackup } from "@/lib/backup";
 import { ackSearchParams, parseAcknowledgements } from "@/lib/blocks/acks";
 import { revokeFideMode } from "@/lib/fide-mode";
 import { insertLateEntryByes, lockMissedRounds } from "@/lib/late-entry/apply";
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { nextStartingRank } from "@/lib/starting-rank";
 import { decideLateEntry } from "@/lib/late-entry/check";
 import { loadLateEntryContext, type LateEntryContext } from "@/lib/late-entry/context";
@@ -130,6 +131,7 @@ export const POST = route<Params>(
           tx,
           envelope.userId,
           reg.email,
+          envelope.addressUnverified,
         );
 
         const created = await tx.player.create({
@@ -139,6 +141,7 @@ export const POST = route<Params>(
             startingRank,
             roundsExist: roundsExist > 0,
             email: reg.email,
+            fee: reg,
           }),
         });
 
@@ -221,6 +224,7 @@ export const POST = route<Params>(
         where: { id: { in: registrations.map((r) => r.id) } },
         data: { status: "REJECTED", rejectionNote },
       });
+      await fillFreedPlaces(id);
 
       for (const reg of registrations) {
         const playerData = reg.playerData as Record<string, unknown>;

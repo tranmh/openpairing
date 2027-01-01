@@ -174,7 +174,7 @@ export function QuickResults({ enabled, severalGames = false, children }: { enab
       }}
     >
       {enabled && (
-        <div className="print:hidden" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8, fontSize: 12, color: "var(--bg-muted)" }}>
+        <div className="print:hidden" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 8, fontSize: "0.75rem", color: "var(--bg-muted)" }}>
           <span>{t("quickEntry.hint")}</span>
           {severalGames && (
             <span role="group" aria-label={t("quickEntry.order")} style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>

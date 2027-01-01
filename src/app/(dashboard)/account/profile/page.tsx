@@ -181,14 +181,14 @@ export default async function AccountProfilePage() {
             <p
               style={{
                 color: "var(--bg-muted)",
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 margin: "0 0 12px",
               }}
             >
               {tPlayerProfile("unclaimedLinkedPlayersHint")}
             </p>
             {unclaimedLinkedPlayers.length === 0 ? (
-              <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: 0 }}>
+              <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: 0 }}>
                 {tPlayerProfile("unclaimedNone")}
               </p>
             ) : (
@@ -199,7 +199,7 @@ export default async function AccountProfilePage() {
                       <div style={{ fontWeight: 500 }}>{g.name}</div>
                       <div
                         style={{
-                          fontSize: 11,
+                          fontSize: "0.6875rem",
                           color: "var(--bg-muted)",
                           marginTop: 2,
                         }}
@@ -236,7 +236,7 @@ export default async function AccountProfilePage() {
             </div>
             <div className="bg-stat-row">
               <span className="k">{t("slugHeading")}</span>
-              <span className="v" style={{ fontFamily: "var(--bg-mono)", fontSize: 12 }}>
+              <span className="v" style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem" }}>
                 {user.publicSlug ?? "—"}
               </span>
             </div>

@@ -1,3 +1,4 @@
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { applyLeagueDefaultsTx } from "@/lib/league/league-defaults";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -342,6 +343,8 @@ export async function updateSettings({ id, body, authResult, tE, tApi }: PutActi
   });
 
   if (completedNow) fireTournamentCompleted(id);
+  // More places or a later deadline: the waiting list moves up.
+  if (validated.registrationMaxPlayers !== undefined || validated.registrationDeadline !== undefined || validated.registrationOpen !== undefined) await fillFreedPlaces(id);
   // "Play every game" switched over: an open bracket round may be complete now, or open again.
   if (currentTournament && validated.koPlayAllGames !== undefined && validated.koPlayAllGames !== currentTournament.koPlayAllGames) await refreshKoRounds(id);
 

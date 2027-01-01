@@ -302,7 +302,7 @@ describe("PUT /schedule — one date per round, never past the last round", () =
     expect(tx.roundSchedule.upsert).toHaveBeenCalledWith({
       where: { tournamentId_roundNumber: { tournamentId: "t1", roundNumber: 2 } },
       create: { tournamentId: "t1", roundNumber: 2, dateTime: new Date(other) },
-      update: { dateTime: new Date(other) },
+      update: { dateTime: new Date(other), pausedAt: null },
     });
   });
 });

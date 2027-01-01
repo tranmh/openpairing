@@ -99,11 +99,11 @@ describe("getTournamentAccessBatch ≡ getTournamentAccess", () => {
 
   it("the ARBITER mix covers every access tier (non-vacuous)", async () => {
     const batch = await getTournamentAccessBatch(ids());
-    expect([...batch.values()].map((a) => (a as { access: string } | null)?.access)).toEqual([
+    expect([...batch.values()].map((a) => (a as { access: string } | null)?.access ?? null)).toEqual([
       "OWNER",
       "FULL",
       "OPERATIONS",
-      "READ_ONLY",
+      null,
     ]);
   });
 
@@ -131,9 +131,9 @@ describe("getTournamentAccessBatch ≡ getTournamentAccess", () => {
   });
 
   it("ownership comes from the DB, never from the caller (ids only)", async () => {
-    // A foreign tournament stays READ_ONLY however the caller names it.
+    // A foreign tournament stays closed however the caller names it.
     const batch = await getTournamentAccessBatch(["foreign"]);
-    expect(batch.get("foreign")).toMatchObject({ access: "READ_ONLY" });
+    expect(batch.get("foreign")).toBeNull();
     // The signature only takes ids — a { id, createdById } row is rejected.
     // @ts-expect-error caller-supplied ownership is not accepted
     void getTournamentAccessBatch([{ id: "foreign", createdById: ME }]);

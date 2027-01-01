@@ -117,7 +117,7 @@ export const contentFr: HelpContent = {
             "Dans le portail, vous voyez vos appariements, vos résultats et votre classement actuel. Restez informé tout au long du tournoi.",
         },
         {
-          title: "Compte joueur (PLAYER)",
+          title: "Compte joueur",
           content:
             "L'inscription à un tournoi crée automatiquement pour vous un compte PLAYER sans mot de passe. Connectez-vous sur /login avec un magic link envoyé à votre e-mail — aucun mot de passe et aucune étape d'inscription séparée.",
           badges: ["Passwordless"],
@@ -1151,7 +1151,7 @@ export const contentFr: HelpContent = {
           title: "Créer l'enchaînement d'étapes dans l'assistant",
           content:
             "L'étape « type » de l'assistant propose une carte « Multi-étapes ». Le constructeur d'étapes apparaît alors : une carte par étape avec le nom, le système, le nombre de rondes et un bloc de configuration repliable, réorganisables par glisser-déposer. Chaque carte sauf la dernière porte une bande de transition ; la dernière est marquée comme classement final.",
-          badges: ["Wizard", "Drag and drop"],
+          badges: ["Wizard"],
         },
         {
           title: "Modèles",
@@ -1490,12 +1490,6 @@ export const contentFr: HelpContent = {
       title: "Plus d'outils pour le jour du tournoi",
       items: [
         {
-          title: "Lire les tournois d'autres arbitres",
-          content:
-            "En tant qu'arbitre, vous pouvez lire chaque tournoi sur la plateforme: aperçu, joueurs, équipes, paires, classements, rapports et paramètres sous forme de surface en visualisation seule, ainsi que les exportations de données TRF, DWZ et Excel. Les zones contenant des données personnelles ou sensibles restent masquées: journal d'activité, liste de collaborateurs, sauvegardes, inscriptions, check-ins, médias et litiges. Vous ne pouvez rien changer – cela nécessite une appropriation ou une collaboration.",
-          badges: ["Read-only"],
-        },
-        {
           title: "Tableau de bord d'enregistrement & QR",
           content:
             "Quand le pointage est activé, le tableau de bord compte les joueurs pointés, en attente et au total, et affiche la méthode de chaque pointage. « Scanner le code QR » pointe les joueurs via la caméra (les codes sont signés et vérifiés côté serveur). « Marquer les absents comme inactifs » rend inactifs en une seule fois tous les joueurs non pointés, afin qu'ils ne soient pas appariés.",
@@ -1565,7 +1559,7 @@ export const contentFr: HelpContent = {
           title: "Rôles et autorisations",
           content:
             "Cinq rôles, du plus bas au plus haut niveau d'accès : VIEWER (réservé à un futur rôle en lecture seule accordé par l'arbitre ; ne peut pas être attribué dans cette version). PLAYER (ses propres données joueur + accès en lecture ; peut détenir plusieurs fiches joueur liées pour le compte d'enfants ou de protégés). ARBITER (ses propres tournois + collaborations acceptées). ADMIN (tous les tournois/événements/listes de classement, gestion des utilisateurs pour les rôles non-admin). SUPER_ADMIN (tout ce qui précède, plus la promotion d'autres utilisateurs vers le niveau admin, l'accès à /api/admin/system et les jobs destructifs comme le backup-purge). Seul un SUPER_ADMIN existant peut accorder ADMIN ou SUPER_ADMIN.",
-          badges: ["VIEWER", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"],
+          badges: ["ADMIN", "SUPER_ADMIN"],
         },
       ],
     },

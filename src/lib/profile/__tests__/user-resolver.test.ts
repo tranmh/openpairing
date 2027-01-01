@@ -41,7 +41,7 @@ describe("findOrCreatePlayerUser", () => {
     expect(dbMock.user.create).not.toHaveBeenCalled();
   });
 
-  it("creates a new PLAYER User when email is unknown", async () => {
+  it("creates a new ordinary account when email is unknown", async () => {
     dbMock.user.findUnique.mockResolvedValue(null);
     dbMock.user.create.mockResolvedValue({
       id: "u-new",
@@ -54,7 +54,7 @@ describe("findOrCreatePlayerUser", () => {
       expect.objectContaining({
         data: expect.objectContaining({
           email: "anna@x.com",
-          role: "PLAYER",
+          role: "ARBITER",
         }),
       })
     );

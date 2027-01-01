@@ -43,6 +43,7 @@ describe("offline seams", () => {
         "src/app/download/file/[name]/route.ts",
         "src/app/download/page.tsx",
         "src/app/layout.tsx",
+        "src/app/public/clubs/page.tsx",
         "src/components/league/public/online-only.tsx",
         "src/components/nav/navbar.tsx",
         "src/instrumentation.ts",

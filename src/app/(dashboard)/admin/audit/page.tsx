@@ -104,13 +104,13 @@ export default async function AdminAuditPage({
                   <td style={{ fontWeight: 500 }}>{tEvents(ev.type)}</td>
                   <td
                     className="num"
-                    style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                    style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   >
                     {ev.actorEmail}
                   </td>
                   <td
                     className="num"
-                    style={{ color: "var(--bg-muted)", fontSize: 12 }}
+                    style={{ color: "var(--bg-muted)", fontSize: "0.75rem" }}
                   >
                     {ev.targetEmail ?? "—"}
                   </td>
@@ -132,7 +132,7 @@ export default async function AdminAuditPage({
             marginTop: 14,
           }}
         >
-          <span style={{ color: "var(--bg-muted)", fontSize: 13 }}>
+          <span style={{ color: "var(--bg-muted)", fontSize: "0.8125rem" }}>
             {tPagination("pageOf", { page, totalPages })}
           </span>
           {canPrev ? (

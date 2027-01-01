@@ -9,16 +9,19 @@ export function KoBracketPanel({
   bracket,
   tournamentId,
   onSelect,
+  players,
 }: {
   bracket: BracketView;
   tournamentId: string;
+  /** The sides are players, not teams. */
+  players: boolean;
   onSelect?: (match: MatchView) => void;
 }) {
   const t = useTranslations("pairing");
   return (
     <div className="bg-form-card ko-panel" style={{ marginBottom: 0 }}>
       {bracket.sections.length === 0 && <p style={{ color: "var(--bg-muted)" }}>{t("noPairings")}</p>}
-      <BracketTree bracket={bracket} tournamentId={tournamentId} onSelect={onSelect} />
+      <BracketTree bracket={bracket} tournamentId={tournamentId} onSelect={onSelect} players={players} />
     </div>
   );
 }

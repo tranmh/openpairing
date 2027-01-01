@@ -28,10 +28,10 @@ describe("safeRedirectPath", () => {
 });
 
 describe("roleHomePath", () => {
-  it("routes admins to /admin, players to /me, everyone else to /tournaments", () => {
+  it("routes admins to /admin, everyone else to /tournaments", () => {
     expect(roleHomePath("SUPER_ADMIN")).toBe("/admin");
     expect(roleHomePath("ADMIN")).toBe("/admin");
-    expect(roleHomePath("PLAYER")).toBe("/me");
+    expect(roleHomePath("PLAYER")).toBe("/tournaments");
     expect(roleHomePath("ARBITER")).toBe("/tournaments");
     expect(roleHomePath(undefined)).toBe("/tournaments");
   });
@@ -43,7 +43,7 @@ describe("postLoginPath", () => {
   });
 
   it("falls back to the role home when next is missing or unsafe", () => {
-    expect(postLoginPath("PLAYER", null)).toBe("/me");
+    expect(postLoginPath("ARBITER", null)).toBe("/tournaments");
     expect(postLoginPath("ADMIN", "https://evil.com")).toBe("/admin");
   });
 });

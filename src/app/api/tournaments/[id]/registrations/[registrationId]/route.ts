@@ -16,6 +16,7 @@ import { createAutoBackup } from "@/lib/backup";
 import { ackSearchParams, parseAcknowledgements } from "@/lib/blocks/acks";
 import { revokeFideMode } from "@/lib/fide-mode";
 import { insertLateEntryByes, lockMissedRounds, type MissedRoundChange } from "@/lib/late-entry/apply";
+import { fillFreedPlaces, noteWaitlist } from "@/lib/registration/waitlist";
 import { nextStartingRank } from "@/lib/starting-rank";
 import { decideLateEntry } from "@/lib/late-entry/check";
 import { loadLateEntryContext } from "@/lib/late-entry/context";
@@ -55,7 +56,8 @@ export const PATCH = route<Params>(
       );
     }
 
-    if (registration.status !== "PENDING") {
+    // An entry on the waiting list may be refused; its place comes from the list only.
+    if (registration.status !== "PENDING" && !(registration.status === "WAITLISTED" && status === "REJECTED")) {
       return NextResponse.json(
         { error: tApi("registrationAlreadyProcessed") },
         { status: 409 }
@@ -103,6 +105,7 @@ export const PATCH = route<Params>(
         db,
         envelope.userId,
         registration.email,
+        envelope.addressUnverified,
       );
 
       // Late entry (docs/plans/arbiter-flexibility.md, Phase 4): the missed
@@ -127,6 +130,7 @@ export const PATCH = route<Params>(
           startingRank,
           roundsExist: roundsExist > 0,
           email: registration.email,
+          fee: registration,
         });
       let changes: MissedRoundChange[] = [];
       const player =
@@ -206,15 +210,17 @@ export const PATCH = route<Params>(
     } else {
       await db.registration.update({
         where: { id: registrationId },
-        data: { status: "REJECTED", rejectionNote },
+        data: { status: "REJECTED", rejectionNote, waitlistPosition: null },
       });
+      if (registration.status === "WAITLISTED") await noteWaitlist(db, id, registration, "LEFT", authResult.session.user.name ?? "");
+      else await fillFreedPlaces(id);
 
       await logAudit({
         tournamentId: id,
         actor: userActor(authResult.session),
         type: "REGISTRATION_REJECTED",
         entity: { type: "registration", id: registrationId },
-        before: { status: "PENDING" },
+        before: { status: registration.status },
         after: { status: "REJECTED" },
         meta: { rejectionNote: rejectionNote?.slice(0, 200) },
       });

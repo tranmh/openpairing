@@ -23,6 +23,7 @@
  *      e2e/tests/ui/tournaments/multi-stage.spec.ts
  */
 import type { Page } from "@playwright/test";
+import { MULTI_STAGE_WIZARD_ENABLED } from "../../../../src/components/tournament/multi-stage-flag";
 import { test, expect } from "../../../fixtures/base";
 import { PlayerBuilder } from "../../../data/player-builder";
 import { allDraws, allWhiteWins } from "../../../data/result-generators";
@@ -56,6 +57,8 @@ async function openBuilder(page: Page, name: string) {
 }
 
 test.describe("Multi-stage pipeline (UI)", () => {
+  // The wizard no longer offers the builder (docs/plans/follow-up-stages-and-wam-groups.md).
+  test.skip(!MULTI_STAGE_WIZARD_ENABLED, "MULTI_STAGE_WIZARD_ENABLED is off");
   test.skip(process.env.E2E_DRIVER !== "ui", "UI test requires E2E_DRIVER=ui");
 
   test("Swiss→KO: wizard preset → play qualifier → close stage → bracket opens", async ({

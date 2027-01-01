@@ -118,7 +118,7 @@ export const contentTr: HelpContent = {
           "content": "Portalda, eşlendirmelerinizi, sonuçlarınızı ve güncel puan tablosunu görebilirsiniz. Turnuva boyunca tarihe kadar kal."
         },
         {
-          "title": "Oyuncu Hesabı (PLAYER)",
+          "title": "Oyuncu Hesabı",
           "content": "Bir turnuva için kayıt otomatik olarak sizin için şifresiz bir PLAYER hesabı oluşturur. E-postanıza sihirli bir bağlantı ile /login'de oturum açın – şifre yok ve ayrı bir işaret adım atmıyor.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentTr: HelpContent = {
           "title": "Sihirbazda aşama dizisini oluşturma",
           "content": "Sihirbazın yazma adımı 'Çok aşamalı' bir kart sunar. Daha sonra aşama oluşturucu belirir: her aşama için ad, sistem, tur sayısı ve sürükleyip bırakarak yeniden düzenlenebilen daraltılabilir bir yapılandırma bloğu içeren bir kart. Sonuncusu dışındaki her kart bir geçiş şeridi taşır; sonuncusu son sıralama olarak rozetlidir.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentTr: HelpContent = {
       "title": "Turnuva Günü için Daha Fazla Araç",
       "items": [
         {
-          "title": "Diğer hakemlerin turnuvalarını okumak",
-          "content": "Bir hakem olarak platformdaki her turnuvayı okuyabilirsiniz - genel bakış, oyuncular, takımlar, eşleşmeler, sıralamalar, raporlar ve ayarların yanı sıra TRF, DWZ ve Excel veri aktarımlarını salt görüntülenebilir bir yüzey olarak okuyabilirsiniz. Kişisel veya hassas verilerin bulunduğu alanlar gizli kalır: etkinlik günlüğü, ortak çalışan listesi, yedeklemeler, kayıtlar, check-in'ler, medya ve anlaşmazlıklar. Sahiplik veya işbirliği gerektiren hiçbir şeyi değiştiremezsiniz.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Check-in paneli ve QR",
           "content": "Giriş etkinleştirildiğinde, kontrol paneli giriş yapmış, bekleyen ve toplam oyuncuları sayar ve giriş başına yöntemi gösterir. 'QR kodunu tara', oyuncuları kamera aracılığıyla kontrol eder (kodlar sunucu tarafında imzalanır ve doğrulanır). 'Devamsızları aktif değil olarak işaretle' seçeneği, check-in yapmayan her oyuncuyu tek seferde pasif olarak işaretler, böylece eşleştirilmezler.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentTr: HelpContent = {
           "title": "Roller ve İzinler",
           "content": "En düşükten en yükseğe beş rol: VIEWER (ileride hakemlerin verebileceği salt okunur bir rol için ayrılmıştır; bu sürümde atanamaz). PLAYER (kendi oyuncu verileri + okuma erişimi; çocuklar veya öğrenciler adına birden fazla bağlantılı oyuncu kaydı tutabilir). ARBITER (kendi turnuvaları + kabul edilmiş ortak çalışmalar). ADMIN (tüm turnuvalar/etkinlikler/reyting listeleri, yönetici kademesi dışındaki roller için kullanıcı yönetimi). SUPER_ADMIN (yukarıdakilerin tümü, ayrıca başkalarını yönetici kademesine yükseltme, /api/admin/system erişimi ve backup-purge gibi yıkıcı işler). ADMIN veya SUPER_ADMIN rolünü yalnızca mevcut bir SUPER_ADMIN verebilir.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

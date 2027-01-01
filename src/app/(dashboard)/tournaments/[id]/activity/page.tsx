@@ -90,7 +90,7 @@ export default async function TournamentActivityPage({
         <h2 className="bg-h2" style={{ marginBottom: 6 }}>
           {t("title")}
         </h2>
-        <p style={{ fontSize: 13, color: "var(--bg-muted)", marginBottom: 18 }}>
+        <p style={{ fontSize: "0.8125rem", color: "var(--bg-muted)", marginBottom: 18 }}>
           {t("subtitle")}
         </p>
         <AuditTable tournamentId={id} canExportCsv={access.access === "OWNER"} />

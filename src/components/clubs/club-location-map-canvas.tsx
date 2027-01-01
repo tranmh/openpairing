@@ -37,7 +37,7 @@ export function ClubLocationMapCanvas({
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
-      <Marker position={[latitude, longitude]} icon={icon}>
+      <Marker position={[latitude, longitude]} title={name} icon={icon}>
         <Popup>
           <strong>{name}</strong>
         </Popup>

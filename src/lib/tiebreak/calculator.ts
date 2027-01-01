@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { effectiveRating, resolveStartRating } from "@/lib/pairing/rating-snapshot";
 import { getPlayerRating } from "@/lib/pairing/converter";
 import { ENCOUNTER_SELECT, encounterConfigOf, isSwissRound } from "@/lib/encounter/config";
+import { LIVE_ROUND_STATUS, liveRounds } from "@/lib/standings/live-rounds";
 import { buildContext } from "./context";
 import { resolveCreditCutoffs, SCHEDULED_ROUND_INCLUDE, toCreditRound } from "./withdrawal-cutoffs";
 import { tiebreakRegistry } from "./registry";
@@ -68,6 +69,8 @@ export async function calculateStandings(
   tournamentId: string,
   upToRound?: number,
   scope?: StandingsScope,
+  /** `live`: with the results of rounds not completed yet (`standings/live-rounds.ts`). */
+  options: { live?: boolean } = {},
 ): Promise<StandingsResult> {
   // 1. Load tournament settings
   const tournament = await db.tournament.findUnique({
@@ -115,7 +118,7 @@ export async function calculateStandings(
   // 3. Load completed rounds up to selected round
   const whereClause: Record<string, unknown> = {
     tournamentId,
-    status: "COMPLETED",
+    status: options.live ? LIVE_ROUND_STATUS : "COMPLETED",
   };
   if (upToRound !== undefined) {
     whereClause.roundNumber = { lte: upToRound };
@@ -123,7 +126,7 @@ export async function calculateStandings(
   if (scope?.stageId) {
     whereClause.stageId = scope.stageId;
   }
-  const dbRounds = await db.round.findMany({
+  const readRounds = await db.round.findMany({
     where: whereClause,
     orderBy: { roundNumber: "asc" },
     include: {
@@ -138,6 +141,8 @@ export async function calculateStandings(
       },
     },
   });
+
+  const dbRounds = options.live ? liveRounds(readRounds) : readRounds;
 
   // 4. Load tiebreak config
   const tiebreakConfigs = await db.tiebreakConfig.findMany({

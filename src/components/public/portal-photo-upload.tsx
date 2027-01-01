@@ -39,11 +39,11 @@ export function PortalPhotoUpload({ slugOrId }: { slugOrId: string }) {
 
   return (
     <section style={{ marginTop: 24 }}>
-      <h2 style={{ fontSize: 16, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
+      <h2 style={{ fontSize: "1rem", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8 }}>
         <Camera className="h-4 w-4" />
         {t("addPhotos")}
       </h2>
-      <p style={{ color: "var(--bg-muted)", fontSize: 13, margin: "0 0 10px" }}>
+      <p style={{ color: "var(--bg-muted)", fontSize: "0.8125rem", margin: "0 0 10px" }}>
         {t("portalUploadHelp")}
       </p>
       <input

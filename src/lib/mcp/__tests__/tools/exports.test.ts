@@ -80,7 +80,7 @@ describe("exports tool definitions", () => {
 });
 
 describe("tier gating", () => {
-  it("read tools: arbiter READ passes, PLAYER and anonymous do not", () => {
+  it("read tools: arbiter READ passes, an unknown role and anonymous do not", () => {
     for (const name of ["export_trf", "export_swt", "export_excel", "export_backup", "list_backups", "get_backup"]) {
       expect(requireToolAccess({ auth: TOKENS.arbiterRead }, tool(name)), name).toBeNull();
       expect(tierFailure(TOKENS.player, tool(name).tier)).toBe("FORBIDDEN");

@@ -118,7 +118,7 @@ export const contentDa: HelpContent = {
           "content": "I portalen kan du se dine parringer, resultater og nuværende stående. Hold dig opdateret i hele turneringen."
         },
         {
-          "title": "Spillerkonto (PLAYER)",
+          "title": "Spillerkonto",
           "content": "Registrering af en turnering skaber automatisk en password PLAYER konto for dig. Log ind på / login med et magisk link til din e-mail - ingen adgangskode og ingen separat sign-up trin.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentDa: HelpContent = {
           "title": "Opsætning af forløbet i guiden",
           "content": "Guidens typetrin tilbyder et 'Multi-stage'-kort. Scenebyggeren dukker derefter op: et kort pr. fase med navn, system, antal runder og en sammenklappelig konfigurationsblok, der kan omarrangeres ved at trække og slippe. Hvert kort undtagen det sidste har en overgangsstrimmel; den sidste er mærket som den endelige placering.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentDa: HelpContent = {
       "title": "Flere værktøjer til turneringsdagen",
       "items": [
         {
-          "title": "Læseadgang til andre dommeres turneringer",
-          "content": "Som dommer kan du læse hver turnering på platformen - oversigt, spillere, hold, parringer, stillinger, rapporter og indstillingerne som en visningsoverflade plus TRF, DWZ og Excel dataeksport. Områder med personlige eller følsomme data forbliver skjult: aktivitetslog, samarbejdsliste, sikkerhedskopier, registreringer, check-ins, medier og tvister. Du kan ikke ændre noget - det kræver ejerskab eller et samarbejde.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Check-in-oversigt og QR",
           "content": "Når check-in er aktiveret, tæller dashboardet indtjekkede, ventende og samlede spillere og viser metoden pr. 'Scan QR-kode' tjekker spillere ind gennem kameraet (koderne er signeret og verificeret på serversiden). 'Mark fraværende som inaktiv' markerer alle spillere, der ikke har tjekket ind, som inaktive på én gang, så de ikke er parret.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentDa: HelpContent = {
           "title": "Roller og rettigheder",
           "content": "Fem roller, laveste til højeste adgang: VIRWER (forbeholdt en fremtidig arbiter-ydet read- only rolle; kan ikke tildeles i denne udgivelse). PLAYER (egen spiller data + læse adgang; kan holde flere forbundne spiller rækker på vegne af børn eller praktikanter). ARBITER (egne turneringer + accepterede samarbejder). ADMIN (alle turneringer / arrangementer / rating- lister, brugerstyring for ikke-admin- tier roller). SUPER _ ADMIN (alt ovenfor, plus fremme andre ind i admin niveau, adgang til / api / admin / system, og destruktive job som backup- udrensning). Kun en eksisterende SUPER _ ADMIN kan give ADMIN eller SUPER _ ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

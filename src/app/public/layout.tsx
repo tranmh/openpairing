@@ -7,7 +7,7 @@ export default function PublicLayout({
 }) {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar variant="public" />
+      <Navbar />
       {children}
     </div>
   );

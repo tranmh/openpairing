@@ -44,9 +44,9 @@ describe("canManageTournaments", () => {
     expect(canManageTournaments("ARBITER")).toBe(true);
   });
 
-  test("returns false for PLAYER and VIEWER", () => {
-    expect(canManageTournaments("PLAYER")).toBe(false);
-    expect(canManageTournaments("VIEWER")).toBe(false);
+  test("returns true for the former PLAYER and VIEWER: one kind of account", () => {
+    expect(canManageTournaments("PLAYER")).toBe(true);
+    expect(canManageTournaments("VIEWER")).toBe(true);
   });
 
   test("returns false for unknown roles and the empty string", () => {
@@ -72,19 +72,17 @@ describe("checkOwnership", () => {
     expect(checkOwnership("ARBITER", "user-1", "user-2")).toBe(false);
   });
 
-  test("PLAYER cannot access any tournament for mutations", () => {
-    expect(checkOwnership("PLAYER", "user-1", "user-1")).toBe(false);
-  });
-
-  test("VIEWER cannot access any tournament for mutations", () => {
-    expect(checkOwnership("VIEWER", "user-1", "user-1")).toBe(false);
-    expect(checkOwnership("VIEWER", "user-1", "user-2")).toBe(false);
+  test("a former PLAYER or VIEWER account: its own tournament, no other", () => {
+    for (const role of ["PLAYER", "VIEWER"]) {
+      expect(checkOwnership(role, "user-1", "user-1")).toBe(true);
+      expect(checkOwnership(role, "user-1", "user-2")).toBe(false);
+    }
   });
 
   test("unknown role has no access (default-deny)", () => {
     expect(checkOwnership("UNKNOWN_ROLE", "user-1", "user-2")).toBe(false);
     // Unknown role does NOT get an implicit ownership override, even when
-    // the IDs match: VIEWER must not slip through via a stale token.
+    // the IDs match.
     expect(checkOwnership("UNKNOWN_ROLE", "user-1", "user-1")).toBe(false);
   });
 
@@ -98,16 +96,9 @@ describe("checkTournamentPermission", () => {
     vi.clearAllMocks();
   });
 
-  test("PLAYER always returns null", async () => {
-    const result = await checkTournamentPermission("PLAYER", "user-1", "t-1", "user-1");
-    expect(result).toBeNull();
+  test("unknown role always returns null", async () => {
+    expect(await checkTournamentPermission("UNKNOWN", "user-1", "t-1", "user-1")).toBeNull();
     // Should not even check the collaborator table
-    expect(db.tournamentCollaborator.findUnique).not.toHaveBeenCalled();
-  });
-
-  test("VIEWER always returns null (mirrors PLAYER until the read-only flow ships)", async () => {
-    const result = await checkTournamentPermission("VIEWER", "user-1", "t-1", "user-1");
-    expect(result).toBeNull();
     expect(db.tournamentCollaborator.findUnique).not.toHaveBeenCalled();
   });
 
@@ -210,15 +201,15 @@ describe("checkTournamentReadAccess", () => {
     expect(result).toBe("OPERATIONS");
   });
 
-  test("foreign ARBITER (no collaborator row) returns READ_ONLY", async () => {
+  test("an account without a grant on the tournament returns null", async () => {
     vi.mocked(db.tournamentCollaborator.findUnique).mockResolvedValue(null);
 
     const result = await checkTournamentReadAccess("ARBITER", "user-3", "t-1", "user-1");
-    expect(result).toBe("READ_ONLY");
+    expect(result).toBeNull();
     expect(db.tournamentCollaborator.findUnique).toHaveBeenCalledTimes(1);
   });
 
-  test.each([["PLAYER"], ["VIEWER"], ["UNKNOWN"], [""]])(
+  test.each([["UNKNOWN"], [""]])(
     "%s returns null and never queries the collaborator table",
     async (role) => {
       const result = await checkTournamentReadAccess(role, "user-1", "t-1", "user-2");
@@ -345,13 +336,13 @@ describe("requireTournamentAccess", () => {
     }
   });
 
-  test("returns 403 for PLAYER role", async () => {
+  test("returns 403 for an unknown role", async () => {
     vi.mocked(auth).mockResolvedValue({
-      user: { id: "user-1", role: "PLAYER" },
+      user: { id: "user-1", role: "UNKNOWN" },
       expires: "",
     } as never);
     vi.mocked(db.user.findUnique).mockResolvedValue({
-      id: "user-1", role: "PLAYER", email: "viewer@example.com", name: "Viewer",
+      id: "user-1", role: "UNKNOWN", email: "viewer@example.com", name: "Viewer",
     } as never);
 
     const result = await requireTournamentAccess("t-1");
@@ -360,23 +351,6 @@ describe("requireTournamentAccess", () => {
       expect(result.error).toHaveProperty("status", 403);
     }
     // Should not look up tournament for non-managers
-    expect(db.tournament.findUnique).not.toHaveBeenCalled();
-  });
-
-  test("returns 403 for VIEWER role", async () => {
-    vi.mocked(auth).mockResolvedValue({
-      user: { id: "user-1", role: "VIEWER" },
-      expires: "",
-    } as never);
-    vi.mocked(db.user.findUnique).mockResolvedValue({
-      id: "user-1", role: "VIEWER", email: "viewer@example.com", name: "Viewer",
-    } as never);
-
-    const result = await requireTournamentAccess("t-1");
-    expect("error" in result).toBe(true);
-    if ("error" in result) {
-      expect(result.error).toHaveProperty("status", 403);
-    }
     expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 
@@ -621,7 +595,7 @@ describe("requireTournamentReadAccess", () => {
     expect(db.tournament.findUnique).not.toHaveBeenCalled();
   });
 
-  test.each([["PLAYER"], ["VIEWER"]])("returns 403 for %s (read access is for the manage tier only)", async (role) => {
+  test.each([["UNKNOWN"]])("returns 403 for %s", async (role) => {
     vi.mocked(auth).mockResolvedValue({
       user: { id: "user-1", role },
       expires: "",
@@ -651,7 +625,7 @@ describe("requireTournamentReadAccess", () => {
     expect(result.error).toHaveProperty("status", 404);
   });
 
-  test("foreign ARBITER succeeds with access READ_ONLY", async () => {
+  test("REGRESSION: an account without a grant on the tournament gets 403", async () => {
     vi.mocked(auth).mockResolvedValue({
       user: { id: "user-2", role: "ARBITER" },
       expires: "",
@@ -665,10 +639,8 @@ describe("requireTournamentReadAccess", () => {
     vi.mocked(db.tournamentCollaborator.findUnique).mockResolvedValue(null);
 
     const result = await requireTournamentReadAccess("t-1");
-    if ("error" in result) throw new Error("expected success");
-    expect(result.access).toBe("READ_ONLY");
-    expect(result.tournament.id).toBe("t-1");
-    expect(result.session.user.id).toBe("user-2");
+    if (!("error" in result)) throw new Error("expected error");
+    expect(result.error).toHaveProperty("status", 403);
   });
 
   test("tournament creator gets access OWNER", async () => {
@@ -802,11 +774,11 @@ describe("assertEventAttachable", () => {
     expect(result).toBeNull();
   });
 
-  test("returns 403 for VIEWER even when ID matches owner (no manage rights)", async () => {
+  test("returns 403 for an unknown role even when the ID matches the owner", async () => {
     vi.mocked(db.event.findUnique).mockResolvedValue({
       id: "e-1", createdById: "user-1",
     } as never);
-    const result = await assertEventAttachable("VIEWER", "user-1", "e-1");
+    const result = await assertEventAttachable("UNKNOWN", "user-1", "e-1");
     expect(result).toHaveProperty("status", 403);
   });
 
@@ -848,34 +820,19 @@ describe("requireEventAccess", () => {
     expect(result.error).toHaveProperty("status", 401);
   });
 
-  test("returns 403 for PLAYER role", async () => {
+  test("returns 403 for an unknown role", async () => {
     vi.mocked(auth).mockResolvedValue({
-      user: { id: "user-1", role: "PLAYER" },
+      user: { id: "user-1", role: "UNKNOWN" },
       expires: "",
     } as never);
     vi.mocked(db.user.findUnique).mockResolvedValue({
-      id: "user-1", role: "PLAYER", email: "p@e", name: "Player",
+      id: "user-1", role: "UNKNOWN", email: "p@e", name: "Player",
     } as never);
 
     const result = await requireEventAccess("e-1");
     if (!("error" in result)) throw new Error("expected error");
     expect(result.error).toHaveProperty("status", 403);
-    // Should not look up the event for PLAYERs
-    expect(db.event.findUnique).not.toHaveBeenCalled();
-  });
-
-  test("returns 403 for VIEWER role", async () => {
-    vi.mocked(auth).mockResolvedValue({
-      user: { id: "user-1", role: "VIEWER" },
-      expires: "",
-    } as never);
-    vi.mocked(db.user.findUnique).mockResolvedValue({
-      id: "user-1", role: "VIEWER", email: "v@e", name: "Viewer",
-    } as never);
-
-    const result = await requireEventAccess("e-1");
-    if (!("error" in result)) throw new Error("expected error");
-    expect(result.error).toHaveProperty("status", 403);
+    // Should not look up the event then
     expect(db.event.findUnique).not.toHaveBeenCalled();
   });
 
@@ -1089,30 +1046,13 @@ describe("requireArbiterOrAdmin", () => {
     expect(result.user.role).toBe("ADMIN");
   });
 
-  test("rejects PLAYER with 403", async () => {
+  test("rejects an unknown role with 403 (allow-list semantics)", async () => {
     vi.mocked(auth).mockResolvedValue({ user: { id: "u-2" } } as never);
     vi.mocked(db.user.findUnique).mockResolvedValue({
       id: "u-2",
-      role: "PLAYER",
+      role: "UNKNOWN",
       email: "p@example.com",
       name: "P",
-    } as never);
-
-    const result = await requireArbiterOrAdmin();
-    if (!("error" in result)) throw new Error("expected error");
-    expect(result.error).toHaveProperty("status", 403);
-  });
-
-  test("rejects VIEWER with 403 (allow-list semantics)", async () => {
-    // Regression guard: VIEWER was added after this helper was written and
-    // the old default-allow check (`if role === PLAYER return 403`) let
-    // VIEWER through. Allow-list semantics: only ARBITER/ADMIN/SUPER_ADMIN.
-    vi.mocked(auth).mockResolvedValue({ user: { id: "u-v" } } as never);
-    vi.mocked(db.user.findUnique).mockResolvedValue({
-      id: "u-v",
-      role: "VIEWER",
-      email: "v@example.com",
-      name: "V",
     } as never);
 
     const result = await requireArbiterOrAdmin();

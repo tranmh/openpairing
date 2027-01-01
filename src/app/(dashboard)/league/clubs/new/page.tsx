@@ -18,11 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Every account may create a club, one per month, an admin any number (club-create.ts). */
 export default async function NewLeagueClubPage() {
   const session = await auth();
-  if (!session?.user?.id) redirect("/login?callbackUrl=/league/clubs/new");
+  if (!session?.user?.id) redirect("/login?next=/league/clubs/new");
   await requireCurrentLeagueSession();
   const nextAt = await nextClubAllowedAt(session.user, new Date());
   const format = await getFormat();
   const t = await getTranslations("league");
+  const tClubs = await getTranslations("clubs");
   return (
     <ContentWrapper>
       <h1 className="mb-6 text-2xl font-bold">{t("clubs.create")}</h1>
@@ -33,7 +34,7 @@ export default async function NewLeagueClubPage() {
       ) : (
         <>
           <p className="mb-4 text-sm text-muted-foreground">
-            {t("clubs.createHint")}
+            {tClubs("groupsHint")} {t("clubs.createHint")}
             {!isAdminTier(session.user.role) && <> {t("clubs.oneClubPerMonth")}</>}
           </p>
           <ClubForm mode="create" />

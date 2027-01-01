@@ -95,16 +95,16 @@ export function RoundSelector({
                   </>
                 )}
                 {r.status === "COMPLETED" && (
-                  <span style={{ marginLeft: 4, fontSize: 11 }}>&#10003;</span>
+                  <span style={{ marginLeft: 4, fontSize: "0.6875rem" }}>&#10003;</span>
                 )}
               </span>
               {systems[r.roundNumber] && (
-                <span style={{ fontSize: 9, opacity: 0.8 }} data-testid="round-pairing-system">
+                <span style={{ fontSize: "0.5625rem", opacity: 0.8 }} data-testid="round-pairing-system">
                   {tType(systems[r.roundNumber])}
                 </span>
               )}
               {scheduleMap?.[r.roundNumber] && (
-                <span style={{ fontSize: 9, opacity: 0.7 }}>
+                <span style={{ fontSize: "0.5625rem", opacity: 0.7 }}>
                   {format.instantDayMonth(scheduleMap[r.roundNumber])}
                 </span>
               )}

@@ -2,17 +2,13 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 /**
- * BUG-013 exposing suite: GET /api/tournaments/[id]/players grants the
- * read-only tier (foreign ARBITER via requireTournamentReadAccess) and used
- * to return every Player column verbatim — including `email` (contact PII),
- * `registeredBy` (registrant name/email — the exact PII the registrations
- * GET keeps its strict mutation guard for) and `claimCode` (profile-claim
- * credential component). That is the same invariant BUG-009 fixed on
- * GET /api/tournaments/[id]: the read-only trade-off covers names / birth
- * years / ratings only (docs/plans/arbiter-read-only-access.md).
+ * GET /api/tournaments/[id]/players returns contact data (`email`,
+ * `registeredBy`), the claim code and the staff remark: only to the
+ * tournament's owner, its collaborators and admins. Every other account gets
+ * 403 (docs/plans/one-account.md; before, foreign arbiters got the rows
+ * without these fields, BUG-013).
  *
- * Runs the REAL auth-helpers (only @/lib/auth and @/lib/db mocked) so the
- * READ_ONLY branch is exercised behaviorally, not source-grepped.
+ * Runs the REAL auth-helpers (only @/lib/auth and @/lib/db mocked).
  */
 
 vi.mock("next/server", () => ({
@@ -95,31 +91,15 @@ beforeEach(() => {
   mockPlayerFindMany.mockResolvedValue([PLAYER_ROW] as never);
 });
 
-describe("GET /api/tournaments/[id]/players — read-only PII stripping (BUG-013)", () => {
-  test("foreign ARBITER (READ_ONLY) gets players WITHOUT email/registeredBy/claimCode", async () => {
+describe("GET /api/tournaments/[id]/players — who gets the contact data", () => {
+  test("an account without a grant on the tournament gets 403, no rows read", async () => {
     loginAs("ARBITER", "stranger-id");
     const res = await callGet();
-    expect(res.status).toBe(200);
-    const players = res.body as Array<Record<string, unknown>>;
-    expect(players).toHaveLength(1);
-    expect(players[0]).not.toHaveProperty("email");
-    expect(players[0]).not.toHaveProperty("registeredBy");
-    expect(players[0]).not.toHaveProperty("claimCode");
-    expect(players[0]).not.toHaveProperty("staffRemark");
-    expect(JSON.stringify(players)).not.toContain("entry fee on site");
-    // The documented read-only payload (names / ratings / birth data) survives.
-    expect(players[0]).toMatchObject({
-      id: "p1",
-      name: "Alice Adams",
-      startingRank: 1,
-      ratingNational: 1900,
-      ratingInternational: 2000,
-      club: "SC Test",
-      publicRemark: "Arrives in round 2",
-    });
+    expect(res.status).toBe(403);
+    expect(mockPlayerFindMany).not.toHaveBeenCalled();
   });
 
-  test("owner gets the full player rows (sanitizer only fires for READ_ONLY)", async () => {
+  test("owner gets the full player rows", async () => {
     loginAs("ARBITER", "owner-id");
     const res = await callGet();
     expect(res.status).toBe(200);
@@ -132,7 +112,7 @@ describe("GET /api/tournaments/[id]/players — read-only PII stripping (BUG-013
     expect(players[0].registeredBy).toEqual(PLAYER_ROW.registeredBy);
   });
 
-  test("ADMIN gets the full player rows (OWNER-tier access, not READ_ONLY)", async () => {
+  test("ADMIN gets the full player rows", async () => {
     loginAs("ADMIN", "some-admin");
     const res = await callGet();
     expect(res.status).toBe(200);

@@ -9,7 +9,7 @@
  * pulled into a client component.
  */
 
-export type AssignableRole = "SUPER_ADMIN" | "ADMIN" | "ARBITER" | "PLAYER";
+export type AssignableRole = "SUPER_ADMIN" | "ADMIN" | "ARBITER";
 
 interface TargetRow {
   role: string;
@@ -22,14 +22,14 @@ function isAdminTierRole(role: string): boolean {
 }
 
 /**
- * Roles the caller may assign (create dialog + role select). VIEWER is
- * deliberately absent — the grant flow is deferred, see role-separation.md.
+ * Roles the caller may assign (create dialog + role select). ARBITER is the
+ * ordinary account (docs/plans/one-account.md).
  */
 export function assignableRoles(callerRole: string): AssignableRole[] {
   if (callerRole === "SUPER_ADMIN") {
-    return ["SUPER_ADMIN", "ADMIN", "ARBITER", "PLAYER"];
+    return ["SUPER_ADMIN", "ADMIN", "ARBITER"];
   }
-  if (callerRole === "ADMIN") return ["ARBITER", "PLAYER"];
+  if (callerRole === "ADMIN") return ["ARBITER"];
   return [];
 }
 

@@ -19,6 +19,8 @@ export interface TournamentTabsOptions {
    * docs/plans/online-play.md): shows the Online tab.
    */
   onlinePlay?: boolean;
+  /** The tournament has an entry fee (src/lib/fees/): shows the Fees tab. */
+  entryFees?: boolean;
 }
 
 import { isKnockoutTournament, isTeamTournament } from "@/lib/tournament-types";
@@ -31,6 +33,7 @@ export function getTournamentTabs(options: TournamentTabsOptions): TournamentTab
     canAccessConfig = true,
     readOnly = false,
     onlinePlay = false,
+    entryFees = false,
   } = options;
   const isTeam = isTeamTournament(tournamentType);
 
@@ -65,6 +68,16 @@ export function getTournamentTabs(options: TournamentTabsOptions): TournamentTab
     tabs.push({ labelKey: "registrations", path: "/registrations" });
   }
 
+  if (entryFees && !readOnly) {
+    tabs.push({ labelKey: "fees", path: "/fees" });
+  }
+
+  if (!readOnly) {
+    tabs.push({ labelKey: "hall", path: "/hall" });
+    tabs.push({ labelKey: "scoreSheets", path: "/score-sheets" });
+    tabs.push({ labelKey: "survey", path: "/survey" });
+  }
+
   if (checkInEnabled && !readOnly) {
     tabs.push({ labelKey: "checkIn", path: "/check-in" });
   }
@@ -78,6 +91,7 @@ export function getTournamentTabs(options: TournamentTabsOptions): TournamentTab
   }
 
   if (canAccessConfig) {
+    tabs.push({ labelKey: "stages", path: "/stages" });
     tabs.push({ labelKey: "media", path: "/media" });
     tabs.push({ labelKey: "backups", path: "/backups" });
   }

@@ -46,7 +46,7 @@ export function LanguageSwitcher({ tone = "dark" }: LanguageSwitcherProps) {
       <Globe
         aria-hidden
         className={cn("h-4 w-4", tone === "panel" && "text-muted-foreground")}
-        style={tone === "dark" ? { color: "#bdb6a3" } : undefined}
+        style={tone === "dark" ? { color: "var(--bg-soft-on-dark)" } : undefined}
       />
       <span className="sr-only">{t("language")}</span>
       <select

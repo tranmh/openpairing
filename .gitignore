@@ -24,6 +24,9 @@
 # production
 /build
 
+# the local test version (npm run dev:local)
+/.local-dev/
+
 # misc
 .DS_Store
 *.pem

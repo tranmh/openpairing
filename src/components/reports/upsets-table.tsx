@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { PlayerName } from "@/components/pairing/player-card";
 import { getResultLabel } from "@/lib/pairing/result-display";
 import { TOP_UPSETS, type Upset } from "@/lib/reports/upsets";
 
@@ -12,9 +13,9 @@ export function UpsetsTable({ upsets }: { upsets: readonly Upset[] }) {
   const tc = useTranslations("common");
   const [all, setAll] = useState(false);
   if (upsets.length === 0) return <p style={{ color: "var(--bg-muted)" }}>{t("none")}</p>;
-  const player = (p: { name: string; rating: number }, kind: Upset["kind"]) => (
+  const player = (p: { id: string; name: string; rating: number }, { kind, tournamentId }: Upset) => (
     <>
-      <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}>{p.name}</span>{" "}
+      <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}><PlayerName id={p.id} name={p.name} of={tournamentId} /></span>{" "}
       <span className="num" style={{ color: "var(--bg-muted)", whiteSpace: "nowrap" }}>
         {kind === "DWZ" ? "DWZ" : "Elo"} {p.rating}
       </span>
@@ -39,9 +40,9 @@ export function UpsetsTable({ upsets }: { upsets: readonly Upset[] }) {
               <tr key={u.id}>
                 <td className="num">{i + 1}</td>
                 <td>{u.round}</td>
-                <td>{player(u.winner.white ? u.winner : u.loser, u.kind)}</td>
+                <td>{player(u.winner.white ? u.winner : u.loser, u)}</td>
                 <td className="num center" style={{ whiteSpace: "nowrap", fontWeight: 600 }}>{getResultLabel(u.result)}</td>
-                <td>{player(u.winner.white ? u.loser : u.winner, u.kind)}</td>
+                <td>{player(u.winner.white ? u.loser : u.winner, u)}</td>
                 <td className="num right" style={{ fontWeight: 700 }}>{u.difference}</td>
               </tr>
             ))}
@@ -53,7 +54,7 @@ export function UpsetsTable({ upsets }: { upsets: readonly Upset[] }) {
           {all ? t("showTop", { count: TOP_UPSETS }) : t("showAll", { count: upsets.length })}
         </button>
       )}
-      <p style={{ fontSize: 12, color: "var(--bg-muted)", marginTop: 10 }}>{t("note")}</p>
+      <p style={{ fontSize: "0.75rem", color: "var(--bg-muted)", marginTop: 10 }}>{t("note")}</p>
     </div>
   );
 }

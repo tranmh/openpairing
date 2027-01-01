@@ -45,7 +45,7 @@ export function ArbiterStats({ stats }: ArbiterStatsProps) {
         >
           <div
             style={{
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -56,7 +56,7 @@ export function ArbiterStats({ stats }: ArbiterStatsProps) {
           </div>
           <div
             style={{
-              fontSize: 28,
+              fontSize: "1.75rem",
               fontWeight: 600,
               letterSpacing: "-.02em",
               fontVariantNumeric: "tabular-nums",

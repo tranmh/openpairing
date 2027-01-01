@@ -17,7 +17,7 @@ export function SectionHelp({ text, className }: SectionHelpProps) {
   return (
     <p
       className={cn(
-        "mt-1 mb-3 flex items-start gap-1.5 text-[13px] leading-relaxed text-[var(--bg-muted)] max-w-prose print:hidden",
+        "mt-1 mb-3 flex items-start gap-1.5 text-[0.8125rem] leading-relaxed text-[var(--bg-muted)] max-w-prose print:hidden",
         className,
       )}
       data-testid="section-help"

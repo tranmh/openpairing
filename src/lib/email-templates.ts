@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
 
 const baseStyle = `
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -48,13 +49,42 @@ export async function magicLinkEmail(
 
 export async function registrationReceivedEmail(
   tournamentName: string,
-  playerName: string
+  playerName: string,
+  /** The page to change or withdraw each entry on: the tournament's for an account, else a personal link. */
+  manage: readonly { name: string; url: string }[] = [],
+  /** Entries that went on the waiting list, with their place in it. */
+  waiting: readonly { name: string; place: number }[] = [],
 ): Promise<string> {
   const t = await getTranslations("email");
+  const links = [...new Map(manage.map((m) => [m.url, m])).values()];
   return wrap(`
     <h2>${t("registrationReceivedTitle")}</h2>
     <p>${t("registrationReceivedBody")} <strong>${escapeHtml(playerName)}</strong> ${t("registrationReceivedIn")} <strong>${escapeHtml(tournamentName)}</strong> ${t("registrationReceivedStatus")}</p>
+    ${waiting.map((w) => `<p><strong>${escapeHtml(t("waitlistJoined", { name: w.name, place: w.place }))}</strong></p>`).join("")}
     <p>${t("registrationReceivedNote")}</p>
+    ${links.length > 0 ? `<p>${t("registrationManageNote")}</p>` : ""}
+    ${links.map((m) => `<p style="text-align: center; margin: 24px 0;"><a href="${escapeHtml(m.url)}" style="${buttonStyle}">${t("registrationManageButton")}${links.length > 1 ? `: ${escapeHtml(m.name)}` : ""}</a></p>`).join("")}
+  `);
+}
+
+/** A place came up for somebody on the waiting list; the link opens the entry, to give the place back. */
+export async function waitlistPromotedEmail(locale: Locale, tournamentName: string, playerName: string, url: string): Promise<string> {
+  const t = await getTranslations({ locale, namespace: "email" });
+  return wrap(`
+    <h2>${t("waitlistPromotedSubject")}</h2>
+    <p>${escapeHtml(t("waitlistPromotedBody", { name: playerName, tournament: tournamentName }))}</p>
+    <p>${t("waitlistPromotedCancel")}</p>
+    <p style="text-align: center; margin: 24px 0;"><a href="${escapeHtml(url)}" style="${buttonStyle}">${t("waitlistPromotedButton")}</a></p>
+  `);
+}
+
+/** To the owner: the mail above did not go out. */
+export async function waitlistMailFailedEmail(locale: Locale, tournamentName: string, playerName: string, address: string, url: string): Promise<string> {
+  const t = await getTranslations({ locale, namespace: "email" });
+  return wrap(`
+    <h2>${t("waitlistMailFailedSubject")}</h2>
+    <p>${escapeHtml(t("waitlistMailFailedBody", { name: playerName, tournament: tournamentName, email: address }))}</p>
+    <p style="text-align: center; margin: 24px 0;"><a href="${escapeHtml(url)}" style="${buttonStyle}">${t("waitlistOpen")}</a></p>
   `);
 }
 

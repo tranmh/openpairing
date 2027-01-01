@@ -8,16 +8,16 @@
  *
  * The table follows common Swiss practice: enough rounds for the field to
  * separate a clear winner (≈ ceil(log2(n)) as a floor) plus a buffer, capped
- * so very large opens stay practical. Round-robin and knockout derive their
- * round count from the player list, so they have no suggestion here.
+ * so very large opens stay practical. Round-robin, WAM and knockout derive their
+ * round count from the player list or the group size, so they have no suggestion here.
  */
 
 import type { TournamentType } from "@/generated/prisma/client";
-import { isSwissSystem, isSystem } from "@/lib/tournament-types";
+import { isSwissSystem } from "@/lib/tournament-types";
 
 /** Whether this tournament type lets the arbiter set the round count manually. */
 export function roundsAreManual(type: TournamentType | string): boolean {
-  return isSwissSystem(type) || isSystem(type, "WAM");
+  return isSwissSystem(type);
 }
 
 /**
@@ -38,7 +38,7 @@ export function suggestSwissRounds(participants: number): number {
 
 /**
  * Suggested round count for a given type + expected participant count, or null
- * when the type derives rounds from the player list (round-robin, knockout).
+ * when the type derives rounds from the player list (round-robin, WAM, knockout).
  */
 export function suggestRounds(
   type: TournamentType | string,

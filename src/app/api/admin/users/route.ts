@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { logAdminAudit } from "@/lib/audit/admin-log";
-import { adminUserCreateSchema as createSchema } from "@/lib/validations/admin-user";
+import { adminUserCreateSchema as createSchema, storedRole } from "@/lib/validations/admin-user";
 import { authed, isUniqueViolation, parseBody, route } from "@/lib/api/route";
 
 // Roles in the "admin tier" — only SUPER_ADMIN may grant these.
@@ -63,7 +63,7 @@ export const POST = route(
           data: {
             email: input.email,
             name: input.name,
-            role: input.role,
+            role: storedRole(input.role),
             passwordHash,
             // Admin picked the password — force the user to set their own at
             // first login (gate enforced by middleware).

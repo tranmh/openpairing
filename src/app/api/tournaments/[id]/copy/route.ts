@@ -105,6 +105,8 @@ export const POST = route<Params>(
           rrHostPlayerId: null, // Host player doesn't exist in new tournament yet
           databaseKey: null,
           isInviteOnly: false,
+          // A new tournament takes registrations; a rehearsal and a league division do not.
+          registrationOpen: !test && !source.leagueLineups,
           registrationToken: null,
           publicSlug: deriveSlug(source.publicSlug, test ? "test" : "copy"),
           createdById: session.user.id,
@@ -115,6 +117,7 @@ export const POST = route<Params>(
             ? {
                 status: full.status,
                 koTotalRounds: full.koTotalRounds,
+                koDropTogether: full.koDropTogether,
                 chess960Sp: full.chess960Sp,
                 // The rehearsal behaves like the original: FIDE mode's locks
                 // and refusals included.

@@ -108,12 +108,12 @@ beforeEach(() => {
 });
 
 describe("MULTI_STAGE_WIZARD_ENABLED", () => {
-  it("is true — Phase 9 switched the multi-stage entry point on", () => {
-    expect(MULTI_STAGE_WIZARD_ENABLED).toBe(true);
+  it("is false: further stages are set up on the Stages page", () => {
+    expect(MULTI_STAGE_WIZARD_ENABLED).toBe(false);
   });
 });
 
-describe("type step with the flag OFF (the classic-only baseline)", () => {
+describe("type step with the flag OFF (the shipped state)", () => {
   it("renders the seven classic type cards and no multi-stage card", async () => {
     const html = await renderWithFlag(false);
     expect(html).toContain("tournamentType.SWISS");
@@ -131,18 +131,16 @@ describe("type step with the flag OFF (the classic-only baseline)", () => {
   });
 });
 
-describe("type step with the flag ON (the shipped state)", () => {
+describe("type step with the flag ON", () => {
   it("renders the Mehrstufig card next to the seven types", async () => {
-    const { TournamentWizard } = await import("../tournament-wizard");
-    const html = renderToStaticMarkup(React.createElement(TournamentWizard, {}));
+    const html = await renderWithFlag(true);
     expect(html).toContain("stages.wizard.modeCard");
     expect(html).toContain("stages.wizard.modeCardDesc");
     expect((html.match(/aria-pressed=/g) ?? []).length).toBe(8);
   });
 
   it("still starts in classic mode: step 3 is the format step, not the builder", async () => {
-    const { TournamentWizard } = await import("../tournament-wizard");
-    const html = renderToStaticMarkup(React.createElement(TournamentWizard, {}));
+    const html = await renderWithFlag(true);
     expect(html).toContain("wizard.step.format.label");
     expect(html).not.toContain("stages.wizard.step.label");
     expect(html).not.toContain("stages.preset.title");
@@ -288,19 +286,22 @@ afterEach(() => {
 });
 
 describe("the type step's cards", () => {
-  it("the Mehrstufig card calls selectMultiStage, a type card selectType with its type", () => {
+  it("a type card calls selectType with its type, the checkbox setMoreStages", () => {
     const selectType = vi.fn();
-    const selectMultiStage = vi.fn();
+    const setMoreStages = vi.fn();
     const { tree } = mountComponent(WizardTypeStep, {
       type: "SWISS",
       mode: "classic",
       selectType,
-      selectMultiStage,
+      selectMultiStage: vi.fn(),
+      moreStages: false,
+      setMoreStages,
     }).render();
     const card = (label: string) =>
       findOne(tree, (el) => el.type === "button" && textOf(el).includes(label), label);
-    (card("stages.wizard.modeCard").props.onClick as () => void)();
-    expect(selectMultiStage).toHaveBeenCalledTimes(1);
+    const checkbox = findOne(tree, (el) => el.type === "input", "checkbox");
+    (checkbox.props.onChange as (e: object) => void)({ target: { checked: true } });
+    expect(setMoreStages).toHaveBeenCalledWith(true);
     expect(selectType).not.toHaveBeenCalled();
     (card("tournamentType.RR_TEAM").props.onClick as () => void)();
     expect(selectType).toHaveBeenCalledWith("RR_TEAM");

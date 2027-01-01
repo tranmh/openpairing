@@ -12,7 +12,7 @@ import type { LeagueTableNote } from "@/lib/league/table-notes";
 type IndividualRows = CrosstableRow[];
 type TeamRows = TeamCrosstableRow[];
 
-const HEAD: React.CSSProperties = { fontSize: 12 };
+const HEAD: React.CSSProperties = { fontSize: "0.75rem" };
 const CELL: React.CSSProperties = { padding: "12px 12px" };
 const CELL_CENTER: React.CSSProperties = { padding: "12px 12px", textAlign: "center" };
 const CELL_RIGHT: React.CSSProperties = { padding: "12px 12px", textAlign: "right" };
@@ -48,7 +48,7 @@ function teamCrosstable(
     <table
       className="bg-table"
       data-testid="kiosk-crosstable-team"
-      style={{ fontSize: 18 }}
+      style={{ fontSize: "1.125rem" }}
       {...(labelledBy ? { "aria-labelledby": labelledBy } : {})}
     >
       <thead>
@@ -67,7 +67,7 @@ function teamCrosstable(
         {rows.map((row, i) => (
           <tr key={row.teamId} className={i < 3 ? "lead" : ""}>
             <td className="num" style={CELL}>
-              <span className="rank" style={{ fontSize: 14, minWidth: 24, padding: i < 3 ? "2px 6px" : 0 }}>
+              <span className="rank" style={{ fontSize: "0.875rem", minWidth: 24, padding: i < 3 ? "2px 6px" : 0 }}>
                 {row.rank}
               </span>
             </td>
@@ -111,7 +111,7 @@ function individualCrosstable(
     <table
       className="bg-table"
       data-testid="kiosk-crosstable"
-      style={{ fontSize: 18 }}
+      style={{ fontSize: "1.125rem" }}
       {...(labelledBy ? { "aria-labelledby": labelledBy } : {})}
     >
       <thead>
@@ -131,7 +131,7 @@ function individualCrosstable(
         {rows.map((row, i) => (
           <tr key={row.playerId} className={i < 3 ? "lead" : ""}>
             <td className="num" style={CELL}>
-              <span className="rank" style={{ fontSize: 14, minWidth: 24, padding: i < 3 ? "2px 6px" : 0 }}>
+              <span className="rank" style={{ fontSize: "0.875rem", minWidth: 24, padding: i < 3 ? "2px 6px" : 0 }}>
                 {row.rank}
               </span>
             </td>
@@ -153,7 +153,7 @@ function individualCrosstable(
 }
 
 /** The heading of one group's crosstable (the kiosk's group heading style). */
-const GROUP_HEADING: React.CSSProperties = { fontSize: 28, fontWeight: 600, margin: "0 0 10px", letterSpacing: "-.02em" };
+const GROUP_HEADING: React.CSSProperties = { fontSize: "1.75rem", fontWeight: 600, margin: "0 0 10px", letterSpacing: "-.02em" };
 
 export function KioskCrosstableView({
   snapshot,
@@ -176,7 +176,7 @@ export function KioskCrosstableView({
     // A grouped round-robin stage (open issues A12): one crosstable per
     // StageGroup, headed by its label, stacked like the standings' groups.
     if (snapshot.groups.length === 0) {
-      return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noStandingsYet")}</p>;
+      return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noStandingsYet")}</p>;
     }
     return (
       <div data-testid="kiosk-crosstable-grouped" style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -202,7 +202,7 @@ export function KioskCrosstableView({
   }
 
   if (snapshot.rows.length === 0) {
-    return <p style={{ fontSize: 22, color: "var(--bg-muted)" }}>{t("noStandingsYet")}</p>;
+    return <p style={{ fontSize: "1.375rem", color: "var(--bg-muted)" }}>{t("noStandingsYet")}</p>;
   }
 
   if (snapshot.variant === "team") {

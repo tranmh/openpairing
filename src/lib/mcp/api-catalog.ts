@@ -12,9 +12,8 @@
 //   requireAuth only → player, anonymous → public). A scoped grant guard that
 //   no global role satisfies on its own — the team official / club official
 //   guards, or "the division's director OR a club admin of the team's club"
-//   (team leagues, Phase 5) — is also `player`: the lowest role that can hold
-//   the grant is a PLAYER account, so a higher tier would refuse a real
-//   caller; the description names who the route's guard admits (review m27).
+//   (team leagues, Phase 5) — is also `player`: any
+//   account can hold the grant; the description names who the route's guard admits (review m27).
 //   It is only an early, clearer refusal; the REST layer stays the single
 //   enforcement point.
 // - `destructive` is DERIVED from `isDestructiveApiRoute()` (scope.ts), never
@@ -53,6 +52,7 @@ import {
   teamClubSchema,
   teamMoveSchema,
 } from "@/lib/validations/league";
+import { followUpCreateSchema, followUpRulesSchema, followUpTransferSchema } from "@/lib/validations/follow-up";
 import { forbiddenPairsPutSchema } from "@/lib/validations/forbidden-pair";
 import { importUrlSchema } from "@/lib/validations/import-url";
 import { appSettingPutSchema } from "@/lib/validations/app-settings";
@@ -104,6 +104,13 @@ import {
 } from "@/lib/validations/stage";
 import { subgroupMembersSchema, subgroupNameSchema } from "@/lib/validations/subgroup";
 import { memberAssignmentSchema, teamCreateSchema, teamPatchSchema, teamSortSchema } from "@/lib/validations/team";
+import { paymentSchema } from "@/lib/fees/payment";
+import { nearestSchema } from "@/lib/geo/nearby";
+import { clockActionSchema } from "@/lib/hall/clock";
+import { surveySchema } from "@/lib/survey/questions";
+import { hallLayoutSchema, hallTemplateSchema } from "@/lib/hall/plan";
+import { reportDecisionSchema } from "@/lib/player-reports/rules";
+import { waitlistActionSchema } from "@/lib/registration/waitlist";
 import { missedRoundsBodySchema } from "@/lib/late-entry/missed-rounds";
 import { tiebreakConfigPutSchema } from "@/lib/validations/tiebreak";
 import { imagePatchSchema } from "@/lib/validations/tournament-image";
@@ -329,7 +336,7 @@ const IMPORT_FORM_HINT =
 const SPECS: ApiRouteSpec[] = [
   // ── Tournaments ──────────────────────────────────────────────────────
   { method: "GET", path: "/api/tournaments", tier: "read", group: "tournaments", response: "json",
-    description: "List tournaments the caller can see (paginated). scope=mine|all (all widens only for arbiters read-only and the admin tier), pageSize ≤ 60, q = name search.",
+    description: "List tournaments the caller can see (paginated). scope=mine|all (all widens only for the admin tier), pageSize ≤ 60, q = name search.",
     query: ["scope", "page", "pageSize", "q"], curated: ["list_tournaments"] },
   { method: "POST", path: "/api/tournaments", tier: "write", group: "tournaments", response: "json",
     description: "Create a tournament (any of the seven types). Body is the full tournament form. A publicSlug another tournament holds: 409 PUBLIC_SLUG_TAKEN.",
@@ -485,7 +492,9 @@ const SPECS: ApiRouteSpec[] = [
   { method: "PUT", path: `${T}/knockout-games`, tier: "write", group: "rounds", response: "json",
     description: "Games per match of one knockout round { round, games, confirm? }. round: \"2\" final, \"4\" semi-finals, \"8\" …, \"third\", \"grandFinal\", \"loser1\" …. A round with results answers 409 KO_GAMES_CONFIRM until confirm: true. Results are never deleted." },
   { method: "GET", path: `${T}/players/{playerId}/card`, tier: "read", group: "players", response: "json",
-    description: "A player's card: name, club or team, ratings at the start, points so far and every game with round, board, opponent, colour and result." },
+    description: "A player's card: name, club or team, ratings at the start, points, wins / draws / losses, the balance per colour, average opponent rating, performance and every game with stage, round, board, opponent, colour and result. All linked stages together." },
+  { method: "GET", path: "/api/public/tournaments/{slugOrId}/players/{playerId}/card", tier: "public", group: "public", response: "json",
+    description: "The same statistics as the public pages show them: published stages only. 404 for a player the public pages do not name." },
   { method: "PATCH", path: `${R}/pairings/board`, tier: "write", group: "rounds", response: "json",
     description: "Individual rounds: put the table of one game on another board; a knockout match moves with all its games. A taken board: the two tables change places. Not in a COMPLETED round.", body: moveBoardSchema, curated: [] },
   { method: "POST", path: `${R}/fill-random`, tier: "write", group: "rounds", response: "json",
@@ -631,6 +640,14 @@ const SPECS: ApiRouteSpec[] = [
     description: "Reorder stages.", body: stageReorderSchema, curated: ["reorder_stages"] },
   { method: "POST", path: `${T}/stages/from-preset`, tier: "write", group: "stages", response: "json",
     description: "Replace ALL stages with a preset pipeline. Under FIDE mode 409 STAGE_FIDE_MODE (breakGlass: true revokes FIDE mode).", body: fromPresetSchema, curated: ["apply_stage_preset"] },
+  { method: "GET", path: `${T}/follow-ups`, tier: "read", group: "stages", response: "json",
+    description: "Further stages (finals) of a tournament, each a tournament of its own: the table so far as places per group, the rules place -> stage, the stages, and who was transferred." },
+  { method: "POST", path: `${T}/follow-ups`, tier: "write", group: "stages", response: "json",
+    description: "Add a further stage: creates an empty tournament of the given type with the event data of this one. Its settings are changed like any tournament's.", body: followUpCreateSchema },
+  { method: "PUT", path: `${T}/follow-ups`, tier: "write", group: "stages", response: "json",
+    description: "Save the rules: places from..to (per group) go to a stage or are eliminated (targetId null).", body: followUpRulesSchema },
+  { method: "POST", path: `${T}/follow-ups/transfer`, tier: "write", group: "stages", response: "json",
+    description: "Put the entrants into the further stages. `assignments` names everybody who goes on. Repeatable until a stage has a round; 409 while this tournament is not finished.", body: followUpTransferSchema },
   { method: "PATCH", path: `${T}/stages/{stageId}`, tier: "write", group: "stages", response: "json",
     description: "Update a stage.", body: stageUpdateSchema, curated: ["update_stage"] },
   { method: "DELETE", path: `${T}/stages/{stageId}`, tier: "write", group: "stages", response: "json",
@@ -653,8 +670,10 @@ const SPECS: ApiRouteSpec[] = [
     description: "Delete a subgroup.", body: "none", curated: ["delete_subgroup"] },
   { method: "PUT", path: `${T}/subgroups/{subgroupId}/players`, tier: "write", group: "stages", response: "json",
     description: "Replace a subgroup's members.", body: subgroupMembersSchema, curated: ["set_subgroup_members"] },
+  { method: "GET", path: `${T}/wam-groups`, tier: "read", group: "stages", response: "json",
+    description: "WAM: the players of the group draw with rating, rating boost (counts for the draw only), club and group, and the group size." },
   { method: "POST", path: `${T}/wam-groups`, tier: "write", group: "stages", response: "json",
-    description: "WAM: split players into groups (SEQUENTIAL | SERPENTINE | RANDOM) before generating.",
+    description: "WAM: split players into groups before generating. SEQUENTIAL fills groups by rating from the top and keeps players of one club apart where a swap with a neighbouring group allows it; SERPENTINE | RANDOM; or the finished `groups`.",
     body: wamGroupsCreateSchema, curated: ["create_wam_groups"] },
   { method: "DELETE", path: `${T}/wam-groups`, tier: "write", group: "stages", response: "json",
     description: "WAM: remove all groups.", body: "none", curated: ["clear_wam_groups"] },
@@ -701,6 +720,50 @@ const SPECS: ApiRouteSpec[] = [
   { method: "POST", path: `${T}/registrations/bulk`, tier: "write", group: "operations", response: "json",
     description: "Approve or reject many registrations. An approval is all or nothing: a refusal (e.g. 409 ENTRY_TOURNAMENT_COMPLETED) or failure approves nobody. Approving after the start (Swiss): one set of missedRounds [{ roundNumber, result: ZERO_POINT_BYE | HALF_POINT_BYE | BYE }] for every approved entrant, as for add player; a round robin / WAM / knockout answers a notice.", body: bulkRegistrationActionSchema,
     curated: ["review_registrations_bulk"] },
+  { method: "POST", path: `${T}/waitlist`, tier: "write", group: "operations", response: "json",
+    description: "The waiting list of a full tournament: { action: 'promote', registrationId } gives one entry a free place (mails them), { action: 'order', ids } writes the order of all waiting entries. 409 when no place is free or the list changed.", body: waitlistActionSchema },
+  { method: "GET", path: `${T}/clock`, tier: "read", group: "operations", response: "json",
+    description: "The round clock of the current round with the server's time: { now, clock: { round, startsAt, graceMinutes, pausedAt } | null }." },
+  { method: "POST", path: `${T}/clock`, tier: "write", group: "operations", response: "json",
+    description: "Set or run a round's clock: { action: 'set', round, startsAt, graceMinutes }, 'shift' (minutes), 'pause', 'resume' or 'start' (now). The end of the grace period scores no game.", body: clockActionSchema },
+  { method: "GET", path: `${T}/hall`, tier: "read", group: "operations", response: "json",
+    description: "The hall plan with the players at each board of the current round." },
+  { method: "PUT", path: `${T}/hall`, tier: "write", group: "operations", response: "json",
+    description: "Replace the hall plan: { rooms: [{ id, name, width, height, items }] }, lengths in units of 10 cm, x / y the middle of a piece.", body: hallLayoutSchema },
+  { method: "GET", path: `${T}/cards`, tier: "read", group: "operations", response: "binary",
+    description: "Name badges or table cards as a PDF (A4, cut lines). Query: kind = badges | tables | numbers, width, height (mm), perPage, round, from, to, players (starting ranks, comma separated)." },
+  { method: "GET", path: `${T}/player-reports`, tier: "read", group: "operations", response: "json",
+    description: "What players reported for their game: delays, cancelled games, withdrawals; with the reasons, which only the arbiter sees." },
+  { method: "PATCH", path: `${T}/player-reports/{reportId}`, tier: "write", group: "operations", response: "json",
+    description: "Answer a report: { action: 'confirm', result? } (a cancelled game needs its result) or { action: 'undo' }. A withdrawn player is reinstated with the player route first.", body: reportDecisionSchema },
+  { method: "GET", path: `${T}/score-sheets`, tier: "read", group: "operations", response: "json",
+    description: "The players' score sheets: moves entered, confirmed (public) or not, a result differing from the official one, the ids of the photos." },
+  { method: "GET", path: `${T}/score-sheets/photos/{photoId}`, tier: "read", group: "operations", response: "binary",
+    description: "A photo of a score sheet (only the player and the arbiter see it)." },
+  { method: "DELETE", path: `${T}/score-sheets/photos/{photoId}`, tier: "write", group: "operations", response: "json",
+    description: "Delete a photo of a score sheet; the moves stay." },
+  { method: "GET", path: `${T}/survey`, tier: "read", group: "operations", response: "json",
+    description: "The survey after the tournament: questions, number of answers and, from five answers on, averages, distribution and texts per question. Never who took part." },
+  { method: "PUT", path: `${T}/survey`, tier: "write", group: "operations", response: "json",
+    description: "Write the survey's questions: { questions: [{ id, kind: stars | choice | text, text, options? }] }. 409 once somebody has answered.", body: surveySchema },
+  { method: "POST", path: `${T}/survey/send`, tier: "write", group: "operations", response: "json",
+    description: "Mail the survey to the participants of a finished, published tournament now; each address once. Answers { sent, skipped, failed }." },
+  { method: "GET", path: `${T}/survey/export`, tier: "read", group: "operations", response: "text",
+    description: "The survey's results as CSV, per question (409 below five answers)." },
+  { method: "GET", path: "/api/hall-templates", tier: "read", group: "operations", response: "json",
+    description: "The caller's own hall plan templates." },
+  { method: "POST", path: "/api/hall-templates", tier: "write", group: "operations", response: "json",
+    description: "Keep a hall plan as a template of the caller; the same name replaces it.", body: hallTemplateSchema },
+  { method: "DELETE", path: "/api/hall-templates/{templateId}", tier: "write", group: "operations", response: "json",
+    description: "Delete one of the caller's hall plan templates." },
+  { method: "GET", path: `${P}/clock`, tier: "public", group: "operations", response: "json",
+    description: "Public: the round clock of the current round with the server's time." },
+  { method: "GET", path: `${P}/hall`, tier: "public", group: "operations", response: "json",
+    description: "Public: the hall plan with the players at each board of the current round." },
+  { method: "PATCH", path: `${T}/fees/{playerId}`, tier: "write", group: "operations", response: "json",
+    description: "A player's entry fee: { action: 'paid', method: CASH | TRANSFER } (issues the receipt), 'refunded', 'open', or 'receipt' (cancels the receipt and issues a new one). Issued receipts are never changed.", body: paymentSchema },
+  { method: "GET", path: `${T}/receipts/{receiptId}`, tier: "read", group: "operations", response: "binary",
+    description: "A receipt or its cancellation as PDF." },
   { method: "GET", path: `${T}/check-ins`, tier: "read", group: "operations", response: "json",
     description: "Check-in status of every player.", curated: ["list_check_ins"] },
   { method: "POST", path: `${T}/check-ins/manual`, tier: "write", group: "operations", response: "json",
@@ -1167,6 +1230,8 @@ const SPECS: ApiRouteSpec[] = [
   // ── Public: feeds ────────────────────────────────────────────────────
   { method: "GET", path: "/api/public/stats", tier: "public", group: "public", response: "json",
     description: "Platform-wide public statistics.", curated: ["get_public_feed"] },
+  { method: "POST", path: "/api/public/geo/nearest", tier: "public", group: "public", response: "json",
+    description: "The German postal code nearest to { lat, lng } (or null). Computed locally, nothing is stored.", body: nearestSchema },
   { method: "GET", path: "/api/public/activity", tier: "public", group: "public", response: "json",
     description: "Recent public activity feed.", curated: ["get_public_feed"] },
   { method: "GET", path: "/api/public/highlights", tier: "public", group: "public", response: "json",
@@ -1341,6 +1406,14 @@ export const EXCLUDED_ROUTES: readonly ExcludedRoute[] = Object.freeze([
   { method: "GET", path: `${T}/online/stream`, reason: "sse" },
   { method: "GET", path: `${P}/online/games/{gameId}/stream`, reason: "sse" },
   // Portal-cookie / e-mail-token player self-service.
+  { method: "GET", path: `${T}/player-reports/stream`, reason: "sse" },
+  { path: `${P}/my-round`, reason: "portal-cookie" },
+  { path: `${P}/score-sheets`, reason: "portal-cookie" },
+  { path: `${P}/score-sheets/{gameId}`, reason: "portal-cookie" },
+  { path: `${P}/score-sheets/{gameId}/photos`, reason: "portal-cookie" },
+  { path: `${P}/score-sheets/{gameId}/read`, reason: "portal-cookie" },
+  { path: `${P}/score-sheets/photos/{photoId}`, reason: "portal-cookie" },
+  { path: `${P}/survey`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/withdraw`, reason: "portal-cookie" },
   { path: `${P}/byes`, reason: "portal-cookie" },
   { path: `${P}/armageddon`, reason: "portal-cookie" },
@@ -1368,6 +1441,9 @@ export const EXCLUDED_ROUTES: readonly ExcludedRoute[] = Object.freeze([
   { method: "PATCH", path: `${P}/highlights/{highlightId}`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/images`, reason: "portal-cookie" },
   { method: "POST", path: `${P}/register`, reason: "portal-cookie" },
+  { method: "GET", path: `${P}/registrations/mine`, reason: "portal-cookie" },
+  { method: "GET", path: `${P}/receipts/{receiptId}`, reason: "portal-cookie" },
+  { method: "PATCH", path: `${P}/registrations/{registrationId}`, reason: "portal-cookie" },
   { path: `${P}/register-team`, reason: "portal-cookie" },
   { method: "POST", path: "/api/public/profile/claim", reason: "portal-cookie" },
   { path: "/api/public/profile/{key}/erase", reason: "portal-cookie" },

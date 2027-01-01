@@ -276,7 +276,7 @@ Path shorthand: `T` = `/api/tournaments/{id}`, `R` = `T/rounds/{roundNumber}`, `
 | `rename_subgroup` | write | core | `PATCH T/subgroups/{subgroupId}` | Rename a subgroup (individual SWISS). |
 | `delete_subgroup` | destructive | core | `DELETE T/subgroups/{subgroupId}` | Delete a subgroup (individual SWISS); its members become unassigned. |
 | `set_subgroup_members` | write | core | `PUT T/subgroups/{subgroupId}/players` | Replace a subgroup's member set (individual SWISS): listed players are assigned (moved out of any other subgroup), unlisted current members are unassigned. |
-| `create_wam_groups` | write | core | `POST T/wam-groups` | WAM tournaments only, in SETUP: deal the active players into groups (SEQUENTIAL, SERPENTINE or RANDOM) before generate_round; overwrites previous assignments. |
+| `create_wam_groups` | write | core | `POST T/wam-groups` | WAM tournaments only, in SETUP: deal the active players into groups before generate_round: SEQUENTIAL (by strength, clubs kept apart; recommended), SERPENTINE… |
 | `clear_wam_groups` | destructive | core | `DELETE T/wam-groups` | WAM: remove every player's group assignment. |
 
 #### Settings (6)

@@ -51,7 +51,7 @@ export async function MatchCardView({ card, basePath }: { card: MatchCard; baseP
       </p>
       <h2 id="match-card-heading" className="bg-h2" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "baseline" }}>
         <span>{teamLink(card.home)}</span>
-        <span className="num" data-testid="match-card-score" style={{ fontSize: 28 }}>
+        <span className="num" data-testid="match-card-score" style={{ fontSize: "1.75rem" }}>
           {score}
         </span>
         <span>{card.away ? teamLink(card.away) : tf("bye")}</span>

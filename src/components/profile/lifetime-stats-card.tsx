@@ -31,7 +31,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -40,7 +40,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
           >
             {t("byRatingBand")}
           </div>
-          <table className="bg-table" style={{ fontSize: 12 }}>
+          <table className="bg-table" style={{ fontSize: "0.75rem" }}>
             <thead>
               <tr>
                 <th>{t("opponentBand")}</th>
@@ -69,7 +69,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -85,7 +85,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
               overflow: "hidden",
               border: "1px solid var(--bg-rule2)",
               fontFamily: "var(--bg-mono)",
-              fontSize: 11,
+              fontSize: "0.6875rem",
             }}
           >
             <div
@@ -116,7 +116,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
           <p
             style={{
               marginTop: 6,
-              fontSize: 11,
+              fontSize: "0.6875rem",
               color: "var(--bg-muted)",
             }}
           >
@@ -132,7 +132,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
         <div>
           <div
             style={{
-              fontSize: 10,
+              fontSize: "0.625rem",
               color: "var(--bg-muted)",
               letterSpacing: ".14em",
               textTransform: "uppercase",
@@ -145,7 +145,7 @@ export function LifetimeStatsCard({ bands, colorBalance, topOpponents }: Props) 
             {topOpponents.map((o) => (
               <li key={o.name} className="bg-stat-row">
                 <span>{o.name}</span>
-                <span className="mono" style={{ fontFamily: "var(--bg-mono)", fontSize: 12 }}>
+                <span className="mono" style={{ fontFamily: "var(--bg-mono)", fontSize: "0.75rem" }}>
                   {o.count} · {o.wins}/{o.draws}/{o.losses}
                 </span>
               </li>

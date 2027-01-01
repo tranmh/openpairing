@@ -96,7 +96,7 @@ describe("GET /api/tournaments — auth", () => {
     expect(mockFindMany).not.toHaveBeenCalled();
   });
 
-  test.each(["PLAYER", "VIEWER"])("403 for %s", async (role) => {
+  test.each(["UNKNOWN"])("403 for %s", async (role) => {
     loginAs(role);
     const res = await callGet();
     expect(res.status).toBe(403);
@@ -139,14 +139,21 @@ describe("GET /api/tournaments — scope + paging", () => {
     expect(res.body).toMatchObject({ page: 1, pageSize: 24, total: 0, scope: "mine" });
   });
 
-  test("ARBITER scope=all lists every tournament", async () => {
-    loginAs("ARBITER");
+  test("scope=all lists every tournament for an admin", async () => {
+    loginAs("ADMIN");
     mockCount.mockImplementation(((args: { where?: object }) =>
       Promise.resolve(Object.keys(args?.where ?? {}).length === 0 ? 42 : 3)) as never);
     const res = await callGet("?scope=all");
     expect((mockFindMany.mock.calls[0]![0] as { where: unknown }).where).toEqual({});
     expect(res.body.total).toBe(42);
     expect(res.body.scope).toBe("all");
+  });
+
+  test("scope=all stays the own tournaments for everybody else", async () => {
+    loginAs("ARBITER");
+    const res = await callGet("?scope=all");
+    expect((mockFindMany.mock.calls[0]![0] as { where: unknown }).where).toEqual(MINE_WHERE);
+    expect(res.body.scope).toBe("mine");
   });
 
   test("forwards page, pageSize and q to the loader", async () => {
@@ -167,11 +174,10 @@ describe("GET /api/tournaments — row shape", () => {
     mockFindMany.mockResolvedValue([
       row(),
       row({ id: "t2", createdById: "other", collaborators: [{ permission: "OPERATIONS" }] }),
-      row({ id: "t3", createdById: "other" }),
     ] as never);
     const res = await callGet("?scope=all");
     const tournaments = res.body.tournaments as Array<Record<string, unknown>>;
-    expect(tournaments).toHaveLength(3);
+    expect(tournaments).toHaveLength(2);
     expect(tournaments[0]).toEqual({
       id: "t1",
       name: "Open 2026",
@@ -189,7 +195,6 @@ describe("GET /api/tournaments — row shape", () => {
       access: "OWNER",
     });
     expect(tournaments[1]!.access).toBe("OPERATIONS");
-    expect(tournaments[2]!.access).toBe("READ_ONLY");
   });
 
   // docs/plans/arbiter-flexibility.md, Phase 6: the arbiter's own list keeps

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ClubKindBadge } from "@/components/clubs/club-kind-badge";
 
 type Tab = "tournaments" | "rating" | "settings" | "club";
 
@@ -27,7 +28,9 @@ export async function ClubHeader({ access, active }: { access: { club: { id: str
           ← {t("myClubs")}
         </Link>
       </p>
-      <h1 className="mb-4 text-2xl font-bold">{club.name}</h1>
+      <h1 className="mb-4 text-2xl font-bold">
+        {club.name} <ClubKindBadge kind="group" />
+      </h1>
       <nav className="mb-6 flex flex-wrap gap-2" aria-label={club.name} data-testid="club-nav">
         {tabs.map((tab) => (
           <Link key={tab.id} href={tab.href} className={tab.id === active ? "bg-btn sm" : "bg-btn sm ghost"} aria-current={tab.id === active ? "page" : undefined}>

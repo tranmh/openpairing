@@ -43,7 +43,7 @@ describe("clubContactViewer", () => {
     expect([...clubContactViewer({ id: "u1", role: "ARBITER" }, clubs)]).toEqual(["a"]);
     expect(clubContactViewer({ id: "x", role: "ADMIN" }, clubs).size).toBe(3);
     expect(clubContactViewer({ id: "x", role: "SUPER_ADMIN" }, clubs).size).toBe(3);
-    expect(clubContactViewer({ id: "u1", role: "PLAYER" }, clubs).size).toBe(0);
+    expect(clubContactViewer({ id: "u1", role: "UNKNOWN" }, clubs).size).toBe(0);
     expect(db.team.findMany).not.toHaveBeenCalled();
   });
 });

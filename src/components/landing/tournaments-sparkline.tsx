@@ -25,7 +25,7 @@ export function TournamentsSparkline({
       <div
         aria-hidden="true"
         style={{
-          fontSize: 10,
+          fontSize: "0.625rem",
           letterSpacing: ".18em",
           textTransform: "uppercase",
           color: "#9a9384",

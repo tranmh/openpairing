@@ -10,6 +10,8 @@ import {
   registrationRejectedEmail,
 } from "@/lib/email-templates";
 import { logAudit, userActor } from "@/lib/audit";
+import { feeSettings } from "@/lib/fees/tiers";
+import { fillFreedPlaces } from "@/lib/registration/waitlist";
 import { authed, parseBody, route } from "@/lib/api/route";
 import { lateEntryConflictResponse, noticePayload, requireLateEntryOk } from "@/lib/api/late-entry";
 import { applyTeamMissedRounds, lockMissedRounds } from "@/lib/late-entry/apply";
@@ -66,7 +68,7 @@ export const PATCH = route<Params>(
 
     const tournament = await db.tournament.findUnique({
       where: { id },
-      select: { id: true, name: true, publicSlug: true, defaultFeeStatus: true, boardCount: true, pointsForBye: true, isTestCopy: true },
+      select: { id: true, name: true, publicSlug: true, defaultFeeStatus: true, entryFeeAmount: true, entryFeeTiers: true, dateFrom: true, boardCount: true, pointsForBye: true, isTestCopy: true },
     });
 
     if (!tournament) {
@@ -119,6 +121,8 @@ export const PATCH = route<Params>(
           registrationId,
           email: registration.email,
           defaultFeeStatus: tournament.defaultFeeStatus,
+          fees: feeSettings(tournament),
+          registeredAt: registration.createdAt,
           nextTeamRank: await nextTeamStartingRank(tx, id),
           nextPlayerRank: await nextStartingRank(tx, id),
           roundsExist: roundsExist > 0,
@@ -194,6 +198,8 @@ export const PATCH = route<Params>(
           tx,
         );
       });
+
+      await fillFreedPlaces(id);
 
       const teamData = registration.teamData as Record<string, unknown>;
       // A test copy (docs/plans/arbiter-flexibility.md, Phase 6) never mails.

@@ -1,3 +1,4 @@
+import { PlayerCardScope } from "@/components/pairing/player-card";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
@@ -5,6 +6,7 @@ import { getTournamentAccess } from "@/lib/tournament-access";
 import { notFound, redirect } from "next/navigation";
 import { ContentWrapper } from "@/components/nav/content-wrapper";
 import { TestCopyBanner } from "@/components/tournament/test-copy-banner";
+import { StageBar } from "@/components/follow-up/stage-bar";
 import { CheckoutBanner } from "@/components/offline/checkout-banner";
 import { LocalSyncChip } from "@/components/offline/local-sync-chip";
 import { buildPageTitle } from "@/lib/metadata/page-title";
@@ -81,6 +83,7 @@ export default async function TournamentLayout({
     <ContentWrapper className="!max-w-none !mx-0 !px-0 !py-0">
       {/* Test copy (Phase 6): unmissable on every dashboard page. */}
       {tournament.isTestCopy && <TestCopyBanner original={tournament.testCopyOf} />}
+      <StageBar tournamentId={tournament.id} surface="dashboard" remind={access.canAccessConfig} />
       {/* Run on a laptop with the offline app: every edit here waits. */}
       {tournament.checkedOutAt ? (
         <CheckoutBanner
@@ -98,7 +101,7 @@ export default async function TournamentLayout({
       ) : null}
       {/* Offline profile: the sync state of a tournament taken offline (nothing elsewhere). */}
       <LocalSyncChip tournamentId={tournament.id} />
-      {children}
+      <PlayerCardScope tournamentId={tournament.id}>{children}</PlayerCardScope>
     </ContentWrapper>
   );
 }

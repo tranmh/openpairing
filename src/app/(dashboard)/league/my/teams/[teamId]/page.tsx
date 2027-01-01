@@ -34,7 +34,7 @@ async function rolesOf(userId: string, teamId: string): Promise<TeamOfficialRole
 export default async function CaptainTeamPage({ params }: { params: Promise<{ teamId: string }> }) {
   const { teamId } = await params;
   const session = await auth();
-  if (!session?.user?.id) redirect(`/login?callbackUrl=/league/my/teams/${teamId}`);
+  if (!session?.user?.id) redirect(`/login?next=/league/my/teams/${teamId}`);
   await requireCurrentLeagueSession();
   const roles = await rolesOf(session.user.id, teamId);
   if (roles.length === 0) notFound();

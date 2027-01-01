@@ -34,6 +34,8 @@ export const STEP_FIELDS: Record<StepKey, (keyof TournamentFormValues)[]> = {
     "koRoundGames",
     "koPlayAllGames",
     "koAllStartUpper",
+    "koUpperStartCount",
+    "koLowerStartCount",
     "koArmageddonBidding",
     "koArmageddonMaxSeconds",
     "koGrandFinalMode",

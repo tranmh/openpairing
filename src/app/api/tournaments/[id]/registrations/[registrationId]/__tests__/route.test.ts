@@ -36,6 +36,7 @@ vi.mock("@/lib/starting-rank", async () => {
 vi.mock("@/lib/db", () => ({
   db: {
     registration: {
+      count: async () => 0,
       findUnique: (...a: unknown[]) => mockRegistrationFindUnique(...a),
       update: (...a: unknown[]) => mockRegistrationUpdate(...a),
     },
@@ -234,7 +235,7 @@ describe("PATCH /api/tournaments/[id]/registrations/[registrationId] (unchanged 
     expect(mockPlayerCreate).not.toHaveBeenCalled();
     expect(mockRegistrationUpdate).toHaveBeenCalledWith({
       where: { id: "reg-1" },
-      data: { status: "REJECTED", rejectionNote: "No room" },
+      data: { status: "REJECTED", rejectionNote: "No room", waitlistPosition: null },
     });
   });
 

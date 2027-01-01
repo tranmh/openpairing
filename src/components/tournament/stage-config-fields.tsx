@@ -39,6 +39,7 @@
  */
 
 import type { InputHTMLAttributes, ReactNode } from "react";
+import { CyclesField } from "./form/cycles-field";
 import { useTranslations } from "next-intl";
 import {
   Select,
@@ -53,7 +54,7 @@ import { patchKnockoutConfig, patchRoundRobinConfig } from "./stage-builder-mode
 /** Muted help line — the same markup as `help()` in form/field-helpers.tsx. */
 function help(text: string) {
   return (
-    <small style={{ color: "var(--bg-muted)", fontSize: 11, marginTop: 4 }}>{text}</small>
+    <small style={{ color: "var(--bg-muted)", fontSize: "0.6875rem", marginTop: 4 }}>{text}</small>
   );
 }
 
@@ -94,6 +95,8 @@ export interface RoundRobinConfigFieldsProps {
    * FINDING-18, src/lib/team/system-options.ts).
    */
   teamVariant?: boolean;
+  /** The expected players or teams: the rounds the cycles make. */
+  entrants?: number | null;
 }
 
 export function RoundRobinConfigFields({
@@ -102,11 +105,11 @@ export function RoundRobinConfigFields({
   show,
   idPrefix = "",
   teamVariant = false,
+  entrants = null,
 }: RoundRobinConfigFieldsProps) {
   const t = useTranslations("tournament");
   const tRr = useTranslations("rrModeType");
   const tSortOrder = useTranslations("sortOrder");
-  const tCycle = useTranslations("cycleType");
   const tStages = useTranslations("stages");
 
   const mode = values.mode ?? "standard";
@@ -154,22 +157,7 @@ export function RoundRobinConfigFields({
         </div>
       )}
       {show.cycles && mode !== "manual" && (
-        <div className="bg-field">
-          <label className="bg-label">{t("cycles")}</label>
-          <Select
-            value={String(values.cycles ?? 1)}
-            onValueChange={(v) => onChange({ cycles: Number(v) })}
-            items={{ "1": tCycle("single"), "2": tCycle("double"), "3": tCycle("triple"), "4": tCycle("quadruple") }}
-          >
-            <SelectTrigger aria-label={t("cycles")}><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="1">{tCycle("single")}</SelectItem>
-              <SelectItem value="2">{tCycle("double")}</SelectItem>
-              <SelectItem value="3">{tCycle("triple")}</SelectItem>
-              <SelectItem value="4">{tCycle("quadruple")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <CyclesField id={`${idPrefix}cycles`} value={values.cycles ?? 1} entrants={mode === "standard" ? entrants : null} onChange={(cycles) => onChange({ cycles })} />
       )}
       {show.groupCount && (
         <div className="bg-field">

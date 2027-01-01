@@ -55,7 +55,7 @@ export function OtherSortingSection({ values, setValue }: TournamentFormSectionP
           return (
             <small
               aria-live="polite"
-              style={{ display: "block", color: "var(--bg-accent)", fontSize: 11, marginTop: 4, fontWeight: 600 }}
+              style={{ display: "block", color: "var(--bg-accent)", fontSize: "0.6875rem", marginTop: 4, fontWeight: 600 }}
             >
               {nationalFirst
                 ? t("rapidBlitzSortingHint", {

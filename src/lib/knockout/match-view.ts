@@ -301,6 +301,8 @@ export function bracketView(
     doubleElimination: boolean;
     grandFinalMode?: "SINGLE_FINAL" | "BRACKET_RESET" | null;
     thirdPlaceMatch: boolean;
+    /** Double elimination: `Tournament.koDropTogether`. */
+    dropTogether?: boolean;
   } & MatchRules,
 ): BracketView {
   const byNumber = new Map(rounds.map((r) => [r.roundNumber, r]));
@@ -321,7 +323,7 @@ export function bracketView(
 
   const winner = of("WINNER");
   if (options.doubleElimination && winner.length > 0) {
-    const whole = doubleElimColumns({ winner, loser: of("LOSER"), grandFinal: of("GRAND_FINAL") }, bracketRounds, options.grandFinalMode ?? null);
+    const whole = doubleElimColumns({ winner, loser: of("LOSER"), grandFinal: of("GRAND_FINAL") }, bracketRounds, options.grandFinalMode ?? null, options.dropTogether);
     const sections: BracketSection[] = [
       { kind: "WINNER", columns: whole.winner },
       { kind: "LOSER", columns: whole.loser },
@@ -358,14 +360,19 @@ export function bracketView(
   return { sections: sections.filter((s) => s.columns.length > 0), winnerRounds };
 }
 
-/** The bracket for the public page: the ids are numbers of this drawing only, no row of the database. */
-export function anonymousBracket(bracket: BracketView): BracketView {
+/**
+ * The bracket for the public page: the ids are numbers of this drawing only,
+ * no row of the database. `players`: the sides keep their ids, which the
+ * public tables link by too (a player's statistics); the games never.
+ */
+export function anonymousBracket(bracket: BracketView, players = false): BracketView {
   const names = new Map<string, string>();
   const alias = (id: string) => {
     if (!names.has(id)) names.set(id, String(names.size + 1));
     return names.get(id)!;
   };
-  const side = (s: MatchViewSide | null) => s && { ...s, id: alias(s.id) };
+  const entrant = (id: string) => (players ? id : alias(id));
+  const side = (s: MatchViewSide | null) => s && { ...s, id: entrant(s.id) };
   return {
     ...bracket,
     sections: bracket.sections.map((section) => ({
@@ -376,7 +383,7 @@ export function anonymousBracket(bracket: BracketView): BracketView {
           ...m,
           a: side(m.a),
           b: side(m.b),
-          winnerId: m.winnerId && alias(m.winnerId),
+          winnerId: m.winnerId && entrant(m.winnerId),
           cells: m.cells.map((c) => ({ ...c, pairingId: alias(c.pairingId) })),
         })),
       })),

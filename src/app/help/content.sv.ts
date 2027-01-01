@@ -118,7 +118,7 @@ export const contentSv: HelpContent = {
           "content": "I portalen kan du se dina lottningar, resultat och nuvarande placering. Håll dig uppdaterad under turneringen."
         },
         {
-          "title": "Spelarkonto (PLAYER)",
+          "title": "Spelarkonto",
           "content": "Registrering för en turnering skapar automatiskt ett lösenordslöst PLAYER-konto för dig. Logga in på /login med en magisk länk till din e-post - inget lösenord och inget separat registreringssteg.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentSv: HelpContent = {
           "title": "Skapa upplägget i guiden",
           "content": "Guidens typsteg erbjuder ett \"flerstegs\"-kort. Fasbyggaren dyker sedan upp: ett kort per steg med namn, system, antal ronder och ett hopfällbart konfigurationsblock, som kan omordnas genom att dra och släppa. Varje kort utom det sista har en övergångsremsa; den sista är markerad som den slutliga rankingen.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentSv: HelpContent = {
       "title": "Fler verktyg för turneringsdagen",
       "items": [
         {
-          "title": "Läsa andra domares turneringar",
-          "content": "Som domare kan du läsa alla turneringar på plattformen — översikt, spelare, lag, lottningar, tabellställningar, rapporter och inställningarna som en yta för visning, plus TRF, DWZ och Excel dataexport. Områden med personlig eller känslig data förblir dolda: aktivitetslogg, samarbetslista, säkerhetskopior, registreringar, incheckningar, media och tvister. Du kan inte ändra någonting - det kräver ägande eller ett samarbete.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Incheckningsöversikt och QR",
           "content": "När incheckning är aktiverad, räknar instrumentpanelen incheckade, väntande och totalt antal spelare och visar metoden per inträde. \"Skanna QR-kod\" checkar in spelare via kameran (koderna är signerade och verifierade på serversidan). \"Markera frånvarande inaktiva\" flaggar alla spelare som inte har checkat in som inaktiva på en gång, så att de inte är parade.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentSv: HelpContent = {
           "title": "Roller & behörigheter",
           "content": "Fem roller, lägst till högsta tillträde: VIEWER (reserverad för en framtida beviljad av domaren roll endast; kan inte tilldelas i denna release). PLAYER (egen spelare data + läsåtkomst; kan hålla flera länkade spelare rader på uppdrag av barn eller praktikanter). ARBITER (egna turneringar + accepterade samarbeten). ADMIN (alla turneringar/evenemang/rating-listor, användarhantering för icke-admin-tier-roller). SUPER ADMIN (allt ovan, plus att främja andra i administratören, tillgång till /api / admin / system och destruktiva jobb som backup-purge). Endast en befintlig SUPER ADMIN kan bevilja ADMIN eller SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

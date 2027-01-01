@@ -59,6 +59,8 @@ export interface TableRule {
    * left out like an open match, in every round, a completed one included.
    */
   holdBackUnreleased?: boolean;
+  /** The table as it stands now: the decided matches of every open round count, whatever the system. */
+  live?: boolean;
 }
 
 /** Who reads the table: a public surface passes `publicView` (Phase 5 review M1). */
@@ -98,12 +100,12 @@ export interface RuleRound {
 
 /** Whether a round not completed contributes its decided matches to a table. */
 export function roundCountsPlayed(rule: TableRule, round: RuleRound): boolean {
-  return rule.league && isSystem(round.stage?.pairingSystem ?? rule.type, "RR_TEAM");
+  return rule.live === true || (rule.league && isSystem(round.stage?.pairingSystem ?? rule.type, "RR_TEAM"));
 }
 
 /** The round statuses a table reads: every round with a pairing for a league division, else completed rounds. */
 export function tableRoundStatuses(rule: TableRule | boolean): RoundStatus[] {
-  const league = typeof rule === "boolean" ? rule : rule.league;
+  const league = typeof rule === "boolean" ? rule : rule.league || rule.live === true;
   return league ? ["PAIRED", "IN_PROGRESS", "COMPLETED"] : ["COMPLETED"];
 }
 
@@ -148,7 +150,7 @@ export function playedRoundsOf<R extends PlayedRound>(rounds: readonly R[], rule
   // Outside a league season the query read completed rounds only
   // (`tableRoundsWhere`): nothing to sort out — unless a public table holds
   // unapproved captain results back (Phase 5 review M1).
-  if (!rule.league && rule.holdBackUnreleased !== true) return [...rounds];
+  if (!rule.league && !rule.live && rule.holdBackUnreleased !== true) return [...rounds];
   const out: CountedRound<R>[] = [];
   for (const round of rounds) {
     if (round.status === "COMPLETED" && !round.teamPairings.some((tp) => heldBackByRule(rule, tp))) {

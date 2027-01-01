@@ -81,7 +81,7 @@ export default async function ArchiveYearPage({
 
   return (
     <div className="bg">
-      <Navbar variant="public" />
+      <Navbar />
       <PageHeader
         title={t("archiveYear", { year })}
         actions={
@@ -136,7 +136,7 @@ export default async function ArchiveYearPage({
                 <div className="bg-panel-pad">
                   <span
                     style={{
-                      fontSize: 10,
+                      fontSize: "0.625rem",
                       letterSpacing: ".12em",
                       textTransform: "uppercase",
                       color: "var(--bg-accent)",
@@ -149,7 +149,7 @@ export default async function ArchiveYearPage({
                   <h3
                     style={{
                       margin: "0 0 12px",
-                      fontSize: 15,
+                      fontSize: "0.9375rem",
                       fontWeight: 600,
                       lineHeight: 1.3,
                     }}
@@ -161,7 +161,7 @@ export default async function ArchiveYearPage({
                       display: "grid",
                       gridTemplateColumns: "1fr 1fr",
                       gap: "8px 14px",
-                      fontSize: 11,
+                      fontSize: "0.6875rem",
                       color: "var(--bg-ink2)",
                     }}
                   >

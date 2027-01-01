@@ -1,3 +1,4 @@
+import { loadPlayerCard } from "@/lib/player-card";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { auth } from "@/lib/auth";
@@ -64,6 +65,7 @@ export default async function PlayerDetailPage({
   return (
     <PlayerDetailView
       payload={payload}
+      card={await loadPlayerCard(id, playerId)}
       // A knockout's standings address leads on to its pairings.
       backHref={`/tournaments/${id}/standings`}
     />

@@ -117,7 +117,7 @@ export const contentRo: HelpContent = {
             "În portal poți vedea împerecherile, rezultatele și poziția ta actuală. Rămâi la curent pe tot parcursul turneului.",
         },
         {
-          title: "Cont de jucător (PLAYER)",
+          title: "Cont de jucător",
           content:
             "Înscrierea la un turneu îți creează automat un cont de jucător (PLAYER) fără parolă. Autentifică-te la /login cu un magic link trimis pe e-mail — fără parolă și fără un pas separat de înregistrare.",
           badges: ["Passwordless"],
@@ -1151,7 +1151,7 @@ export const contentRo: HelpContent = {
           title: "Crearea succesiunii de etape în asistent",
           content:
             "Pasul „Tip” al asistentului oferă un card „Multi-stage”. Apare apoi constructorul de etape: un card pe etapă cu nume, sistem, număr de runde și un bloc de configurare pliabil, reordonat prin glisare și plasare. Fiecare carte, cu excepția ultimei, poartă o bandă de tranziție; ultimul este marcat ca clasament final.",
-          badges: ["Wizard", "Drag and drop"],
+          badges: ["Wizard"],
         },
         {
           title: "Șabloane",
@@ -1490,12 +1490,6 @@ export const contentRo: HelpContent = {
       title: "Mai multe instrumente pentru ziua turneului",
       items: [
         {
-          title: "Consultarea turneelor altor arbitri",
-          content:
-            "În calitate de arbitru, puteți citi fiecare turneu de pe platformă - prezentare generală, jucători, echipe, perechi, clasamente, rapoarte și setări ca o suprafață de vizualizare, plus exporturile de date TRF, DWZ și Excel. Zonele cu date personale sau sensibile rămân ascunse: jurnalul de activitate, lista de colaboratori, backup-uri, înregistrări, check-in-uri, media și dispute. Nu puteți schimba nimic - care necesită proprietate sau o colaborare.",
-          badges: ["Read-only"],
-        },
-        {
           title: "Panou de check-in și QR",
           content:
             "Când înregistrarea este activată, tabloul de bord numără jucătorii înregistrați, în așteptare și numărul total de jucători și arată metoda pentru fiecare intrare. „Scanează codul QR” verifică jucătorii prin intermediul camerei (codurile sunt semnate și verificate pe partea serverului). „Marcați absenții ca inactivi” semnalează fiecare jucător care nu s-a înregistrat ca inactiv dintr-o singură mișcare, astfel încât să nu fie perechi.",
@@ -1565,7 +1559,7 @@ export const contentRo: HelpContent = {
           title: "Roluri și permisiuni",
           content:
             "Cinci roluri, de la cel mai mic la cel mai mare nivel de acces: VIEWER (rezervat pentru un viitor rol de doar citire acordat de arbitru; nu poate fi atribuit în această versiune). PLAYER (datele proprii ale jucătorului + acces de citire; poate deține mai multe rânduri de jucător legate în numele copiilor sau elevilor). ARBITER (turneele proprii + colaborările acceptate). ADMIN (toate turneele/evenimentele/listele de rating, gestionarea utilizatorilor pentru rolurile care nu sunt de nivel admin). SUPER_ADMIN (tot ce este mai sus, plus promovarea altora în nivelul admin, accesul la /api/admin/system și joburile distructive precum backup-purge). Doar un SUPER_ADMIN existent poate acorda ADMIN sau SUPER_ADMIN.",
-          badges: ["VIEWER", "PLAYER", "ARBITER", "ADMIN", "SUPER_ADMIN"],
+          badges: ["ADMIN", "SUPER_ADMIN"],
         },
       ],
     },

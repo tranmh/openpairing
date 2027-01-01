@@ -9,6 +9,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
  */
 
 const mockResolvePublicTournament = vi.fn();
+vi.mock("@/lib/score-sheets/store", () => ({ hasPublishedGames: async () => false }));
 vi.mock("@/lib/public/resolve-tournament", () => ({
   resolvePublicTournament: (...a: unknown[]) => mockResolvePublicTournament(...a),
 }));

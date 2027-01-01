@@ -64,7 +64,7 @@ export function ArmageddonBids({ tournamentId, game, match, readOnly }: { tourna
                     {b.playerId === game.outcome!.blackPlayerId && ` – ${tc("black")}`}
                   </p>
                 ))}
-                {game.outcome.byLot && <p style={{ margin: 0, fontSize: 13 }}>{t("bid.lot")}</p>}
+                {game.outcome.byLot && <p style={{ margin: 0, fontSize: "0.8125rem" }}>{t("bid.lot")}</p>}
               </>
             ) : (
               sides.map((s) => (

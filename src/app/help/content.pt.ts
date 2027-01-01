@@ -118,7 +118,7 @@ export const contentPt: HelpContent = {
           "content": "No portal, você pode ver seus pares, resultados e posição atual. Mantenha-se atualizado durante todo o torneio."
         },
         {
-          "title": "Conta de Jogador (PLAYER)",
+          "title": "Conta de Jogador",
           "content": "A inscrição em um torneio cria automaticamente uma conta PLAYER sem senha para você. Entre no /login com um link mágico para o seu e-mail — sem senha e sem passo de inscrição separado.",
           "badges": [
             "Passwordless"
@@ -1245,8 +1245,7 @@ export const contentPt: HelpContent = {
           "title": "Criar a sequência de fases no assistente",
           "content": "A etapa de tipo do assistente oferece um cartão de 'várias fases'. O construtor de fases então aparece: um cartão por fase com nome, sistema, número de rodadas e um bloco de configuração dobrável, reordenável arrastando e soltando. Cada carta, exceto a última, carrega uma faixa de transição; o último é considerado a classificação final.",
           "badges": [
-            "Wizard",
-            "Drag and drop"
+            "Wizard"
           ]
         },
         {
@@ -1647,13 +1646,6 @@ export const contentPt: HelpContent = {
       "title": "Mais ferramentas para o dia do torneio",
       "items": [
         {
-          "title": "Lendo torneios de outros árbitros",
-          "content": "Como árbitro, você pode ler todos os torneios na plataforma – visão geral, jogadores, equipes, pares, classificações, relatórios e configurações em uma superfície somente visualização, além das exportações de dados TRF, DWZ e Excel. Áreas com dados pessoais ou sensíveis ficam ocultas: registro de atividades, lista de colaboradores, backups, cadastros, check-ins, mídias e disputas. Você não pode mudar nada – isso requer propriedade ou colaboração.",
-          "badges": [
-            "Read-only"
-          ]
-        },
-        {
           "title": "Painel de check-in e QR",
           "content": "Quando o check-in está ativado, o painel conta os jogadores com check-in, pendentes e o total de jogadores e mostra o método por entrada. 'Scan QR code' verifica os jogadores através da câmera (os códigos são assinados e verificados no servidor). 'Marcar ausentes como inativos' sinaliza todos os jogadores que não fizeram check-in como inativos de uma só vez, portanto, eles não estão emparelhados.",
           "badges": [
@@ -1733,9 +1725,6 @@ export const contentPt: HelpContent = {
           "title": "Funções e permissões",
           "content": "Cinco papéis, de menor acesso ao mais alto: VERMELHO (reservado para um futuro papel de arbitragem apenas para leitura; não pode ser atribuído nesta versão). JOGADOR (dados próprios do jogador + acesso de leitura; pode manter várias linhas de jogadores ligados em nome de crianças ou estagiários). ARBITER ( torneios próprios + colaborações aceites). ADMIN (todos os torneios/eventos/listas de classificação, gestão de usuários para funções não-admin-tier). SUPER ADMIN (tudo acima, além de promover outros no nível de administração, acesso ao /api/admin/system e trabalhos destrutivos como backup-purge). Apenas um SUPER ADMIN existente pode conceder ADMIN ou SUPER ADMIN.",
           "badges": [
-            "VIEWER",
-            "PLAYER",
-            "ARBITER",
             "ADMIN",
             "SUPER_ADMIN"
           ]

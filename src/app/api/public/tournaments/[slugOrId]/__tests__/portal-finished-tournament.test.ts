@@ -22,6 +22,10 @@ const { mockResolve, mockGetPortalEmail, writes } = vi.hoisted(() => ({
   mockGetPortalEmail: vi.fn(),
   writes: vi.fn(),
 }));
+// Signed out; no limits here (src/lib/registration/__tests__/self-registration.pglite.test.ts has both).
+vi.mock("@/lib/auth", () => ({ auth: async () => null }));
+vi.mock("@/lib/address-limit", () => ({ addressMayTry: async () => true, mailboxMayTry: async () => true }));
+vi.mock("@/lib/rounds/lock", () => ({ lockTournamentRow: async () => null }));
 vi.mock("@/lib/public/resolve-public-tournament", () => ({ resolvePublicTournamentForApi: mockResolve }));
 vi.mock("@/lib/portal-auth", () => ({ getPortalEmail: mockGetPortalEmail }));
 // Every DB call is a write the refusal must prevent.
@@ -72,14 +76,14 @@ describe("portal mutations of a finished tournament", () => {
   it("register → 409 tournamentFinishedNoRegistration even with registration left open", async () => {
     mockResolve.mockResolvedValue(finished());
     const res = (await register(req({ name: "Anna" }), params)) as unknown as Res;
-    expect(res).toEqual({ status: 409, body: { error: "tournamentFinishedNoRegistration" } });
+    expect(res).toEqual({ status: 409, body: { error: "tournamentFinishedNoRegistration", code: "FINISHED" } });
     expect(writes).not.toHaveBeenCalled();
   });
 
   it("register-team → 409 tournamentFinishedNoRegistration even with team registration left open", async () => {
     mockResolve.mockResolvedValue(finished({ type: "SWISS_TEAM" }));
     const res = (await registerTeam(req({ teamName: "A" }), params)) as unknown as Res;
-    expect(res).toEqual({ status: 409, body: { error: "tournamentFinishedNoRegistration" } });
+    expect(res).toEqual({ status: 409, body: { error: "tournamentFinishedNoRegistration", code: "FINISHED" } });
     expect(writes).not.toHaveBeenCalled();
   });
 });

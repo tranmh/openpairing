@@ -1,3 +1,4 @@
+import { PlayerName } from "@/components/pairing/player-card";
 import { ReportHeader } from "./report-header";
 import {
   formatTeamCrosstableResult,
@@ -91,7 +92,7 @@ function IndividualCrosstableTable({ rows }: { rows: CrosstableRow[] }) {
               <tr key={row.playerId} className="border-b">
                 <td className="px-2 py-1 tabular-nums">{row.rank}</td>
                 <td className="px-2 py-1 font-medium whitespace-nowrap">
-                  {row.name}
+                  <PlayerName id={row.playerId} name={row.name} />
                 </td>
                 <td className="px-2 py-1 text-right tabular-nums">
                   {row.rating}

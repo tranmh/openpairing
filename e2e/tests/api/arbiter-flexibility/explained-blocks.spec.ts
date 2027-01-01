@@ -66,8 +66,7 @@ import type {
  * - forceComplete on a COMPLETED round → 400; an invalid forced result → 400;
  *   a custom forced result with `?ack=` in the query; unknown ack codes are
  *   ignored; the legacy `?force=1` still lifts PARTICIPANTS_NOT_SORTED;
- *   readiness is readable by a foreign arbiter (read access) who still cannot
- *   generate. These are type-independent mechanics — SWISS only.
+ *   another account can neither read the readiness nor generate. These are type-independent mechanics — SWISS only.
  */
 
 // ─── Wire shapes ──────────────────────────────────────────────────────────
@@ -709,18 +708,16 @@ test.describe("Explained blocks — forceComplete and acknowledgement edges (SWI
     expect((forced.body as { roundNumber: number }).roundNumber).toBe(1);
   });
 
-  test("readiness is a read: a foreign arbiter may view it but not generate", async ({
+  test("another account can neither read the readiness nor generate", async ({
     driver,
     arbiterFactory,
   }) => {
     const tid = await createTournamentOf(driver, SWISS, 1);
     await playPlannedRounds(driver, tid, SWISS, 1);
-    const owner = await readiness(driver, tid);
 
     const foreign = await arbiterFactory();
-    const viewed = await readiness(foreign.driver, tid);
-    expect(blockCodes(viewed)).toEqual(blockCodes(owner));
-    expect(viewed.ready).toBe(false);
+    const viewed = await foreign.driver.rawRequest("GET", `/api/tournaments/${tid}/rounds/next/readiness`);
+    expect(viewed.status).toBe(403);
 
     const post = await postRound(foreign.driver, tid, {
       ack: ["TOURNAMENT_COMPLETED", "ROUNDS_LIMIT_REACHED"],

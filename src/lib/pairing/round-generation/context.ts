@@ -146,6 +146,8 @@ export type RoundGenerationContext = {
   /** `tieAtCut: "PLAYOFF"` mini-stage — roster-scoped round-robin. */
   isPlayoffRoundRobin: boolean;
   isKnockout: boolean;
+  /** A WAM whose groups play a knockout each (`isGroupKnockout`): `stageSystem` is KNOCKOUT then. */
+  groupKnockout?: boolean;
   isPlacement: boolean;
 
   /** `rrMode` for the two round-robin systems, null for every other system. */

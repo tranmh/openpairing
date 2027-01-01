@@ -108,7 +108,7 @@ export function OtherPairingControlsSection({
               </div>
               {help(tFm("help"))}
               {fideReason && (
-                <small id="fideMode-reason" style={{ display: "block", color: "var(--bg-muted)", fontSize: 11, marginTop: 4 }}>
+                <small id="fideMode-reason" style={{ display: "block", color: "var(--bg-muted)", fontSize: "0.6875rem", marginTop: 4 }}>
                   {fideReason}
                 </small>
               )}

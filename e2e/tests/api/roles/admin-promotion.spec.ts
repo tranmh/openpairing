@@ -2,13 +2,13 @@
  * Admin-tier promotion rules — `PATCH /api/admin/users/[id]`.
  *
  * Source-of-truth: src/app/api/admin/users/[id]/route.ts. Plain ADMIN can
- * shuffle a user between non-admin-tier roles (ARBITER/PLAYER/VIEWER); only
+ * shuffle a user between non-admin-tier roles (all stored as ARBITER, the one account role); only
  * SUPER_ADMIN may grant or revoke admin-tier roles (ADMIN/SUPER_ADMIN).
  *
  * Matrix exercised here:
  *   - ADMIN tries to set role=ADMIN        → 403
  *   - ADMIN tries to set role=SUPER_ADMIN  → 403
- *   - ADMIN promotes PLAYER → ARBITER      → 200
+ *   - a former role in the body is stored as the one account role
  *   - SUPER_ADMIN grants role=ADMIN        → 200
  *   - SUPER_ADMIN grants role=SUPER_ADMIN  → 200
  *
@@ -72,11 +72,11 @@ test.describe("PATCH /api/admin/users/[id] — admin-tier gate", () => {
     }
   });
 
-  test("plain ADMIN can move PLAYER → ARBITER", async ({ roleFactory }) => {
+  test("a former role in the body is stored as the one account role", async ({ roleFactory }) => {
     const admin = await roleFactory("ADMIN");
     const target = await createUserViaAdmin(admin.driver, "PLAYER");
     try {
-      const res = await patchRole(admin.driver, target.id, "ARBITER");
+      const res = await patchRole(admin.driver, target.id, "PLAYER");
       expect(res.status).toBe(200);
       const body = res.body as { user: { role: string } };
       expect(body.user.role).toBe("ARBITER");

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Plus, Trash2 } from "lucide-react";
@@ -12,7 +12,10 @@ import {
   teamRegistrationPlayerSchema,
 } from "@/lib/validations/team-registration";
 import type { TournamentConsentInfo } from "@/components/public/registration-form";
+import { FeePreview } from "@/components/fees/fee-text";
+import type { FeeSettings } from "@/lib/fees/tiers";
 import { apiFetch } from "@/lib/client/api-fetch";
+import { FIELD_OF, missingFields, type RegistrationField } from "@/lib/registration/requirements";
 import { requireSchoolGrade } from "@/lib/registration/school-grade";
 
 /**
@@ -27,10 +30,19 @@ const teamFormClientSchema = z.object({
   players: z.array(teamRegistrationPlayerSchema).min(1).max(20),
 });
 
-/** A school tournament's roster: every player's grade is required (F-B1). */
-const schoolTeamFormClientSchema = teamFormClientSchema.extend({
-  players: z.array(teamRegistrationPlayerSchema.superRefine(requireSchoolGrade)).min(1).max(20),
-});
+/** A school tournament's roster: every player's grade is required (F-B1); so is what the tournament demands. */
+const teamFormSchema = (school: boolean, required: readonly RegistrationField[]) =>
+  teamFormClientSchema.extend({
+    players: z
+      .array(
+        teamRegistrationPlayerSchema.superRefine((player, ctx) => {
+          if (school) requireSchoolGrade(player, ctx);
+          for (const field of missingFields(player, required)) ctx.addIssue({ code: "custom", path: [FIELD_OF[field]], message: "missing" });
+        }),
+      )
+      .min(1)
+      .max(20),
+  });
 
 type TeamFormClientValues = z.infer<typeof teamFormClientSchema>;
 
@@ -43,6 +55,10 @@ interface TeamRegistrationFormProps {
   tournament?: TournamentConsentInfo;
   /** School tournament: the club field is "Club / School" and every player's grade is required (F-B1). */
   schoolTournament?: boolean;
+  /** What the tournament demands of every player (checked again on the server). */
+  required?: readonly RegistrationField[];
+  fees?: FeeSettings;
+  currency?: string;
 }
 
 export function TeamRegistrationForm({
@@ -51,6 +67,9 @@ export function TeamRegistrationForm({
   inviteToken,
   tournament,
   schoolTournament = false,
+  required = [],
+  fees,
+  currency = "EUR",
 }: TeamRegistrationFormProps) {
   const t = useTranslations("publicRegistration");
   const tc = useTranslations("common");
@@ -74,7 +93,7 @@ export function TeamRegistrationForm({
     reset,
     formState: { errors },
   } = useForm<TeamFormClientValues>({
-    resolver: zodResolver(schoolTournament ? schoolTeamFormClientSchema : teamFormClientSchema) as never,
+    resolver: zodResolver(teamFormSchema(schoolTournament, required)) as never,
     defaultValues: {
       teamName: "",
       players: [
@@ -86,7 +105,12 @@ export function TeamRegistrationForm({
     },
   });
 
+  const mark = (field: RegistrationField) => (required.includes(field) ? " *" : "");
+  const missing = (index: number, field: RegistrationField) =>
+    errors.players?.[index]?.[FIELD_OF[field]] && <small style={{ color: "var(--bg-err)" }}>{t("fieldMissing", { field: t(`fields.${field}`) })}</small>;
+
   const { fields, append, remove } = useFieldArray({ control, name: "players" });
+  const roster = useWatch({ control, name: "players" });
 
   async function onSubmit(data: TeamFormClientValues) {
     if (requiresRulesAcceptance && !acceptedRules) {
@@ -207,7 +231,7 @@ export function TeamRegistrationForm({
         <legend className="bg-h3 acc" style={{ marginBottom: 4 }}>
           {t("teamPlayers")}
         </legend>
-        <p style={{ margin: 0, fontSize: 12, color: "var(--bg-muted)" }}>
+        <p style={{ margin: 0, fontSize: "0.75rem", color: "var(--bg-muted)" }}>
           {t("boardOrderHint")}
         </p>
 
@@ -298,7 +322,7 @@ export function TeamRegistrationForm({
             <div className="bg-grid-2">
               <div className="bg-field">
                 <label className="bg-label" htmlFor={`players.${index}.birthDate`}>
-                  {t("dateOfBirth")}
+                  {t("dateOfBirth")}{mark("BIRTH_YEAR")}
                 </label>
                 <input
                   id={`players.${index}.birthDate`}
@@ -306,10 +330,11 @@ export function TeamRegistrationForm({
                   type="date"
                   {...register(`players.${index}.birthDate`)}
                 />
+                {missing(index, "BIRTH_YEAR")}
               </div>
               <div className="bg-field">
                 <label className="bg-label" htmlFor={`players.${index}.club`}>
-                  {schoolTournament ? tp("clubOrSchool") : tc("club")}
+                  {schoolTournament ? tp("clubOrSchool") : tc("club")}{mark("CLUB")}
                 </label>
                 <input
                   id={`players.${index}.club`}
@@ -317,8 +342,24 @@ export function TeamRegistrationForm({
                   {...register(`players.${index}.club`)}
                   placeholder={t("clubName")}
                 />
+                {missing(index, "CLUB")}
               </div>
             </div>
+            {(required.includes("FIDE_ID") || required.includes("FEDERATION")) && (
+              <div className="bg-grid-2">
+                {(["FIDE_ID", "FEDERATION"] as const)
+                  .filter((field) => required.includes(field))
+                  .map((field) => (
+                    <div className="bg-field" key={field}>
+                      <label className="bg-label" htmlFor={`players.${index}.${FIELD_OF[field]}`}>
+                        {field === "FIDE_ID" ? t("fideId") : tc("federation")} *
+                      </label>
+                      <input id={`players.${index}.${FIELD_OF[field]}`} className="bg-input" {...register(`players.${index}.${FIELD_OF[field]}`)} />
+                      {missing(index, field)}
+                    </div>
+                  ))}
+              </div>
+            )}
             {schoolTournament && (
               <div className="bg-field">
                 <label className="bg-label" htmlFor={`players.${index}.klassenstufe`}>
@@ -332,7 +373,7 @@ export function TeamRegistrationForm({
                   aria-invalid={errors.players?.[index]?.klassenstufe ? true : undefined}
                   {...register(`players.${index}.klassenstufe`)}
                 />
-                <small id={`players.${index}.klassenstufe-help`} style={{ color: "var(--bg-muted)", fontSize: 11 }}>
+                <small id={`players.${index}.klassenstufe-help`} style={{ color: "var(--bg-muted)", fontSize: "0.6875rem" }}>
                   {t("gradeHelp")}
                 </small>
                 {errors.players?.[index]?.klassenstufe && (
@@ -381,7 +422,7 @@ export function TeamRegistrationForm({
                 display: "flex",
                 alignItems: "flex-start",
                 gap: 8,
-                fontSize: 13,
+                fontSize: "0.8125rem",
                 lineHeight: 1.5,
               }}
             >
@@ -416,7 +457,7 @@ export function TeamRegistrationForm({
                     {rulesPreview ? treg("rulesHide") : treg("rulesView")}
                   </button>
                 ) : null}{" "}
-                <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+                <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
                   (v{rulesVersion})
                 </span>
               </span>
@@ -429,7 +470,7 @@ export function TeamRegistrationForm({
                   border: "1px solid var(--bg-rule)",
                   background: "var(--bg-surface)",
                   padding: 12,
-                  fontSize: 12,
+                  fontSize: "0.75rem",
                   whiteSpace: "pre-wrap",
                 }}
               >
@@ -444,7 +485,7 @@ export function TeamRegistrationForm({
             display: "flex",
             alignItems: "flex-start",
             gap: 8,
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
           }}
         >
@@ -465,7 +506,7 @@ export function TeamRegistrationForm({
             >
               {treg("privacyView")}
             </Link>{" "}
-            <span style={{ fontSize: 11, color: "var(--bg-muted)" }}>
+            <span style={{ fontSize: "0.6875rem", color: "var(--bg-muted)" }}>
               (v{privacyVersion})
             </span>
           </span>
@@ -476,7 +517,7 @@ export function TeamRegistrationForm({
             display: "flex",
             alignItems: "flex-start",
             gap: 8,
-            fontSize: 13,
+            fontSize: "0.8125rem",
             lineHeight: 1.5,
           }}
         >
@@ -491,6 +532,7 @@ export function TeamRegistrationForm({
         </label>
       </fieldset>
 
+      {fees && <FeePreview fees={fees} currency={currency} players={(roster ?? []).filter((p) => p?.name?.trim())} />}
       <button
         type="submit"
         className="bg-btn acc lg"

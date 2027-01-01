@@ -47,7 +47,7 @@ export function PortalOnlineGames({ slugOrId }: { slugOrId: string }) {
             <Swords className="h-5 w-5" aria-hidden="true" />
             {g.status === "PAUSED" ? t("pausedTitle") : t("runningTitle")}
           </h2>
-          <p style={{ margin: "0 0 12px", fontSize: 14 }}>
+          <p style={{ margin: "0 0 12px", fontSize: "0.875rem" }}>
             {t("runningBody", {
               round: g.roundNumber,
               board: g.boardNumber,

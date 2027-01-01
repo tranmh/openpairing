@@ -106,6 +106,8 @@ export type ReportViewContext = {
   viewerIsSuperAdmin: boolean;
   /** `?algorithm=` of the official DWZ evaluation (Botwinnik by default). */
   officialDwzAlgorithm: OfficialDwzAlgorithm;
+  /** The crosstable of this WAM group only (`?group=`). */
+  wamGroup?: string | null;
 };
 
 /**
